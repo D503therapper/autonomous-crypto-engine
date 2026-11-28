@@ -31486,7 +31486,7 @@
     "fresh": [
      "\ud83d\udd04 Update: Martin Pospisil is off the injury report now.",
      "\ud83d\udd04 Update: Brennan Othmann is out for the Flames too.",
-     "\ud83d\udd04 Update: Joonas Korpisalo is the Rangers goalie now, not Dylan Garand."
+     "\ud83d\udd04 Update: Joonas Korpisalo is expected in net for the Rangers now, not Dylan Garand (not confirmed yet)."
     ],
     "g_role_me": null,
     "g_role_opp": null,
@@ -32832,6 +32832,7 @@
      "game:nonconf"
     ],
     "dec": 1.847457627118644,
+    "decider": {},
     "def_first": false,
     "dog_ctx": {
      "cw5": 0,
@@ -32861,6 +32862,10 @@
     "fbs_game": null,
     "fired_on": null,
     "first_timer": false,
+    "flow": {
+     "a": "24,33",
+     "h": "34,26"
+    },
     "form_state": [
      -4.0,
      -3,
@@ -32937,7 +32942,7 @@
     "rep_off_wait": {},
     "rep_status": {},
     "rested_vs_b2b": false,
-    "result": null,
+    "result": "lost",
     "revenge": false,
     "road_opener": false,
     "roster_cut": [
@@ -32946,7 +32951,9 @@
     ],
     "roster_new": 0.107,
     "roster_tin": 0.619,
+    "score": "W Illinois 57 @ Coastal 60",
     "season_games": null,
+    "settled": "2026-11-28T22:08Z",
     "side": "home",
     "sold": [
      "\ud83e\udea3|1,50",
@@ -32987,16 +32994,18 @@
    }
   ],
   "p_hit": 0.4964,
-  "pnl": 0.0,
+  "pnl": -100.0,
   "posted": "2026-11-28T16:00Z",
   "round": 1,
+  "settled": "2026-11-28T22:08Z",
   "stack_play": {
    "line": -10.5,
    "n": 2,
    "stack": 0.05
   },
   "stake": 100.0,
-  "status": "open",
-  "tier": "value"
+  "status": "lost",
+  "tier": "value",
+  "units": 0.5
  }
 ]
