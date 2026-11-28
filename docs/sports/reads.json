@@ -1,5 +1,5 @@
 {
- "updated": "2026-11-28T18:06Z",
+ "updated": "2026-11-28T18:15Z",
  "games": [
   {
    "id": "ncaaf:401858311",
@@ -292,6 +292,21 @@
    "sport": "College Basketball",
    "season": "regular season",
    "start": "2026-11-28T18:00Z",
+   "away": "Hampton",
+   "home": "Radford",
+   "h1": null,
+   "why": "started",
+   "done": false,
+   "board": null,
+   "lean": null
+  },
+  {
+   "id": "ncaab:401927379",
+   "league": "ncaab",
+   "emoji": "\ud83c\udfc0",
+   "sport": "College Basketball",
+   "season": "regular season",
+   "start": "2026-11-28T18:00Z",
    "away": "IU Columbus",
    "home": "Indiana St",
    "h1": null,
@@ -346,6 +361,21 @@
    "lean": null
   },
   {
+   "id": "ncaab:401911395",
+   "league": "ncaab",
+   "emoji": "\ud83c\udfc0",
+   "sport": "College Basketball",
+   "season": "regular season",
+   "start": "2026-11-28T18:00Z",
+   "away": "NC Central",
+   "home": "Gardner-Webb",
+   "h1": null,
+   "why": "started",
+   "done": false,
+   "board": null,
+   "lean": null
+  },
+  {
    "id": "ncaab:401927389",
    "league": "ncaab",
    "emoji": "\ud83c\udfc0",
@@ -369,6 +399,21 @@
    "start": "2026-11-28T18:00Z",
    "away": "Southern Miss",
    "home": "Old Dominion",
+   "h1": null,
+   "why": "started",
+   "done": false,
+   "board": null,
+   "lean": null
+  },
+  {
+   "id": "ncaab:401920775",
+   "league": "ncaab",
+   "emoji": "\ud83c\udfc0",
+   "sport": "College Basketball",
+   "season": "regular season",
+   "start": "2026-11-28T18:00Z",
+   "away": "Vermont",
+   "home": "Colgate",
    "h1": null,
    "why": "started",
    "done": false,
@@ -1730,8 +1775,8 @@
    "emoji": "\ud83c\udfc8",
    "h1": {
     "team": "Penn State",
-    "p": 0.656,
-    "tie": 0.031,
+    "p": 0.661,
+    "tie": 0.03,
     "name": "1st half"
    },
    "sport": "College Football",
@@ -1739,16 +1784,16 @@
    "start": "2026-11-28T20:30Z",
    "away": "Penn State",
    "home": "Maryland",
-   "why": "no_value",
+   "why": "coin_flip",
    "board": null,
    "lean": {
     "team": "Penn State",
     "opp": "Maryland",
-    "market": "ml",
-    "line": null,
-    "odds": -298,
-    "p": 0.681,
-    "win_p": 0.681,
+    "market": "spread",
+    "line": -8.5,
+    "odds": -105,
+    "p": 0.506,
+    "win_p": 0.687,
     "reasons": [
      "the stronger team"
     ]
