@@ -32584,6 +32584,17 @@ def test_daily_1127_beat_up_on_the_glass_on_a_neutral_floor_is_a_tracker_lead_an
     for fn in (sports.ncaab_spread_stack, sports.rank_p, sports.dog_score):
         assert "glass_beat_up" not in inspect.getsource(fn)
 
+
+def test_daily_1128_the_lock_card_never_calls_itself_the_top_play():
+    """11/28 preview: the 1u Fresno St -148 Lock card read "Our top play today. Trust the algorithm." beside a 2u 💎
+    Flames max play and two 2u college hoops plays - the ⭐ is the board's biggest bet, so a Lock never claims the top
+    spot (or "on top today" / "the side we trust most")."""
+    import sports_breakdown_v24 as v24
+    for odds in (-148, 110):
+        for line in v24.OWNER_LOCK("Fresno St (-148)", "Fresno St", {"odds": odds, "_read": 0.6}):
+            low = line.lower()
+            assert "top play" not in low and "on top today" not in low and "trust most" not in low, line
+
 if __name__ == "__main__":
     os.environ.pop("ODDS_API_KEY", None)                 # (11/2: tests never spend the owner's Odds API credits)
     import sports_http as _sh
