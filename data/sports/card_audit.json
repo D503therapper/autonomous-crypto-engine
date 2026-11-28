@@ -1,31 +1,80 @@
 {
- "at": "2026-11-28T15:30Z",
- "bad_cards": 0,
- "by_class": {},
- "cards": 3,
+ "at": "2026-11-28T16:03Z",
+ "bad_cards": 2,
+ "by_class": {
+  "short": 2
+ },
+ "cards": 10,
  "double_check": {
-  "cards": 0,
-  "claims": 0,
-  "confirmed": 0,
+  "cards": 7,
+  "claims": 13,
+  "confirmed": 4,
   "disagree": [],
-  "single": [],
-  "unconfirmed": [],
+  "single": [
+   "Louisville card (2026-11-28): M. Quisenberry out - only Covers says so",
+   "Louisville card (2026-11-28): A. O'neal out - only Covers says so",
+   "Louisville card (2026-11-28): A. Watts out - only Covers says so",
+   "Louisville card (2026-11-28): K. Hughes out - only Covers says so",
+   "Louisville card (2026-11-28): CJ Baxter out - only the official report says so",
+   "Flames card (2026-11-28): Martin Pospisil out - only ESPN says so",
+   "Portland St card (2026-11-28): the price 235 - no second source lists this game",
+   "Coastal card (2026-11-28): the price -118 - no second source lists this game"
+  ],
+  "unconfirmed": [
+   "Stony Brook card (2026-11-28): the price -113 - posted -5.5 (-113), Action Network's consensus line has -6.5 (-102)"
+  ],
   "waiting": []
  },
- "lines": 9,
- "problems": [],
+ "lines": 60,
+ "problems": [
+  {
+   "class": "short",
+   "date": "2026-11-28",
+   "kind": "play",
+   "league": "ncaab",
+   "line": "",
+   "team": "Portland St",
+   "why": "a short card: 4 fact lines on a unit play, the floor is 6 - the engine holds no more facts for this side (a new season, a team we don't fully see, or a side with little going for it but the price)"
+  },
+  {
+   "class": "short",
+   "date": "2026-11-28",
+   "kind": "play",
+   "league": "ncaab",
+   "line": "",
+   "team": "Rider",
+   "why": "a short card: 2 fact lines on a unit play, the floor is 6 - the engine holds no more facts for this side (a new season, a team we don't fully see, or a side with little going for it but the price)"
+  }
+ ],
  "quality": {
-  "avg_facts": 0.0,
-  "cards": 3,
-  "cards_that_say_why": 0,
-  "matchup_lines": 0,
+  "avg_facts": 3.7,
+  "cards": 10,
+  "cards_that_say_why": 7,
+  "matchup_lines": 6,
   "no_why": [],
-  "reason_lines": 0,
+  "reason_lines": 13,
   "score": 100,
-  "short": [],
+  "short": [
+   {
+    "date": "2026-11-28",
+    "facts": 4,
+    "floor": 6,
+    "league": "ncaab",
+    "team": "Portland St",
+    "why": "the engine holds no more facts for this side (a new season, a team we don't fully see, or a side with little going for it but the price)"
+   },
+   {
+    "date": "2026-11-28",
+    "facts": 2,
+    "floor": 6,
+    "league": "ncaab",
+    "team": "Rider",
+    "why": "the engine holds no more facts for this side (a new season, a team we don't fully see, or a side with little going for it but the price)"
+   }
+  ],
   "shown": {},
   "thin": 0,
-  "under_floor": 0,
+  "under_floor": 2,
   "worst": [],
   "written": {}
  },

@@ -1,11 +1,31 @@
 {
- "day": "2026-11-27",
+ "day": "2026-11-28",
  "picks": {
-  "dog|nhl:401892799|away|ml": {
-   "key": "dog|nhl:401892799|away|ml",
+  "lock|ncaaf:401856761|away|ml": {
+   "key": "lock|ncaaf:401856761|away|ml",
+   "kind": "lock",
+   "team": "Louisville",
+   "odds": -142,
+   "league": "ncaaf",
+   "units": 1.0,
+   "lean": false,
+   "held": false,
+   "why": "",
+   "checks": {
+    "game": "pass",
+    "read": "pass",
+    "price_fresh": "pass",
+    "injuries": "pass",
+    "college_games": "pass",
+    "price_2nd": "pass",
+    "card": "pass"
+   }
+  },
+  "dog|nhl:401892814|away|ml": {
+   "key": "dog|nhl:401892814|away|ml",
    "kind": "dog",
-   "team": "Senators",
-   "odds": 120,
+   "team": "Flames",
+   "odds": 154,
    "league": "nhl",
    "units": 2.0,
    "lean": false,
@@ -17,16 +37,16 @@
     "price_fresh": "pass",
     "injuries": "pass",
     "price_2nd": "pass",
-    "card": "pass"
+    "card": "fixed: 1 line(s) rewritten or dropped"
    }
   },
-  "play|ncaab:401920848|away|ml": {
-   "key": "play|ncaab:401920848|away|ml",
+  "play|ncaab:401917551|away|ml": {
+   "key": "play|ncaab:401917551|away|ml",
    "kind": "ncaabplay",
-   "team": "Liberty",
-   "odds": 100,
+   "team": "LMU",
+   "odds": 110,
    "league": "ncaab",
-   "units": 1.0,
+   "units": 2.0,
    "lean": false,
    "held": false,
    "why": "",
@@ -38,14 +58,35 @@
     "college_games": "pass",
     "d1": "pass",
     "price_2nd": "pass",
-    "card": "fixed: 1 line(s) rewritten or dropped"
+    "card": "pass"
    }
   },
-  "play|ncaab:401920774|away|spread": {
-   "key": "play|ncaab:401920774|away|spread",
+  "play|ncaab:401920954|away|ml": {
+   "key": "play|ncaab:401920954|away|ml",
+   "kind": "ncaabplay",
+   "team": "Portland St",
+   "odds": 235,
+   "league": "ncaab",
+   "units": 0.5,
+   "lean": false,
+   "held": false,
+   "why": "",
+   "checks": {
+    "game": "pass",
+    "read": "pass",
+    "price_fresh": "pass",
+    "injuries": "pass",
+    "college_games": "pass",
+    "d1": "pass",
+    "price_2nd": "warn: no second source lists this game",
+    "card": "pass"
+   }
+  },
+  "play|ncaab:401912232|away|spread": {
+   "key": "play|ncaab:401912232|away|spread",
    "kind": "stackplay",
-   "team": "Colgate",
-   "odds": -108,
+   "team": "Rider",
+   "odds": -105,
    "league": "ncaab",
    "units": 0.5,
    "lean": false,
@@ -60,33 +101,14 @@
     "d1": "pass",
     "stack": "pass",
     "price_2nd": "pass",
-    "card": "fixed: 1 line(s) rewritten or dropped"
-   }
-  },
-  "play|nba:401909326|away|ml": {
-   "key": "play|nba:401909326|away|ml",
-   "kind": "nbafloor",
-   "team": "Heat",
-   "odds": 130,
-   "league": "nba",
-   "units": 0.5,
-   "lean": false,
-   "held": false,
-   "why": "",
-   "checks": {
-    "game": "pass",
-    "read": "pass",
-    "price_fresh": "pass",
-    "injuries": "pass",
-    "price_2nd": "pass",
     "card": "pass"
    }
   },
-  "play|ncaab:401919033|away|ml": {
-   "key": "play|ncaab:401919033|away|ml",
-   "kind": "ncaabplay",
-   "team": "Wichita St",
-   "odds": 170,
+  "play|ncaab:401920906|home|spread": {
+   "key": "play|ncaab:401920906|home|spread",
+   "kind": "stackplay",
+   "team": "Stony Brook",
+   "odds": -113,
    "league": "ncaab",
    "units": 0.5,
    "lean": false,
@@ -99,11 +121,35 @@
     "injuries": "pass",
     "college_games": "pass",
     "d1": "pass",
-    "price_2nd": "pass",
+    "stack": "pass",
+    "price_2nd": "warn: posted -5.5 (-113), Action Network's consensus line has -6.5 (-102)",
+    "card": "pass"
+   }
+  },
+  "play|ncaab:401929048|home|spread": {
+   "key": "play|ncaab:401929048|home|spread",
+   "kind": "stackplay",
+   "team": "Coastal",
+   "odds": -118,
+   "league": "ncaab",
+   "units": 0.5,
+   "lean": false,
+   "held": false,
+   "why": "",
+   "checks": {
+    "game": "pass",
+    "read": "pass",
+    "price_fresh": "pass",
+    "injuries": "pass",
+    "college_games": "pass",
+    "d1": "pass",
+    "stack": "pass",
+    "reasons": "pass: 'the stronger team' with the read at 50%, rated +241.5 raw (taken off)",
+    "price_2nd": "warn: no second source lists this game",
     "card": "pass"
    }
   }
  },
- "updated": "2026-11-27T17:42Z",
+ "updated": "2026-11-28T16:00Z",
  "held": []
 }
