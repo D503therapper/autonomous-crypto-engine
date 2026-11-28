@@ -1,5 +1,5 @@
 {
- "updated": "2026-11-28T18:40Z",
+ "updated": "2026-11-28T18:58Z",
  "games": [
   {
    "id": "ncaaf:401858311",
@@ -456,7 +456,7 @@
    "emoji": "\ud83c\udfc0",
    "h1": {
     "team": "Air Force",
-    "p": 0.543,
+    "p": 0.552,
     "tie": 0.043,
     "name": "1st half"
    },
@@ -472,9 +472,9 @@
     "opp": "Brown",
     "market": "ml",
     "line": null,
-    "odds": -148,
-    "p": 0.586,
-    "win_p": 0.586,
+    "odds": -155,
+    "p": 0.597,
+    "win_p": 0.597,
     "reasons": [
      "altitude edge",
      "sharp money moving this way",
@@ -737,7 +737,7 @@
    "emoji": "\ud83c\udfc8",
    "h1": {
     "team": "Virginia Tech",
-    "p": 0.507,
+    "p": 0.495,
     "tie": 0.034,
     "name": "1st half"
    },
@@ -749,16 +749,15 @@
    "why": "coin_flip",
    "board": null,
    "lean": {
-    "team": "Virginia Tech",
-    "opp": "Virginia",
-    "market": "ml",
-    "line": null,
-    "odds": -142,
-    "p": 0.529,
-    "win_p": 0.529,
+    "team": "Virginia",
+    "opp": "Virginia Tech",
+    "market": "spread",
+    "line": 1.5,
+    "odds": -105,
+    "p": 0.515,
+    "win_p": 0.477,
     "reasons": [
-     "sharp money moving this way",
-     "college favorite off a loss - those lose to their price (8 of 9 seasons)"
+     "better QB play lately"
     ]
    }
   },
@@ -783,9 +782,9 @@
     "team": "W Illinois",
     "opp": "Coastal",
     "market": "spread",
-    "line": 10.5,
-    "odds": -103,
-    "p": 0.504,
+    "line": 11.5,
+    "odds": -114,
+    "p": 0.505,
     "win_p": 0.127,
     "reasons": [
      "rolling off a blowout win"
@@ -1035,9 +1034,9 @@
     "team": "Penn State",
     "opp": "Maryland",
     "market": "spread",
-    "line": -9.5,
-    "odds": -108,
-    "p": 0.504,
+    "line": -8.5,
+    "odds": -112,
+    "p": 0.506,
     "win_p": 0.699,
     "reasons": [
      "the stronger team",
@@ -1081,8 +1080,8 @@
    "emoji": "\ud83c\udfc0",
    "h1": {
     "team": "Towson",
-    "p": 0.566,
-    "tie": 0.043,
+    "p": 0.583,
+    "tie": 0.042,
     "name": "1st half"
    },
    "sport": "College Basketball",
@@ -1097,9 +1096,9 @@
     "opp": "Buffalo",
     "market": "ml",
     "line": null,
-    "odds": -175,
-    "p": 0.629,
-    "win_p": 0.629,
+    "odds": -192,
+    "p": 0.651,
+    "win_p": 0.651,
     "reasons": [
      "the stronger team",
      "sharp money moving this way",
@@ -2352,7 +2351,7 @@
     "market": "spread",
     "line": -23.5,
     "odds": -112,
-    "p": 0.567,
+    "p": 0.569,
     "win_p": 0.893,
     "reasons": [
      "the stronger team",
@@ -2854,7 +2853,7 @@
    "emoji": "\ud83c\udfc0",
    "h1": {
     "team": "Rockets",
-    "p": 0.685,
+    "p": 0.689,
     "tie": 0.032,
     "name": "1st half"
    },
@@ -2872,7 +2871,7 @@
     "line": -12.5,
     "odds": -116,
     "p": 0.507,
-    "win_p": 0.786,
+    "win_p": 0.791,
     "reasons": [
      "the stronger team",
      "opponent on a back-to-back"
@@ -3432,6 +3431,67 @@
    }
   },
   {
+   "id": "ncaab:401923263",
+   "league": "ncaab",
+   "emoji": "\ud83c\udfc0",
+   "h1": {
+    "team": "Davidson",
+    "p": 0.523,
+    "tie": 0.043,
+    "name": "1st half"
+   },
+   "sport": "College Basketball",
+   "season": "regular season",
+   "start": "2026-11-29T19:00Z",
+   "away": "Davidson",
+   "home": "FAU",
+   "why": "no_value",
+   "board": null,
+   "lean": {
+    "team": "Davidson",
+    "opp": "FAU",
+    "market": "ml",
+    "line": null,
+    "odds": -146,
+    "p": 0.562,
+    "win_p": 0.562,
+    "reasons": [
+     "rolling off a blowout win",
+     "a small favorite away from home in Nov-Dec - those lose to their price (8 of 8 seasons)"
+    ]
+   }
+  },
+  {
+   "id": "ncaab:401924898",
+   "league": "ncaab",
+   "emoji": "\ud83c\udfc0",
+   "h1": {
+    "team": "Utah State",
+    "p": 0.58,
+    "tie": 0.042,
+    "name": "1st half"
+   },
+   "sport": "College Basketball",
+   "season": "regular season",
+   "start": "2026-11-29T19:00Z",
+   "away": "Utah State",
+   "home": "New Mexico",
+   "why": "tight",
+   "board": null,
+   "lean": {
+    "team": "Utah State",
+    "opp": "New Mexico",
+    "market": "ml",
+    "line": null,
+    "odds": -192,
+    "p": 0.638,
+    "win_p": 0.638,
+    "reasons": [
+     "the stronger team"
+    ]
+   }
+  },
+  {
    "id": "nhl:401892823",
    "league": "nhl",
    "emoji": "\ud83c\udfd2",
@@ -3461,6 +3521,34 @@
      "sharp money moving this way",
      "opponent drama: suspension"
     ]
+   }
+  },
+  {
+   "id": "ncaab:401911255",
+   "league": "ncaab",
+   "emoji": "\ud83c\udfc0",
+   "h1": {
+    "team": "Saint Louis",
+    "p": 0.606,
+    "tie": 0.041,
+    "name": "1st half"
+   },
+   "sport": "College Basketball",
+   "season": "regular season",
+   "start": "2026-11-29T20:30Z",
+   "away": "South Florida",
+   "home": "Saint Louis",
+   "why": "no_value",
+   "board": null,
+   "lean": {
+    "team": "Saint Louis",
+    "opp": "South Florida",
+    "market": "ml",
+    "line": null,
+    "odds": -210,
+    "p": 0.667,
+    "win_p": 0.667,
+    "reasons": []
    }
   },
   {
