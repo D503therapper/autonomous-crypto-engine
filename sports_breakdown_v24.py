@@ -592,10 +592,10 @@ def OWNER_LOCK(price, us, leg):
     one of his phrases per card, each family once a board (SLANG), a plain line only once they're all taken."""
     f = fair_am(leg.get("_read")) if isinstance(leg, dict) else None
     if NO_OUR_NUMBER:                                    # (11/19: never our number against the line makers')
-        out = [f"✅ Bottom line: {price}. Our top play today. Lock it in.",
-               f"✅ Bottom line: {price}. Our top play today. Trust the algorithm.",
-               f"✅ Bottom line: {price}. {us} on top today. Easy money.",
-               f"✅ Bottom line: {price}. The side we trust most today. Tap in.",
+        out = [f"✅ Bottom line: {price}. Lock it in.",            # (11/28: never "our top play" - the ⭐ is the
+               f"✅ Bottom line: {price}. Trust the algorithm.",      #  board's biggest bet, and a 1u Lock beside
+               f"✅ Bottom line: {price}. Easy money.",               #  2u plays read "Our top play today" -
+               f"✅ Bottom line: {price}. Tap in.",                   #  Fresno St -148, the 11/28 preview)
                f"✅ Bottom line: {price}. Strongest favorite on the slate. Free money."]
     elif f:                                              # (10/22: our number next to the book's - a fact, every time)
         out = [f"✅ Bottom line: {price}. We make {us} {f} - the book's at {_am(leg.get('odds'))}. Lock it in.",
@@ -606,8 +606,8 @@ def OWNER_LOCK(price, us, leg):
                f"✅ Bottom line: {price}. Fair on {us} is {f} to us. Tap in."]
     else:
         out = [f"✅ Bottom line: {price}. The engine likes {us} more than the books do. Lock it in.",
-               f"✅ Bottom line: {price}. Our top play today. Trust the algorithm.",
-               f"✅ Bottom line: {price}. {us} on top today. Easy money."]
+               f"✅ Bottom line: {price}. Trust the algorithm.",
+               f"✅ Bottom line: {price}. Easy money."]
     if (leg.get("odds") or 0) > 0:                       # "super value" = a Lock at plus money (sports_owner_lingo)
         out = [f"✅ Bottom line: {price}. A Lock at plus money - super value. Tap in.",
                f"✅ Bottom line: {price}. Plus money on our Lock? Super value."] + out

@@ -1,33 +1,209 @@
 {
- "at": "2026-11-27T21:59Z",
+ "at": "2026-11-28T12:54Z",
  "fixes": [],
- "problems": [
-  "live tennis scores: tennis Carle vs De Reales: no points for 490s",
-  "live tennis points: none of 1 live matches has points + server on the 1-second route"
- ],
+ "problems": [],
  "ok": [
-  "live watcher fresh (72s)",
+  "live watcher fresh (141s)",
   "every finished pick graded",
   "scores route up (200)",
   "question box answers",
-  "card audit: 2 live cards, 20 lines - nothing false, outdated or senseless",
-  "double check: 13 injury / starter / price claims on 4 live cards - 4 confirmed by a second source, 8 single-sourced, 1 waiting on a game-day word \u00b7 single: Senators card (2026-11-27): Pontus Holmberg out - only ESPN says so; Heat card (2026-11-27): Andre Drummond out - only ESPN says so; Heat card (2026-11-27): Jordan Clarkson out - only ESPN says so; Heat card (2026-11-27): OG Anunoby out - only ESPN says so \u00b7 waiting: Heat card (2026-11-27): Giannis Antetokounmpo questionable - no game-day word on him yet - the card says game-time, never out",
-  "card quality: 100/100 on 2 live cards (bad lines the write-up put on them: 0, thin cards: 0, fact lines a card: 7.5, unit cards under the floor: 0)",
-  "slate check: all 95 of today's games named, priced and looked at",
+  "card audit: 3 live cards, 9 lines - nothing false, outdated or senseless",
+  "double check: 0 injury / starter / price claims on 0 live cards - 0 confirmed by a second source, 0 single-sourced, 0 waiting on a game-day word",
+  "card quality: 100/100 on 3 live cards (bad lines the write-up put on them: 0, thin cards: 0, fact lines a card: 0.0, unit cards under the floor: 0)",
   "no failed workflows",
   "alerts: engine key works",
   "tennis live prices: 0 live lines, 0 fresh",
-  "all 10 backup sources answering",
+  "all 1 backup sources answering",
   "every live bet today saved",
   "every upcoming game has its real teams",
-  "studies ran 1h ago",
-  "simulator ran 0h ago",
-  "engine ran 36 min ago",
+  "studies ran 5h ago",
+  "simulator ran 5h ago",
+  "engine ran 28 min ago",
   "pacer running",
-  "tennis slate on time",
-  "main board up"
+  "tennis slate on time"
  ],
  "history": [
+  {
+   "at": "2026-11-28T12:54Z",
+   "fixes": [],
+   "problems": []
+  },
+  {
+   "at": "2026-11-28T12:53Z",
+   "fixes": [],
+   "problems": []
+  },
+  {
+   "at": "2026-11-28T12:51Z",
+   "fixes": [],
+   "problems": []
+  },
+  {
+   "at": "2026-11-28T11:19Z",
+   "fixes": [],
+   "problems": []
+  },
+  {
+   "at": "2026-11-28T11:18Z",
+   "fixes": [],
+   "problems": []
+  },
+  {
+   "at": "2026-11-28T11:13Z",
+   "fixes": [],
+   "problems": []
+  },
+  {
+   "at": "2026-11-28T11:03Z",
+   "fixes": [],
+   "problems": []
+  },
+  {
+   "at": "2026-11-28T10:53Z",
+   "fixes": [],
+   "problems": []
+  },
+  {
+   "at": "2026-11-28T10:47Z",
+   "fixes": [],
+   "problems": []
+  },
+  {
+   "at": "2026-11-28T09:13Z",
+   "fixes": [],
+   "problems": []
+  },
+  {
+   "at": "2026-11-28T09:03Z",
+   "fixes": [],
+   "problems": []
+  },
+  {
+   "at": "2026-11-28T09:02Z",
+   "fixes": [],
+   "problems": []
+  },
+  {
+   "at": "2026-11-28T08:29Z",
+   "fixes": [],
+   "problems": []
+  },
+  {
+   "at": "2026-11-28T06:53Z",
+   "fixes": [],
+   "problems": []
+  },
+  {
+   "at": "2026-11-28T06:42Z",
+   "fixes": [],
+   "problems": []
+  },
+  {
+   "at": "2026-11-28T06:40Z",
+   "fixes": [],
+   "problems": []
+  },
+  {
+   "at": "2026-11-28T05:09Z",
+   "fixes": [],
+   "problems": []
+  },
+  {
+   "at": "2026-11-28T05:08Z",
+   "fixes": [],
+   "problems": []
+  },
+  {
+   "at": "2026-11-28T05:01Z",
+   "fixes": [],
+   "problems": []
+  },
+  {
+   "at": "2026-11-28T04:59Z",
+   "fixes": [],
+   "problems": []
+  },
+  {
+   "at": "2026-11-28T04:57Z",
+   "fixes": [],
+   "problems": []
+  },
+  {
+   "at": "2026-11-28T03:26Z",
+   "fixes": [],
+   "problems": []
+  },
+  {
+   "at": "2026-11-28T03:16Z",
+   "fixes": [],
+   "problems": [
+    "sources down (the backups took over): betrivers:ncaab:1028909990 HTTP 404"
+   ]
+  },
+  {
+   "at": "2026-11-28T03:06Z",
+   "fixes": [],
+   "problems": [
+    "sources down (the backups took over): betrivers:ncaab:1028909990 HTTP 404"
+   ]
+  },
+  {
+   "at": "2026-11-28T02:56Z",
+   "fixes": [
+    "live board 10 min stale with games on - sports-live.yml already running"
+   ],
+   "problems": []
+  },
+  {
+   "at": "2026-11-28T02:51Z",
+   "fixes": [],
+   "problems": []
+  },
+  {
+   "at": "2026-11-28T01:20Z",
+   "fixes": [
+    "live board 8 min stale with games on - sports-live.yml already running"
+   ],
+   "problems": []
+  },
+  {
+   "at": "2026-11-28T01:14Z",
+   "fixes": [],
+   "problems": []
+  },
+  {
+   "at": "2026-11-28T01:03Z",
+   "fixes": [],
+   "problems": []
+  },
+  {
+   "at": "2026-11-28T01:02Z",
+   "fixes": [],
+   "problems": []
+  },
+  {
+   "at": "2026-11-28T00:55Z",
+   "fixes": [],
+   "problems": []
+  },
+  {
+   "at": "2026-11-28T00:45Z",
+   "fixes": [],
+   "problems": []
+  },
+  {
+   "at": "2026-11-28T00:35Z",
+   "fixes": [],
+   "problems": []
+  },
+  {
+   "at": "2026-11-27T23:00Z",
+   "fixes": [],
+   "problems": [
+    "live tennis scores: tennis Riera vs Linana: no points for 167s",
+    "live tennis points: none of 1 live matches has points + server on the 1-second route"
+   ]
+  },
   {
    "at": "2026-11-27T21:59Z",
    "fixes": [],
@@ -258,226 +434,6 @@
   },
   {
    "at": "2026-11-27T06:40Z",
-   "fixes": [],
-   "problems": []
-  },
-  {
-   "at": "2026-11-27T06:30Z",
-   "fixes": [],
-   "problems": []
-  },
-  {
-   "at": "2026-11-27T06:19Z",
-   "fixes": [],
-   "problems": []
-  },
-  {
-   "at": "2026-11-27T06:09Z",
-   "fixes": [],
-   "problems": []
-  },
-  {
-   "at": "2026-11-27T06:08Z",
-   "fixes": [],
-   "problems": []
-  },
-  {
-   "at": "2026-11-27T04:36Z",
-   "fixes": [],
-   "problems": []
-  },
-  {
-   "at": "2026-11-27T03:54Z",
-   "fixes": [],
-   "problems": []
-  },
-  {
-   "at": "2026-11-27T03:42Z",
-   "fixes": [],
-   "problems": []
-  },
-  {
-   "at": "2026-11-27T02:11Z",
-   "fixes": [],
-   "problems": []
-  },
-  {
-   "at": "2026-11-27T02:10Z",
-   "fixes": [],
-   "problems": []
-  },
-  {
-   "at": "2026-11-27T02:01Z",
-   "fixes": [],
-   "problems": []
-  },
-  {
-   "at": "2026-11-27T01:53Z",
-   "fixes": [],
-   "problems": []
-  },
-  {
-   "at": "2026-11-27T00:20Z",
-   "fixes": [],
-   "problems": []
-  },
-  {
-   "at": "2026-11-27T00:19Z",
-   "fixes": [],
-   "problems": []
-  },
-  {
-   "at": "2026-11-27T00:15Z",
-   "fixes": [],
-   "problems": []
-  },
-  {
-   "at": "2026-11-26T22:43Z",
-   "fixes": [],
-   "problems": [
-    "live tennis scores: tennis Podoroska vs Carle: no points for 2579s",
-    "live tennis points: none of 1 live matches has points + server on the 1-second route"
-   ]
-  },
-  {
-   "at": "2026-11-26T22:41Z",
-   "fixes": [],
-   "problems": [
-    "live tennis scores: tennis Podoroska vs Carle: no points for 2579s",
-    "live tennis points: none of 1 live matches has points + server on the 1-second route"
-   ]
-  },
-  {
-   "at": "2026-11-26T22:38Z",
-   "fixes": [],
-   "problems": [
-    "live tennis scores: tennis Podoroska vs Carle: no points for 2226s",
-    "live tennis points: none of 1 live matches has points + server on the 1-second route"
-   ]
-  },
-  {
-   "at": "2026-11-26T21:57Z",
-   "fixes": [],
-   "problems": [
-    "live tennis scores: tennis Podoroska vs Carle: no points for 64s",
-    "live tennis points: none of 1 live matches has points + server on the 1-second route"
-   ]
-  },
-  {
-   "at": "2026-11-26T20:25Z",
-   "fixes": [],
-   "problems": [
-    "live tennis scores: tennis Lepchenko vs Costoulas: no points for 2595s",
-    "live tennis scores: tennis Samson vs Burillo: no points for 669s",
-    "live tennis points: none of 2 live matches has points + server on the 1-second route"
-   ]
-  },
-  {
-   "at": "2026-11-26T20:23Z",
-   "fixes": [],
-   "problems": [
-    "live tennis scores: tennis Lepchenko vs Costoulas: no points for 2595s",
-    "live tennis scores: tennis Samson vs Burillo: no points for 669s",
-    "live tennis points: none of 2 live matches has points + server on the 1-second route"
-   ]
-  },
-  {
-   "at": "2026-11-26T20:22Z",
-   "fixes": [],
-   "problems": [
-    "live tennis scores: tennis Lepchenko vs Costoulas: no points for 2540s",
-    "live tennis scores: tennis Samson vs Burillo: no points for 614s",
-    "live tennis points: none of 2 live matches has points + server on the 1-second route"
-   ]
-  },
-  {
-   "at": "2026-11-26T18:50Z",
-   "fixes": [
-    "live watch 45873874503 froze (5 min) - cancelled",
-    "live board 5 min stale with games on - sports-live.yml already running"
-   ],
-   "problems": [
-    "live tennis scores: tennis Brancaccio vs De Reales: no points for 1824s",
-    "live tennis scores: tennis Lepchenko vs Costoulas: no points for 1824s",
-    "live tennis points: none of 2 live matches has points + server on the 1-second route",
-    "simulator last ran 10h ago - restarted"
-   ]
-  },
-  {
-   "at": "2026-11-26T18:48Z",
-   "fixes": [],
-   "problems": [
-    "live tennis scores: tennis Brancaccio vs De Reales: no points for 1889s",
-    "live tennis scores: tennis Lepchenko vs Costoulas: no points for 1889s",
-    "live tennis points: none of 2 live matches has points + server on the 1-second route",
-    "simulator last ran 10h ago - restarted"
-   ]
-  },
-  {
-   "at": "2026-11-26T18:46Z",
-   "fixes": [
-    "simulator overdue (10h) - started sports_sims.yml"
-   ],
-   "problems": [
-    "live tennis scores: tennis Brancaccio vs De Reales: no points for 1889s",
-    "live tennis scores: tennis Lepchenko vs Costoulas: no points for 1889s",
-    "live tennis points: none of 2 live matches has points + server on the 1-second route",
-    "simulator last ran 10h ago - restarted"
-   ]
-  },
-  {
-   "at": "2026-11-26T17:14Z",
-   "fixes": [],
-   "problems": [
-    "studies last ran 9h ago - restarted"
-   ]
-  },
-  {
-   "at": "2026-11-26T17:13Z",
-   "fixes": [
-    "studies overdue (9h) - started sports_studies.yml"
-   ],
-   "problems": [
-    "studies last ran 9h ago - restarted"
-   ]
-  },
-  {
-   "at": "2026-11-26T16:28Z",
-   "fixes": [],
-   "problems": []
-  },
-  {
-   "at": "2026-11-26T14:57Z",
-   "fixes": [],
-   "problems": []
-  },
-  {
-   "at": "2026-11-26T14:55Z",
-   "fixes": [],
-   "problems": []
-  },
-  {
-   "at": "2026-11-26T14:50Z",
-   "fixes": [],
-   "problems": []
-  },
-  {
-   "at": "2026-11-26T14:46Z",
-   "fixes": [],
-   "problems": []
-  },
-  {
-   "at": "2026-11-26T13:14Z",
-   "fixes": [],
-   "problems": []
-  },
-  {
-   "at": "2026-11-26T11:56Z",
-   "fixes": [],
-   "problems": []
-  },
-  {
-   "at": "2026-11-26T11:45Z",
    "fixes": [],
    "problems": []
   }
