@@ -109,10 +109,17 @@ def card_facts(leg, games):
     return out
 
 
-def audit_day(picks, games, day):
-    """-> {"flags": [...], "clv": [...], "checked": n} for the graded picks of `day` (YYYY-MM-DD)."""
+def audit_day(picks, games, day, hist=None):
+    """-> {"flags": [...], "clv": [...], "checked": n} for the graded picks of `day` (YYYY-MM-DD).
+    hist = the line history (sports_clv._hist()); None = read it from the files."""
     import sports
     flags, clv, n = [], [], 0
+    if hist is None:                                         # 📈 11/28: ONE close for the audit and the close record
+        try:
+            import sports_clv
+            hist = sports_clv._hist()
+        except Exception:                                    # noqa: BLE001 - a report, never blocks a run
+            hist = {}
     for pk in picks:
         if pk.get("date") != day or pk.get("status") not in ("won", "lost", "push") or not pk.get("legs"):
             continue
@@ -152,7 +159,7 @@ def audit_day(picks, games, day):
                     if real and _nm(real) in {_nm(x) for x in said_out}:
                         flags.append(f"{label}: {real} started for the {g.get(f'{side}_name')} - we had him out")
             flags += [f"{label}: {x}" for x in card_facts(leg, games)]
-            close = sm._int(g.get(f"ml_{leg.get('side')}")) if leg.get("market") == "ml" else None
+            close = ml_close(leg, g, hist) if leg.get("market") == "ml" else None
             if close is not None and leg.get("odds"):
                 a, b = sd.decimal(leg["odds"]), sd.decimal(close)
                 line = (f"{leg.get('team')} {sports.fmt_american(leg['odds'])} posted, closed {sports.fmt_american(close)}"
@@ -160,25 +167,50 @@ def audit_day(picks, games, day):
                 if line not in clv:
                     clv.append(line)
             if leg.get("market") == "spread" and leg.get("line") is not None and leg.get("odds"):
-                line = spread_clv_line(leg, g)               # 📏 11/26: a spread pick gets its close line too
+                line = spread_clv_line(leg, g, hist)         # 📏 11/26: a spread pick gets its close line too
                 if line and line not in clv:
                     clv.append(line)
     return {"flags": flags, "clv": clv, "checked": n}
 
 
-def spread_clv_line(leg, g):
+def ml_close(leg, g, hist):
+    """📈 11/28 daily look-back (Heat +130, 11/27: the audit said "closed +125 - beat the close" off the game file's
+    stored price - saved 23:29Z - while the close record said +131, the line history's last look before the tip at
+    23:41Z: two files, two answers on the same pick). The audit's moneyline close is the close record's own
+    (sports_clv.close_for: the line history's last pre-game look, else the game's stored price only when it was saved
+    before the start) - a price saved after the start is an in-game line and is no close: no line, never a guess.
+    A game file with no save stamp at all (an old file) keeps its stored price, as the audit always read it."""
+    try:
+        import sports_clv
+        c = sports_clv.close_for(leg, g, hist or {})
+    except Exception:                                        # noqa: BLE001
+        c = None
+    if c is None and g and not g.get("odds_time"):
+        return sm._int(g.get(f"ml_{leg.get('side')}"))
+    return c
+
+
+def spread_clv_line(leg, g, hist=None):
     """📏 11/26 daily look-back (Providence +2.5 / Texas St -26.5, the ½u spread stack plays - the audit's close lines
     were moneylines only, so the board's most common play never had one): 'Texas St -26.5 (-108) posted, closed -27.5
     (-112) - beat the close by 1 point'. The number first, the juice only when the number is the same. None when the
     game holds no closing spread."""
     import sports
     side = leg.get("side")
+    got = None
+    if hist:                                                 # (11/28: the line history's last pre-game look first -
+        try:                                                 #  the close record's own close, sports_clv.spread_close)
+            import sports_clv
+            if hist.get(leg.get("game_id")):
+                got = sports_clv.spread_close(leg, g, hist)
+        except Exception:                                    # noqa: BLE001
+            got = None
     try:
         mine = float(leg["line"])
-        close = float(g.get("spread_home")) if side == "home" else -float(g.get("spread_home"))
+        close = got[0] if got else float(g.get("spread_home")) if side == "home" else -float(g.get("spread_home"))
     except (TypeError, ValueError, KeyError):
         return None
-    co = sm._int(g.get(f"spread_{side}_odds"))
+    co = got[1] if got else sm._int(g.get(f"spread_{side}_odds"))
     f = lambda x: "pick'em" if x == 0 else f"{x:+g}"         # noqa: E731
     head = (f"{leg.get('team')} {f(mine)} ({sports.fmt_american(leg['odds'])}) posted, closed {f(close)}"
             + (f" ({sports.fmt_american(co)})" if co is not None else ""))
@@ -200,8 +232,13 @@ def run(picks, games, days):
             st = json.load(f)
     except (OSError, ValueError):
         st = {}
+    try:                                                     # (11/28: the line history read once for every day)
+        import sports_clv
+        hist = sports_clv._hist()
+    except Exception:                                        # noqa: BLE001
+        hist = {}
     for d in days:
-        r = audit_day(picks, games, d)
+        r = audit_day(picks, games, d, hist)
         if r["checked"]:
             r["at"] = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%MZ")
             if (st.get(d) or {}).get("card_check"):          # (11/13: the card check's catches for the day stay)

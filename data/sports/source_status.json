@@ -2,37 +2,37 @@
  "rule": "plain requests only - no browser User-Agent, no Referer / Origin (the owner's no-disguise rule, 11/2)",
  "sources": {
   "actionnetwork_h1": {
-   "at": "2026-11-28T13:39Z",
-   "how": "plain request",
-   "n": 62,
-   "ok": true
+   "at": "2026-11-28T18:40Z",
+   "how": "plain request - games listed but NO pre-tip 1st-half line",
+   "n": 0,
+   "ok": false
   },
   "actionnetwork_odds": {
-   "at": "2026-11-28T13:37Z",
+   "at": "2026-11-28T18:37Z",
    "how": "plain request (v2 scoreboard)",
-   "n": 1178,
+   "n": 1183,
    "ok": true
   },
   "actionnetwork_pregame": {
-   "at": "2026-11-28T00:56Z",
+   "at": "2026-11-28T16:01Z",
    "how": "plain request (v2 scoreboard, the consensus line) - the second look at a posted price",
-   "n": 75,
+   "n": 62,
    "ok": true
   },
   "actionnetwork_splits": {
-   "at": "2026-11-28T13:38Z",
+   "at": "2026-11-28T18:38Z",
    "how": "plain request",
    "n": 0,
    "ok": true
   },
   "betrivers": {
-   "at": "2026-11-28T13:39Z",
+   "at": "2026-11-28T18:40Z",
    "how": "plain request",
-   "n": 5,
+   "n": 9,
    "ok": true
   },
   "betrivers:pre:ncaaf": {
-   "at": "2026-11-28T13:38Z",
+   "at": "2026-11-28T18:38Z",
    "err": null,
    "n": 0,
    "ok": true
@@ -44,27 +44,45 @@
    "ok": true
   },
   "betrivers:pre:ncaaf:1027397755": {
-   "at": "2026-11-28T13:38Z",
+   "at": "2026-11-28T17:07Z",
    "err": null,
    "n": 1,
    "ok": true
   },
   "betrivers:pre:ncaaf:1027397756": {
-   "at": "2026-11-28T13:38Z",
+   "at": "2026-11-28T18:38Z",
    "err": null,
    "n": 1,
    "ok": true
   },
   "betrivers:pre:ncaaf:1027397757": {
-   "at": "2026-11-28T13:38Z",
+   "at": "2026-11-28T18:38Z",
+   "err": null,
+   "n": 1,
+   "ok": true
+  },
+  "betrivers:pre:ncaaf:1027397758": {
+   "at": "2026-11-28T18:38Z",
+   "err": null,
+   "n": 1,
+   "ok": true
+  },
+  "betrivers:pre:ncaaf:1027397759": {
+   "at": "2026-11-28T18:38Z",
    "err": null,
    "n": 1,
    "ok": true
   },
   "betrivers:pre:ncaaf:1027397760": {
-   "at": "2026-11-28T13:38Z",
+   "at": "2026-11-28T17:07Z",
    "err": null,
    "n": 1,
+   "ok": true
+  },
+  "betrivers:pre:ncaaf:1027397761": {
+   "at": "2026-11-28T18:38Z",
+   "err": null,
+   "n": 0,
    "ok": true
   },
   "betrivers:pre:ncaaf:1027397762": {
@@ -74,67 +92,67 @@
    "ok": true
   },
   "betrivers:pre:ncaaf:1027397765": {
-   "at": "2026-11-22T19:05Z",
+   "at": "2026-11-28T18:38Z",
    "err": null,
    "n": 1,
    "ok": true
   },
   "betrivers:pre:ncaaf:1027397766": {
-   "at": "2026-11-22T12:39Z",
+   "at": "2026-11-28T18:38Z",
    "err": null,
    "n": 1,
    "ok": true
   },
   "betrivers:pre:ncaaf:1027397767": {
-   "at": "2026-11-22T19:05Z",
+   "at": "2026-11-28T18:38Z",
    "err": null,
    "n": 1,
    "ok": true
   },
   "betrivers:pre:ncaaf:1027397769": {
-   "at": "2026-11-22T19:05Z",
+   "at": "2026-11-28T18:38Z",
    "err": null,
    "n": 1,
    "ok": true
   },
   "betrivers:pre:ncaaf:1027397771": {
-   "at": "2026-11-28T13:38Z",
+   "at": "2026-11-28T16:51Z",
    "err": null,
    "n": 1,
    "ok": true
   },
   "betrivers:pre:ncaaf:1027397773": {
-   "at": "2026-11-28T13:38Z",
+   "at": "2026-11-28T17:07Z",
    "err": null,
    "n": 1,
    "ok": true
   },
   "betrivers:pre:ncaaf:1027397774": {
-   "at": "2026-11-28T13:38Z",
+   "at": "2026-11-28T18:38Z",
    "err": null,
    "n": 1,
    "ok": true
   },
   "betrivers:pre:ncaaf:1027397776": {
-   "at": "2026-11-28T13:38Z",
+   "at": "2026-11-28T18:38Z",
    "err": null,
    "n": 1,
    "ok": true
   },
   "betrivers:pre:ncaaf:1027397777": {
-   "at": "2026-11-28T13:38Z",
+   "at": "2026-11-28T16:51Z",
    "err": null,
    "n": 1,
    "ok": true
   },
   "betrivers:pre:ncaaf:1027397779": {
-   "at": "2026-11-28T13:38Z",
+   "at": "2026-11-28T18:38Z",
    "err": null,
    "n": 1,
    "ok": true
   },
   "betrivers:pre:ncaaf:1027397814": {
-   "at": "2026-11-28T13:38Z",
+   "at": "2026-11-28T16:51Z",
    "err": null,
    "n": 1,
    "ok": true
@@ -152,7 +170,7 @@
    "ok": true
   },
   "betrivers:pre:ncaaf:1027397817": {
-   "at": "2026-11-28T13:38Z",
+   "at": "2026-11-28T17:07Z",
    "err": null,
    "n": 1,
    "ok": true
@@ -170,7 +188,7 @@
    "ok": true
   },
   "betrivers:pre:ncaaf:1027397820": {
-   "at": "2026-11-28T13:38Z",
+   "at": "2026-11-28T17:07Z",
    "err": null,
    "n": 1,
    "ok": true
@@ -188,25 +206,31 @@
    "ok": true
   },
   "betrivers:pre:ncaaf:1027397823": {
-   "at": "2026-11-28T13:38Z",
+   "at": "2026-11-28T17:07Z",
+   "err": null,
+   "n": 1,
+   "ok": true
+  },
+  "betrivers:pre:ncaaf:1027397824": {
+   "at": "2026-11-28T18:38Z",
    "err": null,
    "n": 1,
    "ok": true
   },
   "betrivers:pre:ncaaf:1027397825": {
-   "at": "2026-11-22T14:33Z",
+   "at": "2026-11-28T18:38Z",
    "err": null,
    "n": 1,
    "ok": true
   },
   "betrivers:pre:ncaaf:1027397826": {
-   "at": "2026-11-28T13:38Z",
+   "at": "2026-11-28T17:07Z",
    "err": null,
    "n": 1,
    "ok": true
   },
   "betrivers:pre:ncaaf:1027397827": {
-   "at": "2026-11-28T13:38Z",
+   "at": "2026-11-28T17:07Z",
    "err": null,
    "n": 1,
    "ok": true
@@ -217,14 +241,20 @@
    "n": 1,
    "ok": true
   },
+  "betrivers:pre:ncaaf:1027397829": {
+   "at": "2026-11-28T18:38Z",
+   "err": null,
+   "n": 1,
+   "ok": true
+  },
   "betrivers:pre:ncaaf:1027397830": {
-   "at": "2026-11-28T13:38Z",
+   "at": "2026-11-28T18:38Z",
    "err": null,
    "n": 1,
    "ok": true
   },
   "betrivers:pre:ncaaf:1027397831": {
-   "at": "2026-11-28T13:38Z",
+   "at": "2026-11-28T18:38Z",
    "err": null,
    "n": 1,
    "ok": true
@@ -242,7 +272,19 @@
    "ok": true
   },
   "betrivers:pre:ncaaf:1027397835": {
-   "at": "2026-11-28T13:38Z",
+   "at": "2026-11-28T16:51Z",
+   "err": null,
+   "n": 1,
+   "ok": true
+  },
+  "betrivers:pre:ncaaf:1027397836": {
+   "at": "2026-11-28T18:38Z",
+   "err": null,
+   "n": 1,
+   "ok": true
+  },
+  "betrivers:pre:ncaaf:1027397837": {
+   "at": "2026-11-28T18:38Z",
    "err": null,
    "n": 1,
    "ok": true
@@ -254,7 +296,7 @@
    "ok": true
   },
   "betrivers:pre:ncaaf:1027397841": {
-   "at": "2026-11-22T14:33Z",
+   "at": "2026-11-28T18:38Z",
    "err": null,
    "n": 1,
    "ok": true
@@ -266,7 +308,7 @@
    "ok": true
   },
   "betrivers:pre:ncaaf:1027397845": {
-   "at": "2026-11-28T13:38Z",
+   "at": "2026-11-28T16:51Z",
    "err": null,
    "n": 1,
    "ok": true
@@ -626,7 +668,7 @@
    "ok": true
   },
   "betrivers:pre:ncaaf:1027507802": {
-   "at": "2026-11-28T13:38Z",
+   "at": "2026-11-28T18:38Z",
    "err": null,
    "n": 1,
    "ok": true
@@ -686,7 +728,7 @@
    "ok": true
   },
   "betrivers:pre:ncaaf:1027507812": {
-   "at": "2026-11-28T13:38Z",
+   "at": "2026-11-28T18:38Z",
    "err": null,
    "n": 1,
    "ok": true
@@ -710,7 +752,7 @@
    "ok": true
   },
   "betrivers:pre:ncaaf:1027507830": {
-   "at": "2026-11-28T13:38Z",
+   "at": "2026-11-28T18:38Z",
    "err": null,
    "n": 1,
    "ok": true
@@ -932,7 +974,13 @@
    "ok": true
   },
   "betrivers:pre:ncaaf:1028202627": {
-   "at": "2026-11-28T13:38Z",
+   "at": "2026-11-28T17:07Z",
+   "err": null,
+   "n": 1,
+   "ok": true
+  },
+  "betrivers:pre:ncaaf:1028202628": {
+   "at": "2026-11-28T18:38Z",
    "err": null,
    "n": 1,
    "ok": true
@@ -950,7 +998,7 @@
    "ok": true
   },
   "betrivers:pre:ncaaf:1028202631": {
-   "at": "2026-11-28T13:38Z",
+   "at": "2026-11-28T17:07Z",
    "err": null,
    "n": 1,
    "ok": true
@@ -985,6 +1033,12 @@
    "n": 1,
    "ok": true
   },
+  "betrivers:pre:ncaaf:1029968902": {
+   "at": "2026-11-28T18:38Z",
+   "err": null,
+   "n": 1,
+   "ok": true
+  },
   "betrivers:pre:ncaaf:1029993838": {
    "at": "2026-11-27T23:46Z",
    "err": null,
@@ -992,63 +1046,63 @@
    "ok": true
   },
   "betrivers_nfl": {
-   "at": "2026-11-28T13:39Z",
+   "at": "2026-11-28T18:40Z",
    "how": "plain request",
-   "n": 23,
+   "n": 25,
    "ok": true
   },
   "bovada": {
-   "at": "2026-11-28T13:39Z",
-   "how": "plain request - answered EMPTY (no events: refused or down)",
-   "n": 0,
-   "ok": false
+   "at": "2026-11-28T18:40Z",
+   "how": "plain request",
+   "n": 4,
+   "ok": true
   },
   "bovada_nfl": {
-   "at": "2026-11-28T13:39Z",
+   "at": "2026-11-28T18:40Z",
    "how": "plain request",
    "n": 11,
    "ok": true
   },
   "covers_ncaab": {
-   "at": "2026-11-28T07:22Z",
+   "at": "2026-11-28T18:38Z",
    "how": "plain request",
    "n": 365,
    "ok": true
   },
   "covers_ncaaf": {
-   "at": "2026-11-28T13:38Z",
+   "at": "2026-11-28T18:38Z",
    "how": "plain request",
    "n": 138,
    "ok": true
   },
   "dailyfaceoff": {
-   "at": "2026-11-28T13:38Z",
+   "at": "2026-11-28T18:37Z",
    "how": "plain request",
    "n": 13,
    "ok": true
   },
   "drbob": {
-   "at": "2026-11-28T11:29Z",
+   "at": "2026-11-28T18:38Z",
    "how": "plain request",
    "n": 16,
    "ok": true
   },
   "espn_depth_ncaaf": {
-   "at": "2026-11-28T13:38Z",
+   "at": "2026-11-28T18:37Z",
    "how": "plain request - the team depth charts (who starts at QB); no chart came back (11 empty) - the QB falls back to the box-score rule, never a guess",
    "n": 0,
    "ok": false
   },
   "espn_depth_nfl": {
-   "at": "2026-11-28T13:38Z",
+   "at": "2026-11-28T18:37Z",
    "how": "plain request - the team depth charts (who starts at QB)",
    "n": 24,
    "ok": true
   },
   "espn_gameday_box": {
-   "at": "2026-11-28T04:08Z",
+   "at": "2026-11-28T18:38Z",
    "how": "plain request - the live box score (who is playing)",
-   "n": 20,
+   "n": 49,
    "ok": true
   },
   "espn_gameday_roster": {
@@ -1058,24 +1112,24 @@
    "ok": true
   },
   "nflverse_snaps": {
-   "at": "2026-11-28T05:08Z",
+   "at": "2026-11-28T18:04Z",
    "how": "plain download - the season's snap counts (who starts on the lines / in the secondary)",
    "n": 32,
    "ok": true
   },
   "rotowire_ncaab": {
-   "at": "2026-11-28T07:22Z",
+   "at": "2026-11-28T18:38Z",
    "how": "plain request - under 20 rows, not used (the other college injury sources carry it)",
    "n": 5,
    "ok": false
   },
   "rotowire_ncaaf": {
-   "at": "2026-11-28T13:38Z",
+   "at": "2026-11-28T18:38Z",
    "how": "plain request - under 20 rows, not used (the other college injury sources carry it)",
    "n": 5,
    "ok": false
   }
  },
  "ua": "D503-sports-engine/1.0 (personal picks dashboard)",
- "updated": "2026-11-28T13:39Z"
+ "updated": "2026-11-28T18:40Z"
 }

@@ -2103,10 +2103,23 @@ def no_repeats(lines, why, known, recs=(), us=""):
     keep = {}
     carriers = [wl]
     streaks_said = _streaks(wl)
+    tune_said = set()
     for i in sorted(range(len(lines)), key=lambda j: (pri(lines[j]), j)):
         x = lines[i]
-        if not isinstance(x, str) or x.startswith(NEVER_CUT) or "non-D1" in x:   # (the tune-up note is never lost)
+        if not isinstance(x, str) or x.startswith(NEVER_CUT):
             keep[i] = x
+            continue
+        if "non-D1" in x:                                    # (the tune-up note is never lost - and never said twice:
+            tsc = line_scores(x, known, recs)                #  11/28, the Colgate card carried "an 87-55 win over PSU
+            if not (tsc and tsc & tune_said):                #  Behrend" in two 📅 lines; the first say stands, a
+                keep[i] = x                                  #  two-game line keeps only the half that is news)
+                tune_said |= tsc
+                continue
+            if x.startswith("📅") and " · " in x:
+                fresh = [q.strip(" .") for q in x.partition(": ")[2].split(" · ")
+                         if not (line_scores(q, known, recs) and line_scores(q, known, recs) <= tune_said)]
+                if len(fresh) == 1 and "non-D1" not in fresh[0]:
+                    keep[i] = f"📅 {fresh[0]} last time out."
             continue
         p = _words(x)
         if len(p) > 12 and p in wplain:

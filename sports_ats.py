@@ -15,6 +15,7 @@ import sports_model as sm
 
 PATH = os.path.join(sd.DATA, "ats.json")
 LEAGUES = ("nfl", "ncaaf", "nba", "ncaab")
+PROVEN_HIT = 0.524              # the side the fit points to has to cover this often - on the unseen half AND its own
 
 
 def gap(g, league):
@@ -63,8 +64,17 @@ def study(games, path=PATH):
         test = [(x, y) for _, x, y in rs[half:] if abs(x) >= 1]
         hits = [y if _sig(b * x) > 0.5 else 1 - y for x, y in test]
         hit = sum(hits) / len(hits) if hits else 0.0
+        # 11/28 (the runner first marked the NBA proven at 07:28Z - 1 of 60 runs): the older half's b there was
+        # -0.00002, a coin's sign - eleven more games moved the split and flipped it, so the newer half read 53.7%
+        # where the run before read 46.0% (the same games, the other side). The older half has to SAY something
+        # first: the side its own fit points to must have covered 52.4%+ on ITS OWN games too (NFL 55.5%; the NBA
+        # 49.1%) - a finding the first half never held is the second half's luck (one season: 2025-26 58.4% on 368).
+        mine = [(x, y) for _, x, y in rs[:half] if abs(x) >= 1]
+        own = [y if _sig(b * x) > 0.5 else 1 - y for x, y in mine]
+        own_hit = sum(own) / len(own) if own else 0.0
         out[lg] = {"games": len(rs), "test_games": len(test), "hit": round(hit, 4), "b": round(fit(rs), 5),
-                   "proven": hit >= 0.524 and len(test) >= 100}
+                   "own_hit": round(own_hit, 4),
+                   "proven": hit >= PROVEN_HIT and len(test) >= 100 and own_hit >= PROVEN_HIT}
     with open(path + ".tmp", "w") as f:
         json.dump(out, f, indent=1, sort_keys=True)
     os.replace(path + ".tmp", path)
