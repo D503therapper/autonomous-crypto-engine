@@ -1,13 +1,16 @@
 {
- "at": "2026-11-28T16:23Z",
- "fixes": [],
+ "at": "2026-11-28T16:33Z",
+ "fixes": [
+  "studies overdue (9h) - started sports_studies.yml"
+ ],
  "problems": [
   "card audit: SHORT CARD - Portland St (2026-11-28): a short card: 4 fact lines on a unit play, the floor is 6 - the engine holds no more facts for this side (a new season, a team we don't fully see, or a side with little going for it but the price)",
   "card audit: SHORT CARD - Rider (2026-11-28): a short card: 2 fact lines on a unit play, the floor is 6 - the engine holds no more facts for this side (a new season, a team we don't fully see, or a side with little going for it but the price)",
-  "double check: PRICE NOT CONFIRMED - Stony Brook card (2026-11-28): the price -113 - posted -5.5 (-113), Action Network's consensus line has -6.5 (-102)"
+  "double check: PRICE NOT CONFIRMED - Stony Brook card (2026-11-28): the price -113 - posted -5.5 (-113), Action Network's consensus line has -6.5 (-102)",
+  "studies last ran 9h ago - restarted"
  ],
  "ok": [
-  "live watcher fresh (40s)",
+  "live watcher fresh (13s)",
   "every finished pick graded",
   "scores route up (200)",
   "question box answers",
@@ -20,14 +23,25 @@
   "all 1 backup sources answering",
   "every live bet today saved",
   "every upcoming game has its real teams",
-  "studies ran 9h ago",
   "simulator ran 8h ago",
-  "engine ran 44 min ago",
+  "engine ran 54 min ago",
   "pacer running",
   "tennis slate on time",
   "main board up"
  ],
  "history": [
+  {
+   "at": "2026-11-28T16:33Z",
+   "fixes": [
+    "studies overdue (9h) - started sports_studies.yml"
+   ],
+   "problems": [
+    "card audit: SHORT CARD - Portland St (2026-11-28): a short card: 4 fact lines on a unit play, the floor is 6 - the engine holds no more facts for this side (a new season, a team we don't fully see, or a side with little going for it but the price)",
+    "card audit: SHORT CARD - Rider (2026-11-28): a short card: 2 fact lines on a unit play, the floor is 6 - the engine holds no more facts for this side (a new season, a team we don't fully see, or a side with little going for it but the price)",
+    "double check: PRICE NOT CONFIRMED - Stony Brook card (2026-11-28): the price -113 - posted -5.5 (-113), Action Network's consensus line has -6.5 (-102)",
+    "studies last ran 9h ago - restarted"
+   ]
+  },
   {
    "at": "2026-11-28T16:23Z",
    "fixes": [],
@@ -443,11 +457,6 @@
     "live watch 45970372422 froze (5 min) - cancelled",
     "live board 5 min stale with games on - sports-live.yml already running"
    ],
-   "problems": []
-  },
-  {
-   "at": "2026-11-27T10:07Z",
-   "fixes": [],
    "problems": []
   }
  ]
