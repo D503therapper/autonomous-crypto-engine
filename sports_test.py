@@ -32713,6 +32713,89 @@ def test_daily_1128_the_line_tape_keeps_the_first_half_moneyline():
         assert "h1_ml" not in inspect.getsource(fn)           # a tape, not a read
 
 
+def test_sweep_1128_a_back_to_back_line_never_says_we_rested_when_we_played_the_day_before_too():
+    """11/28 (the owner's full sweep - "make sure flames are good"): the 💎 Flames +154 card said "Second night in a row
+    for the Rangers, a night off for the Flames". The Flames played a 1 PM Eastern game in Newark the day before - 30
+    hours before the puck drop, one hour past the 29-hour clock, so the read calls them rested - but they PLAYED
+    YESTERDAY, and a card that says they had the night off reads false. When our last game was the day before too, a
+    back-to-back line says THEIR half only: at the pools and on every render. Words only - the read never moves."""
+    import sports_card_check as cc
+    import sports_breakdown_v24 as v24
+    games = dict(_cc_games())
+    leg = {"game_id": "nhl:9", "side": "home", "team": "Wild", "opp": "Kings", "league": "nhl", "market": "ml", "odds": 154}
+    games["nhl:8"] = {**games["nhl:5"], "id": "nhl:8", "start": "2026-11-09T03:00Z"}     # the Kings, 23 hours before
+    said = ("😮‍💨 Wild all day: Second night in a row for the Kings, a night off for the Wild.",
+            "😮‍💨 The Kings played last night and the Wild didn't.",
+            "😮‍💨 The Kings are on a back-to-back; the Wild had the night off.",
+            "😮‍💨 The Kings played yesterday, the Wild rested. Give me Wild.",
+            "😴 Second night of a back-to-back for Kings. Wild are rested.",
+            "😴 Kings played last night; Wild had 1 day off.",
+            "⏳ Kings played last night - a 3-2 win over the Ducks - and Wild had 1 day off. Tired legs vs fresh ones.",
+            "⏳ Second night in a row for Kings, fresh off a 3-2 win over the Ducks. Wild sat 1 day and watched.")
+    cc.reset()
+    for x in said:                                           # the Wild 72 hours back: really rested - the line stands
+        assert cc.we_played_too(x, leg, games) == (x, ""), x
+    games["nhl:7"] = {**games["nhl:1"], "id": "nhl:7", "start": "2026-11-08T20:00Z"}     # the Wild, a matinee 30 hours before
+    cc.reset()
+    start = v24._t(games["nhl:9"]["start"])
+    assert (start - v24._t(games["nhl:7"]["start"])).total_seconds() / 3600 > v24.B2B_HOURS     # (not a b2b by the clock)
+    assert v24.we_played_yday(start, [games["nhl:7"]]) and not v24.we_played_yday(start, [games["nhl:4"]])
+    for x in said:
+        new, why = cc.we_played_too(x, leg, games)
+        assert why == cc.Q_US_YDAY and "Kings" in new, (x, new)
+        assert not re.search(r"night off|rested|didn't|day off|watched|fresh ones", new), new
+        assert new.rstrip().endswith(".") and ".." not in new and " ." not in new, new
+    assert cc.we_played_too(said[0], leg, games)[0] == "😮‍💨 Wild all day: Second night in a row for the Kings."
+    assert cc.we_played_too(said[3], leg, games)[0] == "😮‍💨 The Kings played yesterday. Give me Wild."
+    assert cc.check_one(None, leg, said[1], games) == "😮‍💨 The Kings played last night."      # the line under the pick
+    assert cc.check(None, leg, [said[4]], games) == ["😴 Second night of a back-to-back for Kings."]   # the body
+    ok = "⏳ Kings played last night (a 3-2 win over the Ducks)."                    # their half alone: untouched
+    assert cc.we_played_too(ok, leg, games) == (ok, "")
+    # the pools: the reason map says their half only when we played the day before too
+    kw = dict(lg="nhl", us="Wild", them="Kings", the_us="the Wild", the_them="the Kings", pro=True, b2b=True)
+    for w in v24.why_map(**kw, us_yday=True)["opponent on a back-to-back"]:
+        assert "Wild" not in w and "Kings" in w, w
+    assert any("Wild" in w for w in v24.why_map(**kw)["opponent on a back-to-back"])
+    old = v24.US_YDAY
+    try:                                                     # the switch
+        v24.US_YDAY = False
+        cc.reset()
+        assert cc.we_played_too(said[0], leg, games) == (said[0], "")
+    finally:
+        v24.US_YDAY = old
+        cc.reset()
+
+
+def test_sweep_1128_a_likely_goalie_is_never_said_as_the_goalie_on_the_update_line():
+    """11/28 (the full sweep): the 💎 Flames card said "🔄 Update: Joonas Korpisalo is the Rangers goalie now, not Dylan
+    Garand." while the goalie page had him LIKELY off a beat writer's "expected to start". A goalie is said as tonight's
+    starter only once CONFIRMED - a likely / expected man is "expected in net ... (not confirmed yet)"."""
+    import sports_goalies
+    g = {"id": "nhl:1", "league": "nhl", "status": "pre", "home": "8", "away": "27", "home_name": "Rangers",
+         "away_name": "Flames", "start": "2099-11-29T00:00Z"}
+    keep = (sports.sp.CACHE.get("nhl"), sports.sp.starter_for, sports_goalies.starter, sports_goalies.confirmed)
+    out = {}
+    try:
+        sports.sp.CACHE["nhl"] = [{"gid": "b", "start": "2099-11-27T22:30Z", "team": "8", "player": "Dylan Garand", "role": "G"}]
+        sports.sp.starter_for = lambda r, g_, s_: {"away": "Dustin Wolf", "home": "Joonas Korpisalo"}[s_]
+        sports_goalies.confirmed = lambda gid, side, now=None: None
+        for status in ("likely", "expected", "confirmed", None):
+            hl = {"game_id": "nhl:1", "league": "nhl", "team": "Flames", "opp": "Rangers", "side": "away",
+                  "breakdown": ["🥅 Dylan Garand played last night for Rangers; Joonas Korpisalo (projected, not confirmed) is the next man up."]}
+            sports_goalies.starter = (lambda gid, side, now=None, st=status:
+                                      {"name": "Joonas Korpisalo", "status": st} if side == "home" and st else None)
+            sports.fresh_card_facts({"nhl:1": g}, [hl], {"nhl": None})
+            out[status] = hl.get("fresh")
+    finally:
+        sports.sp.CACHE["nhl"], sports.sp.starter_for, sports_goalies.starter, sports_goalies.confirmed = keep
+        if keep[0] is None:
+            sports.sp.CACHE.pop("nhl", None)
+    exp = ["🔄 Update: Joonas Korpisalo is expected in net for the Rangers now, not Dylan Garand (not confirmed yet)."]
+    assert out["likely"] == exp and out["expected"] == exp, out
+    assert out["confirmed"] == ["🔄 Update: Joonas Korpisalo is the Rangers goalie now, not Dylan Garand."], out
+    assert out[None] == ["🔄 Update: Joonas Korpisalo is projected in net for the Rangers now, not Dylan Garand (not confirmed yet)."], out
+
+
 if __name__ == "__main__":
     os.environ.pop("ODDS_API_KEY", None)                 # (11/2: tests never spend the owner's Odds API credits)
     import sports_http as _sh

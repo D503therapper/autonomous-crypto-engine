@@ -11083,11 +11083,16 @@ def fresh_card_facts(games, legs, injuries):
                             stale.append(nm)
                         try:                                 # (11/13: a goalie nobody has confirmed yet - the page's
                             import sports_goalies            #  guess or our projection - is never said as fact)
-                            sure = sports_goalies.starter(g.get("id"), side_) is not None
+                            st_ = sports_goalies.starter(g.get("id"), side_)
+                            #   (11/28 sweep - the 💎 Flames card: "Joonas Korpisalo is the Rangers goalie now" off a
+                            #    beat writer's "expected to start" - the page's LIKELY / EXPECTED is not CONFIRMED;
+                            #    only a confirmed man is said as fact, a likely one as "expected ... (not confirmed yet)")
+                            sure = bool(st_) and st_.get("status") == "confirmed"
+                            word_ = "expected" if st_ else "projected"
                         except Exception:                    # noqa: BLE001
-                            sure = False
+                            sure, word_ = False, "projected"
                         msg = (f"🔄 Update: {now_[side_]} is the {g[side_ + '_name']} goalie now, not {nm}."
-                               if sure else f"🔄 Update: {now_[side_]} is projected in net for the "
+                               if sure else f"🔄 Update: {now_[side_]} is {word_} in net for the "
                                f"{g[side_ + '_name']} now, not {nm} (not confirmed yet).")
                         # (11/13: the morning "Adin Hill is projected ... (not confirmed yet)" stayed after the page
                         #  confirmed him - the update line is rebuilt every check, never left stale itself)

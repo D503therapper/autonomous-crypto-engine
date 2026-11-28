@@ -75,6 +75,23 @@ REST_B2B_ONLY = ("nba", "ncaab", "nhl", "mlb")   # (11/15, the owner's crew - Vi
 #   lines (the bye is a studied spot; a short week is a real gap).
 
 
+US_YDAY = True         # 😮‍💨 11/28 (the full sweep - the 💎 Flames +154 card: "Second night in a row for the Rangers, a night off
+#   for the Flames" - the Flames played a 1 PM Eastern game in Newark the day before, 30 hours before this puck drop: one
+#   hour past the 29-hour clock, so the engine's read calls them rested, but "a night off" / "rested" / "didn't play" /
+#   "had 1 day off" reads FALSE to anybody who watched them play yesterday). When OUR team's last game was the day before
+#   too (the Pacific calendar, _days <= 1), a back-to-back line says THEIR half only - never that we rested. Words only:
+#   the read, the weights and the pick are untouched. False = the old words.
+
+
+def we_played_yday(start, ours):
+    """Did OUR team play the day before this game too (its last game one Pacific calendar day back or less)? Then no
+    card line may say we rested / had the night off - only that THEY played last night."""
+    try:
+        return bool(US_YDAY and ours and _days(start, _t(ours[-1]["start"])) <= 1)
+    except Exception:                                     # noqa: BLE001
+        return False
+
+
 def b2b_only(lg):
     """Rest talk only on a back-to-back in this league (REST_B2B_ONLY)."""
     return lg in REST_B2B_ONLY
@@ -1388,7 +1405,11 @@ def breakdown(leg, games, elo, injuries, used=None):
         h_us, h_them = [(start - _t(x[-1]["start"])).total_seconds() / 3600 for x in (ours, theirs)]
         if h_them <= B2B_HOURS < h_us:                       # (10/15 truth audit: "Short rest for the Bruins" with two
             #   nights off - a 47-hour gap truncated to 1 "day"; a back-to-back is the next night, by the clock)
-            out.append(v.say("b2b", [f"😴 {them} played last night; {us} had {d_us} day{'s' if d_us != 1 else ''} off.",
+            out.append(v.say("b2b", [f"😴 {them} played last night.",          # (11/28: we played yesterday too -
+                                      f"😴 Second night of a back-to-back for {them}.",   # their half only, US_YDAY)
+                                      f"😴 {them} on a back-to-back."]
+                             if we_played_yday(start, ours) else
+                             [f"😴 {them} played last night; {us} had {d_us} day{'s' if d_us != 1 else ''} off.",
                                       f"😴 Second night of a back-to-back for {them}. {us} are rested.",
                                       f"😴 {them} on a back-to-back, {us} on {d_us} day{'s' if d_us != 1 else ''} of rest."]))
         elif d_us - d_them >= 2 and d_us <= 10 and not b2b_only(lg):   # (a season-opener gap isn't "rest"; 11/15:
@@ -1491,7 +1512,8 @@ def breakdown(leg, games, elo, injuries, used=None):
         rec_t if (lambda a, b: a[0] * (b[0] + b[1]) <= b[0] * (a[0] + a[1]))(                    #  never sells our record
             [int(x) for x in rec_u.split("-")[:2]], [int(x) for x in rec_t.split("-")[:2]]) else None)   # over buy-game L's)
     whyf = why_map(lg, us, them, the_us, the_them, pro, rec_u=rec_u, rec_t=_rt_w, n_hot=n_hot, their_hot=their_hot,
-                   n_cold=n_cold, key_them=_kt, key_us=_ku, b2b=_b2b, gap_d=_gap_d if 2 <= _gap_d <= 10 else 0,
+                   n_cold=n_cold, key_them=_kt, key_us=_ku, b2b=_b2b, us_yday=we_played_yday(start, ours),
+                   gap_d=_gap_d if 2 <= _gap_d <= 10 else 0,
                    last_vs=[x for x in last_vs if (start - _t(x["start"])).days <= REVENGE_DAYS],   # (never a 2023 game)
                    tid=tid, oid=oid, s_ours=s_ours, s_theirs=s_theirs, nba_f=nba_f, form=FORM,
                    sp_us=g.get("sp_" + side) if lg == "mlb" else None, g=g, bench=_bench,
@@ -3443,7 +3465,11 @@ def more_facts(leg, v, g, us, them, the_us, the_them, pro, tid, oid, start, s_ou
         rested = any(str(x)[:1] in "🛌😴" for x in out) or "days off" in body or "days of rest" in body or "more days" in body
         if h_them <= B2B_HOURS < h_us and not rested:
             b = _said(theirs[-1], oid, pro)
-            add.append(v.say("f_b2b", [f"⏳ {them} played last night - a {b} - and {us} had {D(d_us)} off. Tired legs vs fresh ones.",
+            add.append(v.say("f_b2b", [f"⏳ {them} played last night - a {b}.",       # (11/28: we played yesterday too -
+                                       f"⏳ Second night in a row for {them}, fresh off a {b}.",   # their half only)
+                                       f"⏳ {them} played yesterday, a {b}, and now they gotta do it again."]
+                             if we_played_yday(start, ours) else
+                             [f"⏳ {them} played last night - a {b} - and {us} had {D(d_us)} off. Tired legs vs fresh ones.",
                                        f"⏳ Second night in a row for {them}, fresh off a {b}. {us} sat {D(d_us)} and watched.",
                                        f"⏳ {them} were on the ice last night ({b}); {us} come in on {D(d_us)} rest. That matters late." if nhl
                                        else f"⏳ {them} played last night ({b}); {us} come in on {D(d_us)} rest. That matters late.",
@@ -4295,7 +4321,7 @@ SITE_BAD = 0.34        # ... or 34% or less (theirs) - 2-2 says nothing
 
 def why_map(lg, us, them, the_us, the_them, pro, rec_u=None, rec_t=None, n_hot=0, their_hot=0, n_cold=0, key_them=(),
             key_us=(), b2b=False, gap_d=0, last_vs=(), tid=None, oid=None, s_ours=(), s_theirs=(), nba_f=None,
-            form=None, sp_us=None, g=None, bench=None, pub=None, site=None, their_site=None):
+            form=None, sp_us=None, g=None, bench=None, pub=None, site=None, their_site=None, us_yday=False):
     """Every "because" the card can say, keyed by the engine's reason name, each one a FACT we hold (10/21, the owner:
     "they're the better team" / "they're banged up" / a bare verdict say nothing). A reason with no
     fact behind it isn't in the map - the weight still counts, the words don't guess. Two extra keys the one-liner can
@@ -4315,7 +4341,10 @@ def why_map(lg, us, them, the_us, the_them, pro, rec_u=None, rec_t=None, n_hot=0
                                                  f"{nm}, {_pos(T)} starting {p}, is out",
                                                  f"no {nm} for {T} - that's their starting {p}",
                                                  f"{_pos(T)} starting {p} {nm} isn't playing"]
-    if b2b:
+    if b2b and us_yday:                                   # (11/28: we played the day before too - their half only)
+        m["opponent on a back-to-back"] = [f"{T} played last night", f"{T} are on the second night of a back-to-back",
+                                           f"second night in a row for {T}", f"{T} are right back at it after playing last night"]
+    elif b2b:
         m["opponent on a back-to-back"] = [f"{T} played last night and {U} didn't",
                                            f"{T} are on a back-to-back; {U} had the night off",
                                            f"second night in a row for {T}, a night off for {U}",
