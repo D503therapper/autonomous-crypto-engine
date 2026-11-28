@@ -1232,6 +1232,40 @@ def played_last_night(line, leg, games):
     return ""
 
 
+Q_US_YDAY = "says we rested - we played the day before too (their half of the back-to-back stays)"
+_WE_RESTED = (r"(?:\s*(?:[;,]|\band\b|-(?: and)?))?\s*(?:a night off for (?:the )?{us}|(?:[Tt]he )?{us} (?:didn't|had the night off|"
+              r"rested|are rested|(?:had|sat|on|come in on) (?:a|an|one|two|\d+) (?:extra )?(?:day|night)s?"
+              r"(?: of rest| off| rest)?(?: and watched)?))\.?(?: Tired legs vs fresh ones\.| That matters late\.)?")
+
+
+def we_played_too(line, leg, games):
+    """😮‍💨 11/28 (the full sweep - the 💎 Flames +154 card: "Second night in a row for the Rangers, a night off for the
+    Flames"; the Flames played a 1 PM Eastern game the day before, 30 hours back - past the 29-hour clock, but nobody who
+    watched it calls that a night off). A back-to-back line that also says OUR team rested / had the night off / didn't
+    play, when our last game was the day before too (sports_breakdown_v24.we_played_yday), keeps THEIR half and loses
+    ours -> (the line, what was caught). The pick and the read never change."""
+    t = str(line or "")
+    if not DERIVED_CHECK or not games or not B2B_ANY.search(t) or '"' in t:
+        return line, ""
+    try:
+        import sports_breakdown_v24 as v
+        f = team_facts(games, leg, "us")
+        if not f or f.get("unseen") or not f.get("season") or not v.US_YDAY:
+            return line, ""
+        g = games.get(leg.get("game_id"))
+        if not v.we_played_yday(v._t(g["start"]), f["season"]):
+            return line, ""
+    except Exception:                                        # noqa: BLE001
+        return line, ""
+    m = re.search(_WE_RESTED.replace("{us}", re.escape(leg.get("team") or "\0")), t)
+    if not m:
+        return line, ""
+    rest = t[m.end():]
+    new = t[:m.start()].rstrip(" ,;-") + ("" if t[:m.start()].rstrip().endswith((".", "!", "?", ":")) else ".") \
+        + ((" " + rest.strip()) if rest.strip() else "")
+    return new, Q_US_YDAY
+
+
 def rest_talk(line, leg, games):
     """'' or why not: REST TALK ONLY ON A BACK-TO-BACK in the every-other-night leagues (11/15, Victor: "Both teams rested
     lol" - sports_breakdown_v24.REST_B2B_ONLY). The breakdown stopped writing it 11/15; this takes it off a card that
@@ -1476,6 +1510,10 @@ def check(pk, leg, lines, games=None, why="", where="render"):
             pw = who_plays(new, leg, games, where) or played_anyway(new, leg, games)
             if pw:
                 new, w = "", "; ".join(y for y in (w, pw) if y)
+        if new and not BOTTOM.match(new):                   # 😮‍💨 11/28: we played yesterday too - their half only
+            new, yw = we_played_too(new, leg, games)
+            if yw:
+                w = "; ".join(y for y in (w, yw) if y)
         if new and not BOTTOM.match(new):                   # (11/17: the derived facts + the sense check)
             dw = sense(new, leg) or derived(new, leg, games) or contra.get(x) or contra.get(new) \
                 or sell_numbers(new, leg, games)             # (🗣️ 11/22: a box-score line's numbers, re-derived)
@@ -1631,6 +1669,10 @@ def check_one(pk, leg, line, games=None, where="render"):
         pw = who_plays(new, leg, games, where) or played_anyway(new, leg, games)
         if pw:
             new, w = "", add(pw)
+    if new:                                                  # 😮‍💨 11/28: we played yesterday too - their half only
+        new, yw = we_played_too(new, leg, games)
+        if yw:
+            w = add(yw)
     if new:                                                  # (11/17: the derived facts + the sense check)
         dw = sense(new, leg) or derived(new, leg, games)
         if dw:

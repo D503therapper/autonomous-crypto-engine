@@ -1,17 +1,17 @@
 {
  "all": {
-  "n": 150,
-  "beat": 51,
+  "n": 151,
+  "beat": 52,
   "same": 63,
   "worse": 36,
-  "avg_pts": 0.38
+  "avg_pts": 0.39
  },
  "unit_plays": {
-  "n": 150,
-  "beat": 51,
+  "n": 151,
+  "beat": 52,
   "same": 63,
   "worse": 36,
-  "avg_pts": 0.38
+  "avg_pts": 0.39
  },
  "by_kind": {
   "dog": {
@@ -22,11 +22,11 @@
    "avg_pts": -0.2
   },
   "lock": {
-   "n": 16,
-   "beat": 9,
+   "n": 17,
+   "beat": 10,
    "same": 4,
    "worse": 3,
-   "avg_pts": 1.11
+   "avg_pts": 1.16
   },
   "play": {
    "n": 97,
@@ -66,11 +66,11 @@
    "avg_pts": 0.61
   },
   "ncaaf": {
-   "n": 43,
-   "beat": 8,
+   "n": 44,
+   "beat": 9,
    "same": 24,
    "worse": 11,
-   "avg_pts": 0.01
+   "avg_pts": 0.06
   },
   "nfl": {
    "n": 14,
@@ -96,11 +96,11 @@
    "avg_pts": 0.74
   },
   "1-2u": {
-   "n": 3,
-   "beat": 3,
+   "n": 4,
+   "beat": 4,
    "same": 0,
    "worse": 0,
-   "avg_pts": 1.83
+   "avg_pts": 1.9
   },
   "2-4u": {
    "n": 2,
@@ -2277,6 +2277,20 @@
    "pts": 0.0,
    "units": 0.5,
    "result": "won"
+  },
+  {
+   "date": "2026-11-28",
+   "kind": "lock",
+   "lean": false,
+   "league": "ncaaf",
+   "team": "Louisville",
+   "market": "ml",
+   "line": null,
+   "odds": -142,
+   "close": -155,
+   "pts": 2.1,
+   "units": 1.0,
+   "result": "lost"
   }
  ]
 }
