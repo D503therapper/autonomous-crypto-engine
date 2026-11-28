@@ -1552,12 +1552,20 @@ def record_lines(games, now=None, path=None):
         if (h in (None, "") or a in (None, "")) and sp == "":
             continue
         cur = [str(h), str(a), str(sp), str(spo[0]), str(spo[1])]
+        h1 = [g.get("h1_ml_home") or "", g.get("h1_ml_away") or ""]   # 📈 11/28 daily S1: the FIRST-HALF moneyline, kept
+        #   from the run it first shows (the study: a college hoops dog the book's first-half price likes more than
+        #   its full-game price says -1.7% on 5,403 against -11.1% on 6,904 - but the price is not in the file when
+        #   the board posts (2 of 46 games at 10 AM), and nothing on file said WHEN it shows or what it was then)
+        if "" not in h1:
+            cur += [str(h1[0]), str(h1[1])]
         if last.get(g["id"]) == cur or (last.get(g["id"]) in ([str(h), str(a)], [str(h), str(a), str(sp)])
                                         and spo == ["", ""] and (sp == "" or len(last[g["id"]]) == 3)):
             continue
         last[g["id"]] = cur
         rows.append({"g": g["id"], "t": stamp, "s": g["start"], "h": h, "a": a, "sp": sp, "spo": spo})   # (10/1: the home
         #   spread too - the engine's read beats the TUESDAY NFL number, so the live play needs that number kept)
+        if "" not in h1:
+            rows[-1]["h1"] = h1
     if rows:
         with open(os.path.join(d, f"{stamp[:7]}.jsonl"), "a") as f:
             for r in rows:

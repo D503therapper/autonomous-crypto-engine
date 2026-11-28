@@ -32595,6 +32595,124 @@ def test_daily_1128_the_lock_card_never_calls_itself_the_top_play():
             low = line.lower()
             assert "top play" not in low and "on top today" not in low and "trust most" not in low, line
 
+def test_daily_1128_the_audit_and_the_close_record_say_one_close():
+    """11/28 daily look-back: Heat +130 (11/27) - the pick audit said "closed +125 - beat the close" off the game
+    file's stored price (saved 23:29Z) while the close record said +131, the line history's last look before the tip
+    (23:41Z): two files, two answers on one pick. Now the audit's close IS the record's (sports_clv.close_for /
+    spread_close): the line history's last pre-game look first, the stored price only when it was saved before the
+    start, and a price saved after the start is no close at all. Report only - never a pick, a price or a size."""
+    import sports_audit as sa
+    import sports_clv
+    G = {"heat": {"league": "nba", "start": "2026-11-28T00:00Z", "status": "final", "home_score": "105", "away_score": "108",
+                  "ml_home": "-149", "ml_away": "125", "odds_time": "2026-11-27T23:29Z", "spread_home": "-3.5",
+                  "spread_home_odds": "-106", "spread_away_odds": "-114"},
+         "pre": {"league": "nhl", "start": "2026-11-27T20:00Z", "status": "final", "home_score": "2", "away_score": "6",
+                 "ml_home": "-142", "ml_away": "120", "odds_time": "2026-11-27T19:40Z"},
+         "ingame": {"league": "nhl", "start": "2026-11-27T20:00Z", "status": "final", "home_score": "2", "away_score": "6",
+                    "ml_home": "400", "ml_away": "-600", "odds_time": "2026-11-27T21:10Z"}}
+    hist = {"heat": [("2026-11-27T23:01Z", -148, 124, -2.5, [-112, -108]), ("2026-11-27T23:41Z", -156, 131, -3.5, [-106, -114])]}
+    leg = lambda gid, team, odds, **k: {**_cand(gid, odds, 0.45, league=G[gid]["league"]), "game_id": gid, "side": "away",   # noqa: E731
+                                        "team": team, "home": False, **k}
+    heat, sens, late = leg("heat", "Heat", 130), leg("pre", "Senators", 120), leg("ingame", "Nobody", 120)
+    assert sa.ml_close(heat, G["heat"], hist) == 131 == sports_clv.close_for(heat, G["heat"], hist)   # the tape, not the file's 125
+    assert sa.ml_close(sens, G["pre"], hist) == 120           # no tape: the stored price, saved before the start
+    assert sa.ml_close(late, G["ingame"], hist) is None       # saved after the start: an in-game line is no close
+    picks = [{"date": "2026-11-27", "kind": "play", "status": "won", "units": 0.5, "legs": [heat]},
+             {"date": "2026-11-27", "kind": "dog", "status": "won", "units": 2.0, "legs": [sens]},
+             {"date": "2026-11-27", "kind": "play", "status": "won", "units": 0.5, "legs": [late]}]
+    day = sa.audit_day(picks, G, "2026-11-27", hist)
+    assert "Heat +130 posted, closed +131 - the close was better" in day["clv"], day["clv"]
+    assert "Senators +120 posted, closed +120 - same as the close" in day["clv"], day["clv"]
+    assert not any(x.startswith("Nobody") for x in day["clv"]), day["clv"]
+    st, _ = sports_clv.build(picks, G, hist)                  # the record's rows say the same closes
+    assert {r["team"]: r["close"] for r in st["picks"]} == {"Heat": 131, "Senators": 120}, st["picks"]
+    sp = {**leg("heat", "Heat", -108), "market": "spread", "line": 2.5}      # a spread: the tape's last number first too
+    assert sa.spread_clv_line(sp, G["heat"], hist) == "Heat +2.5 (-108) posted, closed +3.5 (-114) - the close was 1 point better"
+    assert sa.spread_clv_line(sp, G["heat"]).startswith("Heat +2.5 (-108) posted, closed +3.5 (-114)")   # no tape: the file
+
+
+def test_daily_1128_the_tune_up_is_said_once_on_a_card():
+    """11/28 daily look-back: the Colgate +2.5 card (11/27) carried the same game in two lines - "📅 Last time out,
+    Colgate got an 87-55 win over PSU Behrend (a no-name non-D1 school)." and "📅 Last outing: Colgate got an 87-55 win
+    over PSU Behrend (a non-D1 school) · Hofstra took an 82-66 loss to Murray St." - because any line with the tune-up
+    note skipped the nothing-twice rule. The note is still never lost; the second say goes and a two-game line keeps
+    the half that is news. Words only - the generator's rule and the page's check are the same function."""
+    import sports_breakdown_v24 as v
+    known = {(87, 55), (82, 66), (75, 49)}
+    a = "📅 Last time out, Colgate got an 87-55 win over PSU Behrend (a no-name non-D1 school)."
+    b = "📅 Last outing: Colgate got an 87-55 win over PSU Behrend (a non-D1 school) · Hofstra took an 82-66 loss to Murray St."
+    c = "🧲 D1 teams grab 5 more boards a game than Hofstra. That's extra shots for Colgate."
+    why = "🧤 We on Colgate: 17 turnovers a game for Hofstra against D1 teams, 12 for Colgate. Free possessions."
+    out = v.no_repeats([c, a, b], why, known, [], "Colgate")
+    assert out == [c, a, "📅 Hofstra took an 82-66 loss to Murray St last time out."], out
+    assert v.no_repeats([c, b], why, known, [], "Colgate") == [c, b]            # said once: the whole line stands
+    assert v.no_repeats([b, a], why, known, [], "Colgate") == [b]               # the first say carries it, the repeat goes
+    d = "📅 Last time out, Colgate got a 90-41 win over Averett (a non-D1 school)."   # a score the files don't hold: kept
+    assert v.no_repeats([a, d], why, known, [], "Colgate") == [a, d]
+
+
+def test_daily_1128_spread_vs_moneyline_is_not_proven_on_a_coin_flip_fit():
+    """11/28 - the automated runner's flag: "spread vs moneyline" first marked the NBA proven (1 of 60 runs). The older
+    half's fit there was b = -0.00002 - a coin's sign; eleven more games moved the split, the sign flipped and the
+    newer half read 53.7% where the run before read 46.0%. A league is proven only when the side the older half's
+    fit points to covered 52.4%+ on the older half's OWN games too."""
+    import random
+    import tempfile
+    import sports_ats
+
+    def mk(n, start_year, p_dog):
+        """n games with a gap of +/-2: the side a NEGATIVE b points to covers p_dog of the time."""
+        out = []
+        for i in range(n):
+            x = 2.0 if i % 2 else -2.0
+            dog = (i * 37) % 100 < p_dog * 100                 # (exact shares, spread evenly - no luck in the test)
+            y = (1 if x < 0 else 0) if dog else (0 if x < 0 else 1)
+            out.append((f"{start_year}-01-01T{i:06d}", x, y))
+        return out
+    keep = sports_ats.rows
+    try:
+        data = {"nfl": mk(600, 2019, 0.58) + mk(600, 2023, 0.58),      # both halves say it: proven
+                "nba": mk(600, 2019, 0.50) + mk(600, 2023, 0.58),      # the older half is a coin: never proven
+                "ncaaf": mk(600, 2019, 0.58) + mk(600, 2023, 0.50),    # the newer half is a coin: not proven
+                "ncaab": mk(100, 2019, 0.58)}                          # too few games
+        sports_ats.rows = lambda games, lg: sorted(data[lg])
+        with tempfile.TemporaryDirectory() as d:
+            st = sports_ats.study({}, os.path.join(d, "ats.json"))
+    finally:
+        sports_ats.rows = keep
+    assert st["nfl"]["proven"] is True and st["nfl"]["own_hit"] >= 0.524 and st["nfl"]["hit"] >= 0.524, st["nfl"]
+    assert st["nba"]["proven"] is False and st["nba"]["own_hit"] < 0.524, st["nba"]
+    assert st["ncaaf"]["proven"] is False and "proven" not in st["ncaab"], st
+
+
+def test_daily_1128_the_line_tape_keeps_the_first_half_moneyline():
+    """11/28 daily S1: a college hoops dog the book's FIRST-HALF moneyline likes more than its full-game price says
+    lost 1.7% on 5,403 where the rest lost 11.1% on 6,904 (price- and floor-matched, both halves) - but the first-half
+    price is not in the file when the board posts, and nothing on file said when it shows. The line tape keeps it
+    from the run it first appears ("h1": [home, away]); a game without one writes the row it always wrote. Data only -
+    no read, weight, pick or size touches it."""
+    import inspect
+    d = tempfile.mkdtemp()
+    now = datetime(2026, 11, 29, 16, 0, tzinfo=timezone.utc)
+    g = {"id": "ncaab:1", "league": "ncaab", "status": "pre", "start": "2026-11-29T23:00Z", "ml_home": "-150", "ml_away": "130",
+         "spread_home": "-3.5", "spread_home_odds": "-110", "spread_away_odds": "-110"}
+    assert sd.record_lines({"ncaab:1": g}, now, d) == 1
+    assert sd.record_lines({"ncaab:1": g}, now + timedelta(hours=1), d) == 0          # nothing moved: no row
+    g2 = {**g, "h1_ml_home": "-135", "h1_ml_away": "110"}
+    assert sd.record_lines({"ncaab:1": g2}, now + timedelta(hours=2), d) == 1         # the first-half price showed: a row
+    assert sd.record_lines({"ncaab:1": g2}, now + timedelta(hours=3), d) == 0
+    g3 = {**g2, "h1_ml_away": "115"}
+    assert sd.record_lines({"ncaab:1": g3}, now + timedelta(hours=4), d) == 1         # it moved: a row
+    rows = [json.loads(x) for x in open(os.path.join(d, "2026-11.jsonl"))]
+    assert "h1" not in rows[0] and rows[1]["h1"] == ["-135", "110"] and rows[2]["h1"] == ["-135", "115"], rows
+    assert all(r["h"] == "-150" and r["a"] == "130" and r["sp"] == "-3.5" for r in rows)
+    import sports_clv
+    hist = sports_clv._hist(d)                                # the close record still reads the tape the same way
+    assert len(hist["ncaab:1"]) == 3 and hist["ncaab:1"][-1][1:3] == ("-150", "130")
+    for fn in (sports.ncaab_dog_read, sports.dog_score, sports.rank_p, sports.ncaab_spread_stack):
+        assert "h1_ml" not in inspect.getsource(fn)           # a tape, not a read
+
+
 if __name__ == "__main__":
     os.environ.pop("ODDS_API_KEY", None)                 # (11/2: tests never spend the owner's Odds API credits)
     import sports_http as _sh
