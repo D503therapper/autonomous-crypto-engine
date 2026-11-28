@@ -1,8 +1,8 @@
 {
- "at": "2026-11-28T16:03Z",
- "bad_cards": 2,
+ "at": "2026-11-28T16:53Z",
+ "bad_cards": 3,
  "by_class": {
-  "short": 2
+  "short": 3
  },
  "cards": 10,
  "double_check": {
@@ -11,12 +11,12 @@
   "confirmed": 4,
   "disagree": [],
   "single": [
+   "Flames card (2026-11-28): Martin Pospisil out - only ESPN says so",
    "Louisville card (2026-11-28): M. Quisenberry out - only Covers says so",
    "Louisville card (2026-11-28): A. O'neal out - only Covers says so",
    "Louisville card (2026-11-28): A. Watts out - only Covers says so",
    "Louisville card (2026-11-28): K. Hughes out - only Covers says so",
    "Louisville card (2026-11-28): CJ Baxter out - only the official report says so",
-   "Flames card (2026-11-28): Martin Pospisil out - only ESPN says so",
    "Portland St card (2026-11-28): the price 235 - no second source lists this game",
    "Coastal card (2026-11-28): the price -118 - no second source lists this game"
   ],
@@ -27,6 +27,15 @@
  },
  "lines": 60,
  "problems": [
+  {
+   "class": "short",
+   "date": "2026-11-28",
+   "kind": "dog",
+   "league": "nhl",
+   "line": "",
+   "team": "Flames",
+   "why": "a short card: 5 fact lines on a unit play, the floor is 6 - the engine holds no more facts for this side (a new season, a team we don't fully see, or a side with little going for it but the price)"
+  },
   {
    "class": "short",
    "date": "2026-11-28",
@@ -47,7 +56,7 @@
   }
  ],
  "quality": {
-  "avg_facts": 3.7,
+  "avg_facts": 3.6,
   "cards": 10,
   "cards_that_say_why": 7,
   "matchup_lines": 6,
@@ -55,6 +64,14 @@
   "reason_lines": 13,
   "score": 100,
   "short": [
+   {
+    "date": "2026-11-28",
+    "facts": 5,
+    "floor": 6,
+    "league": "nhl",
+    "team": "Flames",
+    "why": "the engine holds no more facts for this side (a new season, a team we don't fully see, or a side with little going for it but the price)"
+   },
    {
     "date": "2026-11-28",
     "facts": 4,
@@ -74,7 +91,7 @@
   ],
   "shown": {},
   "thin": 0,
-  "under_floor": 2,
+  "under_floor": 3,
   "worst": [],
   "written": {}
  },
