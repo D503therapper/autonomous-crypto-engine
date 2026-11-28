@@ -1,8 +1,6 @@
 {
- "at": "2026-11-28T18:20Z",
- "fixes": [
-  "simulator overdue (10h) - started sports_sims.yml"
- ],
+ "at": "2026-11-28T18:21Z",
+ "fixes": [],
  "problems": [
   "live tennis scores: tennis Riera vs Erjavec: no points for 429s",
   "live tennis points: none of 1 live matches has points + server on the 1-second route",
@@ -13,7 +11,7 @@
   "simulator last ran 10h ago - restarted"
  ],
  "ok": [
-  "live watcher fresh (55s)",
+  "live watcher fresh (118s)",
   "every finished pick graded",
   "scores route up (200)",
   "question box answers",
@@ -27,12 +25,25 @@
   "every live bet today saved",
   "every upcoming game has its real teams",
   "studies ran 2h ago",
-  "engine ran 22 min ago",
+  "engine ran 23 min ago",
   "pacer running",
   "tennis slate on time",
   "main board up"
  ],
  "history": [
+  {
+   "at": "2026-11-28T18:21Z",
+   "fixes": [],
+   "problems": [
+    "live tennis scores: tennis Riera vs Erjavec: no points for 429s",
+    "live tennis points: none of 1 live matches has points + server on the 1-second route",
+    "card audit: SHORT CARD - Flames (2026-11-28): a short card: 5 fact lines on a unit play, the floor is 6 - the engine holds no more facts for this side (a new season, a team we don't fully see, or a side with little going for it but the price)",
+    "card audit: SHORT CARD - Portland St (2026-11-28): a short card: 4 fact lines on a unit play, the floor is 6 - the engine holds no more facts for this side (a new season, a team we don't fully see, or a side with little going for it but the price)",
+    "card audit: SHORT CARD - Rider (2026-11-28): a short card: 2 fact lines on a unit play, the floor is 6 - the engine holds no more facts for this side (a new season, a team we don't fully see, or a side with little going for it but the price)",
+    "double check: PRICE NOT CONFIRMED - Stony Brook card (2026-11-28): the price -113 - posted -5.5 (-113), Action Network's consensus line has -6.5 (-102)",
+    "simulator last ran 10h ago - restarted"
+   ]
+  },
   {
    "at": "2026-11-28T18:20Z",
    "fixes": [
@@ -476,11 +487,6 @@
   },
   {
    "at": "2026-11-27T12:36Z",
-   "fixes": [],
-   "problems": []
-  },
-  {
-   "at": "2026-11-27T12:06Z",
    "fixes": [],
    "problems": []
   }
