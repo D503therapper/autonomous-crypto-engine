@@ -32605,6 +32605,7 @@
      "game:nonconf"
     ],
     "dec": 1.8849557522123894,
+    "decider": {},
     "def_first": false,
     "dog_ctx": {
      "cw5": 0,
@@ -32641,6 +32642,10 @@
     "fbs_game": null,
     "fired_on": null,
     "first_timer": false,
+    "flow": {
+     "a": "28,41",
+     "h": "34,40"
+    },
     "form_state": [
      6.0,
      3,
@@ -32721,7 +32726,7 @@
     "rep_off_wait": {},
     "rep_status": {},
     "rested_vs_b2b": false,
-    "result": null,
+    "result": "lost",
     "revenge": false,
     "road_opener": false,
     "roster_cut": [
@@ -32730,7 +32735,9 @@
     ],
     "roster_new": 0.163,
     "roster_tin": 0.44,
+    "score": "Delaware 69 @ Stony Brook 74",
     "season_games": null,
+    "settled": "2026-11-28T22:58Z",
     "side": "home",
     "sold": [
      "\ud83e\udded|2,10,1",
@@ -32770,17 +32777,19 @@
    }
   ],
   "p_hit": 0.5,
-  "pnl": 0.0,
+  "pnl": -100.0,
   "posted": "2026-11-28T16:00Z",
   "round": 1,
+  "settled": "2026-11-28T22:58Z",
   "stack_play": {
    "line": -5.5,
    "n": 2,
    "stack": 0.05
   },
   "stake": 100.0,
-  "status": "open",
-  "tier": "value"
+  "status": "lost",
+  "tier": "value",
+  "units": 0.5
  },
  {
   "american": -118,
