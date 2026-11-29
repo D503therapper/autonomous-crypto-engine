@@ -31446,6 +31446,7 @@
      "us:road3in6"
     ],
     "dec": 2.54,
+    "decider": {},
     "dog_ctx": {
      "cw5": 0,
      "hits_top": false,
@@ -31479,6 +31480,10 @@
     "fbs_game": null,
     "fired_on": null,
     "first_timer": false,
+    "flow": {
+     "a": "0,0,0",
+     "h": "0,0,1"
+    },
     "form_state": [
      -2.0,
      -1,
@@ -31571,10 +31576,12 @@
     },
     "rep_status": {},
     "rested_vs_b2b": true,
-    "result": null,
+    "result": "lost",
     "revenge": false,
     "road_opener": false,
+    "score": "Flames 0 @ Rangers 1",
     "season_games": null,
+    "settled": "2026-11-29T03:32Z",
     "shelled": false,
     "side": "away",
     "sold": [],
@@ -31601,12 +31608,14 @@
   ],
   "max_play": true,
   "p_hit": 0.4117,
-  "pnl": 0.0,
+  "pnl": -100.0,
   "posted": "2026-11-28T16:00Z",
   "round": 1,
+  "settled": "2026-11-29T03:32Z",
   "stake": 100.0,
-  "status": "open",
-  "tier": "value"
+  "status": "lost",
+  "tier": "value",
+  "units": 2.0
  },
  {
   "american": -142,
