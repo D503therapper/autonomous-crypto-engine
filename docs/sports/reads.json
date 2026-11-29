@@ -1,5 +1,5 @@
 {
- "updated": "2026-11-29T11:33Z",
+ "updated": "2026-11-29T12:36Z",
  "games": [
   {
    "id": "ncaab:401920776",
@@ -86,9 +86,9 @@
     "team": "Dartmouth",
     "opp": "App State",
     "market": "spread",
-    "line": 9.5,
-    "odds": -118,
-    "p": 0.503,
+    "line": 8.5,
+    "odds": -103,
+    "p": 0.502,
     "win_p": 0.159,
     "reasons": []
    }
@@ -99,7 +99,7 @@
    "emoji": "\ud83c\udfc8",
    "h1": {
     "team": "Vikings",
-    "p": 0.631,
+    "p": 0.641,
     "tie": 0.036,
     "name": "1st half"
    },
@@ -108,16 +108,16 @@
    "start": "2026-11-29T18:00Z",
    "away": "Falcons",
    "home": "Vikings",
-   "why": "tight",
+   "why": "coin_flip",
    "board": null,
    "lean": {
     "team": "Vikings",
     "opp": "Falcons",
-    "market": "ml",
-    "line": null,
-    "odds": -289,
-    "p": 0.715,
-    "win_p": 0.715,
+    "market": "spread",
+    "line": -6.5,
+    "odds": -117,
+    "p": 0.502,
+    "win_p": 0.728,
     "reasons": [
      "the stronger team",
      "better QB play lately"
@@ -130,7 +130,7 @@
    "emoji": "\ud83c\udfc8",
    "h1": {
     "team": "Giants",
-    "p": 0.599,
+    "p": 0.604,
     "tie": 0.037,
     "name": "1st half"
    },
@@ -146,9 +146,9 @@
     "opp": "Colts",
     "market": "ml",
     "line": null,
-    "odds": -244,
-    "p": 0.659,
-    "win_p": 0.659,
+    "odds": -255,
+    "p": 0.666,
+    "win_p": 0.666,
     "reasons": [
      "the stronger team"
     ]
@@ -176,9 +176,9 @@
     "opp": "Dolphins",
     "market": "ml",
     "line": null,
-    "odds": -280,
-    "p": 0.694,
-    "win_p": 0.694,
+    "odds": -279,
+    "p": 0.693,
+    "win_p": 0.693,
     "reasons": [
      "sharp money moving this way",
      "better QB play lately",
@@ -223,8 +223,8 @@
    "emoji": "\ud83c\udfc0",
    "h1": {
     "team": "Memphis",
-    "p": 0.675,
-    "tie": 0.038,
+    "p": 0.667,
+    "tie": 0.039,
     "name": "1st half"
    },
    "sport": "College Basketball",
@@ -232,18 +232,19 @@
    "start": "2026-11-29T18:00Z",
    "away": "Memphis",
    "home": "Dayton",
-   "why": "coin_flip",
+   "why": "tight",
    "board": null,
    "lean": {
-    "team": "Dayton",
-    "opp": "Memphis",
-    "market": "spread",
-    "line": 6.5,
-    "odds": -106,
-    "p": 0.5,
-    "win_p": 0.25,
+    "team": "Memphis",
+    "opp": "Dayton",
+    "market": "ml",
+    "line": null,
+    "odds": -290,
+    "p": 0.746,
+    "win_p": 0.746,
     "reasons": [
-     "opponent's body clock is off"
+     "the stronger team",
+     "the turnover matchup is ours by 5.7 a 100 possessions (what each team forces against what it gives away) - the dog on the wrong end of that lost -17% to its price (5 of 5 seasons)"
     ]
    }
   },
@@ -269,9 +270,9 @@
     "opp": "Ravens",
     "market": "spread",
     "line": -6.5,
-    "odds": -114,
+    "odds": -117,
     "p": 0.501,
-    "win_p": 0.724,
+    "win_p": 0.723,
     "reasons": [
      "the stronger team",
      "better rested",
@@ -285,7 +286,7 @@
    "emoji": "\ud83c\udfc8",
    "h1": {
     "team": "Bengals",
-    "p": 0.712,
+    "p": 0.711,
     "tie": 0.032,
     "name": "1st half"
    },
@@ -303,7 +304,7 @@
     "line": -9.5,
     "odds": -110,
     "p": 0.504,
-    "win_p": 0.815,
+    "win_p": 0.814,
     "reasons": [
      "the stronger team",
      "better QB play lately",
@@ -317,7 +318,7 @@
    "emoji": "\ud83c\udfc8",
    "h1": {
     "team": "Jaguars",
-    "p": 0.755,
+    "p": 0.756,
     "tie": 0.03,
     "name": "1st half"
    },
@@ -333,9 +334,9 @@
     "opp": "Titans",
     "market": "spread",
     "line": -13.5,
-    "odds": -108,
+    "odds": -114,
     "p": 0.504,
-    "win_p": 0.862,
+    "win_p": 0.863,
     "reasons": [
      "the stronger team",
      "better QB play lately",
@@ -349,7 +350,7 @@
    "emoji": "\ud83c\udfc0",
    "h1": {
     "team": "UIC",
-    "p": 0.91,
+    "p": 0.917,
     "tie": 0.016,
     "name": "1st half"
    },
@@ -367,10 +368,8 @@
     "line": 22.5,
     "odds": -108,
     "p": 0.516,
-    "win_p": 0.036,
-    "reasons": [
-     "sharp money moving this way"
-    ]
+    "win_p": 0.033,
+    "reasons": []
    }
   },
   {
@@ -484,7 +483,7 @@
     "opp": "Tulsa",
     "market": "spread",
     "line": 13.5,
-    "odds": -112,
+    "odds": -108,
     "p": 0.507,
     "win_p": 0.081,
     "reasons": []
@@ -496,8 +495,8 @@
    "emoji": "\ud83c\udfc0",
    "h1": {
     "team": "Sacred Heart",
-    "p": 0.727,
-    "tie": 0.035,
+    "p": 0.709,
+    "tie": 0.036,
     "name": "1st half"
    },
    "sport": "College Basketball",
@@ -512,9 +511,9 @@
     "opp": "Sacred Heart",
     "market": "spread",
     "line": 7.5,
-    "odds": -109,
+    "odds": -111,
     "p": 0.501,
-    "win_p": 0.195,
+    "win_p": 0.215,
     "reasons": [
      "sharp money moving this way",
      "their top scorer Jaylen Robinson (15.8 a game) missed their last game - the books under-price that (4 of 4 seasons)"
@@ -817,7 +816,7 @@
     "opp": "Oregon St",
     "market": "spread",
     "line": 18.5,
-    "odds": -109,
+    "odds": -115,
     "p": 0.512,
     "win_p": 0.043,
     "reasons": []
@@ -1603,8 +1602,8 @@
    "emoji": "\ud83c\udfc0",
    "h1": {
     "team": "Ohio State",
-    "p": 0.938,
-    "tie": 0.012,
+    "p": 0.929,
+    "tie": 0.014,
     "name": "1st half"
    },
    "sport": "College Basketball",
@@ -1621,7 +1620,7 @@
     "line": 24.5,
     "odds": -111,
     "p": 0.518,
-    "win_p": 0.022,
+    "win_p": 0.026,
     "reasons": []
    }
   },
@@ -1874,7 +1873,7 @@
    "emoji": "\ud83c\udfc8",
    "h1": {
     "team": "Browns",
-    "p": 0.612,
+    "p": 0.597,
     "tie": 0.037,
     "name": "1st half"
    },
@@ -1890,9 +1889,9 @@
     "opp": "Raiders",
     "market": "ml",
     "line": null,
-    "odds": -285,
-    "p": 0.689,
-    "win_p": 0.689,
+    "odds": -256,
+    "p": 0.667,
+    "win_p": 0.667,
     "reasons": [
      "the stronger team",
      "sharp money moving this way",
@@ -1962,6 +1961,153 @@
    }
   },
   {
+   "id": "nhl:401892825",
+   "league": "nhl",
+   "emoji": "\ud83c\udfd2",
+   "h1": {
+    "team": "Senators",
+    "p": 0.37,
+    "tie": 0.299,
+    "name": "1st period"
+   },
+   "sport": "NHL",
+   "season": "regular season",
+   "start": "2026-11-30T18:00Z",
+   "away": "Senators",
+   "home": "Predators",
+   "why": "no_value",
+   "board": null,
+   "lean": {
+    "team": "Predators",
+    "opp": "Senators",
+    "market": "spread",
+    "line": 1.5,
+    "odds": -278,
+    "p": 0.674,
+    "win_p": 0.457,
+    "reasons": []
+   }
+  },
+  {
+   "id": "nhl:401892827",
+   "league": "nhl",
+   "emoji": "\ud83c\udfd2",
+   "h1": {
+    "team": "Penguins",
+    "p": 0.354,
+    "tie": 0.299,
+    "name": "1st period"
+   },
+   "sport": "NHL",
+   "season": "regular season",
+   "start": "2026-12-01T00:00Z",
+   "away": "Blue Jackets",
+   "home": "Penguins",
+   "why": "no_value",
+   "board": null,
+   "lean": {
+    "team": "Blue Jackets",
+    "opp": "Penguins",
+    "market": "spread",
+    "line": 1.5,
+    "odds": -286,
+    "p": 0.71,
+    "win_p": 0.494,
+    "reasons": []
+   }
+  },
+  {
+   "id": "nhl:401892826",
+   "league": "nhl",
+   "emoji": "\ud83c\udfd2",
+   "h1": {
+    "team": "Hurricanes",
+    "p": 0.419,
+    "tie": 0.295,
+    "name": "1st period"
+   },
+   "sport": "NHL",
+   "season": "regular season",
+   "start": "2026-12-01T00:00Z",
+   "away": "Hurricanes",
+   "home": "Rangers",
+   "why": "tight",
+   "board": null,
+   "lean": {
+    "team": "Hurricanes",
+    "opp": "Rangers",
+    "market": "ml",
+    "line": null,
+    "odds": -192,
+    "p": 0.649,
+    "win_p": 0.649,
+    "reasons": [
+     "the stronger team",
+     "sharp money moving this way"
+    ]
+   }
+  },
+  {
+   "id": "nhl:401892829",
+   "league": "nhl",
+   "emoji": "\ud83c\udfd2",
+   "h1": {
+    "team": "Jets",
+    "p": 0.429,
+    "tie": 0.293,
+    "name": "1st period"
+   },
+   "sport": "NHL",
+   "season": "regular season",
+   "start": "2026-12-01T00:30Z",
+   "away": "Blackhawks",
+   "home": "Jets",
+   "why": "no_value",
+   "board": null,
+   "lean": {
+    "team": "Jets",
+    "opp": "Blackhawks",
+    "market": "ml",
+    "line": null,
+    "odds": -222,
+    "p": 0.661,
+    "win_p": 0.661,
+    "reasons": [
+     "the stronger team",
+     "sharp money moving this way",
+     "opponent drama: suspension"
+    ]
+   }
+  },
+  {
+   "id": "nhl:401892828",
+   "league": "nhl",
+   "emoji": "\ud83c\udfd2",
+   "h1": {
+    "team": "Maple Leafs",
+    "p": 0.371,
+    "tie": 0.299,
+    "name": "1st period"
+   },
+   "sport": "NHL",
+   "season": "regular season",
+   "start": "2026-12-01T00:30Z",
+   "away": "Flyers",
+   "home": "Maple Leafs",
+   "why": "no_value",
+   "board": null,
+   "lean": {
+    "team": "Flyers",
+    "opp": "Maple Leafs",
+    "market": "spread",
+    "line": 1.5,
+    "odds": -250,
+    "p": 0.678,
+    "win_p": 0.46,
+    "reasons": []
+   }
+  },
+  {
    "id": "nfl:401873094",
    "league": "nfl",
    "emoji": "\ud83c\udfc8",
@@ -1990,6 +2136,34 @@
      "the stronger team",
      "sharp money moving this way"
     ]
+   }
+  },
+  {
+   "id": "nhl:401892830",
+   "league": "nhl",
+   "emoji": "\ud83c\udfd2",
+   "h1": {
+    "team": "Mammoth",
+    "p": 0.364,
+    "tie": 0.299,
+    "name": "1st period"
+   },
+   "sport": "NHL",
+   "season": "regular season",
+   "start": "2026-12-01T02:30Z",
+   "away": "Canadiens",
+   "home": "Mammoth",
+   "why": "no_value",
+   "board": null,
+   "lean": {
+    "team": "Canadiens",
+    "opp": "Mammoth",
+    "market": "spread",
+    "line": 1.5,
+    "odds": -250,
+    "p": 0.69,
+    "win_p": 0.472,
+    "reasons": []
    }
   }
  ]
