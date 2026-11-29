@@ -1,11 +1,11 @@
 {
- "at": "2026-11-29T19:54Z",
+ "at": "2026-11-29T19:55Z",
  "fixes": [],
  "problems": [
   "live bets on the board but not saved on main: Giants (the next page build merges them)"
  ],
  "ok": [
-  "live watcher fresh (240s)",
+  "live watcher fresh (145s)",
   "every finished pick graded",
   "scores route up (200)",
   "question box answers",
@@ -16,16 +16,23 @@
   "no failed workflows",
   "alerts: engine key works",
   "tennis live prices: 0 live lines, 0 fresh",
-  "all 6 backup sources answering",
+  "all 8 backup sources answering",
   "every upcoming game has its real teams",
   "studies ran 4h ago",
   "simulator ran 2h ago",
-  "engine ran 12 min ago",
+  "engine ran 13 min ago",
   "pacer running",
   "tennis slate on time",
   "main board up"
  ],
  "history": [
+  {
+   "at": "2026-11-29T19:55Z",
+   "fixes": [],
+   "problems": [
+    "live bets on the board but not saved on main: Giants (the next page build merges them)"
+   ]
+  },
   {
    "at": "2026-11-29T19:54Z",
    "fixes": [],
@@ -532,11 +539,6 @@
   },
   {
    "at": "2026-11-28T10:53Z",
-   "fixes": [],
-   "problems": []
-  },
-  {
-   "at": "2026-11-28T10:47Z",
    "fixes": [],
    "problems": []
   }
