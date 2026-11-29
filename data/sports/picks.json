@@ -32183,6 +32183,7 @@
      "us:trip1000"
     ],
     "dec": 3.35,
+    "decider": {},
     "def_first": false,
     "dog_bad": [],
     "dog_ctx": {
@@ -32224,6 +32225,10 @@
     "fbs_game": null,
     "fired_on": null,
     "first_timer": false,
+    "flow": {
+     "a": "32,53",
+     "h": "32,48"
+    },
     "form_state": [
      7.0,
      1,
@@ -32305,7 +32310,7 @@
     "rep_off_wait": {},
     "rep_status": {},
     "rested_vs_b2b": false,
-    "result": null,
+    "result": "won",
     "revenge": false,
     "road_cm": 5.9,
     "road_games": 5,
@@ -32316,7 +32321,9 @@
     ],
     "roster_new": 0.506,
     "roster_tin": 0.438,
+    "score": "Portland St 85 @ S Illinois 80",
     "season_games": null,
+    "settled": "2026-11-29T02:11Z",
     "side": "away",
     "sold": [],
     "spare": [],
@@ -32362,12 +32369,14 @@
    "two_at": 5
   },
   "p_hit": 0.2623,
-  "pnl": 0.0,
+  "pnl": 235.0,
   "posted": "2026-11-28T16:00Z",
   "round": 1,
+  "settled": "2026-11-29T02:11Z",
   "stake": 100.0,
-  "status": "open",
-  "tier": "value"
+  "status": "won",
+  "tier": "value",
+  "units": 0.5
  },
  {
   "american": -105,
@@ -32407,6 +32416,15 @@
      "them:week3000"
     ],
     "dec": 1.9523809523809523,
+    "decider": {
+     "c": "0:01",
+     "k": "",
+     "p": null,
+     "s": "65-64",
+     "type": "late",
+     "win": "home",
+     "y": null
+    },
     "def_first": false,
     "dog_ctx": {
      "cw5": 1,
@@ -32425,6 +32443,10 @@
     "fbs_game": null,
     "fired_on": null,
     "first_timer": false,
+    "flow": {
+     "a": "26,38",
+     "h": "37,28"
+    },
     "form_state": [
      -17.0,
      -1,
@@ -32502,7 +32524,7 @@
     "rep_off_wait": {},
     "rep_status": {},
     "rested_vs_b2b": false,
-    "result": null,
+    "result": "won",
     "revenge": false,
     "road_cm": -6.9,
     "road_games": 5,
@@ -32513,7 +32535,9 @@
     ],
     "roster_new": 0.306,
     "roster_tin": 0.694,
+    "score": "Rider 64 @ Army 65",
     "season_games": null,
+    "settled": "2026-11-29T02:11Z",
     "side": "away",
     "sold": [
      "\ud83e\ude91|12.0"
@@ -32547,17 +32571,19 @@
    }
   ],
   "p_hit": 0.5015,
-  "pnl": 0.0,
+  "pnl": 95.24,
   "posted": "2026-11-28T16:00Z",
   "round": 1,
+  "settled": "2026-11-29T02:11Z",
   "stack_play": {
    "line": 8.5,
    "n": 2,
    "stack": 0.05
   },
   "stake": 100.0,
-  "status": "open",
-  "tier": "value"
+  "status": "won",
+  "tier": "value",
+  "units": 0.5
  },
  {
   "american": -113,
