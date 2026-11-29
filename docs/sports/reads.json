@@ -1,5 +1,5 @@
 {
- "updated": "2026-11-29T12:36Z",
+ "updated": "2026-11-29T12:56Z",
  "games": [
   {
    "id": "ncaab:401920776",
@@ -99,7 +99,7 @@
    "emoji": "\ud83c\udfc8",
    "h1": {
     "team": "Vikings",
-    "p": 0.641,
+    "p": 0.637,
     "tie": 0.036,
     "name": "1st half"
    },
@@ -115,9 +115,9 @@
     "opp": "Falcons",
     "market": "spread",
     "line": -6.5,
-    "odds": -117,
+    "odds": -118,
     "p": 0.502,
-    "win_p": 0.728,
+    "win_p": 0.722,
     "reasons": [
      "the stronger team",
      "better QB play lately"
@@ -254,7 +254,7 @@
    "emoji": "\ud83c\udfc8",
    "h1": {
     "team": "Texans",
-    "p": 0.638,
+    "p": 0.635,
     "tie": 0.036,
     "name": "1st half"
    },
@@ -263,20 +263,20 @@
    "start": "2026-11-29T18:00Z",
    "away": "Ravens",
    "home": "Texans",
-   "why": "coin_flip",
+   "why": "no_value",
    "board": null,
    "lean": {
     "team": "Texans",
     "opp": "Ravens",
-    "market": "spread",
-    "line": -6.5,
-    "odds": -117,
-    "p": 0.501,
-    "win_p": 0.723,
+    "market": "ml",
+    "line": null,
+    "odds": -298,
+    "p": 0.72,
+    "win_p": 0.72,
     "reasons": [
      "the stronger team",
      "better rested",
-     "sharp money moving this way"
+     "better QB play lately"
     ]
    }
   },
@@ -1299,8 +1299,8 @@
    "emoji": "\ud83c\udfc0",
    "h1": {
     "team": "Tarleton St",
-    "p": 0.607,
-    "tie": 0.041,
+    "p": 0.664,
+    "tie": 0.039,
     "name": "1st half"
    },
    "sport": "College Basketball",
@@ -1308,17 +1308,19 @@
    "start": "2026-11-29T21:00Z",
    "away": "Tarleton St",
    "home": "Texas Southern",
-   "why": "no_value",
+   "why": "tight",
    "board": null,
    "lean": {
     "team": "Tarleton St",
     "opp": "Texas Southern",
     "market": "ml",
     "line": null,
-    "odds": -225,
-    "p": 0.672,
-    "win_p": 0.672,
-    "reasons": []
+    "odds": -298,
+    "p": 0.742,
+    "win_p": 0.742,
+    "reasons": [
+     "sharp money moving this way"
+    ]
    }
   },
   {
@@ -1873,7 +1875,7 @@
    "emoji": "\ud83c\udfc8",
    "h1": {
     "team": "Browns",
-    "p": 0.597,
+    "p": 0.598,
     "tie": 0.037,
     "name": "1st half"
    },
@@ -1889,9 +1891,9 @@
     "opp": "Raiders",
     "market": "ml",
     "line": null,
-    "odds": -256,
-    "p": 0.667,
-    "win_p": 0.667,
+    "odds": -254,
+    "p": 0.669,
+    "win_p": 0.669,
     "reasons": [
      "the stronger team",
      "sharp money moving this way",
@@ -1905,7 +1907,7 @@
    "emoji": "\ud83c\udfc0",
    "h1": {
     "team": "Warriors",
-    "p": 0.537,
+    "p": 0.544,
     "tie": 0.036,
     "name": "1st half"
    },
@@ -1921,9 +1923,9 @@
     "opp": "Clippers",
     "market": "ml",
     "line": null,
-    "odds": -148,
-    "p": 0.583,
-    "win_p": 0.583,
+    "odds": -154,
+    "p": 0.592,
+    "win_p": 0.592,
     "reasons": [
      "the stronger team",
      "wins inside - the glass / few 3s (beat its price 3 of 3 seasons)"
