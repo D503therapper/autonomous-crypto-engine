@@ -1,28 +1,81 @@
 {
- "at": "2026-11-29T12:55Z",
+ "at": "2026-11-29T17:49Z",
  "fixes": [],
- "problems": [],
+ "problems": [
+  "live tennis scores: tennis De Reales vs Erjavec: no points for 477s",
+  "live tennis points: none of 1 live matches has points + server on the 1-second route"
+ ],
  "ok": [
-  "live watcher fresh (134s)",
+  "live watcher fresh (272s)",
   "every finished pick graded",
   "scores route up (200)",
   "question box answers",
-  "card audit: 2 live cards, 5 lines - nothing false, outdated or senseless",
-  "double check: 0 injury / starter / price claims on 0 live cards - 0 confirmed by a second source, 0 single-sourced, 0 waiting on a game-day word",
-  "card quality: 100/100 on 2 live cards (bad lines the write-up put on them: 0, thin cards: 0, fact lines a card: 0.0, unit cards under the floor: 0)",
+  "card audit: 4 live cards, 23 lines - nothing false, outdated or senseless",
+  "double check: 5 injury / starter / price claims on 2 live cards - 2 confirmed by a second source, 3 single-sourced, 0 waiting on a game-day word \u00b7 single: Celtics card (2026-11-29): Mitchell Robinson out - only ESPN says so; Celtics card (2026-11-29): Tobias Harris out - only ESPN says so; Celtics card (2026-11-29): Jayden Quaintance out - only ESPN says so",
+  "card quality: 100/100 on 4 live cards (bad lines the write-up put on them: 0, thin cards: 0, fact lines a card: 3.2, unit cards under the floor: 0)",
+  "slate check: all 72 of today's games named, priced and looked at",
   "no failed workflows",
   "alerts: engine key works",
   "tennis live prices: 0 live lines, 0 fresh",
-  "all 1 backup sources answering",
+  "all 2 backup sources answering",
   "every live bet today saved",
   "every upcoming game has its real teams",
-  "studies ran 6h ago",
-  "simulator ran 5h ago",
-  "engine ran 27 min ago",
+  "studies ran 2h ago",
+  "simulator ran 0h ago",
+  "engine ran 65 min ago",
   "pacer running",
-  "tennis slate on time"
+  "tennis slate on time",
+  "main board up"
  ],
  "history": [
+  {
+   "at": "2026-11-29T17:49Z",
+   "fixes": [],
+   "problems": [
+    "live tennis scores: tennis De Reales vs Erjavec: no points for 477s",
+    "live tennis points: none of 1 live matches has points + server on the 1-second route"
+   ]
+  },
+  {
+   "at": "2026-11-29T17:46Z",
+   "fixes": [],
+   "problems": [
+    "live tennis scores: tennis De Reales vs Erjavec: no points for 477s",
+    "live tennis points: none of 1 live matches has points + server on the 1-second route"
+   ]
+  },
+  {
+   "at": "2026-11-29T17:36Z",
+   "fixes": [
+    "simulator overdue (10h) - started sports_sims.yml"
+   ],
+   "problems": [
+    "live tennis scores: tennis De Reales vs Erjavec: no points for 1537s",
+    "live tennis points: none of 1 live matches has points + server on the 1-second route",
+    "simulator last ran 10h ago - restarted"
+   ]
+  },
+  {
+   "at": "2026-11-29T16:04Z",
+   "fixes": [],
+   "problems": [
+    "studies last ran 9h ago - restarted"
+   ]
+  },
+  {
+   "at": "2026-11-29T16:02Z",
+   "fixes": [
+    "studies overdue (9h) - started sports_studies.yml"
+   ],
+   "problems": [
+    "studies last ran 9h ago - restarted"
+   ]
+  },
+  {
+   "at": "2026-11-29T14:26Z",
+   "fixes": [],
+   "problems": []
+  },
   {
    "at": "2026-11-29T12:55Z",
    "fixes": [],
@@ -480,36 +533,6 @@
   },
   {
    "at": "2026-11-28T06:53Z",
-   "fixes": [],
-   "problems": []
-  },
-  {
-   "at": "2026-11-28T06:42Z",
-   "fixes": [],
-   "problems": []
-  },
-  {
-   "at": "2026-11-28T06:40Z",
-   "fixes": [],
-   "problems": []
-  },
-  {
-   "at": "2026-11-28T05:09Z",
-   "fixes": [],
-   "problems": []
-  },
-  {
-   "at": "2026-11-28T05:08Z",
-   "fixes": [],
-   "problems": []
-  },
-  {
-   "at": "2026-11-28T05:01Z",
-   "fixes": [],
-   "problems": []
-  },
-  {
-   "at": "2026-11-28T04:59Z",
    "fixes": [],
    "problems": []
   }

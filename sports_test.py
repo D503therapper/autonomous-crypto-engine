@@ -32806,6 +32806,104 @@ def test_daily_1129_a_home_or_road_record_line_needs_a_good_record():
     assert not v24.site_rec_ok(6, 11) and not v24.site_rec_ok(2, 3) and not v24.site_rec_ok(1, 2)
     assert not v24.site_rec_ok(0, 0) and not v24.site_rec_ok(3, 6)
 
+def test_daily_1129_the_max_play_needs_a_dog_that_had_the_night_off():
+    """11/29 daily studies S1 / S2 (the open question from the 11/28 sweep). The 💎⭐ Flames +154 2u (11/28) were "rested
+    against a favorite on a back-to-back" thirty hours after a 1 PM game in New Jersey - the 29-hour clock read no
+    back-to-back. Hockey 2018-26 at the close: the dog that played a day game yesterday (29-36 hours) against a
+    back-to-back favorite 8-16, -16.9% on 24 (the dog with a full day off +4.1% on 519); at every price a day-game side
+    against a rested team won 22 of 65 where the close expected 30.0. No edge either way on 24 bets - the +3 for the
+    favorite's back-to-back stays - but the max play's named fact has to be true: from the 11/30 Pacific games a dog
+    whose last game started inside 36 hours is not the max-play spot. Only ever takes the 💎 off; the Dog posts at its
+    own size; a posted pick keeps its units. Two tracker leads log the day-game side."""
+    import inspect
+    import sports_form as sf
+    import sports_leads as sl
+    assert sports.MAX_PLAY_RESTED_FROM == "2026-11-30" and sf.DAY_GAME_HOURS == 36 and sf.B2B_HOURS == 29
+    # the fact: hours since the last game, a day game yesterday
+    st = {("nhl", "F"): ["2026-11-25T00:00Z", "2026-11-27T18:00Z"], ("nhl", "R"): ["2026-11-28T00:00Z"]}
+    assert sf.hours_since(st, "nhl", "F", "2026-11-29T00:00Z") == 30.0 and sf.hours_since(st, "nhl", "R", "2026-11-29T00:00Z") == 24.0
+    assert sf.hours_since(st, "nhl", "X", "2026-11-29T00:00Z") is None and sf.hours_since(st, "nhl", "F", "2026-11-25T00:00Z") is None
+    assert sf.off_day_game(st, "nhl", "F", "2026-11-29T00:00Z") is True          # 1 PM yesterday, 7 PM tonight
+    assert sf.off_day_game(st, "nhl", "R", "2026-11-29T00:00Z") is False         # a real back-to-back
+    assert sf.off_day_game(st, "nhl", "F", "2026-11-29T06:00Z") is False         # 36 hours on: a full day off
+    assert sf.off_day_game(st, "nhl", "X", "2026-11-29T00:00Z") is False
+    assert not sf.played_yesterday(st, "nhl", "F", "2026-11-29T00:00Z")          # the back-to-back clock is unchanged
+    src = inspect.getsource(sports)
+    assert '"hrs_me": sports_form.hours_since(LAST_STARTS' in src and '"day_game_me":' in src
+
+    def leg(odds=128, score=9.41, start="2026-12-01T00:00Z", hrs=None, day_game=False, team="Flames"):
+        d = sports._dec(odds)
+        pm = 1 / d - 0.02
+        return {"league": "nhl", "market": "ml", "odds": odds, "dec": d, "p": pm + 0.01, "p_market": pm, "edge": (pm + 0.01) * d - 1,
+                "edge_own": (pm + 0.03) * d - 1, "dog_p": round(pm + score / 100, 4), "dog_score": score, "rested_vs_b2b": True,
+                "team": team, "opp": "Rangers", "game_id": f"nhl:{team}", "side": "away", "start": start, "reasons": ["r"],
+                "waiting": [], "trap": False, "hrs_me": hrs, "day_game_me": day_game}
+
+    def pk(l, day="2026-11-30", **kw):
+        return {"kind": "dog", "date": day, "status": "open", "lean": False, "legs": [l], "dec": l["dec"], "american": l["odds"], **kw}
+    rested = leg(hrs=48.0)
+    assert sports.max_play_rested(rested) and sports.max_play_leg(rested)
+    assert sports.max_play_rested(leg()) and sports.max_play_leg(leg())           # no hours on the row = as before
+    day = leg(hrs=30.0, day_game=True)
+    assert not sports.max_play_rested(day) and not sports.max_play_leg(day)
+    assert not sports.max_play_leg(leg(hrs=35.9)) and sports.max_play_leg(leg(hrs=36.0))
+    a = pk(day)
+    assert sports.mark_max([a], [a], "2026-11-30") is None and not a.get("max_play") and sports.units_for(a) == 2.0   # the Dog, its own size
+    long_ = pk(leg(odds=154, hrs=30.0, day_game=True))
+    assert sports.mark_max([long_], [long_], "2026-11-30") is None and sports.units_for(long_) == 0.5       # the Flames' honest size
+    b = pk(rested)
+    assert sports.mark_max([b], [b], "2026-11-30") is b and b["max_play"] is True and sports.units_for(b) == 2.0
+    # a game before the date reads as before, and a posted pick keeps its units (the Flames 11/28: 2u)
+    old = leg(odds=154, start="2026-11-29T00:00Z", hrs=30.0, day_game=True)
+    assert sports.max_play_rested(old) and sports.max_play_leg(old)
+    flames = {**pk(old, day="2026-11-28"), "max_play": True, "status": "lost", "units": 2.0}
+    assert sports.units_for(flames) == 2.0
+    keep = sports.MAX_PLAY_RESTED_FROM
+    try:
+        sports.MAX_PLAY_RESTED_FROM = None                                       # the owner's switch
+        assert sports.max_play_leg(day)
+    finally:
+        sports.MAX_PLAY_RESTED_FROM = keep
+    # the +3 for the favorite's back-to-back is untouched (no weight moved)
+    assert "day_game" not in inspect.getsource(sports.dog_score_base)
+    # the two leads
+    assert sl.DAILY_1129_FROM == "2026-11-30"
+    row = {"league": "nhl", "market": "ml", "odds": 130, "start": "2026-12-01T00:00Z", "hrs_me": 30.0, "hrs_opp": 48.0}
+    assert sl.daily_1129_tags(row, sports) == [sl.NHL_DAY_GAME_FADE_TAG]
+    assert sl.daily_1129_tags({**row, "hrs_opp": 24.0}, sports) == [sl.NHL_DAY_GAME_DOG_TAG]
+    assert sl.daily_1129_tags({**row, "hrs_opp": 24.0, "odds": -120}, sports) == []          # the dog only
+    assert sl.daily_1129_tags({**row, "odds": -130}, sports) == [sl.NHL_DAY_GAME_FADE_TAG]
+    assert sl.daily_1129_tags({**row, "hrs_me": 48.0}, sports) == [] and sl.daily_1129_tags({**row, "hrs_me": 24.0}, sports) == []
+    assert sl.daily_1129_tags({**row, "hrs_opp": 30.0}, sports) == []                         # both off a day game
+    assert sl.daily_1129_tags({**row, "league": "nba"}, sports) == [] and sl.daily_1129_tags({**row, "hrs_opp": None}, sports) == []
+    assert sl.daily_1129_tags({**row, "start": "2026-11-29T00:00Z"}, sports) == []            # logs from the 11/30 games
+    assert "daily_1129_tags(c, sports)" in inspect.getsource(sl.tags)
+
+
+def test_daily_1129_a_tune_up_is_no_last_3_at_home_line():
+    """11/29 daily look-back: the 11/28 Coastal -10.5 card said "🏟️ Last 3 at home for Coastal: 2 wins, a 65-56 win over
+    SC Upstate and a 103-54 win over VA Lynchburg" - a non-D1 school. A tune-up is never form (11/22, 11/24): the "our
+    last 3 in tonight's kind of building" line counts Division I games only in college hoops. Words only."""
+    import inspect
+    import sports_breakdown_v24 as v24
+    src = inspect.getsource(v24.matchup_facts)
+    assert "at = [x for x in _form(r_ours, tid, lg) or [] if ss and x.get(ss) == tid and not _neutral(x)][-SITE_LAST:]" in src
+
+    def g(i, day, home, away, hn, an, hs, as_):
+        return {"id": f"ncaab:{i}", "league": "ncaab", "status": "final", "stype": "2", "start": day + "T20:00Z", "home": home,
+                "away": away, "home_name": hn, "away_name": an, "home_score": hs, "away_score": as_, "neutral": "0"}
+    rows = [g(1, "2026-11-08", "C", "U", "Coastal", "SC Upstate", 65, 56), g(2, "2026-11-13", "C", "L", "Coastal", "VA Lynchburg", 103, 54),
+            g(3, "2026-11-20", "C", "W", "Coastal", "Winthrop", 70, 77)]
+    keep = v24._D1.get("set")
+    try:
+        v24._D1["set"] = {"C", "U", "W"}
+        home3 = [x for x in v24._form(rows, "C", "ncaab") if x.get("home") == "C"][-v24.SITE_LAST:]
+        assert [x["id"] for x in home3] == ["ncaab:1", "ncaab:3"] and len(home3) < v24.SITE_LAST    # two D1 home games: no line
+        assert v24._form(rows, "C", "nba") == rows                                                   # the pros as before
+    finally:
+        v24._D1["set"] = keep
+
+
 if __name__ == "__main__":
     os.environ.pop("ODDS_API_KEY", None)                 # (11/2: tests never spend the owner's Odds API credits)
     import sports_http as _sh

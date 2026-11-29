@@ -2939,7 +2939,9 @@ def matchup_facts(leg, v, g, us, them, the_us, the_them, pro, tid, oid, lg, side
     # 3. what WE have done lately in tonight's kind of building
     try:
         ss = _site_side(g, side)
-        at = [x for x in r_ours or [] if ss and x.get(ss) == tid and not _neutral(x)][-SITE_LAST:]
+        # 🏀 11/29 daily studies (the 11/28 Coastal -10.5 card: "Last 3 at home for Coastal: 2 wins, a 65-56 win over SC
+        # Upstate and a 103-54 win over VA Lynchburg" - a non-D1 school): a tune-up is never form, here either (_form)
+        at = [x for x in _form(r_ours, tid, lg) or [] if ss and x.get(ss) == tid and not _neutral(x)][-SITE_LAST:]
         w = [x for x in at if won_(x, tid)]
         _sr = _site_rec(r_ours, tid, ss) if ss else None
         if len(at) == SITE_LAST and len(w) >= 2 and not (_sr and 2 * _sr[2] > _sr[1]):   # (a winning record there is its own line)

@@ -230,6 +230,36 @@ def played_yesterday(starts, league, team, start):
     return _days(prev[-1], start) == 1
 
 
+DAY_GAME_HOURS = 36             # ☀️ 11/29 daily studies S1 / S2 (the open question from the 11/28 sweep - the 💎 Flames +154
+#   2u, "rested" 30 hours after a 1 PM game in New Jersey): a team whose last game started more than B2B_HOURS and under
+#   DAY_GAME_HOURS ago played a DAY GAME YESTERDAY - not a back-to-back by the clock, and not a night off either. Hockey
+#   2018-26 at every price (results/studies/daily_1129/s_follow.py): that side against a team with a full day off won 22
+#   of 65 where the no-vig close expected 30.0 (z -2.05, both halves under - a real back-to-back side is 788 of 1,891
+#   against 848.8); as a dog +100..+350 against a favorite on a back-to-back it is 8-16, -16.9% on 24 (the dog with a
+#   full day off there +4.1% on 519), every one of them 30 hours after a matinee. The NBA prices it (39 of 84 vs 39.7).
+#   A FACT the rows carry (sports: hrs_me / hrs_opp / day_game_me); the 💎 max play reads it (sports.MAX_PLAY_RESTED_FROM).
+
+
+def hours_since(starts, league, team, start):
+    """Hours between this game's start and the start of the team's last game (None when it has none on file)."""
+    prev = [s for s in starts.get((league, team), []) if s < start]
+    if not prev:
+        return None
+    from datetime import datetime
+    try:
+        return round((datetime.strptime(start[:16], "%Y-%m-%dT%H:%M")
+                      - datetime.strptime(prev[-1][:16], "%Y-%m-%dT%H:%M")).total_seconds() / 3600, 1)
+    except (TypeError, ValueError):
+        return None
+
+
+def off_day_game(starts, league, team, start):
+    """☀️ Did this team play a DAY GAME YESTERDAY - its last game started more than B2B_HOURS and under DAY_GAME_HOURS
+    ago (a 1 PM game, then a 7 PM game the next night)? Not a back-to-back by the clock, not rested either."""
+    hrs = hours_since(starts, league, team, start)
+    return hrs is not None and B2B_HOURS < hrs < DAY_GAME_HOURS
+
+
 # PUCK LUCK (9/30 study, every NHL box score 2021-26, closing prices): PDO = shooting % + save % over the last 10 games
 # (x1000; 1000 = average, it always comes back). A dog whose luck's been BAD (<= 985): -0.9% (4 of 5 seasons better than
 # the -5.8% every dog does); luck's been GOOD (>= 1015): -10.3% (worse 4 of 5). The books over-rate a lucky team.
