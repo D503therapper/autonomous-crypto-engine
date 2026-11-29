@@ -1,5 +1,5 @@
 {
- "updated": "2026-11-29T21:06Z",
+ "updated": "2026-11-29T22:06Z",
  "games": [
   {
    "id": "ncaab:401920776",
@@ -71,8 +71,8 @@
    "away": "Giants",
    "home": "Colts",
    "h1": null,
-   "why": "started",
-   "done": false,
+   "why": "final",
+   "done": true,
    "board": null,
    "lean": null
   },
@@ -86,8 +86,8 @@
    "away": "Jets",
    "home": "Dolphins",
    "h1": null,
-   "why": "started",
-   "done": false,
+   "why": "final",
+   "done": true,
    "board": null,
    "lean": null
   },
@@ -161,8 +161,8 @@
    "away": "Ravens",
    "home": "Texans",
    "h1": null,
-   "why": "started",
-   "done": false,
+   "why": "final",
+   "done": true,
    "board": null,
    "lean": null
   },
@@ -191,8 +191,8 @@
    "away": "Titans",
    "home": "Jaguars",
    "h1": null,
-   "why": "started",
-   "done": false,
+   "why": "final",
+   "done": true,
    "board": null,
    "lean": null
   },
@@ -266,8 +266,8 @@
    "away": "Howard",
    "home": "Charleston",
    "h1": null,
-   "why": "started",
-   "done": false,
+   "why": "final",
+   "done": true,
    "board": null,
    "lean": null
   },
@@ -296,8 +296,8 @@
    "away": "NJIT",
    "home": "Sacred Heart",
    "h1": null,
-   "why": "started",
-   "done": false,
+   "why": "final",
+   "done": true,
    "board": null,
    "lean": null
   },
@@ -387,7 +387,7 @@
    "home": "New Mexico",
    "h1": null,
    "why": "on_board",
-   "done": false,
+   "done": true,
    "board": "play",
    "lean": {
     "team": "New Mexico",
@@ -402,7 +402,7 @@
      "rolling off a blowout win",
      "Utah State is a top-25 team on the road in Nov-Dec - those lost to the number 7 of 8 seasons (-19%)"
     ],
-    "result": null
+    "result": "won"
    }
   },
   {
@@ -415,8 +415,8 @@
    "away": "West Georgia",
    "home": "SC Upstate",
    "h1": null,
-   "why": "started",
-   "done": false,
+   "why": "final",
+   "done": true,
    "board": null,
    "lean": null
   },
@@ -430,8 +430,8 @@
    "away": "Wild",
    "home": "Blackhawks",
    "h1": null,
-   "why": "started",
-   "done": false,
+   "why": "final",
+   "done": true,
    "board": null,
    "lean": null
   },
@@ -445,8 +445,8 @@
    "away": "Le Moyne",
    "home": "Lafayette",
    "h1": null,
-   "why": "started",
-   "done": false,
+   "why": "final",
+   "done": true,
    "board": null,
    "lean": null
   },
@@ -460,8 +460,8 @@
    "away": "Milwaukee",
    "home": "Oregon St",
    "h1": null,
-   "why": "started",
-   "done": false,
+   "why": "final",
+   "done": true,
    "board": null,
    "lean": null
   },
@@ -475,8 +475,8 @@
    "away": "Vermont",
    "home": "Hofstra",
    "h1": null,
-   "why": "started",
-   "done": false,
+   "why": "final",
+   "done": true,
    "board": null,
    "lean": null
   },
@@ -535,8 +535,8 @@
    "away": "W Carolina",
    "home": "Charlotte",
    "h1": null,
-   "why": "started",
-   "done": false,
+   "why": "final",
+   "done": true,
    "board": null,
    "lean": null
   },
@@ -658,6 +658,21 @@
    "lean": null
   },
   {
+   "id": "nba:401910051",
+   "league": "nba",
+   "emoji": "\ud83c\udfc0",
+   "sport": "NBA",
+   "season": "regular season",
+   "start": "2026-11-29T21:00Z",
+   "away": "Lakers",
+   "home": "Grizzlies",
+   "h1": null,
+   "why": "started",
+   "done": false,
+   "board": null,
+   "lean": null
+  },
+  {
    "id": "ncaab:401920965",
    "league": "ncaab",
    "emoji": "\ud83c\udfc0",
@@ -666,6 +681,21 @@
    "start": "2026-11-29T21:00Z",
    "away": "Morehead St",
    "home": "ETSU",
+   "h1": null,
+   "why": "started",
+   "done": false,
+   "board": null,
+   "lean": null
+  },
+  {
+   "id": "ncaab:401925831",
+   "league": "ncaab",
+   "emoji": "\ud83c\udfc0",
+   "sport": "College Basketball",
+   "season": "regular season",
+   "start": "2026-11-29T21:00Z",
+   "away": "N Dakota St",
+   "home": "Boise St",
    "h1": null,
    "why": "started",
    "done": false,
@@ -718,6 +748,21 @@
    "lean": null
   },
   {
+   "id": "ncaab:401929368",
+   "league": "ncaab",
+   "emoji": "\ud83c\udfc0",
+   "sport": "College Basketball",
+   "season": "regular season",
+   "start": "2026-11-29T21:00Z",
+   "away": "Tarleton St",
+   "home": "Texas Southern",
+   "h1": null,
+   "why": "started",
+   "done": false,
+   "board": null,
+   "lean": null
+  },
+  {
    "id": "ncaab:401926145",
    "league": "ncaab",
    "emoji": "\ud83c\udfc0",
@@ -748,151 +793,49 @@
    "lean": null
   },
   {
-   "id": "nhl:401892824",
-   "league": "nhl",
-   "emoji": "\ud83c\udfd2",
-   "h1": {
-    "team": "Bruins",
-    "p": 0.485,
-    "tie": 0.283,
-    "name": "1st period"
-   },
-   "sport": "NHL",
+   "id": "nfl:401873093",
+   "league": "nfl",
+   "emoji": "\ud83c\udfc8",
+   "sport": "NFL",
    "season": "regular season",
-   "start": "2026-11-29T22:00Z",
-   "away": "Canucks",
-   "home": "Bruins",
-   "why": "tight",
+   "start": "2026-11-29T21:05Z",
+   "away": "Patriots",
+   "home": "Chargers",
+   "h1": null,
+   "why": "started",
+   "done": false,
    "board": null,
-   "lean": {
-    "team": "Bruins",
-    "opp": "Canucks",
-    "market": "ml",
-    "line": null,
-    "odds": -298,
-    "p": 0.758,
-    "win_p": 0.758,
-    "reasons": [
-     "the stronger team",
-     "sharp money moving this way"
-    ]
-   }
+   "lean": null
   },
   {
-   "id": "ncaab:401922213",
-   "league": "ncaab",
-   "emoji": "\ud83c\udfc0",
-   "h1": {
-    "team": "FGCU",
-    "p": 0.531,
-    "tie": 0.043,
-    "name": "1st half"
-   },
-   "sport": "College Basketball",
+   "id": "nfl:401873092",
+   "league": "nfl",
+   "emoji": "\ud83c\udfc8",
+   "sport": "NFL",
    "season": "regular season",
-   "start": "2026-11-29T22:00Z",
-   "away": "FGCU",
-   "home": "LSU N Orleans",
-   "why": "no_value",
+   "start": "2026-11-29T21:25Z",
+   "away": "Commanders",
+   "home": "Cardinals",
+   "h1": null,
+   "why": "started",
+   "done": false,
    "board": null,
-   "lean": {
-    "team": "FGCU",
-    "opp": "LSU N Orleans",
-    "market": "ml",
-    "line": null,
-    "odds": -155,
-    "p": 0.574,
-    "win_p": 0.574,
-    "reasons": [
-     "sharp money moving this way"
-    ]
-   }
+   "lean": null
   },
   {
-   "id": "ncaab:401925067",
-   "league": "ncaab",
-   "emoji": "\ud83c\udfc0",
-   "h1": {
-    "team": "Texas St",
-    "p": 0.898,
-    "tie": 0.018,
-    "name": "1st half"
-   },
-   "sport": "College Basketball",
+   "id": "nfl:401873091",
+   "league": "nfl",
+   "emoji": "\ud83c\udfc8",
+   "sport": "NFL",
    "season": "regular season",
-   "start": "2026-11-29T22:00Z",
-   "away": "Nicholls",
-   "home": "Texas St",
-   "why": "coin_flip",
+   "start": "2026-11-29T21:25Z",
+   "away": "Seahawks",
+   "home": "49ers",
+   "h1": null,
+   "why": "started",
+   "done": false,
    "board": null,
-   "lean": {
-    "team": "Nicholls",
-    "opp": "Texas St",
-    "market": "spread",
-    "line": 19.5,
-    "odds": -112,
-    "p": 0.513,
-    "win_p": 0.043,
-    "reasons": []
-   }
-  },
-  {
-   "id": "nba:401910053",
-   "league": "nba",
-   "emoji": "\ud83c\udfc0",
-   "h1": {
-    "team": "Suns",
-    "p": 0.568,
-    "tie": 0.036,
-    "name": "1st half"
-   },
-   "sport": "NBA",
-   "season": "regular season",
-   "start": "2026-11-29T22:00Z",
-   "away": "Suns",
-   "home": "Jazz",
-   "why": "no_value",
-   "board": null,
-   "lean": {
-    "team": "Suns",
-    "opp": "Jazz",
-    "market": "ml",
-    "line": null,
-    "odds": -185,
-    "p": 0.623,
-    "win_p": 0.623,
-    "reasons": [
-     "the stronger team"
-    ]
-   }
-  },
-  {
-   "id": "ncaab:401916320",
-   "league": "ncaab",
-   "emoji": "\ud83c\udfc0",
-   "h1": {
-    "team": "Ohio State",
-    "p": 0.945,
-    "tie": 0.011,
-    "name": "1st half"
-   },
-   "sport": "College Basketball",
-   "season": "regular season",
-   "start": "2026-11-29T22:30Z",
-   "away": "Lipscomb",
-   "home": "Ohio State",
-   "why": "coin_flip",
-   "board": null,
-   "lean": {
-    "team": "Lipscomb",
-    "opp": "Ohio State",
-    "market": "spread",
-    "line": 24.5,
-    "odds": -104,
-    "p": 0.518,
-    "win_p": 0.019,
-    "reasons": []
-   }
+   "lean": null
   },
   {
    "id": "nba:401910056",
@@ -900,7 +843,7 @@
    "emoji": "\ud83c\udfc0",
    "h1": {
     "team": "Knicks",
-    "p": 0.57,
+    "p": 0.579,
     "tie": 0.036,
     "name": "1st half"
    },
@@ -909,16 +852,16 @@
    "start": "2026-11-29T23:00Z",
    "away": "Hawks",
    "home": "Knicks",
-   "why": "no_value",
+   "why": "tight",
    "board": null,
    "lean": {
     "team": "Knicks",
     "opp": "Hawks",
     "market": "ml",
     "line": null,
-    "odds": -204,
-    "p": 0.631,
-    "win_p": 0.631,
+    "odds": -217,
+    "p": 0.644,
+    "win_p": 0.644,
     "reasons": [
      "the stronger team",
      "wins inside - the glass / few 3s (beat its price 3 of 3 seasons)"
@@ -931,7 +874,7 @@
    "emoji": "\ud83c\udfc0",
    "h1": {
     "team": "Pistons",
-    "p": 0.565,
+    "p": 0.56,
     "tie": 0.036,
     "name": "1st half"
    },
@@ -947,9 +890,9 @@
     "opp": "Magic",
     "market": "ml",
     "line": null,
-    "odds": -185,
-    "p": 0.623,
-    "win_p": 0.623,
+    "odds": -179,
+    "p": 0.616,
+    "win_p": 0.616,
     "reasons": [
      "the stronger team",
      "opponent on a back-to-back"
@@ -962,7 +905,7 @@
    "emoji": "\ud83c\udfc0",
    "h1": {
     "team": "Nuggets",
-    "p": 0.533,
+    "p": 0.528,
     "tie": 0.036,
     "name": "1st half"
    },
@@ -978,9 +921,9 @@
     "opp": "Raptors",
     "market": "ml",
     "line": null,
-    "odds": -148,
-    "p": 0.573,
-    "win_p": 0.573,
+    "odds": -143,
+    "p": 0.565,
+    "win_p": 0.565,
     "reasons": [
      "the stronger team"
     ]
@@ -992,8 +935,8 @@
    "emoji": "\ud83c\udfc0",
    "h1": {
     "team": "Trail Blazers",
-    "p": 0.682,
-    "tie": 0.032,
+    "p": 0.701,
+    "tie": 0.031,
     "name": "1st half"
    },
    "sport": "NBA",
@@ -1007,10 +950,10 @@
     "team": "Trail Blazers",
     "opp": "Pelicans",
     "market": "spread",
-    "line": -10.5,
-    "odds": -110,
-    "p": 0.501,
-    "win_p": 0.782,
+    "line": -12.5,
+    "odds": -105,
+    "p": 0.502,
+    "win_p": 0.805,
     "reasons": [
      "the stronger team",
      "sharp money moving this way"
@@ -1142,7 +1085,7 @@
    "emoji": "\ud83c\udfc8",
    "h1": {
     "team": "Browns",
-    "p": 0.597,
+    "p": 0.598,
     "tie": 0.037,
     "name": "1st half"
    },
@@ -1158,9 +1101,9 @@
     "opp": "Raiders",
     "market": "ml",
     "line": null,
-    "odds": -252,
-    "p": 0.667,
-    "win_p": 0.667,
+    "odds": -253,
+    "p": 0.669,
+    "win_p": 0.669,
     "reasons": [
      "the stronger team",
      "sharp money moving this way",
@@ -1174,7 +1117,7 @@
    "emoji": "\ud83c\udfc0",
    "h1": {
     "team": "Warriors",
-    "p": 0.537,
+    "p": 0.544,
     "tie": 0.036,
     "name": "1st half"
    },
@@ -1190,9 +1133,9 @@
     "opp": "Clippers",
     "market": "ml",
     "line": null,
-    "odds": -148,
-    "p": 0.583,
-    "win_p": 0.583,
+    "odds": -155,
+    "p": 0.593,
+    "win_p": 0.593,
     "reasons": [
      "the stronger team",
      "wins inside - the glass / few 3s (beat its price 3 of 3 seasons)"
@@ -1255,6 +1198,36 @@
     "p": 0.657,
     "win_p": 0.438,
     "reasons": []
+   }
+  },
+  {
+   "id": "ncaab:401911280",
+   "league": "ncaab",
+   "emoji": "\ud83c\udfc0",
+   "h1": {
+    "team": "FDU",
+    "p": 0.527,
+    "tie": 0.043,
+    "name": "1st half"
+   },
+   "sport": "College Basketball",
+   "season": "regular season",
+   "start": "2026-12-01T00:00Z",
+   "away": "Binghamton",
+   "home": "FDU",
+   "why": "tight",
+   "board": null,
+   "lean": {
+    "team": "FDU",
+    "opp": "Binghamton",
+    "market": "ml",
+    "line": null,
+    "odds": -135,
+    "p": 0.564,
+    "win_p": 0.564,
+    "reasons": [
+     "the stronger team"
+    ]
    }
   },
   {
@@ -1339,8 +1312,8 @@
     "market": "ml",
     "line": null,
     "odds": -285,
-    "p": 0.749,
-    "win_p": 0.749,
+    "p": 0.75,
+    "win_p": 0.75,
     "reasons": [
      "the stronger team",
      "sharp money moving this way",
@@ -1354,7 +1327,7 @@
    "emoji": "\ud83c\udfd2",
    "h1": {
     "team": "Maple Leafs",
-    "p": 0.375,
+    "p": 0.374,
     "tie": 0.299,
     "name": "1st period"
    },
@@ -1397,9 +1370,9 @@
     "team": "Lindenwood",
     "opp": "Missouri St",
     "market": "spread",
-    "line": 8.5,
-    "odds": -117,
-    "p": 0.502,
+    "line": 7.5,
+    "odds": -110,
+    "p": 0.501,
     "win_p": 0.217,
     "reasons": []
    }
@@ -1470,7 +1443,7 @@
    "emoji": "\ud83c\udfc8",
    "h1": {
     "team": "Buccaneers",
-    "p": 0.541,
+    "p": 0.542,
     "tie": 0.038,
     "name": "1st half"
    },
@@ -1487,8 +1460,8 @@
     "market": "ml",
     "line": null,
     "odds": -170,
-    "p": 0.589,
-    "win_p": 0.589,
+    "p": 0.59,
+    "win_p": 0.59,
     "reasons": [
      "the stronger team",
      "sharp money moving this way"
