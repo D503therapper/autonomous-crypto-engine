@@ -1,5 +1,5 @@
 {
- "updated": "2026-11-29T23:01Z",
+ "updated": "2026-11-29T23:23Z",
  "games": [
   {
    "id": "ncaab:401920776",
@@ -565,8 +565,8 @@
    "away": "Heat",
    "home": "Cavaliers",
    "h1": null,
-   "why": "started",
-   "done": false,
+   "why": "final",
+   "done": true,
    "board": null,
    "lean": null
   },
@@ -622,8 +622,8 @@
    "away": "Grambling",
    "home": "Southern Miss",
    "h1": null,
-   "why": "started",
-   "done": false,
+   "why": "final",
+   "done": true,
    "board": null,
    "lean": null
   },
@@ -682,8 +682,8 @@
    "away": "Morehead St",
    "home": "ETSU",
    "h1": null,
-   "why": "started",
-   "done": false,
+   "why": "final",
+   "done": true,
    "board": null,
    "lean": null
   },
@@ -697,8 +697,8 @@
    "away": "N Dakota St",
    "home": "Boise St",
    "h1": null,
-   "why": "started",
-   "done": false,
+   "why": "final",
+   "done": true,
    "board": null,
    "lean": null
   },
@@ -742,8 +742,8 @@
    "away": "South Florida",
    "home": "Saint Louis",
    "h1": null,
-   "why": "started",
-   "done": false,
+   "why": "final",
+   "done": true,
    "board": null,
    "lean": null
   },
@@ -757,8 +757,8 @@
    "away": "Tarleton St",
    "home": "Texas Southern",
    "h1": null,
-   "why": "started",
-   "done": false,
+   "why": "final",
+   "done": true,
    "board": null,
    "lean": null
   },
@@ -772,8 +772,8 @@
    "away": "UTSA",
    "home": "SIUE",
    "h1": null,
-   "why": "started",
-   "done": false,
+   "why": "final",
+   "done": true,
    "board": null,
    "lean": null
   },
@@ -787,8 +787,8 @@
    "away": "William & Mary",
    "home": "James Madison",
    "h1": null,
-   "why": "started",
-   "done": false,
+   "why": "final",
+   "done": true,
    "board": null,
    "lean": null
   },
@@ -943,6 +943,81 @@
    "lean": null
   },
   {
+   "id": "nba:401910056",
+   "league": "nba",
+   "emoji": "\ud83c\udfc0",
+   "sport": "NBA",
+   "season": "regular season",
+   "start": "2026-11-29T23:00Z",
+   "away": "Hawks",
+   "home": "Knicks",
+   "h1": null,
+   "why": "started",
+   "done": false,
+   "board": null,
+   "lean": null
+  },
+  {
+   "id": "nba:401910055",
+   "league": "nba",
+   "emoji": "\ud83c\udfc0",
+   "sport": "NBA",
+   "season": "regular season",
+   "start": "2026-11-29T23:00Z",
+   "away": "Magic",
+   "home": "Pistons",
+   "h1": null,
+   "why": "started",
+   "done": false,
+   "board": null,
+   "lean": null
+  },
+  {
+   "id": "nba:401910057",
+   "league": "nba",
+   "emoji": "\ud83c\udfc0",
+   "sport": "NBA",
+   "season": "regular season",
+   "start": "2026-11-29T23:00Z",
+   "away": "Nuggets",
+   "home": "Raptors",
+   "h1": null,
+   "why": "started",
+   "done": false,
+   "board": null,
+   "lean": null
+  },
+  {
+   "id": "nba:401910058",
+   "league": "nba",
+   "emoji": "\ud83c\udfc0",
+   "sport": "NBA",
+   "season": "regular season",
+   "start": "2026-11-29T23:00Z",
+   "away": "Pelicans",
+   "home": "Trail Blazers",
+   "h1": null,
+   "why": "started",
+   "done": false,
+   "board": null,
+   "lean": null
+  },
+  {
+   "id": "ncaab:401929182",
+   "league": "ncaab",
+   "emoji": "\ud83c\udfc0",
+   "sport": "College Basketball",
+   "season": "regular season",
+   "start": "2026-11-29T23:00Z",
+   "away": "S Dakota St",
+   "home": "Fresno St",
+   "h1": null,
+   "why": "started",
+   "done": false,
+   "board": null,
+   "lean": null
+  },
+  {
    "id": "ncaab:401925898",
    "league": "ncaab",
    "emoji": "\ud83c\udfc0",
@@ -1004,7 +1079,7 @@
    "emoji": "\ud83c\udfc8",
    "h1": {
     "team": "Browns",
-    "p": 0.6,
+    "p": 0.603,
     "tie": 0.037,
     "name": "1st half"
    },
@@ -1020,9 +1095,9 @@
     "opp": "Raiders",
     "market": "ml",
     "line": null,
-    "odds": -256,
-    "p": 0.671,
-    "win_p": 0.671,
+    "odds": -262,
+    "p": 0.676,
+    "win_p": 0.676,
     "reasons": [
      "the stronger team",
      "sharp money moving this way",
@@ -1274,8 +1349,8 @@
    "emoji": "\ud83c\udfc0",
    "h1": {
     "team": "Missouri St",
-    "p": 0.707,
-    "tie": 0.036,
+    "p": 0.697,
+    "tie": 0.037,
     "name": "1st half"
    },
    "sport": "College Basketball",
@@ -1290,10 +1365,12 @@
     "opp": "Missouri St",
     "market": "spread",
     "line": 7.5,
-    "odds": -117,
+    "odds": -112,
     "p": 0.501,
-    "win_p": 0.217,
-    "reasons": []
+    "win_p": 0.229,
+    "reasons": [
+     "sharp money moving this way"
+    ]
    }
   },
   {
@@ -1408,9 +1485,9 @@
     "team": "Montana",
     "opp": "Arizona St",
     "market": "spread",
-    "line": 22.5,
-    "odds": -110,
-    "p": 0.516,
+    "line": 23.5,
+    "odds": -109,
+    "p": 0.517,
     "win_p": 0.032,
     "reasons": [
      "off a tune-up against a school that isn't Division I while Arizona St just played a real game - teams in that spot beat the spread in 8 of 9 seasons"
