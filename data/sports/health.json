@@ -1,28 +1,41 @@
 {
- "at": "2026-11-29T14:26Z",
- "fixes": [],
- "problems": [],
+ "at": "2026-11-29T16:02Z",
+ "fixes": [
+  "studies overdue (9h) - started sports_studies.yml"
+ ],
+ "problems": [
+  "studies last ran 9h ago - restarted"
+ ],
  "ok": [
-  "live watcher fresh (181s)",
+  "live watcher fresh (29s)",
   "every finished pick graded",
   "scores route up (200)",
   "question box answers",
   "card audit: 2 live cards, 5 lines - nothing false, outdated or senseless",
   "double check: 0 injury / starter / price claims on 0 live cards - 0 confirmed by a second source, 0 single-sourced, 0 waiting on a game-day word",
   "card quality: 100/100 on 2 live cards (bad lines the write-up put on them: 0, thin cards: 0, fact lines a card: 0.0, unit cards under the floor: 0)",
+  "slate check: all 72 of today's games named, priced and looked at",
   "no failed workflows",
   "alerts: engine key works",
   "tennis live prices: 0 live lines, 0 fresh",
   "all 1 backup sources answering",
   "every live bet today saved",
   "every upcoming game has its real teams",
-  "studies ran 7h ago",
-  "simulator ran 7h ago",
-  "engine ran 51 min ago",
+  "simulator ran 8h ago",
+  "engine ran 23 min ago",
   "pacer running",
   "tennis slate on time"
  ],
  "history": [
+  {
+   "at": "2026-11-29T16:02Z",
+   "fixes": [
+    "studies overdue (9h) - started sports_studies.yml"
+   ],
+   "problems": [
+    "studies last ran 9h ago - restarted"
+   ]
+  },
   {
    "at": "2026-11-29T14:26Z",
    "fixes": [],
@@ -505,11 +518,6 @@
   },
   {
    "at": "2026-11-28T05:08Z",
-   "fixes": [],
-   "problems": []
-  },
-  {
-   "at": "2026-11-28T05:01Z",
    "fixes": [],
    "problems": []
   }
