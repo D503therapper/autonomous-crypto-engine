@@ -1,5 +1,5 @@
 {
- "updated": "2026-11-29T22:25Z",
+ "updated": "2026-11-29T23:01Z",
  "games": [
   {
    "id": "ncaab:401920776",
@@ -580,8 +580,8 @@
    "away": "Malone",
    "home": "Kent State",
    "h1": null,
-   "why": "started",
-   "done": false,
+   "why": "final",
+   "done": true,
    "board": null,
    "lean": null
   },
@@ -637,8 +637,8 @@
    "away": "Hampton",
    "home": "American",
    "h1": null,
-   "why": "started",
-   "done": false,
+   "why": "final",
+   "done": true,
    "board": null,
    "lean": null
   },
@@ -652,8 +652,8 @@
    "away": "Iona",
    "home": "Bryant",
    "h1": null,
-   "why": "started",
-   "done": false,
+   "why": "final",
+   "done": true,
    "board": null,
    "lean": null
   },
@@ -712,8 +712,8 @@
    "away": "Portland",
    "home": "Stanford",
    "h1": null,
-   "why": "started",
-   "done": false,
+   "why": "final",
+   "done": true,
    "board": null,
    "lean": null
   },
@@ -727,8 +727,8 @@
    "away": "Queens",
    "home": "Houston",
    "h1": null,
-   "why": "started",
-   "done": false,
+   "why": "final",
+   "done": true,
    "board": null,
    "lean": null
   },
@@ -928,36 +928,19 @@
    "lean": null
   },
   {
-   "id": "ncaab:401925830",
+   "id": "ncaab:401916320",
    "league": "ncaab",
    "emoji": "\ud83c\udfc0",
-   "h1": {
-    "team": "Drake",
-    "p": 0.478,
-    "tie": 0.044,
-    "name": "1st half"
-   },
    "sport": "College Basketball",
    "season": "regular season",
-   "start": "2026-11-29T23:30Z",
-   "away": "North Texas",
-   "home": "Drake",
-   "why": "coin_flip",
+   "start": "2026-11-29T22:30Z",
+   "away": "Lipscomb",
+   "home": "Ohio State",
+   "h1": null,
+   "why": "started",
+   "done": false,
    "board": null,
-   "lean": {
-    "team": "North Texas",
-    "opp": "Drake",
-    "market": "ml",
-    "line": null,
-    "odds": -118,
-    "p": 0.511,
-    "win_p": 0.511,
-    "reasons": [
-     "the stronger team",
-     "sharp money moving this way",
-     "a small favorite away from home in Nov-Dec - those lose to their price (8 of 8 seasons)"
-    ]
-   }
+   "lean": null
   },
   {
    "id": "ncaab:401925898",
@@ -965,8 +948,8 @@
    "emoji": "\ud83c\udfc0",
    "h1": {
     "team": "Washington",
-    "p": 0.929,
-    "tie": 0.014,
+    "p": 0.91,
+    "tie": 0.016,
     "name": "1st half"
    },
    "sport": "College Basketball",
@@ -980,10 +963,10 @@
     "team": "Norfolk St",
     "opp": "Washington",
     "market": "spread",
-    "line": 22.5,
+    "line": 21.5,
     "odds": -112,
-    "p": 0.516,
-    "win_p": 0.026,
+    "p": 0.515,
+    "win_p": 0.036,
     "reasons": []
    }
   },
@@ -1021,7 +1004,7 @@
    "emoji": "\ud83c\udfc8",
    "h1": {
     "team": "Browns",
-    "p": 0.607,
+    "p": 0.6,
     "tie": 0.037,
     "name": "1st half"
    },
@@ -1037,9 +1020,9 @@
     "opp": "Raiders",
     "market": "ml",
     "line": null,
-    "odds": -273,
-    "p": 0.681,
-    "win_p": 0.681,
+    "odds": -256,
+    "p": 0.671,
+    "win_p": 0.671,
     "reasons": [
      "the stronger team",
      "sharp money moving this way",
@@ -1069,9 +1052,9 @@
     "opp": "Clippers",
     "market": "ml",
     "line": null,
-    "odds": -155,
-    "p": 0.593,
-    "win_p": 0.593,
+    "odds": -154,
+    "p": 0.592,
+    "win_p": 0.592,
     "reasons": [
      "the stronger team",
      "wins inside - the glass / few 3s (beat its price 3 of 3 seasons)"
