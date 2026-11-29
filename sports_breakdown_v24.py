@@ -855,6 +855,13 @@ def _stale(games, lg, team, name, before):
         return False
 
 
+def site_rec_ok(w, n):
+    """A home / road record is a line for our side only when it's a GOOD record: 60%+ won (GOOD_REC) and up by 2+
+    (11/29 preview - the Celtics card's "🧳 6-5 on the road for Celtics": a record up by one is filler, CLAUDE.md
+    'no record up by one'; 4-0 / 3-1 / 5-2 stand, 2-1 / 6-5 don't)."""
+    return n > 0 and w / n >= GOOD_REC and w - (n - w) >= 2
+
+
 def breakdown(leg, games, elo, injuries, used=None):
     """A plain-talk case for one leg: a list of short bullets ending with the bottom line."""
     try:                                                 # (11/16: the QB call reads the report this card is built on)
@@ -1373,7 +1380,8 @@ def breakdown(leg, games, elo, injuries, used=None):
         if len(_hm) >= 2:                                # (10/1: never vague - the home record, or nothing)
             _hr = _record(_hm, tid)
             _w = sum(1 for x in _hm if _line(x, tid).startswith("W"))
-            if 2 * _w > len(_hm):                        # (10/27: a losing home record is a knock, not a reason)
+            if site_rec_ok(_w, len(_hm)):                # (10/27: a losing home record is a knock, not a reason;
+                #                                              11/29: and a winning one only at 60%+, up by 2+)
                 out.append(v.say("home", [f"🏟️ {us} are {_hr} at home this year. Tough out in their own house.",
                                            f"🏟️ {us} take care of home: {_hr} in their building so far.",
                                            f"🏟️ {_hr} at home for {us}. They handle business in their own building.",
@@ -1390,7 +1398,7 @@ def breakdown(leg, games, elo, injuries, used=None):
         if len(_rd) >= 2:                                # (10/1: "they travel just fine" said nothing - the record does)
             _rr = _record(_rd, tid)
             _w = sum(1 for x in _rd if _line(x, tid).startswith("W"))
-            if 2 * _w > len(_rd):
+            if site_rec_ok(_w, len(_rd)):                # (11/29: "6-5 on the road for Celtics" - up by one)
                 out.append(v.say("road", [f"🧳 {us} are {_rr} on the road this year. They win in other people's houses.",
                                            f"🧳 Road game, no problem: {us} are {_rr} away from home this season.",
                                            f"🧳 {_rr} on the road for {us}.",

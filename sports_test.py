@@ -32797,6 +32797,15 @@ def test_sweep_1128_a_likely_goalie_is_never_said_as_the_goalie_on_the_update_li
     assert out[None] == ["🔄 Update: Joonas Korpisalo is projected in net for the Rangers now, not Dylan Garand (not confirmed yet)."], out
 
 
+
+def test_daily_1129_a_home_or_road_record_line_needs_a_good_record():
+    """11/29 preview: the Celtics +164 card said "🧳 6-5 on the road for Celtics." - a record up by one is filler. A site
+    record is a line only at 60%+ won and up by 2+."""
+    import sports_breakdown_v24 as v24
+    assert v24.site_rec_ok(4, 4) and v24.site_rec_ok(3, 4) and v24.site_rec_ok(5, 7)
+    assert not v24.site_rec_ok(6, 11) and not v24.site_rec_ok(2, 3) and not v24.site_rec_ok(1, 2)
+    assert not v24.site_rec_ok(0, 0) and not v24.site_rec_ok(3, 6)
+
 if __name__ == "__main__":
     os.environ.pop("ODDS_API_KEY", None)                 # (11/2: tests never spend the owner's Odds API credits)
     import sports_http as _sh

@@ -1,25 +1,25 @@
 {
  "all": {
-  "n": 151,
-  "beat": 52,
+  "n": 154,
+  "beat": 54,
   "same": 63,
-  "worse": 36,
-  "avg_pts": 0.39
+  "worse": 37,
+  "avg_pts": 0.41
  },
  "unit_plays": {
-  "n": 151,
-  "beat": 52,
+  "n": 154,
+  "beat": 54,
   "same": 63,
-  "worse": 36,
-  "avg_pts": 0.39
+  "worse": 37,
+  "avg_pts": 0.41
  },
  "by_kind": {
   "dog": {
-   "n": 36,
-   "beat": 7,
+   "n": 37,
+   "beat": 8,
    "same": 19,
    "worse": 10,
-   "avg_pts": -0.2
+   "avg_pts": -0.11
   },
   "lock": {
    "n": 17,
@@ -29,10 +29,10 @@
    "avg_pts": 1.16
   },
   "play": {
-   "n": 97,
-   "beat": 35,
+   "n": 99,
+   "beat": 36,
    "same": 39,
-   "worse": 23,
+   "worse": 24,
    "avg_pts": 0.48
   },
   "solo": {
@@ -59,11 +59,11 @@
    "avg_pts": 1.36
   },
   "ncaab": {
-   "n": 17,
-   "beat": 8,
+   "n": 19,
+   "beat": 9,
    "same": 4,
-   "worse": 5,
-   "avg_pts": 0.61
+   "worse": 6,
+   "avg_pts": 0.57
   },
   "ncaaf": {
    "n": 44,
@@ -80,11 +80,11 @@
    "avg_pts": 0.6
   },
   "nhl": {
-   "n": 53,
-   "beat": 16,
+   "n": 54,
+   "beat": 17,
    "same": 24,
    "worse": 13,
-   "avg_pts": 0.16
+   "avg_pts": 0.21
   }
  },
  "lock_by_size": {
@@ -118,8 +118,8 @@
   }
  },
  "spreads_moved": {
-  "n": 4,
-  "beat": 4,
+  "n": 7,
+  "beat": 7,
   "worse": 0,
   "avg_line_pts": 1.0,
   "picks": [
@@ -174,6 +174,45 @@
     "line_pts": 1.0,
     "units": 0.5,
     "result": "won"
+   },
+   {
+    "date": "2026-11-28",
+    "kind": "play",
+    "league": "ncaab",
+    "team": "Rider",
+    "line": 8.5,
+    "odds": -105,
+    "close_line": 7.5,
+    "close": -110,
+    "line_pts": 1.0,
+    "units": 0.5,
+    "result": "won"
+   },
+   {
+    "date": "2026-11-28",
+    "kind": "play",
+    "league": "ncaab",
+    "team": "Stony Brook",
+    "line": -5.5,
+    "odds": -113,
+    "close_line": -6.5,
+    "close": -110,
+    "line_pts": 1.0,
+    "units": 0.5,
+    "result": "lost"
+   },
+   {
+    "date": "2026-11-28",
+    "kind": "play",
+    "league": "ncaab",
+    "team": "Coastal",
+    "line": -10.5,
+    "odds": -118,
+    "close_line": -11.5,
+    "close": -110,
+    "line_pts": 1.0,
+    "units": 0.5,
+    "result": "lost"
    }
   ]
  },
@@ -2280,6 +2319,20 @@
   },
   {
    "date": "2026-11-28",
+   "kind": "dog",
+   "lean": false,
+   "league": "nhl",
+   "team": "Flames",
+   "market": "ml",
+   "line": null,
+   "odds": 154,
+   "close": 136,
+   "pts": 3.0,
+   "units": 2.0,
+   "result": "lost"
+  },
+  {
+   "date": "2026-11-28",
    "kind": "lock",
    "lean": false,
    "league": "ncaaf",
@@ -2291,6 +2344,34 @@
    "pts": 2.1,
    "units": 1.0,
    "result": "lost"
+  },
+  {
+   "date": "2026-11-28",
+   "kind": "play",
+   "lean": false,
+   "league": "ncaab",
+   "team": "LMU",
+   "market": "ml",
+   "line": null,
+   "odds": 110,
+   "close": 114,
+   "pts": -0.9,
+   "units": 2.0,
+   "result": "lost"
+  },
+  {
+   "date": "2026-11-28",
+   "kind": "play",
+   "lean": false,
+   "league": "ncaab",
+   "team": "Portland St",
+   "market": "ml",
+   "line": null,
+   "odds": 235,
+   "close": 220,
+   "pts": 1.4,
+   "units": 0.5,
+   "result": "won"
   }
  ]
 }
