@@ -1,5 +1,5 @@
 {
- "updated": "2026-11-29T22:06Z",
+ "updated": "2026-11-29T22:24Z",
  "games": [
   {
    "id": "ncaab:401920776",
@@ -356,8 +356,8 @@
    "away": "Rice",
    "home": "Arkansas St",
    "h1": null,
-   "why": "started",
-   "done": false,
+   "why": "final",
+   "done": true,
    "board": null,
    "lean": null
   },
@@ -490,8 +490,8 @@
    "away": "E Washington",
    "home": "Wyoming",
    "h1": null,
-   "why": "started",
-   "done": false,
+   "why": "final",
+   "done": true,
    "board": null,
    "lean": null
   },
@@ -505,8 +505,8 @@
    "away": "MD Eastern",
    "home": "Longwood",
    "h1": null,
-   "why": "started",
-   "done": false,
+   "why": "final",
+   "done": true,
    "board": null,
    "lean": null
   },
@@ -520,8 +520,8 @@
    "away": "Tennessee St",
    "home": "Oklahoma St",
    "h1": null,
-   "why": "started",
-   "done": false,
+   "why": "final",
+   "done": true,
    "board": null,
    "lean": null
   },
@@ -550,8 +550,8 @@
    "away": "West Florida",
    "home": "Florida St",
    "h1": null,
-   "why": "started",
-   "done": false,
+   "why": "final",
+   "done": true,
    "board": null,
    "lean": null
   },
@@ -838,6 +838,96 @@
    "lean": null
   },
   {
+   "id": "nhl:401892824",
+   "league": "nhl",
+   "emoji": "\ud83c\udfd2",
+   "sport": "NHL",
+   "season": "regular season",
+   "start": "2026-11-29T22:00Z",
+   "away": "Canucks",
+   "home": "Bruins",
+   "h1": null,
+   "why": "started",
+   "done": false,
+   "board": null,
+   "lean": null
+  },
+  {
+   "id": "ncaab:401922213",
+   "league": "ncaab",
+   "emoji": "\ud83c\udfc0",
+   "sport": "College Basketball",
+   "season": "regular season",
+   "start": "2026-11-29T22:00Z",
+   "away": "FGCU",
+   "home": "LSU N Orleans",
+   "h1": null,
+   "why": "started",
+   "done": false,
+   "board": null,
+   "lean": null
+  },
+  {
+   "id": "ncaab:401925067",
+   "league": "ncaab",
+   "emoji": "\ud83c\udfc0",
+   "sport": "College Basketball",
+   "season": "regular season",
+   "start": "2026-11-29T22:00Z",
+   "away": "Nicholls",
+   "home": "Texas St",
+   "h1": null,
+   "why": "started",
+   "done": false,
+   "board": null,
+   "lean": null
+  },
+  {
+   "id": "ncaab:401926754",
+   "league": "ncaab",
+   "emoji": "\ud83c\udfc0",
+   "sport": "College Basketball",
+   "season": "regular season",
+   "start": "2026-11-29T22:00Z",
+   "away": "Point",
+   "home": "Samford",
+   "h1": null,
+   "why": "started",
+   "done": false,
+   "board": null,
+   "lean": null
+  },
+  {
+   "id": "nba:401910053",
+   "league": "nba",
+   "emoji": "\ud83c\udfc0",
+   "sport": "NBA",
+   "season": "regular season",
+   "start": "2026-11-29T22:00Z",
+   "away": "Suns",
+   "home": "Jazz",
+   "h1": null,
+   "why": "started",
+   "done": false,
+   "board": null,
+   "lean": null
+  },
+  {
+   "id": "ncaab:401925665",
+   "league": "ncaab",
+   "emoji": "\ud83c\udfc0",
+   "sport": "College Basketball",
+   "season": "regular season",
+   "start": "2026-11-29T22:00Z",
+   "away": "UA Monticello",
+   "home": "Alabama St",
+   "h1": null,
+   "why": "started",
+   "done": false,
+   "board": null,
+   "lean": null
+  },
+  {
    "id": "nba:401910056",
    "league": "nba",
    "emoji": "\ud83c\udfc0",
@@ -997,16 +1087,16 @@
    "league": "ncaab",
    "emoji": "\ud83c\udfc0",
    "h1": {
-    "team": "North Texas",
-    "p": 0.495,
+    "team": "Drake",
+    "p": 0.478,
     "tie": 0.044,
     "name": "1st half"
    },
    "sport": "College Basketball",
    "season": "regular season",
    "start": "2026-11-29T23:30Z",
-   "away": "Drake",
-   "home": "North Texas",
+   "away": "North Texas",
+   "home": "Drake",
    "why": "coin_flip",
    "board": null,
    "lean": {
@@ -1015,10 +1105,11 @@
     "market": "ml",
     "line": null,
     "odds": -118,
-    "p": 0.522,
-    "win_p": 0.522,
+    "p": 0.51,
+    "win_p": 0.51,
     "reasons": [
      "the stronger team",
+     "sharp money moving this way",
      "a small favorite away from home in Nov-Dec - those lose to their price (8 of 8 seasons)"
     ]
    }
@@ -1085,7 +1176,7 @@
    "emoji": "\ud83c\udfc8",
    "h1": {
     "team": "Browns",
-    "p": 0.598,
+    "p": 0.609,
     "tie": 0.037,
     "name": "1st half"
    },
@@ -1101,9 +1192,9 @@
     "opp": "Raiders",
     "market": "ml",
     "line": null,
-    "odds": -253,
-    "p": 0.669,
-    "win_p": 0.669,
+    "odds": -273,
+    "p": 0.684,
+    "win_p": 0.684,
     "reasons": [
      "the stronger team",
      "sharp money moving this way",
@@ -1236,7 +1327,7 @@
    "emoji": "\ud83c\udfd2",
    "h1": {
     "team": "Penguins",
-    "p": 0.356,
+    "p": 0.357,
     "tie": 0.299,
     "name": "1st period"
    },
@@ -1371,7 +1462,7 @@
     "opp": "Missouri St",
     "market": "spread",
     "line": 7.5,
-    "odds": -110,
+    "odds": -117,
     "p": 0.501,
     "win_p": 0.217,
     "reasons": []
