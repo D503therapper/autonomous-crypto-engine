@@ -31948,6 +31948,7 @@
      "game:nonconf"
     ],
     "dec": 2.1,
+    "decider": {},
     "def_first": false,
     "dog_bad": [],
     "dog_ctx": {
@@ -31995,6 +31996,10 @@
     "fbs_game": null,
     "fired_on": null,
     "first_timer": false,
+    "flow": {
+     "a": "35,42",
+     "h": "32,52"
+    },
     "form_state": [
      9.0,
      4,
@@ -32077,7 +32082,7 @@
     "rep_off_wait": {},
     "rep_status": {},
     "rested_vs_b2b": false,
-    "result": null,
+    "result": "lost",
     "revenge": false,
     "road_opener": false,
     "roster_cut": [
@@ -32086,7 +32091,9 @@
     ],
     "roster_new": 0.06,
     "roster_tin": 0.822,
+    "score": "LMU 77 @ UC San Diego 84",
     "season_games": null,
+    "settled": "2026-11-29T06:00Z",
     "side": "away",
     "sold": [
      "\ud83e\uddf2|6,1,4",
@@ -32141,12 +32148,14 @@
    "two_at": 5
   },
   "p_hit": 0.4532,
-  "pnl": 0.0,
+  "pnl": -100.0,
   "posted": "2026-11-28T16:00Z",
   "round": 1,
+  "settled": "2026-11-29T06:00Z",
   "stake": 100.0,
-  "status": "open",
-  "tier": "value"
+  "status": "lost",
+  "tier": "value",
+  "units": 2.0
  },
  {
   "american": 235,
