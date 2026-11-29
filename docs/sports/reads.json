@@ -1,5 +1,5 @@
 {
- "updated": "2026-11-29T01:15Z",
+ "updated": "2026-11-29T01:49Z",
  "games": [
   {
    "id": "ncaaf:401858311",
@@ -1687,8 +1687,8 @@
    "away": "Lightning",
    "home": "Panthers",
    "h1": null,
-   "why": "started",
-   "done": false,
+   "why": "final",
+   "done": true,
    "board": null,
    "lean": null
   },
@@ -1702,8 +1702,8 @@
    "away": "Nets",
    "home": "Hornets",
    "h1": null,
-   "why": "started",
-   "done": false,
+   "why": "final",
+   "done": true,
    "board": null,
    "lean": null
   },
@@ -2136,6 +2136,21 @@
    "lean": null
   },
   {
+   "id": "ncaab:401916308",
+   "league": "ncaab",
+   "emoji": "\ud83c\udfc0",
+   "sport": "College Basketball",
+   "season": "regular season",
+   "start": "2026-11-29T01:00Z",
+   "away": "California",
+   "home": "Minnesota",
+   "h1": null,
+   "why": "started",
+   "done": false,
+   "board": null,
+   "lean": null
+  },
+  {
    "id": "ncaab:401917968",
    "league": "ncaab",
    "emoji": "\ud83c\udfc0",
@@ -2226,123 +2241,19 @@
    "lean": null
   },
   {
-   "id": "ncaaf:401856873",
-   "league": "ncaaf",
-   "emoji": "\ud83c\udfc8",
-   "h1": {
-    "team": "Arizona",
-    "p": 0.646,
-    "tie": 0.031,
-    "name": "1st half"
-   },
-   "sport": "College Football",
+   "id": "nba:401910050",
+   "league": "nba",
+   "emoji": "\ud83c\udfc0",
+   "sport": "NBA",
    "season": "regular season",
-   "start": "2026-11-29T02:00Z",
-   "away": "Arizona St",
-   "home": "Arizona",
-   "why": "coin_flip",
+   "start": "2026-11-29T01:30Z",
+   "away": "76ers",
+   "home": "Rockets",
+   "h1": null,
+   "why": "started",
+   "done": false,
    "board": null,
-   "lean": {
-    "team": "Arizona",
-    "opp": "Arizona St",
-    "market": "spread",
-    "line": -9.5,
-    "odds": -112,
-    "p": 0.511,
-    "win_p": 0.695,
-    "reasons": [
-     "the stronger team"
-    ]
-   }
-  },
-  {
-   "id": "nhl:401892821",
-   "league": "nhl",
-   "emoji": "\ud83c\udfd2",
-   "h1": {
-    "team": "Kings",
-    "p": 0.381,
-    "tie": 0.299,
-    "name": "1st period"
-   },
-   "sport": "NHL",
-   "season": "regular season",
-   "start": "2026-11-29T02:00Z",
-   "away": "Ducks",
-   "home": "Kings",
-   "why": "no_value",
-   "board": null,
-   "lean": {
-    "team": "Ducks",
-    "opp": "Kings",
-    "market": "spread",
-    "line": 1.5,
-    "odds": -205,
-    "p": 0.659,
-    "win_p": 0.442,
-    "reasons": []
-   }
-  },
-  {
-   "id": "ncaaf:401864548",
-   "league": "ncaaf",
-   "emoji": "\ud83c\udfc8",
-   "h1": {
-    "team": "UNLV",
-    "p": 0.592,
-    "tie": 0.033,
-    "name": "1st half"
-   },
-   "sport": "College Football",
-   "season": "regular season",
-   "start": "2026-11-29T02:00Z",
-   "away": "Nevada",
-   "home": "UNLV",
-   "why": "tight",
-   "board": null,
-   "lean": {
-    "team": "UNLV",
-    "opp": "Nevada",
-    "market": "ml",
-    "line": null,
-    "odds": -192,
-    "p": 0.631,
-    "win_p": 0.631,
-    "reasons": [
-     "the stronger team",
-     "better QB play lately"
-    ]
-   }
-  },
-  {
-   "id": "nhl:401892820",
-   "league": "nhl",
-   "emoji": "\ud83c\udfd2",
-   "h1": {
-    "team": "Avalanche",
-    "p": 0.438,
-    "tie": 0.292,
-    "name": "1st period"
-   },
-   "sport": "NHL",
-   "season": "regular season",
-   "start": "2026-11-29T02:00Z",
-   "away": "Sharks",
-   "home": "Avalanche",
-   "why": "no_value",
-   "board": null,
-   "lean": {
-    "team": "Avalanche",
-    "opp": "Sharks",
-    "market": "ml",
-    "line": null,
-    "odds": -238,
-    "p": 0.678,
-    "win_p": 0.678,
-    "reasons": [
-     "the stronger team"
-    ]
-   }
+   "lean": null
   },
   {
    "id": "ncaaf:401856874",
@@ -2350,7 +2261,7 @@
    "emoji": "\ud83c\udfc8",
    "h1": {
     "team": "Houston",
-    "p": 0.56,
+    "p": 0.565,
     "tie": 0.033,
     "name": "1st half"
    },
@@ -2366,9 +2277,9 @@
     "opp": "Baylor",
     "market": "ml",
     "line": null,
-    "odds": -162,
-    "p": 0.593,
-    "win_p": 0.593,
+    "odds": -166,
+    "p": 0.6,
+    "win_p": 0.6,
     "reasons": [
      "the stronger team"
     ]
@@ -2535,7 +2446,7 @@
    "emoji": "\ud83c\udfc8",
    "h1": {
     "team": "Hawai'i",
-    "p": 0.714,
+    "p": 0.712,
     "tie": 0.028,
     "name": "1st half"
    },
@@ -2551,10 +2462,12 @@
     "opp": "Hawai'i",
     "market": "spread",
     "line": 13.5,
-    "odds": -108,
+    "odds": -112,
     "p": 0.501,
-    "win_p": 0.196,
-    "reasons": []
+    "win_p": 0.198,
+    "reasons": [
+     "sharp money moving this way"
+    ]
    }
   },
   {
