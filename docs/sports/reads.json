@@ -1,5 +1,5 @@
 {
- "updated": "2026-11-29T20:41Z",
+ "updated": "2026-11-29T20:53Z",
  "games": [
   {
    "id": "ncaab:401920776",
@@ -251,8 +251,8 @@
    "away": "GA South-East",
    "home": "Mercer",
    "h1": null,
-   "why": "started",
-   "done": false,
+   "why": "final",
+   "done": true,
    "board": null,
    "lean": null
   },
@@ -311,8 +311,8 @@
    "away": "New Hampshire",
    "home": "Holy Cross",
    "h1": null,
-   "why": "started",
-   "done": false,
+   "why": "final",
+   "done": true,
    "board": null,
    "lean": null
   },
@@ -556,6 +556,36 @@
    "lean": null
   },
   {
+   "id": "nba:401910054",
+   "league": "nba",
+   "emoji": "\ud83c\udfc0",
+   "sport": "NBA",
+   "season": "regular season",
+   "start": "2026-11-29T20:30Z",
+   "away": "Heat",
+   "home": "Cavaliers",
+   "h1": null,
+   "why": "started",
+   "done": false,
+   "board": null,
+   "lean": null
+  },
+  {
+   "id": "ncaab:401928842",
+   "league": "ncaab",
+   "emoji": "\ud83c\udfc0",
+   "sport": "College Basketball",
+   "season": "regular season",
+   "start": "2026-11-29T20:45Z",
+   "away": "Malone",
+   "home": "Kent State",
+   "h1": null,
+   "why": "started",
+   "done": false,
+   "board": null,
+   "lean": null
+  },
+  {
    "id": "nba:401910052",
    "league": "nba",
    "emoji": "\ud83c\udfc0",
@@ -580,65 +610,6 @@
      "the NBA dog score backs it: +2 (our read +0 points on the price, every NBA dog study weighed)"
     ],
     "result": null
-   }
-  },
-  {
-   "id": "nfl:401873092",
-   "league": "nfl",
-   "emoji": "\ud83c\udfc8",
-   "h1": {
-    "team": "Commanders",
-    "p": 0.64,
-    "tie": 0.036,
-    "name": "1st half"
-   },
-   "sport": "NFL",
-   "season": "regular season",
-   "start": "2026-11-29T21:25Z",
-   "away": "Commanders",
-   "home": "Cardinals",
-   "why": "coin_flip",
-   "board": null,
-   "lean": {
-    "team": "Cardinals",
-    "opp": "Commanders",
-    "market": "spread",
-    "line": 6.0,
-    "odds": -106,
-    "p": 0.505,
-    "win_p": 0.274,
-    "reasons": []
-   }
-  },
-  {
-   "id": "nfl:401873091",
-   "league": "nfl",
-   "emoji": "\ud83c\udfc8",
-   "h1": {
-    "team": "Seahawks",
-    "p": 0.521,
-    "tie": 0.039,
-    "name": "1st half"
-   },
-   "sport": "NFL",
-   "season": "regular season",
-   "start": "2026-11-29T21:25Z",
-   "away": "Seahawks",
-   "home": "49ers",
-   "why": "coin_flip",
-   "board": null,
-   "lean": {
-    "team": "Seahawks",
-    "opp": "49ers",
-    "market": "ml",
-    "line": null,
-    "odds": -119,
-    "p": 0.55,
-    "win_p": 0.55,
-    "reasons": [
-     "sharp money moving this way",
-     "better rested"
-    ]
    }
   },
   {
@@ -781,9 +752,9 @@
     "team": "Lipscomb",
     "opp": "Ohio State",
     "market": "spread",
-    "line": 25.5,
-    "odds": -116,
-    "p": 0.519,
+    "line": 24.5,
+    "odds": -104,
+    "p": 0.518,
     "win_p": 0.019,
     "reasons": []
    }
