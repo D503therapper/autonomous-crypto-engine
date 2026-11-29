@@ -1236,6 +1236,9 @@ def candidates(games, model, now=None, day=None, injuries=None):
                     "big_cover": sports_form.big_cover(lg, g[side], g["start"]),
                     "revenge": lg in sports_form.REVENGE and ATS[1].get((lg, g[side], g[other]), 0) <= -sports_form.REVENGE[lg],
                     "outshot_me": outshot(lg, g[side], g["start"]), "outshot_opp": outshot(lg, g[other], g["start"]),
+                    "hrs_me": sports_form.hours_since(LAST_STARTS, lg, g[side], g["start"]) if lg in sports_form.B2B_LEAGUES else None,
+                    "hrs_opp": sports_form.hours_since(LAST_STARTS, lg, g[other], g["start"]) if lg in sports_form.B2B_LEAGUES else None,
+                    "day_game_me": lg in sports_form.B2B_LEAGUES and sports_form.off_day_game(LAST_STARTS, lg, g[side], g["start"]),   # ☀️ 11/29
                     "rested_vs_b2b": lg in sports_form.B2B_LEAGUES and sports_form.played_yesterday(LAST_STARTS, lg, g[other], g["start"])
                     and not sports_form.played_yesterday(LAST_STARTS, lg, g[side], g["start"]),
                     "tired_vs_rested": lg in sports_form.B2B_LEAGUES and sports_form.played_yesterday(LAST_STARTS, lg, g[side], g["start"])
@@ -4166,6 +4169,31 @@ MAX_PLAY_NO_ABSENCE_FROM = "2026-11-25"   # ...and from the same day THE 8+ IS T
 #   but 5-2 / 7-3 on the boards - nothing to cut on; it stays the tracker lead it is.
 
 
+MAX_PLAY_RESTED_FROM = "2026-11-30"   # ☀️ 11/29 daily studies S1 (the open question from the 11/28 sweep): THE 💎 SPOT'S "RESTED"
+#   DOG IS A DOG THAT HAD THE NIGHT OFF. The 11/28 Flames +154 were the max play at 2u thirty hours after a 1 PM game
+#   in New Jersey: the 29-hour clock (sports_form.B2B_HOURS) read no back-to-back, so the leg carried rested_vs_b2b, the
+#   +3 and the 💎 (without the 3 the score was 6.4 - a ½u Dog past +150). Hockey 2018-26 at ESPN's close
+#   (results/studies/daily_1129/): the dog that played a day game yesterday (29-36 hours) against a favorite on a
+#   back-to-back 8-16, -16.9% on 24 (2026-27: 0-4; the close moved 3.5 points of win chance AWAY from it since the open
+#   on 14, toward the dog with a full day off +0.7 on 221), the dog with a full day off +4.1% on 519; at every price a
+#   day-game side against a rested team won 22 of 65 where the close expected 30.0 (z -2.05, both halves). Twenty-four
+#   bets is no edge and no fade - the +3 for the favorite's back-to-back STAYS (that half of the fact is true; at every
+#   price the day-game side against a back-to-back side won 23 of 43 where the close expected 20.3) - but a bigger size
+#   is a confidence signal and its named fact has to be true: from the games of this Pacific day a dog whose last game
+#   started inside sports_form.DAY_GAME_HOURS (36) is NOT the max-play spot. Only ever takes the 💎 off (about 3 such
+#   dogs a season, the 8+ ones about 1): the Dog of the Day still posts on its own gate at its own size, a posted pick
+#   keeps its units (the Flames' 2u stays). None = as before (the owner's option).
+
+
+def max_play_rested(leg):
+    """☀️ Is the max play's "rested" true: from MAX_PLAY_RESTED_FROM a dog that played a day game yesterday (its last
+    game started inside sports_form.DAY_GAME_HOURS - leg["day_game_me"] / leg["hrs_me"]) is not rested."""
+    if not MAX_PLAY_RESTED_FROM or pt_day(leg) < MAX_PLAY_RESTED_FROM:
+        return True
+    hrs = leg.get("hrs_me")
+    return not (leg.get("day_game_me") or (hrs is not None and hrs < sports_form.DAY_GAME_HOURS))
+
+
 def max_play_units(day=""):
     """💎 the max play's units for a pick dated `day`: MAX_PLAY_UNITS (3u) before MAX_PLAY_2U_FROM, MAX_PLAY_UNITS_1125 (2u)
     from it (None = 3u always). The pick's date decides - a posted pick keeps its units."""
@@ -4193,6 +4221,7 @@ def max_play_leg(leg):
     MAX_PLAY_FROM (its Pacific day)?"""
     return bool(leg.get("league") in MAX_PLAY_LEAGUES and leg.get("market", "ml") == "ml"
                 and DOG_MIN <= (leg.get("odds") or 0) <= DAILY_DOG_MAX and leg.get("rested_vs_b2b")
+                and max_play_rested(leg)                 # ☀️ 11/29: never a dog that played a day game yesterday
                 and max_play_score(leg) >= MAX_PLAY_SCORE and pt_day(leg) >= MAX_PLAY_FROM)
 
 

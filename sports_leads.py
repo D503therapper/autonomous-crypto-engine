@@ -568,6 +568,7 @@ def tags(c, sports):
     t += daily_1125_tags(c, sports)                          # 11/25 daily studies: the college hoops second-half road team (LEADS)
     t += daily_1126_tags(c, sports)                          # 11/26 daily studies: the hockey dog with top-fifth special teams (a LEAD)
     t += daily_1127_tags(c, sports)                          # 11/27 daily studies: beat up on the glass last game, neutral floor (two LEADS)
+    t += daily_1129_tags(c, sports)                          # 11/29 daily studies: the hockey side that played a day game yesterday (two LEADS)
     t += daily_1119_tags(c, sports)                          # 11/19 daily studies: the NHL dog off a wire-to-wire win vs
     #                                                          a team that never led, the hoops two-scorer dog (two LEADS)
     return t + sharp
@@ -1180,6 +1181,38 @@ NCAAB_2H_ROAD_FAV_TAG = "college hoops second-half road team laying points (fade
 
 NCAAB_GLASS_NIGHT_TAG = "college hoops neutral-floor spread side beat up on the glass last game (fade) (lead)"   # 11/27 daily S2:
 NCAAB_VS_GLASS_NIGHT_TAG = "college hoops neutral-floor spread side across a team beat up on the glass last game (lead)"   # LEADS, judge at 40 each
+
+
+DAILY_1129_FROM = "2026-11-30"   # 11/29 daily studies (results/studies/daily_1129/ S1 / S2): logs from the 11/30 games
+NHL_DAY_GAME_FADE_TAG = "NHL side off a day game yesterday (29-36h) vs a team with a full day off (fade)"   # a LEAD, tracked
+#   only: at every price 2018-26 that side won 22 of 65 where the no-vig close expected 30.0 (z -2.05; 9 of 27 against
+#   11.9 in 2018-21, 13 of 38 against 18.1 in 2022-26), flat -27.3% - a real back-to-back side there is 788 of 1,891
+#   against 848.8 (z -2.9). About 8 a season. Judge at 30 graded: under 40% won = the five checks as "a day game
+#   yesterday reads as a back-to-back" in hockey's tired-vs-rested weight; 50%+ = dropped.
+NHL_DAY_GAME_DOG_TAG = "NHL dog off a day game yesterday vs a favorite on a back-to-back (not the max play)"   # the 💎 rule's
+#   own record (sports.MAX_PLAY_RESTED_FROM): 8-16, -16.9% on 24 at the close 2018-26, 2026-27 0-4. About 3 a season -
+#   read with the max play at the Monday review, never by the board.
+
+
+def daily_1129_tags(c, sports):
+    """11/29 daily studies S1 / S2: a hockey moneyline side whose last game started 29-36 hours ago (a day game
+    yesterday - the row's hrs_me / hrs_opp, sports_form.hours_since) against a team with a full day off, and the dog in
+    that spot against a favorite on a back-to-back (the max play's left-out dog). Two LEADS, never read by the board."""
+    try:
+        if c.get("league") != "nhl" or c.get("market", "ml") != "ml" or sports.pt_day(c) < DAILY_1129_FROM:
+            return []
+        import sports_form
+        me, th, o = c.get("hrs_me"), c.get("hrs_opp"), c.get("odds") or 0
+        if me is None or th is None or not (sports_form.B2B_HOURS < me < sports_form.DAY_GAME_HOURS):
+            return []
+        t = []
+        if th >= sports_form.DAY_GAME_HOURS and -200 <= o <= 350:
+            t.append(NHL_DAY_GAME_FADE_TAG)
+        if th <= sports_form.B2B_HOURS and 100 <= o <= 350:
+            t.append(NHL_DAY_GAME_DOG_TAG)
+        return t
+    except Exception:                                        # noqa: BLE001 - a lead never breaks the board
+        return []
 
 
 def daily_1127_tags(c, sports):
