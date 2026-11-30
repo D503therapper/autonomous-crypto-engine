@@ -32390,3 +32390,24 @@ error: failed to push some refs to 'https://githu
 [2026-11-30 11:05 UTC] crypto/breakout  equity $477.30 (-4.5%) 0 open  market DOWN
 [2026-11-30 11:05 UTC] crypto/hold_btc  equity $368.99 (-26.2%) 1 open  market DOWN
    social heat top: WLFI 37 (37/0/0), EUL 35 (35/0/0), PENGU 29 (29/0/0), PONS 28 (24/0/4), CASHCAT 27 (13/0/14)
+   dex screen: REJECT GEOD@solana liq $148,116 - mint authority; lp holders unknown
+   dex screen: REJECT INFI@base liq $4,332 - liquidity $4,332 < $100,000; 24h volume $114 < $100,000; no buys or no sells in 24h
+   dex screen: REJECT PAXG@ethereum liq $2,229,386 - goplus partial data: is_mintable/hidden_owner/can_take_back_ownership/owner_change_balance/transfer_pausable/is_blacklisted/selfdestruct unknown; honeypot_with_same_creator; is_proxy
+   dex screen: REJECT GROKTIMUS@solana liq $98,704 - liquidity $98,704 < $100,000
+   dex screen: REJECT HYPE@solana liq $558,571 - mint authority; lp holders unknown
+   dex screen: REJECT BANANA@ethereum liq $2,077,901 - is_whitelisted; honeypot_with_same_creator; top-10 holders 55%
+   dex screen: REJECT KIBO@solana liq $14,556,910 - holders unknown; lp holders unknown; rugcheck danger: Large Amount of LP Unlocked; rugcheck lp locked 0% < 95%; rugcheck score 61
+   dex screen: REJECT WOJAK@solana liq $238,297 - lp holders unknown; rugcheck lp locked 83% < 95%
+   dex screen: REJECT ICNT@base liq $143,706 - is_mintable; hidden_owner; owner_change_balance; top-10 holders 48%; lp locked 0% < 95%
+   dex screen: PASS PEPE@ethereum liq $23,018,419
+   dex scanner: 2,986 pools (solana 1,913 / base 689 / ethereum 384), refresh cycle 121s (hot 118s), 3058 calls (109 feed, 429s 0, failed 0), 88,469 refreshed (12707 no pair), +79 added / -74 dropped (dead 69, stale 5, cap 0), movers 0 + warming 0 -> queued 0, screened 0 (passed 0), bought 0
+[2026-11-30 12:05 UTC] crypto/early_mover equity $0.00 (-100.0%) 0 open  market DOWN
+[2026-11-30 12:05 UTC] crypto/mover     equity $88.21 (-82.4%) 0 open  market DOWN
+[2026-11-30 12:05 UTC] crypto/announce  equity $480.79 (-3.8%) 0 open  market DOWN
+[2026-11-30 12:05 UTC] crypto/chaser    equity $500.00 (+0.0%) 0 open  market DOWN
+[2026-11-30 12:05 UTC] crypto/social_heat equity $316.02 (-36.8%) 1 open  market DOWN
+[2026-11-30 12:05 UTC] crypto/breakout10 equity $385.19 (-23.0%) 0 open  market DOWN
+[2026-11-30 12:05 UTC] crypto/momentum  equity $418.69 (-16.3%) 0 open  market DOWN
+[2026-11-30 12:05 UTC] crypto/breakout  equity $477.30 (-4.5%) 0 open  market DOWN
+[2026-11-30 12:05 UTC] crypto/hold_btc  equity $367.22 (-26.6%) 1 open  market DOWN
+   social heat top: WLFI 37 (37/0/0), EUL 35 (35/0/0), PONS 30 (27/0/4), PENGU 29 (29/0/0), BTC 21 (21/0/0)
