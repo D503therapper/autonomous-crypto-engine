@@ -285,6 +285,24 @@
     "streak"
    ],
    "league": "nba",
+   "outcome": "fav_cover",
+   "price_said": 21.5,
+   "record": "25-18",
+   "season": 2026,
+   "side": 0,
+   "situation": "sunday",
+   "streak": 6,
+   "strength": 4.07,
+   "trend": "underdogs cover",
+   "upcoming": [],
+   "upcoming_names": [],
+   "verdict": "coin flip"
+  },
+  {
+   "families": [
+    "streak"
+   ],
+   "league": "nba",
    "outcome": "total",
    "price_said": 28.5,
    "record": "34-23",
@@ -312,24 +330,6 @@
    "streak": 5,
    "strength": 3.46,
    "trend": "over",
-   "upcoming": [],
-   "upcoming_names": [],
-   "verdict": "coin flip"
-  },
-  {
-   "families": [
-    "streak"
-   ],
-   "league": "nba",
-   "outcome": "fav_cover",
-   "price_said": 21.0,
-   "record": "24-18",
-   "season": 2026,
-   "side": 0,
-   "situation": "sunday",
-   "streak": 5,
-   "strength": 3.43,
-   "trend": "underdogs cover",
    "upcoming": [],
    "upcoming_names": [],
    "verdict": "coin flip"
@@ -1445,6 +1445,24 @@
    "families": [
     "rate"
    ],
+   "league": "nba",
+   "outcome": "fav_ml",
+   "price_said": 29.1,
+   "record": "30-13",
+   "season": 2026,
+   "side": 1,
+   "situation": "sunday",
+   "streak": 2,
+   "strength": 0.31,
+   "trend": "favorites win",
+   "upcoming": [],
+   "upcoming_names": [],
+   "verdict": "coin flip"
+  },
+  {
+   "families": [
+    "rate"
+   ],
    "league": "ncaab",
    "outcome": "home",
    "price_said": 146.3,
@@ -1615,24 +1633,6 @@
    ],
    "league": "nba",
    "outcome": "fav_ml",
-   "price_said": 28.5,
-   "record": "29-13",
-   "season": 2026,
-   "side": 1,
-   "situation": "sunday",
-   "streak": 1,
-   "strength": 0.17,
-   "trend": "favorites win",
-   "upcoming": [],
-   "upcoming_names": [],
-   "verdict": "coin flip"
-  },
-  {
-   "families": [
-    "rate"
-   ],
-   "league": "nba",
-   "outcome": "fav_ml",
    "price_said": 101.8,
    "record": "102-29",
    "season": 2026,
@@ -1642,10 +1642,12 @@
    "strength": 0.04,
    "trend": "favorites win",
    "upcoming": [
-    "nba:401910063"
+    "nba:401910063",
+    "nba:401910064"
    ],
    "upcoming_names": [
-    "Thunder @ Nets"
+    "Thunder @ Nets",
+    "Lakers @ Rockets"
    ],
    "verdict": "coin flip"
   },
@@ -1989,13 +1991,13 @@
    ],
    "league": "nba",
    "outcome": "fav_ml",
-   "price_said": 117.5,
-   "record": "113-59",
+   "price_said": 118.1,
+   "record": "114-59",
    "season": 2026,
    "side": 1,
    "situation": "home favorite",
-   "streak": 1,
-   "strength": -0.76,
+   "streak": 2,
+   "strength": -0.69,
    "trend": "favorites win",
    "upcoming": [
     "nba:401910061",
@@ -2365,13 +2367,13 @@
    "hit": 0.6902,
    "hit_new": 0.6928,
    "hit_old": 0.6876,
-   "n": 242949,
-   "n_new": 121475,
-   "n_old": 121474,
+   "n": 242952,
+   "n_new": 121476,
+   "n_old": 121476,
    "said": 0.6815,
    "status": "watch only",
    "to": "2026-11-29",
-   "z": 9.92
+   "z": 9.93
   },
   "mlb|all": {
    "edge": 0.0043,
@@ -2522,16 +2524,16 @@
    "edge_new": -0.0023,
    "edge_old": -0.0019,
    "from": "2018-10-18",
-   "hit": 0.6627,
+   "hit": 0.6628,
    "hit_new": 0.668,
    "hit_old": 0.6575,
-   "n": 34622,
-   "n_new": 17311,
-   "n_old": 17311,
+   "n": 34625,
+   "n_new": 17313,
+   "n_old": 17312,
    "said": 0.6648,
    "status": "watch only",
    "to": "2026-11-29",
-   "z": -0.87
+   "z": -0.85
   },
   "nba|rate": {
    "edge": -0.0029,
@@ -2541,13 +2543,13 @@
    "hit": 0.6832,
    "hit_new": 0.6886,
    "hit_old": 0.6778,
-   "n": 24535,
-   "n_new": 12268,
-   "n_old": 12267,
+   "n": 24537,
+   "n_new": 12269,
+   "n_old": 12268,
    "said": 0.6861,
    "status": "watch only",
    "to": "2026-11-29",
-   "z": -1.04
+   "z": -1.03
   },
   "nba|rate|fav_cover": {
    "edge": -0.0311,
@@ -2566,20 +2568,20 @@
    "z": -1.5
   },
   "nba|rate|fav_ml": {
-   "edge": -0.0028,
-   "edge_new": -0.0018,
+   "edge": -0.0027,
+   "edge_new": -0.0016,
    "edge_old": -0.0038,
    "from": "2018-10-18",
-   "hit": 0.7032,
-   "hit_new": 0.7084,
-   "hit_old": 0.6981,
-   "n": 21014,
-   "n_new": 10507,
-   "n_old": 10507,
+   "hit": 0.7033,
+   "hit_new": 0.7085,
+   "hit_old": 0.698,
+   "n": 21016,
+   "n_new": 10508,
+   "n_old": 10508,
    "said": 0.706,
    "status": "watch only",
    "to": "2026-11-29",
-   "z": -0.91
+   "z": -0.9
   },
   "nba|rate|home": {
    "edge": -0.0032,
@@ -2614,36 +2616,36 @@
    "z": 0.83
   },
   "nba|streak": {
-   "edge": -0.0,
+   "edge": 0.0,
    "edge_new": 0.0018,
-   "edge_old": -0.0019,
+   "edge_old": -0.0018,
    "from": "2018-10-19",
    "hit": 0.613,
    "hit_new": 0.6184,
-   "hit_old": 0.6076,
-   "n": 10087,
+   "hit_old": 0.6077,
+   "n": 10088,
    "n_new": 5044,
-   "n_old": 5043,
+   "n_old": 5044,
    "said": 0.613,
    "status": "watch only",
    "to": "2026-11-29",
-   "z": -0.01
+   "z": 0.0
   },
   "nba|streak|fav_cover": {
-   "edge": -0.0111,
-   "edge_new": -0.0122,
+   "edge": -0.0108,
+   "edge_new": -0.0116,
    "edge_old": -0.0099,
    "from": "2018-11-04",
-   "hit": 0.4889,
-   "hit_new": 0.4878,
+   "hit": 0.4892,
+   "hit_new": 0.4884,
    "hit_old": 0.4901,
-   "n": 1718,
-   "n_new": 859,
+   "n": 1719,
+   "n_new": 860,
    "n_old": 859,
    "said": 0.5,
    "status": "watch only",
    "to": "2026-11-29",
-   "z": -0.92
+   "z": -0.89
   },
   "nba|streak|fav_ml": {
    "edge": -0.0045,
@@ -3373,13 +3375,13 @@
    "hit": 0.7106,
    "hit_new": 0.7131,
    "hit_old": 0.7081,
-   "n": 170128,
-   "n_new": 85064,
-   "n_old": 85064,
+   "n": 170130,
+   "n_new": 85065,
+   "n_old": 85065,
    "said": 0.7009,
    "status": "watch only",
    "to": "2026-11-29",
-   "z": 9.41
+   "z": 9.42
   },
   "rate|fav_cover": {
    "edge": -0.0114,
@@ -3405,13 +3407,13 @@
    "hit": 0.7381,
    "hit_new": 0.7394,
    "hit_old": 0.7368,
-   "n": 119392,
-   "n_new": 59696,
-   "n_old": 59696,
+   "n": 119394,
+   "n_new": 59697,
+   "n_old": 59697,
    "said": 0.7284,
    "status": "watch only",
    "to": "2026-11-29",
-   "z": 7.9
+   "z": 7.91
   },
   "rate|home": {
    "edge": 0.0105,
@@ -3453,29 +3455,29 @@
    "hit": 0.6424,
    "hit_new": 0.6459,
    "hit_old": 0.6389,
-   "n": 72821,
+   "n": 72822,
    "n_new": 36411,
-   "n_old": 36410,
+   "n_old": 36411,
    "said": 0.636,
    "status": "watch only",
    "to": "2026-11-29",
    "z": 3.84
   },
   "streak|fav_cover": {
-   "edge": -0.0028,
-   "edge_new": 0.0076,
-   "edge_old": -0.0132,
+   "edge": -0.0027,
+   "edge_new": 0.0078,
+   "edge_old": -0.0133,
    "from": "2018-09-01",
-   "hit": 0.4972,
-   "hit_new": 0.5076,
-   "hit_old": 0.4868,
-   "n": 8037,
+   "hit": 0.4973,
+   "hit_new": 0.5078,
+   "hit_old": 0.4867,
+   "n": 8038,
    "n_new": 4019,
-   "n_old": 4018,
+   "n_old": 4019,
    "said": 0.5,
    "status": "watch only",
    "to": "2026-11-29",
-   "z": -0.5
+   "z": -0.49
   },
   "streak|fav_ml": {
    "edge": 0.0096,
@@ -3528,7 +3530,7 @@
  },
  "follow_ups": {
   "mlb": 16135,
-  "nba": 34622,
+  "nba": 34625,
   "ncaab": 143554,
   "ncaaf": 31903,
   "nfl": 5905,
@@ -3545,5 +3547,5 @@
   "streak": 5,
   "z": 1.64
  },
- "updated": "2026-11-30T03:40Z"
+ "updated": "2026-11-30T03:57Z"
 }
