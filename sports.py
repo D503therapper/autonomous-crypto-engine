@@ -1351,6 +1351,7 @@ def candidates(games, model, now=None, day=None, injuries=None):
     mark_split(games, out)                            # 🏠 11/24 daily S1 / S2: the pros' home / road split (two tracker leads)
     mark_halves(games, out)                           # ⏱️ 11/25 daily S9: the college hoops second-half road team (a tracker lead)
     mark_glass_night(games, out)                      # 🏀 11/27 daily S2: beat up on the glass last game, neutral floor (a tracker lead)
+    mark_low_night(games, out)                        # 📉 11/30 daily S4 / S5 / S8: the favorite's season-low night (the +2 taken back) + two leads
     mark_ncaab_ranked_road(games, out, elo.get("ncaab"))   # 🏀 11/3 FABLE: the top-25 team on the road in Nov-Dec (fade)
     mark_ncaab_ats_gap(games, out)                    # 🏀 11/3 FABLE: the hot-ATS side (fade) / the cold one
     mark_ncaab_reb(games, out)                        # 🏀 11/3 FABLE: the glass - season rebound margin, both teams
@@ -2825,6 +2826,7 @@ def dog_spots(c):
     if lg in ("nfl", "ncaaf", "ncaab"):
         if opp_won is False:
             sc += 2                # the favorite lost its last: -1.0% vs -5.5% (7 of 9)
+            sc += ncaab_low_night_pts(c)   # 📉 11/30: ...not when that loss was its season-low night 10+ games in (-2)
         elif won is False and opp_won is True and not overreact(c):
             sc -= 3                # we lost ours, they won theirs: -11.3% vs -6.2% (worse 7 of 8)
     elif lg == "nhl" and won is False and opp_won is False:
@@ -6174,6 +6176,90 @@ def mark_glass_night(games, cands):
                 c["vs_glass_beat_up"] = True
         except Exception:                                    # noqa: BLE001 - a lead never breaks the board
             continue
+
+
+NCAAB_LOW_NIGHT_FROM = "2026-12-01"   # 📉 11/30 DAILY STUDIES - S5 (sports_low_night.py; results/studies/daily_1130/ s_today.py s5 ->
+NCAAB_LOW_NIGHT_PTS = 2               # s_follow.py f5 -> s_follow2.py): THE FAVORITE'S SEASON-LOW NIGHT. dog_spots gives a college
+NIGHT_LEADS_FROM = "2026-12-01"       # dog +2 when "the favorite lost its last game" (college hoops D1 2018-26: -2.9% on 6,997
+#   against -6.5% for every dog). When that loss was the favorite's FEWEST POINTS OF THE SEASON with 10+ D1 games before
+#   it (inside 6 days), the dog won 129 of 447 where the no-vig close expected 158.9 (z -3.0), -24.1% flat (train
+#   2018-21 -25.0% / held 2022-26 -23.2%, 8 of 8 seasons down, ESPN's open -26.6% on 157, a price-matched random set as
+#   bad 5 of 2,000) while every other "favorite lost its last" dog is -1.3% on 6,312: the worst night of a team's year
+#   is marked down too far and the dog across it pays. The whole cell (lost or won that night): 154 of 545 against
+#   193.1 (z -3.5), and the dose is the season's depth (5-7 games in -6.0%, 8-10 -15.9%, 11-15 -22.6%, 16-22 -28.9%).
+#   A WEIGHT, never a gate: for a college hoops dog on / after this Pacific day the +2 is TAKEN BACK there
+#   (ncaab_low_night_pts: -NCAAB_LOW_NIGHT_PTS in dog_spots, inside STUDY_CAP) - the dog reads what every other dog
+#   reads; nothing is added to any side, no favorite read, spread or size moves, a posted pick is untouched. Not the
+#   full fade the cell would carry, on purpose: about 600 cells were read that day, this season has no game in it yet
+#   (10+ games in starts mid-December), the NBA twin is nothing and "any bad night" (12+ under its average, not a low)
+#   is -9.1% on 1,243 with a placebo of 764. Tracker tag sports_leads.NCAAB_LOW_NIGHT_TAG judges it at 60 graded:
+#   over +5% = the +2 comes back (None here); -15% or worse = the five checks for the full fade. None = off.
+#   NIGHT_LEADS_FROM: the two stamps the tracker alone reads - high_night (an NBA team off its season-HIGH night, 10+
+#   games in: its dog 53 of 187 against 66.1, -25.1%) and high_visitor (a college team whose own floor is 4,600 ft+
+#   visiting another 4,600 ft+ floor: ATS +15.8% on 231). "9999" = off.
+
+
+def mark_low_night(games, cands):
+    """📉 11/30: opp_low_night on a college hoops moneyline side whose opponent's last game was its season-low night
+    ({"n": games before it, "won"}), high_night on an NBA moneyline side off its season-high night, high_visitor on
+    a college hoops road SPREAD side whose team lives at 4,600 ft+ and visits another 4,600 ft+ floor. Unknown =
+    nothing; the first is read by ncaab_low_night_pts, the other two by the tracker only."""
+    try:
+        import sports_low_night as ln
+    except Exception:                                        # noqa: BLE001
+        return
+    seen = {}
+
+    def night(lg, g, side, start):
+        k = (g.get("id"), side)
+        if k not in seen:
+            try:
+                seen[k] = ln.night(games, lg, g[side], start)
+            except Exception:                                # noqa: BLE001 - a weight never breaks the board
+                seen[k] = None
+        return seen[k]
+    for c in cands:
+        lg, mk, side = c.get("league"), c.get("market"), c.get("side")
+        if lg not in ("ncaab", "nba") or side not in ("home", "away"):
+            continue
+        g = (games or {}).get(c.get("game_id")) or {}
+        start = str(g.get("start") or c.get("start") or "")
+        if len(start) < 10 or not g.get("home") or not g.get("away"):
+            continue
+        day = pt_day(c)
+        other = "away" if side == "home" else "home"
+        try:
+            if lg == "ncaab" and mk == "ml" and NCAAB_LOW_NIGHT_FROM and day >= NCAAB_LOW_NIGHT_FROM:
+                x = night(lg, g, other, start)
+                if x and x["low"]:
+                    c["opp_low_night"] = {"n": x["n"], "won": x["won"]}
+            if not NIGHT_LEADS_FROM or day < NIGHT_LEADS_FROM:
+                continue
+            if lg == "nba" and mk == "ml":
+                x = night(lg, g, side, start)
+                if x and x["high"]:
+                    c["high_night"] = True
+            if lg == "ncaab" and mk == "spread" and side == "away":
+                k = (g.get("id"), "hv")
+                if k not in seen:
+                    seen[k] = ln.high_visitor(games, g)
+                if seen[k] is True:
+                    c["high_visitor"] = True
+        except Exception:                                    # noqa: BLE001 - a weight never breaks the board
+            continue
+
+
+def ncaab_low_night_pts(c):
+    """📉 (11/30) what the favorite's season-low night takes off a college hoops dog's score: -NCAAB_LOW_NIGHT_PTS (the
+    built "+2, the favorite lost its last game" taken back) when that loss was the favorite's fewest points of the
+    season with sports_low_night.LOW_GAMES+ games before it; 0 otherwise / unread / before NCAAB_LOW_NIGHT_FROM."""
+    x = c.get("opp_low_night")
+    if not NCAAB_LOW_NIGHT_FROM or c.get("league") != "ncaab" or not isinstance(x, dict):
+        return 0.0
+    if (pt_day(c) or "") < NCAAB_LOW_NIGHT_FROM or x.get("won") is not False:
+        return 0.0
+    import sports_low_night as ln
+    return -float(NCAAB_LOW_NIGHT_PTS) if (x.get("n") or 0) >= ln.LOW_GAMES else 0.0
 
 
 HALVES_FROM = "2026-11-26"         # ⏱️ 11/25 DAILY STUDIES - S9 (sports_second_half.py): the college hoops SECOND-HALF team (second-

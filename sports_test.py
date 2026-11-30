@@ -32917,6 +32917,205 @@ def test_daily_1130_a_thin_site_record_is_filler_and_our_losing_record_never_say
     assert cc.filler("🧳 Road game, no problem: Nuggets are 6-2 away from home this season.") == ""
     assert v24.losing_rec("10-19") and not v24.losing_rec("7-5") and not v24.losing_rec("5-5") and not v24.losing_rec("x")
 
+def test_daily_1130_the_favorites_season_low_night_takes_back_the_plus_two_from_the_12_1_games():
+    """11/30 daily studies S5: dog_spots gives a college dog +2 when "the favorite lost its last game" (-2.9% on 6,997
+    against -6.5%). When that loss was the favorite's FEWEST POINTS OF THE SEASON 10+ D1 games in, the dog won 129 of
+    447 where the close expected 158.9 (z -3.0), -24.1% (both halves, 8 of 8 seasons down, placebo 5 of 2,000). From
+    the 12/1 games the +2 is taken back there - a weight inside the cap, never a gate, nothing added to any side."""
+    import sports_leads as sl
+    import sports_low_night as ln
+    import sports_ncaab_roster as nr
+    assert sports.NCAAB_LOW_NIGHT_FROM == "2026-12-01" and sports.NCAAB_LOW_NIGHT_PTS == 2 and ln.LOW_GAMES == 10
+    assert sports.NCAAB_LOW_NIGHT_PTS <= sports.STUDY_CAP
+
+    def game(gid, start, home, away, hs, as_, status="final", stype="2"):
+        return {"id": gid, "league": "ncaab", "start": start, "status": status, "stype": stype, "home": home,
+                "away": away, "neutral": "0", "home_score": str(hs), "away_score": str(as_)}
+
+    def season(team, n, last_pts, last_start, last_opp="X", last_won=False):
+        """n earlier D1 games at 70-79 points, then the last one at last_pts."""
+        gs = [game(f"ncaab:{team}{i}", f"2026-11-{3 + i:02d}T23:00Z", team, "X", 70 + i % 10, 60) for i in range(n)]
+        gs.append(game(f"ncaab:{team}L", last_start, team, last_opp, last_pts, last_pts - 9 if last_won else last_pts + 9))
+        return gs
+    rows = (season("F", 10, 51, "2026-12-03T23:00Z")                  # F: its season low, a loss, 10 games before it
+            + season("G", 9, 51, "2026-12-03T23:00Z")                 # G: the same night, only 9 games before it
+            + season("H", 10, 51, "2026-12-03T23:00Z", last_won=True)  # H: its season low - and it WON
+            + season("I", 10, 72, "2026-12-03T23:00Z")                # I: lost, an ordinary night
+            + season("J", 10, 51, "2026-12-03T23:00Z", last_opp="ND")  # J: the low came against a non-D1 school
+            + season("K", 10, 51, "2026-11-26T23:00Z")                # K: the low was 9 days ago
+            + [game(f"ncaab:t{t}", "2026-12-05T23:00Z", t, "D", 0, 0, status="pre") for t in "FGHIJK"]
+            + [game("ncaab:early", "2026-11-30T23:00Z", "F2", "D", 0, 0, status="pre")]
+            + season("F2", 10, 51, "2026-11-28T23:00Z"))
+    games = {g["id"]: g for g in rows}
+    keep, keep_from = nr.d1_set, sports.NCAAB_LOW_NIGHT_FROM
+    try:
+        nr.d1_set = lambda g: set("DFGHIJKX") | {"F2"}
+        ln._IDX.clear()
+        now = "2026-12-05T23:00Z"
+        assert ln.night(games, "ncaab", "F", now) == {"low": True, "high": False, "n": 10, "won": False, "pts": 51.0}
+        assert ln.night(games, "ncaab", "G", now)["n"] == 9 and ln.night(games, "ncaab", "H", now)["won"] is True
+        assert ln.night(games, "ncaab", "I", now)["low"] is False
+        assert ln.night(games, "ncaab", "J", now) is None        # a tune-up is no read
+        assert ln.night(games, "ncaab", "K", now) is None        # 9 days back: old news
+        assert ln.night(games, "ncaab", "F", "2026-12-03T20:00Z") is None   # no look-ahead: before that night there is none
+        assert ln.night(games, "ncaab", "nobody", now) is None
+
+        def dog(host, gid=None, start=now, odds=150, **kw):
+            return {"league": "ncaab", "market": "ml", "side": "away", "home": False, "team": "D", "opp": host,
+                    "game_id": gid or f"ncaab:t{host}", "start": start, "odds": odds,
+                    "dog_ctx": {"won": True, "opp_won": False}, **kw}
+        cs = {t: dog(t) for t in "FGHIJK"}
+        cs["H"]["dog_ctx"] = {"won": True, "opp_won": True}
+        fav = {"league": "ncaab", "market": "ml", "side": "home", "home": True, "team": "F", "opp": "D",
+               "game_id": "ncaab:tF", "start": now, "odds": -180, "dog_ctx": {"won": False, "opp_won": True}}
+        early = dog("F2", gid="ncaab:early", start="2026-11-30T23:00Z")
+        sports.mark_low_night(games, list(cs.values()) + [fav, early])
+        assert cs["F"]["opp_low_night"] == {"n": 10, "won": False} and cs["G"]["opp_low_night"]["n"] == 9
+        assert cs["H"]["opp_low_night"] == {"n": 10, "won": True}
+        assert not any("opp_low_night" in cs[t] for t in "IJK") and "opp_low_night" not in fav
+        assert "opp_low_night" not in early                       # the 11/30 Pacific games: before it
+        plain = {k: v for k, v in cs["F"].items() if k != "opp_low_night"}
+        assert sports.ncaab_low_night_pts(cs["F"]) == -2.0
+        assert sports.dog_spots(cs["F"]) == sports.dog_spots(plain) - 2          # the built +2, taken back - no more
+        assert sports.dog_spots(cs["F"]) == sports.dog_spots({**plain, "dog_ctx": {"won": True, "opp_won": None}})
+        for t in "GHIJK":                                         # 9 games in / it won that night / no low / unread
+            assert sports.ncaab_low_night_pts(cs[t]) == 0.0
+        assert sports.dog_spots(cs["G"]) == sports.dog_spots(plain)
+        assert sports.ncaab_low_night_pts({**cs["F"], "league": "nba"}) == 0.0
+        assert sports.ncaab_low_night_pts({**cs["F"], "start": "2026-11-30T23:00Z"}) == 0.0
+        # the tracker: the correction's own record, and the won-that-night lead
+        assert sl.daily_1130_tags(cs["F"], sports) == [sl.NCAAB_LOW_NIGHT_TAG] and sl.NCAAB_LOW_NIGHT_TAG in sl.tags(cs["F"], sports)
+        assert sl.daily_1130_tags(cs["H"], sports) == [sl.NCAAB_LOW_NIGHT_WON_TAG] and "(lead)" in sl.NCAAB_LOW_NIGHT_WON_TAG
+        assert sl.daily_1130_tags(cs["G"], sports) == [] and sl.daily_1130_tags({**cs["F"], "odds": -120}, sports) == []
+        assert sl.daily_1130_tags({**cs["F"], "start": "2026-11-30T23:00Z"}, sports) == []
+        sports.NCAAB_LOW_NIGHT_FROM = None                        # the owner's switch: the +2 comes back
+        assert sports.ncaab_low_night_pts(cs["F"]) == 0.0 and sports.dog_spots(cs["F"]) == sports.dog_spots(plain)
+        off = dog("F")
+        sports.mark_low_night(games, [off])
+        assert "opp_low_night" not in off
+    finally:
+        nr.d1_set, sports.NCAAB_LOW_NIGHT_FROM = keep, keep_from
+        ln._IDX.clear()
+
+
+def test_daily_1130_season_high_east_building_and_mountain_visitor_are_tracker_leads_and_move_nothing():
+    """11/30 daily studies S4 / S6 / S8: the NBA dog off its season-HIGH night (53 of 187 against 66.1 expected), the
+    NBA dog in an East-West game in the East's building (home 209 of 647 against 232.6, road 240 of 729 against 256.7)
+    and the college team from 4,600 ft+ visiting another 4,600 ft+ floor (ATS +15.8% on 231) are tracker LEADS from the
+    12/1 games: stamps and tags only - no read, score, stack, rank or size reads them."""
+    import inspect
+    import sports_leads as sl
+    import sports_low_night as ln
+    import sports_ncaab_roster as nr
+    assert sports.NIGHT_LEADS_FROM == "2026-12-01" and sl.DAILY_1130_FROM == "2026-12-01" and ln.HIGH_M == 1400
+    assert ln.NBA_MIN == 10 and ln.DAYS == {"ncaab": 6.25, "nba": 4.25}
+    assert len(sl.NBA_EAST) == 15 and len(sl.NBA_WEST) == 15 and not sl.NBA_EAST & sl.NBA_WEST
+
+    def nba(gid, start, home, away, hs, as_, status="final"):
+        return {"id": gid, "league": "nba", "start": start, "status": status, "stype": "2", "home": home, "away": away,
+                "neutral": "0", "home_score": str(hs), "away_score": str(as_)}
+    rows = [nba(f"nba:a{i}", f"2026-11-{3 + 2 * i:02d}T00:00Z", "T", "U", 100 + i, 99) for i in range(10)]
+    rows += [nba("nba:hi", "2026-12-02T00:00Z", "T", "U", 141, 120),          # T's most points of the season
+             nba("nba:t", "2026-12-04T00:00Z", "V", "T", 0, 0, status="pre")]
+
+    def cbb(gid, start, home, away, elev, neutral="0", status="final"):
+        return {"id": gid, "league": "ncaab", "start": start, "status": status, "stype": "2", "home": home, "away": away,
+                "neutral": neutral, "elev": str(elev), "home_score": "70", "away_score": "60"}
+    rows += [cbb(f"ncaab:m{i}", f"2026-11-{5 + i:02d}T23:00Z", "MTN", "X", 1650) for i in range(3)]
+    rows += [cbb(f"ncaab:s{i}", f"2026-11-{5 + i:02d}T23:00Z", "SEA", "X", 30) for i in range(3)]
+    rows += [cbb("ncaab:v1", "2026-12-04T23:00Z", "HOST", "MTN", 1900, status="pre"),      # mountain at mountain
+             cbb("ncaab:v2", "2026-12-04T23:00Z", "HOST", "SEA", 1900, status="pre"),      # sea level at mountain
+             cbb("ncaab:v3", "2026-12-06T23:00Z", "LOW", "MTN", 200, status="pre"),        # mountain down low
+             cbb("ncaab:v4", "2026-12-08T23:00Z", "HOST", "MTN", 1900, neutral="1", status="pre")]
+    games = {g["id"]: g for g in rows}
+    keep = nr.d1_set
+    try:
+        nr.d1_set = lambda g: {"MTN", "SEA", "HOST", "LOW", "X"}
+        ln._IDX.clear()
+        assert ln.night(games, "nba", "T", "2026-12-04T00:00Z") == {"low": False, "high": True, "n": 10, "won": True, "pts": 141.0}
+        assert ln.night(games, "nba", "T", "2026-12-09T00:00Z") is None            # a week on: old news
+        assert ln.night(games, "nba", "V", "2026-12-04T00:00Z") is None            # no games = unread
+        assert ln.home_height(games, "MTN", "2026-12-04T23:00Z") == 1650 and ln.home_height(games, "HOST", "2026-12-04T23:00Z") is None
+        assert ln.high_visitor(games, games["ncaab:v1"]) is True and ln.high_visitor(games, games["ncaab:v2"]) is False
+        assert ln.high_visitor(games, games["ncaab:v3"]) is False and ln.high_visitor(games, games["ncaab:v4"]) is False
+        dog = {"league": "nba", "market": "ml", "side": "away", "home": False, "team": "T", "opp": "V", "game_id": "nba:t",
+               "start": "2026-12-04T00:00Z", "odds": 140, "dog_ctx": {}}
+        fav = {**dog, "side": "home", "home": True, "team": "V", "opp": "T", "odds": -160}
+
+        def sp(gid, side):
+            g = games[gid]
+            return {"league": "ncaab", "market": "spread", "side": side, "home": side == "home", "game_id": gid,
+                    "start": g["start"], "line": 4.5, "odds": -110}
+        cs = [dog, fav, sp("ncaab:v1", "away"), sp("ncaab:v1", "home"), sp("ncaab:v2", "away"), sp("ncaab:v3", "away"),
+              sp("ncaab:v4", "away"), {**sp("ncaab:v1", "away"), "market": "ml", "odds": 150}]
+        before = sports.dog_spots(dict(dog))
+        sports.mark_low_night(games, cs)
+        assert dog.get("high_night") is True and "high_night" not in fav
+        assert cs[2].get("high_visitor") is True and not any("high_visitor" in c for c in cs[3:])
+        assert sports.dog_spots(dog) == before                                       # a stamp, never a weight
+        assert sl.daily_1130_tags(dog, sports) == [sl.NBA_HIGH_NIGHT_TAG] and sl.NBA_HIGH_NIGHT_TAG in sl.tags(dog, sports)
+        assert sl.daily_1130_tags({**dog, "odds": -130}, sports) == []
+        assert sl.daily_1130_tags(cs[2], sports) == [sl.NCAAB_HIGH_VISITOR_TAG] and sl.NCAAB_HIGH_VISITOR_TAG in sl.tags(cs[2], sports)
+        assert sl.daily_1130_tags(cs[3], sports) == []
+        for tag in (sl.NBA_HIGH_NIGHT_TAG, sl.NBA_EAST_BUILDING_TAG, sl.NCAAB_HIGH_VISITOR_TAG):
+            assert "(lead)" in tag
+        # the East's building: either dog when an Eastern team hosts a Western one - never the other way round
+        e = {"league": "nba", "market": "ml", "start": "2026-12-04T00:00Z", "game_id": "nba:x", "odds": 150}
+        assert sl.daily_1130_tags({**e, "team": "Spurs", "opp": "Celtics", "home": False, "side": "away"}, sports) == [sl.NBA_EAST_BUILDING_TAG]
+        assert sl.daily_1130_tags({**e, "team": "Wizards", "opp": "Thunder", "home": True, "side": "home"}, sports) == [sl.NBA_EAST_BUILDING_TAG]
+        assert sl.daily_1130_tags({**e, "team": "Celtics", "opp": "Spurs", "home": False, "side": "away"}, sports) == []   # the West's building
+        assert sl.daily_1130_tags({**e, "team": "Knicks", "opp": "Celtics", "home": False, "side": "away"}, sports) == []  # East against East
+        assert sl.daily_1130_tags({**e, "team": "Spurs", "opp": "Celtics", "home": False, "side": "away", "odds": -140}, sports) == []
+        assert sl.daily_1130_tags({**e, "team": "Spurs", "opp": "Celtics", "home": False, "side": "away",
+                                   "start": "2026-11-30T23:00Z"}, sports) == []     # the 11/30 games: before it
+        early = {k: v for k, v in dog.items() if k != "high_night"}
+        early["start"] = games["nba:t"]["start"] = "2026-11-30T23:00Z"
+        sports.mark_low_night(games, [early])
+        assert "high_night" not in early
+        # nothing on the board reads the two lead stamps
+        src = inspect.getsource(sports)
+        assert src.count('"high_night"') == 1 and src.count('"high_visitor"') == 1
+        assert "high_night" not in inspect.getsource(sports.dog_spots) and "high_visitor" not in inspect.getsource(sports.ncaab_spread_stack)
+    finally:
+        nr.d1_set = keep
+        ln._IDX.clear()
+
+
+def test_daily_1130_the_pick_journal_keeps_a_spread_picks_closing_number():
+    """11/30 daily look-back: New Mexico +1.5 (-121) closed New Mexico -1.5 (-114) - 3 points of spread better than the
+    close - and its row in the pick journal (the file the weekly review reads) said close: null, beat the close: null.
+    The 11/26 fix put a moved number on the close RECORD only. Now the journal row of a spread pick carries the closing
+    NUMBER and the points of spread it beat it by (0 when the number never moved - then the juice says the rest).
+    Report only: never a pick, a price or a size."""
+    import sports_clv
+    G = {"nm": {"league": "ncaab", "start": "2026-11-29T19:00Z", "status": "final", "home_score": "77", "away_score": "71",
+                "spread_home": "-1.5", "spread_home_odds": "-114", "spread_away_odds": "-106", "odds_time": "2026-11-29T17:55Z",
+                "ml_home": "-122", "ml_away": "102"},
+         "pv": {"league": "ncaab", "start": "2026-11-25T22:30Z", "status": "final", "home_score": "82", "away_score": "85",
+                "spread_home": "2.5", "spread_home_odds": "-112", "spread_away_odds": "-108", "odds_time": "2026-11-25T21:53Z",
+                "ml_home": "120", "ml_away": "-142"},
+         "bos": {"league": "nba", "start": "2026-11-29T21:00Z", "status": "final", "home_score": "126", "away_score": "105",
+                 "ml_home": "-173", "ml_away": "146", "odds_time": "2026-11-29T20:55Z"}}
+    leg = lambda gid, team, line, odds, side="home", lg="ncaab": {**_cand(gid, odds, 0.5, league=lg), "game_id": gid,   # noqa: E731
+                                                                  "side": side, "team": team, "market": "spread", "line": line}
+    nm, pv = leg("nm", "New Mexico", 1.5, -121), leg("pv", "Providence", 2.5, -115)
+    bos = {**_cand("bos", 164, 0.36, league="nba"), "game_id": "bos", "side": "away", "team": "Celtics", "market": "ml"}
+    picks = [{"date": "2026-11-29", "kind": "play", "status": "won", "units": 0.5, "legs": [nm]},
+             {"date": "2026-11-25", "kind": "play", "status": "lost", "units": 0.5, "legs": [pv]},
+             {"date": "2026-11-29", "kind": "play", "status": "lost", "units": 0.5, "legs": [bos]}]
+    st, journal = sports_clv.build(picks, G, {})
+    j = {r["team"]: r for r in journal}
+    assert j["New Mexico"]["close_line"] == -1.5 and j["New Mexico"]["beat_close_line_pts"] == 3.0   # the number moved 3 our way
+    assert j["New Mexico"]["close"] == -114 and j["New Mexico"]["beat_close_pts"] is None           # (the juice at THAT number; no win-% claim across two numbers)
+    assert j["Providence"]["close_line"] == 2.5 and j["Providence"]["beat_close_line_pts"] == 0.0   # the same number: the juice decides
+    assert j["Providence"]["close"] == -112 and j["Providence"]["beat_close_pts"] < 0
+    assert "close_line" not in j["Celtics"] and j["Celtics"]["close"] == 146 and j["Celtics"]["beat_close_pts"] > 0   # a moneyline row: as before
+    assert st["spreads_moved"]["n"] == 1 and [r["team"] for r in st["picks"]] == ["Providence", "Celtics"]   # the close record: untouched
+    assert j["New Mexico"]["line"] == 1.5 and j["New Mexico"]["odds"] == -121 and j["New Mexico"]["units"] == 0.5
+    no = sports_clv.journal_row({"date": "2026-11-29", "kind": "play", "status": "won", "units": 0.5, "legs": [nm]}, {}, {})
+    assert no["close_line"] is None and no["beat_close_line_pts"] is None and no["close"] is None   # no close we can trust: never a guess
+
+
 if __name__ == "__main__":
     os.environ.pop("ODDS_API_KEY", None)                 # (11/2: tests never spend the owner's Odds API credits)
     import sports_http as _sh

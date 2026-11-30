@@ -87,7 +87,7 @@ def spread_close(leg, g, hist):
     return None
 
 
-def journal_row(pk, games, clv):
+def journal_row(pk, games, clv, moved=None):
     """📓 THE PICK JOURNAL (the owner, 10/2: "a record of what the engine found and the actual results and absolutely
     everything that could help us ... every week we go back and look at the past week and improve the engine"). One
     row per graded straight pick: the engine's reads, the price it took and the close, the angles and the injuries it
@@ -103,8 +103,15 @@ def journal_row(pk, games, clv):
     except (TypeError, ValueError):
         score, margin = None, None
     c = clv.get((pk["date"], pk["kind"], leg.get("team"))) or {}
+    m = (moved or {}).get((pk["date"], pk["kind"], leg.get("team"))) or {}
     own = sports.read_of(leg)
-    return {"date": pk["date"], "kind": pk["kind"], "lean": bool(pk.get("lean")), "tier": pk.get("tier"),
+    spread = {}
+    if leg.get("market") == "spread":                        # 📏 11/30 daily look-back: a spread's close is a NUMBER first.
+        spread = {"close_line": m.get("close_line", leg.get("line") if c else None),   # New Mexico +1.5 (11/29) closed
+                  "beat_close_line_pts": m.get("line_pts", 0.0 if c else None)}        # -1.5 and its journal row said "no
+        if m:                                                                          # close" - the weekly review reads
+            c = {"close": m.get("close"), "pts": None}                                 # this file, not the close record
+    return {**spread, "date": pk["date"], "kind": pk["kind"], "lean": bool(pk.get("lean")), "tier": pk.get("tier"),
             "league": leg.get("league"), "game_id": leg.get("game_id"), "team": leg.get("team"), "opp": leg.get("opp"),
             "home": side == "home", "market": leg.get("market"), "line": leg.get("line"), "odds": leg.get("odds"),
             "posted": pk.get("posted"), "price_says": round(1 / leg["dec"], 3) if leg.get("dec") else None,
@@ -155,7 +162,8 @@ def build(picks, games, hist=None):
                      "team": leg.get("team"), "market": leg.get("market"), "line": leg.get("line"),
                      "odds": leg["odds"], "close": c, "pts": pts, "units": u, "result": pk["status"]})
     by_key = {(r["date"], r["kind"], r["team"]): r for r in rows}
-    journal = [journal_row(pk, games, by_key) for pk in picks
+    by_moved = {(r["date"], r["kind"], r["team"]): r for r in moved}
+    journal = [journal_row(pk, games, by_key, by_moved) for pk in picks
                if pk.get("kind") in KINDS and pk.get("status") in ("won", "lost", "push", "void")
                and len(pk.get("legs") or []) == 1]
     def summ(rs):
