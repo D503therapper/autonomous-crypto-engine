@@ -1,12 +1,14 @@
 {
- "at": "2026-11-30T23:30Z",
- "fixes": [],
+ "at": "2026-11-30T23:31Z",
+ "fixes": [
+  "live watch 46530204788 froze (5 min) - cancelled",
+  "live board 5 min stale with games on - sports-live.yml already running"
+ ],
  "problems": [
   "card audit: QUALITY on the Nuggets card (2026-11-30): the write-up put 4 bad lines on this card (4 incoherent) - the check cut them; card quality 40/100, fix the pool",
   "card audit: NO WHY on the Nuggets card (2026-11-30): a unit card with no line that says WHY we're on this side - no reason the pick carries and no matchup fact (the box scores / the game files held none for this side, or"
  ],
  "ok": [
-  "live watcher fresh (83s)",
   "every finished pick graded",
   "scores route up (200)",
   "question box answers",
@@ -21,12 +23,23 @@
   "every upcoming game has its real teams",
   "studies ran 6h ago",
   "simulator ran 5h ago",
-  "engine ran 14 min ago",
+  "engine ran 15 min ago",
   "pacer running",
   "tennis slate on time",
   "main board up"
  ],
  "history": [
+  {
+   "at": "2026-11-30T23:31Z",
+   "fixes": [
+    "live watch 46530204788 froze (5 min) - cancelled",
+    "live board 5 min stale with games on - sports-live.yml already running"
+   ],
+   "problems": [
+    "card audit: QUALITY on the Nuggets card (2026-11-30): the write-up put 4 bad lines on this card (4 incoherent) - the check cut them; card quality 40/100, fix the pool",
+    "card audit: NO WHY on the Nuggets card (2026-11-30): a unit card with no line that says WHY we're on this side - no reason the pick carries and no matchup fact (the box scores / the game files held none for this side, or"
+   ]
+  },
   {
    "at": "2026-11-30T23:30Z",
    "fixes": [],
@@ -521,11 +534,6 @@
   },
   {
    "at": "2026-11-29T11:24Z",
-   "fixes": [],
-   "problems": []
-  },
-  {
-   "at": "2026-11-29T11:23Z",
    "fixes": [],
    "problems": []
   }
