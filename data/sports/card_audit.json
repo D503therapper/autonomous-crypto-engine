@@ -1,8 +1,9 @@
 {
- "at": "2026-11-30T22:20Z",
+ "at": "2026-11-30T23:27Z",
  "bad_cards": 1,
  "by_class": {
-  "no why": 1
+  "no why": 1,
+  "quality": 1
  },
  "cards": 3,
  "double_check": {
@@ -19,8 +20,17 @@
   "unconfirmed": [],
   "waiting": []
  },
- "lines": 21,
+ "lines": 18,
  "problems": [
+  {
+   "class": "quality",
+   "date": "2026-11-30",
+   "kind": "play",
+   "league": "nba",
+   "line": "📉 Nuggets the side: No Cade Cunningham means 24 points a night gone for Pistons.",
+   "team": "Nuggets",
+   "why": "the write-up put 4 bad lines on this card (4 incoherent) - the check cut them; card quality 40/100, fix the pool"
+  },
   {
    "class": "no why",
    "date": "2026-11-30",
@@ -32,7 +42,7 @@
   }
  ],
  "quality": {
-  "avg_facts": 5.0,
+  "avg_facts": 4.3,
   "cards": 3,
   "cards_that_say_why": 1,
   "matchup_lines": 1,
@@ -44,13 +54,42 @@
    }
   ],
   "reason_lines": 0,
-  "score": 100,
+  "score": 80,
   "short": [],
   "shown": {},
   "thin": 0,
   "under_floor": 0,
-  "worst": [],
-  "written": {}
+  "worst": [
+   {
+    "date": "2026-11-30",
+    "facts": 6,
+    "league": "nba",
+    "score": 40,
+    "shown": [],
+    "team": "Nuggets",
+    "written": [
+     [
+      "incoherent",
+      "📉 Nuggets the side: No Cade Cunningham means 24 points a night gone for Pistons."
+     ],
+     [
+      "incoherent",
+      "🏀 Nuggets: 7 guys play real minutes."
+     ],
+     [
+      "incoherent",
+      "✅ Bottom line: Nuggets (+105). Pistons are short-handed. Half-unit play on Nuggets."
+     ],
+     [
+      "incoherent",
+      "🌟 Nuggets: Jamal Murray (All-NBA 2026) is in the lineup tonight."
+     ]
+    ]
+   }
+  ],
+  "written": {
+   "incoherent": 4
+  }
  },
  "shown": true
 }
