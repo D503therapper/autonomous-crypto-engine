@@ -855,6 +855,15 @@ def _stale(games, lg, team, name, before):
         return False
 
 
+def losing_rec(rec):
+    """'10-19' / '3-7-1' -> True when the losses outnumber the wins (unreadable = False)."""
+    try:
+        w, lo = (int(x) for x in str(rec).split("-")[:2])
+    except (ValueError, TypeError):
+        return False
+    return lo > w
+
+
 def site_rec_ok(w, n):
     """A home / road record is a line for our side only when it's a GOOD record: 60%+ won (GOOD_REC) and up by 2+
     (11/29 preview - the Celtics card's "🧳 6-5 on the road for Celtics": a record up by one is filler, CLAUDE.md
@@ -1025,7 +1034,8 @@ def breakdown(leg, games, elo, injuries, used=None):
                 plus = (leg.get("odds") or 0) > 0 and leg.get("market") == "ml"   # (10/27: said FOR us - a wash on
                 #   paper at plus money is the whole point of a dog; never "even" as a shrug. 11/18, cards_1118: on a
                 #   favorite "A wash on the records" / "nothing in it on paper" said nothing for our side - no line)
-                if plus:
+                if plus and not losing_rec(_ru):             # (11/30: "Nothing between these two on the records
+                    #   (Flyers 10-19, ...)" put OUR losing record on our card - our losing record is no body line)
                     out.append(v.say("even", [
                         f"⚖️ {us} {_ru}, {them} {_rt} - a wash on paper, and the book's paying us plus money to take {us}.",
                         f"⚖️ Nothing between these two on the records ({us} {_ru}, {them} {_rt}) - so we take the plus money side.",

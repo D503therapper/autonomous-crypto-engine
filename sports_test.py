@@ -32903,6 +32903,20 @@ def test_daily_1129_a_tune_up_is_no_last_3_at_home_line():
         v24._D1["set"] = keep
 
 
+
+def test_daily_1130_a_thin_site_record_is_filler_and_our_losing_record_never_says_even():
+    """11/30 preview: the Panthers +148 card said "🧳 Panthers are 3-2 on the road this year." (a site record up by one)
+    and the Flyers +114 card "⚖️ Nothing between these two on the records (Flyers 10-19, Maple Leafs 10-18)" (our losing
+    record on our card). The page's check cuts the thin site record on every render; the even line needs our record to
+    be no losing one."""
+    import sports_card_check as cc
+    import sports_breakdown_v24 as v24
+    assert cc.filler("🧳 Panthers are 3-2 on the road this year.") == cc.Q_FILLER
+    assert cc.filler("🧳 6-5 on the road for Celtics.") == cc.Q_FILLER
+    assert cc.filler("🏟️ New Mexico protects the crib: 4-0 at home.") == ""
+    assert cc.filler("🧳 Road game, no problem: Nuggets are 6-2 away from home this season.") == ""
+    assert v24.losing_rec("10-19") and not v24.losing_rec("7-5") and not v24.losing_rec("5-5") and not v24.losing_rec("x")
+
 if __name__ == "__main__":
     os.environ.pop("ODDS_API_KEY", None)                 # (11/2: tests never spend the owner's Odds API credits)
     import sports_http as _sh
