@@ -32738,3 +32738,19 @@ $SAVA: No data found, symbol may be delisted
 [2026-11-30 20:06 UTC] stocks/trend     equity $441.50 (-11.7%) 2 open  market DOWN
 [2026-11-30 20:06 UTC] stocks/hold_spy  equity $479.21 (-4.2%) 1 open  market DOWN
    social heat top: WLFI 37 (37/0/0), SOL 31 (21/0/10), ETH 29 (29/0/0), BTC 27 (27/0/0), PENGU 16 (16/0/0)
+   dex screen: PASS JOB@solana liq $155,335
+   dex screen: REJECT PAXG@base liq $878,747 - goplus partial data: is_honeypot/cannot_sell_all unknown; goplus partial data: is_mintable/hidden_owner/can_take_back_ownership/owner_change_balance/transfer_pausable/is_blacklisted/selfdestruct unknown; is_proxy; top-10 holders 95%; lp locked 0% < 95%
+   dex screen: REJECT B3@base liq $444,004 - pool age unknown
+   dex screen: REJECT ZRO@base liq $246,756 - pool age unknown
+   dex screen: REJECT VIRTUAL@base liq $266,341 - is_mintable; hidden_owner; owner_change_balance; top-10 holders 46%; lp locked 0% < 95%
+   dex screen: REJECT MIHAO@solana liq $273,244 - lp holders unknown; rugcheck lp locked 61% < 95%
+   dex screen: REJECT UNI@base liq $117,139 - is_mintable; owner_change_balance; honeypot_with_same_creator; lp locked 0% < 95%
+   dex screen: REJECT JLP@solana liq $1,421,135 - freeze authority; mint authority; top-10 holders 82%
+   dex screen: REJECT BONK@solana liq $207,144 - top-10 holders 41%; lp holders unknown
+   dex screen: REJECT RDDT@solana liq $98,358 - liquidity $98,358 < $100,000
+   dex screen: REJECT HYPE@base liq $5,417 - liquidity $5,417 < $100,000; 24h volume $44,640 < $100,000
+   dex screen: REJECT CASH@solana liq $43,058 - liquidity $43,058 < $100,000
+   dex screen: REJECT CULT@ethereum liq $489,333 - goplus partial data: is_honeypot unknown; goplus partial data: is_mintable/hidden_owner/can_take_back_ownership/owner_change_balance/transfer_pausable/is_blacklisted/selfdestruct unknown; is_proxy
+   dex screen: REJECT RICE@solana liq $7,985,684 - top-10 holders 100%
+   listings: coinbase failed (1x, retry in 30s): TimeoutError: The read operation timed out
+   dex screen: REJECT CVX@ethereum liq $3,490,458 - is_mintable; top-10 holders 70%
