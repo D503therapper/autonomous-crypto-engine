@@ -33345,6 +33345,7 @@
      "us:west1000"
     ],
     "dec": 2.6399999999999997,
+    "decider": {},
     "depth_gap": 1,
     "dog_ctx": {
      "cw5": 0,
@@ -33397,6 +33398,10 @@
     "fired_on": null,
     "first_timer": false,
     "floor_score": 2.04,
+    "flow": {
+     "a": "28,31,29,17",
+     "h": "24,36,34,32"
+    },
     "form_state": [
      -1.0,
      -1,
@@ -33487,10 +33492,12 @@
      "Tobias Harris": "out"
     },
     "rested_vs_b2b": false,
-    "result": null,
+    "result": "lost",
     "revenge": false,
     "road_opener": false,
+    "score": "Celtics 105 @ Spurs 126",
     "season_games": 19,
+    "settled": "2026-11-30T00:20Z",
     "side": "away",
     "sold": [
      "\ud83c\udfa8|36"
@@ -33513,11 +33520,13 @@
    }
   ],
   "p_hit": 0.3644,
-  "pnl": 0.0,
+  "pnl": -100.0,
   "posted": "2026-11-29T16:00Z",
   "round": 1,
+  "settled": "2026-11-30T00:20Z",
   "stake": 100.0,
-  "status": "open",
-  "tier": "value"
+  "status": "lost",
+  "tier": "value",
+  "units": 0.5
  }
 ]
