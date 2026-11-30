@@ -1,18 +1,21 @@
 {
- "at": "2026-11-30T16:09Z",
- "fixes": [],
+ "at": "2026-11-30T17:43Z",
+ "fixes": [
+  "studies overdue (10h) - started sports_studies.yml"
+ ],
  "problems": [
-  "live tennis scores: tennis Pigato vs Friedsam: no points for 504s",
-  "live tennis points: none of 1 live matches has points + server on the 1-second route"
+  "live tennis scores: tennis Ponchet vs Khamutsianskaya: no points for 514s",
+  "live tennis points: none of 4 live matches has points + server on the 1-second route",
+  "card audit: NO WHY on the Nuggets card (2026-11-30): a unit card with no line that says WHY we're on this side - no reason the pick carries and no matchup fact (the box scores / the game files held none for this side, or",
+  "studies last ran 10h ago - restarted"
  ],
  "ok": [
-  "live watcher fresh (98s)",
+  "live watcher fresh (290s)",
   "every finished pick graded",
   "scores route up (200)",
   "question box answers",
-  "card audit: 3 live cards, 18 lines - nothing false, outdated or senseless",
-  "double check: 2 injury / starter / price claims on 2 live cards - 2 confirmed by a second source, 0 single-sourced, 0 waiting on a game-day word",
-  "card quality: 100/100 on 3 live cards (bad lines the write-up put on them: 0, thin cards: 0, fact lines a card: 4.3, unit cards under the floor: 0)",
+  "double check: 7 injury / starter / price claims on 3 live cards - 3 confirmed by a second source, 4 single-sourced, 0 waiting on a game-day word \u00b7 single: Nuggets card (2026-11-30): Duncan Robinson out - only ESPN says so; Nuggets card (2026-11-30): Cade Cunningham out - only ESPN says so; Nuggets card (2026-11-30): Jalen Duren out - only ESPN says so; Nuggets card (2026-11-30): Ebuka Okorie out - only ESPN says so",
+  "card quality: 100/100 on 4 live cards (bad lines the write-up put on them: 0, thin cards: 0, fact lines a card: 5.2, unit cards under the floor: 0)",
   "slate check: all 29 of today's games named, priced and looked at",
   "no failed workflows",
   "alerts: engine key works",
@@ -20,14 +23,25 @@
   "all 1 backup sources answering",
   "every live bet today saved",
   "every upcoming game has its real teams",
-  "studies ran 8h ago",
-  "simulator ran 7h ago",
-  "engine ran 21 min ago",
+  "simulator ran 9h ago",
+  "engine ran 50 min ago",
   "pacer running",
   "tennis slate on time",
   "main board up"
  ],
  "history": [
+  {
+   "at": "2026-11-30T17:43Z",
+   "fixes": [
+    "studies overdue (10h) - started sports_studies.yml"
+   ],
+   "problems": [
+    "live tennis scores: tennis Ponchet vs Khamutsianskaya: no points for 514s",
+    "live tennis points: none of 4 live matches has points + server on the 1-second route",
+    "card audit: NO WHY on the Nuggets card (2026-11-30): a unit card with no line that says WHY we're on this side - no reason the pick carries and no matchup fact (the box scores / the game files held none for this side, or",
+    "studies last ran 10h ago - restarted"
+   ]
+  },
   {
    "at": "2026-11-30T16:09Z",
    "fixes": [],
@@ -469,11 +483,6 @@
   },
   {
    "at": "2026-11-29T07:35Z",
-   "fixes": [],
-   "problems": []
-  },
-  {
-   "at": "2026-11-29T06:55Z",
    "fixes": [],
    "problems": []
   }
