@@ -1,18 +1,20 @@
 {
- "at": "2026-11-30T18:27Z",
+ "at": "2026-11-30T20:03Z",
  "fixes": [],
  "problems": [
-  "live tennis scores: tennis Palicova vs Kartal: no points for 463s",
-  "live tennis points: none of 4 live matches has points + server on the 1-second route",
+  "live tennis scores: tennis Kostovic vs Leonard: no points for 1711s",
+  "live tennis scores: tennis Colmegna vs Kulambayeva: no points for 762s",
+  "live tennis scores: tennis Villarreal vs Rencheli: no points for 967s",
+  "live tennis points: none of 3 live matches has points + server on the 1-second route",
   "card audit: NO WHY on the Nuggets card (2026-11-30): a unit card with no line that says WHY we're on this side - no reason the pick carries and no matchup fact (the box scores / the game files held none for this side, or"
  ],
  "ok": [
-  "live watcher fresh (250s)",
+  "live watcher fresh (20s)",
   "every finished pick graded",
   "scores route up (200)",
   "question box answers",
   "double check: 7 injury / starter / price claims on 3 live cards - 3 confirmed by a second source, 4 single-sourced, 0 waiting on a game-day word \u00b7 single: Nuggets card (2026-11-30): Duncan Robinson out - only ESPN says so; Nuggets card (2026-11-30): Cade Cunningham out - only ESPN says so; Nuggets card (2026-11-30): Jalen Duren out - only ESPN says so; Nuggets card (2026-11-30): Ebuka Okorie out - only ESPN says so",
-  "card quality: 100/100 on 4 live cards (bad lines the write-up put on them: 0, thin cards: 0, fact lines a card: 5.2, unit cards under the floor: 0)",
+  "card quality: 100/100 on 3 live cards (bad lines the write-up put on them: 0, thin cards: 0, fact lines a card: 5.0, unit cards under the floor: 0)",
   "slate check: all 29 of today's games named, priced and looked at",
   "no failed workflows",
   "alerts: engine key works",
@@ -20,14 +22,25 @@
   "all 2 backup sources answering",
   "every live bet today saved",
   "every upcoming game has its real teams",
-  "studies ran 1h ago",
-  "simulator ran 0h ago",
-  "engine ran 29 min ago",
+  "studies ran 2h ago",
+  "simulator ran 2h ago",
+  "engine ran 1 min ago",
   "pacer running",
   "tennis slate on time",
   "main board up"
  ],
  "history": [
+  {
+   "at": "2026-11-30T20:03Z",
+   "fixes": [],
+   "problems": [
+    "live tennis scores: tennis Kostovic vs Leonard: no points for 1711s",
+    "live tennis scores: tennis Colmegna vs Kulambayeva: no points for 762s",
+    "live tennis scores: tennis Villarreal vs Rencheli: no points for 967s",
+    "live tennis points: none of 3 live matches has points + server on the 1-second route",
+    "card audit: NO WHY on the Nuggets card (2026-11-30): a unit card with no line that says WHY we're on this side - no reason the pick carries and no matchup fact (the box scores / the game files held none for this side, or"
+   ]
+  },
   {
    "at": "2026-11-30T18:27Z",
    "fixes": [],
@@ -494,11 +507,6 @@
    "fixes": [
     "live board 5 min stale with games on - sports-live.yml already running"
    ],
-   "problems": []
-  },
-  {
-   "at": "2026-11-29T09:15Z",
-   "fixes": [],
    "problems": []
   }
  ]
