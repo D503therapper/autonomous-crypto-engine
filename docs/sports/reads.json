@@ -1,5 +1,5 @@
 {
- "updated": "2026-11-30T04:53Z",
+ "updated": "2026-11-30T05:49Z",
  "games": [
   {
    "id": "ncaab:401920776",
@@ -1287,7 +1287,7 @@
    "emoji": "\ud83c\udfc0",
    "h1": {
     "team": "Pistons",
-    "p": 0.496,
+    "p": 0.497,
     "tie": 0.037,
     "name": "1st half"
    },
@@ -1303,9 +1303,9 @@
     "opp": "Nuggets",
     "market": "ml",
     "line": null,
-    "odds": -119,
-    "p": 0.522,
-    "win_p": 0.522,
+    "odds": -120,
+    "p": 0.523,
+    "win_p": 0.523,
     "reasons": [
      "the stronger team"
     ]
@@ -1317,7 +1317,7 @@
    "emoji": "\ud83c\udfc0",
    "h1": {
     "team": "Hornets",
-    "p": 0.536,
+    "p": 0.551,
     "tie": 0.036,
     "name": "1st half"
    },
@@ -1333,13 +1333,13 @@
     "opp": "Wizards",
     "market": "ml",
     "line": null,
-    "odds": -147,
-    "p": 0.581,
-    "win_p": 0.581,
+    "odds": -161,
+    "p": 0.603,
+    "win_p": 0.603,
     "reasons": [
      "the stronger team",
-     "opponent drama: coach fired",
-     "wins inside - the glass / few 3s (beat its price 3 of 3 seasons)"
+     "sharp money moving this way",
+     "opponent drama: coach fired"
     ]
    }
   },
@@ -1409,7 +1409,7 @@
    "emoji": "\ud83c\udfc0",
    "h1": {
     "team": "Rockets",
-    "p": 0.603,
+    "p": 0.594,
     "tie": 0.035,
     "name": "1st half"
    },
@@ -1418,16 +1418,16 @@
    "start": "2026-12-01T00:30Z",
    "away": "Lakers",
    "home": "Rockets",
-   "why": "tight",
+   "why": "no_value",
    "board": null,
    "lean": {
     "team": "Rockets",
     "opp": "Lakers",
     "market": "ml",
     "line": null,
-    "odds": -259,
-    "p": 0.678,
-    "win_p": 0.678,
+    "odds": -244,
+    "p": 0.666,
+    "win_p": 0.666,
     "reasons": [
      "the stronger team",
      "opponent on a back-to-back",
@@ -1469,7 +1469,7 @@
    "emoji": "\ud83c\udfc0",
    "h1": {
     "team": "Thunder",
-    "p": 0.65,
+    "p": 0.655,
     "tie": 0.033,
     "name": "1st half"
    },
@@ -1485,12 +1485,43 @@
     "opp": "Nets",
     "market": "spread",
     "line": -8.5,
-    "odds": -105,
+    "odds": -115,
     "p": 0.5,
-    "win_p": 0.738,
+    "win_p": 0.744,
     "reasons": [
      "the stronger team",
      "sharp money moving this way"
+    ]
+   }
+  },
+  {
+   "id": "nba:401910065",
+   "league": "nba",
+   "emoji": "\ud83c\udfc0",
+   "h1": {
+    "team": "Celtics",
+    "p": 0.541,
+    "tie": 0.036,
+    "name": "1st half"
+   },
+   "sport": "NBA",
+   "season": "regular season",
+   "start": "2026-12-01T01:00Z",
+   "away": "Celtics",
+   "home": "Mavericks",
+   "why": "tight",
+   "board": null,
+   "lean": {
+    "team": "Celtics",
+    "opp": "Mavericks",
+    "market": "ml",
+    "line": null,
+    "odds": -157,
+    "p": 0.596,
+    "win_p": 0.596,
+    "reasons": [
+     "the stronger team",
+     "wins inside - the glass / few 3s (beat its price 3 of 3 seasons)"
     ]
    }
   },
@@ -1500,7 +1531,7 @@
    "emoji": "\ud83c\udfc0",
    "h1": {
     "team": "Evansville",
-    "p": 0.706,
+    "p": 0.696,
     "tie": 0.037,
     "name": "1st half"
    },
@@ -1515,11 +1546,12 @@
     "team": "Chicago St",
     "opp": "Evansville",
     "market": "spread",
-    "line": 7.5,
-    "odds": -108,
-    "p": 0.501,
-    "win_p": 0.217,
+    "line": 8.5,
+    "odds": -117,
+    "p": 0.502,
+    "win_p": 0.229,
     "reasons": [
+     "sharp money moving this way",
      "they've lost 1 rotation man in the last three weeks - AJ Casey (34 minutes a game)"
     ]
    }
@@ -1585,6 +1617,37 @@
    }
   },
   {
+   "id": "nba:401910066",
+   "league": "nba",
+   "emoji": "\ud83c\udfc0",
+   "h1": {
+    "team": "Spurs",
+    "p": 0.734,
+    "tie": 0.029,
+    "name": "1st half"
+   },
+   "sport": "NBA",
+   "season": "regular season",
+   "start": "2026-12-01T01:00Z",
+   "away": "Spurs",
+   "home": "Bucks",
+   "why": "coin_flip",
+   "board": null,
+   "lean": {
+    "team": "Spurs",
+    "opp": "Bucks",
+    "market": "spread",
+    "line": -13.5,
+    "odds": -110,
+    "p": 0.502,
+    "win_p": 0.842,
+    "reasons": [
+     "the stronger team",
+     "rolling off a blowout win"
+    ]
+   }
+  },
+  {
    "id": "ncaab:401927383",
    "league": "ncaab",
    "emoji": "\ud83c\udfc0",
@@ -1620,7 +1683,7 @@
    "emoji": "\ud83c\udfc8",
    "h1": {
     "team": "Buccaneers",
-    "p": 0.546,
+    "p": 0.551,
     "tie": 0.038,
     "name": "1st half"
    },
@@ -1636,9 +1699,9 @@
     "opp": "Panthers",
     "market": "ml",
     "line": null,
-    "odds": -175,
-    "p": 0.595,
-    "win_p": 0.595,
+    "odds": -182,
+    "p": 0.603,
+    "win_p": 0.603,
     "reasons": [
      "the stronger team",
      "sharp money moving this way"
@@ -1701,6 +1764,37 @@
     "p": 0.725,
     "win_p": 0.512,
     "reasons": [
+     "sharp money moving this way"
+    ]
+   }
+  },
+  {
+   "id": "nba:401910067",
+   "league": "nba",
+   "emoji": "\ud83c\udfc0",
+   "h1": {
+    "team": "Pelicans",
+    "p": 0.517,
+    "tie": 0.037,
+    "name": "1st half"
+   },
+   "sport": "NBA",
+   "season": "regular season",
+   "start": "2026-12-01T03:00Z",
+   "away": "Pelicans",
+   "home": "Kings",
+   "why": "coin_flip",
+   "board": null,
+   "lean": {
+    "team": "Pelicans",
+    "opp": "Kings",
+    "market": "ml",
+    "line": null,
+    "odds": -132,
+    "p": 0.547,
+    "win_p": 0.547,
+    "reasons": [
+     "the stronger team",
      "sharp money moving this way"
     ]
    }

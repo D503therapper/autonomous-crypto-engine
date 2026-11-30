@@ -1,33 +1,3 @@
-early value play: Over 161.5 (-110) (ncaab, alt_over, Utah State @ New Mexico)
-   ncaaf web injuries: only 5 rows - not used
-   ncaaf injury page: 209 stale rows dropped (a note dated before a game the player played since)
-   ncaaf injury page: 138 schools (588 players), 138 matched, 0 unmatched
-   ncaab web injuries: only 5 rows - not used
-   ncaab injury page: 11 stale rows dropped (a note dated before a game the player played since)
-   ncaab injury page: 365 schools (113 players), 365 matched, 0 unmatched
-   no units on New Mexico St: missing S. Payne, G. Warren
-   no units on Louisville: missing D. Montgomery, G. Dynes
-   no units on Canadiens: missing Kaiden Guhle, Josh Anderson, Chris Kreider
-   no units on Lightning: missing Pontus Holmberg, Conor Geekie, Erik Cernak, Victor Hedman
-   no units on Devils: missing Brenden Dillon, Johnathan Kovacevic, Declan Chisholm
-   no units on Jets: missing Dylan DeMelo, Isak Rosen
-   no units on Rangers: missing Gabe Perreault, Pavel Dorofeyev, Oliver Bjorkstrand
-   no units on Penguins: missing Egor Chinakhov, Nick Robertson
-   no units on Blues: missing Jimmy Snuggerud, Brandon Carlo
-   no units on Islanders: missing Kyle Palmieri, Ryan Pulock
-   no units on Sharks: missing Jacob Trouba, Kiefer Sherwood
-   no units on Oilers: missing Filip Hallander, Zach Hyman
-tennis sync: 74107 matches stored, 18 calls, 0 failed
-tennis study ATP: 26336 rated matches, acc 0.6455 (surface ratings alone 0.644), loss 0.6283 vs 0.6294, own weights [-0.004, 0.826, 0.073, 0.159, 0.421, 0.05, 0.05]
-tennis study ATP life factors vs current loss 0.6283: experience 0.6277 (+0.64 mnats, z 0.74), age 0.6269 (+1.38 mnats, z 0.97), young_vs_aging 0.6281 (+0.24 mnats, z 0.58), last_match 0.6256 (+2.73 mnats, z 1.93), streaks 0.6287 (-0.42 mnats, z -0.41), first_set 0.6276 (+0.74 mnats, z 1.12), injury 0.6293 (-0.94 mnats, z -1.45), travel 0.6283 (+0.02 mnats, z 0.43) -> none kept (weights 0) · 2000/2000 graded matches have both ages
-tennis study WTA: 30936 rated matches, acc 0.6435 (surface ratings alone 0.6455), loss 0.6231 vs 0.6235, own weights [0.005, 0.905, -0.001, -0.074, 0.296, 0.024, -0.198]
-tennis study WTA life factors vs current loss 0.6231: experience 0.6202 (+2.95 mnats, z 1.74), age 0.6223 (+0.88 mnats, z 1.13), young_vs_aging 0.6228 (+0.33 mnats, z 2.04), last_match 0.6237 (-0.53 mnats, z -0.51), streaks 0.6231 (+0.10 mnats, z 0.2), first_set 0.6229 (+0.21 mnats, z 0.45), injury 0.6226 (+0.57 mnats, z 0.98), travel 0.6233 (-0.11 mnats, z -0.63) -> KEPT young_vs_aging · 2000/2000 graded matches have both ages
-tennis first-set lines: 0 first-set winner markets seen (0 matches with any set market)
-tennis odds: no new prices this run - the last prices stay (odds api: not due (pulled since the 07:00 PT slot); bovada empty)
-1H line log: 0 rows (0 with a 1st-half line) from 131 AN games
-source check (5.2s): plain requests answered by 185 of 188 sources - quiet: espn_depth_ncaaf, rotowire_ncaab, rotowire_ncaaf
-CARD CHECK (render) 2026-11-28: Flames 154: our own men out inside the write-up (the 🚑 header says it once): 🔄 Update: Brennan Othmann is out for the Flames too.
-CARD AUDIT: SHORT on the Flames card (2026-11-28): a short card: 5 fact lines on a unit play, the floor is 6 - the engine holds no more facts for this side (a new season, a team we don't fully see, or a side with little going for it but the price) - ""
 CARD AUDIT: SHORT on the Portland St card (2026-11-28): a short card: 4 fact lines on a unit play, the floor is 6 - the engine holds no more facts for this side (a new season, a team we don't fully see, or a side with little going for it but the price) - ""
 CARD AUDIT: SHORT on the Rider card (2026-11-28): a short card: 2 fact lines on a unit play, the floor is 6 - the engine holds no more facts for this side (a new season, a team we don't fully see, or a side with little going for it but the price) - ""
 sync: 133964 games stored, 52 calls, 0 failed, 20s
@@ -2998,3 +2968,33 @@ tennis first-set lines: 0 first-set winner markets seen (0 matches with any set 
 tennis odds: no new prices this run - the last prices stay (odds api: not due (pulled since the 15:00 PT slot); bovada empty)
 1H line log: 15 rows (0 with a 1st-half line) from 79 AN games
 source check (1.0s): plain requests answered by 202 of 207 sources - quiet: actionnetwork_h1, bovada, espn_depth_ncaaf, rotowire_ncaab, rotowire_ncaaf
+sync: 134094 games stored, 52 calls, 0 failed, 10s
+odds history: 0 games got odds, 55 calls, 0 failed, 5s
+player stats: 0 box scores added, 0 to fetch, 0 failed, 1s
+weather: 24 games got weather, 0 new stadiums located, 4s
+4th-down rates: 32 NFL teams
+news: 0 new drama tags
+goalies: 2 games on the page, 0 matched, 0 confirmed
+qb depth charts: {'nfl': 1} read, 0s
+nfl starters (snap counts): 0 teams read
+nba rosters: 30 teams as of 2026-11-29, 0 failed, 0 moves
+beat the close: unit plays 55 of 155 better than the close, avg +0.4 pts
+public splits: 36 upcoming games
+   ncaaf web injuries: only 5 rows - not used
+   ncaaf injury page: 221 stale rows dropped (a note dated before a game the player played since)
+   ncaaf injury page: 138 schools (588 players), 138 matched, 0 unmatched
+   ncaaf web injuries: only 5 rows - not used
+   ncaaf injury page: 221 stale rows dropped (a note dated before a game the player played since)
+   ncaaf injury page: 138 schools (588 players), 138 matched, 0 unmatched
+   ncaab web injuries: only 5 rows - not used
+   ncaab injury page: 12 stale rows dropped (a note dated before a game the player played since)
+   ncaab injury page: 365 schools (124 players), 365 matched, 0 unmatched
+tennis sync: 74174 matches stored, 18 calls, 0 failed
+tennis study ATP: 26336 rated matches, acc 0.6455 (surface ratings alone 0.644), loss 0.6283 vs 0.6294, own weights [-0.004, 0.826, 0.073, 0.159, 0.421, 0.05, 0.05]
+tennis study ATP life factors vs current loss 0.6283: experience 0.6277 (+0.64 mnats, z 0.74), age 0.6269 (+1.38 mnats, z 0.97), young_vs_aging 0.6281 (+0.24 mnats, z 0.58), last_match 0.6256 (+2.73 mnats, z 1.93), streaks 0.6287 (-0.42 mnats, z -0.41), first_set 0.6276 (+0.74 mnats, z 1.12), injury 0.6293 (-0.94 mnats, z -1.45), travel 0.6283 (+0.02 mnats, z 0.43) -> none kept (weights 0) · 2000/2000 graded matches have both ages
+tennis study WTA: 30937 rated matches, acc 0.6435 (surface ratings alone 0.6455), loss 0.6226 vs 0.6229, own weights [0.005, 0.904, -0.0, -0.074, 0.296, 0.024, -0.197]
+tennis study WTA life factors vs current loss 0.6226: experience 0.6197 (+2.98 mnats, z 1.76), age 0.6218 (+0.85 mnats, z 1.09), young_vs_aging 0.6223 (+0.33 mnats, z 2.04), last_match 0.6231 (-0.46 mnats, z -0.44), streaks 0.6226 (+0.07 mnats, z 0.14), first_set 0.6225 (+0.15 mnats, z 0.31), injury 0.622 (+0.60 mnats, z 1.02), travel 0.6228 (-0.11 mnats, z -0.63) -> KEPT young_vs_aging · 2000/2000 graded matches have both ages
+tennis first-set lines: 0 first-set winner markets seen (0 matches with any set market)
+tennis odds: no new prices this run - the last prices stay (odds api: not due (pulled since the 15:00 PT slot); bovada empty)
+1H line log: 17 rows (0 with a 1st-half line) from 79 AN games
+source check (2.4s): plain requests answered by 202 of 207 sources - quiet: actionnetwork_h1, bovada, espn_depth_ncaaf, rotowire_ncaab, rotowire_ncaaf
