@@ -32,46 +32,46 @@
   },
   "nba": {
    "old": {
-    "n": 263,
-    "won": 0.346,
-    "close": 0.3661,
-    "roi_close": -0.1266
+    "n": 261,
+    "won": 0.341,
+    "close": 0.366,
+    "roi_close": -0.1401
    },
    "new": {
-    "n": 371,
-    "won": 0.345,
-    "close": 0.3629,
-    "roi_close": -0.1032
+    "n": 372,
+    "won": 0.3414,
+    "close": 0.3624,
+    "roi_close": -0.1101
    },
    "proven": false
   },
   "nfl": {
    "old": {
-    "n": 96,
-    "won": 0.3854,
-    "close": 0.3632,
-    "roi_close": 0.0088
+    "n": 94,
+    "won": 0.4043,
+    "close": 0.3643,
+    "roi_close": 0.0474
    },
    "new": {
-    "n": 77,
-    "won": 0.4416,
+    "n": 79,
+    "won": 0.4304,
     "close": 0.3791,
-    "roi_close": 0.1412
+    "roi_close": 0.1123
    },
-   "proven": false
+   "proven": true
   },
   "ncaab": {
    "old": {
-    "n": 629,
-    "won": 0.4324,
-    "close": 0.3926,
-    "roi_close": 0.0413
+    "n": 632,
+    "won": 0.4335,
+    "close": 0.3932,
+    "roi_close": 0.0424
    },
    "new": {
-    "n": 894,
-    "won": 0.4161,
-    "close": 0.4263,
-    "roi_close": -0.0578
+    "n": 901,
+    "won": 0.4173,
+    "close": 0.4272,
+    "roi_close": -0.0567
    },
    "proven": false
   },
@@ -91,5 +91,7 @@
    "proven": false
   }
  },
- "proven": []
+ "proven": [
+  "nfl"
+ ]
 }
