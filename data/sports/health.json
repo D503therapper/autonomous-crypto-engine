@@ -1,21 +1,19 @@
 {
- "at": "2026-11-30T15:24Z",
+ "at": "2026-11-30T16:09Z",
  "fixes": [],
  "problems": [
-  "live tennis scores: tennis Pigato vs Friedsam: no points for 550s",
-  "live tennis scores: tennis Varela vs Vogt: no points for 550s",
-  "live tennis scores: tennis Bernal vs Labrana: no points for 550s",
-  "live tennis scores: tennis Morales vs Osborne: no points for 550s",
-  "live tennis points: none of 4 live matches has points + server on the 1-second route"
+  "live tennis scores: tennis Pigato vs Friedsam: no points for 504s",
+  "live tennis points: none of 1 live matches has points + server on the 1-second route"
  ],
  "ok": [
-  "live watcher fresh (89s)",
+  "live watcher fresh (98s)",
   "every finished pick graded",
   "scores route up (200)",
   "question box answers",
-  "card audit: 1 live cards, 1 lines - nothing false, outdated or senseless",
-  "double check: 0 injury / starter / price claims on 0 live cards - 0 confirmed by a second source, 0 single-sourced, 0 waiting on a game-day word",
-  "card quality: 100/100 on 1 live cards (bad lines the write-up put on them: 0, thin cards: 0, fact lines a card: 0.0, unit cards under the floor: 0)",
+  "card audit: 3 live cards, 18 lines - nothing false, outdated or senseless",
+  "double check: 2 injury / starter / price claims on 2 live cards - 2 confirmed by a second source, 0 single-sourced, 0 waiting on a game-day word",
+  "card quality: 100/100 on 3 live cards (bad lines the write-up put on them: 0, thin cards: 0, fact lines a card: 4.3, unit cards under the floor: 0)",
+  "slate check: all 29 of today's games named, priced and looked at",
   "no failed workflows",
   "alerts: engine key works",
   "tennis live prices: 0 live lines, 0 fresh",
@@ -23,12 +21,21 @@
   "every live bet today saved",
   "every upcoming game has its real teams",
   "studies ran 8h ago",
-  "simulator ran 6h ago",
-  "engine ran 60 min ago",
+  "simulator ran 7h ago",
+  "engine ran 21 min ago",
   "pacer running",
-  "tennis slate on time"
+  "tennis slate on time",
+  "main board up"
  ],
  "history": [
+  {
+   "at": "2026-11-30T16:09Z",
+   "fixes": [],
+   "problems": [
+    "live tennis scores: tennis Pigato vs Friedsam: no points for 504s",
+    "live tennis points: none of 1 live matches has points + server on the 1-second route"
+   ]
+  },
   {
    "at": "2026-11-30T15:24Z",
    "fixes": [],
@@ -468,13 +475,6 @@
   {
    "at": "2026-11-29T06:55Z",
    "fixes": [],
-   "problems": []
-  },
-  {
-   "at": "2026-11-29T05:23Z",
-   "fixes": [
-    "live board 7 min stale with games on - sports-live.yml already running"
-   ],
    "problems": []
   }
  ]
