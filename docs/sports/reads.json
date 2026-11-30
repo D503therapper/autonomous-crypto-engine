@@ -1,5 +1,5 @@
 {
- "updated": "2026-11-30T03:02Z",
+ "updated": "2026-11-30T03:41Z",
  "games": [
   {
    "id": "ncaab:401920776",
@@ -1057,8 +1057,8 @@
    "away": "Incarnate Word",
    "home": "Grand Canyon",
    "h1": null,
-   "why": "started",
-   "done": false,
+   "why": "final",
+   "done": true,
    "board": null,
    "lean": null
   },
@@ -1132,6 +1132,34 @@
     "odds": -230,
     "p": 0.657,
     "win_p": 0.438,
+    "reasons": []
+   }
+  },
+  {
+   "id": "ncaab:401920687",
+   "league": "ncaab",
+   "emoji": "\ud83c\udfc0",
+   "h1": {
+    "team": "UConn",
+    "p": 0.94,
+    "tie": 0.012,
+    "name": "1st half"
+   },
+   "sport": "College Basketball",
+   "season": "regular season",
+   "start": "2026-11-30T23:30Z",
+   "away": "Rider",
+   "home": "UConn",
+   "why": "coin_flip",
+   "board": null,
+   "lean": {
+    "team": "Rider",
+    "opp": "UConn",
+    "market": "spread",
+    "line": 43.5,
+    "odds": -108,
+    "p": 0.539,
+    "win_p": 0.02,
     "reasons": []
    }
   },
@@ -1254,6 +1282,38 @@
    }
   },
   {
+   "id": "nba:401910061",
+   "league": "nba",
+   "emoji": "\ud83c\udfc0",
+   "h1": {
+    "team": "Hornets",
+    "p": 0.53,
+    "tie": 0.036,
+    "name": "1st half"
+   },
+   "sport": "NBA",
+   "season": "regular season",
+   "start": "2026-12-01T00:00Z",
+   "away": "Wizards",
+   "home": "Hornets",
+   "why": "tight",
+   "board": null,
+   "lean": {
+    "team": "Hornets",
+    "opp": "Wizards",
+    "market": "ml",
+    "line": null,
+    "odds": -141,
+    "p": 0.572,
+    "win_p": 0.572,
+    "reasons": [
+     "the stronger team",
+     "opponent drama: coach fired",
+     "wins inside - the glass / few 3s (beat its price 3 of 3 seasons)"
+    ]
+   }
+  },
+  {
    "id": "nhl:401892829",
    "league": "nhl",
    "emoji": "\ud83c\udfd2",
@@ -1314,6 +1374,38 @@
    }
   },
   {
+   "id": "nba:401910064",
+   "league": "nba",
+   "emoji": "\ud83c\udfc0",
+   "h1": {
+    "team": "Rockets",
+    "p": 0.597,
+    "tie": 0.035,
+    "name": "1st half"
+   },
+   "sport": "NBA",
+   "season": "regular season",
+   "start": "2026-12-01T00:30Z",
+   "away": "Lakers",
+   "home": "Rockets",
+   "why": "no_value",
+   "board": null,
+   "lean": {
+    "team": "Rockets",
+    "opp": "Lakers",
+    "market": "ml",
+    "line": null,
+    "odds": -248,
+    "p": 0.669,
+    "win_p": 0.669,
+    "reasons": [
+     "the stronger team",
+     "opponent on a back-to-back",
+     "rolling off a blowout win"
+    ]
+   }
+  },
+  {
    "id": "ncaab:401919034",
    "league": "ncaab",
    "emoji": "\ud83c\udfc0",
@@ -1334,9 +1426,9 @@
     "team": "SE Missouri",
     "opp": "Wichita St",
     "market": "spread",
-    "line": 19.5,
-    "odds": -104,
-    "p": 0.513,
+    "line": 20.5,
+    "odds": -117,
+    "p": 0.515,
     "win_p": 0.038,
     "reasons": []
    }
@@ -1347,8 +1439,8 @@
    "emoji": "\ud83c\udfc0",
    "h1": {
     "team": "Thunder",
-    "p": 0.618,
-    "tie": 0.035,
+    "p": 0.657,
+    "tie": 0.033,
     "name": "1st half"
    },
    "sport": "NBA",
@@ -1356,18 +1448,19 @@
    "start": "2026-12-01T00:30Z",
    "away": "Thunder",
    "home": "Nets",
-   "why": "tight",
+   "why": "coin_flip",
    "board": null,
    "lean": {
     "team": "Thunder",
     "opp": "Nets",
-    "market": "ml",
-    "line": null,
-    "odds": -261,
-    "p": 0.694,
-    "win_p": 0.694,
+    "market": "spread",
+    "line": -8.5,
+    "odds": -105,
+    "p": 0.5,
+    "win_p": 0.747,
     "reasons": [
-     "the stronger team"
+     "the stronger team",
+     "sharp money moving this way"
     ]
    }
   },
@@ -1437,7 +1530,7 @@
    "emoji": "\ud83c\udfc0",
    "h1": {
     "team": "Montana St",
-    "p": 0.603,
+    "p": 0.581,
     "tie": 0.042,
     "name": "1st half"
    },
@@ -1453,9 +1546,9 @@
     "opp": "South Dakota",
     "market": "ml",
     "line": null,
-    "odds": -218,
-    "p": 0.666,
-    "win_p": 0.666,
+    "odds": -192,
+    "p": 0.639,
+    "win_p": 0.639,
     "reasons": [
      "the stronger team"
     ]
