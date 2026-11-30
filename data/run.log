@@ -32838,3 +32838,31 @@ $BITF: possibly delisted; no price data found  (period=407d)
    [alert] Today +0.31 | Total -82.56: Stocks: $448.26  today -2.10  total -51.74
 DEX: $969.18  today +2.41  total -30.82
 DEX: $969.18 (-30.82) · Scammed: 1 (-$25.00)
+   dex screen: PASS CBUCKS@solana liq $284,301
+   dex screen: REJECT ETHFI@ethereum liq $425,749 - top-10 holders 62%; lp locked 0% < 95%
+   dex screen: REJECT NVDAC@base liq $2,070,821 - goplus partial data: is_honeypot/cannot_buy unknown; goplus partial data: is_mintable/hidden_owner/can_take_back_ownership/owner_change_balance/transfer_pausable/is_blacklisted/is_proxy/selfdestruct unknown; top-10 holders 77%; lp locked 0% < 95%
+   dex screen: PASS KARENBENCH@solana liq $161,237
+   social: reddit/CryptoMoonShots HTTP 403  (retry in 120 min)
+   social: reddit/SatoshiStreetBets HTTP 403  (retry in 120 min)
+   social: reddit/CryptoCurrency HTTP 403  (retry in 120 min)
+   social: reddit/memecoins HTTP 403  (retry in 120 min)
+   listings: coinbase failed (1x, retry in 30s): TimeoutError: The read operation timed out
+   dex screen: REJECT CBETH@base liq $566,516 - pool age unknown
+   dex screen: REJECT STONK@solana liq $834,795 - lp holders unknown; rugcheck lp locked 0% < 95%
+   dex screen: REJECT DRV@ethereum liq $1,027,092 - goplus partial data: is_honeypot/cannot_sell_all unknown; goplus partial data: is_mintable/hidden_owner/can_take_back_ownership/owner_change_balance/transfer_pausable/is_blacklisted/selfdestruct unknown; is_proxy; buy tax unknown; sell tax unknown; top-10 holders 83%
+   dex screen: REJECT DRV@base liq $1,518,557 - goplus partial data: is_honeypot unknown; goplus partial data: is_mintable/hidden_owner/can_take_back_ownership/owner_change_balance/transfer_pausable/is_blacklisted/selfdestruct unknown; honeypot_with_same_creator; is_proxy; top-10 holders 53%; lp locked 0% < 95%
+   dex screen: REJECT DRV@solana liq $382,405,485 - top-10 holders 100%
+   dex screen: REJECT DRV@base liq $1,525,341 - goplus partial data: is_honeypot unknown; goplus partial data: is_mintable/hidden_owner/can_take_back_ownership/owner_change_balance/transfer_pausable/is_blacklisted/selfdestruct unknown; honeypot_with_same_creator; is_proxy; top-10 holders 53%; lp locked 0% < 95%
+   dex screen: REJECT WOJAK@ethereum liq $651,771 - honeypot.is: no data
+   dex screen: REJECT QUBT@solana liq $202,721 - freeze authority; mint authority; balance_mutable_authority; transfer hook; top-10 holders 71%; lp holders unknown
+   dex scanner: 2,615 pools (solana 1,725 / base 581 / ethereum 309), refresh cycle 345s (hot 336s), 1041 calls (98 feed, 429s 0, failed 14), 27,867 refreshed (3884 no pair), +76 added / -127 dropped (dead 114, stale 13, cap 0), movers 0 + warming 0 -> queued 0, screened 0 (passed 0), bought 0
+[2026-11-30 23:11 UTC] crypto/early_mover equity $0.00 (-100.0%) 0 open  market DOWN
+[2026-11-30 23:11 UTC] crypto/mover     equity $88.21 (-82.4%) 0 open  market DOWN
+[2026-11-30 23:11 UTC] crypto/announce  equity $480.79 (-3.8%) 0 open  market DOWN
+[2026-11-30 23:11 UTC] crypto/chaser    equity $500.00 (+0.0%) 0 open  market DOWN
+[2026-11-30 23:11 UTC] crypto/social_heat equity $317.85 (-36.4%) 1 open  market DOWN
+[2026-11-30 23:11 UTC] crypto/breakout10 equity $385.19 (-23.0%) 0 open  market DOWN
+[2026-11-30 23:11 UTC] crypto/momentum  equity $418.69 (-16.3%) 0 open  market DOWN
+[2026-11-30 23:11 UTC] crypto/breakout  equity $477.30 (-4.5%) 0 open  market DOWN
+[2026-11-30 23:11 UTC] crypto/hold_btc  equity $367.36 (-26.5%) 1 open  market DOWN
+   social heat top: WLFI 40 (40/0/0), PENGU 32 (32/0/0), LINK 29 (29/0/0), SOL 27 (13/0/14), SKY 24 (24/0/0)
