@@ -33879,7 +33879,8 @@
    {
     "absent_lift": 0.19,
     "added_outs": [
-     "Taurean Prince"
+     "Taurean Prince",
+     "Spencer Jones"
     ],
     "ats_run": -1,
     "b2b_me": false,
@@ -33982,7 +33983,9 @@
      0
     ],
     "fresh": [
-     "\ud83d\udd04 Update: Taurean Prince is out for the Pistons too."
+     "\ud83d\udd04 Update: Taurean Prince is out for the Pistons too.",
+     "\ud83d\udd04 Update: Jamal Murray is questionable now for the Nuggets.",
+     "\ud83d\udd04 Update: Spencer Jones is out for the Nuggets too."
     ],
     "g_role_me": null,
     "g_role_opp": null,
@@ -33994,8 +33997,8 @@
     "hrs_opp": 25.0,
     "hurt": [],
     "inj_now": {
-     "away": "",
-     "home": ""
+     "away": "\ud83d\ude91 Nuggets questionable: F Aaron Gordon, G Christian Braun, G Jamal Murray.",
+     "home": "\ud83d\ude91 Pistons out: G Cade Cunningham \u00b7 questionable: G Kevin Huerter."
     },
     "inj_ok": true,
     "inj_src": {
@@ -34012,11 +34015,22 @@
       "espn"
      ]
     },
+    "injury_alerts": [
+     "Kevin Huerter (Pistons G) is now day-to-day \u2014 our pick: Nuggets ML",
+     "Aaron Gordon (Nuggets F) is now day-to-day \u2014 our pick: Nuggets ML",
+     "Christian Braun (Nuggets G) is now day-to-day \u2014 our pick: Nuggets ML",
+     "Jamal Murray (Nuggets G) is now day-to-day \u2014 our pick: Nuggets ML"
+    ],
     "intl": false,
     "is_lean": false,
     "key_edge": null,
     "key_out_me": false,
-    "key_seen": {},
+    "key_seen": {
+     "Aaron Gordon (Nuggets F)": "Day-To-Day",
+     "Christian Braun (Nuggets G)": "Day-To-Day",
+     "Jamal Murray (Nuggets G)": "Day-To-Day",
+     "Kevin Huerter (Pistons G)": "Day-To-Day"
+    },
     "league": "nba",
     "line": null,
     "lost_last": false,
@@ -34025,7 +34039,8 @@
      "Cade Cunningham": "home",
      "Duncan Robinson": "home",
      "Ebuka Okorie": "home",
-     "Jalen Duren": "home"
+     "Jalen Duren": "home",
+     "Jamal Murray": "away"
     },
     "mkt_trend": -0.0505,
     "n1_sat": null,
@@ -34076,7 +34091,8 @@
      "Cade Cunningham": "out",
      "Duncan Robinson": "out",
      "Ebuka Okorie": "out",
-     "Jalen Duren": "out"
+     "Jalen Duren": "out",
+     "Jamal Murray": "q"
     },
     "rested_vs_b2b": false,
     "result": null,
@@ -34088,7 +34104,9 @@
     "spare": [
      "\ud83d\udcaf Jamal Murray is giving Nuggets 27 a night over the last 10 games he's played."
     ],
-    "stale": [],
+    "stale": [
+     "Jamal Murray"
+    ],
     "start": "2026-12-01T00:00Z",
     "stype": "2",
     "talk_ours": [],

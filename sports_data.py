@@ -138,10 +138,48 @@ def _num(x):
         return None
 
 
+ODDS_BY_TEAM = True     # 🔀 11/30 (the weekly review, results/studies/weekly_1130/relist.out): ESPN turns a neutral-site
+#   game's two teams round (home <-> away) hours after it first lists it - 14 college hoops games in four days of
+#   Thanksgiving week - and in all six with a price in both snapshots THE PRICE STAYED IN ITS SLOT: one of the two
+#   listings had the favorite's price on the other TEAM (Maryland -192 / San Diego St +160 at the 8:51 AM run, San Diego
+#   St -218 / Maryland +180 in the final file). The game's home / away label is ESPN's editors'; the odds block is the
+#   book's. When the block NAMES its own home and away teams and they are the game's teams the other way round, the
+#   prices are read by TEAM - never by the label. A block that names no teams (or names them the same way round) reads
+#   exactly as before - nothing is guessed. False = the label alone again.
+ODDS_TURNED = []        # this run: (game home id, away id) of every odds block read by team - sync() says so in the log
+RELISTED = []           # this run: (game id, "turned" / "stayed" / "no price", words) of every game ESPN re-listed - merge()
+
+
+def _odds_turned(comp, o):
+    """🔀 Does this odds block name its home team as the game's AWAY team and its away team as the game's home team?
+    False whenever the block names no teams."""
+    if not ODDS_BY_TEAM:
+        return False
+    ids = {c.get("homeAway"): str((c.get("team") or {}).get("id") or "") for c in comp.get("competitors") or []}
+    h = str(((o.get("homeTeamOdds") or {}).get("team") or {}).get("id") or "")
+    a = str(((o.get("awayTeamOdds") or {}).get("team") or {}).get("id") or "")
+    return bool(h and a and h != a and ids.get("home") and ids.get("away") and h == ids["away"] and a == ids["home"])
+
+
+def _odds_says(comp):
+    """🔀 What the first odds block itself says about WHO its prices belong to, in a few words for the run log (never
+    stored, never read by a pick): its "details" line (the favorite's short name and the spread) and the teams it names
+    as home / away. "" when it says nothing."""
+    for o in comp.get("odds") or []:
+        def who(k):
+            t = (o.get(k) or {}).get("team") or {}
+            return str(t.get("abbreviation") or t.get("id") or "")
+        bits = [str(o.get("details") or "").strip(), f"home {who('homeTeamOdds')}" if who("homeTeamOdds") else "",
+                f"away {who('awayTeamOdds')}" if who("awayTeamOdds") else ""]
+        return ", ".join(b for b in bits if b)[:80]
+    return ""
+
+
 def _odds(comp):
     """Moneylines (current + opening), home spread line and its prices from a competition's odds.
     ESPN has shipped two shapes: flat homeTeamOdds.moneyLine / spread, and nested
-    moneyline|pointSpread.{home,away}.{open,close,current}."""
+    moneyline|pointSpread.{home,away}.{open,close,current}. 🔀 A block that names its two teams the other way round
+    from the game's own listing is read by TEAM (ODDS_BY_TEAM / _odds_turned)."""
     out = {"ml_home": None, "ml_away": None, "ml_home_open": None, "ml_away_open": None,
            "spread_home": None, "spread_home_odds": None, "spread_away_odds": None}
     for o in comp.get("odds") or []:
@@ -171,6 +209,14 @@ def _odds(comp):
             out["spread_home"] = line
             out["spread_home_odds"] = parse_american(ho.get("spreadOdds")) or nested(ps, "home", "odds") or -110
             out["spread_away_odds"] = parse_american(ao.get("spreadOdds")) or nested(ps, "away", "odds") or -110
+        if _odds_turned(comp, o):                            # 🔀 the block's home is the game's away team: by TEAM
+            out["ml_home"], out["ml_away"] = out["ml_away"], out["ml_home"]
+            out["ml_home_open"], out["ml_away_open"] = out["ml_away_open"], out["ml_home_open"]
+            if out["spread_home"] is not None:
+                out["spread_home"] = -out["spread_home"]
+                out["spread_home_odds"], out["spread_away_odds"] = out["spread_away_odds"], out["spread_home_odds"]
+            ids = {c.get("homeAway"): str((c.get("team") or {}).get("id") or "") for c in comp.get("competitors") or []}
+            ODDS_TURNED.append((ids.get("home"), ids.get("away")))
         return out
     return out
 
@@ -256,6 +302,7 @@ def parse_scoreboard(league, payload):
             "stype": str((ev.get("season") or {}).get("type") or "?"),     # 1 preseason, 2 regular, 3 playoffs
             "ls_home": lines("home") if status == "final" else "", "ls_away": lines("away") if status == "final" else "",
             "tbd": "1" if comp.get("timeValid") is False or ev.get("timeValid") is False else "",
+            "odds_says": _odds_says(comp),               # (🔀 11/30: for the re-listing log line only - not a stored field)
             **{k: ("" if v is None else v) for k, v in od.items()},
         })
     return out
@@ -383,6 +430,9 @@ def merge(old, new, now_iso):
     drops them), so the last odds seen before the start serve as the closing line. The first odds
     ever seen stand in for the opening line when ESPN doesn't give one (for line movement)."""
     g = dict(old or new)
+    relisted = bool(old is not None and _real_team(new.get("home")) and _real_team(new.get("away"))
+                    and str(new.get("home")) != str(new.get("away"))
+                    and str(new.get("home")) == str(old.get("away")) and str(new.get("away")) == str(old.get("home")))
     if old is not None:
         for k in ("start", "status", "home_name", "away_name", "home_score", "away_score", "neutral", "sp_home", "sp_away",
                   "stype", "country", "intl", "city", "state", "indoor"):
@@ -403,10 +453,40 @@ def merge(old, new, now_iso):
                 g[k] = new.get(k, "")
         if new["status"] == "pre":
             g["odds_time"] = now_iso
+    if relisted:                                             # 🔀 11/30: ESPN turned the two teams round
+        how = relist_prices(old, g)
+        if how == "turned":                                  # the prices went with their teams: so does the first price
+            g["ml_home_open"], g["ml_away_open"] = old.get("ml_away_open", ""), old.get("ml_home_open", "")   # we ever saw
+        words = (f"{new.get('away_name')} @ {new.get('home_name')} ({g.get('id')}) - was {old.get('away_name')} "
+                 f"{old.get('ml_away') or '-'} @ {old.get('home_name')} {old.get('ml_home') or '-'}, now {g.get('away_name')} "
+                 f"{g.get('ml_away') or '-'} @ {g.get('home_name')} {g.get('ml_home') or '-'}")
+        if new.get("odds_says"):                             # (the block's own word on who the favorite is)
+            words += f" | ESPN's odds block says: {new['odds_says']}"
+        RELISTED.append((g.get("id"), how, words))
+        print("🔀 RE-LISTED by ESPN, " + {"turned": "the prices went with their teams: ", "no price": "no price to compare: ",
+                                           "stayed": "THE PRICES STAYED IN THEIR SLOTS - one listing has them on the wrong teams, "
+                                                     "check the second source: "}[how] + words)
     for side in ("home", "away"):
         if g.get(f"ml_{side}_open", "") == "":
             g[f"ml_{side}_open"] = new.get(f"ml_{side}_open", "") or g.get(f"ml_{side}", "")
     return g
+
+
+RELIST_GAP = 0.04         # two prices under 4 points of win chance apart can't say which slot is which (a pick'em)
+
+
+def relist_prices(old, g):
+    """🔀 After ESPN turned a game's two teams round: did the two moneylines go with their teams ("turned" - the home
+    slot holds what the away slot held) or stay in their slots ("stayed" - the favorite's price now sits on the other
+    TEAM: one of the two listings had the prices on the wrong teams)? "no price" when either read holds none or the two
+    prices are too close to tell (RELIST_GAP)."""
+    am = [parse_american(x) for x in (old.get("ml_home"), old.get("ml_away"), g.get("ml_home"), g.get("ml_away"))]
+    if None in am:
+        return "no price"
+    oh, oa, nh, na = (implied(x) for x in am)
+    if abs(oh - oa) < RELIST_GAP:
+        return "no price"
+    return "turned" if abs(nh - oa) + abs(na - oh) < abs(nh - oh) + abs(na - oa) else "stayed"
 
 
 UNLISTED_H = 8            # a scheduled game this long past its start that ESPN no longer lists on any day we re-read
@@ -494,8 +574,12 @@ def sync(state, backfill_days=550, ahead_days=3, max_days=600, workers=8, budget
     if jobs and fetch_day("nfl", today) is None and fetch_day("mlb", today) is None:
         print("   ESPN unreachable - keeping stored games", flush=True)
         return games, 2, 2
+    del ODDS_TURNED[:], RELISTED[:]                      # 🔀 11/30: this run's re-listed games / odds blocks read by team
     with ThreadPoolExecutor(workers) as ex:
         results = list(ex.map(run, jobs))
+    if ODDS_TURNED:
+        print(f"🔀 ODDS BY TEAM: {len(ODDS_TURNED)} odds block(s) named their teams the other way round from the game's "
+              f"listing - the prices were read by team (home / away ids: {', '.join(f'{h} / {a}' for h, a in ODDS_TURNED[:6])})", flush=True)
     seen = {}                                            # league -> every game id ESPN listed this run
     for (lg, d), rows in results:
         if rows is None:

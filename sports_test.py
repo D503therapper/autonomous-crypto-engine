@@ -33117,6 +33117,90 @@ def test_daily_1130_the_pick_journal_keeps_a_spread_picks_closing_number():
     assert no["close_line"] is None and no["beat_close_line_pts"] is None and no["close"] is None   # no close we can trust: never a guess
 
 
+def test_weekly_1130_a_relisted_game_reads_its_prices_by_team_and_says_so():
+    """11/30 - THE WEEKLY FABLE SIZING + EDGES REVIEW (results/studies/weekly_1130/relist.out). ESPN turns a neutral-site
+    game's two teams round (home <-> away) hours after it first lists it: 14 college hoops games in four days of
+    Thanksgiving week, and in all six with a price in both snapshots the price STAYED IN ITS SLOT - the 8:51 AM run read
+    Maryland -192 / San Diego St +160, the final file holds San Diego St -218 / Maryland +180 (two of our posted picks,
+    Illinois St +100 and Liberty +100, sat on re-listed games). Two rules at the root, facts only - never a pick, a
+    price already posted or a size: (1) an odds block that NAMES its teams the other way round from the game's listing
+    is read by TEAM (sd.ODDS_BY_TEAM / _odds_turned) - a block that names no teams, or names them the same way round,
+    reads exactly as before; (2) a re-listing is SAID in the run log and kept for the run (sd.RELISTED): the prices went
+    with their teams (the first price we ever saw goes with them - no made-up line move) or stayed in their slots (one
+    listing has them on the wrong teams - loud), a pick'em can't say."""
+    assert sd.ODDS_BY_TEAM is True and sd.RELIST_GAP == 0.04
+
+    def ev(home, away, ml=(-192, 160), spread=-4.5, block=None, opens=None):
+        e = espn_event("9", home, away, "2026-11-26T18:00Z", ml=ml, spread=spread)
+        if not ml:
+            return e
+        o = e["competitions"][0]["odds"][0]
+        if block:                                           # the book's own home / away teams, named in the block
+            o["homeTeamOdds"]["team"], o["awayTeamOdds"]["team"] = {"id": block[0]}, {"id": block[1]}
+        if opens:
+            o["homeTeamOdds"]["open"], o["awayTeamOdds"]["open"] = {"moneyLine": opens[0]}, {"moneyLine": opens[1]}
+        return e
+
+    def parse(e):
+        return sd.parse_scoreboard("ncaab", {"events": [e]})[0]
+    # (1) THE PRICES ARE READ BY TEAM. ESPN lists Maryland (120) at home; the book's block has San Diego St (21) at home
+    del sd.ODDS_TURNED[:]
+    plain = parse(ev("120", "21"))                                      # a block that names no teams: as before
+    assert (plain["ml_home"], plain["ml_away"], plain["spread_home"]) == (-192, 160, -4.5) and sd.ODDS_TURNED == []
+    same = parse(ev("120", "21", block=("120", "21")))                  # the same way round: as before
+    assert (same["ml_home"], same["ml_away"], same["spread_home"]) == (-192, 160, -4.5) and sd.ODDS_TURNED == []
+    crossed = parse(ev("120", "21", block=("21", "120"), opens=(-120, 100)))   # the block's home is the game's AWAY team
+    assert (crossed["home"], crossed["away"]) == ("120", "21")          # the listing is ESPN's - untouched
+    assert (crossed["ml_home"], crossed["ml_away"]) == (160, -192)      # Maryland is the +160 side, San Diego St -192
+    assert crossed["spread_home"] == 4.5 and (crossed["spread_home_odds"], crossed["spread_away_odds"]) == (-115, -105)
+    assert (crossed["ml_home_open"], crossed["ml_away_open"]) == (100, -120) and sd.ODDS_TURNED == [("120", "21")]
+    half = ev("120", "21")
+    half["competitions"][0]["odds"][0]["homeTeamOdds"]["team"] = {"id": "21"}   # only one team named: nothing is guessed
+    assert parse(half)["ml_home"] == -192
+    other = parse(ev("120", "21", block=("77", "120")))                 # a block about some other pair: never turned
+    assert other["ml_home"] == -192
+    keep = sd.ODDS_BY_TEAM
+    try:
+        sd.ODDS_BY_TEAM = False                                         # the switch: the label alone again
+        assert parse(ev("120", "21", block=("21", "120")))["ml_home"] == -192
+    finally:
+        sd.ODDS_BY_TEAM = keep
+    # (2) A RE-LISTING IS SAID. The stored game: Maryland at home -192, the first price we saw -120 / +100
+    del sd.RELISTED[:]
+    first = sd.merge(None, parse(ev("120", "21", ml=(-120, 100), spread=-1.5)), "2026-11-25T02:57Z")
+    old = sd.merge(first, parse(ev("120", "21")), "2026-11-26T15:18Z")
+    assert (old["ml_home"], old["ml_home_open"], old["ml_away_open"]) == (-192, -120, 100) and sd.RELISTED == []
+    # (a) the teams turn round and the prices STAY in their slots: one listing has them on the wrong teams - loud
+    stayed = sd.merge(old, parse(ev("21", "120", ml=(-218, 180), spread=-5.5)), "2026-11-26T17:56Z")
+    assert (stayed["home"], stayed["away"], stayed["ml_home"], stayed["ml_away"]) == ("21", "120", -218, 180)
+    assert (stayed["ml_home_open"], stayed["ml_away_open"]) == (-120, 100)       # the slot's own series: the open stays
+    assert len(sd.RELISTED) == 1 and sd.RELISTED[0][0] == "ncaab:9" and sd.RELISTED[0][1] == "stayed"
+    said = ev("21", "120", ml=(-218, 180), spread=-5.5, block=("21", "120"))    # the block's own word goes in the log line
+    said["competitions"][0]["odds"][0]["details"] = "SDSU -5.5"
+    row = parse(said)
+    assert row["odds_says"] == "SDSU -5.5, home 21, away 120" and "odds_says" not in sd.FIELDS   # the log's, never a stored field
+    sd.merge(old, row, "2026-11-26T17:56Z")
+    assert sd.RELISTED[-1][1] == "stayed" and sd.RELISTED[-1][2].endswith("ESPN's odds block says: SDSU -5.5, home 21, away 120")
+    assert parse(ev("120", "21"))["odds_says"] == "" and parse(ev("120", "21", ml=None))["odds_says"] == ""
+    assert sd.relist_prices(old, stayed) == "stayed"
+    # (b) the teams turn round and the prices go WITH them: the first price follows its team - no made-up line move
+    turned = sd.merge(old, parse(ev("21", "120", ml=(170, -205), spread=4.5)), "2026-11-26T17:56Z")
+    assert (turned["ml_home"], turned["ml_away"]) == (170, -205) and sd.RELISTED[-1][1] == "turned"
+    assert (turned["ml_home_open"], turned["ml_away_open"]) == (100, -120)       # San Diego St opened +100, Maryland -120
+    # (c) a pick'em can't say, and a re-listed game with no price is only named
+    pk_old = sd.merge(None, parse(ev("120", "21", ml=(-110, -110), spread=-0.5)), "2026-11-26T15:18Z")
+    assert sd.relist_prices(pk_old, sd.merge(pk_old, parse(ev("21", "120", ml=(-112, -108), spread=-0.5)), "2026-11-26T17:56Z")) == "no price"
+    bare = sd.merge(None, parse(ev("120", "21", ml=None)), "2026-11-26T15:18Z")
+    sd.merge(bare, parse(ev("21", "120", ml=None)), "2026-11-26T17:56Z")
+    assert sd.RELISTED[-1][1] == "no price"
+    # the same listing again is no re-listing; nor is a TBD team filled in (the 9/29 Astros)
+    n = len(sd.RELISTED)
+    again = sd.merge(stayed, parse(ev("21", "120", ml=(-225, 185), spread=-5.5)), "2026-11-26T17:58Z")
+    tbd = sd.merge(sd.merge(None, parse(ev("-1", "21", ml=None)), "2026-11-20T00:00Z"), parse(ev("120", "21", ml=None)), "2026-11-21T00:00Z")
+    assert again["ml_home"] == -225 and tbd["home"] == "120" and len(sd.RELISTED) == n
+    del sd.ODDS_TURNED[:], sd.RELISTED[:]
+
+
 if __name__ == "__main__":
     os.environ.pop("ODDS_API_KEY", None)                 # (11/2: tests never spend the owner's Odds API credits)
     import sports_http as _sh
