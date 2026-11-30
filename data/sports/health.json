@@ -1,33 +1,248 @@
 {
- "at": "2026-11-29T17:49Z",
+ "at": "2026-11-30T09:21Z",
  "fixes": [],
  "problems": [
-  "live tennis scores: tennis De Reales vs Erjavec: no points for 477s",
+  "live tennis scores: tennis Ryser vs Pridankina: no points for 302s",
   "live tennis points: none of 1 live matches has points + server on the 1-second route"
  ],
  "ok": [
-  "live watcher fresh (272s)",
+  "live watcher fresh (295s)",
   "every finished pick graded",
   "scores route up (200)",
   "question box answers",
-  "card audit: 4 live cards, 23 lines - nothing false, outdated or senseless",
-  "double check: 5 injury / starter / price claims on 2 live cards - 2 confirmed by a second source, 3 single-sourced, 0 waiting on a game-day word \u00b7 single: Celtics card (2026-11-29): Mitchell Robinson out - only ESPN says so; Celtics card (2026-11-29): Tobias Harris out - only ESPN says so; Celtics card (2026-11-29): Jayden Quaintance out - only ESPN says so",
-  "card quality: 100/100 on 4 live cards (bad lines the write-up put on them: 0, thin cards: 0, fact lines a card: 3.2, unit cards under the floor: 0)",
-  "slate check: all 72 of today's games named, priced and looked at",
+  "card audit: 1 live cards, 1 lines - nothing false, outdated or senseless",
+  "double check: 0 injury / starter / price claims on 0 live cards - 0 confirmed by a second source, 0 single-sourced, 0 waiting on a game-day word",
+  "card quality: 100/100 on 1 live cards (bad lines the write-up put on them: 0, thin cards: 0, fact lines a card: 0.0, unit cards under the floor: 0)",
   "no failed workflows",
   "alerts: engine key works",
   "tennis live prices: 0 live lines, 0 fresh",
-  "all 2 backup sources answering",
+  "all 1 backup sources answering",
   "every live bet today saved",
   "every upcoming game has its real teams",
   "studies ran 2h ago",
   "simulator ran 0h ago",
-  "engine ran 65 min ago",
+  "engine ran 23 min ago",
   "pacer running",
-  "tennis slate on time",
-  "main board up"
+  "tennis slate on time"
  ],
  "history": [
+  {
+   "at": "2026-11-30T09:21Z",
+   "fixes": [],
+   "problems": [
+    "live tennis scores: tennis Ryser vs Pridankina: no points for 302s",
+    "live tennis points: none of 1 live matches has points + server on the 1-second route"
+   ]
+  },
+  {
+   "at": "2026-11-30T09:18Z",
+   "fixes": [],
+   "problems": [
+    "live tennis scores: tennis Ryser vs Pridankina: no points for 302s",
+    "live tennis points: none of 1 live matches has points + server on the 1-second route"
+   ]
+  },
+  {
+   "at": "2026-11-30T09:07Z",
+   "fixes": [],
+   "problems": []
+  },
+  {
+   "at": "2026-11-30T09:06Z",
+   "fixes": [],
+   "problems": []
+  },
+  {
+   "at": "2026-11-30T08:22Z",
+   "fixes": [],
+   "problems": []
+  },
+  {
+   "at": "2026-11-30T06:50Z",
+   "fixes": [],
+   "problems": []
+  },
+  {
+   "at": "2026-11-30T06:49Z",
+   "fixes": [],
+   "problems": []
+  },
+  {
+   "at": "2026-11-30T06:45Z",
+   "fixes": [],
+   "problems": []
+  },
+  {
+   "at": "2026-11-30T06:35Z",
+   "fixes": [],
+   "problems": []
+  },
+  {
+   "at": "2026-11-30T06:24Z",
+   "fixes": [],
+   "problems": []
+  },
+  {
+   "at": "2026-11-30T04:49Z",
+   "fixes": [
+    "live board 6 min stale with games on - sports-live.yml already running"
+   ],
+   "problems": []
+  },
+  {
+   "at": "2026-11-30T04:36Z",
+   "fixes": [],
+   "problems": [
+    "sources down (the backups took over): betrivers:nba HTTP 410, betrivers:nfl HTTP 410, betrivers:tennis HTTP 410"
+   ]
+  },
+  {
+   "at": "2026-11-30T04:33Z",
+   "fixes": [],
+   "problems": [
+    "sources down (the backups took over): betrivers:nba HTTP 410, betrivers:nfl HTTP 410, betrivers:tennis HTTP 410"
+   ]
+  },
+  {
+   "at": "2026-11-30T04:32Z",
+   "fixes": [],
+   "problems": [
+    "sources down (the backups took over): betrivers:nba HTTP 410, betrivers:nfl HTTP 410, betrivers:tennis HTTP 410"
+   ]
+  },
+  {
+   "at": "2026-11-30T04:31Z",
+   "fixes": [],
+   "problems": [
+    "sources down (the backups took over): betrivers:nba HTTP 410, betrivers:nfl HTTP 410, betrivers:tennis HTTP 410"
+   ]
+  },
+  {
+   "at": "2026-11-30T02:59Z",
+   "fixes": [],
+   "problems": []
+  },
+  {
+   "at": "2026-11-30T02:26Z",
+   "fixes": [
+    "live board 6 min stale with games on - sports-live.yml already running"
+   ],
+   "problems": []
+  },
+  {
+   "at": "2026-11-30T00:53Z",
+   "fixes": [
+    "live board 14 min stale with games on - sports-live.yml already running"
+   ],
+   "problems": []
+  },
+  {
+   "at": "2026-11-30T00:45Z",
+   "fixes": [
+    "live board 7 min stale with games on - sports-live.yml already running"
+   ],
+   "problems": []
+  },
+  {
+   "at": "2026-11-30T00:35Z",
+   "fixes": [],
+   "problems": []
+  },
+  {
+   "at": "2026-11-30T00:32Z",
+   "fixes": [],
+   "problems": []
+  },
+  {
+   "at": "2026-11-30T00:31Z",
+   "fixes": [],
+   "problems": []
+  },
+  {
+   "at": "2026-11-29T22:59Z",
+   "fixes": [],
+   "problems": []
+  },
+  {
+   "at": "2026-11-29T22:57Z",
+   "fixes": [],
+   "problems": []
+  },
+  {
+   "at": "2026-11-29T22:56Z",
+   "fixes": [],
+   "problems": []
+  },
+  {
+   "at": "2026-11-29T22:45Z",
+   "fixes": [],
+   "problems": []
+  },
+  {
+   "at": "2026-11-29T22:35Z",
+   "fixes": [],
+   "problems": []
+  },
+  {
+   "at": "2026-11-29T22:29Z",
+   "fixes": [],
+   "problems": []
+  },
+  {
+   "at": "2026-11-29T20:58Z",
+   "fixes": [],
+   "problems": []
+  },
+  {
+   "at": "2026-11-29T20:12Z",
+   "fixes": [
+    "live board 10 min stale with games on - sports-live.yml already running"
+   ],
+   "problems": []
+  },
+  {
+   "at": "2026-11-29T20:07Z",
+   "fixes": [],
+   "problems": []
+  },
+  {
+   "at": "2026-11-29T19:55Z",
+   "fixes": [],
+   "problems": [
+    "live bets on the board but not saved on main: Giants (the next page build merges them)"
+   ]
+  },
+  {
+   "at": "2026-11-29T19:54Z",
+   "fixes": [],
+   "problems": [
+    "live bets on the board but not saved on main: Giants (the next page build merges them)"
+   ]
+  },
+  {
+   "at": "2026-11-29T19:50Z",
+   "fixes": [],
+   "problems": [
+    "live bets on the board but not saved on main: Giants (the next page build merges them)"
+   ]
+  },
+  {
+   "at": "2026-11-29T19:40Z",
+   "fixes": [],
+   "problems": [
+    "live bets on the board but not saved on main: Giants (the next page build merges them)"
+   ]
+  },
+  {
+   "at": "2026-11-29T19:30Z",
+   "fixes": [],
+   "problems": []
+  },
+  {
+   "at": "2026-11-29T19:20Z",
+   "fixes": [],
+   "problems": []
+  },
   {
    "at": "2026-11-29T17:49Z",
    "fixes": [],
@@ -252,289 +467,6 @@
     "card audit: SHORT CARD - Portland St (2026-11-28): a short card: 4 fact lines on a unit play, the floor is 6 - the engine holds no more facts for this side (a new season, a team we don't fully see, or a side with little going for it but the price)",
     "card audit: SHORT CARD - Rider (2026-11-28): a short card: 2 fact lines on a unit play, the floor is 6 - the engine holds no more facts for this side (a new season, a team we don't fully see, or a side with little going for it but the price)"
    ]
-  },
-  {
-   "at": "2026-11-28T23:37Z",
-   "fixes": [],
-   "problems": [
-    "card audit: SHORT CARD - Flames (2026-11-28): a short card: 5 fact lines on a unit play, the floor is 6 - the engine holds no more facts for this side (a new season, a team we don't fully see, or a side with little going for it but the price)",
-    "card audit: SHORT CARD - Portland St (2026-11-28): a short card: 4 fact lines on a unit play, the floor is 6 - the engine holds no more facts for this side (a new season, a team we don't fully see, or a side with little going for it but the price)",
-    "card audit: SHORT CARD - Rider (2026-11-28): a short card: 2 fact lines on a unit play, the floor is 6 - the engine holds no more facts for this side (a new season, a team we don't fully see, or a side with little going for it but the price)"
-   ]
-  },
-  {
-   "at": "2026-11-28T22:06Z",
-   "fixes": [],
-   "problems": [
-    "card audit: SHORT CARD - Flames (2026-11-28): a short card: 5 fact lines on a unit play, the floor is 6 - the engine holds no more facts for this side (a new season, a team we don't fully see, or a side with little going for it but the price)",
-    "card audit: SHORT CARD - Portland St (2026-11-28): a short card: 4 fact lines on a unit play, the floor is 6 - the engine holds no more facts for this side (a new season, a team we don't fully see, or a side with little going for it but the price)",
-    "card audit: SHORT CARD - Rider (2026-11-28): a short card: 2 fact lines on a unit play, the floor is 6 - the engine holds no more facts for this side (a new season, a team we don't fully see, or a side with little going for it but the price)"
-   ]
-  },
-  {
-   "at": "2026-11-28T21:54Z",
-   "fixes": [],
-   "problems": [
-    "card audit: SHORT CARD - Flames (2026-11-28): a short card: 5 fact lines on a unit play, the floor is 6 - the engine holds no more facts for this side (a new season, a team we don't fully see, or a side with little going for it but the price)",
-    "card audit: SHORT CARD - Portland St (2026-11-28): a short card: 4 fact lines on a unit play, the floor is 6 - the engine holds no more facts for this side (a new season, a team we don't fully see, or a side with little going for it but the price)",
-    "card audit: SHORT CARD - Rider (2026-11-28): a short card: 2 fact lines on a unit play, the floor is 6 - the engine holds no more facts for this side (a new season, a team we don't fully see, or a side with little going for it but the price)",
-    "double check: PRICE NOT CONFIRMED - Stony Brook card (2026-11-28): the price -113 - posted -5.5 (-113), Action Network's consensus line has -6.5 (-102)"
-   ]
-  },
-  {
-   "at": "2026-11-28T20:34Z",
-   "fixes": [],
-   "problems": [
-    "card audit: SHORT CARD - Flames (2026-11-28): a short card: 5 fact lines on a unit play, the floor is 6 - the engine holds no more facts for this side (a new season, a team we don't fully see, or a side with little going for it but the price)",
-    "card audit: SHORT CARD - Portland St (2026-11-28): a short card: 4 fact lines on a unit play, the floor is 6 - the engine holds no more facts for this side (a new season, a team we don't fully see, or a side with little going for it but the price)",
-    "card audit: SHORT CARD - Rider (2026-11-28): a short card: 2 fact lines on a unit play, the floor is 6 - the engine holds no more facts for this side (a new season, a team we don't fully see, or a side with little going for it but the price)",
-    "double check: PRICE NOT CONFIRMED - Stony Brook card (2026-11-28): the price -113 - posted -5.5 (-113), Action Network's consensus line has -6.5 (-102)"
-   ]
-  },
-  {
-   "at": "2026-11-28T20:33Z",
-   "fixes": [],
-   "problems": [
-    "card audit: SHORT CARD - Flames (2026-11-28): a short card: 5 fact lines on a unit play, the floor is 6 - the engine holds no more facts for this side (a new season, a team we don't fully see, or a side with little going for it but the price)",
-    "card audit: SHORT CARD - Portland St (2026-11-28): a short card: 4 fact lines on a unit play, the floor is 6 - the engine holds no more facts for this side (a new season, a team we don't fully see, or a side with little going for it but the price)",
-    "card audit: SHORT CARD - Rider (2026-11-28): a short card: 2 fact lines on a unit play, the floor is 6 - the engine holds no more facts for this side (a new season, a team we don't fully see, or a side with little going for it but the price)",
-    "double check: PRICE NOT CONFIRMED - Stony Brook card (2026-11-28): the price -113 - posted -5.5 (-113), Action Network's consensus line has -6.5 (-102)"
-   ]
-  },
-  {
-   "at": "2026-11-28T18:58Z",
-   "fixes": [],
-   "problems": [
-    "card audit: SHORT CARD - Flames (2026-11-28): a short card: 5 fact lines on a unit play, the floor is 6 - the engine holds no more facts for this side (a new season, a team we don't fully see, or a side with little going for it but the price)",
-    "card audit: SHORT CARD - Portland St (2026-11-28): a short card: 4 fact lines on a unit play, the floor is 6 - the engine holds no more facts for this side (a new season, a team we don't fully see, or a side with little going for it but the price)",
-    "card audit: SHORT CARD - Rider (2026-11-28): a short card: 2 fact lines on a unit play, the floor is 6 - the engine holds no more facts for this side (a new season, a team we don't fully see, or a side with little going for it but the price)",
-    "double check: PRICE NOT CONFIRMED - Stony Brook card (2026-11-28): the price -113 - posted -5.5 (-113), Action Network's consensus line has -6.5 (-102)"
-   ]
-  },
-  {
-   "at": "2026-11-28T18:57Z",
-   "fixes": [],
-   "problems": [
-    "card audit: SHORT CARD - Flames (2026-11-28): a short card: 5 fact lines on a unit play, the floor is 6 - the engine holds no more facts for this side (a new season, a team we don't fully see, or a side with little going for it but the price)",
-    "card audit: SHORT CARD - Portland St (2026-11-28): a short card: 4 fact lines on a unit play, the floor is 6 - the engine holds no more facts for this side (a new season, a team we don't fully see, or a side with little going for it but the price)",
-    "card audit: SHORT CARD - Rider (2026-11-28): a short card: 2 fact lines on a unit play, the floor is 6 - the engine holds no more facts for this side (a new season, a team we don't fully see, or a side with little going for it but the price)",
-    "double check: PRICE NOT CONFIRMED - Stony Brook card (2026-11-28): the price -113 - posted -5.5 (-113), Action Network's consensus line has -6.5 (-102)"
-   ]
-  },
-  {
-   "at": "2026-11-28T18:52Z",
-   "fixes": [],
-   "problems": [
-    "card audit: SHORT CARD - Flames (2026-11-28): a short card: 5 fact lines on a unit play, the floor is 6 - the engine holds no more facts for this side (a new season, a team we don't fully see, or a side with little going for it but the price)",
-    "card audit: SHORT CARD - Portland St (2026-11-28): a short card: 4 fact lines on a unit play, the floor is 6 - the engine holds no more facts for this side (a new season, a team we don't fully see, or a side with little going for it but the price)",
-    "card audit: SHORT CARD - Rider (2026-11-28): a short card: 2 fact lines on a unit play, the floor is 6 - the engine holds no more facts for this side (a new season, a team we don't fully see, or a side with little going for it but the price)",
-    "double check: PRICE NOT CONFIRMED - Stony Brook card (2026-11-28): the price -113 - posted -5.5 (-113), Action Network's consensus line has -6.5 (-102)"
-   ]
-  },
-  {
-   "at": "2026-11-28T18:42Z",
-   "fixes": [],
-   "problems": [
-    "card audit: SHORT CARD - Flames (2026-11-28): a short card: 5 fact lines on a unit play, the floor is 6 - the engine holds no more facts for this side (a new season, a team we don't fully see, or a side with little going for it but the price)",
-    "card audit: SHORT CARD - Portland St (2026-11-28): a short card: 4 fact lines on a unit play, the floor is 6 - the engine holds no more facts for this side (a new season, a team we don't fully see, or a side with little going for it but the price)",
-    "card audit: SHORT CARD - Rider (2026-11-28): a short card: 2 fact lines on a unit play, the floor is 6 - the engine holds no more facts for this side (a new season, a team we don't fully see, or a side with little going for it but the price)",
-    "double check: PRICE NOT CONFIRMED - Stony Brook card (2026-11-28): the price -113 - posted -5.5 (-113), Action Network's consensus line has -6.5 (-102)"
-   ]
-  },
-  {
-   "at": "2026-11-28T18:32Z",
-   "fixes": [],
-   "problems": [
-    "live tennis scores: tennis Riera vs Erjavec: no points for 1160s",
-    "live tennis points: none of 1 live matches has points + server on the 1-second route",
-    "card audit: SHORT CARD - Flames (2026-11-28): a short card: 5 fact lines on a unit play, the floor is 6 - the engine holds no more facts for this side (a new season, a team we don't fully see, or a side with little going for it but the price)",
-    "card audit: SHORT CARD - Portland St (2026-11-28): a short card: 4 fact lines on a unit play, the floor is 6 - the engine holds no more facts for this side (a new season, a team we don't fully see, or a side with little going for it but the price)",
-    "card audit: SHORT CARD - Rider (2026-11-28): a short card: 2 fact lines on a unit play, the floor is 6 - the engine holds no more facts for this side (a new season, a team we don't fully see, or a side with little going for it but the price)",
-    "double check: PRICE NOT CONFIRMED - Stony Brook card (2026-11-28): the price -113 - posted -5.5 (-113), Action Network's consensus line has -6.5 (-102)"
-   ]
-  },
-  {
-   "at": "2026-11-28T18:21Z",
-   "fixes": [],
-   "problems": [
-    "live tennis scores: tennis Riera vs Erjavec: no points for 429s",
-    "live tennis points: none of 1 live matches has points + server on the 1-second route",
-    "card audit: SHORT CARD - Flames (2026-11-28): a short card: 5 fact lines on a unit play, the floor is 6 - the engine holds no more facts for this side (a new season, a team we don't fully see, or a side with little going for it but the price)",
-    "card audit: SHORT CARD - Portland St (2026-11-28): a short card: 4 fact lines on a unit play, the floor is 6 - the engine holds no more facts for this side (a new season, a team we don't fully see, or a side with little going for it but the price)",
-    "card audit: SHORT CARD - Rider (2026-11-28): a short card: 2 fact lines on a unit play, the floor is 6 - the engine holds no more facts for this side (a new season, a team we don't fully see, or a side with little going for it but the price)",
-    "double check: PRICE NOT CONFIRMED - Stony Brook card (2026-11-28): the price -113 - posted -5.5 (-113), Action Network's consensus line has -6.5 (-102)",
-    "simulator last ran 10h ago - restarted"
-   ]
-  },
-  {
-   "at": "2026-11-28T18:20Z",
-   "fixes": [
-    "simulator overdue (10h) - started sports_sims.yml"
-   ],
-   "problems": [
-    "live tennis scores: tennis Riera vs Erjavec: no points for 429s",
-    "live tennis points: none of 1 live matches has points + server on the 1-second route",
-    "card audit: SHORT CARD - Flames (2026-11-28): a short card: 5 fact lines on a unit play, the floor is 6 - the engine holds no more facts for this side (a new season, a team we don't fully see, or a side with little going for it but the price)",
-    "card audit: SHORT CARD - Portland St (2026-11-28): a short card: 4 fact lines on a unit play, the floor is 6 - the engine holds no more facts for this side (a new season, a team we don't fully see, or a side with little going for it but the price)",
-    "card audit: SHORT CARD - Rider (2026-11-28): a short card: 2 fact lines on a unit play, the floor is 6 - the engine holds no more facts for this side (a new season, a team we don't fully see, or a side with little going for it but the price)",
-    "double check: PRICE NOT CONFIRMED - Stony Brook card (2026-11-28): the price -113 - posted -5.5 (-113), Action Network's consensus line has -6.5 (-102)",
-    "simulator last ran 10h ago - restarted"
-   ]
-  },
-  {
-   "at": "2026-11-28T16:49Z",
-   "fixes": [],
-   "problems": [
-    "card audit: SHORT CARD - Portland St (2026-11-28): a short card: 4 fact lines on a unit play, the floor is 6 - the engine holds no more facts for this side (a new season, a team we don't fully see, or a side with little going for it but the price)",
-    "card audit: SHORT CARD - Rider (2026-11-28): a short card: 2 fact lines on a unit play, the floor is 6 - the engine holds no more facts for this side (a new season, a team we don't fully see, or a side with little going for it but the price)",
-    "double check: PRICE NOT CONFIRMED - Stony Brook card (2026-11-28): the price -113 - posted -5.5 (-113), Action Network's consensus line has -6.5 (-102)"
-   ]
-  },
-  {
-   "at": "2026-11-28T16:48Z",
-   "fixes": [],
-   "problems": [
-    "card audit: SHORT CARD - Portland St (2026-11-28): a short card: 4 fact lines on a unit play, the floor is 6 - the engine holds no more facts for this side (a new season, a team we don't fully see, or a side with little going for it but the price)",
-    "card audit: SHORT CARD - Rider (2026-11-28): a short card: 2 fact lines on a unit play, the floor is 6 - the engine holds no more facts for this side (a new season, a team we don't fully see, or a side with little going for it but the price)",
-    "double check: PRICE NOT CONFIRMED - Stony Brook card (2026-11-28): the price -113 - posted -5.5 (-113), Action Network's consensus line has -6.5 (-102)"
-   ]
-  },
-  {
-   "at": "2026-11-28T16:44Z",
-   "fixes": [
-    "studies overdue (9h) - started sports_studies.yml"
-   ],
-   "problems": [
-    "card audit: SHORT CARD - Portland St (2026-11-28): a short card: 4 fact lines on a unit play, the floor is 6 - the engine holds no more facts for this side (a new season, a team we don't fully see, or a side with little going for it but the price)",
-    "card audit: SHORT CARD - Rider (2026-11-28): a short card: 2 fact lines on a unit play, the floor is 6 - the engine holds no more facts for this side (a new season, a team we don't fully see, or a side with little going for it but the price)",
-    "double check: PRICE NOT CONFIRMED - Stony Brook card (2026-11-28): the price -113 - posted -5.5 (-113), Action Network's consensus line has -6.5 (-102)",
-    "studies last ran 9h ago - restarted"
-   ]
-  },
-  {
-   "at": "2026-11-28T16:33Z",
-   "fixes": [
-    "studies overdue (9h) - started sports_studies.yml"
-   ],
-   "problems": [
-    "card audit: SHORT CARD - Portland St (2026-11-28): a short card: 4 fact lines on a unit play, the floor is 6 - the engine holds no more facts for this side (a new season, a team we don't fully see, or a side with little going for it but the price)",
-    "card audit: SHORT CARD - Rider (2026-11-28): a short card: 2 fact lines on a unit play, the floor is 6 - the engine holds no more facts for this side (a new season, a team we don't fully see, or a side with little going for it but the price)",
-    "double check: PRICE NOT CONFIRMED - Stony Brook card (2026-11-28): the price -113 - posted -5.5 (-113), Action Network's consensus line has -6.5 (-102)",
-    "studies last ran 9h ago - restarted"
-   ]
-  },
-  {
-   "at": "2026-11-28T16:23Z",
-   "fixes": [],
-   "problems": [
-    "card audit: SHORT CARD - Portland St (2026-11-28): a short card: 4 fact lines on a unit play, the floor is 6 - the engine holds no more facts for this side (a new season, a team we don't fully see, or a side with little going for it but the price)",
-    "card audit: SHORT CARD - Rider (2026-11-28): a short card: 2 fact lines on a unit play, the floor is 6 - the engine holds no more facts for this side (a new season, a team we don't fully see, or a side with little going for it but the price)",
-    "double check: PRICE NOT CONFIRMED - Stony Brook card (2026-11-28): the price -113 - posted -5.5 (-113), Action Network's consensus line has -6.5 (-102)"
-   ]
-  },
-  {
-   "at": "2026-11-28T16:18Z",
-   "fixes": [],
-   "problems": [
-    "card audit: SHORT CARD - Portland St (2026-11-28): a short card: 4 fact lines on a unit play, the floor is 6 - the engine holds no more facts for this side (a new season, a team we don't fully see, or a side with little going for it but the price)",
-    "card audit: SHORT CARD - Rider (2026-11-28): a short card: 2 fact lines on a unit play, the floor is 6 - the engine holds no more facts for this side (a new season, a team we don't fully see, or a side with little going for it but the price)",
-    "double check: PRICE NOT CONFIRMED - Stony Brook card (2026-11-28): the price -113 - posted -5.5 (-113), Action Network's consensus line has -6.5 (-102)"
-   ]
-  },
-  {
-   "at": "2026-11-28T14:44Z",
-   "fixes": [],
-   "problems": []
-  },
-  {
-   "at": "2026-11-28T14:34Z",
-   "fixes": [],
-   "problems": []
-  },
-  {
-   "at": "2026-11-28T14:33Z",
-   "fixes": [],
-   "problems": []
-  },
-  {
-   "at": "2026-11-28T14:31Z",
-   "fixes": [],
-   "problems": []
-  },
-  {
-   "at": "2026-11-28T14:26Z",
-   "fixes": [],
-   "problems": []
-  },
-  {
-   "at": "2026-11-28T12:54Z",
-   "fixes": [],
-   "problems": []
-  },
-  {
-   "at": "2026-11-28T12:53Z",
-   "fixes": [],
-   "problems": []
-  },
-  {
-   "at": "2026-11-28T12:51Z",
-   "fixes": [],
-   "problems": []
-  },
-  {
-   "at": "2026-11-28T11:19Z",
-   "fixes": [],
-   "problems": []
-  },
-  {
-   "at": "2026-11-28T11:18Z",
-   "fixes": [],
-   "problems": []
-  },
-  {
-   "at": "2026-11-28T11:13Z",
-   "fixes": [],
-   "problems": []
-  },
-  {
-   "at": "2026-11-28T11:03Z",
-   "fixes": [],
-   "problems": []
-  },
-  {
-   "at": "2026-11-28T10:53Z",
-   "fixes": [],
-   "problems": []
-  },
-  {
-   "at": "2026-11-28T10:47Z",
-   "fixes": [],
-   "problems": []
-  },
-  {
-   "at": "2026-11-28T09:13Z",
-   "fixes": [],
-   "problems": []
-  },
-  {
-   "at": "2026-11-28T09:03Z",
-   "fixes": [],
-   "problems": []
-  },
-  {
-   "at": "2026-11-28T09:02Z",
-   "fixes": [],
-   "problems": []
-  },
-  {
-   "at": "2026-11-28T08:29Z",
-   "fixes": [],
-   "problems": []
-  },
-  {
-   "at": "2026-11-28T06:53Z",
-   "fixes": [],
-   "problems": []
   }
  ]
 }

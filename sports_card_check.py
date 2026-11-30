@@ -2085,6 +2085,16 @@ def filler(line, leg=None):
         return Q_FILLER
     if t.startswith("🗓") and UP_BY_ONE.search(t):
         return Q_FILLER
+    if t.startswith(("🧳", "🏟")) and re.search(r"on the road|away from home|at home|own building|the crib", t):
+        recs = re.findall(r"(?<![\d-])(\d{1,2})-(\d{1,2})(?![\d-])", t)   # (11/30: "🧳 Panthers are 3-2 on the
+        if len(recs) == 1:                                   #  road this year." - a site record up by one, the
+            try:                                             #  Celtics' "6-5 on the road" twin; the pool's rule is
+                import sports_breakdown_v24 as _v           #  site_rec_ok, this is the last stop on every render)
+                w_, l_ = int(recs[0][0]), int(recs[0][1])
+                if w_ > l_ and not _v.site_rec_ok(w_, w_ + l_):
+                    return Q_FILLER
+            except Exception:                                # noqa: BLE001
+                pass
     if t.startswith("📋"):                                   # ("📋 Louisiana Tech sits 3-2 so far." - one record, up by one)
         recs = re.findall(r"(?<![\d-])(\d{1,2})-(\d{1,2})(?![\d-])", t)
         if len(recs) == 1 and int(recs[0][0]) - int(recs[0][1]) == 1 and not re.search(r"\bwin\b|\bbeat\b|\bloss\b", t):

@@ -1,17 +1,17 @@
 {
  "all": {
-  "n": 154,
-  "beat": 54,
+  "n": 155,
+  "beat": 55,
   "same": 63,
   "worse": 37,
-  "avg_pts": 0.41
+  "avg_pts": 0.42
  },
  "unit_plays": {
-  "n": 154,
-  "beat": 54,
+  "n": 155,
+  "beat": 55,
   "same": 63,
   "worse": 37,
-  "avg_pts": 0.41
+  "avg_pts": 0.42
  },
  "by_kind": {
   "dog": {
@@ -29,11 +29,11 @@
    "avg_pts": 1.16
   },
   "play": {
-   "n": 99,
-   "beat": 36,
+   "n": 100,
+   "beat": 37,
    "same": 39,
    "worse": 24,
-   "avg_pts": 0.48
+   "avg_pts": 0.5
   },
   "solo": {
    "n": 1,
@@ -52,11 +52,11 @@
    "avg_pts": 0.55
   },
   "nba": {
-   "n": 21,
-   "beat": 12,
+   "n": 22,
+   "beat": 13,
    "same": 6,
    "worse": 3,
-   "avg_pts": 1.36
+   "avg_pts": 1.43
   },
   "ncaab": {
    "n": 19,
@@ -118,10 +118,10 @@
   }
  },
  "spreads_moved": {
-  "n": 7,
-  "beat": 7,
+  "n": 8,
+  "beat": 8,
   "worse": 0,
-  "avg_line_pts": 1.0,
+  "avg_line_pts": 1.25,
   "picks": [
    {
     "date": "2026-11-20",
@@ -213,6 +213,19 @@
     "line_pts": 1.0,
     "units": 0.5,
     "result": "lost"
+   },
+   {
+    "date": "2026-11-29",
+    "kind": "play",
+    "league": "ncaab",
+    "team": "New Mexico",
+    "line": 1.5,
+    "odds": -121,
+    "close_line": -1.5,
+    "close": -114,
+    "line_pts": 3.0,
+    "units": 0.5,
+    "result": "won"
    }
   ]
  },
@@ -2372,6 +2385,20 @@
    "pts": 1.4,
    "units": 0.5,
    "result": "won"
+  },
+  {
+   "date": "2026-11-29",
+   "kind": "play",
+   "lean": false,
+   "league": "nba",
+   "team": "Celtics",
+   "market": "ml",
+   "line": null,
+   "odds": 164,
+   "close": 146,
+   "pts": 2.8,
+   "units": 0.5,
+   "result": "lost"
   }
  ]
 }

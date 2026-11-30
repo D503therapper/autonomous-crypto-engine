@@ -1,5 +1,5 @@
 {
- "checked": "2026-11-29T17:55Z",
+ "checked": "2026-11-30T10:10Z",
  "leans": {
   "2026-10-01|Pittsburgh Steelers|Cleveland Browns|home": {
    "away": "Pittsburgh Steelers",
@@ -619,6 +619,17 @@
    "seen": "2026-11-26T01:13Z",
    "side": "home"
   },
+  "2026-11-29|Baltimore Ravens|Houston Texans|away": {
+   "away": "Baltimore Ravens",
+   "date": "2026-11-29",
+   "home": "Houston Texans",
+   "line": 6.5,
+   "price": null,
+   "rating": null,
+   "result": "won",
+   "seen": "2026-11-29T20:55Z",
+   "side": "away"
+  },
   "2026-11-29|New England Patriots|Los Angeles Chargers|home": {
    "away": "New England Patriots",
    "date": "2026-11-29",
@@ -626,9 +637,20 @@
    "line": 3.0,
    "price": null,
    "rating": null,
-   "result": null,
+   "result": "lost",
    "seen": "2026-11-29T01:06Z",
    "side": "home"
+  },
+  "2026-11-29|New York Jets|Miami Dolphins|away": {
+   "away": "New York Jets",
+   "date": "2026-11-29",
+   "home": "Miami Dolphins",
+   "line": -6.0,
+   "price": null,
+   "rating": null,
+   "result": "won",
+   "seen": "2026-11-29T20:55Z",
+   "side": "away"
   },
   "2026-11-29|Tennessee Titans|Jacksonville Jaguars|away": {
    "away": "Tennessee Titans",
@@ -640,12 +662,12 @@
     "home",
     12.5
    ],
-   "result": null,
+   "result": "lost",
    "seen": "2026-11-28T21:56Z",
    "side": "away"
   }
  },
- "read": "2026-11-29T17:55Z",
+ "read": "2026-11-30T10:10Z",
  "record": {
   "against_us": {
    "lost": 2,
@@ -653,14 +675,14 @@
    "won": 5
   },
   "all": {
-   "lost": 21,
+   "lost": 23,
    "push": 0,
-   "won": 21
+   "won": 23
   },
   "sides": {
-   "lost": 12,
+   "lost": 14,
    "push": 0,
-   "won": 15
+   "won": 17
   },
   "totals": {
    "lost": 9,
