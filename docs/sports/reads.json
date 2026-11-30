@@ -1,5 +1,5 @@
 {
- "updated": "2026-11-30T18:08Z",
+ "updated": "2026-11-30T19:01Z",
  "games": [
   {
    "id": "ncaab:401925100",
@@ -11,8 +11,8 @@
    "away": "SW Adventist",
    "home": "Texas A&M-CC",
    "h1": null,
-   "why": "started",
-   "done": false,
+   "why": "final",
+   "done": true,
    "board": null,
    "lean": null
   },
@@ -197,7 +197,7 @@
    "emoji": "\ud83c\udfc0",
    "h1": {
     "team": "Pistons",
-    "p": 0.503,
+    "p": 0.519,
     "tie": 0.037,
     "name": "1st half"
    },
@@ -213,11 +213,12 @@
     "opp": "Nuggets",
     "market": "ml",
     "line": null,
-    "odds": -125,
-    "p": 0.532,
-    "win_p": 0.532,
+    "odds": -138,
+    "p": 0.556,
+    "win_p": 0.556,
     "reasons": [
-     "the stronger team"
+     "the stronger team",
+     "sharp money moving this way"
     ]
    }
   },
@@ -395,7 +396,7 @@
     "opp": "Nets",
     "market": "spread",
     "line": -8.5,
-    "odds": -114,
+    "odds": -113,
     "p": 0.5,
     "win_p": 0.74,
     "reasons": [
@@ -472,7 +473,7 @@
    "emoji": "\ud83c\udfc0",
    "h1": {
     "team": "Missouri St",
-    "p": 0.696,
+    "p": 0.704,
     "tie": 0.037,
     "name": "1st half"
    },
@@ -487,10 +488,10 @@
     "team": "Lindenwood",
     "opp": "Missouri St",
     "market": "spread",
-    "line": 7.5,
-    "odds": -106,
-    "p": 0.501,
-    "win_p": 0.228,
+    "line": 8.5,
+    "odds": -115,
+    "p": 0.502,
+    "win_p": 0.219,
     "reasons": [
      "sharp money moving this way"
     ]
@@ -607,7 +608,7 @@
     "opp": "Murray St",
     "market": "spread",
     "line": 10.5,
-    "odds": -109,
+    "odds": -105,
     "p": 0.504,
     "win_p": 0.153,
     "reasons": [
@@ -637,7 +638,7 @@
     "opp": "Panthers",
     "market": "ml",
     "line": null,
-    "odds": -188,
+    "odds": -189,
     "p": 0.608,
     "win_p": 0.608,
     "reasons": [
@@ -682,7 +683,7 @@
    "emoji": "\ud83c\udfd2",
    "h1": {
     "team": "Canadiens",
-    "p": 0.355,
+    "p": 0.365,
     "tie": 0.299,
     "name": "1st period"
    },
@@ -691,19 +692,17 @@
    "start": "2026-12-01T02:30Z",
    "away": "Canadiens",
    "home": "Mammoth",
-   "why": "tight",
+   "why": "no_value",
    "board": null,
    "lean": {
-    "team": "Canadiens",
-    "opp": "Mammoth",
+    "team": "Mammoth",
+    "opp": "Canadiens",
     "market": "spread",
     "line": 1.5,
-    "odds": -270,
-    "p": 0.725,
-    "win_p": 0.512,
-    "reasons": [
-     "sharp money moving this way"
-    ]
+    "odds": -258,
+    "p": 0.684,
+    "win_p": 0.468,
+    "reasons": []
    }
   },
   {
@@ -825,6 +824,36 @@
    }
   },
   {
+   "id": "ncaab:401912712",
+   "league": "ncaab",
+   "emoji": "\ud83c\udfc0",
+   "h1": {
+    "team": "North Carolina",
+    "p": 0.482,
+    "tie": 0.044,
+    "name": "1st half"
+   },
+   "sport": "College Basketball",
+   "season": "regular season",
+   "start": "2026-12-02T00:30Z",
+   "away": "Arkansas",
+   "home": "North Carolina",
+   "why": "coin_flip",
+   "board": null,
+   "lean": {
+    "team": "North Carolina",
+    "opp": "Arkansas",
+    "market": "ml",
+    "line": null,
+    "odds": -110,
+    "p": 0.505,
+    "win_p": 0.505,
+    "reasons": [
+     "opponent's body clock is off"
+    ]
+   }
+  },
+  {
    "id": "nhl:401892832",
    "league": "nhl",
    "emoji": "\ud83c\udfd2",
@@ -910,6 +939,38 @@
     "win_p": 0.433,
     "reasons": [
      "sharp money moving this way"
+    ]
+   }
+  },
+  {
+   "id": "ncaab:401906870",
+   "league": "ncaab",
+   "emoji": "\ud83c\udfc0",
+   "h1": {
+    "team": "Louisville",
+    "p": 0.579,
+    "tie": 0.042,
+    "name": "1st half"
+   },
+   "sport": "College Basketball",
+   "season": "regular season",
+   "start": "2026-12-02T02:00Z",
+   "away": "Texas",
+   "home": "Louisville",
+   "why": "tight",
+   "board": null,
+   "lean": {
+    "team": "Louisville",
+    "opp": "Texas",
+    "market": "ml",
+    "line": null,
+    "odds": -172,
+    "p": 0.632,
+    "win_p": 0.632,
+    "reasons": [
+     "the stronger team",
+     "rolling off a blowout win",
+     "opponent's body clock is off"
     ]
    }
   },
