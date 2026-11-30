@@ -32578,3 +32578,48 @@ $SAVA: No data found, symbol may be delisted
 [2026-11-30 16:05 UTC] stocks/trend     equity $439.81 (-12.0%) 2 open  market DOWN
 [2026-11-30 16:05 UTC] stocks/hold_spy  equity $477.63 (-4.5%) 1 open  market DOWN
    social heat top: WLFI 35 (35/0/0), SKY 29 (29/0/0), BTC 21 (21/0/0), PENGU 19 (19/0/0), ETH 16 (16/0/0)
+   dex screen: REJECT EVAACOIN@solana liq $1,156,377,688 - holders unknown; lp holders unknown; rugcheck danger: Large Amount of LP Unlocked; rugcheck lp locked 0% < 95%; rugcheck score 61
+   dex screen: REJECT TRUMP@solana liq $101,493 - top-10 holders 88%; lp holders unknown
+   dex screen: REJECT CBBTC@base liq $4,196,448 - goplus partial data: is_mintable/hidden_owner/can_take_back_ownership/owner_change_balance/transfer_pausable/is_blacklisted/selfdestruct unknown; is_proxy; top-10 holders 92%; lp locked 0% < 95%
+   dex screen: REJECT KTA@base liq $2,338,984 - top-10 holders 67%
+   dex screen: REJECT DRV@ethereum liq $141,479 - goplus partial data: is_honeypot/cannot_sell_all unknown; goplus partial data: is_mintable/hidden_owner/can_take_back_ownership/owner_change_balance/transfer_pausable/is_blacklisted/selfdestruct unknown; is_proxy; top-10 holders 83%; lp locked 0% < 95%
+   dex screen: REJECT SYRUP@ethereum liq $917,405 - goplus partial data: is_honeypot unknown; goplus partial data: is_mintable/hidden_owner/can_take_back_ownership/owner_change_balance/transfer_pausable/is_blacklisted/selfdestruct unknown; is_proxy; top-10 holders 48%; lp locked 0% < 95%
+   dex screen: REJECT TBTC@ethereum liq $2,097,273 - is_mintable; honeypot_with_same_creator; top-10 holders 77%
+   listings: coinbase failed (1x, retry in 30s): TimeoutError: The read operation timed out
+   dex screen: REJECT MUC@base liq $24,487 - liquidity $24,487 < $100,000; 24h volume $11,395 < $100,000
+   social: reddit/CryptoMoonShots HTTP 403  (retry in 120 min)
+   social: reddit/SatoshiStreetBets HTTP 403  (retry in 120 min)
+   social: reddit/CryptoCurrency HTTP 403  (retry in 120 min)
+   social: reddit/memecoins HTTP 403  (retry in 120 min)
+   listings: coinbase failed (1x, retry in 30s): TimeoutError: The read operation timed out
+   dex scanner: 2,698 pools (solana 1,762 / base 608 / ethereum 328), refresh cycle 140s (hot 136s), 2509 calls (108 feed, 429s 0, failed 4), 71,905 refreshed (10107 no pair), +83 added / -222 dropped (dead 210, stale 12, cap 0), movers 0 + warming 0 -> queued 0, screened 0 (passed 0), bought 0
+   dex screen: REJECT BITCOINU@base liq $133,900 - goplus partial data: is_honeypot unknown; goplus partial data: is_mintable/hidden_owner/can_take_back_ownership/owner_change_balance/transfer_pausable/is_blacklisted/is_proxy/selfdestruct unknown; not open source; lp locked 0% < 95%
+[2026-11-30 17:05 UTC] crypto/early_mover equity $0.00 (-100.0%) 0 open  market DOWN
+[2026-11-30 17:05 UTC] crypto/mover     equity $88.21 (-82.4%) 0 open  market DOWN
+[2026-11-30 17:05 UTC] crypto/announce  equity $480.79 (-3.8%) 0 open  market DOWN
+[2026-11-30 17:05 UTC] crypto/chaser    equity $500.00 (+0.0%) 0 open  market DOWN
+[2026-11-30 17:05 UTC] crypto/social_heat equity $315.93 (-36.8%) 1 open  market DOWN
+[2026-11-30 17:05 UTC] crypto/breakout10 equity $385.19 (-23.0%) 0 open  market DOWN
+[2026-11-30 17:05 UTC] crypto/momentum  equity $418.69 (-16.3%) 0 open  market DOWN
+[2026-11-30 17:05 UTC] crypto/breakout  equity $477.30 (-4.5%) 0 open  market DOWN
+[2026-11-30 17:05 UTC] crypto/hold_btc  equity $365.30 (-26.9%) 1 open  market DOWN
+$NKLA: No data found, symbol may be delisted
+$BITF: possibly delisted; no price data found  (period=407d)
+$SAVA: No data found, symbol may be delisted
+
+3 Failed downloads:
+['NKLA', 'SAVA']: No data found, symbol may be delisted
+['BITF']: possibly delisted; no price data found  (period=407d)
+[2026-11-30 17:06 UTC] stocks/rsi2      equity $450.96 (-9.8%) 0 open  market DOWN
+   rsi2 closest to a buy (needs RSI2 < 25 and above its 200-day avg): TLT 34, GOOGL 38, NVDA 41, IEF 43
+[2026-11-30 17:06 UTC] stocks/breakout52 equity $445.29 (-10.9%) 2 open  market DOWN
+   breakout52: SPY above its 200-day average: NO (no buys); 81 names with data; at a 52-week high: none
+[2026-11-30 17:06 UTC] stocks/tqqq200   equity $500.00 (+0.0%) 0 open  market UP
+   tqqq200: TQQQ last close 47.97 vs its 200-day average 65.33: BELOW (cash)
+[2026-11-30 17:06 UTC] stocks/dual_momentum equity $449.07 (-10.2%) 2 open  market DOWN
+[2026-11-30 17:06 UTC] stocks/trend_ensemble equity $490.72 (-1.9%) 0 open  market DOWN
+[2026-11-30 17:06 UTC] stocks/rotation10 equity $446.17 (-10.8%) 0 open  market DOWN
+[2026-11-30 17:06 UTC] stocks/momentum  equity $478.81 (-4.2%) 0 open  market DOWN
+[2026-11-30 17:06 UTC] stocks/trend     equity $439.57 (-12.1%) 2 open  market DOWN
+[2026-11-30 17:06 UTC] stocks/hold_spy  equity $478.48 (-4.3%) 1 open  market DOWN
+   social heat top: WLFI 32 (32/0/0), BTC 27 (27/0/0), PENGU 24 (24/0/0), SKY 21 (21/0/0), TRUMP 13 (13/0/0)
