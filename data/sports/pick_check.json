@@ -1,12 +1,32 @@
 {
- "day": "2026-11-29",
+ "day": "2026-11-30",
  "picks": {
-  "play|ncaab:401924898|home|spread": {
-   "key": "play|ncaab:401924898|home|spread",
-   "kind": "stackplay",
-   "team": "New Mexico",
-   "odds": -121,
-   "league": "ncaab",
+  "dog|nhl:401892828|away|ml": {
+   "key": "dog|nhl:401892828|away|ml",
+   "kind": "dog",
+   "team": "Flyers",
+   "odds": 114,
+   "league": "nhl",
+   "units": 2.0,
+   "lean": false,
+   "held": false,
+   "why": "",
+   "checks": {
+    "game": "pass",
+    "read": "pass",
+    "price_fresh": "pass",
+    "injuries": "pass",
+    "goalies": "pass",
+    "price_2nd": "pass",
+    "card": "pass"
+   }
+  },
+  "play|nhl:401892825|away|ml": {
+   "key": "play|nhl:401892825|away|ml",
+   "kind": "play",
+   "team": "Senators",
+   "odds": -142,
+   "league": "nhl",
    "units": 0.5,
    "lean": false,
    "held": false,
@@ -16,18 +36,15 @@
     "read": "pass",
     "price_fresh": "pass",
     "injuries": "pass",
-    "college_games": "pass",
-    "d1": "pass",
-    "stack": "pass",
     "price_2nd": "pass",
     "card": "pass"
    }
   },
-  "play|nba:401910052|away|ml": {
-   "key": "play|nba:401910052|away|ml",
+  "play|nba:401910062|away|ml": {
+   "key": "play|nba:401910062|away|ml",
    "kind": "nbafloor",
-   "team": "Celtics",
-   "odds": 164,
+   "team": "Nuggets",
+   "odds": 105,
    "league": "nba",
    "units": 0.5,
    "lean": false,
@@ -43,6 +60,6 @@
    }
   }
  },
- "updated": "2026-11-29T16:00Z",
+ "updated": "2026-11-30T16:07Z",
  "held": []
 }

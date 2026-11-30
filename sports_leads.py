@@ -569,6 +569,7 @@ def tags(c, sports):
     t += daily_1126_tags(c, sports)                          # 11/26 daily studies: the hockey dog with top-fifth special teams (a LEAD)
     t += daily_1127_tags(c, sports)                          # 11/27 daily studies: beat up on the glass last game, neutral floor (two LEADS)
     t += daily_1129_tags(c, sports)                          # 11/29 daily studies: the hockey side that played a day game yesterday (two LEADS)
+    t += daily_1130_tags(c, sports)                          # 11/30 daily studies: the favorite's season-low night (the built correction's record) + three LEADS
     t += daily_1119_tags(c, sports)                          # 11/19 daily studies: the NHL dog off a wire-to-wire win vs
     #                                                          a team that never led, the hoops two-scorer dog (two LEADS)
     return t + sharp
@@ -1181,6 +1182,59 @@ NCAAB_2H_ROAD_FAV_TAG = "college hoops second-half road team laying points (fade
 
 NCAAB_GLASS_NIGHT_TAG = "college hoops neutral-floor spread side beat up on the glass last game (fade) (lead)"   # 11/27 daily S2:
 NCAAB_VS_GLASS_NIGHT_TAG = "college hoops neutral-floor spread side across a team beat up on the glass last game (lead)"   # LEADS, judge at 40 each
+
+
+DAILY_1130_FROM = "2026-12-01"   # 11/30 daily studies (results/studies/daily_1130/ S4 / S5 / S6 / S8): logs from the 12/1 games
+NCAAB_LOW_NIGHT_TAG = "college hoops dog vs a favorite that lost on its season-low night, 10+ games in (the +2 taken back)"
+#   the BUILT correction's own record (sports.NCAAB_LOW_NIGHT_FROM / ncaab_low_night_pts): 129 of 447 where the close
+#   expected 158.9 (z -3.0), -24.1% at the close 2018-26, 8 of 8 seasons down. Judge at 60 graded: over +5% = the +2
+#   comes back (NCAAB_LOW_NIGHT_FROM None); -15% or worse = the five checks for the full fade.
+NCAAB_LOW_NIGHT_WON_TAG = "college hoops dog vs a team that won on its season-low night, 10+ games in (fade) (lead)"
+#   the other fifth of the cell (it scored its fewest and still won): -30% on 98 - a LEAD, judge at 30, no weight.
+NBA_HIGH_NIGHT_TAG = "NBA dog off its season-high night (fade) (lead)"   # S4: an NBA dog whose last game (inside 4 days,
+#   10+ games in) was its most points of the season - 53 of 187 where the close expected 66.1 (z -2.0), -25.1% (train
+#   -38.4% / held -13.9%, the open -19.5% on 67, a price-matched placebo 28 of 2,000); the college twin is nothing
+#   (-9.0% on 773). A LEAD, judge at 40 graded (under 30% won = the five checks for a -1 on the NBA dog score).
+NBA_EAST_BUILDING_TAG = "NBA dog in an East-West game in the East's building (fade) (lead)"   # S6: either dog when an Eastern
+#   team hosts a Western one - the home dog 209 of 647 against 232.6 expected (z -2.0; -14.3%, both halves, placebo
+#   33), the road dog 240 of 729 against 256.7 (-10.5%); in the West's buildings both dogs are at their price (+2.3% /
+#   -0.7%). No reason behind it and two dogs that can't both be the story: a LEAD, judge at 100 graded.
+NCAAB_HIGH_VISITOR_TAG = "college hoops spread side, a 4,600 ft+ team visiting a 4,600 ft+ floor (lead)"   # S8: ATS +15.8% on
+#   231 (train +19.7%, 4 of 4 / held +12.0%, 4 of 4 full seasons; a random set of road sides as good 7 of 2,000) - the
+#   thin air is priced as the home team's edge and this visitor lives in it. A LEAD, judge at 40 graded (56%+ covered
+#   = the five checks for a +0.02 in the spread stack).
+NBA_EAST = frozenset(("Hawks", "Celtics", "Nets", "Hornets", "Bulls", "Cavaliers", "Pistons", "Pacers", "Heat", "Bucks",
+                      "Knicks", "Magic", "76ers", "Raptors", "Wizards"))
+NBA_WEST = frozenset(("Mavericks", "Nuggets", "Warriors", "Rockets", "Clippers", "Lakers", "Grizzlies", "Timberwolves",
+                      "Pelicans", "Thunder", "Suns", "Trail Blazers", "Kings", "Spurs", "Jazz"))
+
+
+def daily_1130_tags(c, sports):
+    """11/30 daily studies: the built season-low correction's own record + four LEADS (the dog across a team that WON
+    on its season-low night, the NBA dog off its season-high night, the NBA dog in an East-West game in the East's
+    building, the mountain team visiting a mountain floor) - sports.mark_low_night's stamps; the leads are never read
+    by the board."""
+    try:
+        if sports.pt_day(c) < DAILY_1130_FROM:
+            return []
+        t = []
+        lg, mk, o = c.get("league"), c.get("market", "ml"), c.get("odds") or 0
+        if lg == "ncaab" and mk == "ml" and 100 <= o <= 350 and isinstance(c.get("opp_low_night"), dict):
+            import sports_low_night
+            x = c["opp_low_night"]
+            if (x.get("n") or 0) >= sports_low_night.LOW_GAMES:
+                t.append(NCAAB_LOW_NIGHT_TAG if x.get("won") is False else NCAAB_LOW_NIGHT_WON_TAG)
+        if lg == "nba" and mk == "ml" and 100 <= o <= 350:
+            if c.get("high_night") is True:
+                t.append(NBA_HIGH_NIGHT_TAG)
+            home, away = (c.get("team"), c.get("opp")) if c.get("home") else (c.get("opp"), c.get("team"))
+            if home in NBA_EAST and away in NBA_WEST and not c.get("neutral"):
+                t.append(NBA_EAST_BUILDING_TAG)
+        if lg == "ncaab" and mk == "spread" and c.get("high_visitor") is True:
+            t.append(NCAAB_HIGH_VISITOR_TAG)
+        return t
+    except Exception:                                        # noqa: BLE001 - a lead never breaks the board
+        return []
 
 
 DAILY_1129_FROM = "2026-11-30"   # 11/29 daily studies (results/studies/daily_1129/ S1 / S2): logs from the 11/30 games
@@ -1991,6 +2045,7 @@ def spread_tags(c, sports):
     t += daily_1124_tags(c, sports)                          # 11/24 DAILY: the deep team on its second day - the built stack weight's two cover records
     t += daily_1125_tags(c, sports)                          # 11/25 DAILY: the second-half road team laying points / the home side getting them (LEADS)
     t += daily_1127_tags(c, sports)                          # 11/27 DAILY: beat up on the glass last game on a neutral floor / the side across (LEADS)
+    t += daily_1130_tags(c, sports)                          # 11/30 DAILY: the mountain team visiting a mountain floor (a LEAD)
     return t
 
 
