@@ -33995,6 +33995,7 @@
     ],
     "day_game_me": false,
     "dec": 2.05,
+    "decider": {},
     "depth_gap": -2,
     "dog_ctx": {
      "cw5": 1,
@@ -34047,6 +34048,10 @@
     "fired_on": null,
     "first_timer": false,
     "floor_score": 0.04,
+    "flow": {
+     "a": "27,20,26,26",
+     "h": "29,28,26,29"
+    },
     "form_state": [
      -13.0,
      -1,
@@ -34168,10 +34173,12 @@
      "Jamal Murray": "out"
     },
     "rested_vs_b2b": false,
-    "result": null,
+    "result": "lost",
     "revenge": false,
     "road_opener": false,
+    "score": "Nuggets 99 @ Pistons 112",
     "season_games": 18,
+    "settled": "2026-12-01T02:38Z",
     "side": "away",
     "sold": [],
     "spare": [
@@ -34199,11 +34206,13 @@
   ],
   "midday": true,
   "p_hit": 0.4658,
-  "pnl": 0.0,
+  "pnl": -100.0,
   "posted": "2026-11-30T16:07Z",
   "round": 1,
+  "settled": "2026-12-01T02:38Z",
   "stake": 100.0,
-  "status": "open",
-  "tier": "value"
+  "status": "lost",
+  "tier": "value",
+  "units": 0.5
  }
 ]
