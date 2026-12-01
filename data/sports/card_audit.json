@@ -1,31 +1,54 @@
 {
- "at": "2026-12-01T14:52Z",
- "bad_cards": 0,
- "by_class": {},
- "cards": 2,
+ "at": "2026-12-01T16:02Z",
+ "bad_cards": 1,
+ "by_class": {
+  "short": 1
+ },
+ "cards": 7,
  "double_check": {
-  "cards": 0,
-  "claims": 0,
-  "confirmed": 0,
+  "cards": 5,
+  "claims": 6,
+  "confirmed": 5,
   "disagree": [],
-  "single": [],
+  "single": [
+   "Florida St card (2026-12-01): A. Swinton out - only Covers says so"
+  ],
   "unconfirmed": [],
   "waiting": []
  },
- "lines": 5,
- "problems": [],
+ "lines": 44,
+ "problems": [
+  {
+   "class": "short",
+   "date": "2026-12-01",
+   "kind": "play",
+   "league": "ncaab",
+   "line": "",
+   "team": "UNC Greensboro",
+   "why": "a short card: 5 fact lines on a unit play, the floor is 6 - the engine holds no more facts for this side (a new season, a team we don't fully see, or a side with little going for it but the price)"
+  }
+ ],
  "quality": {
-  "avg_facts": 0.0,
-  "cards": 2,
-  "cards_that_say_why": 0,
-  "matchup_lines": 0,
+  "avg_facts": 4.1,
+  "cards": 7,
+  "cards_that_say_why": 5,
+  "matchup_lines": 7,
   "no_why": [],
-  "reason_lines": 0,
+  "reason_lines": 11,
   "score": 100,
-  "short": [],
+  "short": [
+   {
+    "date": "2026-12-01",
+    "facts": 5,
+    "floor": 6,
+    "league": "ncaab",
+    "team": "UNC Greensboro",
+    "why": "the engine holds no more facts for this side (a new season, a team we don't fully see, or a side with little going for it but the price)"
+   }
+  ],
   "shown": {},
   "thin": 0,
-  "under_floor": 0,
+  "under_floor": 1,
   "worst": [],
   "written": {}
  },

@@ -1,13 +1,13 @@
 {
- "day": "2026-11-30",
+ "day": "2026-12-01",
  "picks": {
-  "dog|nhl:401892828|away|ml": {
-   "key": "dog|nhl:401892828|away|ml",
-   "kind": "dog",
-   "team": "Flyers",
-   "odds": 114,
-   "league": "nhl",
-   "units": 2.0,
+  "play|ncaab:401911819|away|ml": {
+   "key": "play|ncaab:401911819|away|ml",
+   "kind": "ncaabplay",
+   "team": "UNC Greensboro",
+   "odds": 130,
+   "league": "ncaab",
+   "units": 1.0,
    "lean": false,
    "held": false,
    "why": "",
@@ -16,17 +16,18 @@
     "read": "pass",
     "price_fresh": "pass",
     "injuries": "pass",
-    "goalies": "pass",
+    "college_games": "pass",
+    "d1": "pass",
     "price_2nd": "pass",
-    "card": "pass"
+    "card": "fixed: 1 line(s) rewritten or dropped"
    }
   },
-  "play|nhl:401892825|away|ml": {
-   "key": "play|nhl:401892825|away|ml",
-   "kind": "play",
-   "team": "Senators",
-   "odds": -142,
-   "league": "nhl",
+  "play|ncaab:401921874|away|ml": {
+   "key": "play|ncaab:401921874|away|ml",
+   "kind": "ncaabplay",
+   "team": "Iowa",
+   "odds": 110,
+   "league": "ncaab",
    "units": 0.5,
    "lean": false,
    "held": false,
@@ -36,16 +37,18 @@
     "read": "pass",
     "price_fresh": "pass",
     "injuries": "pass",
+    "college_games": "pass",
+    "d1": "pass",
     "price_2nd": "pass",
     "card": "pass"
    }
   },
-  "play|nba:401910062|away|ml": {
-   "key": "play|nba:401910062|away|ml",
-   "kind": "nbafloor",
-   "team": "Nuggets",
-   "odds": 105,
-   "league": "nba",
+  "play|ncaab:401906854|away|spread": {
+   "key": "play|ncaab:401906854|away|spread",
+   "kind": "stackplay",
+   "team": "Florida St",
+   "odds": -114,
+   "league": "ncaab",
    "units": 0.5,
    "lean": false,
    "held": false,
@@ -55,11 +58,58 @@
     "read": "pass",
     "price_fresh": "pass",
     "injuries": "pass",
+    "college_games": "pass",
+    "d1": "pass",
+    "stack": "pass",
+    "price_2nd": "pass",
+    "card": "pass"
+   }
+  },
+  "play|ncaab:401909764|home|spread": {
+   "key": "play|ncaab:401909764|home|spread",
+   "kind": "stackplay",
+   "team": "Colorado",
+   "odds": -106,
+   "league": "ncaab",
+   "units": 0.5,
+   "lean": false,
+   "held": false,
+   "why": "",
+   "checks": {
+    "game": "pass",
+    "read": "pass",
+    "price_fresh": "pass",
+    "injuries": "pass",
+    "college_games": "pass",
+    "d1": "pass",
+    "stack": "pass",
+    "price_2nd": "pass",
+    "card": "pass"
+   }
+  },
+  "play|ncaab:401927343|away|spread": {
+   "key": "play|ncaab:401927343|away|spread",
+   "kind": "stackplay",
+   "team": "New Haven",
+   "odds": 104,
+   "league": "ncaab",
+   "units": 0.5,
+   "lean": false,
+   "held": false,
+   "why": "",
+   "checks": {
+    "game": "pass",
+    "read": "pass",
+    "price_fresh": "pass",
+    "injuries": "pass",
+    "college_games": "pass",
+    "d1": "pass",
+    "stack": "pass",
     "price_2nd": "pass",
     "card": "pass"
    }
   }
  },
- "updated": "2026-11-30T16:07Z",
+ "updated": "2026-12-01T16:00Z",
  "held": []
 }
