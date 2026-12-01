@@ -3056,25 +3056,41 @@
     "result": "lost",
     "side": "away",
     "team": "Celtics"
+   },
+   {
+    "close": -162,
+    "clv_cents": 20,
+    "clv_pts": 3.15,
+    "date": "2026-11-30",
+    "game_id": "nhl:401892825",
+    "kind": "play",
+    "league": "nhl",
+    "lean": false,
+    "line": null,
+    "market": "ml",
+    "posted": -142,
+    "result": "won",
+    "side": "away",
+    "team": "Senators"
    }
   ],
   "skipped": {
-   "line moved / no closing price": 8,
-   "not closed yet": 3
+   "game live": 2,
+   "line moved / no closing price": 8
   },
   "summary": {
    "all": {
-    "avg_cents": 2.1,
-    "avg_pts": 0.46,
-    "beat": 0.387,
-    "legs": 191,
+    "avg_cents": 2.2,
+    "avg_pts": 0.48,
+    "beat": 0.391,
+    "legs": 192,
     "per_bet": {
-     "avg_cents": 2.0,
-     "beat": 0.368,
-     "bets": 174
+     "avg_cents": 2.1,
+     "beat": 0.371,
+     "bets": 175
     },
-    "tied": 0.314,
-    "unique_bets": 174
+    "tied": 0.312,
+    "unique_bets": 175
    },
    "by_kind": {
     "dog": {
@@ -3130,17 +3146,17 @@
      "unique_bets": 19
     },
     "play": {
-     "avg_cents": 2.7,
-     "avg_pts": 0.58,
-     "beat": 0.39,
-     "legs": 100,
+     "avg_cents": 2.9,
+     "avg_pts": 0.6,
+     "beat": 0.396,
+     "legs": 101,
      "per_bet": {
-      "avg_cents": 2.7,
-      "beat": 0.39,
-      "bets": 100
+      "avg_cents": 2.9,
+      "beat": 0.396,
+      "bets": 101
      },
-     "tied": 0.36,
-     "unique_bets": 100
+     "tied": 0.356,
+     "unique_bets": 101
     },
     "solo": {
      "avg_cents": 0.0,
@@ -3249,17 +3265,17 @@
      "unique_bets": 17
     },
     "nhl": {
-     "avg_cents": 1.1,
-     "avg_pts": 0.29,
-     "beat": 0.375,
-     "legs": 64,
+     "avg_cents": 1.4,
+     "avg_pts": 0.33,
+     "beat": 0.385,
+     "legs": 65,
      "per_bet": {
-      "avg_cents": 0.8,
-      "beat": 0.333,
-      "bets": 60
+      "avg_cents": 1.2,
+      "beat": 0.344,
+      "bets": 61
      },
-     "tied": 0.359,
-     "unique_bets": 60
+     "tied": 0.354,
+     "unique_bets": 61
     }
    }
   }
@@ -6936,19 +6952,19 @@
   "nhl": {
    "cells": {
     "ml|fade|any size|all": {
-     "edge_new": -0.0295,
+     "edge_new": -0.0296,
      "edge_old": -0.0129,
      "from": "2023-10-10",
-     "n_new": 2100,
+     "n_new": 2101,
      "n_old": 2098,
      "proven": false,
-     "roi_new": -0.1073,
+     "roi_new": -0.1077,
      "roi_old": -0.0724,
-     "to": "2026-11-29",
+     "to": "2026-11-30",
      "watch_only": false,
-     "win": 0.4381,
-     "z": -2.83,
-     "z_profit": -5.39
+     "win": 0.438,
+     "z": -2.84,
+     "z_profit": -5.4
     },
     "ml|fade|any size|toward the dog": {
      "edge_new": -0.0396,
@@ -6966,34 +6982,34 @@
      "z_profit": -4.15
     },
     "ml|fade|any size|toward the favorite": {
-     "edge_new": -0.0239,
+     "edge_new": -0.0242,
      "edge_old": -0.0103,
      "from": "2023-10-11",
-     "n_new": 1358,
+     "n_new": 1359,
      "n_old": 1389,
      "proven": false,
-     "roi_new": -0.1051,
+     "roi_new": -0.1058,
      "roi_old": -0.0734,
-     "to": "2026-11-29",
+     "to": "2026-11-30",
      "watch_only": false,
-     "win": 0.3815,
-     "z": -1.86,
-     "z_profit": -3.92
+     "win": 0.3814,
+     "z": -1.87,
+     "z_profit": -3.94
     },
     "ml|fade|large|all": {
-     "edge_new": 0.0124,
+     "edge_new": 0.0101,
      "edge_old": -0.0687,
      "from": "2023-10-17",
-     "n_new": 183,
+     "n_new": 184,
      "n_old": 95,
      "proven": false,
-     "roi_new": -0.009,
+     "roi_new": -0.0143,
      "roi_old": -0.231,
-     "to": "2026-11-29",
+     "to": "2026-11-30",
      "watch_only": true,
-     "win": 0.3921,
-     "z": -0.53,
-     "z_profit": -1.19
+     "win": 0.3907,
+     "z": -0.58,
+     "z_profit": -1.24
     },
     "ml|fade|large|toward the dog": {
      "edge_new": 0.061,
@@ -7011,19 +7027,19 @@
      "z_profit": -0.8
     },
     "ml|fade|large|toward the favorite": {
-     "edge_new": 0.0033,
+     "edge_new": 0.0006,
      "edge_old": -0.041,
      "from": "2023-10-17",
-     "n_new": 154,
+     "n_new": 155,
      "n_old": 76,
      "proven": false,
-     "roi_new": -0.0232,
+     "roi_new": -0.0295,
      "roi_old": -0.1994,
-     "to": "2026-11-29",
+     "to": "2026-11-30",
      "watch_only": true,
-     "win": 0.3652,
-     "z": -0.36,
-     "z_profit": -0.99
+     "win": 0.3636,
+     "z": -0.42,
+     "z_profit": -1.04
     },
     "ml|fade|medium|all": {
      "edge_new": -0.0639,
@@ -7116,19 +7132,19 @@
      "z_profit": -1.78
     },
     "ml|follow|any size|all": {
-     "edge_new": 0.0295,
+     "edge_new": 0.0296,
      "edge_old": 0.0129,
      "from": "2023-10-10",
-     "n_new": 2100,
+     "n_new": 2101,
      "n_old": 2098,
      "proven": false,
-     "roi_new": 0.0123,
+     "roi_new": 0.0126,
      "roi_old": -0.0162,
-     "to": "2026-11-29",
+     "to": "2026-11-30",
      "watch_only": false,
-     "win": 0.5619,
-     "z": 2.83,
-     "z_profit": -0.14
+     "win": 0.562,
+     "z": 2.84,
+     "z_profit": -0.12
     },
     "ml|follow|any size|toward the dog": {
      "edge_new": 0.0396,
@@ -7146,34 +7162,34 @@
      "z_profit": 0.78
     },
     "ml|follow|any size|toward the favorite": {
-     "edge_new": 0.0239,
+     "edge_new": 0.0242,
      "edge_old": 0.0103,
      "from": "2023-10-11",
-     "n_new": 1358,
+     "n_new": 1359,
      "n_old": 1389,
      "proven": false,
-     "roi_new": -0.0044,
+     "roi_new": -0.0039,
      "roi_old": -0.026,
-     "to": "2026-11-29",
+     "to": "2026-11-30",
      "watch_only": false,
-     "win": 0.6185,
-     "z": 1.86,
-     "z_profit": -1.02
+     "win": 0.6186,
+     "z": 1.87,
+     "z_profit": -1.01
     },
     "ml|follow|large|all": {
-     "edge_new": -0.0124,
+     "edge_new": -0.0101,
      "edge_old": 0.0687,
      "from": "2023-10-17",
-     "n_new": 183,
+     "n_new": 184,
      "n_old": 95,
      "proven": false,
-     "roi_new": -0.0603,
+     "roi_new": -0.0566,
      "roi_old": 0.0782,
-     "to": "2026-11-29",
+     "to": "2026-11-30",
      "watch_only": true,
-     "win": 0.6079,
-     "z": 0.53,
-     "z_profit": -0.26
+     "win": 0.6093,
+     "z": 0.58,
+     "z_profit": -0.22
     },
     "ml|follow|large|toward the dog": {
      "edge_new": -0.061,
@@ -7191,19 +7207,19 @@
      "z_profit": 0.25
     },
     "ml|follow|large|toward the favorite": {
-     "edge_new": -0.0033,
+     "edge_new": -0.0006,
      "edge_old": 0.041,
      "from": "2023-10-17",
-     "n_new": 154,
+     "n_new": 155,
      "n_old": 76,
      "proven": false,
-     "roi_new": -0.0423,
+     "roi_new": -0.038,
      "roi_old": 0.0128,
-     "to": "2026-11-29",
+     "to": "2026-11-30",
      "watch_only": true,
-     "win": 0.6348,
-     "z": 0.36,
-     "z_profit": -0.48
+     "win": 0.6364,
+     "z": 0.42,
+     "z_profit": -0.43
     },
     "ml|follow|medium|all": {
      "edge_new": 0.0639,
@@ -7296,7 +7312,7 @@
      "z_profit": -1.51
     }
    },
-   "moved_games": 4198,
+   "moved_games": 4199,
    "proven": []
   }
  }
