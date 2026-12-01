@@ -1,12 +1,16 @@
 {
- "at": "2026-12-01T14:29Z",
+ "at": "2026-12-01T16:00Z",
  "fixes": [],
  "problems": [
-  "live tennis scores: tennis Boulard vs Jacquemot: no points for 525s",
-  "live tennis points: none of 1 live matches has points + server on the 1-second route"
+  "live tennis scores: tennis Soulie vs Falei: no points for 511s",
+  "live tennis scores: tennis Fernandez vs Oz: no points for 511s",
+  "live tennis scores: tennis Samson vs Zolotareva: no points for 511s",
+  "live tennis scores: tennis Daniele vs Riera: no points for 511s",
+  "live tennis scores: tennis Ayala vs Labrana: no points for 511s",
+  "live tennis points: none of 5 live matches has points + server on the 1-second route"
  ],
  "ok": [
-  "live watcher fresh (79s)",
+  "live watcher fresh (47s)",
   "every finished pick graded",
   "scores route up (200)",
   "question box answers",
@@ -19,13 +23,25 @@
   "all 1 backup sources answering",
   "every live bet today saved",
   "every upcoming game has its real teams",
-  "studies ran 6h ago",
-  "simulator ran 6h ago",
-  "engine ran 54 min ago",
+  "studies ran 0h ago",
+  "simulator ran 7h ago",
+  "engine ran 21 min ago",
   "pacer running",
   "tennis slate on time"
  ],
  "history": [
+  {
+   "at": "2026-12-01T16:00Z",
+   "fixes": [],
+   "problems": [
+    "live tennis scores: tennis Soulie vs Falei: no points for 511s",
+    "live tennis scores: tennis Fernandez vs Oz: no points for 511s",
+    "live tennis scores: tennis Samson vs Zolotareva: no points for 511s",
+    "live tennis scores: tennis Daniele vs Riera: no points for 511s",
+    "live tennis scores: tennis Ayala vs Labrana: no points for 511s",
+    "live tennis points: none of 5 live matches has points + server on the 1-second route"
+   ]
+  },
   {
    "at": "2026-12-01T14:29Z",
    "fixes": [],
@@ -535,11 +551,6 @@
    "problems": [
     "sources down (the backups took over): betrivers:nba HTTP 410, betrivers:nfl HTTP 410, betrivers:tennis HTTP 410"
    ]
-  },
-  {
-   "at": "2026-11-30T02:59Z",
-   "fixes": [],
-   "problems": []
   }
  ]
 }
