@@ -11705,8 +11705,23 @@ def test_truth_audit_10_15_schedule_line_names_every_loss_to_a_better_team():
     """10/15 truth audit: 'Don't let 84-78 fool you - White Sox took those L's from Tigers, Royals and Rockies' (3 of 78
     losses); 'Western KY's L's came against Georgia, Indiana and New Mexico St' dropped Nevada and called 1-3 New Mexico
     St a tough loss. The schedule line names every loss, in a short season, and only when each came against a team the
-    ratings have above us - and it reads singular for one."""
-    import sports_breakdown_v24 as v24
+    ratings have above us - and it reads singular for one. (12/1: the line is off with sports_card_sell.LOSS_LINES - the
+    11/24 no-moral-victories rule; its truth rules are still tested here with the switch on, then off = no line.)"""
+    import sports_breakdown_v24 as v24, sports_card_sell as _cs
+    _old = _cs.LOSS_LINES
+    _cs.LOSS_LINES = True
+    try:
+        _truth_1015_sched(v24)
+    finally:
+        _cs.LOSS_LINES = _old
+    hist = [("2026-09-06T17:00Z", "A", "C", 20, 24), ("2026-09-13T17:00Z", "D", "A", 30, 10), ("2026-09-20T17:00Z", "A", "E", 31, 7),
+            ("2026-09-06T17:00Z", "B", "E", 20, 24), ("2026-09-13T17:00Z", "B", "D", 10, 30), ("2026-09-20T17:00Z", "C", "B", 7, 31)]
+    leg, games, elo = _audit_fixture("nfl", hist, "2026-10-04T17:00Z", ratings={"A": 1540, "B": 1500, "C": 1600, "D": 1620, "E": 1400},
+                                     reasons=["the stronger team"])
+    assert not any("came against" in x or "took those L's" in x for x in v24.breakdown(leg, games, elo, None))
+
+
+def _truth_1015_sched(v24):
     # same-ish records, we're rated better, both our losses to teams rated above us -> the line, naming both
     hist = [("2026-09-06T17:00Z", "A", "C", 20, 24), ("2026-09-13T17:00Z", "D", "A", 30, 10), ("2026-09-20T17:00Z", "A", "E", 31, 7),
             ("2026-09-06T17:00Z", "B", "E", 20, 24), ("2026-09-13T17:00Z", "B", "D", 10, 30), ("2026-09-20T17:00Z", "C", "B", 7, 31)]
@@ -33274,6 +33289,29 @@ def test_star_1201_the_stars_2u_is_for_a_lock_or_a_dog_of_the_day_and_a_1u_play_
     w = sdb.engine_weights()["the board"]["units"]
     assert "the star 2u on a Lock / a Dog of the Day (and till 12/01 a play that is 1u+ by its own size)" in w
 
+
+
+def test_board_1201_a_card_never_sells_us_with_the_teams_that_beat_us():
+    """12/1 pre-board check: the UNC Greensboro +120 ⭐ card carried "⚖️ UNC Greensboro 4-4, VMI 5-4 - but UNC
+    Greensboro's L's came against Elon, UIC, Pepperdine and Santa Barbara" - the games we LOST sold as a reason, the
+    moral victory the 11/24 rule took off every card. The ⚖️ schedule line is off with LOSS_LINES and the page's check
+    cuts all three of its wordings; a line about who THEY lost to, or our own win, stays."""
+    import sports_card_check as cc, sports_card_sell as cs, sports_breakdown_v24 as v
+    leg = {"team": "UNC Greensboro", "opp": "VMI", "league": "ncaab", "side": "away", "odds": 120, "market": "ml"}
+    for x in ("⚖️ UNC Greensboro 4-4, VMI 5-4 — but UNC Greensboro's L's came against Elon, UIC, Pepperdine and Santa Barbara.",
+              "⚖️ Same kind of record, tougher schedule: UNC Greensboro's L came against Elon.",
+              "⚖️ Don't let 4-4 fool you — UNC Greensboro took those L's from Elon, UIC and Pepperdine."):
+        assert cs.moral(x) and cc.moral_victory(x, leg), x
+    for x in ("🧭 We on UNC Greensboro: The D1 teams VMI beat this year (NC Central, Gardner-Webb and S Indiana) won 1 of 20 against D1 teams between them.",
+              "📅 VMI comes in off an 89-87 loss to Richmond.", "🔥 UNC Greensboro won 3 in a row."):
+        assert not cc.moral_victory(x, leg), x
+    assert cs.LOSS_LINES is False and v._loss_lines() is False
+    old = cs.LOSS_LINES
+    try:
+        cs.LOSS_LINES = True
+        assert v._loss_lines() is True
+    finally:
+        cs.LOSS_LINES = old
 
 if __name__ == "__main__":
     os.environ.pop("ODDS_API_KEY", None)                 # (11/2: tests never spend the owner's Odds API credits)

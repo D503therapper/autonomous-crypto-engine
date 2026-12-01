@@ -441,7 +441,10 @@ MORAL = re.compile(r"\bfinished within \d+ of\b|\bwithin \d+ (?:points? )?of (?:
                    r"\bonly lost (?:by|to)\b|\blost by (?:just|only)\b|\b(?:just|only) a \d+-point loss\b|"
                    r"\bhung (?:with|around|in there|tough)\b|\bhang with\b|\bto the wire\b|\ball (?:they|he) could handle\b|"
                    r"\bplayed [^.;]{0,40} (?:close|tough|tight)\b|\bstayed (?:close|within|in it)\b|\bkept it close\b|"
-                   r"\b(?:a )?one[- ]possession loss\b|\bmoral victor", re.I)
+                   r"\b(?:a )?one[- ]possession loss\b|\bmoral victor|"
+                   r"\bL'?s? came against\b|\btook (?:that L|those L's) from\b", re.I)
+#   (12/1 board check: "⚖️ UNC Greensboro 4-4, VMI 5-4 - but UNC Greensboro's L's came against Elon, UIC, Pepperdine
+#    and Santa Barbara" sold the ⭐ with the games it LOST - the 11/24 rule, said the ⚖️ way; cut on every render)
 
 
 LOSS_LINES = False           # ❌ 11/24: "the teams that beat us are winning teams" is the same moral victory said the long way
