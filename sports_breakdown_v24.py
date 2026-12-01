@@ -2148,6 +2148,9 @@ def _opps_named(t):
     return {m.rstrip(".,'") for m in _OPP_RX.findall(str(t or "")) if len(m) > 2}
 
 
+ALT_SAID = re.compile(r"feet up|thin air|altitude|elevation|mile[- ]high|gotta breathe|sucking wind", re.I)
+
+
 def no_repeats(lines, why, known, recs=(), us=""):
     wl = str(why or "")
     said, wbig, wplain = line_scores(wl, known, recs), _big_nums(wl), _words(wl)
@@ -2210,6 +2213,8 @@ def no_repeats(lines, why, known, recs=(), us=""):
             if stx and stx <= streaks_said:                  #  have lost 5 straight" in the body
                 continue
             streaks_said |= stx
+        if x.startswith("🏔") and ALT_SAID.search(wl):      # (g) 12/1 board check: the Colorado -8.5 card said the
+            continue                                         #  thin air under the pick and again in a 🏔️ body line
         said |= sc
         keep[i] = x
         carriers.append(x)

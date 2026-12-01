@@ -1352,6 +1352,7 @@ def candidates(games, model, now=None, day=None, injuries=None):
     mark_halves(games, out)                           # ⏱️ 11/25 daily S9: the college hoops second-half road team (a tracker lead)
     mark_glass_night(games, out)                      # 🏀 11/27 daily S2: beat up on the glass last game, neutral floor (a tracker lead)
     mark_low_night(games, out)                        # 📉 11/30 daily S4 / S5 / S8: the favorite's season-low night (the +2 taken back) + two leads
+    mark_sched(games, out)                            # 🗓️ 12/1 daily S1 / S2 / S7: the NBA dog's second night (-1) + two hockey leads
     mark_ncaab_ranked_road(games, out, elo.get("ncaab"))   # 🏀 11/3 FABLE: the top-25 team on the road in Nov-Dec (fade)
     mark_ncaab_ats_gap(games, out)                    # 🏀 11/3 FABLE: the hot-ATS side (fade) / the cold one
     mark_ncaab_reb(games, out)                        # 🏀 11/3 FABLE: the glass - season rebound margin, both teams
@@ -2906,6 +2907,7 @@ def dog_spots(c):
         #                            60-65% by kickoff (the NFL +3 is OFF from the 11/16 games - NFL_BYE_DOG_OFF_FROM)
     sc += nba_paint_pts(c)         # 🏀 11/22 daily S1: the NBA dog that shuts the paint +1 / the dog facing one -1 (NBA_PAINT_FROM)
     sc += nhl_sloppy_pts(c)        # 🏒 11/23 daily S4: the hockey dog that gives the puck away on the road -1 (NHL_SLOPPY_FROM)
+    sc += nba_second_night_pts(c)  # 🗓️ 12/1 daily S1: the NBA dog on its own second night, the 8 AM price -1 (NBA_SECOND_NIGHT_FROM)
     if nfl_vs_bye(c):
         sc -= NFL_VS_BYE_PTS       # 11/15 TEN STUDIES S1: the NFL dog on a normal week FACING a team off its bye -18.8% on
         #                            234 at the close 2006-26 (train -15.1% / held -23.5%, 15 of 21 seasons down)
@@ -6273,6 +6275,71 @@ def mark_low_night(games, cands):
                     c["high_visitor"] = True
         except Exception:                                    # noqa: BLE001 - a weight never breaks the board
             continue
+
+
+NBA_SECOND_NIGHT_FROM = "2026-12-02"  # 🗓️ 12/1 DAILY STUDIES - S1 (sports_sched.py; results/studies/daily_1201/ s_today.py s1 / s1b):
+NBA_SECOND_NIGHT_PTS = 1              # THE NBA DOG ON THE SECOND NIGHT OF A BACK-TO-BACK AT THE MORNING PRICE. The board bets the 8 AM
+SCHED_LEADS_FROM = "2026-12-02"       # number; the 11/30 Nuggets +105 posted at 8:07 AM, sat three starters an hour before the tip and
+#   closed +154. NBA 2020-26, the dog +100..+350 at the EARLY price (the paid 8 AM look 2020-22 / ESPN's open 2023-26)
+#   on its second night, whoever it plays: won 351 of 1,076 where that price expected 378.2 (z -1.8), -12.2% against
+#   -6.0% for every dog (the 8 AM look -12.7% on 566 / the open -11.6% on 510; under the pool 5 of 7 seasons; a
+#   price-matched random set as bad 69 of 2,000). The close moves 0.8 points against it (t -3.7; 1.3 when the favorite
+#   is rested) and AT THE CLOSE it is a fair dog (356 of 1,012 against 354.7, 2018-26): the leak is the hour we bet.
+#   Why - a top-3 minutes man who played last night sits 29.9% of second nights against 18.5% of other nights, word
+#   that comes after the board: with one sitting the early dog won 78 of 295 against 101.1 (-27.4%), with all three
+#   playing it is an ordinary dog (-6.5%). A WEIGHT, never a gate or a hold: an NBA moneyline dog on / after this
+#   Pacific day reads NBA_SECOND_NIGHT_PTS less on its dog score on its own second night (nba_second_night_pts in
+#   dog_spots, inside STUDY_CAP) - HALF the usual weight on purpose (z 1.8 on wins, the placebo 3.5%, ~500 cells read
+#   that day, not replayed on the board). No favorite read, spread, total or size moves; a posted pick is untouched;
+#   unread = 0. Tracker tag sports_leads.NBA_SECOND_NIGHT_TAG judges it at 60 graded (the 8 AM price): over +5% = off
+#   (None here), -15% or worse = the five checks for the full 2. THE OWNER'S OPTION, not wired (it holds a play
+#   against the schedule): post an NBA dog on its second night only once its report is in.
+#   SCHED_LEADS_FROM: two stamps the tracker alone reads (sports_sched) - alt_hangover (a hockey team's first game
+#   after a road game in Denver / Salt Lake City: its dog 36 of 121 against 47.4, -31.2%) and before_break (a hockey
+#   team's last game before 3+ days off: its dog 168 of 493 against 194.9, -17.8%). "9999" = off.
+
+
+def mark_sched(games, cands):
+    """🗓️ 12/1: second_night on an NBA moneyline side whose team played inside the back-to-back clock (read by
+    nba_second_night_pts), alt_hangover / before_break on a hockey moneyline side (the tracker only). Unknown =
+    nothing."""
+    try:
+        import sports_sched as ss
+    except Exception:                                        # noqa: BLE001
+        return
+    for c in cands:
+        lg, side = c.get("league"), c.get("side")
+        if lg not in ("nba", "nhl") or c.get("market") != "ml" or side not in ("home", "away"):
+            continue
+        g = (games or {}).get(c.get("game_id")) or {}
+        start = str(g.get("start") or c.get("start") or "")
+        if len(start) < 16 or not g.get(side):
+            continue
+        day = pt_day(c)
+        try:
+            if lg == "nba" and NBA_SECOND_NIGHT_FROM and day >= NBA_SECOND_NIGHT_FROM:
+                x = ss.second_night(games, lg, g[side], start)
+                if x is not None:
+                    c["second_night"] = x
+            if lg == "nhl" and SCHED_LEADS_FROM and day >= SCHED_LEADS_FROM:
+                x = ss.altitude_hangover(games, lg, g, side)
+                if x is True:
+                    c["alt_hangover"] = True
+                x = ss.before_break(games, lg, g[side], start)
+                if x is True:
+                    c["before_break"] = True
+        except Exception:                                    # noqa: BLE001 - a weight never breaks the board
+            continue
+
+
+def nba_second_night_pts(c):
+    """🗓️ (12/1) what its own second night takes off an NBA moneyline DOG's score: -NBA_SECOND_NIGHT_PTS; 0 for a
+    favorite, a spread, a rested / unread team or a game before NBA_SECOND_NIGHT_FROM."""
+    if c.get("league") != "nba" or c.get("market", "ml") != "ml" or (c.get("odds") or 0) < 100:
+        return 0
+    if not NBA_SECOND_NIGHT_FROM or (pt_day(c) or "") < NBA_SECOND_NIGHT_FROM:
+        return 0
+    return -NBA_SECOND_NIGHT_PTS if c.get("second_night") is True else 0
 
 
 def ncaab_low_night_pts(c):
