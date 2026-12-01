@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-01T00:31Z",
+ "updated": "2026-12-01T00:22Z",
  "games": [
   {
    "id": "ncaab:401925100",
@@ -218,12 +218,221 @@
    }
   },
   {
+   "id": "nba:401910065",
+   "league": "nba",
+   "emoji": "\ud83c\udfc0",
+   "h1": {
+    "team": "Celtics",
+    "p": 0.518,
+    "tie": 0.037,
+    "name": "1st half"
+   },
+   "sport": "NBA",
+   "season": "regular season",
+   "start": "2026-12-01T01:00Z",
+   "away": "Celtics",
+   "home": "Mavericks",
+   "why": "no_value",
+   "board": null,
+   "lean": {
+    "team": "Celtics",
+    "opp": "Mavericks",
+    "market": "ml",
+    "line": null,
+    "odds": -135,
+    "p": 0.561,
+    "win_p": 0.561,
+    "reasons": [
+     "the stronger team",
+     "wins inside - the glass / few 3s (beat its price 3 of 3 seasons)"
+    ]
+   }
+  },
+  {
+   "id": "ncaab:401919737",
+   "league": "ncaab",
+   "emoji": "\ud83c\udfc0",
+   "h1": {
+    "team": "Evansville",
+    "p": 0.704,
+    "tie": 0.037,
+    "name": "1st half"
+   },
+   "sport": "College Basketball",
+   "season": "regular season",
+   "start": "2026-12-01T01:00Z",
+   "away": "Chicago St",
+   "home": "Evansville",
+   "why": "coin_flip",
+   "board": null,
+   "lean": {
+    "team": "Chicago St",
+    "opp": "Evansville",
+    "market": "spread",
+    "line": 8.5,
+    "odds": -116,
+    "p": 0.502,
+    "win_p": 0.22,
+    "reasons": [
+     "sharp money moving this way",
+     "they've lost 1 rotation man in the last three weeks - AJ Casey (34 minutes a game)"
+    ]
+   }
+  },
+  {
+   "id": "ncaab:401928625",
+   "league": "ncaab",
+   "emoji": "\ud83c\udfc0",
+   "h1": {
+    "team": "Missouri St",
+    "p": 0.712,
+    "tie": 0.036,
+    "name": "1st half"
+   },
+   "sport": "College Basketball",
+   "season": "regular season",
+   "start": "2026-12-01T01:00Z",
+   "away": "Lindenwood",
+   "home": "Missouri St",
+   "why": "coin_flip",
+   "board": null,
+   "lean": {
+    "team": "Lindenwood",
+    "opp": "Missouri St",
+    "market": "spread",
+    "line": 8.5,
+    "odds": -113,
+    "p": 0.502,
+    "win_p": 0.211,
+    "reasons": []
+   }
+  },
+  {
+   "id": "ncaab:401925881",
+   "league": "ncaab",
+   "emoji": "\ud83c\udfc0",
+   "h1": {
+    "team": "Montana St",
+    "p": 0.593,
+    "tie": 0.042,
+    "name": "1st half"
+   },
+   "sport": "College Basketball",
+   "season": "regular season",
+   "start": "2026-12-01T01:00Z",
+   "away": "Montana St",
+   "home": "South Dakota",
+   "why": "tight",
+   "board": null,
+   "lean": {
+    "team": "Montana St",
+    "opp": "South Dakota",
+    "market": "ml",
+    "line": null,
+    "odds": -205,
+    "p": 0.653,
+    "win_p": 0.653,
+    "reasons": [
+     "the stronger team"
+    ]
+   }
+  },
+  {
+   "id": "nba:401910066",
+   "league": "nba",
+   "emoji": "\ud83c\udfc0",
+   "h1": {
+    "team": "Spurs",
+    "p": 0.657,
+    "tie": 0.033,
+    "name": "1st half"
+   },
+   "sport": "NBA",
+   "season": "regular season",
+   "start": "2026-12-01T01:00Z",
+   "away": "Spurs",
+   "home": "Bucks",
+   "why": "coin_flip",
+   "board": null,
+   "lean": {
+    "team": "Spurs",
+    "opp": "Bucks",
+    "market": "spread",
+    "line": -8.5,
+    "odds": -104,
+    "p": 0.5,
+    "win_p": 0.748,
+    "reasons": [
+     "the stronger team",
+     "rolling off a blowout win"
+    ]
+   }
+  },
+  {
+   "id": "ncaab:401924954",
+   "league": "ncaab",
+   "emoji": "\ud83c\udfc0",
+   "h1": {
+    "team": "Hou Christian",
+    "p": 0.823,
+    "tie": 0.027,
+    "name": "1st half"
+   },
+   "sport": "College Basketball",
+   "season": "regular season",
+   "start": "2026-12-01T01:00Z",
+   "away": "W Illinois",
+   "home": "Hou Christian",
+   "why": "coin_flip",
+   "board": null,
+   "lean": {
+    "team": "W Illinois",
+    "opp": "Hou Christian",
+    "market": "spread",
+    "line": 13.5,
+    "odds": -108,
+    "p": 0.507,
+    "win_p": 0.099,
+    "reasons": []
+   }
+  },
+  {
+   "id": "ncaab:401927383",
+   "league": "ncaab",
+   "emoji": "\ud83c\udfc0",
+   "h1": {
+    "team": "Murray St",
+    "p": 0.78,
+    "tie": 0.031,
+    "name": "1st half"
+   },
+   "sport": "College Basketball",
+   "season": "regular season",
+   "start": "2026-12-01T01:00Z",
+   "away": "Washington St",
+   "home": "Murray St",
+   "why": "coin_flip",
+   "board": null,
+   "lean": {
+    "team": "Washington St",
+    "opp": "Murray St",
+    "market": "spread",
+    "line": 11.5,
+    "odds": -113,
+    "p": 0.505,
+    "win_p": 0.14,
+    "reasons": [
+     "Murray St haven't played in 10 days, we played 3 days ago - a home team off a week-plus hosting a team in rhythm lost -14% against the number (8 of 8 seasons)"
+    ]
+   }
+  },
+  {
    "id": "nfl:401873094",
    "league": "nfl",
    "emoji": "\ud83c\udfc8",
    "h1": {
     "team": "Buccaneers",
-    "p": 0.551,
+    "p": 0.553,
     "tie": 0.038,
     "name": "1st half"
    },
@@ -240,8 +449,8 @@
     "market": "ml",
     "line": null,
     "odds": -186,
-    "p": 0.603,
-    "win_p": 0.603,
+    "p": 0.605,
+    "win_p": 0.605,
     "reasons": [
      "the stronger team",
      "sharp money moving this way"
