@@ -1,23 +1,23 @@
 {
  "all": {
-  "n": 155,
+  "n": 158,
   "beat": 55,
-  "same": 63,
-  "worse": 37,
-  "avg_pts": 0.42
+  "same": 65,
+  "worse": 38,
+  "avg_pts": 0.36
  },
  "unit_plays": {
-  "n": 155,
+  "n": 158,
   "beat": 55,
-  "same": 63,
-  "worse": 37,
-  "avg_pts": 0.42
+  "same": 65,
+  "worse": 38,
+  "avg_pts": 0.36
  },
  "by_kind": {
   "dog": {
-   "n": 37,
+   "n": 38,
    "beat": 8,
-   "same": 19,
+   "same": 20,
    "worse": 10,
    "avg_pts": -0.11
   },
@@ -29,11 +29,11 @@
    "avg_pts": 1.16
   },
   "play": {
-   "n": 100,
+   "n": 102,
    "beat": 37,
-   "same": 39,
-   "worse": 24,
-   "avg_pts": 0.5
+   "same": 40,
+   "worse": 25,
+   "avg_pts": 0.4
   },
   "solo": {
    "n": 1,
@@ -52,11 +52,11 @@
    "avg_pts": 0.55
   },
   "nba": {
-   "n": 22,
+   "n": 23,
    "beat": 13,
    "same": 6,
-   "worse": 3,
-   "avg_pts": 1.43
+   "worse": 4,
+   "avg_pts": 0.96
   },
   "ncaab": {
    "n": 19,
@@ -80,9 +80,9 @@
    "avg_pts": 0.6
   },
   "nhl": {
-   "n": 54,
+   "n": 56,
    "beat": 17,
-   "same": 24,
+   "same": 26,
    "worse": 13,
    "avg_pts": 0.21
   }
@@ -2397,6 +2397,48 @@
    "odds": 164,
    "close": 146,
    "pts": 2.8,
+   "units": 0.5,
+   "result": "lost"
+  },
+  {
+   "date": "2026-11-30",
+   "kind": "dog",
+   "lean": false,
+   "league": "nhl",
+   "team": "Flyers",
+   "market": "ml",
+   "line": null,
+   "odds": 114,
+   "close": 114,
+   "pts": 0.0,
+   "units": 2.0,
+   "result": "lost"
+  },
+  {
+   "date": "2026-11-30",
+   "kind": "play",
+   "lean": false,
+   "league": "nhl",
+   "team": "Senators",
+   "market": "ml",
+   "line": null,
+   "odds": -142,
+   "close": -142,
+   "pts": 0.0,
+   "units": 0.5,
+   "result": "won"
+  },
+  {
+   "date": "2026-11-30",
+   "kind": "play",
+   "lean": false,
+   "league": "nba",
+   "team": "Nuggets",
+   "market": "ml",
+   "line": null,
+   "odds": 105,
+   "close": 154,
+   "pts": -9.4,
    "units": 0.5,
    "result": "lost"
   }

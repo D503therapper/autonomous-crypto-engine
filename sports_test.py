@@ -33201,6 +33201,81 @@ def test_weekly_1130_a_relisted_game_reads_its_prices_by_team_and_says_so():
     del sd.ODDS_TURNED[:], sd.RELISTED[:]
 
 
+def test_star_1201_the_stars_2u_is_for_a_lock_or_a_dog_of_the_day_and_a_1u_play_keeps_its_size_from_the_12_1_games():
+    """⭐ 12/1 FABLE - WHICH ⭐s EARN 2u (the owner, 12/1: "Run Fable. We need whatever's going to make me and the engine the
+    most money."; results/studies/star_1201/). The 11/17 raise put 2u on a ⭐ that sat on "a play 1u+ by its own size" at
+    +150 or shorter - the read-4 Illinois St +100 (11/24) went up 2u and the 12/1 board's UNC Greensboro +120 (a college
+    hoops dog slot play at a read of 4, 1u) was about to. The raise is made of NBA Dogs of the Day and college football
+    Locks (the Lock / Dog side 32-12 +37.2%, both halves, 4 of 4 seasons); the 1u-play clause's own cell - those plays on
+    a day nothing is 2u - is 43-32 +9.7%, train +5.8%, a random draw of the plays under 2u as good 1,176 of 2,000. From
+    the 12/1 Pacific games the ⭐ is 2u only on a Lock (never the backup Lock) or a Dog of the Day at +150 or shorter;
+    every other play keeps its own size under the ⭐. A pick stamped before keeps its 2u; None = the 11/17 rule."""
+    import contextlib
+    import io
+    import sports_dashboard as sdb
+    assert sports.BEST_2U_KINDS_FROM == "2026-12-01"
+    assert sports.best_2u_kinds("2026-12-01") and not sports.best_2u_kinds("2026-11-30") and not sports.best_2u_kinds(None)
+    NEW, OLD = "2026-12-01", "2026-11-30"
+
+    def mk(kind, team, odds, p, units, day, **kw):
+        leg = {**_cand(team, odds, p, league=kw.pop("league", "ncaab")), "team": team}
+        return {"date": day, "kind": kind, "status": "open", "lean": False, "dec": leg["dec"], "american": odds,
+                "units_posted": units, "legs": [leg], **kw}
+
+    def board(day):       # the 12/1 board: the read-4 slot dog 1u, the 1u college hoops max play, a ½u slot dog
+        return [mk("play", "UNC Greensboro", 120, 0.48, 1.0, day, ncaab_play={"slot": "dog", "dog_read": 4.0}),
+                mk("play", "Air Force", -142, 0.59, 1.0, day, ncaab_max=True),
+                mk("play", "New Haven", 100, 0.51, 0.5, day, ncaab_play={"slot": "dog", "dog_read": 3.0})]
+
+    b = board(NEW)
+    star = sports.mark_best(b, NEW)
+    assert star is b[0] and star.get("best") and not star.get("best_2u")       # the ⭐ on UNC Greensboro, at its own 1u
+    assert sports.units_for(star) == 1.0 and sports.units_for(b[1]) == 1.0 and sports.units_for(b[2]) == 0.5
+    assert sports.sizing_check(b) == [] and sports.best_bigger(b, NEW, star) is None
+    assert sdb.best_note(star) is sdb.BEST_NOTE_1124
+    o = board(OLD)                                                             # the day before, as it ran: 2u, stamped
+    old = sports.mark_best(o, OLD)
+    assert old is o[0] and old.get("best_2u") is True and sports.units_for(old) == 2.0
+    # every play that is 1u by its own size keeps it under the ⭐ from 12/1 - the hoops slot, the 1u hoops max play, the NBA
+    # favorite play, the 🔍 gap play, a Lock-grade night / one-game pick; each was 2u the day before
+    for kind, kw in (("play", {"ncaab_play": {"slot": "dog", "dog_read": 4.0}}), ("play", {"ncaab_max": True}),
+                     ("play", {"nba_fav": {"w": 1}, "league": "nba"}), ("play", {"gap": {"gap": 16.0}}), ("night", {}), ("solo", {})):
+        n, was = mk(kind, "Team", -120, 0.60, 1.0, NEW, **dict(kw)), mk(kind, "Team", -120, 0.60, 1.0, OLD, **dict(kw))
+        assert not sports.best_2u_ok(n) and sports.best_2u_ok(was), (kind, kw)
+        assert sports.mark_best([n], NEW) is n and not n.get("best_2u") and sports.units_for(n) == 1.0, (kind, kw)
+    # the kinds that earned it keep it: a Dog of the Day and a Lock at +150 or shorter - never past +150, never the backup Lock
+    dog = mk("dog", "Nuggets", 120, 0.48, 0.5, NEW, league="nba")
+    assert sports.best_2u_ok(dog) and sports.mark_best([dog], NEW) is dog and dog.get("best_2u") is True and sports.units_for(dog) == 2.0
+    lock = mk("lock", "Tulane", -140, 0.62, 1.0, NEW, league="ncaaf")
+    assert sports.best_2u_ok(lock) and sports.mark_best([lock], NEW) is lock and sports.units_for(lock) == 2.0
+    assert not sports.best_2u_ok(mk("dog", "Jazz", 160, 0.42, 0.5, NEW, league="nba"))
+    bk = mk("lock", "Rice", -130, 0.60, 0.5, NEW, league="ncaaf")
+    bk["legs"][0]["backup_lock"] = True
+    assert not sports.best_2u_ok(bk)
+    # the ⭐ is never the smaller bet, still: a 1u ⭐ beside a 2u play it can't sit on = no ⭐ (it no longer reaches 2u)
+    big = mk("dog", "Capitals", 136, 0.40, 2.0, NEW, league="nhl")
+    one = mk("play", "Team", -120, 0.60, 1.0, NEW, nba_fav={"w": 1}, league="nba")
+    buf = io.StringIO()
+    with contextlib.redirect_stdout(buf):
+        assert sports.mark_best([big, one], NEW) is None and not one.get("best") and "never the smaller bet" in buf.getvalue()
+    # a posted pick keeps its units: a 1u play stamped best_2u before the change is 2u whatever its date, open or graded
+    up = {**mk("play", "Illinois St", 100, 0.52, 1.0, "2026-11-24", ncaab_play={"slot": "dog", "dog_read": 4.0}), "best": True, "best_2u": True}
+    assert sports.units_for(up) == 2.0 and sports.units_for({**up, "date": NEW}) == 2.0
+    assert sports.units_for({**up, "status": "won", "units": 2.0}) == 2.0
+    have = [dict(up, date=NEW)]
+    assert sports.mark_best(have, NEW) is have[0] and have[0].get("best_2u") is True       # a ⭐ already up is never re-marked
+    # the switch: None = the 11/17 rule (any 1u+ play)
+    keep, sports.BEST_2U_KINDS_FROM = sports.BEST_2U_KINDS_FROM, None
+    try:
+        b2 = board(NEW)
+        s2 = sports.mark_best(b2, NEW)
+        assert s2 is b2[0] and s2.get("best_2u") is True and sports.units_for(s2) == 2.0
+    finally:
+        sports.BEST_2U_KINDS_FROM = keep
+    w = sdb.engine_weights()["the board"]["units"]
+    assert "the star 2u on a Lock / a Dog of the Day (and till 12/01 a play that is 1u+ by its own size)" in w
+
+
 if __name__ == "__main__":
     os.environ.pop("ODDS_API_KEY", None)                 # (11/2: tests never spend the owner's Odds API credits)
     import sports_http as _sh

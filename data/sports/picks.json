@@ -33524,6 +33524,7 @@
     ],
     "day_game_me": false,
     "dec": 2.1399999999999997,
+    "decider": {},
     "dog_ctx": {
      "cw5": 0,
      "hits_top": false,
@@ -33551,6 +33552,10 @@
     "fbs_game": null,
     "fired_on": null,
     "first_timer": false,
+    "flow": {
+     "a": "1,0,1",
+     "h": "0,2,1"
+    },
     "form_state": [
      -1.0,
      -1,
@@ -33624,10 +33629,12 @@
     "rep_off_wait": {},
     "rep_status": {},
     "rested_vs_b2b": false,
-    "result": null,
+    "result": "lost",
     "revenge": false,
     "road_opener": false,
+    "score": "Flyers 2 @ Maple Leafs 3",
     "season_games": null,
+    "settled": "2026-12-01T03:13Z",
     "shelled": false,
     "side": "away",
     "sold": [],
@@ -33656,12 +33663,14 @@
    }
   ],
   "p_hit": 0.4534,
-  "pnl": 0.0,
+  "pnl": -100.0,
   "posted": "2026-11-30T16:00Z",
   "round": 1,
+  "settled": "2026-12-01T03:13Z",
   "stake": 100.0,
-  "status": "open",
-  "tier": "value"
+  "status": "lost",
+  "tier": "value",
+  "units": 2.0
  },
  {
   "american": -142,
@@ -33717,6 +33726,7 @@
     ],
     "day_game_me": false,
     "dec": 1.704225352112676,
+    "decider": {},
     "dog_ctx": {
      "cw5": 0,
      "hits_top": false,
@@ -33742,6 +33752,10 @@
     "fbs_game": null,
     "fired_on": null,
     "first_timer": false,
+    "flow": {
+     "a": "0,2,1",
+     "h": "1,1,0"
+    },
     "form_state": [
      -1.0,
      -1,
@@ -33824,10 +33838,12 @@
     "rep_off_wait": {},
     "rep_status": {},
     "rested_vs_b2b": false,
-    "result": null,
+    "result": "won",
     "revenge": false,
     "road_opener": false,
+    "score": "Senators 3 @ Predators 2",
     "season_games": null,
+    "settled": "2026-11-30T21:14Z",
     "shelled": false,
     "side": "away",
     "sold": [],
@@ -33858,12 +33874,14 @@
    }
   ],
   "p_hit": 0.5827,
-  "pnl": 0.0,
+  "pnl": 70.42,
   "posted": "2026-11-30T16:00Z",
   "round": 1,
+  "settled": "2026-11-30T21:14Z",
   "stake": 100.0,
-  "status": "open",
-  "tier": "value"
+  "status": "won",
+  "tier": "value",
+  "units": 0.5
  },
  {
   "american": 105,
@@ -33880,7 +33898,12 @@
     "absent_lift": 0.19,
     "added_outs": [
      "Taurean Prince",
-     "Spencer Jones"
+     "Spencer Jones",
+     "DeMar DeRozan",
+     "Aaron Gordon",
+     "Christian Braun",
+     "Paul Reed",
+     "Kevin Huerter"
     ],
     "ats_run": -1,
     "b2b_me": false,
@@ -33923,6 +33946,7 @@
     ],
     "day_game_me": false,
     "dec": 2.05,
+    "decider": {},
     "depth_gap": -2,
     "dog_ctx": {
      "cw5": 1,
@@ -33975,6 +33999,10 @@
     "fired_on": null,
     "first_timer": false,
     "floor_score": 0.04,
+    "flow": {
+     "a": "27,20,26,26",
+     "h": "29,28,26,29"
+    },
     "form_state": [
      -13.0,
      -1,
@@ -33983,9 +34011,11 @@
      0
     ],
     "fresh": [
-     "\ud83d\udd04 Update: Taurean Prince is out for the Pistons too.",
-     "\ud83d\udd04 Update: Jamal Murray is questionable now for the Nuggets.",
-     "\ud83d\udd04 Update: Spencer Jones is out for the Nuggets too."
+     "\ud83d\udd04 Update: Aaron Gordon is out for the Nuggets too.",
+     "\ud83d\udd04 Update: Christian Braun is out for the Nuggets too.",
+     "\ud83d\udd04 Update: Duncan Robinson is off the injury report now.",
+     "\ud83d\udd04 Update: Paul Reed is out for the Pistons too.",
+     "\ud83d\udd04 Update: Kevin Huerter is out for the Pistons too."
     ],
     "g_role_me": null,
     "g_role_opp": null,
@@ -33997,8 +34027,8 @@
     "hrs_opp": 25.0,
     "hurt": [],
     "inj_now": {
-     "away": "\ud83d\ude91 Nuggets questionable: F Aaron Gordon, G Christian Braun, G Jamal Murray.",
-     "home": "\ud83d\ude91 Pistons out: G Cade Cunningham \u00b7 questionable: G Kevin Huerter."
+     "away": "\ud83d\ude91 Nuggets out: F Aaron Gordon, G Christian Braun, G Jamal Murray.",
+     "home": "\ud83d\ude91 Pistons out: G Kevin Huerter, G Cade Cunningham."
     },
     "inj_ok": true,
     "inj_src": {
@@ -34016,23 +34046,21 @@
      ]
     },
     "injury_alerts": [
-     "Kevin Huerter (Pistons G) is now day-to-day \u2014 our pick: Nuggets ML",
-     "Aaron Gordon (Nuggets F) is now day-to-day \u2014 our pick: Nuggets ML",
-     "Christian Braun (Nuggets G) is now day-to-day \u2014 our pick: Nuggets ML",
-     "Jamal Murray (Nuggets G) is now day-to-day \u2014 our pick: Nuggets ML"
+     "Christian Braun (Nuggets G) is now out \u2014 our pick: Nuggets ML",
+     "Aaron Gordon (Nuggets F) is now out \u2014 our pick: Nuggets ML",
+     "Jamal Murray (Nuggets G) is now out \u2014 our pick: Nuggets ML",
+     "Kevin Huerter (Pistons G) is now out \u2014 our pick: Nuggets ML"
     ],
     "intl": false,
     "is_lean": false,
     "key_edge": null,
     "key_out_me": false,
-    "key_seen": {
-     "Aaron Gordon (Nuggets F)": "Day-To-Day",
-     "Christian Braun (Nuggets G)": "Day-To-Day",
-     "Jamal Murray (Nuggets G)": "Day-To-Day",
-     "Kevin Huerter (Pistons G)": "Day-To-Day"
-    },
+    "key_seen": {},
     "league": "nba",
     "line": null,
+    "line_alerts": [
+     "The money's running away from Nuggets: +105 when we posted, +154 now. We still riding \u2014 your call."
+    ],
     "lost_last": false,
     "market": "ml",
     "men_side": {
@@ -34086,26 +34114,30 @@
     "reasons": [
      "the NBA dog score backs it: +0 (our read +0 points on the price, every NBA dog study weighed)"
     ],
-    "rep_off_wait": {},
+    "rep_off_wait": {
+     "Duncan Robinson": 1
+    },
     "rep_status": {
      "Cade Cunningham": "out",
-     "Duncan Robinson": "out",
      "Ebuka Okorie": "out",
      "Jalen Duren": "out",
-     "Jamal Murray": "q"
+     "Jamal Murray": "out"
     },
     "rested_vs_b2b": false,
-    "result": null,
+    "result": "lost",
     "revenge": false,
     "road_opener": false,
+    "score": "Nuggets 99 @ Pistons 112",
     "season_games": 18,
+    "settled": "2026-12-01T02:38Z",
     "side": "away",
     "sold": [],
     "spare": [
      "\ud83d\udcaf Jamal Murray is giving Nuggets 27 a night over the last 10 games he's played."
     ],
     "stale": [
-     "Jamal Murray"
+     "Jamal Murray",
+     "Duncan Robinson"
     ],
     "start": "2026-12-01T00:00Z",
     "stype": "2",
@@ -34125,11 +34157,13 @@
   ],
   "midday": true,
   "p_hit": 0.4658,
-  "pnl": 0.0,
+  "pnl": -100.0,
   "posted": "2026-11-30T16:07Z",
   "round": 1,
+  "settled": "2026-12-01T02:38Z",
   "stake": 100.0,
-  "status": "open",
-  "tier": "value"
+  "status": "lost",
+  "tier": "value",
+  "units": 0.5
  }
 ]
