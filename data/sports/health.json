@@ -1,16 +1,16 @@
 {
- "at": "2026-12-01T16:36Z",
+ "at": "2026-12-01T16:37Z",
  "fixes": [],
  "problems": [
-  "live tennis scores: tennis Samson vs Zolotareva: no points for 2392s",
-  "live tennis scores: tennis Ayala vs Labrana: no points for 2392s",
-  "live tennis scores: tennis Semenistaja vs Egorova: no points for 932s",
-  "live tennis scores: tennis Guidi vs Maria: no points for 308s",
+  "live tennis scores: tennis Samson vs Zolotareva: no points for 2604s",
+  "live tennis scores: tennis Ayala vs Labrana: no points for 2604s",
+  "live tennis scores: tennis Semenistaja vs Egorova: no points for 1144s",
+  "live tennis scores: tennis Guidi vs Maria: no points for 520s",
   "live tennis points: none of 4 live matches has points + server on the 1-second route",
   "card audit: SHORT CARD - UNC Greensboro (2026-12-01): a short card: 5 fact lines on a unit play, the floor is 6 - the engine holds no more facts for this side (a new season, a team we don't fully see, or a side with little going for it but the price)"
  ],
  "ok": [
-  "live watcher fresh (298s)",
+  "live watcher fresh (162s)",
   "every finished pick graded",
   "scores route up (200)",
   "question box answers",
@@ -25,12 +25,24 @@
   "every upcoming game has its real teams",
   "studies ran 1h ago",
   "simulator ran 8h ago",
-  "engine ran 56 min ago",
+  "engine ran 57 min ago",
   "pacer running",
   "tennis slate on time",
   "main board up"
  ],
  "history": [
+  {
+   "at": "2026-12-01T16:37Z",
+   "fixes": [],
+   "problems": [
+    "live tennis scores: tennis Samson vs Zolotareva: no points for 2604s",
+    "live tennis scores: tennis Ayala vs Labrana: no points for 2604s",
+    "live tennis scores: tennis Semenistaja vs Egorova: no points for 1144s",
+    "live tennis scores: tennis Guidi vs Maria: no points for 520s",
+    "live tennis points: none of 4 live matches has points + server on the 1-second route",
+    "card audit: SHORT CARD - UNC Greensboro (2026-12-01): a short card: 5 fact lines on a unit play, the floor is 6 - the engine holds no more facts for this side (a new season, a team we don't fully see, or a side with little going for it but the price)"
+   ]
+  },
   {
    "at": "2026-12-01T16:36Z",
    "fixes": [],
@@ -551,13 +563,6 @@
   },
   {
    "at": "2026-11-30T04:36Z",
-   "fixes": [],
-   "problems": [
-    "sources down (the backups took over): betrivers:nba HTTP 410, betrivers:nfl HTTP 410, betrivers:tennis HTTP 410"
-   ]
-  },
-  {
-   "at": "2026-11-30T04:33Z",
    "fixes": [],
    "problems": [
     "sources down (the backups took over): betrivers:nba HTTP 410, betrivers:nfl HTTP 410, betrivers:tennis HTTP 410"
