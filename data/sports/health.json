@@ -1,30 +1,33 @@
 {
- "at": "2026-12-01T07:02Z",
+ "at": "2026-12-01T08:33Z",
  "fixes": [],
  "problems": [],
  "ok": [
-  "live watcher fresh (139s)",
+  "live watcher fresh (104s)",
   "every finished pick graded",
   "scores route up (200)",
   "question box answers",
   "card audit: 2 live cards, 5 lines - nothing false, outdated or senseless",
   "double check: 0 injury / starter / price claims on 0 live cards - 0 confirmed by a second source, 0 single-sourced, 0 waiting on a game-day word",
   "card quality: 100/100 on 2 live cards (bad lines the write-up put on them: 0, thin cards: 0, fact lines a card: 0.0, unit cards under the floor: 0)",
-  "slate check: all 29 of today's games named, priced and looked at",
   "no failed workflows",
   "alerts: engine key works",
   "tennis live prices: 0 live lines, 0 fresh",
   "all 1 backup sources answering",
   "every live bet today saved",
   "every upcoming game has its real teams",
-  "studies ran 5h ago",
-  "simulator ran 4h ago",
-  "engine ran 20 min ago",
+  "studies ran 7h ago",
+  "simulator ran 5h ago",
+  "engine ran 26 min ago",
   "pacer running",
-  "tennis slate on time",
-  "main board up"
+  "tennis slate on time"
  ],
  "history": [
+  {
+   "at": "2026-12-01T08:33Z",
+   "fixes": [],
+   "problems": []
+  },
   {
    "at": "2026-12-01T07:02Z",
    "fixes": [],
@@ -507,13 +510,6 @@
    "at": "2026-11-29T20:07Z",
    "fixes": [],
    "problems": []
-  },
-  {
-   "at": "2026-11-29T19:55Z",
-   "fixes": [],
-   "problems": [
-    "live bets on the board but not saved on main: Giants (the next page build merges them)"
-   ]
   }
  ]
 }
