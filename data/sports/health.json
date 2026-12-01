@@ -1,31 +1,35 @@
 {
- "at": "2026-12-01T03:04Z",
+ "at": "2026-12-01T04:36Z",
  "fixes": [],
- "problems": [
-  "sources down (the backups took over): betrivers:ncaab:1028934613 HTTP 404"
- ],
+ "problems": [],
  "ok": [
-  "live watcher fresh (182s)",
+  "live watcher fresh (3s)",
   "every finished pick graded",
   "scores route up (200)",
   "question box answers",
   "card audit: 2 live cards, 5 lines - nothing false, outdated or senseless",
-  "double check: 1 injury / starter / price claims on 1 live cards - 1 confirmed by a second source, 0 single-sourced, 0 waiting on a game-day word",
+  "double check: 0 injury / starter / price claims on 0 live cards - 0 confirmed by a second source, 0 single-sourced, 0 waiting on a game-day word",
   "card quality: 100/100 on 2 live cards (bad lines the write-up put on them: 0, thin cards: 0, fact lines a card: 0.0, unit cards under the floor: 0)",
   "slate check: all 29 of today's games named, priced and looked at",
   "no failed workflows",
   "alerts: engine key works",
   "tennis live prices: 0 live lines, 0 fresh",
+  "all 3 backup sources answering",
   "every live bet today saved",
   "every upcoming game has its real teams",
-  "studies ran 1h ago",
-  "simulator ran 9h ago",
-  "engine ran 32 min ago",
+  "studies ran 3h ago",
+  "simulator ran 2h ago",
+  "engine ran 60 min ago",
   "pacer running",
   "tennis slate on time",
   "main board up"
  ],
  "history": [
+  {
+   "at": "2026-12-01T04:36Z",
+   "fixes": [],
+   "problems": []
+  },
   {
    "at": "2026-12-01T03:04Z",
    "fixes": [],
@@ -521,17 +525,6 @@
    "problems": [
     "live tennis scores: tennis De Reales vs Erjavec: no points for 477s",
     "live tennis points: none of 1 live matches has points + server on the 1-second route"
-   ]
-  },
-  {
-   "at": "2026-11-29T17:36Z",
-   "fixes": [
-    "simulator overdue (10h) - started sports_sims.yml"
-   ],
-   "problems": [
-    "live tennis scores: tennis De Reales vs Erjavec: no points for 1537s",
-    "live tennis points: none of 1 live matches has points + server on the 1-second route",
-    "simulator last ran 10h ago - restarted"
    ]
   }
  ]
