@@ -675,8 +675,10 @@ def engine_weights():
                                + (f"; from {sports.PROFIT_1117_FROM[5:].replace('-', '/')} (the max-profit sizing): the hockey "
                                   f"runner-up dog at +100..+{sports.DOG_SHORT_MAX} {sports.DOG_PLAY_SHORT_UNITS_1117:g}u, the "
                                   f"college football thin Lock {sports.NCAAF_THIN_LOCK_UNITS_1117:g}u, the star "
-                                  f"{sports.BEST_UNITS_1117:g}u on a Lock / a Dog of the Day / a play that is 1u+ by its own size "
-                                  f"at +{sports.BEST_2U_MAX_ODDS} or shorter ("
+                                  f"{sports.BEST_UNITS_1117:g}u on a Lock / a Dog of the Day"
+                                  + (f" (and till {sports.BEST_2U_KINDS_FROM[5:].replace('-', '/')} a play that is 1u+ by its own size) "
+                                     if sports.BEST_2U_KINDS_FROM else " / a play that is 1u+ by its own size ")
+                                  + f"at +{sports.BEST_2U_MAX_ODDS} or shorter ("
                                   + (f"from {sports.BEST_HONEST_FROM[5:].replace('-', '/')} its own size on anything else - a "
                                      "half-unit star stays a half unit, and no star on a day a bigger play it can't sit on is up"
                                      if sports.BEST_HONEST_FROM else f"{sports.BEST_MIN_UNITS:g}u at least on anything else") + ")"

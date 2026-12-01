@@ -4074,11 +4074,35 @@ def mark_profit_1117(new, iso):
     return out
 
 
+BEST_2U_KINDS_FROM = "2026-12-01"   # ⭐ 12/1 FABLE - WHICH ⭐s EARN 2u (the owner, 12/1: "Run Fable. We need whatever's going to
+#   make me and the engine the most money."; results/studies/star_1201/, SPORTS_FINDINGS "12/1 - FABLE: WHICH ⭐s EARN
+#   2u"). The 11/17 raise split by the kind it sits on (the board today's code builds, 2023-26, the close): it is MADE OF
+#   the NBA Dog of the Day (14 of its 24 plays, 10-4) and the college football Lock (7, 6-1) - the Lock / Dog side at +150
+#   or shorter is 32-12 +37.2% (train +40.8% / held +32.5%, 4 of 4 seasons, a point worse +34.6%), and the raise on it
+#   +15.6u on 28u (train +40.4% / held 6-0, a random same-size set of the plays under 2u as good 67-90 of 2,000). The
+#   third clause - "a play that is 1u+ by its own size" (the college hoops dog slot at a read of 4, the NBA favorite play,
+#   the 🔍 hoops gap play, the 1u college hoops max play, a Lock-grade night pick) - was never sized on anything: 3 of
+#   the 24. The cell it stands on, every such play on a day nothing on the board is 2u (the days the ⭐ can land on one):
+#   43-32 +9.7% flat, train +5.8%, each kind with a losing half (the NBA favorite play train -2.2%, the read-4 slot dog
+#   held 2-3 -14.2%, the gap play 4-6 down in both), a random same-size draw of the plays under 2u as good 1,176 of
+#   2,000 - an ordinary 1u bet; its worst stretch at 2u -12.2u. Live it fired on the read-4 Illinois St +100 (11/24) and
+#   would have on UNC Greensboro +120 (12/1). FROM THE 12/1 PACIFIC GAMES THE ⭐ IS 2u ONLY ON A LOCK (never the backup
+#   Lock) OR A DOG OF THE DAY, AT +150 OR SHORTER; on every other play it carries the play's own size. The board: +63.9u
+#   a year -> +63.7u, the worst stretch -18.4u both, ROI +17.4% both. A pick already stamped best_2u keeps its 2u (the
+#   stamp decides). None = the 11/17 rule (any 1u+ play) - the owner's switch.
+
+
+def best_2u_kinds(day):
+    """⭐ 12/1 FABLE: is the ⭐'s 2u for a Lock / a Dog of the Day only, for a pick dated `day` (its Pacific game day)?"""
+    return bool(BEST_2U_KINDS_FROM and (day or "") >= BEST_2U_KINDS_FROM)
+
+
 def best_2u_ok(pk):
-    """💰 (11/17 max profit) may this ⭐ carry 2u? A Lock (never the backup Lock), a Dog of the Day, or a play that is 1u or
-    more by its OWN size (the NBA favorite play, the college hoops dog slot, the 🔍 play, the short hockey runner-up, a
-    Lock-grade night / one-game pick) - at +150 or shorter. Never a ½u value play, a floor play or a dog past +150: the ⭐
-    on those stays 1u (that group lost in the replay's first half)."""
+    """💰 (11/17 max profit) may this ⭐ carry 2u? A Lock (never the backup Lock) or a Dog of the Day, at +150 or shorter -
+    and, for a pick dated before BEST_2U_KINDS_FROM (12/1), a play that is 1u or more by its OWN size (the NBA favorite
+    play, the college hoops dog slot, the 🔍 play, a Lock-grade night / one-game pick). From 12/1 those keep their own
+    size under the ⭐ (best_2u_kinds - the cell is an ordinary 1u bet). Never a ½u value play, a floor play or a dog past
+    +150."""
     legs = pk.get("legs") or []
     if not profit_1117(pk.get("date")) or pk.get("lean") or pk.get("forced") or len(legs) != 1:
         return False
@@ -4089,6 +4113,8 @@ def best_2u_ok(pk):
         return not (l.get("backup_lock") or l.get("near_price"))
     if pk.get("kind") == "dog":
         return True
+    if best_2u_kinds(pk.get("date")):                        # ⭐ 12/1 FABLE: a 1u play under the ⭐ is still a 1u bet
+        return False
     return (_units_base(pk) or 0) >= 1.0
 
 
