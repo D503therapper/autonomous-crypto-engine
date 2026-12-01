@@ -284,6 +284,12 @@ DEX = {
               # in 6 days and left $950 idle. "both" = survivor OR the momentum rule, with smaller bets (tiers below) so
               # there are many more lottery tickets on runners; moon alerts still ping at 2x .. 100x.
               "mode": "survivor",          # 11-01 judge: the fresh-pump half lost 45% live (n 29) - off again
+              # 12-01 JUDGE of EXPERIMENT 12: the survivor rule FAILED (live n 9: DESSA 3.25x, RAMBO +$6, six losers
+              # incl. 2 rugs and a -96%, PUMPCHAN open at ~0.5x; scanner replay n 100 -23% per $1, both halves; 11-17 grid: no entry beats chance). shadow True =
+              # WATCH-ONLY: the scanner, the scam screen and every buy check still run, but a would-be buy is logged
+              # to data/dex/shadow_buys.csv and no money is spent; held coins keep their sell rules. Back to False
+              # only when the shadow log + replay show a rule above 0 per $1 in both halves (judge ~2027-01-15).
+              "shadow": True,
               "skip_pump": True,           # EXPERIMENT 16: the fresh-pump rule skips pump.fun launches (dex._trig)
               "fresh_skip_chains": ("solana",),   # EXPERIMENT 18: ... and all Solana coins (survivors still buy)
               "survivor": {"age_h": 48, "max_age_h": 144, "liq": 250_000, "liq_grow": 1.2, "from_high": 0.7}},

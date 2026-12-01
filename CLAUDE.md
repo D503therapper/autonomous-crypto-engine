@@ -210,6 +210,7 @@ docs/index.html refreshes every minute. Read first: GOALS.md, REVIEW.md, results
   study found holding BTC (+35%/yr since 2023) beat every altcoin trading strategy - don't re-propose it. The crypto
   money stays on the moonshot hunt (DEX survivor rule); stocks stay on rsi2 dip-buying.
 - 11-01 judge: the fresh-pump DEX entry is OFF (live -45%, twice tested); entries = survivor rule only; sell rules kept (80% at 5x, after 3x a 40% drop sells). Recommended to the owner: move the DEX money to stocks (his call).
+- 12-01 judge: the DEX survivor rule FAILED (live 9 buys, 6 lost; replay -23% per $1 in both halves) - DEX is WATCH-ONLY (config DEX entry "shadow": True): scanner + scam checks run, would-be buys go to data/dex/shadow_buys.csv, no money spent; held coins keep their sell rules. Turn buying back on only when a rule is above 0 in both halves (bar in research_log 2026-12-01 JUDGE; judge the log ~2027-01-15).
 - Owner 2026-10-05: the scam PAUSE (circuit breaker) is OFF - "play money, we're learning". Every scam check before a buy
   and on held coins still runs; scams are still counted and reported.
 - Checks: 8-hour reviews 05:23 / 13:23 / 21:23 UTC (REVIEW.md) - the only scheduled checks (bug checks turned off 10-01 to

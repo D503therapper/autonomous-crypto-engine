@@ -878,6 +878,7 @@ class DexHunter:
                 f"{len(self.state['passed'])} screened & waiting, {len(self.queue)} queued, "
                 f"{len(self.state['followup'])} rejected in follow-up, {self.state['prefiltered']} prefiltered"
                 f"{', ' + str(len(self.uni or {})) + ' pools scanned' if self.p['scan']['enabled'] else ''}"
+                f"{'  [WATCH-ONLY: buys logged to shadow_buys.csv, no money spent]' if self.p['entry'].get('shadow') else ''}"
                 f"{'  [PAUSED: ' + self.paused() + ']' if self.paused() else ''}")
 
     # ---- housekeeping (no HTTP) ----
@@ -1565,7 +1566,8 @@ class DexHunter:
         if len(self.pf.positions) >= self.p["slots"]:
             if self._trig(c, now):
                 self._recycle(now, c)
-            return
+            if not E.get("shadow"):                # watch-only: a full account still logs the would-be buy
+                return
         pk = self.pkey(c)
         if str(c.get("addr") or "").lower() in getattr(self, "blocked", ()):   # booked as a scam before: never again
             return
@@ -1584,6 +1586,9 @@ class DexHunter:
         eq, X = self.equity(), self.p["exit"]
         tier = tier_for(c, self.p["tiers"], 0, self.on_cex(c["sym"]))
         usd = size_for(eq, c["liq"], tier, self.pf.cash, self.exposure(), self.p)
+        if E.get("shadow"):                            # 12-01 judge of EXPERIMENT 12: watch-only, no money spent
+            self._shadow_buy(now, pk, c, tier, max(usd, eq * self.p["tiers"][tier]["pct"]))
+            return
         if usd < config.MIN_ORDER_USD:
             self._recycle(now, c)
             return
@@ -1599,13 +1604,35 @@ class DexHunter:
         self.dirty = True
         self._save_pf(now)                        # no phone alert: owner wants daily P/L only
 
+    def _shadow_buy(self, now, pk, c, tier, usd):
+        """Watch-only entry (config entry "shadow": True; 2026-12-01 judge of EXPERIMENT 12): the coin passed the scam
+        screen and every buy check, but NO money is spent - the would-be buy goes to data/dex/shadow_buys.csv, once
+        per coin per max_hold_days, so the entry rule keeps building evidence (the hourly scanner log has the later
+        prices). Nothing is sold or swapped to make room; held coins keep their sell rules."""
+        sh = self.state.setdefault("shadow", {})
+        hold = self.p["exit"].get("max_hold_days") or 7
+        for k in [k for k, t in sh.items() if now - t > hold * DAY]:
+            del sh[k]
+        if pk in sh:
+            return
+        sh[pk] = now
+        E = self.p["entry"]
+        append_csv(f"{self.dir}/shadow_buys.csv", [{
+            "time": ts(now), "key": pk, "chain": c["chain"], "addr": c["addr"], "sym": c["sym"], "pair": c.get("pair") or "",
+            "price": c["price"], "liq": round(c["liq"]), "vol24": round(c.get("vol24") or 0),
+            "age_h": round(c.get("age_h") or 0, 1), "h1": c.get("h1"), "h6": c.get("h6"), "b1": c.get("b1") or 0,
+            "s1": c.get("s1") or 0, "tier": tier, "usd": round(usd, 2), "rule": E.get("mode") or "momentum"}])
+        print(f"   dex SHADOW (no money): would buy {c['sym']} on {c['chain']} at {c['price']:.6g}, ${usd:,.2f} tier {tier} "
+              f"({E.get('mode') or 'momentum'} rule)")
+        self.dirty = True
+
     def _recycle(self, now, c):
         """EXPERIMENT 7 (2026-10-01): no cash or slot for a coin that passed every check -> sell the weakest STALE
         holding (held >= min_hold_h, below max_x of its buy price) to fund it. Live scanner replay: a coin bought
         on a +10% hour that is flat or down a day later went on -11% on average (median -9%) while a fresh 6h >= +50%
         entry averaged +24..44%. One swap at a time; never a runner, a coin past its stake-back or one already exiting."""
         R = self.p["exit"].get("recycle")
-        if not R or any(p.get("exit") for p in self.pf.positions.values()):
+        if not R or self.p["entry"].get("shadow") or any(p.get("exit") for p in self.pf.positions.values()):
             return
         stale = [(p["px"] / p["entry"], k) for k, p in self.pf.positions.items()
                  if p.get("px") and p.get("entry") and now - p["opened"] >= R["min_hold_h"] * HOUR

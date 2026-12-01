@@ -18,6 +18,10 @@ from dex import (DexHunter, best_pairs, check_goplus_evm, check_goplus_sol, chec
                  check_rugcheck, lp_locked, parse_ds_pairs, parse_gt_pools, size_for, tier_for, top_holders, trade_cost)
 from social import DAY, HOUR
 
+# The buy-mechanics tests below need real paper buys; the live watch-only switch (config entry "shadow", 12-01 judge)
+# has its own test (test_shadow_mode_logs_and_never_buys), which also pins the live config value.
+dex.DEX["entry"]["shadow"] = False
+
 T0 = 1_760_000_000_000                      # 2025-10-09 UTC
 EVM = "0xabc0000000000000000000000000000000000001"
 SOL = "So1anaMint111111111111111111111111111111111"
@@ -725,6 +729,51 @@ def test_both_mode_takes_either_rule():
     assert not h._trig(mom, T0)                                        # survivor-only ignores momentum
     shutil.rmtree(d)
     print("  entry mode both: survivor OR momentum   ok")
+
+
+def test_shadow_mode_logs_and_never_buys():
+    """2026-12-01 judge of EXPERIMENT 12: entry "shadow" = watch-only. A coin that passes the screen and every buy
+    check is logged to shadow_buys.csv once (again only after max_hold_days) and no money is spent; nothing is sold
+    to make room; scam / liquidity-floor / blocked checks still apply; held coins keep their sell rules."""
+    assert config.DEX["entry"]["shadow"] is True and config.DEX["entry"]["mode"] == "survivor"   # the live verdict
+    h, _, d = make(table_evm(), entry={**LADDER["entry"], "shadow": True})
+    t = screen(h, cand())                                              # full live path: screen -> _try_entry
+    assert not h.pf.positions and h.pf.cash == 500 and not os.path.exists(f"{d}/dex_hunter/trades.csv")
+    sh = rows(f"{d}/shadow_buys.csv")
+    assert len(sh) == 1 and sh[0]["key"] == K and sh[0]["chain"] == "base" and sh[0]["addr"] == EVM, sh
+    assert float(sh[0]["price"]) == cand()["price"] and float(sh[0]["usd"]) == 15.0 and sh[0]["rule"] == "momentum"
+    assert "WATCH-ONLY" in h.status_line()
+    key = h.key(cand())
+    h.state["passed"][key] = dict(cand(), screen_t=t)
+    h._try_entry(key, t + HOUR)                                        # same coin again: one row per coin
+    assert len(rows(f"{d}/shadow_buys.csv")) == 1
+    h._try_entry(key, t + 15 * DAY)                                    # after the hold window: logged again
+    assert len(rows(f"{d}/shadow_buys.csv")) == 2 and not h.pf.positions
+    low = cand(addr="0xl0w", sym="LOW")                                # under the liquidity floor now: not even logged
+    h.state["passed"][h.key(low)] = dict(low, screen_t=t, liq=5_000)
+    h._try_entry(h.key(low), t)
+    bad = cand(addr="0xbad", sym="BAD")                                # booked as a scam before: never
+    h.blocked = {"0xbad"}
+    h.state["passed"][h.key(bad)] = dict(bad, screen_t=t)
+    h._try_entry(h.key(bad), t)
+    flat = cand(addr="0xf1a7", sym="FLAT", h1=0.0)                     # entry rule not met: nothing
+    h.state["passed"][h.key(flat)] = dict(flat, screen_t=t)
+    h._try_entry(h.key(flat), t)
+    assert len(rows(f"{d}/shadow_buys.csv")) == 2
+    # a held coin is never swapped out for a shadow candidate, even with every slot full
+    h.p = {**h.p, "slots": 1, "exit": {**h.p["exit"], "recycle": {"min_hold_h": 0, "max_x": 9.0}}}
+    h.pf.buy(t, "OLD@base:0x01d", 15, 1.0, 0.7, reason="test")
+    h.pf.positions["OLD@base:0x01d"].update(chain="base", addr="0x01d", sym="OLD", px=0.5, tp1=False, liq=1e6)
+    new = cand(addr="0x2e3", sym="NEW")
+    h.state["passed"][h.key(new)] = dict(new, screen_t=t)
+    h._try_entry(h.key(new), t + HOUR)
+    assert list(h.pf.positions) == ["OLD@base:0x01d"] and not h.pf.positions["OLD@base:0x01d"].get("exit")
+    assert [r["sym"] for r in rows(f"{d}/shadow_buys.csv")][-1] == "NEW"
+    h.p = {**h.p, "entry": {**h.p["entry"], "shadow": False}, "slots": 4}   # switch off: the same coin is bought
+    h._try_entry(h.key(new), t + HOUR)
+    assert "NEW@base:0x2e3" in h.pf.positions
+    shutil.rmtree(d)
+    print("  shadow (watch-only) entry: would-be buys logged once, no money spent, nothing sold, switch off buys   ok")
 
 
 def test_new_season_restarts_account():
@@ -1737,6 +1786,7 @@ if __name__ == "__main__":
     test_empty_dexscreener_prices_off_geckoterminal()
     test_survivor_trigger()
     test_both_mode_takes_either_rule()
+    test_shadow_mode_logs_and_never_buys()
     test_void_bad_data_sales()
     test_new_season_restarts_account()
     test_trailing_stop()
