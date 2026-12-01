@@ -1,11 +1,11 @@
 {
- "at": "2026-12-01T02:41Z",
+ "at": "2026-12-01T02:44Z",
  "fixes": [],
  "problems": [
   "live bets on the board but not saved on main: Missouri St (the next page build merges them)"
  ],
  "ok": [
-  "live watcher fresh (6s)",
+  "live watcher fresh (273s)",
   "every finished pick graded",
   "scores route up (200)",
   "question box answers",
@@ -16,16 +16,23 @@
   "no failed workflows",
   "alerts: engine key works",
   "tennis live prices: 0 live lines, 0 fresh",
-  "all 9 backup sources answering",
+  "all 8 backup sources answering",
   "every upcoming game has its real teams",
   "studies ran 1h ago",
   "simulator ran 8h ago",
-  "engine ran 10 min ago",
+  "engine ran 12 min ago",
   "pacer running",
   "tennis slate on time",
   "main board up"
  ],
  "history": [
+  {
+   "at": "2026-12-01T02:44Z",
+   "fixes": [],
+   "problems": [
+    "live bets on the board but not saved on main: Missouri St (the next page build merges them)"
+   ]
+  },
   {
    "at": "2026-12-01T02:41Z",
    "fixes": [],
@@ -530,11 +537,6 @@
    "problems": [
     "studies last ran 9h ago - restarted"
    ]
-  },
-  {
-   "at": "2026-11-29T14:26Z",
-   "fixes": [],
-   "problems": []
   }
  ]
 }
