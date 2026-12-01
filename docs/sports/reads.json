@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-01T22:17Z",
+ "updated": "2026-12-01T23:18Z",
  "games": [
   {
    "id": "ncaab:401917906",
@@ -41,8 +41,8 @@
    "away": "Wash Adventist",
    "home": "NC A&T",
    "h1": null,
-   "why": "started",
-   "done": false,
+   "why": "final",
+   "done": true,
    "board": null,
    "lean": null
   },
@@ -62,94 +62,62 @@
    "lean": null
   },
   {
+   "id": "ncaab:401923307",
+   "league": "ncaab",
+   "emoji": "\ud83c\udfc0",
+   "sport": "College Basketball",
+   "season": "regular season",
+   "start": "2026-12-01T23:00Z",
+   "away": "Maine Augusta",
+   "home": "Maine",
+   "h1": null,
+   "why": "started",
+   "done": false,
+   "board": null,
+   "lean": null
+  },
+  {
    "id": "ncaab:401911819",
    "league": "ncaab",
    "emoji": "\ud83c\udfc0",
-   "h1": {
-    "team": "VMI",
-    "p": 0.541,
-    "tie": 0.043,
-    "name": "1st half"
-   },
    "sport": "College Basketball",
    "season": "regular season",
    "start": "2026-12-01T23:00Z",
    "away": "UNC Greensboro",
    "home": "VMI",
+   "h1": null,
    "why": "on_board",
+   "done": false,
    "board": "play",
    "lean": {
-    "team": "VMI",
-    "opp": "UNC Greensboro",
+    "team": "UNC Greensboro",
+    "opp": "VMI",
     "market": "ml",
     "line": null,
-    "odds": -148,
-    "p": 0.583,
-    "win_p": 0.583,
-    "reasons": [
-     "our efficiency ratings have this one a lot closer than the price - favorites like that lost to their price 8 of 8 seasons"
-    ]
-   }
-  },
-  {
-   "id": "ncaab:401920683",
-   "league": "ncaab",
-   "emoji": "\ud83c\udfc0",
-   "h1": {
-    "team": "St John's",
-    "p": 0.948,
-    "tie": 0.011,
-    "name": "1st half"
-   },
-   "sport": "College Basketball",
-   "season": "regular season",
-   "start": "2026-12-01T23:30Z",
-   "away": "Columbia",
-   "home": "St John's",
-   "why": "coin_flip",
-   "board": null,
-   "lean": {
-    "team": "Columbia",
-    "opp": "St John's",
-    "market": "spread",
-    "line": 26.5,
-    "odds": -107,
-    "p": 0.521,
-    "win_p": 0.017,
-    "reasons": []
-   }
-  },
-  {
-   "id": "ncaab:401921778",
-   "league": "ncaab",
-   "emoji": "\ud83c\udfc0",
-   "h1": {
-    "team": "Villanova",
-    "p": 0.736,
-    "tie": 0.035,
-    "name": "1st half"
-   },
-   "sport": "College Basketball",
-   "season": "regular season",
-   "start": "2026-12-01T23:30Z",
-   "away": "Villanova",
-   "home": "Temple",
-   "why": "coin_flip",
-   "board": null,
-   "lean": {
-    "team": "Temple",
-    "opp": "Villanova",
-    "market": "spread",
-    "line": 9.5,
-    "odds": -107,
-    "p": 0.503,
-    "win_p": 0.181,
+    "odds": 130,
+    "p": 0.41,
+    "win_p": 0.41,
     "reasons": [
      "sharp money moving this way",
-     "Villanova are laying 9.5 on the road outside their league - road favorites in a non-league game covered 45% in Nov-Dec, down 9 seasons of 9",
-     "they're shooting 4 points under their season clip over the last five (46% effective) - a cold-shooting dog lost -15% in Jan-Mar"
-    ]
+     "the dog read is 4 (our efficiency ratings have them the better team on this floor, the study angles add 2 points) - dogs reading 4+ beat their price every season 2018-25"
+    ],
+    "result": null
    }
+  },
+  {
+   "id": "ncaab:401929615",
+   "league": "ncaab",
+   "emoji": "\ud83c\udfc0",
+   "sport": "College Basketball",
+   "season": "regular season",
+   "start": "2026-12-01T23:00Z",
+   "away": "Vassar",
+   "home": "Bryant",
+   "h1": null,
+   "why": "started",
+   "done": false,
+   "board": null,
+   "lean": null
   },
   {
    "id": "ncaab:401920978",
@@ -425,7 +393,7 @@
    "emoji": "\ud83c\udfc0",
    "h1": {
     "team": "76ers",
-    "p": 0.544,
+    "p": 0.538,
     "tie": 0.036,
     "name": "1st half"
    },
@@ -441,9 +409,9 @@
     "opp": "Grizzlies",
     "market": "ml",
     "line": null,
-    "odds": -179,
-    "p": 0.592,
-    "win_p": 0.592,
+    "odds": -173,
+    "p": 0.585,
+    "win_p": 0.585,
     "reasons": [
      "the stronger team"
     ]
@@ -455,7 +423,7 @@
    "emoji": "\ud83c\udfc0",
    "h1": {
     "team": "Purdue",
-    "p": 0.516,
+    "p": 0.534,
     "tie": 0.043,
     "name": "1st half"
    },
@@ -471,12 +439,12 @@
     "opp": "Iowa",
     "market": "ml",
     "line": null,
-    "odds": -130,
-    "p": 0.55,
-    "win_p": 0.55,
+    "odds": -142,
+    "p": 0.573,
+    "win_p": 0.573,
     "reasons": [
-     "opponent's body clock is off",
      "sharp money moving this way",
+     "opponent's body clock is off",
      "our efficiency ratings have this one a lot closer than the price - favorites like that lost to their price 8 of 8 seasons"
     ]
    }
@@ -634,8 +602,8 @@
    "emoji": "\ud83c\udfc0",
    "h1": {
     "team": "Cavaliers",
-    "p": 0.523,
-    "tie": 0.036,
+    "p": 0.498,
+    "tie": 0.037,
     "name": "1st half"
    },
    "sport": "NBA",
@@ -643,16 +611,16 @@
    "start": "2026-12-02T00:00Z",
    "away": "Pacers",
    "home": "Cavaliers",
-   "why": "tight",
+   "why": "coin_flip",
    "board": null,
    "lean": {
     "team": "Cavaliers",
     "opp": "Pacers",
     "market": "ml",
     "line": null,
-    "odds": -141,
-    "p": 0.562,
-    "win_p": 0.562,
+    "odds": -120,
+    "p": 0.524,
+    "win_p": 0.524,
     "reasons": [
      "the stronger team"
     ]
@@ -692,7 +660,7 @@
    "emoji": "\ud83c\udfc0",
    "h1": {
     "team": "Missouri",
-    "p": 0.679,
+    "p": 0.686,
     "tie": 0.038,
     "name": "1st half"
    },
@@ -710,7 +678,7 @@
     "line": 7.5,
     "odds": -111,
     "p": 0.501,
-    "win_p": 0.249,
+    "win_p": 0.241,
     "reasons": []
    }
   },
@@ -767,9 +735,9 @@
     "team": "SE Louisiana",
     "opp": "G Washington",
     "market": "spread",
-    "line": 18.5,
-    "odds": -105,
-    "p": 0.512,
+    "line": 19.5,
+    "odds": -116,
+    "p": 0.513,
     "win_p": 0.044,
     "reasons": []
    }
@@ -881,9 +849,9 @@
     "team": "UAlbany",
     "opp": "Penn State",
     "market": "spread",
-    "line": 17.5,
-    "odds": -103,
-    "p": 0.511,
+    "line": 18.5,
+    "odds": -117,
+    "p": 0.512,
     "win_p": 0.045,
     "reasons": [
      "sharp money moving this way"
@@ -987,8 +955,8 @@
    "emoji": "\ud83c\udfc0",
    "h1": {
     "team": "Heat",
-    "p": 0.536,
-    "tie": 0.036,
+    "p": 0.514,
+    "tie": 0.037,
     "name": "1st half"
    },
    "sport": "NBA",
@@ -996,19 +964,17 @@
    "start": "2026-12-02T00:30Z",
    "away": "Hawks",
    "home": "Heat",
-   "why": "tight",
+   "why": "coin_flip",
    "board": null,
    "lean": {
     "team": "Heat",
     "opp": "Hawks",
     "market": "ml",
     "line": null,
-    "odds": -170,
-    "p": 0.581,
-    "win_p": 0.581,
-    "reasons": [
-     "sharp money moving this way"
-    ]
+    "odds": -147,
+    "p": 0.548,
+    "win_p": 0.548,
+    "reasons": []
    }
   },
   {
@@ -1048,8 +1014,8 @@
    "emoji": "\ud83c\udfd2",
    "h1": {
     "team": "Devils",
-    "p": 0.481,
-    "tie": 0.284,
+    "p": 0.448,
+    "tie": 0.29,
     "name": "1st period"
    },
    "sport": "NHL",
@@ -1057,16 +1023,16 @@
    "start": "2026-12-02T00:30Z",
    "away": "Sharks",
    "home": "Devils",
-   "why": "tight",
+   "why": "no_value",
    "board": null,
    "lean": {
     "team": "Devils",
     "opp": "Sharks",
     "market": "ml",
     "line": null,
-    "odds": -285,
-    "p": 0.751,
-    "win_p": 0.751,
+    "odds": -258,
+    "p": 0.696,
+    "win_p": 0.696,
     "reasons": [
      "the stronger team",
      "sharp money moving this way"
@@ -1418,8 +1384,8 @@
    "emoji": "\ud83c\udfc0",
    "h1": {
     "team": "Rockets",
-    "p": 0.586,
-    "tie": 0.035,
+    "p": 0.579,
+    "tie": 0.036,
     "name": "1st half"
    },
    "sport": "NBA",
@@ -1434,9 +1400,9 @@
     "opp": "Raptors",
     "market": "ml",
     "line": null,
-    "odds": -228,
-    "p": 0.654,
-    "win_p": 0.654,
+    "odds": -217,
+    "p": 0.643,
+    "win_p": 0.643,
     "reasons": [
      "the stronger team",
      "wins inside - the glass / few 3s (beat its price 3 of 3 seasons)"
@@ -1540,7 +1506,7 @@
    "emoji": "\ud83c\udfc0",
    "h1": {
     "team": "Virginia Tech",
-    "p": 0.515,
+    "p": 0.523,
     "tie": 0.043,
     "name": "1st half"
    },
@@ -1549,16 +1515,16 @@
    "start": "2026-12-02T02:00Z",
    "away": "Ole Miss",
    "home": "Virginia Tech",
-   "why": "coin_flip",
+   "why": "tight",
    "board": null,
    "lean": {
     "team": "Virginia Tech",
     "opp": "Ole Miss",
     "market": "ml",
     "line": null,
-    "odds": -125,
-    "p": 0.548,
-    "win_p": 0.548,
+    "odds": -130,
+    "p": 0.56,
+    "win_p": 0.56,
     "reasons": [
      "sharp money moving this way",
      "opponent's body clock is off",
@@ -2016,9 +1982,9 @@
     "team": "Oregon",
     "opp": "UCLA",
     "market": "spread",
-    "line": 10.5,
-    "odds": -104,
-    "p": 0.504,
+    "line": 11.5,
+    "odds": -116,
+    "p": 0.505,
     "win_p": 0.128,
     "reasons": [
      "sharp money moving this way",
@@ -2060,7 +2026,7 @@
    "emoji": "\ud83c\udfc0",
    "h1": {
     "team": "Trail Blazers",
-    "p": 0.51,
+    "p": 0.505,
     "tie": 0.037,
     "name": "1st half"
    },
@@ -2076,9 +2042,9 @@
     "opp": "Timberwolves",
     "market": "ml",
     "line": null,
-    "odds": -142,
-    "p": 0.543,
-    "win_p": 0.543,
+    "odds": -135,
+    "p": 0.535,
+    "win_p": 0.535,
     "reasons": [
      "the stronger team"
     ]
@@ -2090,7 +2056,7 @@
    "emoji": "\ud83c\udfc0",
    "h1": {
     "team": "Army",
-    "p": 0.578,
+    "p": 0.577,
     "tie": 0.042,
     "name": "1st half"
    },
@@ -2099,7 +2065,7 @@
    "start": "2026-12-02T16:00Z",
    "away": "UMBC",
    "home": "Army",
-   "why": "no_value",
+   "why": "tight",
    "board": null,
    "lean": {
     "team": "Army",
@@ -2107,8 +2073,8 @@
     "market": "ml",
     "line": null,
     "odds": -175,
-    "p": 0.631,
-    "win_p": 0.631,
+    "p": 0.629,
+    "win_p": 0.629,
     "reasons": [
      "UMBC have come up 11.0 points a game short of their number on the road this year (6 road games) - that road dog lost 8 of 8 seasons"
     ]
