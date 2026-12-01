@@ -570,6 +570,7 @@ def tags(c, sports):
     t += daily_1127_tags(c, sports)                          # 11/27 daily studies: beat up on the glass last game, neutral floor (two LEADS)
     t += daily_1129_tags(c, sports)                          # 11/29 daily studies: the hockey side that played a day game yesterday (two LEADS)
     t += daily_1130_tags(c, sports)                          # 11/30 daily studies: the favorite's season-low night (the built correction's record) + three LEADS
+    t += daily_1201_tags(c, sports)                          # 12/1 daily studies: the NBA dog's second night (the built -1's record) + two hockey LEADS
     t += daily_1119_tags(c, sports)                          # 11/19 daily studies: the NHL dog off a wire-to-wire win vs
     #                                                          a team that never led, the hoops two-scorer dog (two LEADS)
     return t + sharp
@@ -1182,6 +1183,43 @@ NCAAB_2H_ROAD_FAV_TAG = "college hoops second-half road team laying points (fade
 
 NCAAB_GLASS_NIGHT_TAG = "college hoops neutral-floor spread side beat up on the glass last game (fade) (lead)"   # 11/27 daily S2:
 NCAAB_VS_GLASS_NIGHT_TAG = "college hoops neutral-floor spread side across a team beat up on the glass last game (lead)"   # LEADS, judge at 40 each
+
+
+DAILY_1201_FROM = "2026-12-02"   # 12/1 daily studies (results/studies/daily_1201/ S1 / S2 / S7; sports_sched.py): logs from the 12/2 games
+NBA_SECOND_NIGHT_TAG = "NBA dog on the second night of a back-to-back, the 8 AM price (the -1's judge)"
+#   the BUILT weight's own record (sports.NBA_SECOND_NIGHT_FROM / nba_second_night_pts): at the early price 351 of 1,076
+#   where it expected 378.2 (z -1.8), -12.2% against -6.0% for every dog, 2020-26 (the paid 8 AM look / ESPN's open,
+#   placebo 69 of 2,000); a fair dog at the close. Judge at 60 graded: over +5% = the weight comes off; -15% or worse =
+#   the five checks for the full 2.
+NHL_ALT_HANGOVER_TAG = "NHL dog in its first game after a road game in Denver / Salt Lake City (fade) (lead)"   # S2: 36 of 121
+#   where the close expected 47.4 (z -2.2), -31.2% (train -34.0% / held -29.7%, 8 of 9 seasons down, the open -19.9% on
+#   53, a price-matched placebo 14 of 2,000); the NBA twin is nothing. A LEAD, judge at 30 graded (under 32% won = the
+#   five checks for a -1 on the hockey dog score).
+NHL_BEFORE_BREAK_TAG = "NHL dog in its last game before 3+ days off (fade) (lead)"   # S7: 168 of 493 against 194.9 (z -2.5),
+#   -17.8% (train -14.7% / held -20.8%, the open -20.1% on 169, placebo 28 of 2,000); most of it is the dog that is also
+#   on a back-to-back that night (41 of 153 against 59.5), the NBA twin is not clear. A LEAD, judge at 40 graded - it
+#   logs only when the team's next game is on file.
+
+
+def daily_1201_tags(c, sports):
+    """12/1 daily studies: the built second-night weight's own record + two hockey LEADS (the altitude hangover, the
+    last game before time off) - sports.mark_sched's stamps; the leads are never read by the board."""
+    try:
+        if sports.pt_day(c) < DAILY_1201_FROM:
+            return []
+        t = []
+        lg, mk, o = c.get("league"), c.get("market", "ml"), c.get("odds") or 0
+        if mk != "ml" or not 100 <= o <= 350:
+            return []
+        if lg == "nba" and c.get("second_night") is True:
+            t.append(NBA_SECOND_NIGHT_TAG)
+        if lg == "nhl" and c.get("alt_hangover") is True:
+            t.append(NHL_ALT_HANGOVER_TAG)
+        if lg == "nhl" and c.get("before_break") is True:
+            t.append(NHL_BEFORE_BREAK_TAG)
+        return t
+    except Exception:                                        # noqa: BLE001 - a lead never breaks the board
+        return []
 
 
 DAILY_1130_FROM = "2026-12-01"   # 11/30 daily studies (results/studies/daily_1130/ S4 / S5 / S6 / S8): logs from the 12/1 games

@@ -33314,6 +33314,141 @@ def test_board_1201_a_card_never_sells_us_with_the_teams_that_beat_us():
     finally:
         cs.LOSS_LINES = old
 
+def test_daily_1201_the_nba_dog_on_its_second_night_reads_one_less_from_the_12_2_games():
+    """12/1 daily studies S1 (the 11/30 Nuggets +105: three starters sat an hour before the tip, closed +154): at the
+    MORNING price the NBA dog on its second night won 351 of 1,076 where that price expected 378.2 (-12.2% against
+    -6.0%, the paid 8 AM look and ESPN's open alike, placebo 69 of 2,000) - a fair dog at the close; a top-3 minutes
+    man sits 29.9% of second nights against 18.5%. From the 12/2 games that dog reads 1 less on its dog score - a
+    weight inside the cap, never a gate; a favorite, a spread, another league and a rested / unread team read nothing."""
+    import sports_leads as sl
+    import sports_sched as ss
+    assert sports.NBA_SECOND_NIGHT_FROM == "2026-12-02" and sports.NBA_SECOND_NIGHT_PTS == 1 <= sports.STUDY_CAP
+    assert sl.DAILY_1201_FROM == "2026-12-02"
+
+    def nba(gid, start, home, away, status="final"):
+        return {"id": gid, "league": "nba", "start": start, "status": status, "stype": "2", "home": home, "away": away,
+                "home_name": home, "away_name": away, "neutral": "0", "elev": "200", "home_score": "110", "away_score": "100"}
+    rows = [nba("nba:a", "2026-12-02T00:00Z", "X", "T"),                       # T played the night before (25 hours)
+            nba("nba:b", "2026-11-30T00:00Z", "R", "X2"),                      # R: three nights off
+            nba("nba:t", "2026-12-03T01:00Z", "R", "T", status="pre"),
+            nba("nba:old", "2026-11-30T03:00Z", "X", "E"),                     # E: the 12/1 Pacific day - before the rule
+            nba("nba:e", "2026-12-01T03:30Z", "Q", "E", status="pre")]
+    games = {g["id"]: g for g in rows}
+    ss._IDX.clear()
+    assert ss.second_night(games, "nba", "T", "2026-12-03T01:00Z") is True
+    assert ss.second_night(games, "nba", "R", "2026-12-03T01:00Z") is False
+    assert ss.second_night(games, "nba", "nobody", "2026-12-03T01:00Z") is None       # no game on file = unread
+    assert ss.second_night(games, "nba", "T", "2026-12-02T00:00Z") is None            # no look-ahead: before that game, none
+
+    def side(gid, s, odds, **kw):
+        g = games[gid]
+        return {"league": "nba", "market": "ml", "side": s, "home": s == "home", "team": g[s], "game_id": gid,
+                "opp": g["away" if s == "home" else "home"], "start": g["start"], "odds": odds, "dog_ctx": {}, **kw}
+    dog, fav = side("nba:t", "away", 140), side("nba:t", "home", -160)
+    early = side("nba:e", "away", 140)
+    spread = {**side("nba:t", "away", -110), "market": "spread", "line": 3.5}
+    plain = dict(dog)
+    sports.mark_sched(games, [dog, fav, early, spread])
+    assert dog["second_night"] is True and fav["second_night"] is False
+    assert "second_night" not in early and "second_night" not in spread
+    assert sports.nba_second_night_pts(dog) == -1 and sports.dog_spots(dog) == sports.dog_spots(plain) - 1
+    assert sports.nba_second_night_pts(fav) == 0 and sports.nba_second_night_pts(plain) == 0
+    assert sports.nba_second_night_pts({**dog, "odds": -120}) == 0                    # never a favorite read
+    assert sports.nba_second_night_pts({**dog, "league": "nhl"}) == 0
+    assert sports.nba_second_night_pts({**dog, "market": "spread"}) == 0
+    assert sports.nba_second_night_pts({**dog, "start": "2026-12-02T03:00Z"}) == 0    # the 12/1 Pacific games
+    assert sports.nba_second_night_pts({**fav, "odds": 120}) == 0                     # a rested dog reads nothing
+    assert sl.daily_1201_tags(dog, sports) == [sl.NBA_SECOND_NIGHT_TAG] and sl.NBA_SECOND_NIGHT_TAG in sl.tags(dog, sports)
+    assert sl.daily_1201_tags(fav, sports) == [] and sl.daily_1201_tags({**dog, "odds": 400}, sports) == []
+    assert sl.daily_1201_tags({**dog, "start": "2026-12-02T03:00Z"}, sports) == []
+    keep = sports.NBA_SECOND_NIGHT_FROM
+    try:
+        sports.NBA_SECOND_NIGHT_FROM = None                                           # the switch: the weight is off
+        assert sports.nba_second_night_pts(dog) == 0 and sports.dog_spots(dog) == sports.dog_spots(plain)
+        off = side("nba:t", "away", 140)
+        sports.mark_sched(games, [off])
+        assert "second_night" not in off
+    finally:
+        sports.NBA_SECOND_NIGHT_FROM = keep
+        ss._IDX.clear()
+
+
+def test_daily_1201_the_altitude_hangover_and_the_last_game_before_time_off_are_hockey_leads_and_move_nothing():
+    """12/1 daily studies S2 / S7: the hockey dog in its first game after a road game in Denver / Salt Lake City (36
+    of 121 against 47.4 expected) and the hockey dog in its last game before 3+ days off (168 of 493 against 194.9)
+    are tracker LEADS from the 12/2 games - stamps and tags only, nothing on the board reads them; the time-off read
+    is unread unless the team's next game is on file."""
+    import inspect
+    import sports_leads as sl
+    import sports_sched as ss
+    assert sports.SCHED_LEADS_FROM == "2026-12-02" and ss.HANG_HOURS == 80 and ss.BREAK_HOURS == 96
+
+    def nhl(gid, start, home, away, elev=100, status="final", stype="2"):
+        return {"id": gid, "league": "nhl", "start": start, "status": status, "stype": stype, "home": home, "away": away,
+                "home_name": home, "away_name": away, "neutral": "0", "elev": str(elev), "home_score": "3", "away_score": "2"}
+    rows = [nhl("nhl:den", "2026-12-01T02:00Z", "Avalanche", "A", elev=1609),          # A played in Denver...
+            nhl("nhl:t1", "2026-12-03T00:00Z", "B", "A", status="pre"),                # ...and is in B's building 46 hours on
+            nhl("nhl:a2", "2026-12-07T00:30Z", "A", "C", status="pre"),                # A's next game: 4 days later
+            nhl("nhl:b0", "2026-11-29T00:00Z", "B", "C"),
+            nhl("nhl:b2", "2026-12-04T00:00Z", "B", "C", status="pre"),                # B plays again the next night
+            nhl("nhl:t2", "2026-12-03T02:00Z", "Avalanche", "D", elev=1609, status="pre"),   # D is AT altitude tonight
+            nhl("nhl:d0", "2026-11-25T00:00Z", "Avalanche", "E", elev=1609),           # E left Denver a week ago
+            nhl("nhl:t3", "2026-12-03T00:00Z", "F", "E", status="pre")]
+    games = {g["id"]: g for g in rows}
+    ss._IDX.clear()
+    g1 = games["nhl:t1"]
+    assert ss.altitude_hangover(games, "nhl", g1, "away") is True and ss.altitude_hangover(games, "nhl", g1, "home") is False
+    assert ss.altitude_hangover(games, "nhl", games["nhl:t3"], "away") is False        # a week on: old news
+    assert ss.altitude_hangover(games, "nhl", games["nhl:t3"], "home") is None         # no earlier game on file: unread
+    assert ss.altitude_hangover(games, "nhl", games["nhl:t2"], "home") is False        # the mountain team itself
+    assert ss.altitude_hangover(games, "nhl", games["nhl:t2"], "away") is False        # still up there tonight
+    assert ss.altitude_hangover(games, "nba", g1, "away") is None                      # the NBA twin is nothing: unread
+    assert ss.before_break(games, "nhl", "A", g1["start"]) is True
+    assert ss.before_break(games, "nhl", "B", g1["start"]) is False
+    assert ss.before_break(games, "nhl", "F", games["nhl:t3"]["start"]) is None        # no next game on file: never a guess
+    games["nhl:a2"]["stype"] = "3"
+    assert ss.before_break(games, "nhl", "A", g1["start"]) is None                     # the next game is a playoff game
+    games["nhl:a2"]["stype"] = "2"
+
+    def side(gid, s, odds, **kw):
+        g = games[gid]
+        return {"league": "nhl", "market": "ml", "side": s, "home": s == "home", "team": g[s], "game_id": gid,
+                "opp": g["away" if s == "home" else "home"], "start": g["start"], "odds": odds, "dog_ctx": {}, **kw}
+    dog, fav = side("nhl:t1", "away", 130), side("nhl:t1", "home", -150)
+    before = sports.dog_spots(dict(dog))
+    sports.mark_sched(games, [dog, fav])
+    assert dog.get("alt_hangover") is True and dog.get("before_break") is True
+    assert "alt_hangover" not in fav and "before_break" not in fav
+    assert sports.dog_spots(dog) == before                                             # stamps, never a weight
+    assert sl.daily_1201_tags(dog, sports) == [sl.NHL_ALT_HANGOVER_TAG, sl.NHL_BEFORE_BREAK_TAG]
+    assert sl.NHL_ALT_HANGOVER_TAG in sl.tags(dog, sports) and sl.daily_1201_tags({**dog, "odds": -120}, sports) == []
+    for tag in (sl.NHL_ALT_HANGOVER_TAG, sl.NHL_BEFORE_BREAK_TAG):
+        assert tag.endswith("(lead)")
+    src = inspect.getsource(sports)
+    assert src.count('"alt_hangover"') == 1 and src.count('"before_break"') == 1       # written once, read by nobody
+    old = side("nhl:t1", "away", 130, start="2026-12-02T03:00Z")
+    sports.mark_sched(games, [old])
+    assert "alt_hangover" not in old and "before_break" not in old                     # the 12/1 Pacific games: before it
+    ss._IDX.clear()
+
+
+def test_daily_1201_board_check_the_thin_air_is_said_once_on_a_card():
+    """12/1 board check: the Colorado -8.5 card said the thin air under the pick ("UTEP gotta breathe 5,300 feet up")
+    and again in a body line ("Altitude game. UTEP ain't used to breathing up there.") - nothing is said twice: the
+    body line goes when the line under the pick already says it, and stays when it doesn't."""
+    import sports_breakdown_v24 as v
+    why = "\U0001f9e0 We on Colorado: UTEP gotta breathe 5,300 feet up, that's a shit spot for UTEP."
+    body = ["\U0001f44c 26% from deep is all D1 teams hit on UTEP (40 for 154).",
+            "\U0001f3d4\ufe0f Altitude game. UTEP ain't used to breathing up there.",
+            "\u23f1\ufe0f Colorado put up 203 points in the second half over their last 5 and gave up 173."]
+    out = v.no_repeats(list(body), why, set(), (), "Colorado")
+    assert out == [body[0], body[2]]
+    for x in ("\U0001f3d4\ufe0f Thin air - 5,300 feet up. UTEP gonna be sucking wind by the second half.",
+              "\U0001f3d4\ufe0f Mile-high problems for UTEP. Legs get heavy fast at that elevation."):
+        assert v.no_repeats([x], why, set(), (), "Colorado") == []
+    assert v.no_repeats(list(body), "\U0001fa91 Give me Colorado: UTEP's top scorer sat out their last game.", set(), (), "Colorado") == body
+
+
 if __name__ == "__main__":
     os.environ.pop("ODDS_API_KEY", None)                 # (11/2: tests never spend the owner's Odds API credits)
     import sports_http as _sh
