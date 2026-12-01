@@ -1,62 +1,3 @@
-nhl|streak: following hit 56.8% vs 55.4% the price said over 5238 (edge +1.5% older, +1.2% newer, z 2.01) -> watch only
-nhl|rate: following hit 61.7% vs 60.8% the price said over 5584 (edge +0.2% older, +1.6% newer, z 1.38) -> watch only
-proven: ncaab|rate|fav_cover, ncaaf|rate|total
-ACTIVE nhl saturday: favorites win 84-32 (prices said 68) (11 straight) -> coin flip
-ACTIVE nhl back-to-back: favorites win 63-29 (prices said 54.4) (11 straight) -> coin flip
-ACTIVE nba thursday: favorites win 14-1 (prices said 10) (10 straight) -> coin flip
-ACTIVE nfl sunday night: home team wins 10-1 (prices said 6.3) (6 straight) -> coin flip · next: Raiders @ Browns
-ACTIVE mlb monday: over 146-116 (6 straight) -> coin flip
-ACTIVE nhl tuesday: over 47-35 (7 straight) -> coin flip · next: Flames @ Red Wings, Panthers @ Islanders, Canucks @ Capitals
-ACTIVE nhl friday: underdogs win 21-15 (prices said 15.1) (5 straight) -> coin flip
-ACTIVE nhl home favorite: favorites win 164-106 (prices said 159.6) (7 straight) -> coin flip · next: Canucks @ Bruins, Blue Jackets @ Penguins, Flyers @ Maple Leafs
-totals study: {'nfl': (0.5297, False), 'ncaaf': (0.4984, False), 'nba': (0.5173, False), 'ncaab': (0.5223, False), 'mlb': (0.4862, False), 'nhl': (0.4798, False)}
-public splits: 59 upcoming games
-   ncaab web injuries: only 5 rows - not used
-   ncaab injury page: 11 stale rows dropped (a note dated before a game the player played since)
-   ncaab injury page: 365 schools (120 players), 365 matched, 0 unmatched
-   ncaaf web injuries: only 5 rows - not used
-   ncaaf injury page: 221 stale rows dropped (a note dated before a game the player played since)
-   ncaaf injury page: 138 schools (588 players), 138 matched, 0 unmatched
-   ncaaf web injuries: only 5 rows - not used
-   ncaaf injury page: 221 stale rows dropped (a note dated before a game the player played since)
-   ncaaf injury page: 138 schools (588 players), 138 matched, 0 unmatched
-   ncaab web injuries: only 5 rows - not used
-   ncaab injury page: 11 stale rows dropped (a note dated before a game the player played since)
-   ncaab injury page: 365 schools (120 players), 365 matched, 0 unmatched
-   no units on Canucks: missing Filip Chytil, Elias Pettersson, Brendan Gallagher
-tennis sync: 74170 matches stored, 18 calls, 0 failed
-tennis study ATP: 26336 rated matches, acc 0.6455 (surface ratings alone 0.644), loss 0.6283 vs 0.6294, own weights [-0.004, 0.826, 0.073, 0.159, 0.421, 0.05, 0.05]
-tennis study ATP life factors vs current loss 0.6283: experience 0.6277 (+0.64 mnats, z 0.74), age 0.6269 (+1.38 mnats, z 0.97), young_vs_aging 0.6281 (+0.24 mnats, z 0.58), last_match 0.6256 (+2.73 mnats, z 1.93), streaks 0.6287 (-0.42 mnats, z -0.41), first_set 0.6276 (+0.74 mnats, z 1.12), injury 0.6293 (-0.94 mnats, z -1.45), travel 0.6283 (+0.02 mnats, z 0.43) -> none kept (weights 0) · 2000/2000 graded matches have both ages
-tennis study WTA: 30937 rated matches, acc 0.6435 (surface ratings alone 0.6455), loss 0.6226 vs 0.6229, own weights [0.005, 0.904, -0.0, -0.074, 0.296, 0.024, -0.197]
-tennis study WTA life factors vs current loss 0.6226: experience 0.6197 (+2.98 mnats, z 1.76), age 0.6218 (+0.85 mnats, z 1.09), young_vs_aging 0.6223 (+0.33 mnats, z 2.04), last_match 0.6231 (-0.46 mnats, z -0.44), streaks 0.6226 (+0.07 mnats, z 0.14), first_set 0.6225 (+0.15 mnats, z 0.31), injury 0.622 (+0.60 mnats, z 1.02), travel 0.6228 (-0.11 mnats, z -0.63) -> KEPT young_vs_aging · 2000/2000 graded matches have both ages
-tennis first-set lines: 0 first-set winner markets seen (0 matches with any set market)
-tennis odds: no new prices this run - the last prices stay (odds api: not due (pulled since the 07:00 PT slot); bovada empty)
-1H line log: 18 rows (18 with a 1st-half line) from 79 AN games
-source check (1.3s): plain requests answered by 203 of 207 sources - quiet: bovada, espn_depth_ncaaf, rotowire_ncaab, rotowire_ncaaf
-sync: 134050 games stored, 52 calls, 0 failed, 10s
-odds history: 0 games got odds, 55 calls, 0 failed, 5s
-player stats: 7 box scores added, 7 to fetch, 0 failed, 1s
-weather: 25 games got weather, 0 new stadiums located, 3s
-4th-down rates: 32 NFL teams
-news: 0 new drama tags
-goalies: 2 games on the page, 1 matched, 2 confirmed
-qb depth charts: {'nfl': 23} read, 0s
-nfl starters (snap counts): 0 teams read
-nba rosters: 30 teams as of 2026-11-29, 0 failed, 0 moves
-settled 2026-11-29 play: won +82.64
-beat the close: unit plays 54 of 154 better than the close, avg +0.4 pts
-tuned in 134s: mlb trust 4% acc 58.6%, nba trust 2% acc 70.8%, ncaab trust 4% acc 70.0%, ncaaf trust 11% acc 66.9%, nfl trust 28% acc 67.0%, nhl trust 1% acc 55.6%
-cover study: nba big favorites covered 50% of 3716 (adjust +0.01); ncaab big favorites covered 49% of 13166 (adjust -0.03); ncaaf big favorites covered 50% of 3849 (adjust +0.05); nfl big favorites covered 48% of 535 (adjust +0.01)
-comeback study: nfl 2375 games s=1.3 w=1.50 m=+0.0 loss 0.478->0.469; ncaaf 6779 games s=1.2 w=1.25 m=+0.0 loss 0.376->0.374; nba 10513 games s=1.7 w=1.75 m=+0.0 loss 0.508->0.472; mlb 19858 games s=0.9 w=0.75 m=+0.0 loss 0.455->0.455; nhl 10474 games s=1.2 w=1.50 m=+0.0 loss 0.510->0.507; ncaab 31080 games s=1.3 w=1.50 m=-0.1 loss 0.430->0.413
-halves study: nfl 2384 games: 1st half gets 52% of the edge (sd 10.24), 2nd 40%; 1st half leader wins 78%, tied 7%; ncaaf 6780 games: 1st half gets 60% of the edge (sd 11.8), 2nd 43%; 1st half leader wins 81%, tied 7%; nba 10513 games: 1st half gets 60% of the edge (sd 10.87), 2nd 43%; 1st half leader wins 74%, tied 3%; ncaab 31080 games: 1st half gets 62% of the edge (sd 9.14), 2nd 52%; 1st half leader wins 77%, tied 4%; mlb 20092 games: first 5 innings gets 67% of the edge (sd 3.34), 2nd 23%; first 5 innings leader wins 83%, tied 15%; nhl 10475 games: 1st period gets 28% of the edge (sd 1.3), 2nd 77%; 1st period leader wins 74%, tied 34%
-lines study: nhl 20950 team-games, loss 0.607->0.584; mlb 40186 team-games, loss 0.654->0.636
-spread/moneyline study: {'nfl': (0.519, False), 'ncaaf': (0.4867, False), 'nba': (0.5379, False), 'ncaab': (0.4901, False)}
-hockey study: ['b2b', 'rest', 'travel'] 0.66711 vs line 0.66742
-all: following hit 69.0% vs 68.1% the price said over 242836 (edge +0.8% older, +0.9% newer, z 9.9) -> watch only
-streak: following hit 64.2% vs 63.6% the price said over 72808 (edge +0.6% older, +0.7% newer, z 3.82) -> watch only
-rate: following hit 71.1% vs 70.1% the price said over 170028 (edge +0.9% older, +1.0% newer, z 9.41) -> watch only
-streak|total: following hit 50.2% vs 50.0% the price said over 12655 (edge +0.4% older, +0.1% newer, z 0.49) -> watch only
-streak|fav_ml: following hit 72.7% vs 71.7% the price said over 38237 (edge +0.9% older, +1.0% newer, z 4.4) -> watch only
 streak|fav_cover: following hit 49.7% vs 50.0% the price said over 8029 (edge -1.3% older, +0.7% newer, z -0.55) -> watch only
 streak|home: following hit 62.2% vs 61.5% the price said over 13887 (edge +0.9% older, +0.4% newer, z 1.82) -> watch only
 rate|total: following hit 50.9% vs 50.0% the price said over 4008 (edge +1.2% older, +0.5% newer, z 1.11) -> watch only
@@ -2996,5 +2937,64 @@ tennis first-set lines: 0 first-set winner markets seen (0 matches with any set 
 tennis odds: no new prices this run - the last prices stay (odds api: not due (pulled since the 07:00 PT slot); bovada empty)
 1H line log: 59 rows (59 with a 1st-half line) from 139 AN games
 source check (3.5s): plain requests answered by 204 of 207 sources - quiet: espn_depth_ncaaf, rotowire_ncaab, rotowire_ncaaf
+CARD CHECK (render) 2026-12-01: Colorado -106: said twice on the card: 🏔️ Altitude game. UTEP ain't used to breathing up there.
+CARD AUDIT: SHORT on the UNC Greensboro card (2026-12-01): a short card: 5 fact lines on a unit play, the floor is 6 - the engine holds no more facts for this side (a new season, a team we don't fully see, or a side with little going for it but the price) - ""
+🔀 RE-LISTED by ESPN, THE PRICES STAYED IN THEIR SLOTS - one listing has them on the wrong teams, check the second source: UCLA @ Indiana (ncaaf:401869534) - was Indiana -625 @ UCLA 455, now UCLA -625 @ Indiana 455 | ESPN's odds block says: IU -14, home IU, away UCLA
+sync: 134121 games stored, 52 calls, 0 failed, 11s
+odds history: 2 games got odds, 55 calls, 0 failed, 6s
+player stats: 0 box scores added, 0 to fetch, 0 failed, 1s
+weather: 23 games got weather, 0 new stadiums located, 3s
+4th-down rates: 32 NFL teams
+news: 0 new drama tags
+goalies: 9 games on the page, 9 matched, 13 confirmed
+qb depth charts: {'nfl': 1} read, 0s
+nfl starters (snap counts): 0 teams read
+nba rosters: 30 teams as of 2026-12-01, 0 failed, 0 moves
+beat the close: unit plays 55 of 158 better than the close, avg +0.4 pts
+public splits: 66 upcoming games
+   ncaab web injuries: only 5 rows - not used
+   ncaab injury page: 12 stale rows dropped (a note dated before a game the player played since)
+   ncaab injury page: 365 schools (126 players), 365 matched, 0 unmatched
+   ncaaf web injuries: only 5 rows - not used
+   ncaaf injury page: 221 stale rows dropped (a note dated before a game the player played since)
+   ncaaf injury page: 138 schools (588 players), 138 matched, 0 unmatched
+early value play: Over 147.5 (-110) (ncaab, alt_over, Austin Peay @ Wyoming)
+   ncaaf web injuries: only 5 rows - not used
+   ncaaf injury page: 221 stale rows dropped (a note dated before a game the player played since)
+   ncaaf injury page: 138 schools (588 players), 138 matched, 0 unmatched
+   ncaab web injuries: only 5 rows - not used
+   ncaab injury page: 12 stale rows dropped (a note dated before a game the player played since)
+   ncaab injury page: 365 schools (126 players), 365 matched, 0 unmatched
+   no units on Missouri: missing J. Carey, A. Chronister, A. Boateng
+   no units on Clemson: missing H. Reynolds, Z. Foster, C. Welling
+   no units on South Carolina: missing G. Polk, M. Alessanco
+   no units on Michigan: missing L. Cosby, B. McCoy Jr., R. Gayle Jr.
+   no units on North Carolina: missing N. Avdalas, M. Smith
+   no units on Kansas: missing M. Council Jr., G. Mordini
+   no units on Iowa State: missing C. Wiggins, K. Toure
+   no units on Louisville: missing D. Montgomery, G. Dynes
+   no units on Texas: missing J. Clark, M. Lewis
+   no units on Northwestern: missing R. Soulis, L. McEldon
+   no units on Wisconsin: missing J. Ball, L. Fenderson, J. Manchester
+   no units on Red Wings: missing Mason Appleton, William Wallinder
+   no units on Islanders: missing Anthony Duclair, Kyle Palmieri, Ryan Pulock
+   no units on Capitals: missing Jakob Chychrun, Jordan Kyrou
+   no units on Canucks: missing Filip Chytil, Elias Pettersson, Brendan Gallagher, Elias N. Pettersson
+   no units on Bruins: missing Elias Lindholm, David Pastrnak
+   no units on Avalanche: missing Martin Necas, Nathan MacKinnon
+   no units on Oilers: missing Colton Dach, Filip Hallander, Zach Hyman
+   no units on Sabres: missing Zach Benson, Noah Ostlund, Tyson Kozak
+   no units on Kraken: missing Bobby McMann, Berkly Catton
+   no units on Ducks: missing Leo Carlsson, Roger McQueen
+   no units on Wild: missing Quinn Hughes, Danila Yurov, Olli Maatta
+tennis sync: 74174 matches stored, 18 calls, 0 failed
+tennis study ATP: 26336 rated matches, acc 0.6455 (surface ratings alone 0.644), loss 0.6283 vs 0.6294, own weights [-0.004, 0.826, 0.073, 0.159, 0.421, 0.05, 0.05]
+tennis study ATP life factors vs current loss 0.6283: experience 0.6277 (+0.64 mnats, z 0.74), age 0.6269 (+1.38 mnats, z 0.97), young_vs_aging 0.6281 (+0.24 mnats, z 0.58), last_match 0.6256 (+2.73 mnats, z 1.93), streaks 0.6287 (-0.42 mnats, z -0.41), first_set 0.6276 (+0.74 mnats, z 1.12), injury 0.6293 (-0.94 mnats, z -1.45), travel 0.6283 (+0.02 mnats, z 0.43) -> none kept (weights 0) · 2000/2000 graded matches have both ages
+tennis study WTA: 30949 rated matches, acc 0.642 (surface ratings alone 0.6445), loss 0.6228 vs 0.6232, own weights [0.006, 0.905, 0.0, -0.075, 0.296, 0.025, -0.197]
+tennis study WTA life factors vs current loss 0.6228: experience 0.6199 (+2.88 mnats, z 1.69), age 0.622 (+0.78 mnats, z 1.0), young_vs_aging 0.6225 (+0.33 mnats, z 2.04), last_match 0.6231 (-0.28 mnats, z -0.27), streaks 0.6227 (+0.10 mnats, z 0.21), first_set 0.6227 (+0.13 mnats, z 0.28), injury 0.6222 (+0.58 mnats, z 1.0), travel 0.6229 (-0.11 mnats, z -0.63) -> KEPT young_vs_aging · 2000/2000 graded matches have both ages
+tennis first-set lines: 0 first-set winner markets seen (0 matches with any set market)
+tennis odds: no new prices this run - the last prices stay (odds api: not due (pulled since the 07:00 PT slot); bovada empty)
+1H line log: 59 rows (58 with a 1st-half line) from 139 AN games
+source check (4.2s): plain requests answered by 204 of 207 sources - quiet: espn_depth_ncaaf, rotowire_ncaab, rotowire_ncaaf
 CARD CHECK (render) 2026-12-01: Colorado -106: said twice on the card: 🏔️ Altitude game. UTEP ain't used to breathing up there.
 CARD AUDIT: SHORT on the UNC Greensboro card (2026-12-01): a short card: 5 fact lines on a unit play, the floor is 6 - the engine holds no more facts for this side (a new season, a team we don't fully see, or a side with little going for it but the price) - ""
