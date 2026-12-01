@@ -1,12 +1,12 @@
 {
- "at": "2026-12-01T14:19Z",
+ "at": "2026-12-01T14:29Z",
  "fixes": [],
  "problems": [
-  "live tennis scores: tennis Boulard vs Jacquemot: no points for 858s",
+  "live tennis scores: tennis Boulard vs Jacquemot: no points for 525s",
   "live tennis points: none of 1 live matches has points + server on the 1-second route"
  ],
  "ok": [
-  "live watcher fresh (122s)",
+  "live watcher fresh (79s)",
   "every finished pick graded",
   "scores route up (200)",
   "question box answers",
@@ -21,11 +21,19 @@
   "every upcoming game has its real teams",
   "studies ran 6h ago",
   "simulator ran 6h ago",
-  "engine ran 43 min ago",
+  "engine ran 54 min ago",
   "pacer running",
   "tennis slate on time"
  ],
  "history": [
+  {
+   "at": "2026-12-01T14:29Z",
+   "fixes": [],
+   "problems": [
+    "live tennis scores: tennis Boulard vs Jacquemot: no points for 525s",
+    "live tennis points: none of 1 live matches has points + server on the 1-second route"
+   ]
+  },
   {
    "at": "2026-12-01T14:19Z",
    "fixes": [],
@@ -531,13 +539,6 @@
   {
    "at": "2026-11-30T02:59Z",
    "fixes": [],
-   "problems": []
-  },
-  {
-   "at": "2026-11-30T02:26Z",
-   "fixes": [
-    "live board 6 min stale with games on - sports-live.yml already running"
-   ],
    "problems": []
   }
  ]
