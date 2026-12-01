@@ -19,7 +19,7 @@ Every candidate strategy runs its own separate pretend $500 so they can be compa
 | stocks | trend | $439.56 | -12.1% | 150 |
 | crypto | momentum | $418.69 | -16.3% | 16 |
 | crypto | breakout10 | $385.19 | -23.0% | 4 |
-| crypto | hold_btc | $370.70 | -25.9% | 1 |
-| crypto | social_heat | $308.91 | -38.2% | 71 |
-| crypto | mover | $84.11 | -83.2% | 168 |
+| crypto | hold_btc | $369.69 | -26.1% | 1 |
+| crypto | social_heat | $309.47 | -38.1% | 71 |
+| crypto | mover | $84.40 | -83.1% | 168 |
 | crypto | early_mover (official) | $0.00 | -100.0% | 6 |
