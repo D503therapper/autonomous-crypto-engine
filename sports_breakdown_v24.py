@@ -855,6 +855,16 @@ def _stale(games, lg, team, name, before):
         return False
 
 
+def _loss_lines():
+    """❌ 12/1: may a card name the teams we LOST to (the ⚖️ schedule line)? Only while sports_card_sell.LOSS_LINES is on
+    (off since 11/24 - no moral victories)."""
+    try:
+        import sports_card_sell as _cs
+        return bool(_cs.LOSS_LINES)
+    except Exception:                                        # noqa: BLE001
+        return False
+
+
 def losing_rec(rec):
     """'10-19' / '3-7-1' -> True when the losses outnumber the wins (unreadable = False)."""
     try:
@@ -1012,7 +1022,9 @@ def breakdown(leg, games, elo, injuries, used=None):
             elif gap < -15 and _w(_rt) > _w(_ru):
                 pass                                     # (10/22, the owner: the old 'their record's better, we get the
                 #                                          price' line said nothing - a record against us is no reason)
-            elif close_records(_ru, _rt) and gap > 15:        # same-ish records, but the ratings (who they PLAYED)
+            elif close_records(_ru, _rt) and gap > 15 and _loss_lines():   # same-ish records, but the ratings
+                #   (who they PLAYED) - 12/1: off with LOSS_LINES (the 11/24 no-moral-victories rule: who we LOST to is
+                #   never a card line - the UNC Greensboro ⭐ card named its four L's)
                 tough = [x for x in r_ours if _line(x, tid).startswith("L")]   # say we're better - name who beat us
                 # (10/15 truth audit: "Don't let 84-78 fool you - White Sox took those L's from Tigers, Royals and
                 # Rockies" named 3 of 78 losses; "Western KY's L's came against Georgia, Indiana and New Mexico St"
