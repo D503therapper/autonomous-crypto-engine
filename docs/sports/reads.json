@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-01T03:09Z",
+ "updated": "2026-12-01T03:20Z",
  "games": [
   {
    "id": "ncaab:401925100",
@@ -200,8 +200,8 @@
    "away": "Blackhawks",
    "home": "Jets",
    "h1": null,
-   "why": "started",
-   "done": false,
+   "why": "final",
+   "done": true,
    "board": null,
    "lean": null
   },
@@ -231,7 +231,7 @@
    "home": "Maple Leafs",
    "h1": null,
    "why": "on_board",
-   "done": false,
+   "done": true,
    "board": "dog",
    "lean": {
     "team": "Flyers",
@@ -244,7 +244,7 @@
     "reasons": [
      "the hockey dog score backs it: +6.5 (our read +0.5 points on the no-vig number, the favorite's coming off an overtime loss, the books overpay for the other goalie's hot run - every hockey dog angle weighed)"
     ],
-    "result": null
+    "result": "lost"
    }
   },
   {
@@ -377,8 +377,8 @@
    "away": "Spurs",
    "home": "Bucks",
    "h1": null,
-   "why": "started",
-   "done": false,
+   "why": "final",
+   "done": true,
    "board": null,
    "lean": null
   },
@@ -407,8 +407,8 @@
    "away": "Washington St",
    "home": "Murray St",
    "h1": null,
-   "why": "started",
-   "done": false,
+   "why": "final",
+   "done": true,
    "board": null,
    "lean": null
   },
@@ -451,6 +451,21 @@
    "start": "2026-12-01T02:30Z",
    "away": "Canadiens",
    "home": "Mammoth",
+   "h1": null,
+   "why": "started",
+   "done": false,
+   "board": null,
+   "lean": null
+  },
+  {
+   "id": "nba:401910067",
+   "league": "nba",
+   "emoji": "\ud83c\udfc0",
+   "sport": "NBA",
+   "season": "regular season",
+   "start": "2026-12-01T03:00Z",
+   "away": "Pelicans",
+   "home": "Kings",
    "h1": null,
    "why": "started",
    "done": false,
