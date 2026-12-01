@@ -1,9 +1,11 @@
 {
- "at": "2026-12-01T02:54Z",
+ "at": "2026-12-01T03:04Z",
  "fixes": [],
- "problems": [],
+ "problems": [
+  "sources down (the backups took over): betrivers:ncaab:1028934613 HTTP 404"
+ ],
  "ok": [
-  "live watcher fresh (8s)",
+  "live watcher fresh (182s)",
   "every finished pick graded",
   "scores route up (200)",
   "question box answers",
@@ -14,17 +16,23 @@
   "no failed workflows",
   "alerts: engine key works",
   "tennis live prices: 0 live lines, 0 fresh",
-  "all 13 backup sources answering",
   "every live bet today saved",
   "every upcoming game has its real teams",
   "studies ran 1h ago",
   "simulator ran 9h ago",
-  "engine ran 22 min ago",
+  "engine ran 32 min ago",
   "pacer running",
   "tennis slate on time",
   "main board up"
  ],
  "history": [
+  {
+   "at": "2026-12-01T03:04Z",
+   "fixes": [],
+   "problems": [
+    "sources down (the backups took over): betrivers:ncaab:1028934613 HTTP 404"
+   ]
+  },
   {
    "at": "2026-12-01T02:54Z",
    "fixes": [],
@@ -524,13 +532,6 @@
     "live tennis scores: tennis De Reales vs Erjavec: no points for 1537s",
     "live tennis points: none of 1 live matches has points + server on the 1-second route",
     "simulator last ran 10h ago - restarted"
-   ]
-  },
-  {
-   "at": "2026-11-29T16:04Z",
-   "fixes": [],
-   "problems": [
-    "studies last ran 9h ago - restarted"
    ]
   }
  ]
