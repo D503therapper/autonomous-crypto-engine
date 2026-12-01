@@ -1,9 +1,12 @@
 {
- "at": "2026-12-01T10:45Z",
+ "at": "2026-12-01T10:50Z",
  "fixes": [],
- "problems": [],
+ "problems": [
+  "live tennis scores: tennis Falkowska vs Dencheva: no points for 425s",
+  "live tennis points: none of 1 live matches has points + server on the 1-second route"
+ ],
  "ok": [
-  "live watcher fresh (228s)",
+  "live watcher fresh (69s)",
   "every finished pick graded",
   "scores route up (200)",
   "question box answers",
@@ -18,11 +21,19 @@
   "every upcoming game has its real teams",
   "studies ran 2h ago",
   "simulator ran 2h ago",
-  "engine ran 24 min ago",
+  "engine ran 29 min ago",
   "pacer running",
   "tennis slate on time"
  ],
  "history": [
+  {
+   "at": "2026-12-01T10:50Z",
+   "fixes": [],
+   "problems": [
+    "live tennis scores: tennis Falkowska vs Dencheva: no points for 425s",
+    "live tennis points: none of 1 live matches has points + server on the 1-second route"
+   ]
+  },
   {
    "at": "2026-12-01T10:45Z",
    "fixes": [],
@@ -507,11 +518,6 @@
   },
   {
    "at": "2026-11-29T22:56Z",
-   "fixes": [],
-   "problems": []
-  },
-  {
-   "at": "2026-11-29T22:45Z",
    "fixes": [],
    "problems": []
   }
