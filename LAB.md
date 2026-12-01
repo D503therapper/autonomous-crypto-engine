@@ -4,7 +4,7 @@ Every candidate strategy runs its own separate pretend $500 so they can be compa
 
 | Market | Strategy | Balance | Return | Trades |
 |---|---|---|---|---|
-| dex | dex_hunter | $952.43 | -4.8% | 3 |
+| dex | dex_hunter | $952.75 | -4.7% | 3 |
 | crypto | chaser | $500.00 | +0.0% | 0 |
 | stocks | tqqq200 | $500.00 | +0.0% | 0 |
 | stocks | trend_ensemble | $490.72 | -1.9% | 26 |
@@ -19,7 +19,7 @@ Every candidate strategy runs its own separate pretend $500 so they can be compa
 | stocks | trend | $441.86 | -11.6% | 148 |
 | crypto | momentum | $418.69 | -16.3% | 16 |
 | crypto | breakout10 | $385.19 | -23.0% | 4 |
-| crypto | hold_btc | $377.20 | -24.6% | 1 |
-| crypto | social_heat | $316.98 | -36.6% | 70 |
-| crypto | mover | $83.86 | -83.2% | 168 |
+| crypto | hold_btc | $373.26 | -25.3% | 1 |
+| crypto | social_heat | $318.09 | -36.4% | 70 |
+| crypto | mover | $83.51 | -83.3% | 168 |
 | crypto | early_mover (official) | $0.00 | -100.0% | 6 |
