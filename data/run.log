@@ -33222,3 +33222,25 @@ DEX: $969.18 (-30.82) · Scammed: 1 (-$25.00)
 [2026-12-01 11:27 UTC] crypto/breakout  equity $477.30 (-4.5%) 0 open  market DOWN
 [2026-12-01 11:27 UTC] crypto/hold_btc  equity $377.59 (-24.5%) 1 open  market DOWN
    social heat top: PENGU 37 (37/0/0), WLFI 35 (35/0/0), TRUMP 32 (29/0/3), SOL 29 (24/0/5), PONS 24 (13/0/10)
+   scanner: 964 tickers, sample: {'i': 'BTC_USD', 'h': '61452.36', 'l': '57794.14', 'a': '61275.29', 'v': '6357.6275', 'vv': '376348425.97', 'c': '0.0272', 'b': '61268.35', 'k': '61268.36', 'oi': '0', 't': 1796124433577}
+   dex screen: REJECT ICNT@base liq $126,043 - is_mintable; hidden_owner; owner_change_balance; top-10 holders 48%; lp locked 0% < 95%
+   dex screen: REJECT KIBO@solana liq $14,907,298 - holders unknown; lp holders unknown; rugcheck danger: Large Amount of LP Unlocked; rugcheck lp locked 0% < 95%; rugcheck score 61
+   dex screen: PASS PEPE@ethereum liq $23,767,648
+   dex screen: REJECT ICNT@base liq $126,718 - is_mintable; hidden_owner; owner_change_balance; top-10 holders 48%; lp locked 0% < 95%
+   social: reddit/CryptoMoonShots HTTP 403  (retry in 30 min)
+   social: reddit/SatoshiStreetBets HTTP 403  (retry in 30 min)
+   social: reddit/CryptoCurrency HTTP 403  (retry in 30 min)
+   social: reddit/memecoins HTTP 403  (retry in 30 min)
+   listings: coinbase failed (1x, retry in 30s): TimeoutError: The read operation timed out
+   dex screen: REJECT PAXG@ethereum liq $2,253,574 - goplus partial data: is_mintable/hidden_owner/can_take_back_ownership/owner_change_balance/transfer_pausable/is_blacklisted/selfdestruct unknown; honeypot_with_same_creator; is_proxy
+   dex scanner: 2,487 pools (solana 1,605 / base 538 / ethereum 344), refresh cycle 254s (hot 247s), 725 calls (69 feed, 429s 1, failed 11), 19,325 refreshed (2314 no pair), +80 added / -53 dropped (dead 52, stale 1, cap 0), movers 0 + warming 0 -> queued 0, screened 0 (passed 0), bought 0
+[2026-12-01 12:04 UTC] crypto/early_mover equity $0.00 (-100.0%) 0 open  market DOWN
+[2026-12-01 12:04 UTC] crypto/mover     equity $83.68 (-83.3%) 2 open  market DOWN
+[2026-12-01 12:04 UTC] crypto/announce  equity $480.79 (-3.8%) 0 open  market DOWN
+[2026-12-01 12:04 UTC] crypto/chaser    equity $500.00 (+0.0%) 0 open  market DOWN
+[2026-12-01 12:04 UTC] crypto/social_heat equity $316.37 (-36.7%) 2 open  market DOWN
+[2026-12-01 12:04 UTC] crypto/breakout10 equity $385.19 (-23.0%) 0 open  market DOWN
+[2026-12-01 12:04 UTC] crypto/momentum  equity $418.69 (-16.3%) 0 open  market DOWN
+[2026-12-01 12:04 UTC] crypto/breakout  equity $477.30 (-4.5%) 0 open  market DOWN
+[2026-12-01 12:04 UTC] crypto/hold_btc  equity $377.59 (-24.5%) 1 open  market DOWN
+   social heat top: WLFI 37 (37/0/0), PENGU 35 (35/0/0), PONS 27 (16/0/11), SUI 27 (27/0/0), BTC 24 (24/0/0)
