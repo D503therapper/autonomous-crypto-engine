@@ -33768,3 +33768,39 @@ $BITF: possibly delisted; no price data found  (period=407d)
    [alert] Today -18.37 | Total -100.92: Stocks: $447.30  today -0.97  total -52.70
 DEX: $951.78  today -17.40  total -48.22
 DEX: $951.78 (-48.22) · Scammed: 1 (-$25.00)
+   footprint: NEAR: footprint 3/4 (drift+hikes+rising_lows) 48h +11.3%, 5 volume hikes, 54% quiet hours @ 3.2307
+   footprint: ADA: footprint 3/4 (drift+quiet+rising_lows) 48h +5.6%, 0 volume hikes, 65% quiet hours @ 0.1496
+   dex screen: REJECT ZRO@ethereum liq $434,292 - lp locked 0% < 95%
+   listings: coinbase failed (1x, retry in 30s): TimeoutError: The read operation timed out
+   listings: coinbase failed (1x, retry in 30s): TimeoutError: The read operation timed out
+   listings: coinbase failed (1x, retry in 30s): TimeoutError: The read operation timed out
+   dex screen: REJECT ELEVATE@ethereum liq $2,893,787 - is_mintable; top-10 holders 94%
+   dex screen: UNREACHABLE GROKTIMUS@ethereum liq $232,276 - honeypot.is unreachable
+   dex screen: REJECT NVDAC@base liq $2,158,271 - goplus partial data: is_honeypot/cannot_buy unknown; goplus partial data: is_mintable/hidden_owner/can_take_back_ownership/owner_change_balance/transfer_pausable/is_blacklisted/is_proxy/selfdestruct unknown; top-10 holders 78%; lp locked 0% < 95%
+   dex screen: REJECT AAPLC@base liq $452,968 - pool age unknown
+   listings: coinbase failed (1x, retry in 30s): TimeoutError: The read operation timed out
+   dex screen: UNREACHABLE GROKTIMUS@ethereum liq $230,737 - honeypot.is unreachable
+   listings: coinbase failed (1x, retry in 30s): TimeoutError: The read operation timed out
+   listings: coinbase failed (1x, retry in 30s): TimeoutError: The read operation timed out
+   dex screen: REJECT STONK@solana liq $394,418 - lp holders unknown; rugcheck lp locked 0% < 95%
+   dex screen: UNREACHABLE GROKTIMUS@ethereum liq $227,865 - honeypot.is unreachable
+   dex screen: REJECT ETHFI@ethereum liq $472,709 - top-10 holders 62%; lp locked 0% < 95%
+   dex screen: REJECT DRV@ethereum liq $1,070,577 - goplus partial data: is_honeypot/cannot_sell_all unknown; goplus partial data: is_mintable/hidden_owner/can_take_back_ownership/owner_change_balance/transfer_pausable/is_blacklisted/selfdestruct unknown; is_proxy; buy tax unknown; sell tax unknown; top-10 holders 82%
+   dex screen: REJECT DRV@solana liq $382,405,449 - top-10 holders 100%
+   dex screen: REJECT DRV@base liq $3,257,220 - goplus partial data: is_honeypot unknown; goplus partial data: is_mintable/hidden_owner/can_take_back_ownership/owner_change_balance/transfer_pausable/is_blacklisted/selfdestruct unknown; honeypot_with_same_creator; is_proxy; top-10 holders 53%
+   dex screen: REJECT FLOAT@solana liq $276,506 - lp locked 0% < 95%
+   dex screen: REJECT DRV@base liq $247,458 - pool age unknown
+   dex screen: REJECT SI@solana liq $32,128,306 - holders unknown; lp holders unknown; rugcheck danger: Large Amount of LP Unlocked; rugcheck lp locked 0% < 95%; rugcheck score 61
+   dex screen: REJECT SI@solana liq $16,944,060 - top-10 holders 100%; lp holders unknown
+   dex screen: UNREACHABLE SI@solana liq $466,854 - goplus unreachable
+   dex scanner: 3,000 pools (solana 1,946 / base 694 / ethereum 360), refresh cycle 181s (hot 175s), 2112 calls (110 feed, 429s 0, failed 8), 59,820 refreshed (6715 no pair), +86 added / -86 dropped (dead 11, stale 0, cap 75), movers 1 + warming 0 -> queued 0, screened 0 (passed 0), bought 0
+[2026-12-01 23:05 UTC] crypto/early_mover equity $0.00 (-100.0%) 0 open  market DOWN
+[2026-12-01 23:05 UTC] crypto/mover     equity $84.11 (-83.2%) 2 open  market DOWN
+[2026-12-01 23:05 UTC] crypto/announce  equity $480.79 (-3.8%) 0 open  market DOWN
+[2026-12-01 23:05 UTC] crypto/chaser    equity $500.00 (+0.0%) 0 open  market DOWN
+[2026-12-01 23:05 UTC] crypto/social_heat equity $308.91 (-38.2%) 3 open  market DOWN
+[2026-12-01 23:05 UTC] crypto/breakout10 equity $385.19 (-23.0%) 0 open  market DOWN
+[2026-12-01 23:05 UTC] crypto/momentum  equity $418.69 (-16.3%) 0 open  market DOWN
+[2026-12-01 23:05 UTC] crypto/breakout  equity $477.30 (-4.5%) 0 open  market DOWN
+[2026-12-01 23:05 UTC] crypto/hold_btc  equity $370.70 (-25.9%) 1 open  market DOWN
+   social heat top: PENGU 35 (35/0/0), TRUMP 35 (29/0/5), WLFI 27 (27/0/0), NEAR 24 (24/0/0), HYPE 23 (19/0/4)
