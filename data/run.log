@@ -32932,3 +32932,8 @@ DEX: $969.18 (-30.82) · Scammed: 1 (-$25.00)
 [2026-12-01 02:07 UTC] crypto/breakout  equity $477.30 (-4.5%) 0 open  market DOWN
 [2026-12-01 02:07 UTC] crypto/hold_btc  equity $367.42 (-26.5%) 1 open  market DOWN
    social heat top: PENGU 40 (40/0/0), SOL 33 (32/0/1), SKY 27 (27/0/0), WLFI 27 (27/0/0), HYPE 19 (19/0/0)
+   dex screen: PASS TROLL@solana liq $1,941,518
+   dex screen: REJECT PAPER@base liq $10,190,158 - goplus partial data: cannot_sell_all unknown; buy tax unknown; top-10 holders 100%; lp locked 0% < 95%
+   dex screen: REJECT IMD@ethereum liq $856,465 - goplus partial data: cannot_sell_all unknown; top-10 holders 65%; lp locked 0% < 95%
+   dex screen: REJECT GDLR@ethereum liq $393,903 - transfer_pausable; is_blacklisted; lp locked 0% < 95%
+   listings: coinbase failed (1x, retry in 30s): TimeoutError: The read operation timed out
