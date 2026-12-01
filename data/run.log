@@ -33733,3 +33733,38 @@ $BITF: possibly delisted; no price data found  (period=407d)
 [2026-12-01 21:05 UTC] crypto/breakout  equity $477.30 (-4.5%) 0 open  market DOWN
 [2026-12-01 21:05 UTC] crypto/hold_btc  equity $372.96 (-25.4%) 1 open  market DOWN
    social heat top: TRUMP 40 (35/0/5), PENGU 32 (32/0/0), WLFI 29 (29/0/0), NEAR 27 (27/0/0), BTC 24 (24/0/0)
+   footprint: NEAR: footprint 3/4 (drift+hikes+rising_lows) 48h +12.2%, 5 volume hikes, 54% quiet hours @ 3.2834
+   footprint: ADA: footprint 3/4 (drift+quiet+rising_lows) 48h +5.7%, 0 volume hikes, 67% quiet hours @ 0.15025
+   dex screen: UNREACHABLE JOB@solana liq $243,693 - lp holders unknown; rugcheck unreachable
+   social: reddit/CryptoMoonShots HTTP 403  (retry in 240 min)
+   social: reddit/SatoshiStreetBets HTTP 403  (retry in 240 min)
+   social: reddit/CryptoCurrency HTTP 403  (retry in 240 min)
+   dex screen: REJECT CVX@ethereum liq $3,663,621 - is_mintable; top-10 holders 70%
+   social: reddit/memecoins HTTP 403  (retry in 240 min)
+   dex screen: REJECT SPCX@solana liq $2,533,416 - freeze authority; mint authority; balance_mutable_authority; transfer hook
+   listings: coinbase failed (1x, retry in 30s): TimeoutError: The read operation timed out
+   dex screen: PASS JOB@solana liq $245,636
+   dex screen: REJECT AI@solana liq $33,901,061 - top-10 holders 100%
+   listings: coinbase failed (1x, retry in 30s): TimeoutError: The read operation timed out
+   listings: coinbase failed (1x, retry in 30s): TimeoutError: The read operation timed out
+   dex screen: REJECT QNT@ethereum liq $375,487 - is_mintable; lp locked 0% < 95%
+   dex screen: REJECT CLAUDIA@solana liq $575,640 - lp holders unknown; rugcheck lp locked 55% < 95%
+   listings: coinbase failed (1x, retry in 30s): TimeoutError: The read operation timed out
+   listings: coinbase failed (1x, retry in 30s): TimeoutError: The read operation timed out
+   dex screen: REJECT ADI@ethereum liq $2,775,291 - goplus partial data: is_honeypot unknown; goplus partial data: is_mintable/hidden_owner/can_take_back_ownership/owner_change_balance/transfer_pausable/is_blacklisted/selfdestruct unknown; is_proxy; top-10 holders 98%
+   dex screen: PASS SPX@ethereum liq $8,066,269
+   dex screen: UNREACHABLE GROKTIMUS@ethereum liq $212,324 - honeypot.is unreachable
+   dex scanner: 3,000 pools (solana 1,937 / base 695 / ethereum 368), refresh cycle 287s (hot 277s), 1449 calls (126 feed, 429s 1, failed 15), 39,268 refreshed (4774 no pair), +207 added / -159 dropped (dead 69, stale 4, cap 86), movers 1 + warming 0 -> queued 0, screened 0 (passed 0), bought 0
+[2026-12-01 22:05 UTC] crypto/early_mover equity $0.00 (-100.0%) 0 open  market DOWN
+[2026-12-01 22:05 UTC] crypto/mover     equity $85.95 (-82.8%) 2 open  market DOWN
+[2026-12-01 22:05 UTC] crypto/announce  equity $480.79 (-3.8%) 0 open  market DOWN
+[2026-12-01 22:05 UTC] crypto/chaser    equity $500.00 (+0.0%) 0 open  market DOWN
+[2026-12-01 22:05 UTC] crypto/social_heat equity $312.37 (-37.5%) 3 open  market DOWN
+[2026-12-01 22:05 UTC] crypto/breakout10 equity $385.19 (-23.0%) 0 open  market DOWN
+[2026-12-01 22:05 UTC] crypto/momentum  equity $418.69 (-16.3%) 0 open  market DOWN
+[2026-12-01 22:05 UTC] crypto/breakout  equity $477.30 (-4.5%) 0 open  market DOWN
+[2026-12-01 22:05 UTC] crypto/hold_btc  equity $372.69 (-25.5%) 1 open  market DOWN
+   social heat top: BTC 37 (37/0/0), TRUMP 36 (32/0/4), WLFI 35 (35/0/0), SOL 29 (29/0/0), NEAR 27 (27/0/0)
+   [alert] Today -18.37 | Total -100.92: Stocks: $447.30  today -0.97  total -52.70
+DEX: $951.78  today -17.40  total -48.22
+DEX: $951.78 (-48.22) · Scammed: 1 (-$25.00)
