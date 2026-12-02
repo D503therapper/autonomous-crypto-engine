@@ -1,12 +1,12 @@
 {
- "at": "2026-12-02T13:11Z",
+ "at": "2026-12-02T13:14Z",
  "fixes": [],
  "problems": [
-  "live tennis scores: tennis Kostovic vs Ponchet: no points for 299s",
+  "live tennis scores: tennis Kostovic vs Ponchet: no points for 475s",
   "live tennis points: none of 1 live matches has points + server on the 1-second route"
  ],
  "ok": [
-  "live watcher fresh (2s)",
+  "live watcher fresh (16s)",
   "every finished pick graded",
   "scores route up (200)",
   "question box answers",
@@ -19,13 +19,21 @@
   "all 1 backup sources answering",
   "every live bet today saved",
   "every upcoming game has its real teams",
-  "studies ran 2h ago",
+  "studies ran 3h ago",
   "simulator ran 2h ago",
-  "engine ran 12 min ago",
+  "engine ran 15 min ago",
   "pacer running",
   "tennis slate on time"
  ],
  "history": [
+  {
+   "at": "2026-12-02T13:14Z",
+   "fixes": [],
+   "problems": [
+    "live tennis scores: tennis Kostovic vs Ponchet: no points for 475s",
+    "live tennis points: none of 1 live matches has points + server on the 1-second route"
+   ]
+  },
   {
    "at": "2026-12-02T13:11Z",
    "fixes": [],
@@ -538,13 +546,6 @@
    "at": "2026-12-01T04:36Z",
    "fixes": [],
    "problems": []
-  },
-  {
-   "at": "2026-12-01T03:04Z",
-   "fixes": [],
-   "problems": [
-    "sources down (the backups took over): betrivers:ncaab:1028934613 HTTP 404"
-   ]
   }
  ]
 }
