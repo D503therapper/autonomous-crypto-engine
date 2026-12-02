@@ -1,9 +1,12 @@
 {
- "at": "2026-12-02T11:23Z",
+ "at": "2026-12-02T11:36Z",
  "fixes": [],
- "problems": [],
+ "problems": [
+  "live tennis scores: tennis Martynov vs Zavatska: no points for 462s",
+  "live tennis points: none of 1 live matches has points + server on the 1-second route"
+ ],
  "ok": [
-  "live watcher fresh (170s)",
+  "live watcher fresh (104s)",
   "every finished pick graded",
   "scores route up (200)",
   "question box answers",
@@ -18,11 +21,19 @@
   "every upcoming game has its real teams",
   "studies ran 1h ago",
   "simulator ran 0h ago",
-  "engine ran 25 min ago",
+  "engine ran 38 min ago",
   "pacer running",
   "tennis slate on time"
  ],
  "history": [
+  {
+   "at": "2026-12-02T11:36Z",
+   "fixes": [],
+   "problems": [
+    "live tennis scores: tennis Martynov vs Zavatska: no points for 462s",
+    "live tennis points: none of 1 live matches has points + server on the 1-second route"
+   ]
+  },
   {
    "at": "2026-12-02T11:23Z",
    "fixes": [],
@@ -531,13 +542,6 @@
    "at": "2026-12-01T02:54Z",
    "fixes": [],
    "problems": []
-  },
-  {
-   "at": "2026-12-01T02:44Z",
-   "fixes": [],
-   "problems": [
-    "live bets on the board but not saved on main: Missouri St (the next page build merges them)"
-   ]
   }
  ]
 }
