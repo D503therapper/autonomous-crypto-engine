@@ -34582,3 +34582,11 @@ error: failed to push some refs to 'https://githu
    [alert] Today -0.32 | Total -101.24: Stocks: $447.89  today +0.60  total -52.11
 DEX: $950.87  today -0.91  total -49.13
 DEX: $950.87 (-49.13) · Scammed: 1 (-$25.00)
+   dex screen: REJECT ZCAT@solana liq $569,604 - lp holders unknown; rugcheck lp locked 69% < 95%
+   dex screen: REJECT REI@base liq $75,281 - liquidity $75,281 < $100,000; 24h volume $3,272 < $100,000
+   dex screen: PASS TROLL@solana liq $1,904,147
+   dex screen: REJECT ZRO@ethereum liq $447,206 - lp locked 0% < 95%
+   dex screen: UNREACHABLE GROKTIMUS@ethereum liq $313,730 - honeypot.is unreachable
+   dex screen: REJECT NVDAC@base liq $2,286,400 - goplus partial data: is_honeypot/cannot_buy unknown; goplus partial data: is_mintable/hidden_owner/can_take_back_ownership/owner_change_balance/transfer_pausable/is_blacklisted/is_proxy/selfdestruct unknown; top-10 holders 78%; lp locked 0% < 95%
+   listings: coinbase failed (1x, retry in 30s): TimeoutError: The read operation timed out
+   dex screen: UNREACHABLE GROKTIMUS@ethereum liq $315,754 - honeypot.is unreachable
