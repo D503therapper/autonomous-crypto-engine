@@ -1,30 +1,42 @@
 {
- "at": "2026-12-02T00:28Z",
- "fixes": [],
- "problems": [],
+ "at": "2026-12-02T00:46Z",
+ "fixes": [
+  "studies overdue (9h) - started sports_studies.yml"
+ ],
+ "problems": [
+  "studies last ran 9h ago - restarted"
+ ],
  "ok": [
-  "live watcher fresh (7s)",
+  "live watcher fresh (65s)",
   "every finished pick graded",
   "scores route up (200)",
   "question box answers",
-  "card audit: 7 live cards, 41 lines - nothing false, outdated or senseless",
+  "card audit: 5 live cards, 25 lines - nothing false, outdated or senseless",
   "double check: 6 injury / starter / price claims on 5 live cards - 5 confirmed by a second source, 1 single-sourced, 0 waiting on a game-day word \u00b7 single: Florida St card (2026-12-01): A. Swinton out - only Covers says so",
-  "card quality: 98/100 on 7 live cards (bad lines the write-up put on them: 1, thin cards: 0, fact lines a card: 3.4, unit cards under the floor: 0)",
+  "card quality: 97/100 on 5 live cards (bad lines the write-up put on them: 1, thin cards: 0, fact lines a card: 2.4, unit cards under the floor: 0)",
   "slate check: all 82 of today's games named, priced and looked at",
   "no failed workflows",
   "alerts: engine key works",
   "tennis live prices: 0 live lines, 0 fresh",
-  "all 7 backup sources answering",
+  "all 10 backup sources answering",
   "every live bet today saved",
   "every upcoming game has its real teams",
-  "studies ran 9h ago",
   "simulator ran 8h ago",
-  "engine ran 10 min ago",
+  "engine ran 29 min ago",
   "pacer running",
   "tennis slate on time",
   "main board up"
  ],
  "history": [
+  {
+   "at": "2026-12-02T00:46Z",
+   "fixes": [
+    "studies overdue (9h) - started sports_studies.yml"
+   ],
+   "problems": [
+    "studies last ran 9h ago - restarted"
+   ]
+  },
   {
    "at": "2026-12-02T00:28Z",
    "fixes": [],
@@ -600,14 +612,6 @@
    "fixes": [],
    "problems": [
     "live tennis scores: tennis Lim vs Iliev: no points for 1628s",
-    "live tennis points: none of 1 live matches has points + server on the 1-second route"
-   ]
-  },
-  {
-   "at": "2026-11-30T10:53Z",
-   "fixes": [],
-   "problems": [
-    "live tennis scores: tennis Lim vs Iliev: no points for 513s",
     "live tennis points: none of 1 live matches has points + server on the 1-second route"
    ]
   }
