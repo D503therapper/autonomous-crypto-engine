@@ -34009,3 +34009,32 @@ error: failed to push some refs to 'https://githu
 [2026-12-02 06:05 UTC] crypto/breakout  equity $477.30 (-4.5%) 0 open  market DOWN
 [2026-12-02 06:05 UTC] crypto/hold_btc  equity $370.32 (-25.9%) 1 open  market DOWN
    social heat top: RITUAL 40 (40/0/0), HYPE 37 (37/0/0), MON 29 (29/0/0), WLFI 27 (27/0/0), PENGU 21 (21/0/0)
+   dex screen: UNREACHABLE PEJAK@ethereum liq $357,232 - honeypot.is unreachable
+   dex screen: REJECT SDLR@ethereum liq $567,968 - transfer_pausable; is_blacklisted; lp locked 0% < 95%
+   dex screen: REJECT CLAUDIA@ethereum liq $215,737 - goplus partial data: cannot_sell_all unknown; sell tax unknown; top-10 holders 40%; lp locked 0% < 95%
+   listing: upbit_markets #RITUAL 'New Upbit listing (RITUAL)' -> ['RITUAL']
+   listing: RITUAL: upbit_markets notice "New Upbit listing (RITUAL)" -> spread 5.07%
+   listings: coinbase failed (1x, retry in 30s): TimeoutError: The read operation timed out
+   dex screen: UNREACHABLE GROKTIMUS@ethereum liq $144,082 - goplus partial data: cannot_sell_all unknown; sell tax unknown; honeypot.is unreachable
+   dex screen: PASS CATBOY@solana liq $104,121
+   dex screen: REJECT SI@solana liq $549,684 - transfer_fee_upgradable; lp holders unknown
+   dex screen: UNREACHABLE GROKTIMUS@ethereum liq $152,667 - goplus partial data: cannot_sell_all unknown; sell tax unknown; honeypot.is unreachable
+   social: reddit/CryptoMoonShots HTTP 403  (retry in 120 min)
+   social: reddit/SatoshiStreetBets HTTP 403  (retry in 120 min)
+   social: reddit/CryptoCurrency HTTP 403  (retry in 120 min)
+   social: reddit/memecoins HTTP 403  (retry in 120 min)
+   dex screen: REJECT PYUSD@ethereum liq $100,224,423 - goplus partial data: is_honeypot unknown; goplus partial data: is_mintable/hidden_owner/can_take_back_ownership/owner_change_balance/transfer_pausable/is_blacklisted/selfdestruct unknown; is_proxy; top-10 holders 86%
+   listing: binance #05eeda9d94484204b67d2fb8 'Binance Will List Monad (MON) with Seed Tag Applied' -> ['MON']
+   listing: MON: binance notice "Binance Will List Monad (MON) with Seed Tag Applied" 72s ago -> spread 3.06%
+   dex screen: REJECT HUSS@solana liq $14,770,950 - holders unknown; lp holders unknown; rugcheck danger: Large Amount of LP Unlocked; rugcheck lp locked 0% < 95%; rugcheck score 61
+   dex scanner: 2,987 pools (solana 1,991 / base 667 / ethereum 329), refresh cycle 126s (hot 122s), 2980 calls (110 feed, 429s 0, failed 0), 86,094 refreshed (9458 no pair), +89 added / -102 dropped (dead 53, stale 0, cap 49), movers 0 + warming 0 -> queued 0, screened 0 (passed 0), bought 0
+[2026-12-02 07:04 UTC] crypto/early_mover equity $0.00 (-100.0%) 0 open  market DOWN
+[2026-12-02 07:04 UTC] crypto/mover     equity $83.86 (-83.2%) 0 open  market DOWN
+[2026-12-02 07:04 UTC] crypto/announce  equity $480.79 (-3.8%) 0 open  market DOWN
+[2026-12-02 07:04 UTC] crypto/chaser    equity $500.00 (+0.0%) 0 open  market DOWN
+[2026-12-02 07:04 UTC] crypto/social_heat equity $308.87 (-38.2%) 3 open  market DOWN
+[2026-12-02 07:04 UTC] crypto/breakout10 equity $385.19 (-23.0%) 0 open  market DOWN
+[2026-12-02 07:04 UTC] crypto/momentum  equity $418.69 (-16.3%) 0 open  market DOWN
+[2026-12-02 07:04 UTC] crypto/breakout  equity $477.30 (-4.5%) 0 open  market DOWN
+[2026-12-02 07:04 UTC] crypto/hold_btc  equity $370.16 (-26.0%) 1 open  market DOWN
+   social heat top: RITUAL 40 (40/0/0), WLFI 37 (37/0/0), HYPE 32 (32/0/0), MON 27 (27/0/0), XRP 21 (21/0/0)
