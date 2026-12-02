@@ -1,5 +1,5 @@
 {
- "at": "2026-12-02T20:33Z",
+ "at": "2026-12-02T20:34Z",
  "fixes": [],
  "problems": [
   "live tennis scores: tennis Pigato vs Pridankina: no points for 2597s",
@@ -7,7 +7,7 @@
   "card audit: SHORT CARD - New Hampshire (2026-12-02): a short card: 3 fact lines on a unit play, the floor is 6 - the engine holds no more facts for this side (a new season, a team we don't fully see, or a side with little going for it but the price)"
  ],
  "ok": [
-  "live watcher fresh (87s)",
+  "live watcher fresh (156s)",
   "every finished pick graded",
   "scores route up (200)",
   "question box answers",
@@ -22,12 +22,21 @@
   "every upcoming game has its real teams",
   "studies ran 6h ago",
   "simulator ran 5h ago",
-  "engine ran 21 min ago",
+  "engine ran 22 min ago",
   "pacer running",
   "tennis slate on time",
   "main board up"
  ],
  "history": [
+  {
+   "at": "2026-12-02T20:34Z",
+   "fixes": [],
+   "problems": [
+    "live tennis scores: tennis Pigato vs Pridankina: no points for 2597s",
+    "live tennis points: none of 2 live matches has points + server on the 1-second route",
+    "card audit: SHORT CARD - New Hampshire (2026-12-02): a short card: 3 fact lines on a unit play, the floor is 6 - the engine holds no more facts for this side (a new season, a team we don't fully see, or a side with little going for it but the price)"
+   ]
+  },
   {
    "at": "2026-12-02T20:33Z",
    "fixes": [],
@@ -595,14 +604,6 @@
    "at": "2026-12-01T12:31Z",
    "fixes": [],
    "problems": [
-    "live tennis points: none of 1 live matches has points + server on the 1-second route"
-   ]
-  },
-  {
-   "at": "2026-12-01T12:30Z",
-   "fixes": [],
-   "problems": [
-    "live tennis scores: tennis Minnen vs Encheva: no points for 892s",
     "live tennis points: none of 1 live matches has points + server on the 1-second route"
    ]
   }
