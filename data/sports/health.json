@@ -1,14 +1,14 @@
 {
- "at": "2026-12-02T17:12Z",
+ "at": "2026-12-02T17:17Z",
  "fixes": [],
  "problems": [
-  "live tennis scores: tennis Minnen vs Kartal: no points for 2337s",
-  "live tennis scores: tennis Hercog vs Oz: no points for 2337s",
-  "live tennis points: none of 2 live matches has points + server on the 1-second route",
+  "live tennis scores: tennis Minnen vs Kartal: no points for 2616s",
+  "live tennis scores: tennis Hercog vs Oz: no points for 2616s",
+  "live tennis points: none of 3 live matches has points + server on the 1-second route",
   "card audit: SHORT CARD - New Hampshire (2026-12-02): a short card: 4 fact lines on a unit play, the floor is 6 - the engine holds no more facts for this side (a new season, a team we don't fully see, or a side with little going for it but the price)"
  ],
  "ok": [
-  "live watcher fresh (41s)",
+  "live watcher fresh (68s)",
   "every finished pick graded",
   "scores route up (200)",
   "question box answers",
@@ -23,12 +23,22 @@
   "every upcoming game has its real teams",
   "studies ran 2h ago",
   "simulator ran 2h ago",
-  "engine ran 27 min ago",
+  "engine ran 32 min ago",
   "pacer running",
   "tennis slate on time",
   "main board up"
  ],
  "history": [
+  {
+   "at": "2026-12-02T17:17Z",
+   "fixes": [],
+   "problems": [
+    "live tennis scores: tennis Minnen vs Kartal: no points for 2616s",
+    "live tennis scores: tennis Hercog vs Oz: no points for 2616s",
+    "live tennis points: none of 3 live matches has points + server on the 1-second route",
+    "card audit: SHORT CARD - New Hampshire (2026-12-02): a short card: 4 fact lines on a unit play, the floor is 6 - the engine holds no more facts for this side (a new season, a team we don't fully see, or a side with little going for it but the price)"
+   ]
+  },
   {
    "at": "2026-12-02T17:12Z",
    "fixes": [],
@@ -580,14 +590,6 @@
    "fixes": [],
    "problems": [
     "live tennis scores: tennis Hodzic vs De Stefano: no points for 1164s",
-    "live tennis points: none of 1 live matches has points + server on the 1-second route"
-   ]
-  },
-  {
-   "at": "2026-12-01T10:20Z",
-   "fixes": [],
-   "problems": [
-    "live tennis scores: tennis Hodzic vs De Stefano: no points for 903s",
     "live tennis points: none of 1 live matches has points + server on the 1-second route"
    ]
   }
