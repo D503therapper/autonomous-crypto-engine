@@ -29,7 +29,40 @@ TWO TRACKER LEADS the board never reads (sports.SCHED_LEADS_FROM):
                  153 against 59.5; two days off is the pool. The NBA twin leans the same way and is not clear (86 of
                  255 against 90.9). Read only when the team's NEXT game is on file - else unread, never a guess.
 Not wired (the game files hold the schedule about four days out - these need it a week / two weeks out): the college
-hoops small favorite in its last game before 7+ days off (S9) and the NFL game before the bye (S8) - SPORTS_FINDINGS."""
+hoops small favorite in its last game before 7+ days off (S9) and the NFL game before the bye (S8) - SPORTS_FINDINGS.
+
+🪑 12/2 DAILY STUDIES (results/studies/daily_1202/ S1 / S8) - A TOP-MINUTES MAN SAT THE TEAM'S LAST GAME (a WEIGHT,
+sports.TOP_SAT_FROM). The same question as the second night, one step earlier: what does the 8 AM price not know yet?
+Take a team's three men with the most minutes a game this season (NBA: 8+ box games, each man in half of them or more;
+hockey: the three skaters with the most ice time, 10+ games). When one of them was NOT in the box of the team's last
+game - known at 8 AM - the DOG at the early price (the paid 8 AM look / ESPN's open):
+  NBA 2020-26   won 897 of 2,754 where that price expected 970.1 (z -2.95), -11.1% against -6.8% for every dog and
+                -1.8% for the dogs whose three all played (the 8 AM look -10.4% on 1,413 / the open -11.8% on 1,341;
+                under those dogs 5 of 7 seasons; a price-matched random set as bad 4 of 2,000; not on a second night
+                -9.7% on 2,239; two or more of the three -14.8% on 861).
+  NHL 2021-26   won 414 of 1,189 against 453.9 (z -2.4), -13.4% against -3.5% (the 8 AM look -21.8% on 233 / the open
+                -11.3% on 956; 5 of 6 seasons down; a price-matched set as bad 2 of 2,000). The top SCORER by points
+                is nothing (159 of 407 against 157.7) - in hockey the three are mostly the top defensemen.
+  WHY: the man who sat the last game stays out about 3 times in 4, and the early price reads as if he might play - the
+  dogs whose man stayed out won 638 of 2,013 against 703.4 (NBA); the ones who got him back are ordinary dogs.
+  At the CLOSE, in the close's own +100..+350 band, the NBA cell is near the base (1,138 of 3,308 against 1,160.4,
+  2018-26): like the second night, it is the morning number that is off. Favorites in the same spot are at their
+  price in both leagues.
+So an NBA / hockey moneyline DOG reads 1 point less on its dog score when one of its three top-minutes men sat its last
+game - HALF the usual weight on purpose (about 450 cells were read that day; the board's replay rows are not on the
+study machine). A WEIGHT inside STUDY_CAP, never a gate, a hold or a size; no favorite read, spread or total moves;
+unread (no box for the team's LAST game yet, a short season) = 0. Judges: sports_leads.NBA_TOP_SAT_TAG /
+NHL_TOP_SAT_TAG at 60 graded each.
+
+THREE MORE TRACKER LEADS the board never reads (sports.DAILY_1202_LEADS_FROM):
+  was_fav_last   S4: the hockey side that was the FAVORITE the last time these two met this season and is the dog
+                 tonight - 686 of 1,552 against 661.2 (5 points over every dog; held +4.5%, the open +9.8%); the side
+                 that flipped to a small favorite 573 of 1,140 against 597.8 (-8.4%, both halves, placebo 24 of
+                 2,000), worst when it WON that last meeting as the dog (255 of 532 against 278.6). The NBA: nothing.
+  longest_price  S10: a hockey dog at the LONGEST price of its season (15+ priced games in) - 155 of 517 against 171.0
+                 (-13.6%, both halves, the open -21.9%); the NBA 42 of 182 against 51.8.
+  (the NBA small favorite whose three all played its last game and who is not on a second night - 555 of 965 against
+  513.3 at the early price, +3.7% - is logged off the top_sat_last stamp.)"""
 from datetime import datetime
 
 HIGH_HOME = {"nhl": frozenset(("Avalanche", "Mammoth", "Utah Hockey Club", "Utah"))}   # the buildings a mile up
@@ -140,3 +173,136 @@ def before_break(games, lg, team, start, gap=BREAK_HOURS):
         return True if str(n.get("stype") or "2") == "2" and season_of(nxt[0][0]) == season_of(start) else None
     return None                                              # (nothing after tonight on file: the season's end or the
     #                                                          file's edge - either way no "break" is claimed)
+
+
+# ------------------------------------------------------------------ 🪑 12/2: a top-minutes man sat the last game
+TOP_MIN_GAMES = {"nba": 8, "nhl": 10}     # the team's box games this season before its top three mean anything
+TOP_N = 3
+TOP_SHARE = 0.5                           # a man counts once he is in this share of the team's box games or more
+
+
+def _minutes(lg, r):
+    """A box row's minutes (NBA) / ice time in minutes (a hockey SKATER; a goalie = 0) - 0 when he did not play."""
+    import json
+    try:
+        st = json.loads(r.get("stats") or "{}")
+    except (TypeError, ValueError):
+        return 0.0
+    try:
+        if lg == "nhl":
+            if str(r.get("group") or "").lower().startswith("goal") or str(r.get("pos") or "").upper() == "G":
+                return 0.0
+            m, sec = str(st.get("timeOnIce") or "0:0").split(":")[:2]
+            return int(m) + int(sec) / 60.0
+        return float(st.get("minutes") or 0)
+    except (TypeError, ValueError):
+        return 0.0
+
+
+def top_sat_last(games, lg, team, start, boxes=None):
+    """How many of the team's three top-minutes men of the season to date did NOT play its last game (0-3). None =
+    unread: a league we don't read, under TOP_MIN_GAMES box games this season before that game, fewer than three
+    regulars, or the box of the team's LAST game (the game file's last final) is not on file yet - never read off an
+    older game. `boxes`: [(start, gid, rows)] oldest first (the tests); else the saved box scores (sports_absences)."""
+    need = TOP_MIN_GAMES.get(lg)
+    start = str(start or "")
+    if not need or len(start) < 16:
+        return None
+    if boxes is None:
+        try:
+            import sports_absences as sa
+            boxes = sa._real(games, lg, str(team), start)
+        except Exception:                                    # noqa: BLE001
+            return None
+    lo = f"{season_of(start)}-07-01"
+    mine = []
+    for s, gid, rows in boxes or []:
+        if not lo <= str(s) < start:
+            continue
+        played = {}
+        for r in rows:
+            m = _minutes(lg, r)
+            if m > 0:
+                played[str(r.get("pid") or r.get("player"))] = m
+        if played:
+            mine.append((gid, played))
+    if len(mine) < need + 1:                                 # (the season to date BEFORE the last game needs `need`)
+        return None
+    last = last_game(games, lg, team, start)
+    if last is not None and last.get("status") == "final" and str(last.get("id")) != str(mine[-1][0]):
+        return None                                          # the newest box on file is not the team's last game
+    before, last_played = mine[:-1], mine[-1][1]
+    mins = {}
+    for _, played in before:
+        for p, m in played.items():
+            mins.setdefault(p, []).append(m)
+    reg = sorted((p for p, v in mins.items() if len(v) >= TOP_SHARE * len(before)),
+                 key=lambda p: -sum(mins[p]) / len(mins[p]))[:TOP_N]
+    if len(reg) < TOP_N:
+        return None
+    return sum(1 for p in reg if p not in last_played)
+
+
+def was_fav_last(games, lg, g, side):
+    """S4: was `side`'s team the FAVORITE the last time these two met this season (a final with both closing prices)?
+    -> (True / False, did it win that game) or None when they have not met / no price / nobody was the favorite."""
+    start = str((g or {}).get("start") or "")
+    if len(start) < 16 or side not in ("home", "away"):
+        return None
+    me, th = str(g.get(side)), str(g.get("away" if side == "home" else "home"))
+    lo = f"{season_of(start)}-07-01"
+    theirs = {x[1] for x in _idx(games, lg).get(th) or [] if lo <= x[0] < start}
+    met = [x for x in _idx(games, lg).get(me) or [] if lo <= x[0] < start and x[1] in theirs]
+    for _, gid in reversed(met):
+        p = (games or {}).get(gid) or {}
+        if p.get("status") != "final":
+            continue
+        try:
+            h, a = float(p.get("ml_home")), float(p.get("ml_away"))
+            hs, as_ = float(p.get("home_score")), float(p.get("away_score"))
+        except (TypeError, ValueError):
+            return None
+        mine, other = (h, a) if str(p.get("home")) == me else (a, h)
+        if not mine or not other or (mine < 0) == (other < 0):
+            return None                                      # a pick'em / two minus prices: nobody was "the favorite"
+        return mine < 0, (hs > as_) == (str(p.get("home")) == me)
+    return None
+
+
+LONG_MIN_GAMES = 15
+
+
+def _nv(h, a):
+    ph = 100.0 / (h + 100.0) if h > 0 else -h / (-h + 100.0)
+    pa = 100.0 / (a + 100.0) if a > 0 else -a / (-a + 100.0)
+    return ph / (ph + pa)
+
+
+def longest_price(games, lg, g, side):
+    """S10: is tonight's price the LONGEST of the team's season - its no-vig win chance under every closing one so far,
+    LONG_MIN_GAMES+ priced regular-season finals in? True / False; None = unread."""
+    start = str((g or {}).get("start") or "")
+    if len(start) < 16 or side not in ("home", "away"):
+        return None
+    try:
+        now = _nv(float(g.get("ml_home")), float(g.get("ml_away")))
+    except (TypeError, ValueError, ZeroDivisionError):
+        return None
+    now = now if side == "home" else 1 - now
+    me = str(g.get(side))
+    lo = f"{season_of(start)}-07-01"
+    seen = []
+    for s, gid in _idx(games, lg).get(me) or []:
+        if not lo <= s < start:
+            continue
+        p = (games or {}).get(gid) or {}
+        if p.get("status") != "final" or str(p.get("stype") or "2") != "2":
+            continue
+        try:
+            q = _nv(float(p.get("ml_home")), float(p.get("ml_away")))
+        except (TypeError, ValueError, ZeroDivisionError):
+            continue
+        seen.append(q if str(p.get("home")) == me else 1 - q)
+    if len(seen) < LONG_MIN_GAMES:
+        return None
+    return now < min(seen)

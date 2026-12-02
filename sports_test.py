@@ -33488,6 +33488,295 @@ def test_board_1202_a_misplaced_city_gets_its_real_time_zone():
     finally:
         sd.DATA = old
 
+def test_daily_1202_a_top_minutes_man_who_sat_the_last_game_takes_one_off_the_nba_and_hockey_dog_from_the_12_3_games():
+    """12/2 daily studies S1 / S8: at the price the board bets (the paid 8 AM look / ESPN's open) the NBA dog whose
+    top-3 minutes man sat its LAST game won 897 of 2,754 where that price expected 970.1 (-11.1% against -6.8%, placebo
+    4 of 2,000) and the hockey dog whose top-3 ice-time skater sat won 414 of 1,189 against 453.9 (-13.4% against
+    -3.5%, placebo 2 of 2,000) - the man stays out 3 times in 4 and the morning number reads as if he might play. From
+    the 12/3 games that dog reads 1 less on its dog score: a weight inside the cap, never a gate; a favorite, a spread,
+    another league, a whole team and an unread team (no box of its LAST game on file) read nothing."""
+    import json as _json
+    import sports_leads as sl
+    import sports_sched as ss
+    assert sports.TOP_SAT_FROM == "2026-12-03" and sports.TOP_SAT_PTS == {"nba": 1, "nhl": 1}
+    assert all(v <= sports.STUDY_CAP for v in sports.TOP_SAT_PTS.values()) and sl.DAILY_1202_FROM == "2026-12-03"
+    assert ss.TOP_MIN_GAMES == {"nba": 8, "nhl": 10} and ss.TOP_N == 3
+
+    def box(lg, n, last_out=(), extra_first=None):
+        """n box games for one team: a, b, c play the most, d and e the least; `last_out` sit the last one."""
+        mins = {"a": 36, "b": 34, "c": 32, "d": 20, "e": 12}
+        out = []
+        for i in range(n):
+            rows = []
+            for p, m in mins.items():
+                if i == n - 1 and p in last_out:
+                    continue
+                st = {"timeOnIce": f"{m - 10}:30"} if lg == "nhl" else {"minutes": str(m)}
+                rows.append({"pid": p, "player": p, "group": "forwards", "pos": "C", "stats": _json.dumps(st)})
+            if lg == "nhl":                                    # a goalie plays 60 minutes and is never one of the three
+                rows.append({"pid": "g", "player": "g", "group": "goalies", "pos": "G", "stats": _json.dumps({"timeOnIce": "60:00"})})
+            out.append((f"2026-11-{i + 1:02d}T00:00Z", f"{lg}:b{i}", rows))
+        return out
+    tip = "2026-12-04T01:00Z"
+    ss._IDX.clear()
+    assert ss.top_sat_last({}, "nba", "T", tip, boxes=box("nba", 10)) == 0
+    assert ss.top_sat_last({}, "nba", "T", tip, boxes=box("nba", 10, last_out=("a",))) == 1
+    assert ss.top_sat_last({}, "nba", "T", tip, boxes=box("nba", 10, last_out=("a", "c"))) == 2
+    assert ss.top_sat_last({}, "nba", "T", tip, boxes=box("nba", 10, last_out=("e",))) == 0       # a bench man is no one
+    assert ss.top_sat_last({}, "nba", "T", tip, boxes=box("nba", 8, last_out=("a",))) is None     # 7 games before it: unread
+    assert ss.top_sat_last({}, "nba", "T", tip, boxes=box("nba", 9, last_out=("a",))) == 1
+    assert ss.top_sat_last({}, "nhl", "T", tip, boxes=box("nhl", 11, last_out=("b",))) == 1       # ice time, the goalie skipped
+    assert ss.top_sat_last({}, "nhl", "T", tip, boxes=box("nhl", 10, last_out=("b",))) is None    # hockey needs 10 before it
+    assert ss.top_sat_last({}, "ncaab", "T", tip, boxes=box("nba", 12, last_out=("a",))) is None  # a league we don't read
+    assert ss.top_sat_last({}, "nba", "T", "2026-11-05T00:00Z", boxes=box("nba", 10, last_out=("a",))) is None   # no look-ahead
+    # the box of the team's LAST game is not on file yet: unread, never the game before it
+    late = {"nba:z": {"id": "nba:z", "league": "nba", "start": "2026-12-03T00:00Z", "status": "final", "stype": "2",
+                      "home": "T", "away": "Q", "home_name": "T", "away_name": "Q"}}
+    assert ss.top_sat_last(late, "nba", "T", tip, boxes=box("nba", 10, last_out=("a",))) is None
+    ss._IDX.clear()
+    same = {"nba:b9": {**late["nba:z"], "id": "nba:b9", "start": "2026-11-10T00:00Z"}}
+    assert ss.top_sat_last(same, "nba", "T", tip, boxes=box("nba", 10, last_out=("a",))) == 1
+
+    def side(lg, s, odds, **kw):
+        return {"league": lg, "market": "ml", "side": s, "home": s == "home", "team": "T", "game_id": f"{lg}:t", "opp": "R",
+                "start": tip, "odds": odds, "dog_ctx": {}, **kw}
+    for lg in ("nba", "nhl"):
+        dog, plain = side(lg, "away", 140, top_sat_last=1), side(lg, "away", 140)
+        assert sports.top_sat_pts(dog) == -1 and sports.dog_spots(dog) == sports.dog_spots(plain) - 1
+        assert sports.top_sat_pts({**dog, "top_sat_last": 2}) == -1                    # a weight, not a dose
+        assert sports.top_sat_pts({**dog, "top_sat_last": 0}) == 0 and sports.top_sat_pts(plain) == 0
+        assert sports.top_sat_pts({**dog, "top_sat_last": True}) == 0                  # a flag is not a count
+        assert sports.top_sat_pts({**dog, "odds": -120}) == 0                          # never a favorite read
+        assert sports.top_sat_pts({**dog, "market": "spread"}) == 0
+        assert sports.top_sat_pts({**dog, "start": "2026-12-03T03:00Z"}) == 0          # the 12/2 Pacific games
+        tag = sl.NBA_TOP_SAT_TAG if lg == "nba" else sl.NHL_TOP_SAT_TAG
+        assert sl.daily_1202_tags(dog, sports) == [tag] and tag in sl.tags(dog, sports)
+        assert sl.daily_1202_tags(plain, sports) == [] and sl.daily_1202_tags({**dog, "odds": 400}, sports) == []
+        assert sl.daily_1202_tags({**dog, "start": "2026-12-03T03:00Z"}, sports) == []
+    assert sports.top_sat_pts(side("ncaab", "away", 140, top_sat_last=1)) == 0
+    # the NBA small favorite at full strength, not on a second night: a LEAD's tag, no read
+    whole = side("nba", "home", -130, top_sat_last=0, second_night=False)
+    assert sl.daily_1202_tags(whole, sports) == [sl.NBA_WHOLE_FAV_TAG]
+    assert sl.daily_1202_tags({**whole, "second_night": True}, sports) == [] and sl.daily_1202_tags({**whole, "top_sat_last": 1}, sports) == []
+    assert sl.daily_1202_tags({k: v for k, v in whole.items() if k != "top_sat_last"}, sports) == []
+    # mark_sched stamps it from the 12/3 games - and nothing when the switch is off
+    games = {"nba:t": {"id": "nba:t", "league": "nba", "start": tip, "status": "pre", "stype": "2", "home": "R", "away": "T",
+                       "home_name": "R", "away_name": "T"}}
+    keep, keep_from = ss.top_sat_last, sports.TOP_SAT_FROM
+    try:
+        ss.top_sat_last = lambda games_, lg, team, start, boxes=None: {"T": 1, "R": 0}.get(team)
+        a, b = side("nba", "away", 140), side("nba", "home", -160)
+        sp = {**side("nba", "away", -110), "market": "spread", "line": 3.5}
+        sports.mark_sched(games, [a, b, sp])
+        assert a["top_sat_last"] == 1 and b["top_sat_last"] == 0 and "top_sat_last" not in sp
+        assert sports.top_sat_pts(a) == -1 and sports.top_sat_pts(b) == 0
+        sports.TOP_SAT_FROM = None
+        off = side("nba", "away", 140)
+        sports.mark_sched(games, [off])
+        assert "top_sat_last" not in off and sports.top_sat_pts({**off, "top_sat_last": 1}) == 0
+    finally:
+        ss.top_sat_last, sports.TOP_SAT_FROM = keep, keep_from
+        ss._IDX.clear()
+
+
+def test_daily_1202_the_hockey_price_flip_and_the_longest_price_are_leads_and_move_nothing():
+    """12/2 daily studies S4 / S10: the hockey side that was the favorite the last time these two met this season and
+    is the dog tonight (686 of 1,552 against 661.2), the side that flipped to a small favorite (573 of 1,140 against
+    597.8) and the hockey dog at the longest price of its season (155 of 517 against 171.0) are tracker LEADS from the
+    12/3 games - stamps and tags only; the dog score does not move on them."""
+    import sports_leads as sl
+    import sports_sched as ss
+    assert sports.DAILY_1202_LEADS_FROM == "2026-12-03" and ss.LONG_MIN_GAMES == 15
+
+    def nhl(gid, start, home, away, mh, ma, hs=3, as_=2, status="final"):
+        return {"id": gid, "league": "nhl", "start": start, "status": status, "stype": "2", "home": home, "away": away,
+                "home_name": home, "away_name": away, "neutral": "0", "elev": "100", "home_score": str(hs), "away_score": str(as_),
+                "ml_home": str(mh), "ml_away": str(ma)}
+    rows = [nhl("nhl:m1", "2026-11-10T00:00Z", "A", "B", -140, 120),                    # A was the favorite and won at home
+            nhl("nhl:t", "2026-12-04T00:00Z", "B", "A", -125, 105, status="pre"),       # tonight A is the dog in B's building
+            nhl("nhl:pk", "2026-11-12T00:00Z", "C", "D", -110, -110),                   # two minus prices: nobody was the favorite
+            nhl("nhl:t2", "2026-12-04T01:00Z", "C", "D", -130, 110, status="pre")]
+    rows.append(nhl("nhl:ax", "2026-10-05T00:00Z", "Y", "A", -170, 150))                # A's longest price so far: +150
+    for i in range(15):                                                                 # ... the rest of its season as a favorite
+        rows.append(nhl(f"nhl:a{i}", f"2026-10-{i + 10:02d}T00:00Z", "A", f"X{i}", -120 - i, 100 + i))
+    rows.append(nhl("nhl:t3", "2026-12-06T00:00Z", "E", "A", -260, 215, status="pre"))  # +215: the longest of its season
+    games = {g["id"]: g for g in rows}
+    ss._IDX.clear()
+    assert ss.was_fav_last(games, "nhl", games["nhl:t"], "away") == (True, True)
+    assert ss.was_fav_last(games, "nhl", games["nhl:t"], "home") == (False, False)
+    assert ss.was_fav_last(games, "nhl", games["nhl:t2"], "home") is None               # a pick'em last time: unread
+    assert ss.was_fav_last(games, "nhl", games["nhl:t3"], "away") is None               # they have not met
+    assert ss.longest_price(games, "nhl", games["nhl:t3"], "away") is True
+    assert ss.longest_price(games, "nhl", games["nhl:t"], "away") is False              # 15 priced games in, a shorter price
+    assert ss.longest_price(games, "nhl", games["nhl:t"], "home") is None               # B: under 15 priced games - unread
+
+    def side(gid, s, odds):
+        g = games[gid]
+        return {"league": "nhl", "market": "ml", "side": s, "home": s == "home", "team": g[s], "game_id": gid,
+                "opp": g["away" if s == "home" else "home"], "start": g["start"], "odds": odds, "dog_ctx": {}}
+    dog, fav, long_ = side("nhl:t", "away", 105), side("nhl:t", "home", -125), side("nhl:t3", "away", 215)
+    plain = dict(dog)
+    keep = ss.top_sat_last
+    try:
+        ss.top_sat_last = lambda *a, **k: None
+        sports.mark_sched(games, [dog, fav, long_])
+    finally:
+        ss.top_sat_last = keep
+        ss._IDX.clear()
+    assert dog["was_fav_last"] is True and dog["won_last_meeting"] is True and fav["was_fav_last"] is False
+    assert long_["longest_price"] is True and "longest_price" not in dog and "was_fav_last" not in long_
+    assert sports.dog_spots(dog) == sports.dog_spots(plain)                             # a lead moves nothing
+    assert sl.daily_1202_tags(dog, sports) == [sl.NHL_WAS_FAV_DOG_TAG] and sl.NHL_WAS_FAV_DOG_TAG in sl.tags(dog, sports)
+    assert sl.daily_1202_tags(fav, sports) == [sl.NHL_FLIP_FAV_TAG]
+    assert sl.daily_1202_tags(long_, sports) == [sl.NHL_LONGEST_PRICE_TAG]
+    assert sl.daily_1202_tags({**dog, "league": "nba"}, sports) == []                   # the NBA twin is nothing
+    assert sl.daily_1202_tags({**fav, "odds": -180}, sports) == []                      # only the small favorite
+    src = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "sports.py")).read()
+    for k in ("was_fav_last", "longest_price", "won_last_meeting"):                     # nothing on the board reads the stamps
+        assert src.count(f'"{k}"') == 1, k
+
+
+def test_daily_1202_board_check_the_glass_line_needs_the_glass_and_the_defense_reason_gets_its_line():
+    """12/2 board check (the ⭐ New Hampshire +180 card): "Rebounds a night over the last 4: New Hampshire 33, Harvard
+    26. Second chances are ours." - against D1 teams New Hampshire get OUT-rebounded by 7 a game, worse than Harvard's
+    4. The 🧲 box line is said only when our rebound margin on the year is 0 or better AND better than theirs, and a
+    college team's last box games leave its non-D1 tune-ups out. The same card's read stood on "a defense-first team
+    against a bottom-third offense" and said nothing about the defense: when the matchup line can't stand (they shoot
+    fine) the leg's defense reason still gets our half as a count."""
+    import sports_breakdown_v24 as bd
+    import sports_card_sell as cs
+    import sports_absences as sa
+    import sports_breakdown as sb
+    assert bd.BOX_D1 is True and cs.DEF_REASON is True and sb.VERSION >= 89
+
+    def prof(reb, o_reb, n=8, **kw):
+        p = {"n": n, "pf": 70.0 * n, "pa": 68.0 * n, "fgm": 25.0 * n, "o_fgm": 25.0 * n, "fga": 57.0 * n, "o_fga": 57.0 * n,
+             "tpm": 7.0 * n, "o_tpm": 7.0 * n, "tpa": 21.0 * n, "o_tpa": 21.0 * n, "ftm": 13.0 * n, "o_ftm": 13.0 * n,
+             "fta": 18.0 * n, "o_fta": 18.0 * n, "reb": reb * n, "o_reb": o_reb * n, "oreb": 9.0 * n, "o_oreb": 9.0 * n,
+             "to": 12.0 * n, "o_to": 12.0 * n, "paint": 30.0 * n, "o_paint": 30.0 * n, "fast": 8.0 * n, "o_fast": 8.0 * n,
+             "ast": 13.0 * n, "o_ast": 13.0 * n, "stl": 6.0 * n, "o_stl": 6.0 * n, "blk": 3.0 * n, "o_blk": 3.0 * n}
+        p.update(kw)
+        return p
+    keep = cs.profile
+    try:
+        table = {}
+        cs.profile = lambda lg, gs, tid, last=None, data=None: table.get(tid)
+        table.update({"us": prof(33.0, 40.2), "them": prof(32.0, 35.9)})                # the card: -7.2 ours, -3.9 theirs
+        assert bd.glass_ours("ncaab", [], [], "us", "them") is False
+        table.update({"us": prof(36.0, 33.0), "them": prof(32.0, 35.0)})                # +3 ours, -3 theirs
+        assert bd.glass_ours("ncaab", [], [], "us", "them") is True
+        table.update({"us": prof(36.0, 33.0), "them": prof(40.0, 34.0)})                # +3 ours, +6 theirs: not ours
+        assert bd.glass_ours("ncaab", [], [], "us", "them") is False
+        table.update({"us": None})
+        assert bd.glass_ours("ncaab", [], [], "us", "them") is True                     # no box = nothing known against it
+    finally:
+        cs.profile = keep
+    src = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "sports_breakdown_v24.py")).read()
+    assert "not glass_ours(lg, s_ours, s_theirs, tid, oid)" in src and "box_avg(lg, tid, before, stat, n, tune)" in src
+    # the last box games skip a tune-up
+    keep_real = sa._real
+    try:
+        rows = lambda reb: [{"stats": '{"rebounds": "%d"}' % reb}]                      # noqa: E731
+        sa._real = lambda games, lg, team, before: [("1", "g1", rows(30)), ("2", "g2", rows(50)), ("3", "g3", rows(34))]
+        assert bd.box_avg("ncaab", "t", "9", "rebounds", 2) == 42.0
+        assert bd.box_avg("ncaab", "t", "9", "rebounds", 2, {"g2"}) == 32.0             # the tune-up left out
+        assert bd.box_avg("ncaab", "t", "9", "rebounds", 3, {"g2"}) is None             # not enough real games: no line
+    finally:
+        sa._real = keep_real
+    # the defense-first reason: our half alone when their shooting is fine
+    us_p = prof(34.0, 34.0, o_fgm=21.0, o_fga=57.0)                                     # teams shoot 37% on us
+    them_p = prof(34.0, 34.0, fgm=26.0, fga=57.0)                                       # they shoot 46%: no matchup line
+    leg = {"dog_read_parts": {"facts": ["def_first_vs_bad_off"], "ratings": 0}, "reasons": [], "market": "ml", "odds": 180, "eff_p": 0.4}
+    made = {m[0]: m for m in cs.hoops_lines("ncaab", "New Hampshire", "Harvard", us_p, them_p, None, leg, "d1", True)}
+    assert "defense" in made and made["defense"][2] is True and "37%" in made["defense"][1][0] and "Harvard" not in made["defense"][1][0]
+    assert all("New Hampshire" in w and "against D1 teams" in w or "D1 teams shoot" in w for w in made["defense"][1])
+    plain = {**leg, "dog_read_parts": {"facts": [], "ratings": 0}}
+    assert "defense" not in {m[0] for m in cs.hoops_lines("ncaab", "New Hampshire", "Harvard", us_p, them_p, None, plain, "d1", True)}
+    loose = prof(34.0, 34.0, o_fgm=26.0, o_fga=57.0)                                    # teams shoot 46% on us: no claim
+    assert "defense" not in {m[0] for m in cs.hoops_lines("ncaab", "New Hampshire", "Harvard", loose, them_p, None, leg, "d1", True)}
+
+
+def test_daily_1202_board_check_a_road_favorite_short_of_its_number_is_not_that_road_dog():
+    """12/2 board check: the ⭐ New Hampshire +180 leg carried the named reason "Harvard have come up 6.8 points a game
+    short of their number on the road this year (4 road games) - that road dog lost 8 of 8 seasons" - Harvard were the
+    -218 FAVORITE. The 11/4 study is the road DOG; the home side across is handed the reason only when the road team
+    is the dog tonight (a named reason can pick a floor play - it has to be one the study covers)."""
+    assert sports.ROAD_COLD_DOG_ONLY is True
+
+    def game(gid, start, home, away, hs, as_, sp, mh, ma, status="final"):
+        return {"id": gid, "league": "ncaab", "start": start, "status": status, "stype": "2", "home": home, "away": away,
+                "home_name": home, "away_name": away, "neutral": "0", "home_score": str(hs), "away_score": str(as_),
+                "spread_home": str(sp), "ml_home": str(mh), "ml_away": str(ma)}
+    games = {}
+    for i in range(4):                                         # R on the road: laying 2, losing by 8 - 10 short each time
+        g = game(f"ncaab:r{i}", f"2026-11-{10 + i * 3:02d}T00:00Z", f"H{i}", "R", 70, 62, 2.0, 110, -130)
+        games[g["id"]] = g
+    games["ncaab:fav"] = game("ncaab:fav", "2026-12-03T00:00Z", "U", "R", 0, 0, 5.5, 180, -218, status="pre")     # R the road FAVORITE
+    games["ncaab:dog"] = game("ncaab:dog", "2026-12-05T00:00Z", "V", "R", 0, 0, -5.5, -218, 180, status="pre")    # R the road DOG
+
+    def cand(gid, s, odds):
+        g = games[gid]
+        return {"league": "ncaab", "market": "ml", "side": s, "home": s == "home", "team": g[s], "game_id": gid,
+                "opp": g["away" if s == "home" else "home"], "start": g["start"], "odds": odds, "reasons": [], "dog_ctx": {}}
+    home_dog, road_fav = cand("ncaab:fav", "home", 180), cand("ncaab:fav", "away", -218)
+    home_fav, road_dog = cand("ncaab:dog", "home", -218), cand("ncaab:dog", "away", 180)
+    sports.mark_ncaab_road_cold(games, [home_dog, road_fav, home_fav, road_dog])
+    assert road_fav["road_cm"] == -10.0 and not road_fav.get("ncaab_road_cold")          # a favorite is never "the road-cold dog"
+    assert home_dog["opp_road_cm"] == -10.0 and not home_dog.get("vs_road_cold") and home_dog["reasons"] == []
+    assert road_dog["ncaab_road_cold"] is True and home_fav["vs_road_cold"] is True
+    assert any("that road dog lost 8 of 8 seasons" in r for r in home_fav["reasons"])
+    keep = sports.ROAD_COLD_DOG_ONLY
+    try:
+        sports.ROAD_COLD_DOG_ONLY = False                      # the switch: as before
+        old = cand("ncaab:fav", "home", 180)
+        sports.mark_ncaab_road_cold(games, [old])
+        assert old.get("vs_road_cold") is True
+    finally:
+        sports.ROAD_COLD_DOG_ONLY = keep
+
+
+def test_daily_1202_a_town_the_geocoder_cannot_place_in_its_state_is_unknown_and_27_more_venues_are_fixed():
+    """12/2 daily studies (the venue scan the morning's fix left open): the geocoder asked for 10 answers and, when none
+    was in the named state, took the biggest town of that name anywhere - "Riverdale|NY" (Manhattan, 138 home games)
+    was a street in Glendale, California on PACIFIC time, "Hamilton|NY" (Colgate) was in Ohio, "Clinton|SC"
+    (Presbyterian) in Maryland, "Nassau|Bahamas" (197 games) a beach in Delaware, "Rome|Italy" in Georgia. VENUE_FIX
+    carries the 27 the scan found, and the root is fixed: a named state none of the answers is in = unknown."""
+    import sports_data as sd, sports_weather as sw
+    for k, tz, lon_lo, lon_hi in (("Riverdale|NY|", "America/New_York", -75, -73), ("Hamilton|NY|", "America/New_York", -77, -74),
+                                  ("Clinton|SC|", "America/New_York", -83, -80), ("Clinton|SC|USA", "America/New_York", -83, -80),
+                                  ("Nassau|Bahamas|", "America/Nassau", -79, -76), ("Saint Thomas|Virgin Islands|", "America/St_Thomas", -66, -64),
+                                  ("George Town|Cayman Islands|", "America/Cayman", -82, -80), ("Rome|Italy|", "Europe/Rome", 11, 14),
+                                  ("Paris||", "Europe/Paris", 1, 4), ("Shanghai||", "Asia/Shanghai", 120, 123),
+                                  ("Tokyo|Japan|", "Asia/Tokyo", 138, 141), ("Sydney|NS|Canada", "America/Halifax", -62, -59),
+                                  ("Madison|AL|USA", "America/Chicago", -88, -86), ("Rosemont|PA|", "America/New_York", -76, -75)):
+        fx = sd.VENUE_FIX[k]
+        assert fx[3] == tz and lon_lo < fx[1] < lon_hi, k
+    assert sd.fix_tzo(sd.VENUE_FIX["Riverdale|NY|"], "2026-12-03T00:00Z") == -5.0     # Manhattan's home floor: Eastern, not Pacific
+    assert sd.venue_fix({"city": "Hamilton", "state": "NY", "country": ""})[1] > -77
+    assert sd.venue_fix({"city": "Hamilton", "state": "OH", "country": "USA"}) is None  # the real Hamilton, Ohio is untouched
+    assert sd.venue_fix({"city": "Paris", "state": "TX", "country": "USA"}) is None
+    res = [{"name": "Hamilton", "admin1": "Ohio", "country": "United States", "country_code": "US", "population": 62000,
+            "latitude": 39.4, "longitude": -84.56, "elevation": 181, "timezone": "America/New_York"},
+           {"name": "Hamilton", "admin1": "Ontario", "country": "Canada", "country_code": "CA", "population": 519000,
+            "latitude": 43.25, "longitude": -79.85, "elevation": 100, "timezone": "America/Toronto"}]
+    assert sw.pick(res, "NY", "") is None                                               # not in the answers: unknown, never Ohio
+    assert sw.pick(res, "OH", "")["admin1"] == "Ohio" and sw.pick(res, "ON", "Canada")["admin1"] == "Ontario"
+    assert sw.pick(res, "", "")["admin1"] == "Ohio"                                     # no state named: as before (the US town)
+    rome = [{"name": "Rome", "admin1": "Georgia", "country": "United States", "country_code": "US", "population": 36000,
+             "latitude": 34.26, "longitude": -85.16, "timezone": "America/New_York"},
+            {"name": "Rome", "admin1": "Lazio", "country": "Italy", "country_code": "IT", "population": 2318895,
+             "latitude": 41.89, "longitude": 12.51, "timezone": "Europe/Rome"}]
+    assert sw.pick(rome, "Italy", "")["country"] == "Italy"                             # a country in the state slot is read as one
+    assert sw.pick(rome, "GA", "USA")["admin1"] == "Georgia" and sw.pick(rome, "Bahamas", "") is None
+    keep = sw._get
+    try:
+        sw._get = lambda url: {"results": res}
+        assert sw.geocode("Hamilton", "NY", "") is None and sw.geocode("Hamilton", "OH", "")[1] == -84.56
+    finally:
+        sw._get = keep
+    assert "count=100" in sw.GEO
+
+
 if __name__ == "__main__":
     os.environ.pop("ODDS_API_KEY", None)                 # (11/2: tests never spend the owner's Odds API credits)
     import sports_http as _sh

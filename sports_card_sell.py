@@ -188,6 +188,7 @@ THREE_RUN = 6.0                              # their threes the last 5 this many
 THREE_OPP_LOW = {"ncaab": 29.0, "nba": 33.0}   # teams shooting this or worse from three against them = luck, not defense
 THREE_GOOD = 36.0
 THREE_HOT = 38.0                             # their own threes at this or better on the year = the hot half of 'lucky from three'
+DEF_REASON = True                            # 🛡️ 12/2: the defense-first reason gets its line when the matchup line can't stand
 REB_STACK = 6.0                              # (sports.NCAAB_REB_GAP - the stack's glass weight fires at this season gap)
 GLASS_REASON = 3.0                           # rebounds a game between the margins when the leg CARRIES the glass reason
 FT_GAP = {"ncaab": 5.0, "nba": 3.0}          # free throws a game: ours taken over theirs taken
@@ -838,6 +839,14 @@ def hoops_lines(lg, us, them, pu, pt, pt5, leg, d1="", cmp_ok=True, note=""):
                                     f"🛡️ {us} guard: teams shoot {_r(dfu)}% against 'em{vs} and score {_r(ppg_u_a)} a game. {them} only put up {_r(ppg_t)}.",
                                     f"🛡️ {them} shoot {_r(fgt)}% from the field{vs} and now they get the {us} defense, holding teams to {_r(dfu)}%."],
                         def_r or backed, 9.5 if def_r else 7.5 + (dft - dfu) / 4))
+        elif DEF_REASON and def_r and dfu <= D_FG[lg]:
+            # 🛡️ 12/2 board check (the ⭐ New Hampshire +180 card): the leg carries "a defense-first team against a
+            # bottom-third offense" (+2 of its dog read) and the matchup line above needs THEIR shooting to be poor too
+            # (Harvard shoot 46%) - the card said nothing about the defense the read stood on. Our half alone, a count.
+            out.append(("defense", [f"🛡️ {us} hold teams to {_r(dfu)}% shooting{vs}.",
+                                    f"🛡️ {us} guard: teams shoot {_r(dfu)}% against 'em{vs}.",
+                                    f"🛡️ {T} shoot {_r(dfu)}% on {us}{yr}. Buckets don't come easy."],
+                        True, 9.0))
         if fgu - fgt >= FG_GAP and dft >= dfu and dft >= 44:
             out.append(("shooting", [f"🪣 {us} shoot {_r(fgu)}% from the field{vs}; {them} let teams shoot {_r(dft)}%.",
                                      f"🪣 {them} let teams hit {_r(dft)}% of their shots{vs}. {us} shoot {_r(fgu)}%.",

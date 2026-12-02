@@ -2908,6 +2908,7 @@ def dog_spots(c):
     sc += nba_paint_pts(c)         # 🏀 11/22 daily S1: the NBA dog that shuts the paint +1 / the dog facing one -1 (NBA_PAINT_FROM)
     sc += nhl_sloppy_pts(c)        # 🏒 11/23 daily S4: the hockey dog that gives the puck away on the road -1 (NHL_SLOPPY_FROM)
     sc += nba_second_night_pts(c)  # 🗓️ 12/1 daily S1: the NBA dog on its own second night, the 8 AM price -1 (NBA_SECOND_NIGHT_FROM)
+    sc += top_sat_pts(c)           # 🪑 12/2 daily S1 / S8: the NBA / hockey dog whose top-minutes man sat its last game -1 (TOP_SAT_FROM)
     if nfl_vs_bye(c):
         sc -= NFL_VS_BYE_PTS       # 11/15 TEN STUDIES S1: the NFL dog on a normal week FACING a team off its bye -18.8% on
         #                            234 at the close 2006-26 (train -15.1% / held -23.5%, 15 of 21 seasons down)
@@ -5954,6 +5955,27 @@ def ncaab_road_cover(games, team, start):
     return ((sum(v) / len(v)) if v else None), len(v)
 
 
+ROAD_COLD_DOG_ONLY = True         # 12/2 daily studies (the board check): the ⭐ New Hampshire +180 leg carried the named reason
+#   "Harvard have come up 6.8 points a game short of their number on the road ... that road dog lost 8 of 8 seasons" -
+#   Harvard were the -218 FAVORITE. The 11/4 study is a road DOG (it is the -2 on that dog's score); the home side across
+#   was handed the reason whoever was favored. A reason the study doesn't cover is never a named reason (it can pick a
+#   floor play). False = as before. No read, weight or size moves - the home side never had a weight from it.
+
+
+def _away_is_dog(g, c=None):
+    """Is the road team tonight's dog? The game's own price, else the home candidate's; no price on file = True (as
+    before - nothing known against the reason)."""
+    try:
+        v = float(g.get("ml_away") or 0)
+    except (TypeError, ValueError):
+        v = 0.0
+    if v:
+        return v >= 100
+    if c and c.get("market") == "ml" and c.get("odds"):
+        return c["odds"] < 0
+    return True
+
+
 def mark_ncaab_road_cold(games, cands):
     """road_cm / road_games on every college hoops AWAY side (true road); ncaab_road_cold on a road dog whose road cover
     margin is NCAAB_ROAD_COLD_CM or worse on NCAAB_ROAD_COLD_GAMES+ road games; the home side across gets the fact."""
@@ -5982,6 +6004,9 @@ def mark_ncaab_road_cold(games, cands):
                 c["ncaab_road_cold"] = True
         elif c.get("side") == "home":
             c["opp_road_cm"] = round(cm, 2)
+            if cold and ROAD_COLD_DOG_ONLY and not _away_is_dog(g, c):
+                continue          # 12/2 board check: the study is the road DOG - a road FAVORITE short of its number
+                #                   (Harvard -218 at New Hampshire) is not "that road dog", and the reason is not said
             if cold:
                 c["vs_road_cold"] = True
                 c["reasons"] = c["reasons"] + [f"{g.get('away_name') or 'they'} have come up {-cm:.1f} points a game short "
@@ -6299,6 +6324,44 @@ SCHED_LEADS_FROM = "2026-12-02"       # number; the 11/30 Nuggets +105 posted at
 #   team's last game before 3+ days off: its dog 168 of 493 against 194.9, -17.8%). "9999" = off.
 
 
+TOP_SAT_FROM = "2026-12-03"           # 🪑 12/2 DAILY STUDIES - S1 / S8 (sports_sched.top_sat_last; results/studies/daily_1202/ s_today.py
+TOP_SAT_PTS = {"nba": 1, "nhl": 1}    # s1 s8, s_follow.py f1 f1b): A TOP-MINUTES MAN SAT THE TEAM'S LAST GAME. The second night's
+DAILY_1202_LEADS_FROM = "2026-12-03"  # question one step earlier - what the 8 AM number does not know yet. A team's three men with
+#   the most minutes a game this season (NBA 8+ box games, hockey the three skaters with the most ice time, 10+ games;
+#   each in half of them or more): when one was NOT in the box of the team's last game, the DOG +100..+350 at the EARLY
+#   price (the paid 8 AM look / ESPN's open) - NBA 2020-26 won 897 of 2,754 where that price expected 970.1 (z -2.95),
+#   -11.1% against -6.8% for every dog and -1.8% for the dogs whose three all played (the 8 AM look -10.4% on 1,413 /
+#   the open -11.8% on 1,341; under those dogs 5 of 7 seasons; a price-matched random set as bad 4 of 2,000; not on a
+#   second night -9.7% on 2,239); hockey 2021-26 won 414 of 1,189 against 453.9 (z -2.4), -13.4% against -3.5% (the
+#   8 AM look -21.8% on 233 / the open -11.3% on 956; 5 of 6 seasons down; placebo 2 of 2,000) - the top SCORER by
+#   points is nothing there (159 of 407 against 157.7). Why: the man stays out about 3 times in 4 and the early price
+#   reads as if he might play (those dogs 638 of 2,013 against 703.4); at the close, in the close's own band, the NBA
+#   cell is near the base (1,138 of 3,308 against 1,160.4) - it is the morning number that is off, the one the board
+#   bets. Favorites in the same spot are at their price. A WEIGHT, never a gate or a hold: an NBA / hockey moneyline
+#   dog on / after this Pacific day reads TOP_SAT_PTS less on its dog score (top_sat_pts in dog_spots, inside
+#   STUDY_CAP) - HALF the usual weight on purpose (~450 cells read that day, not replayed on the board). No favorite
+#   read, spread, total or size moves; a posted pick is untouched; unread (no box of the team's LAST game on file, a
+#   short season) = 0. Tracker tags sports_leads.NBA_TOP_SAT_TAG / NHL_TOP_SAT_TAG judge each at 60 graded: over +5% =
+#   that league comes off (0 in TOP_SAT_PTS), -15% or worse = the five checks for the full 2. None in TOP_SAT_FROM =
+#   off. DAILY_1202_LEADS_FROM: stamps the tracker alone reads - was_fav_last (a hockey side that was the favorite
+#   the last time these two met this season: the dog tonight 686 of 1,552 against 661.2; flipped to a small favorite
+#   573 of 1,140 against 597.8) and longest_price (a hockey dog at the longest price of its season: 155 of 517 against
+#   171.0). "9999" = off.
+
+
+def top_sat_pts(c):
+    """🪑 (12/2) what a top-minutes man who sat its last game takes off an NBA / hockey moneyline DOG's score:
+    -TOP_SAT_PTS[league]; 0 for a favorite, a spread, a team whose three all played, an unread team or a game before
+    TOP_SAT_FROM."""
+    lg = c.get("league")
+    if lg not in TOP_SAT_PTS or c.get("market", "ml") != "ml" or (c.get("odds") or 0) < 100:
+        return 0
+    if not TOP_SAT_FROM or (pt_day(c) or "") < TOP_SAT_FROM:
+        return 0
+    n = c.get("top_sat_last")
+    return -TOP_SAT_PTS[lg] if isinstance(n, int) and not isinstance(n, bool) and n >= 1 else 0
+
+
 def mark_sched(games, cands):
     """🗓️ 12/1: second_night on an NBA moneyline side whose team played inside the back-to-back clock (read by
     nba_second_night_pts), alt_hangover / before_break on a hockey moneyline side (the tracker only). Unknown =
@@ -6328,6 +6391,17 @@ def mark_sched(games, cands):
                 x = ss.before_break(games, lg, g[side], start)
                 if x is True:
                     c["before_break"] = True
+            if TOP_SAT_FROM and day >= TOP_SAT_FROM:               # 🪑 12/2: a top-minutes man sat the last game
+                x = ss.top_sat_last(games, lg, g[side], start)
+                if x is not None:
+                    c["top_sat_last"] = x
+            if lg == "nhl" and DAILY_1202_LEADS_FROM and day >= DAILY_1202_LEADS_FROM:   # (the tracker only)
+                x = ss.was_fav_last(games, lg, g, side)
+                if x is not None:
+                    c["was_fav_last"], c["won_last_meeting"] = x
+                x = ss.longest_price(games, lg, g, side)
+                if x is True:
+                    c["longest_price"] = True
         except Exception:                                    # noqa: BLE001 - a weight never breaks the board
             continue
 

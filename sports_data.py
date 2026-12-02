@@ -387,6 +387,48 @@ VENUE_FIX = {   # 🏔️ 11/19 DAILY S2: three cities the geocoder put on a mou
     "London||": (51.5085, -0.1257, 25.0, "Europe/London"),
     "St. Augustine|FL|": (29.8947, -81.3145, 5.0, "America/New_York"),
     "St. Augustine|FL|USA": (29.8947, -81.3145, 5.0, "America/New_York"),
+    # 🗺️ 12/2 daily studies (results/studies/daily_1202/venue_scan.py - every key against its own state): 27 more. The
+    # geocoder asked for 10 answers and, when none was in the named state, took the biggest town of that name anywhere:
+    # "Riverdale|NY" (Manhattan - 138 home games) is a street in Glendale, California on PACIFIC time; "Clinton|SC"
+    # (Presbyterian, 153) sat in Maryland and "Hamilton|NY" (Colgate, 162) in Ohio - the right clock, the trip 500 miles
+    # wrong; and a country in the state slot read as an American town - "Nassau|Bahamas" (197 games, the Atlantis
+    # tournament) a beach in Delaware, "Saint Thomas|Virgin Islands" (97) in North Dakota, "George Town|Cayman Islands"
+    # (78) in South Carolina, "Rome|Italy" in Georgia, "Paris||" in Texas, "Shanghai" in Alabama, "Tokyo" in Texas.
+    # The root is fixed too (sports_weather.pick: a named state none of the answers is in = unknown, never a guess).
+    "Riverdale|NY|": (40.8898, -73.902, 40.0, "America/New_York"),
+    "Riverdale|NY|USA": (40.8898, -73.902, 40.0, "America/New_York"),
+    "Clinton|SC|": (34.4726, -81.8807, 207.0, "America/New_York"),
+    "Clinton|SC|USA": (34.4726, -81.8807, 207.0, "America/New_York"),
+    "Hamilton|NY|": (42.827, -75.5446, 344.0, "America/New_York"),
+    "Hamilton|NY|USA": (42.827, -75.5446, 344.0, "America/New_York"),
+    "Rosemont|PA|": (40.0273, -75.3277, 110.0, "America/New_York"),
+    "Rosemont|PA|USA": (40.0273, -75.3277, 110.0, "America/New_York"),
+    "Madison|AL|": (34.6993, -86.7483, 210.0, "America/Chicago"),
+    "Madison|AL|USA": (34.6993, -86.7483, 210.0, "America/Chicago"),
+    "Nassau|Bahamas|": (25.0582, -77.3431, 5.0, "America/Nassau"),
+    "Freeport|Bahamas|": (26.5333, -78.7, 5.0, "America/Nassau"),
+    "Bimini|Bahamas|": (25.7286, -79.297, 3.0, "America/Nassau"),
+    "George Town|Cayman Islands|": (19.2866, -81.3744, 5.0, "America/Cayman"),
+    "Montego Bay|Jamaica|": (18.4762, -77.8939, 5.0, "America/Jamaica"),
+    "Saint Thomas|Virgin Islands|": (18.3419, -64.9307, 10.0, "America/St_Thomas"),
+    "San Juan|Puerto Rico|": (18.4663, -66.1057, 8.0, "America/Puerto_Rico"),
+    "San Juan||": (18.4663, -66.1057, 8.0, "America/Puerto_Rico"),
+    "Dublin|Ireland|": (53.3331, -6.2489, 17.0, "Europe/Dublin"),
+    "Rome|Italy|": (41.8919, 12.5113, 20.0, "Europe/Rome"),
+    "Ramstein|Germany|": (49.4461, 7.5544, 240.0, "Europe/Berlin"),
+    "Paris||": (48.8534, 2.3488, 42.0, "Europe/Paris"),
+    "Saint-Denis||France": (48.9357, 2.358, 33.0, "Europe/Paris"),
+    "Madrid||": (40.4165, -3.7026, 665.0, "Europe/Madrid"),
+    "Berlin||": (52.5244, 13.4105, 74.0, "Europe/Berlin"),
+    "Shanghai|China|": (31.2222, 121.4581, 12.0, "Asia/Shanghai"),
+    "Shanghai||": (31.2222, 121.4581, 12.0, "Asia/Shanghai"),
+    "Tokyo|Japan|": (35.6895, 139.6917, 40.0, "Asia/Tokyo"),
+    "Nuevo Leon|Mexico|": (25.6751, -100.3185, 540.0, "America/Monterrey"),
+    "Melbourne|VIC|": (-37.814, 144.9633, 25.0, "Australia/Melbourne"),
+    "Belleville|ON|Canada": (44.1628, -77.3832, 80.0, "America/Toronto"),
+    "Sudbury|ON|Canada": (46.49, -80.99, 350.0, "America/Toronto"),
+    "Sydney|NS|Canada": (46.1368, -60.1942, 10.0, "America/Halifax"),
+    "Trois Rivieres|QC|Canada": (46.3433, -72.5421, 20.0, "America/Toronto"),
 }
 _FIX_CITIES = {k.split("|")[0] for k in VENUE_FIX}
 
