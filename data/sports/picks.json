@@ -34787,6 +34787,7 @@
     ],
     "day_game_me": false,
     "dec": 1.8771929824561404,
+    "decider": {},
     "def_first": false,
     "dog_ctx": {
      "cw5": 0,
@@ -34818,6 +34819,10 @@
     "fbs_game": null,
     "fired_on": null,
     "first_timer": false,
+    "flow": {
+     "a": "39,36",
+     "h": "49,38"
+    },
     "form_state": [
      21.0,
      5,
@@ -34906,7 +34911,7 @@
      "A. Swinton": "out"
     },
     "rested_vs_b2b": false,
-    "result": null,
+    "result": "lost",
     "revenge": false,
     "road_opener": false,
     "roster_cut": [
@@ -34915,7 +34920,9 @@
     ],
     "roster_new": 0.336,
     "roster_tin": 0.581,
+    "score": "Florida St 75 @ Tennessee 87",
     "season_games": null,
+    "settled": "2026-12-02T03:11Z",
     "side": "away",
     "sold": [
      "\ud83d\udc4c|1,54,219,25"
@@ -34952,17 +34959,19 @@
    }
   ],
   "p_hit": 0.5,
-  "pnl": 0.0,
+  "pnl": -100.0,
   "posted": "2026-12-01T16:00Z",
   "round": 1,
+  "settled": "2026-12-02T03:11Z",
   "stack_play": {
    "line": 5.5,
    "n": 3,
    "stack": 0.06
   },
   "stake": 100.0,
-  "status": "open",
-  "tier": "value"
+  "status": "lost",
+  "tier": "value",
+  "units": 0.5
  },
  {
   "american": -106,
@@ -35227,6 +35236,15 @@
     ],
     "day_game_me": false,
     "dec": 2.04,
+    "decider": {
+     "k": "",
+     "n": 1,
+     "p": null,
+     "s": "72-68",
+     "type": "ot",
+     "win": "home",
+     "y": null
+    },
     "def_first": false,
     "dog_ctx": {
      "cw5": 2,
@@ -35258,6 +35276,10 @@
     "fbs_game": null,
     "fired_on": null,
     "first_timer": false,
+    "flow": {
+     "a": "29,30,9",
+     "h": "29,30,13"
+    },
     "form_state": [
      35.0,
      4,
@@ -35342,7 +35364,7 @@
     "rep_off_wait": {},
     "rep_status": {},
     "rested_vs_b2b": false,
-    "result": null,
+    "result": "lost",
     "revenge": false,
     "road_cm": -0.5,
     "road_games": 3,
@@ -35353,7 +35375,9 @@
     ],
     "roster_new": 0.364,
     "roster_tin": 0.0,
+    "score": "New Haven 68 @ Delaware St 72",
     "season_games": null,
+    "settled": "2026-12-02T03:11Z",
     "side": "away",
     "sold": [
      "\ud83e\ude91|16.2"
@@ -35392,16 +35416,18 @@
    }
   ],
   "p_hit": 0.5,
-  "pnl": 0.0,
+  "pnl": -100.0,
   "posted": "2026-12-01T16:00Z",
   "round": 1,
+  "settled": "2026-12-02T03:11Z",
   "stack_play": {
    "line": -1.5,
    "n": 2,
    "stack": 0.05
   },
   "stake": 100.0,
-  "status": "open",
-  "tier": "value"
+  "status": "lost",
+  "tier": "value",
+  "units": 0.5
  }
 ]

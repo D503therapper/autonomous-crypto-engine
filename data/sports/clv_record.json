@@ -1,16 +1,16 @@
 {
  "all": {
-  "n": 160,
-  "beat": 56,
+  "n": 162,
+  "beat": 57,
   "same": 65,
-  "worse": 39,
+  "worse": 40,
   "avg_pts": 0.35
  },
  "unit_plays": {
-  "n": 160,
-  "beat": 56,
+  "n": 162,
+  "beat": 57,
   "same": 65,
-  "worse": 39,
+  "worse": 40,
   "avg_pts": 0.35
  },
  "by_kind": {
@@ -29,11 +29,11 @@
    "avg_pts": 1.16
   },
   "play": {
-   "n": 104,
-   "beat": 38,
+   "n": 106,
+   "beat": 39,
    "same": 40,
-   "worse": 26,
-   "avg_pts": 0.38
+   "worse": 27,
+   "avg_pts": 0.39
   },
   "solo": {
    "n": 1,
@@ -59,11 +59,11 @@
    "avg_pts": 0.96
   },
   "ncaab": {
-   "n": 21,
-   "beat": 10,
+   "n": 23,
+   "beat": 11,
    "same": 4,
-   "worse": 7,
-   "avg_pts": 0.47
+   "worse": 8,
+   "avg_pts": 0.52
   },
   "ncaaf": {
    "n": 44,
@@ -2469,6 +2469,34 @@
    "pts": -2.2,
    "units": 0.5,
    "result": "won"
+  },
+  {
+   "date": "2026-12-01",
+   "kind": "play",
+   "lean": false,
+   "league": "ncaab",
+   "team": "Florida St",
+   "market": "spread",
+   "line": 5.5,
+   "odds": -114,
+   "close": -109,
+   "pts": -1.1,
+   "units": 0.5,
+   "result": "lost"
+  },
+  {
+   "date": "2026-12-01",
+   "kind": "play",
+   "lean": false,
+   "league": "ncaab",
+   "team": "New Haven",
+   "market": "spread",
+   "line": -1.5,
+   "odds": 104,
+   "close": -109,
+   "pts": 3.1,
+   "units": 0.5,
+   "result": "lost"
   }
  ]
 }
