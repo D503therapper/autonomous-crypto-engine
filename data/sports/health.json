@@ -1,15 +1,9 @@
 {
- "at": "2026-12-02T09:51Z",
- "fixes": [
-  "studies overdue (9h) - started sports_studies.yml"
- ],
- "problems": [
-  "live tennis scores: tennis Bolkvadze vs Podrez: no points for 564s",
-  "live tennis points: none of 1 live matches has points + server on the 1-second route",
-  "studies last ran 9h ago - restarted"
- ],
+ "at": "2026-12-02T11:23Z",
+ "fixes": [],
+ "problems": [],
  "ok": [
-  "live watcher fresh (84s)",
+  "live watcher fresh (170s)",
   "every finished pick graded",
   "scores route up (200)",
   "question box answers",
@@ -22,12 +16,18 @@
   "all 1 backup sources answering",
   "every live bet today saved",
   "every upcoming game has its real teams",
-  "simulator ran 7h ago",
-  "engine ran 64 min ago",
+  "studies ran 1h ago",
+  "simulator ran 0h ago",
+  "engine ran 25 min ago",
   "pacer running",
   "tennis slate on time"
  ],
  "history": [
+  {
+   "at": "2026-12-02T11:23Z",
+   "fixes": [],
+   "problems": []
+  },
   {
    "at": "2026-12-02T09:51Z",
    "fixes": [
@@ -534,13 +534,6 @@
   },
   {
    "at": "2026-12-01T02:44Z",
-   "fixes": [],
-   "problems": [
-    "live bets on the board but not saved on main: Missouri St (the next page build merges them)"
-   ]
-  },
-  {
-   "at": "2026-12-01T02:41Z",
    "fixes": [],
    "problems": [
     "live bets on the board but not saved on main: Missouri St (the next page build merges them)"
