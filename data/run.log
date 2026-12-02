@@ -33976,3 +33976,36 @@ DEX: $951.78 (-48.22) · Scammed: 1 (-$25.00)
 [2026-12-02 05:05 UTC] crypto/hold_btc  equity $371.69 (-25.7%) 1 open  market DOWN
    social heat top: WLFI 40 (40/0/0), HYPE 39 (35/0/4), RITUAL 37 (37/0/0), MON 29 (29/0/0), PENGU 24 (24/0/0)
 Crumb fetch rate-limited (HTTP 429), continuing without crumb
+   scanner: 964 tickers, sample: {'i': 'BTC_USD', 'h': '61452.36', 'l': '59461.83', 'a': '60099.56', 'v': '3416.4956', 'vv': '206629279.52', 'c': '-0.0064', 'b': '60099.00', 'k': '60099.01', 'oi': '0', 't': 1796187930615}
+   dex scanner: 3,000 pools (solana 1,957 / base 692 / ethereum 351), refresh cycle n/a (hot n/a), 0 calls (0 feed, 429s 0, failed 0), 0 refreshed (0 no pair), +0 added / -0 dropped (dead 0, stale 0, cap 0), movers 0 + warming 0 -> queued 0, screened 0 (passed 0), bought 0
+   dex screen: REJECT NVDAC@base liq $2,298,932 - goplus partial data: is_honeypot/cannot_buy unknown; goplus partial data: is_mintable/hidden_owner/can_take_back_ownership/owner_change_balance/transfer_pausable/is_blacklisted/is_proxy/selfdestruct unknown; top-10 holders 78%; lp locked 0% < 95%
+   dex screen: UNREACHABLE PEJAK@ethereum liq $335,690 - honeypot.is unreachable
+   dashboard push skipped: To https://github.com/D503therapper/autonomous-crypto-engine
+ ! [rejected]              f70c11f833ce5e6a41b9cc257496c4358344346c -> main (fetch first)
+error: failed to push some refs to 'https://githu
+   dex screen: REJECT SNDKC@base liq $1,235,030 - goplus partial data: is_honeypot/cannot_buy unknown; goplus partial data: is_mintable/hidden_owner/can_take_back_ownership/owner_change_balance/transfer_pausable/is_blacklisted/is_proxy/selfdestruct unknown; top-10 holders 84%; lp locked 0% < 95%
+   social: reddit/CryptoMoonShots HTTP 403  (retry in 30 min)
+   social: reddit/SatoshiStreetBets HTTP 403  (retry in 30 min)
+   social: reddit/CryptoCurrency HTTP 403  (retry in 30 min)
+   social: reddit/memecoins HTTP 403  (retry in 30 min)
+   dex screen: REJECT WARREN@solana liq $139,228 - holders unknown; lp holders unknown; rugcheck lp locked 46% < 95%
+   dex screen: UNREACHABLE PEJAK@ethereum liq $350,639 - honeypot.is unreachable
+   dex screen: PASS SNOWMOON@ethereum liq $174,861
+   dex screen: UNREACHABLE PEJAK@ethereum liq $348,969 - honeypot.is unreachable
+   social: reddit/CryptoMoonShots HTTP 403  (retry in 60 min)
+   social: reddit/SatoshiStreetBets HTTP 403  (retry in 60 min)
+   social: reddit/CryptoCurrency HTTP 403  (retry in 60 min)
+   social: reddit/memecoins HTTP 403  (retry in 60 min)
+   dex screen: UNREACHABLE PEJAK@ethereum liq $360,693 - honeypot.is unreachable
+   dex screen: REJECT GDLR@ethereum liq $395,003 - transfer_pausable; is_blacklisted; lp locked 0% < 95%
+   dex scanner: 3,000 pools (solana 1,973 / base 684 / ethereum 343), refresh cycle 121s (hot 117s), 2836 calls (124 feed, 429s 1, failed 2), 81,290 refreshed (8554 no pair), +234 added / -234 dropped (dead 36, stale 0, cap 198), movers 0 + warming 0 -> queued 0, screened 0 (passed 0), bought 0
+[2026-12-02 06:05 UTC] crypto/early_mover equity $0.00 (-100.0%) 0 open  market DOWN
+[2026-12-02 06:05 UTC] crypto/mover     equity $83.86 (-83.2%) 0 open  market DOWN
+[2026-12-02 06:05 UTC] crypto/announce  equity $480.79 (-3.8%) 0 open  market DOWN
+[2026-12-02 06:05 UTC] crypto/chaser    equity $500.00 (+0.0%) 0 open  market DOWN
+[2026-12-02 06:05 UTC] crypto/social_heat equity $307.74 (-38.5%) 3 open  market DOWN
+[2026-12-02 06:05 UTC] crypto/breakout10 equity $385.19 (-23.0%) 0 open  market DOWN
+[2026-12-02 06:05 UTC] crypto/momentum  equity $418.69 (-16.3%) 0 open  market DOWN
+[2026-12-02 06:05 UTC] crypto/breakout  equity $477.30 (-4.5%) 0 open  market DOWN
+[2026-12-02 06:05 UTC] crypto/hold_btc  equity $370.32 (-25.9%) 1 open  market DOWN
+   social heat top: RITUAL 40 (40/0/0), HYPE 37 (37/0/0), MON 29 (29/0/0), WLFI 27 (27/0/0), PENGU 21 (21/0/0)
