@@ -1,32 +1,181 @@
 {
- "at": "2026-12-01T18:36Z",
+ "at": "2026-12-02T05:29Z",
  "fixes": [],
- "problems": [
-  "live tennis points: none of 4 live matches has points + server on the 1-second route",
-  "card audit: SHORT CARD - UNC Greensboro (2026-12-01): a short card: 5 fact lines on a unit play, the floor is 6 - the engine holds no more facts for this side (a new season, a team we don't fully see, or a side with little going for it but the price)"
- ],
+ "problems": [],
  "ok": [
-  "live watcher fresh (11s)",
+  "live watcher fresh (3s)",
   "every finished pick graded",
   "scores route up (200)",
   "question box answers",
-  "double check: 6 injury / starter / price claims on 5 live cards - 5 confirmed by a second source, 1 single-sourced, 0 waiting on a game-day word \u00b7 single: Florida St card (2026-12-01): A. Swinton out - only Covers says so",
-  "card quality: 100/100 on 7 live cards (bad lines the write-up put on them: 0, thin cards: 0, fact lines a card: 4.1, unit cards under the floor: 1)",
+  "card audit: 2 live cards, 5 lines - nothing false, outdated or senseless",
+  "double check: 0 injury / starter / price claims on 0 live cards - 0 confirmed by a second source, 0 single-sourced, 0 waiting on a game-day word",
+  "card quality: 100/100 on 2 live cards (bad lines the write-up put on them: 0, thin cards: 0, fact lines a card: 0.0, unit cards under the floor: 0)",
   "slate check: all 82 of today's games named, priced and looked at",
   "no failed workflows",
   "alerts: engine key works",
   "tennis live prices: 0 live lines, 0 fresh",
-  "all 2 backup sources answering",
+  "all 4 backup sources answering",
   "every live bet today saved",
   "every upcoming game has its real teams",
-  "studies ran 3h ago",
-  "simulator ran 2h ago",
-  "engine ran 47 min ago",
+  "studies ran 5h ago",
+  "simulator ran 3h ago",
+  "engine ran 46 min ago",
   "pacer running",
   "tennis slate on time",
   "main board up"
  ],
  "history": [
+  {
+   "at": "2026-12-02T05:29Z",
+   "fixes": [],
+   "problems": []
+  },
+  {
+   "at": "2026-12-02T05:19Z",
+   "fixes": [],
+   "problems": []
+  },
+  {
+   "at": "2026-12-02T05:08Z",
+   "fixes": [],
+   "problems": []
+  },
+  {
+   "at": "2026-12-02T03:32Z",
+   "fixes": [
+    "live board 10 min stale with games on - sports-live.yml already running"
+   ],
+   "problems": []
+  },
+  {
+   "at": "2026-12-02T03:27Z",
+   "fixes": [],
+   "problems": []
+  },
+  {
+   "at": "2026-12-02T03:15Z",
+   "fixes": [],
+   "problems": []
+  },
+  {
+   "at": "2026-12-02T03:14Z",
+   "fixes": [],
+   "problems": []
+  },
+  {
+   "at": "2026-12-02T03:11Z",
+   "fixes": [],
+   "problems": []
+  },
+  {
+   "at": "2026-12-02T03:00Z",
+   "fixes": [],
+   "problems": []
+  },
+  {
+   "at": "2026-12-02T02:50Z",
+   "fixes": [],
+   "problems": []
+  },
+  {
+   "at": "2026-12-02T02:40Z",
+   "fixes": [
+    "simulator overdue (10h) - started sports_sims.yml"
+   ],
+   "problems": [
+    "simulator last ran 10h ago - restarted"
+   ]
+  },
+  {
+   "at": "2026-12-02T01:07Z",
+   "fixes": [
+    "live board 11 min stale with games on - sports-live.yml already running"
+   ],
+   "problems": []
+  },
+  {
+   "at": "2026-12-02T01:01Z",
+   "fixes": [
+    "live board 5 min stale with games on - sports-live.yml already running"
+   ],
+   "problems": []
+  },
+  {
+   "at": "2026-12-02T00:47Z",
+   "fixes": [],
+   "problems": [
+    "studies last ran 9h ago - restarted"
+   ]
+  },
+  {
+   "at": "2026-12-02T00:46Z",
+   "fixes": [
+    "studies overdue (9h) - started sports_studies.yml"
+   ],
+   "problems": [
+    "studies last ran 9h ago - restarted"
+   ]
+  },
+  {
+   "at": "2026-12-02T00:28Z",
+   "fixes": [],
+   "problems": []
+  },
+  {
+   "at": "2026-12-02T00:02Z",
+   "fixes": [],
+   "problems": []
+  },
+  {
+   "at": "2026-12-01T22:30Z",
+   "fixes": [],
+   "problems": [
+    "live tennis points: none of 2 live matches has points + server on the 1-second route",
+    "card audit: SHORT CARD - UNC Greensboro (2026-12-01): a short card: 5 fact lines on a unit play, the floor is 6 - the engine holds no more facts for this side (a new season, a team we don't fully see, or a side with little going for it but the price)"
+   ]
+  },
+  {
+   "at": "2026-12-01T22:29Z",
+   "fixes": [],
+   "problems": [
+    "live tennis points: none of 2 live matches has points + server on the 1-second route",
+    "card audit: SHORT CARD - UNC Greensboro (2026-12-01): a short card: 5 fact lines on a unit play, the floor is 6 - the engine holds no more facts for this side (a new season, a team we don't fully see, or a side with little going for it but the price)"
+   ]
+  },
+  {
+   "at": "2026-12-01T21:44Z",
+   "fixes": [],
+   "problems": [
+    "live tennis scores: tennis Strakhova vs Wolff: no points for 2614s",
+    "live tennis scores: tennis Osborne vs Gonzalez: no points for 2614s",
+    "live tennis points: none of 2 live matches has points + server on the 1-second route",
+    "card audit: SHORT CARD - UNC Greensboro (2026-12-01): a short card: 5 fact lines on a unit play, the floor is 6 - the engine holds no more facts for this side (a new season, a team we don't fully see, or a side with little going for it but the price)"
+   ]
+  },
+  {
+   "at": "2026-12-01T20:13Z",
+   "fixes": [],
+   "problems": [
+    "live tennis scores: tennis Dodin vs Tubello: no points for 1582s",
+    "live tennis scores: tennis Papamichail vs Tona: no points for 2610s",
+    "live tennis scores: tennis Strakhova vs Wolff: no points for 2610s",
+    "live tennis scores: tennis Osborne vs Gonzalez: no points for 930s",
+    "live tennis points: none of 4 live matches has points + server on the 1-second route",
+    "card audit: SHORT CARD - UNC Greensboro (2026-12-01): a short card: 5 fact lines on a unit play, the floor is 6 - the engine holds no more facts for this side (a new season, a team we don't fully see, or a side with little going for it but the price)"
+   ]
+  },
+  {
+   "at": "2026-12-01T20:12Z",
+   "fixes": [],
+   "problems": [
+    "live tennis scores: tennis Dodin vs Tubello: no points for 1582s",
+    "live tennis scores: tennis Papamichail vs Tona: no points for 2610s",
+    "live tennis scores: tennis Strakhova vs Wolff: no points for 2610s",
+    "live tennis scores: tennis Osborne vs Gonzalez: no points for 930s",
+    "live tennis points: none of 4 live matches has points + server on the 1-second route",
+    "card audit: SHORT CARD - UNC Greensboro (2026-12-01): a short card: 5 fact lines on a unit play, the floor is 6 - the engine holds no more facts for this side (a new season, a team we don't fully see, or a side with little going for it but the price)"
+   ]
+  },
   {
    "at": "2026-12-01T18:36Z",
    "fixes": [],
@@ -435,164 +584,6 @@
     "card audit: NO WHY on the Nuggets card (2026-11-30): a unit card with no line that says WHY we're on this side - no reason the pick carries and no matchup fact (the box scores / the game files held none for this side, or",
     "simulator last ran 9h ago - restarted"
    ]
-  },
-  {
-   "at": "2026-11-30T17:43Z",
-   "fixes": [
-    "studies overdue (10h) - started sports_studies.yml"
-   ],
-   "problems": [
-    "live tennis scores: tennis Ponchet vs Khamutsianskaya: no points for 514s",
-    "live tennis points: none of 4 live matches has points + server on the 1-second route",
-    "card audit: NO WHY on the Nuggets card (2026-11-30): a unit card with no line that says WHY we're on this side - no reason the pick carries and no matchup fact (the box scores / the game files held none for this side, or",
-    "studies last ran 10h ago - restarted"
-   ]
-  },
-  {
-   "at": "2026-11-30T16:09Z",
-   "fixes": [],
-   "problems": [
-    "live tennis scores: tennis Pigato vs Friedsam: no points for 504s",
-    "live tennis points: none of 1 live matches has points + server on the 1-second route"
-   ]
-  },
-  {
-   "at": "2026-11-30T15:24Z",
-   "fixes": [],
-   "problems": [
-    "live tennis scores: tennis Pigato vs Friedsam: no points for 550s",
-    "live tennis scores: tennis Varela vs Vogt: no points for 550s",
-    "live tennis scores: tennis Bernal vs Labrana: no points for 550s",
-    "live tennis scores: tennis Morales vs Osborne: no points for 550s",
-    "live tennis points: none of 4 live matches has points + server on the 1-second route"
-   ]
-  },
-  {
-   "at": "2026-11-30T14:35Z",
-   "fixes": [],
-   "problems": [
-    "live tennis scores: tennis Pigato vs Friedsam: no points for 391s",
-    "live tennis points: none of 1 live matches has points + server on the 1-second route"
-   ]
-  },
-  {
-   "at": "2026-11-30T13:52Z",
-   "fixes": [],
-   "problems": [
-    "live tennis scores: tennis Pigato vs Friedsam: no points for 579s",
-    "live tennis points: none of 1 live matches has points + server on the 1-second route"
-   ]
-  },
-  {
-   "at": "2026-11-30T13:42Z",
-   "fixes": [],
-   "problems": [
-    "live tennis points: none of 1 live matches has points + server on the 1-second route"
-   ]
-  },
-  {
-   "at": "2026-11-30T13:41Z",
-   "fixes": [],
-   "problems": [
-    "live tennis scores: tennis Pigato vs Friedsam: no points for 1261s",
-    "live tennis points: none of 1 live matches has points + server on the 1-second route"
-   ]
-  },
-  {
-   "at": "2026-11-30T13:35Z",
-   "fixes": [],
-   "problems": [
-    "live tennis scores: tennis Pigato vs Friedsam: no points for 1015s",
-    "live tennis points: none of 1 live matches has points + server on the 1-second route"
-   ]
-  },
-  {
-   "at": "2026-11-30T13:26Z",
-   "fixes": [],
-   "problems": [
-    "live tennis scores: tennis Pigato vs Friedsam: no points for 412s",
-    "live tennis points: none of 1 live matches has points + server on the 1-second route"
-   ]
-  },
-  {
-   "at": "2026-11-30T13:15Z",
-   "fixes": [],
-   "problems": []
-  },
-  {
-   "at": "2026-11-30T13:08Z",
-   "fixes": [],
-   "problems": []
-  },
-  {
-   "at": "2026-11-30T11:34Z",
-   "fixes": [],
-   "problems": []
-  },
-  {
-   "at": "2026-11-30T11:24Z",
-   "fixes": [],
-   "problems": [
-    "live tennis scores: tennis Lim vs Iliev: no points for 1628s",
-    "live tennis points: none of 1 live matches has points + server on the 1-second route"
-   ]
-  },
-  {
-   "at": "2026-11-30T11:23Z",
-   "fixes": [],
-   "problems": [
-    "live tennis scores: tennis Lim vs Iliev: no points for 1628s",
-    "live tennis points: none of 1 live matches has points + server on the 1-second route"
-   ]
-  },
-  {
-   "at": "2026-11-30T10:53Z",
-   "fixes": [],
-   "problems": [
-    "live tennis scores: tennis Lim vs Iliev: no points for 513s",
-    "live tennis points: none of 1 live matches has points + server on the 1-second route"
-   ]
-  },
-  {
-   "at": "2026-11-30T09:21Z",
-   "fixes": [],
-   "problems": [
-    "live tennis scores: tennis Ryser vs Pridankina: no points for 302s",
-    "live tennis points: none of 1 live matches has points + server on the 1-second route"
-   ]
-  },
-  {
-   "at": "2026-11-30T09:18Z",
-   "fixes": [],
-   "problems": [
-    "live tennis scores: tennis Ryser vs Pridankina: no points for 302s",
-    "live tennis points: none of 1 live matches has points + server on the 1-second route"
-   ]
-  },
-  {
-   "at": "2026-11-30T09:07Z",
-   "fixes": [],
-   "problems": []
-  },
-  {
-   "at": "2026-11-30T09:06Z",
-   "fixes": [],
-   "problems": []
-  },
-  {
-   "at": "2026-11-30T08:22Z",
-   "fixes": [],
-   "problems": []
-  },
-  {
-   "at": "2026-11-30T06:50Z",
-   "fixes": [],
-   "problems": []
-  },
-  {
-   "at": "2026-11-30T06:49Z",
-   "fixes": [],
-   "problems": []
   }
  ]
 }

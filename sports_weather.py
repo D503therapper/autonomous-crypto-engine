@@ -92,6 +92,10 @@ def sync(games, budget_s=240):
         v = venues.get(_key(g))
         if v and (g.get("elev", "") == "" or (sd.venue_fix(g) and str(g.get("elev")) != str(round(v[2])))):
             g["elev"] = round(v[2])                       # (a blank, or a VENUE_FIX city stamped with the old height)
+        if v and len(v) > 3 and v[3] and sd.venue_fix(g) and g.get("tzo", "") != "":   # (🕐 12/2: a fixed city's
+            z = sd.fix_tzo(sd.venue_fix(g), g.get("start"))                               #  real clock on the row)
+            if z is not None and str(g.get("tzo")) != str(z):
+                g["tzo"] = z
         if v and len(v) > 3 and v[3] and g.get("tzo", "") == "":
             try:
                 at = datetime.strptime(g["start"][:16], "%Y-%m-%dT%H:%M").replace(tzinfo=timezone.utc)

@@ -1,16 +1,16 @@
 {
  "all": {
-  "n": 158,
-  "beat": 55,
+  "n": 163,
+  "beat": 58,
   "same": 65,
-  "worse": 38,
+  "worse": 40,
   "avg_pts": 0.36
  },
  "unit_plays": {
-  "n": 158,
-  "beat": 55,
+  "n": 163,
+  "beat": 58,
   "same": 65,
-  "worse": 38,
+  "worse": 40,
   "avg_pts": 0.36
  },
  "by_kind": {
@@ -29,10 +29,10 @@
    "avg_pts": 1.16
   },
   "play": {
-   "n": 102,
-   "beat": 37,
+   "n": 107,
+   "beat": 40,
    "same": 40,
-   "worse": 25,
+   "worse": 27,
    "avg_pts": 0.4
   },
   "solo": {
@@ -59,11 +59,11 @@
    "avg_pts": 0.96
   },
   "ncaab": {
-   "n": 19,
-   "beat": 9,
+   "n": 24,
+   "beat": 12,
    "same": 4,
-   "worse": 6,
-   "avg_pts": 0.57
+   "worse": 8,
+   "avg_pts": 0.52
   },
   "ncaaf": {
    "n": 44,
@@ -2439,6 +2439,76 @@
    "odds": 105,
    "close": 154,
    "pts": -9.4,
+   "units": 0.5,
+   "result": "lost"
+  },
+  {
+   "date": "2026-12-01",
+   "kind": "play",
+   "lean": false,
+   "league": "ncaab",
+   "team": "UNC Greensboro",
+   "market": "ml",
+   "line": null,
+   "odds": 130,
+   "close": 124,
+   "pts": 1.2,
+   "units": 1.0,
+   "result": "lost"
+  },
+  {
+   "date": "2026-12-01",
+   "kind": "play",
+   "lean": false,
+   "league": "ncaab",
+   "team": "Iowa",
+   "market": "ml",
+   "line": null,
+   "odds": 110,
+   "close": 120,
+   "pts": -2.2,
+   "units": 0.5,
+   "result": "won"
+  },
+  {
+   "date": "2026-12-01",
+   "kind": "play",
+   "lean": false,
+   "league": "ncaab",
+   "team": "Florida St",
+   "market": "spread",
+   "line": 5.5,
+   "odds": -114,
+   "close": -109,
+   "pts": -1.1,
+   "units": 0.5,
+   "result": "lost"
+  },
+  {
+   "date": "2026-12-01",
+   "kind": "play",
+   "lean": false,
+   "league": "ncaab",
+   "team": "Colorado",
+   "market": "spread",
+   "line": -8.5,
+   "odds": -106,
+   "close": -109,
+   "pts": 0.7,
+   "units": 0.5,
+   "result": "won"
+  },
+  {
+   "date": "2026-12-01",
+   "kind": "play",
+   "lean": false,
+   "league": "ncaab",
+   "team": "New Haven",
+   "market": "spread",
+   "line": -1.5,
+   "odds": 104,
+   "close": -109,
+   "pts": 3.1,
    "units": 0.5,
    "result": "lost"
   }

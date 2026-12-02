@@ -29462,7 +29462,8 @@ def test_daily_1119_three_misplaced_cities_are_not_thin_air():
     City), and in college hoops the side it favors won 71 of 108 against 59 expected - nothing to stand a change on."""
     import sports_context as sc
     assert round(sd.VENUE_FIX["Maui|HI|"][2]) == 10 and round(sd.VENUE_FIX["Vancouver|BC|Canada"][2]) == 5
-    assert all(fx[2] < 100 for fx in sd.VENUE_FIX.values())
+    assert all(fx[2] < 100 for k, fx in sd.VENUE_FIX.items() if k.split("|")[0] in ("Maui", "Vancouver", "Santo Domingo"))
+    assert all(fx[2] < 1000 for fx in sd.VENUE_FIX.values())          # (12/2: the time-zone fixes - no fix puts a city up high)
     assert sd.venue_fix({"city": "Vancouver", "state": "BC", "country": "Canada"})[2] == 5.0
     assert sd.venue_fix({"city": "Denver", "state": "CO", "country": "USA"}) is None
     keep = sd.DATA
@@ -33448,6 +33449,45 @@ def test_daily_1201_board_check_the_thin_air_is_said_once_on_a_card():
         assert v.no_repeats([x], why, set(), (), "Colorado") == []
     assert v.no_repeats(list(body), "\U0001fa91 Give me Colorado: UTEP's top scorer sat out their last game.", set(), (), "Colorado") == body
 
+
+
+def test_board_1202_a_misplaced_city_gets_its_real_time_zone():
+    """12/2 board check: the Morehead St +100 card said "Bellarmine is playing off their home time zone. Body clock's
+    off." - Bellarmine is from Louisville and Morehead is in eastern Kentucky, both on Eastern time. The geocoder had put
+    "Morehead|KY" in western Kentucky (Central), so every Morehead St home game carried tzo -6 and the model read Morehead
+    St itself as a Central team. The same scan found Fairfield CT in California, Montreal|PQ in Wisconsin, Moncton|NB in
+    Washington state, London in Ohio and St. Augustine FL in Ontario. VENUE_FIX now carries them, and a game row in a fixed
+    city reads its real clock (tzo) where the games are loaded and where the weather sync writes them."""
+    import sports_data as sd, sports_weather as sw, csv as _csv
+    for k, tz in (("Morehead|KY|", "America/New_York"), ("Morehead|KY|USA", "America/New_York"),
+                  ("Fairfield|CT|", "America/New_York"), ("Montreal|PQ|", "America/Toronto"),
+                  ("Moncton|NB|", "America/Moncton"), ("London|UK|", "Europe/London"), ("London||", "Europe/London"),
+                  ("St. Augustine|FL|", "America/New_York")):
+        assert sd.VENUE_FIX[k][3] == tz, k
+    assert sd.VENUE_FIX["Morehead|KY|"][1] > -84.0 and sd.VENUE_FIX["Fairfield|CT|"][1] > -74.0
+    # winter in Morehead: Eastern standard time = -5; in July = -4
+    assert sd.fix_tzo(sd.VENUE_FIX["Morehead|KY|"], "2026-12-04T00:00Z") == -5.0
+    assert sd.fix_tzo(sd.VENUE_FIX["Morehead|KY|"], "2026-07-04T00:00Z") == -4.0
+    assert sd.fix_tzo(sd.VENUE_FIX["Morehead|KY|"], "bad") is None
+    # load_games heals the row's clock
+    d = tempfile.mkdtemp()
+    old = sd.DATA
+    try:
+        sd.DATA = d
+        os.makedirs(os.path.join(d, "games", "ncaab"))
+        row = {f: "" for f in sd.FIELDS}
+        row.update({"id": "ncaab:1", "league": "ncaab", "start": "2026-12-04T00:00Z", "status": "pre", "home": "1", "away": "2",
+                    "home_name": "Morehead St", "away_name": "Bellarmine", "city": "Morehead", "state": "KY", "country": "",
+                    "elev": "153", "tzo": "-6.0"})
+        other = dict(row, id="ncaab:2", city="Louisville", home_name="Bellarmine", away_name="X", elev="142", tzo="-5.0")
+        with open(os.path.join(d, "games", "ncaab", "2026-12.csv"), "w", newline="") as f:
+            w = _csv.DictWriter(f, fieldnames=sd.FIELDS)
+            w.writeheader(); w.writerow(row); w.writerow(other)
+        g = sd.load_games("ncaab")
+        assert g["ncaab:1"]["tzo"] == "-5.0" and g["ncaab:1"]["elev"] == "226", g["ncaab:1"]
+        assert g["ncaab:2"]["tzo"] == "-5.0" and g["ncaab:2"]["elev"] == "142"        # a city not in the fix list: untouched
+    finally:
+        sd.DATA = old
 
 if __name__ == "__main__":
     os.environ.pop("ODDS_API_KEY", None)                 # (11/2: tests never spend the owner's Odds API credits)

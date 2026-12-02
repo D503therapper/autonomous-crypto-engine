@@ -34211,6 +34211,15 @@
     ],
     "day_game_me": false,
     "dec": 2.3,
+    "decider": {
+     "k": "",
+     "n": 1,
+     "p": null,
+     "s": "83-80",
+     "type": "ot",
+     "win": "home",
+     "y": null
+    },
     "def_first": false,
     "dog_bad": [],
     "dog_ctx": {
@@ -34243,6 +34252,10 @@
     "fbs_game": null,
     "fired_on": null,
     "first_timer": false,
+    "flow": {
+     "a": "35,38,7",
+     "h": "36,37,10"
+    },
     "form_state": [
      -20.0,
      -2,
@@ -34326,7 +34339,7 @@
     "rep_off_wait": {},
     "rep_status": {},
     "rested_vs_b2b": false,
-    "result": null,
+    "result": "lost",
     "revenge": false,
     "road_cm": -1.1,
     "road_games": 5,
@@ -34337,7 +34350,9 @@
     ],
     "roster_new": 0.346,
     "roster_tin": 0.51,
+    "score": "UNC Greensboro 80 @ VMI 83",
     "season_games": null,
+    "settled": "2026-12-02T01:28Z",
     "side": "away",
     "sold": [
      "\ud83e\udea3|40,1",
@@ -34382,12 +34397,14 @@
    "two_at": 5
   },
   "p_hit": 0.4102,
-  "pnl": 0.0,
+  "pnl": -100.0,
   "posted": "2026-12-01T16:00Z",
   "round": 1,
+  "settled": "2026-12-02T01:28Z",
   "stake": 100.0,
-  "status": "open",
-  "tier": "value"
+  "status": "lost",
+  "tier": "value",
+  "units": 1.0
  },
  {
   "american": 110,
@@ -34441,6 +34458,15 @@
     ],
     "day_game_me": false,
     "dec": 2.1,
+    "decider": {
+     "c": "0:04",
+     "k": "",
+     "p": null,
+     "s": "67-66",
+     "type": "late",
+     "win": "away",
+     "y": null
+    },
     "def_first": false,
     "dog_bad": [],
     "dog_ctx": {
@@ -34494,6 +34520,10 @@
     "fbs_game": null,
     "fired_on": null,
     "first_timer": false,
+    "flow": {
+     "a": "33,34",
+     "h": "36,30"
+    },
     "form_state": [
      41.0,
      3,
@@ -34576,7 +34606,7 @@
     "rep_off_wait": {},
     "rep_status": {},
     "rested_vs_b2b": false,
-    "result": null,
+    "result": "won",
     "revenge": false,
     "road_opener": false,
     "roster_cut": [
@@ -34585,8 +34615,10 @@
     ],
     "roster_new": 0.199,
     "roster_tin": 0.118,
+    "score": "Iowa 67 @ Purdue 66",
     "season_games": null,
     "second_half_road": true,
+    "settled": "2026-12-02T02:04Z",
     "side": "away",
     "sold": [
      "\ud83e\udded|1,10,30,1"
@@ -34639,12 +34671,14 @@
    "two_at": 5
   },
   "p_hit": 0.4526,
-  "pnl": 0.0,
+  "pnl": 110.0,
   "posted": "2026-12-01T16:00Z",
   "round": 1,
+  "settled": "2026-12-02T02:04Z",
   "stake": 100.0,
-  "status": "open",
-  "tier": "value"
+  "status": "won",
+  "tier": "value",
+  "units": 0.5
  },
  {
   "american": -114,
@@ -34695,6 +34729,7 @@
     ],
     "day_game_me": false,
     "dec": 1.8771929824561404,
+    "decider": {},
     "def_first": false,
     "dog_ctx": {
      "cw5": 0,
@@ -34726,6 +34761,10 @@
     "fbs_game": null,
     "fired_on": null,
     "first_timer": false,
+    "flow": {
+     "a": "39,36",
+     "h": "49,38"
+    },
     "form_state": [
      21.0,
      5,
@@ -34814,7 +34853,7 @@
      "A. Swinton": "out"
     },
     "rested_vs_b2b": false,
-    "result": null,
+    "result": "lost",
     "revenge": false,
     "road_opener": false,
     "roster_cut": [
@@ -34823,7 +34862,9 @@
     ],
     "roster_new": 0.336,
     "roster_tin": 0.581,
+    "score": "Florida St 75 @ Tennessee 87",
     "season_games": null,
+    "settled": "2026-12-02T03:11Z",
     "side": "away",
     "sold": [
      "\ud83d\udc4c|1,54,219,25"
@@ -34860,17 +34901,19 @@
    }
   ],
   "p_hit": 0.5,
-  "pnl": 0.0,
+  "pnl": -100.0,
   "posted": "2026-12-01T16:00Z",
   "round": 1,
+  "settled": "2026-12-02T03:11Z",
   "stack_play": {
    "line": 5.5,
    "n": 3,
    "stack": 0.06
   },
   "stake": 100.0,
-  "status": "open",
-  "tier": "value"
+  "status": "lost",
+  "tier": "value",
+  "units": 0.5
  },
  {
   "american": -106,
@@ -34921,6 +34964,12 @@
     ],
     "day_game_me": false,
     "dec": 1.9433962264150944,
+    "decider": {
+     "h": "54-24",
+     "s": "88-56",
+     "type": "blowout",
+     "win": "home"
+    },
     "def_first": true,
     "dog_ctx": {
      "cw5": 0,
@@ -34944,6 +34993,10 @@
     "fbs_game": null,
     "fired_on": null,
     "first_timer": false,
+    "flow": {
+     "a": "24,32",
+     "h": "54,34"
+    },
     "form_state": [
      -6.0,
      -1,
@@ -35024,7 +35077,7 @@
     "rep_off_wait": {},
     "rep_status": {},
     "rested_vs_b2b": false,
-    "result": null,
+    "result": "won",
     "revenge": false,
     "road_opener": false,
     "roster_cut": [
@@ -35033,7 +35086,9 @@
     ],
     "roster_new": 0.189,
     "roster_tin": 0.277,
+    "score": "UTEP 56 @ Colorado 88",
     "season_games": null,
+    "settled": "2026-12-02T04:01Z",
     "side": "home",
     "sold": [
      "\ud83e\ude91|17.0",
@@ -35071,17 +35126,19 @@
    }
   ],
   "p_hit": 0.4984,
-  "pnl": 0.0,
+  "pnl": 94.34,
   "posted": "2026-12-01T16:00Z",
   "round": 1,
+  "settled": "2026-12-02T04:01Z",
   "stack_play": {
    "line": -8.5,
    "n": 2,
    "stack": 0.05
   },
   "stake": 100.0,
-  "status": "open",
-  "tier": "value"
+  "status": "won",
+  "tier": "value",
+  "units": 0.5
  },
  {
   "american": 104,
@@ -35135,6 +35192,15 @@
     ],
     "day_game_me": false,
     "dec": 2.04,
+    "decider": {
+     "k": "",
+     "n": 1,
+     "p": null,
+     "s": "72-68",
+     "type": "ot",
+     "win": "home",
+     "y": null
+    },
     "def_first": false,
     "dog_ctx": {
      "cw5": 2,
@@ -35166,6 +35232,10 @@
     "fbs_game": null,
     "fired_on": null,
     "first_timer": false,
+    "flow": {
+     "a": "29,30,9",
+     "h": "29,30,13"
+    },
     "form_state": [
      35.0,
      4,
@@ -35250,7 +35320,7 @@
     "rep_off_wait": {},
     "rep_status": {},
     "rested_vs_b2b": false,
-    "result": null,
+    "result": "lost",
     "revenge": false,
     "road_cm": -0.5,
     "road_games": 3,
@@ -35261,7 +35331,9 @@
     ],
     "roster_new": 0.364,
     "roster_tin": 0.0,
+    "score": "New Haven 68 @ Delaware St 72",
     "season_games": null,
+    "settled": "2026-12-02T03:11Z",
     "side": "away",
     "sold": [
      "\ud83e\ude91|16.2"
@@ -35300,16 +35372,18 @@
    }
   ],
   "p_hit": 0.5,
-  "pnl": 0.0,
+  "pnl": -100.0,
   "posted": "2026-12-01T16:00Z",
   "round": 1,
+  "settled": "2026-12-02T03:11Z",
   "stack_play": {
    "line": -1.5,
    "n": 2,
    "stack": 0.05
   },
   "stake": 100.0,
-  "status": "open",
-  "tier": "value"
+  "status": "lost",
+  "tier": "value",
+  "units": 0.5
  }
 ]
