@@ -571,6 +571,7 @@ def tags(c, sports):
     t += daily_1129_tags(c, sports)                          # 11/29 daily studies: the hockey side that played a day game yesterday (two LEADS)
     t += daily_1130_tags(c, sports)                          # 11/30 daily studies: the favorite's season-low night (the built correction's record) + three LEADS
     t += daily_1201_tags(c, sports)                          # 12/1 daily studies: the NBA dog's second night (the built -1's record) + two hockey LEADS
+    t += daily_1202_tags(c, sports)                          # 12/2 daily studies: a top-minutes man sat the last game (the built -1's two records) + four leads
     t += daily_1119_tags(c, sports)                          # 11/19 daily studies: the NHL dog off a wire-to-wire win vs
     #                                                          a team that never led, the hoops two-scorer dog (two LEADS)
     return t + sharp
@@ -1183,6 +1184,57 @@ NCAAB_2H_ROAD_FAV_TAG = "college hoops second-half road team laying points (fade
 
 NCAAB_GLASS_NIGHT_TAG = "college hoops neutral-floor spread side beat up on the glass last game (fade) (lead)"   # 11/27 daily S2:
 NCAAB_VS_GLASS_NIGHT_TAG = "college hoops neutral-floor spread side across a team beat up on the glass last game (lead)"   # LEADS, judge at 40 each
+
+
+DAILY_1202_FROM = "2026-12-03"   # 12/2 daily studies (results/studies/daily_1202/ S1 / S8 / S4 / S10; sports_sched.py): logs from the 12/3 games
+NBA_TOP_SAT_TAG = "NBA dog whose top-3 minutes man sat its last game, the 8 AM price (the -1's judge)"
+#   the BUILT weight's own record (sports.TOP_SAT_FROM / top_sat_pts): at the early price 897 of 2,754 where it expected
+#   970.1 (z -2.95), -11.1% against -6.8% for every dog, 2020-26 (the paid 8 AM look / ESPN's open, placebo 4 of 2,000).
+#   Judge at 60 graded: over +5% = the weight comes off; -15% or worse = the five checks for the full 2.
+NHL_TOP_SAT_TAG = "NHL dog whose top-3 ice-time skater sat its last game, the 8 AM price (the -1's judge)"
+#   the hockey half: 414 of 1,189 against 453.9 (z -2.4), -13.4% against -3.5%, 2021-26 (placebo 2 of 2,000). The same judge.
+NBA_WHOLE_FAV_TAG = "NBA small fav -150..-101, its top three all played its last game, not a second night, the 8 AM price (lead)"
+#   S1's other side: 555 of 965 where the early price expected 513.3 (z +2.7), +3.7% (the 8 AM look +3.9% / the open
+#   +3.4%); the close moves 0.8 points its way. A LEAD, judge at 60 graded - never read by the board.
+NHL_WAS_FAV_DOG_TAG = "NHL dog that was the favorite the last time these two met this season (lead)"   # S4: 686 of 1,552 where the
+#   close expected 661.2 (z +1.3), -0.4% against -5.7% for every dog (train -6.0% / held +4.5%, the open +9.8% on 470). A LEAD, judge at 60.
+NHL_FLIP_FAV_TAG = "NHL small fav -150..-101 that was the dog the last time these two met this season (fade) (lead)"   # S4, the same
+#   games from the other side: 573 of 1,140 against 597.8 (z -1.5), -8.4% (train -6.9% / held -9.8%, placebo 24 of 2,000);
+#   255 of 532 against 278.6 when it won that meeting. A LEAD, judge at 60 graded.
+NHL_LONGEST_PRICE_TAG = "NHL dog at the longest price of its season, 15+ priced games in (fade) (lead)"   # S10: 155 of 517 against
+#   171.0 (z -1.5), -13.6% (train -12.6% / held -14.5%, the open -21.9% on 193); the NBA twin 42 of 182 against 51.8. A LEAD, judge at 40.
+
+
+def daily_1202_tags(c, sports):
+    """12/2 daily studies: the built top-minutes-man weight's two records + four LEADS (the NBA small favorite at full
+    strength, the hockey price flip both ways, the hockey dog at its longest price) - sports.mark_sched's stamps; the
+    leads are never read by the board."""
+    try:
+        if sports.pt_day(c) < DAILY_1202_FROM:
+            return []
+        t = []
+        lg, mk, o = c.get("league"), c.get("market", "ml"), c.get("odds") or 0
+        if mk != "ml":
+            return []
+        n = c.get("top_sat_last")
+        sat = isinstance(n, int) and not isinstance(n, bool) and n >= 1
+        if 100 <= o <= 350:
+            if lg == "nba" and sat:
+                t.append(NBA_TOP_SAT_TAG)
+            if lg == "nhl" and sat:
+                t.append(NHL_TOP_SAT_TAG)
+            if lg == "nhl" and c.get("was_fav_last") is True:
+                t.append(NHL_WAS_FAV_DOG_TAG)
+            if lg == "nhl" and c.get("longest_price") is True:
+                t.append(NHL_LONGEST_PRICE_TAG)
+        if -150 <= o <= -101:
+            if lg == "nba" and n == 0 and n is not False and c.get("second_night") is False:
+                t.append(NBA_WHOLE_FAV_TAG)
+            if lg == "nhl" and c.get("was_fav_last") is False:
+                t.append(NHL_FLIP_FAV_TAG)
+        return t
+    except Exception:                                        # noqa: BLE001 - a lead never breaks the board
+        return []
 
 
 DAILY_1201_FROM = "2026-12-02"   # 12/1 daily studies (results/studies/daily_1201/ S1 / S2 / S7; sports_sched.py): logs from the 12/2 games

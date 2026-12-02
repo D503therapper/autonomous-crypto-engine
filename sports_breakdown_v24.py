@@ -2511,13 +2511,35 @@ def _box_stat(st, stat):
     return _fnum(st.get(stat))
 
 
-def box_avg(lg, team_id, before, stat, n):
+BOX_D1 = True                # 🧲 12/2 daily studies (the board check - the ⭐ New Hampshire +180 card: "Rebounds a night over the
+#   last 4: New Hampshire 33, Harvard 26. Second chances are ours." - against D1 teams New Hampshire get OUT-rebounded
+#   by 7 a game, worse than Harvard's 4: a team that misses a lot and plays fast piles up rebounds and still loses the
+#   glass every night). The 🧲 box line is a claim about the glass, so it is said only when our rebound MARGIN on the
+#   year (D1 games in college - sports_card_sell.profile) is on the right side of zero and better than theirs; and a
+#   college team's "last 4" box games leave its non-D1 tune-ups out, like every other "lately" line. False = as before.
+
+
+def glass_ours(lg, s_ours, s_theirs, tid, oid):
+    """Do we really win the glass? Our rebound margin a game on the year (D1 games in college) is 0 or better AND
+    better than theirs. A margin the boxes can't give = True (nothing known against the line)."""
+    try:
+        import sports_card_sell as _cs
+        pu, pt = _cs.profile(lg, _real(s_ours, tid, lg), tid), _cs.profile(lg, _real(s_theirs, oid, lg), oid)
+        if not pu or not pt:
+            return True
+        ru, rt = (pu["reb"] - pu["o_reb"]) / pu["n"], (pt["reb"] - pt["o_reb"]) / pt["n"]
+        return ru >= 0 and ru > rt
+    except Exception:                                     # noqa: BLE001
+        return True
+
+
+def box_avg(lg, team_id, before, stat, n, skip=()):
     """The team's total a game in one box-score stat over its last n box scores (every man's line added up) - or None
-    when a box score doesn't carry the stat."""
+    when a box score doesn't carry the stat. `skip`: game ids left out (a college hoops team's non-D1 tune-ups)."""
     try:
         import json as _json
         import sports_absences as _sa
-        last = _sa._real(None, lg, team_id, before)[-n:]
+        last = [x for x in _sa._real(None, lg, team_id, before) if x[1] not in skip][-n:]
     except Exception:                                     # noqa: BLE001
         return None
     if len(last) < n:
@@ -2711,10 +2733,16 @@ def deep_facts(leg, v, g, us, them, tid, oid, lg, s_ours, s_theirs, r_ours, r_th
     # 5. the box-score edges: both teams' totals a game over their last box scores - only a real gap, only ours
     try:
         seen = lg in ("nba", "nhl", "nfl") or bool(s_ours and s_theirs)
+        tune = set()
+        if lg == "ncaab" and BOX_D1:                      # 🧲 12/2: a tune-up is never form - the box edges read D1 games
+            tune = {x.get("id") for gs_, t_ in ((s_ours, tid), (s_theirs, oid)) for x in gs_ or []
+                    if non_d1(lg, _opp_id(x, t_))}
         for stat, gap, n in BOX_EDGE.get(lg, ()) if seen else ():
-            a, b = box_avg(lg, tid, before, stat, n), box_avg(lg, oid, before, stat, n)
+            a, b = box_avg(lg, tid, before, stat, n, tune), box_avg(lg, oid, before, stat, n, tune)
             if a is None or b is None:
                 continue
+            if stat == "rebounds" and BOX_D1 and lg in ("ncaab", "nba") and not glass_ours(lg, s_ours, s_theirs, tid, oid):
+                continue                                  # (12/2: more rebounds a night, and out-rebounded every night)
             if stat == "turnovers":
                 if b - a >= gap and "turn" not in low:
                     say("box_to", [f"🧤 {us} take care of the ball: {a:.0f} turnovers a night over their last {n}, {them} {b:.0f}.",

@@ -14,7 +14,7 @@ from datetime import datetime, timedelta, timezone
 
 import sports_data as sd
 
-GEO = "https://geocoding-api.open-meteo.com/v1/search?name={q}&count=10&language=en&format=json"
+GEO = "https://geocoding-api.open-meteo.com/v1/search?name={q}&count=100&language=en&format=json"
 ARCHIVE = ("https://archive-api.open-meteo.com/v1/archive?latitude={lat}&longitude={lon}&start_date={a}&end_date={b}"
            "&daily=temperature_2m_mean,wind_speed_10m_max,precipitation_sum&temperature_unit=fahrenheit"
            "&wind_speed_unit=mph&timezone=UTC")
@@ -31,7 +31,9 @@ STATES = {"AL": "Alabama", "AK": "Alaska", "AZ": "Arizona", "AR": "Arkansas", "C
           "RI": "Rhode Island", "SC": "South Carolina", "SD": "South Dakota", "TN": "Tennessee", "TX": "Texas",
           "UT": "Utah", "VT": "Vermont", "VA": "Virginia", "WA": "Washington", "WV": "West Virginia",
           "WI": "Wisconsin", "WY": "Wyoming", "ON": "Ontario", "QC": "Quebec", "BC": "British Columbia", "AB": "Alberta",
-          "MB": "Manitoba"}
+          "MB": "Manitoba", "SK": "Saskatchewan", "NS": "Nova Scotia", "NB": "New Brunswick", "PE": "Prince Edward Island",
+          "NL": "Newfoundland and Labrador", "NF": "Newfoundland and Labrador", "PQ": "Quebec", "PR": "Puerto Rico",
+          "UK": "United Kingdom", "England": "United Kingdom"}
 PATH = os.path.join(sd.DATA, "venues.json")
 
 
@@ -55,14 +57,32 @@ def geocode(city, state, country):
     res = (d or {}).get("results") or []
     if not res:
         return None
-    want = STATES.get(state, state)
+    r = pick(res, state, country)
+    if not r:
+        return None
+    return r["latitude"], r["longitude"], r.get("elevation") or 0.0, r.get("timezone") or ""
+
+
+def pick(res, state, country):
+    """The geocoder's answer for THIS city, or None. 🗺️ 12/2 daily studies (the venue scan): a NAMED state - "NY", or a
+    country in the state slot ("Italy", "Bahamas") - that none of the answers is in means the town is UNKNOWN, never the
+    biggest town of that name somewhere else (Hamilton NY read as Hamilton, Ohio; Riverdale NY as a street in Glendale,
+    California on Pacific time; Nassau, Bahamas as a beach in Delaware; Rome, Italy as Rome, Georgia). An unknown venue
+    carries no height and no clock - the reads that use them say nothing."""
+    want = (STATES.get(state, state) or "").lower()
+
+    def named(r):
+        return want in ((r.get("admin1") or "").lower(), (r.get("country") or "").lower())
+    if want:
+        res = [r for r in res if named(r)]
+        if not res:
+            return None
 
     def score(r):
-        return ((r.get("admin1") or "").lower() == (want or "").lower(),
+        return ((r.get("admin1") or "").lower() == want,
                 (country in ("", "USA", "United States")) == (r.get("country_code") == "US"),
                 r.get("population") or 0)
-    r = max(res, key=score)
-    return r["latitude"], r["longitude"], r.get("elevation") or 0.0, r.get("timezone") or ""
+    return max(res, key=score)
 
 
 def _key(g):
