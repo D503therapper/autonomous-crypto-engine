@@ -372,6 +372,21 @@ VENUE_FIX = {   # 🏔️ 11/19 DAILY S2: three cities the geocoder put on a mou
     "Vancouver|BC|Canada": (49.2778, -123.1089, 5.0, "America/Vancouver"),
     "Santo Domingo||": (18.4861, -69.9312, 14.0, "America/Santo_Domingo"),
     "Santo Domingo||Dominican Republic": (18.4861, -69.9312, 14.0, "America/Santo_Domingo"),
+    # 🕐 12/2 board check: the geocoder put six more cities in the wrong place - and the wrong TIME ZONE. "Morehead|KY"
+    # landed in western Kentucky (Central time; Morehead St plays on Eastern) and the 12/3 Morehead St card said
+    # Bellarmine - from Louisville, Eastern - was "playing off their home time zone"; "Fairfield|CT" landed in California
+    # (every Fairfield home game read as a Pacific team's); "Montreal|PQ" in Wisconsin, "Moncton|NB" in Washington state,
+    # "London|UK" / "London||" in Ohio, "St. Augustine|FL" in Ontario. The time zone fixes the games' 'tzo' too.
+    "Morehead|KY|": (38.1840, -83.4327, 226.0, "America/New_York"),
+    "Morehead|KY|USA": (38.1840, -83.4327, 226.0, "America/New_York"),
+    "Fairfield|CT|": (41.1412, -73.2637, 10.0, "America/New_York"),
+    "Fairfield|CT|USA": (41.1412, -73.2637, 10.0, "America/New_York"),
+    "Montreal|PQ|": (45.5088, -73.5878, 216.0, "America/Toronto"),
+    "Moncton|NB|": (46.0945, -64.7965, 30.0, "America/Moncton"),
+    "London|UK|": (51.5085, -0.1257, 25.0, "Europe/London"),
+    "London||": (51.5085, -0.1257, 25.0, "Europe/London"),
+    "St. Augustine|FL|": (29.8947, -81.3145, 5.0, "America/New_York"),
+    "St. Augustine|FL|USA": (29.8947, -81.3145, 5.0, "America/New_York"),
 }
 _FIX_CITIES = {k.split("|")[0] for k in VENUE_FIX}
 
@@ -385,6 +400,16 @@ def venue_fix(g):
     return VENUE_FIX.get(venue_key(g)) if g.get("city") in _FIX_CITIES else None
 
 
+def fix_tzo(fx, start):
+    """🕐 12/2: a VENUE_FIX city's UTC offset on game day (its real time zone), or None."""
+    try:
+        from zoneinfo import ZoneInfo
+        at = datetime.strptime(str(start)[:16], "%Y-%m-%dT%H:%M").replace(tzinfo=timezone.utc)
+        return round(at.astimezone(ZoneInfo(fx[3])).utcoffset().total_seconds() / 3600, 1)
+    except Exception:                                        # noqa: BLE001
+        return None
+
+
 def load_games(league=None):
     """{game id: game} for one league (or all)."""
     games = {}
@@ -392,10 +417,15 @@ def load_games(league=None):
     for p in sorted(glob.glob(pattern)):
         with open(p) as f:
             for row in csv.DictReader(f):
-                if row.get("city") in _FIX_CITIES and row.get("elev", "") != "":   # (🏔️ 11/19: VENUE_FIX)
+                if row.get("city") in _FIX_CITIES:                     # (🏔️ 11/19 / 🕐 12/2: VENUE_FIX)
                     fx = VENUE_FIX.get(venue_key(row))
                     if fx:
-                        row["elev"] = str(round(fx[2]))
+                        if row.get("elev", "") != "":
+                            row["elev"] = str(round(fx[2]))
+                        if row.get("tzo", "") != "":                   # (🕐 12/2: the venue's real clock)
+                            z = fix_tzo(fx, row.get("start"))
+                            if z is not None:
+                                row["tzo"] = str(z)
                 games[row["id"]] = row
     return games
 
