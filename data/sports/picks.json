@@ -35022,6 +35022,12 @@
     ],
     "day_game_me": false,
     "dec": 1.9433962264150944,
+    "decider": {
+     "h": "54-24",
+     "s": "88-56",
+     "type": "blowout",
+     "win": "home"
+    },
     "def_first": true,
     "dog_ctx": {
      "cw5": 0,
@@ -35045,6 +35051,10 @@
     "fbs_game": null,
     "fired_on": null,
     "first_timer": false,
+    "flow": {
+     "a": "24,32",
+     "h": "54,34"
+    },
     "form_state": [
      -6.0,
      -1,
@@ -35125,7 +35135,7 @@
     "rep_off_wait": {},
     "rep_status": {},
     "rested_vs_b2b": false,
-    "result": null,
+    "result": "won",
     "revenge": false,
     "road_opener": false,
     "roster_cut": [
@@ -35134,7 +35144,9 @@
     ],
     "roster_new": 0.189,
     "roster_tin": 0.277,
+    "score": "UTEP 56 @ Colorado 88",
     "season_games": null,
+    "settled": "2026-12-02T04:01Z",
     "side": "home",
     "sold": [
      "\ud83e\ude91|17.0",
@@ -35172,17 +35184,19 @@
    }
   ],
   "p_hit": 0.4984,
-  "pnl": 0.0,
+  "pnl": 94.34,
   "posted": "2026-12-01T16:00Z",
   "round": 1,
+  "settled": "2026-12-02T04:01Z",
   "stack_play": {
    "line": -8.5,
    "n": 2,
    "stack": 0.05
   },
   "stake": 100.0,
-  "status": "open",
-  "tier": "value"
+  "status": "won",
+  "tier": "value",
+  "units": 0.5
  },
  {
   "american": 104,
