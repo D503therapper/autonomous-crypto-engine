@@ -1,11 +1,10 @@
 {
- "at": "2026-12-02T00:47Z",
- "fixes": [],
- "problems": [
-  "studies last ran 9h ago - restarted"
+ "at": "2026-12-02T01:01Z",
+ "fixes": [
+  "live board 5 min stale with games on - sports-live.yml already running"
  ],
+ "problems": [],
  "ok": [
-  "live watcher fresh (142s)",
   "every finished pick graded",
   "scores route up (200)",
   "question box answers",
@@ -16,16 +15,24 @@
   "no failed workflows",
   "alerts: engine key works",
   "tennis live prices: 0 live lines, 0 fresh",
-  "all 10 backup sources answering",
+  "all 9 backup sources answering",
   "every live bet today saved",
   "every upcoming game has its real teams",
+  "studies ran 0h ago",
   "simulator ran 8h ago",
-  "engine ran 30 min ago",
+  "engine ran 43 min ago",
   "pacer running",
   "tennis slate on time",
   "main board up"
  ],
  "history": [
+  {
+   "at": "2026-12-02T01:01Z",
+   "fixes": [
+    "live board 5 min stale with games on - sports-live.yml already running"
+   ],
+   "problems": []
+  },
   {
    "at": "2026-12-02T00:47Z",
    "fixes": [],
@@ -603,14 +610,6 @@
    "at": "2026-11-30T11:34Z",
    "fixes": [],
    "problems": []
-  },
-  {
-   "at": "2026-11-30T11:24Z",
-   "fixes": [],
-   "problems": [
-    "live tennis scores: tennis Lim vs Iliev: no points for 1628s",
-    "live tennis points: none of 1 live matches has points + server on the 1-second route"
-   ]
   }
  ]
 }
