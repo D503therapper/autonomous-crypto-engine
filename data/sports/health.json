@@ -1,12 +1,11 @@
 {
- "at": "2026-12-02T13:29Z",
+ "at": "2026-12-02T13:30Z",
  "fixes": [],
  "problems": [
-  "live tennis scores: tennis Kostovic vs Ponchet: no points for 1152s",
   "live tennis points: none of 1 live matches has points + server on the 1-second route"
  ],
  "ok": [
-  "live watcher fresh (234s)",
+  "live watcher fresh (3s)",
   "every finished pick graded",
   "scores route up (200)",
   "question box answers",
@@ -21,11 +20,18 @@
   "every upcoming game has its real teams",
   "studies ran 3h ago",
   "simulator ran 2h ago",
-  "engine ran 30 min ago",
+  "engine ran 32 min ago",
   "pacer running",
   "tennis slate on time"
  ],
  "history": [
+  {
+   "at": "2026-12-02T13:30Z",
+   "fixes": [],
+   "problems": [
+    "live tennis points: none of 1 live matches has points + server on the 1-second route"
+   ]
+  },
   {
    "at": "2026-12-02T13:29Z",
    "fixes": [],
@@ -545,11 +551,6 @@
   },
   {
    "at": "2026-12-01T05:13Z",
-   "fixes": [],
-   "problems": []
-  },
-  {
-   "at": "2026-12-01T04:39Z",
    "fixes": [],
    "problems": []
   }
