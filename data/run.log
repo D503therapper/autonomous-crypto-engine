@@ -34606,3 +34606,28 @@ DEX: $950.87 (-49.13) · Scammed: 1 (-$25.00)
 [2026-12-02 22:41 UTC] crypto/breakout  equity $477.30 (-4.5%) 0 open  market DOWN
 [2026-12-02 22:41 UTC] crypto/hold_btc  equity $366.85 (-26.6%) 1 open  market DOWN
    social heat top: RITUAL 40 (40/0/0), APE 37 (37/0/0), BTC 29 (29/0/0), STONK 29 (24/0/5), PENGU 27 (27/0/0)
+   scanner: 963 tickers, sample: {'i': 'BTC_USD', 'h': '60701.92', 'l': '58900.01', 'a': '59184.45', 'v': '3724.4771', 'vv': '222160516.03', 'c': '-0.0094', 'b': '59183.31', 'k': '59183.32', 'oi': '0', 't': 1796251312772}
+   dex screen: REJECT ZRO@base liq $243,972 - pool age unknown
+   dex screen: PASS SPX@ethereum liq $7,960,005
+   dex screen: REJECT SPCXON@ethereum liq $1,179,354 - goplus partial data: is_honeypot unknown; goplus partial data: is_mintable/hidden_owner/can_take_back_ownership/owner_change_balance/transfer_pausable/is_blacklisted/selfdestruct unknown; is_proxy; top-10 holders 62%
+   dex screen: UNREACHABLE GROKTIMUS@ethereum liq $305,353 - honeypot.is unreachable
+   listings: coinbase failed (1x, retry in 30s): TimeoutError: The read operation timed out
+   dex screen: REJECT STONK@solana liq $618,421 - lp holders unknown; rugcheck lp locked 0% < 95%
+   listings: coinbase failed (1x, retry in 30s): TimeoutError: The read operation timed out
+   listings: coinbase failed (1x, retry in 30s): TimeoutError: The read operation timed out
+   listings: coinbase failed (1x, retry in 30s): TimeoutError: The read operation timed out
+   social: reddit/CryptoMoonShots HTTP 403  (retry in 30 min)
+   social: reddit/SatoshiStreetBets HTTP 403  (retry in 30 min)
+   social: reddit/CryptoCurrency HTTP 403  (retry in 30 min)
+   social: reddit/memecoins HTTP 403  (retry in 30 min)
+   dex scanner: 2,199 pools (solana 1,517 / base 347 / ethereum 335), refresh cycle 98s (hot 94s), 868 calls (52 feed, 429s 0, failed 1), 24,394 refreshed (4293 no pair), +218 added / -36 dropped (dead 33, stale 3, cap 0), movers 1 + warming 0 -> queued 1, screened 1 (passed 0), bought 0
+[2026-12-02 23:06 UTC] crypto/early_mover equity $0.00 (-100.0%) 0 open  market DOWN
+[2026-12-02 23:06 UTC] crypto/mover     equity $83.86 (-83.2%) 0 open  market DOWN
+[2026-12-02 23:06 UTC] crypto/announce  equity $480.79 (-3.8%) 0 open  market DOWN
+[2026-12-02 23:06 UTC] crypto/chaser    equity $500.00 (+0.0%) 0 open  market DOWN
+[2026-12-02 23:06 UTC] crypto/social_heat equity $300.09 (-40.0%) 2 open  market DOWN
+[2026-12-02 23:06 UTC] crypto/breakout10 equity $385.19 (-23.0%) 0 open  market DOWN
+[2026-12-02 23:06 UTC] crypto/momentum  equity $418.69 (-16.3%) 0 open  market DOWN
+[2026-12-02 23:06 UTC] crypto/breakout  equity $477.30 (-4.5%) 0 open  market DOWN
+[2026-12-02 23:06 UTC] crypto/hold_btc  equity $366.10 (-26.8%) 1 open  market DOWN
+   social heat top: RITUAL 40 (40/0/0), APE 35 (35/0/0), BTC 32 (32/0/0), STONK 30 (27/0/4), PENGU 29 (29/0/0)
