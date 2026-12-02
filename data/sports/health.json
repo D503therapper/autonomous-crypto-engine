@@ -1,5 +1,5 @@
 {
- "at": "2026-12-02T06:02Z",
+ "at": "2026-12-02T07:36Z",
  "fixes": [
   "live board 5 min stale with games on - sports-live.yml already running"
  ],
@@ -15,17 +15,24 @@
   "no failed workflows",
   "alerts: engine key works",
   "tennis live prices: 0 live lines, 0 fresh",
-  "all 3 backup sources answering",
+  "all 1 backup sources answering",
   "every live bet today saved",
   "every upcoming game has its real teams",
-  "studies ran 5h ago",
-  "simulator ran 3h ago",
-  "engine ran 30 min ago",
+  "studies ran 7h ago",
+  "simulator ran 5h ago",
+  "engine ran 59 min ago",
   "pacer running",
   "tennis slate on time",
   "main board up"
  ],
  "history": [
+  {
+   "at": "2026-12-02T07:36Z",
+   "fixes": [
+    "live board 5 min stale with games on - sports-live.yml already running"
+   ],
+   "problems": []
+  },
   {
    "at": "2026-12-02T06:02Z",
    "fixes": [
@@ -550,14 +557,6 @@
    "problems": [
     "live tennis scores: tennis Colmegna vs Kulambayeva: no points for 1674s",
     "live tennis points: none of 2 live matches has points + server on the 1-second route",
-    "card audit: NO WHY on the Nuggets card (2026-11-30): a unit card with no line that says WHY we're on this side - no reason the pick carries and no matchup fact (the box scores / the game files held none for this side, or"
-   ]
-  },
-  {
-   "at": "2026-11-30T20:20Z",
-   "fixes": [],
-   "problems": [
-    "live tennis points: none of 3 live matches has points + server on the 1-second route",
     "card audit: NO WHY on the Nuggets card (2026-11-30): a unit card with no line that says WHY we're on this side - no reason the pick carries and no matchup fact (the box scores / the game files held none for this side, or"
    ]
   }
