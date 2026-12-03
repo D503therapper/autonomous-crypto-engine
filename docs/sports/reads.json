@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-03T19:14Z",
+ "updated": "2026-12-03T20:12Z",
  "games": [
   {
    "id": "ncaab:401920696",
@@ -289,19 +289,17 @@
    "start": "2026-12-04T00:30Z",
    "away": "Islanders",
    "home": "Flyers",
-   "why": "tight",
+   "why": "no_value",
    "board": null,
    "lean": {
-    "team": "Islanders",
-    "opp": "Flyers",
+    "team": "Flyers",
+    "opp": "Islanders",
     "market": "spread",
     "line": 1.5,
-    "odds": -278,
-    "p": 0.717,
+    "odds": -285,
+    "p": 0.711,
     "win_p": 0.5,
-    "reasons": [
-     "the stronger team"
-    ]
+    "reasons": []
    }
   },
   {
@@ -427,7 +425,7 @@
    "emoji": "\ud83c\udfc0",
    "h1": {
     "team": "Cavaliers",
-    "p": 0.557,
+    "p": 0.562,
     "tie": 0.036,
     "name": "1st half"
    },
@@ -436,17 +434,19 @@
    "start": "2026-12-04T01:00Z",
    "away": "Cavaliers",
    "home": "Bulls",
-   "why": "no_value",
+   "why": "tight",
    "board": null,
    "lean": {
     "team": "Cavaliers",
     "opp": "Bulls",
     "market": "ml",
     "line": null,
-    "odds": -173,
-    "p": 0.609,
-    "win_p": 0.609,
-    "reasons": []
+    "odds": -179,
+    "p": 0.616,
+    "win_p": 0.616,
+    "reasons": [
+     "sharp money moving this way"
+    ]
    }
   },
   {
@@ -729,7 +729,7 @@
    "emoji": "\ud83c\udfc8",
    "h1": {
     "team": "Chiefs",
-    "p": 0.506,
+    "p": 0.505,
     "tie": 0.039,
     "name": "1st half"
    },
@@ -746,8 +746,8 @@
     "market": "ml",
     "line": null,
     "odds": -115,
-    "p": 0.53,
-    "win_p": 0.53,
+    "p": 0.529,
+    "win_p": 0.529,
     "reasons": [
      "better QB play lately"
     ]
@@ -933,7 +933,7 @@
     "opp": "Jazz",
     "market": "spread",
     "line": -10.5,
-    "odds": -112,
+    "odds": -107,
     "p": 0.501,
     "win_p": 0.756,
     "reasons": [
@@ -978,8 +978,8 @@
    "emoji": "\ud83c\udfc0",
    "h1": {
     "team": "Fullerton",
-    "p": 0.67,
-    "tie": 0.039,
+    "p": 0.674,
+    "tie": 0.038,
     "name": "1st half"
    },
    "sport": "College Basketball",
@@ -987,19 +987,17 @@
    "start": "2026-12-04T03:00Z",
    "away": "Sacramento St",
    "home": "Fullerton",
-   "why": "tight",
+   "why": "coin_flip",
    "board": null,
    "lean": {
-    "team": "Fullerton",
-    "opp": "Sacramento St",
-    "market": "ml",
-    "line": null,
-    "odds": -298,
-    "p": 0.745,
-    "win_p": 0.745,
-    "reasons": [
-     "the stronger team"
-    ]
+    "team": "Sacramento St",
+    "opp": "Fullerton",
+    "market": "spread",
+    "line": 7.5,
+    "odds": -114,
+    "p": 0.501,
+    "win_p": 0.256,
+    "reasons": []
    }
   },
   {
@@ -1017,7 +1015,7 @@
    "start": "2026-12-04T03:00Z",
    "away": "Stars",
    "home": "Kraken",
-   "why": "no_value",
+   "why": "tight",
    "board": null,
    "lean": {
     "team": "Stars",
@@ -1101,7 +1099,7 @@
    "emoji": "\ud83c\udfd2",
    "h1": {
     "team": "Wild",
-    "p": 0.385,
+    "p": 0.395,
     "tie": 0.298,
     "name": "1st period"
    },
@@ -1117,9 +1115,9 @@
     "opp": "Wild",
     "market": "spread",
     "line": 1.5,
-    "odds": -218,
-    "p": 0.645,
-    "win_p": 0.426,
+    "odds": -205,
+    "p": 0.626,
+    "win_p": 0.407,
     "reasons": []
    }
   },
@@ -1189,7 +1187,7 @@
    "emoji": "\ud83c\udfc0",
    "h1": {
     "team": "Niagara",
-    "p": 0.527,
+    "p": 0.533,
     "tie": 0.043,
     "name": "1st half"
    },
@@ -1205,9 +1203,9 @@
     "opp": "Mount St Marys",
     "market": "ml",
     "line": null,
-    "odds": -138,
-    "p": 0.564,
-    "win_p": 0.564,
+    "odds": -142,
+    "p": 0.572,
+    "win_p": 0.572,
     "reasons": [
      "coughing it up 1.0 more a game than it forces - the turnover-prone small favorite loses to its price (5 of 5 seasons)"
     ]
@@ -1266,9 +1264,9 @@
     "team": "Kansas St",
     "opp": "Seton Hall",
     "market": "spread",
-    "line": 9.5,
-    "odds": -102,
-    "p": 0.503,
+    "line": 10.5,
+    "odds": -109,
+    "p": 0.504,
     "win_p": 0.153,
     "reasons": []
    }
@@ -1311,7 +1309,7 @@
    "emoji": "\ud83c\udfc0",
    "h1": {
     "team": "Fairfield",
-    "p": 0.721,
+    "p": 0.716,
     "tie": 0.036,
     "name": "1st half"
    },
@@ -1329,7 +1327,7 @@
     "line": 8.5,
     "odds": -110,
     "p": 0.502,
-    "win_p": 0.202,
+    "win_p": 0.207,
     "reasons": []
    }
   },
@@ -1339,8 +1337,8 @@
    "emoji": "\ud83c\udfc0",
    "h1": {
     "team": "Siena",
-    "p": 0.604,
-    "tie": 0.041,
+    "p": 0.584,
+    "tie": 0.042,
     "name": "1st half"
    },
    "sport": "College Basketball",
@@ -1355,9 +1353,9 @@
     "opp": "Merrimack",
     "market": "ml",
     "line": null,
-    "odds": -194,
-    "p": 0.663,
-    "win_p": 0.663,
+    "odds": -175,
+    "p": 0.638,
+    "win_p": 0.638,
     "reasons": [
      "the stronger team",
      "out-rebounding people by -2.4 a game to their -11.9 - the books don't price the glass (5 of 5 seasons)"
@@ -1370,7 +1368,7 @@
    "emoji": "\ud83c\udfc0",
    "h1": {
     "team": "Iona",
-    "p": 0.581,
+    "p": 0.586,
     "tie": 0.042,
     "name": "1st half"
    },
@@ -1386,9 +1384,9 @@
     "opp": "Quinnipiac",
     "market": "ml",
     "line": null,
-    "odds": -170,
-    "p": 0.635,
-    "win_p": 0.635,
+    "odds": -175,
+    "p": 0.641,
+    "win_p": 0.641,
     "reasons": [
      "wins inside - the glass / few 3s (beat its price 3 of 3 seasons)"
     ]
@@ -1430,7 +1428,7 @@
    "emoji": "\ud83c\udfc0",
    "h1": {
     "team": "Marist",
-    "p": 0.576,
+    "p": 0.579,
     "tie": 0.042,
     "name": "1st half"
    },
@@ -1446,9 +1444,9 @@
     "opp": "Sacred Heart",
     "market": "ml",
     "line": null,
-    "odds": -172,
-    "p": 0.628,
-    "win_p": 0.628,
+    "odds": -175,
+    "p": 0.633,
+    "win_p": 0.633,
     "reasons": [
      "the stronger team"
     ]
@@ -1552,8 +1550,8 @@
    "emoji": "\ud83c\udfc0",
    "h1": {
     "team": "North Texas",
-    "p": 0.765,
-    "tie": 0.032,
+    "p": 0.758,
+    "tie": 0.033,
     "name": "1st half"
    },
    "sport": "College Basketball",
@@ -1568,9 +1566,9 @@
     "opp": "North Texas",
     "market": "spread",
     "line": 9.5,
-    "odds": -102,
+    "odds": -110,
     "p": 0.503,
-    "win_p": 0.155,
+    "win_p": 0.163,
     "reasons": [
      "off a tune-up against a school that isn't Division I while North Texas just played a real game - teams in that spot beat the spread in 8 of 9 seasons"
     ]
@@ -1582,7 +1580,7 @@
    "emoji": "\ud83c\udfc0",
    "h1": {
     "team": "Sam Houston",
-    "p": 0.479,
+    "p": 0.481,
     "tie": 0.044,
     "name": "1st half"
    },
@@ -1599,8 +1597,8 @@
     "market": "ml",
     "line": null,
     "odds": -120,
-    "p": 0.502,
-    "win_p": 0.502,
+    "p": 0.504,
+    "win_p": 0.504,
     "reasons": [
      "out-rebounding people by +9.2 a game to their +2.7 - the books don't price the glass (5 of 5 seasons)",
      "a small favorite away from home in Nov-Dec - those lose to their price (8 of 8 seasons)",
@@ -1676,8 +1674,8 @@
    "emoji": "\ud83c\udfc8",
    "h1": {
     "team": "New Mexico",
-    "p": 0.623,
-    "tie": 0.032,
+    "p": 0.647,
+    "tie": 0.031,
     "name": "1st half"
    },
    "sport": "College Football",
@@ -1685,21 +1683,17 @@
    "start": "2026-12-05T02:00Z",
    "away": "N Dakota St",
    "home": "New Mexico",
-   "why": "no_value",
+   "why": "coin_flip",
    "board": null,
    "lean": {
-    "team": "New Mexico",
-    "opp": "N Dakota St",
-    "market": "ml",
-    "line": null,
-    "odds": -285,
-    "p": 0.668,
-    "win_p": 0.668,
-    "reasons": [
-     "the stronger team",
-     "sharp money moving this way",
-     "altitude edge"
-    ]
+    "team": "N Dakota St",
+    "opp": "New Mexico",
+    "market": "spread",
+    "line": 9.5,
+    "odds": -110,
+    "p": 0.504,
+    "win_p": 0.277,
+    "reasons": []
    }
   },
   {
@@ -1768,7 +1762,7 @@
    "emoji": "\ud83c\udfc0",
    "h1": {
     "team": "LMU",
-    "p": 0.611,
+    "p": 0.618,
     "tie": 0.041,
     "name": "1st half"
    },
@@ -1784,9 +1778,9 @@
     "opp": "Hawai'i",
     "market": "ml",
     "line": null,
-    "odds": -210,
-    "p": 0.672,
-    "win_p": 0.672,
+    "odds": -218,
+    "p": 0.682,
+    "win_p": 0.682,
     "reasons": [
      "the stronger team",
      "opponent's body clock is off",
@@ -1800,8 +1794,8 @@
    "emoji": "\ud83c\udfd2",
    "h1": {
     "team": "Ducks",
-    "p": 0.404,
-    "tie": 0.297,
+    "p": 0.411,
+    "tie": 0.296,
     "name": "1st period"
    },
    "sport": "NHL",
@@ -1809,19 +1803,17 @@
    "start": "2026-12-05T03:00Z",
    "away": "Kraken",
    "home": "Ducks",
-   "why": "tight",
+   "why": "no_value",
    "board": null,
    "lean": {
-    "team": "Kraken",
-    "opp": "Ducks",
-    "market": "spread",
-    "line": 1.5,
-    "odds": -148,
-    "p": 0.613,
-    "win_p": 0.396,
-    "reasons": [
-     "sharp money moving this way"
-    ]
+    "team": "Ducks",
+    "opp": "Kraken",
+    "market": "ml",
+    "line": null,
+    "odds": -185,
+    "p": 0.626,
+    "win_p": 0.626,
+    "reasons": []
    }
   }
  ]
