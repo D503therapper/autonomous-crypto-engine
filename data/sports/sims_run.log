@@ -3683,3 +3683,17 @@ THE SIMULATOR: tried 120 NEW sim configs (31206 ever) in 230.3s · 2160 cell tes
    closest miss: ncaab|total|blend|ncaab|disp=0.94|form=0.5|gain=2.0|hfa=learned|pace=2.0|park=0|regress=0.4|rest=0 z=2.49
 TODAY'S SIMS: 323 upcoming games x 10000 sims in 11.5s -> data/sports/sim_today.json
 sim run done in 245s
+THE SIMULATOR: tried 120 NEW sim configs (31326 ever) in 133.1s · 2160 cell tests (luck alone would give ~0.502 suspects)
+   new suspects: 0 · promoted to PROVEN: 0 · killed: 0 · proven demoted: 0 · better-sim suspects: 0 (promoted [], killed [])
+   now watching 0 suspects · 0 proven · 0 killed
+   mlb: ml LL sim 0.6828 / mkt 0.6764 / blend 0.6763 (w 0.09) · bets@0.08 n=4330 roi -0.003 z +2.0 | spread LL sim 0.6841 / mkt 0.6752 / blend 0.6753 (w 0.10) · bets@0.02 n=14343 roi -0.032 z +1.1 | total LL sim 0.7050 / mkt 0.6940 / blend 0.6940 (w 0.05) · bets@0.02 n=14882 roi -0.034 z +1.2
+   nba: ml LL sim 0.6163 / mkt 0.5912 / blend 0.5919 (w 0.14) · bets@0.10 n=3285 roi -0.015 z +1.0 | spread LL sim 0.7128 / mkt 0.6944 / blend 0.6946 (w 0.08) · bets@0.06 n=5097 roi -0.036 z +0.6 | total LL sim 0.7122 / mkt 0.6937 / blend 0.6937 (w 0.00) · bets@0.06 n=5022 roi -0.064 z -1.4
+   ncaab: ml LL sim 0.5444 / mkt 0.5215 / blend 0.5216 (w 0.04) · bets@0.08 n=9995 roi -0.083 z +0.2 | spread LL sim 0.7209 / mkt 0.6944 / blend 0.6946 (w 0.08) · bets@0.10 n=9836 roi -0.036 z +0.9 | total LL sim 0.7084 / mkt 0.6935 / blend 0.6939 (w 0.19) · bets@0.04 n=18630 roi -0.018 z +4.0
+   ncaaf: ml LL sim 0.5481 / mkt 0.5156 / blend 0.5156 (w 0.01) · bets@0.04 n=4372 roi -0.078 z +0.2 | spread LL sim 0.7312 / mkt 0.6932 / blend 0.6932 (w 0.00) · bets@0.10 n=2520 roi -0.058 z -0.6 | total LL sim 0.7128 / mkt 0.6931 / blend 0.6931 (w 0.01) · bets@0.10 n=1763 roi -0.035 z +0.5
+   nfl: ml LL sim 0.6325 / mkt 0.6016 / blend 0.6018 (w 0.02) · bets@0.08 n=1013 roi -0.084 z -0.4 | spread LL sim 0.7147 / mkt 0.6944 / blend 0.6955 (w 0.18) · bets@0.10 n=640 roi +0.009 z +1.4 | total LL sim 0.7070 / mkt 0.6935 / blend 0.6935 (w 0.00) · bets@0.02 n=1901 roi -0.037 z +0.3
+   nhl: ml LL sim 0.6697 / mkt 0.6629 / blend 0.6629 (w 0.02) · bets@0.08 n=879 roi -0.018 z +0.3 | spread LL sim 0.6584 / mkt 0.6535 / blend 0.6535 (w 0.14) · bets@0.04 n=4515 roi -0.029 z +1.0 | total LL sim 0.6968 / mkt 0.6922 / blend 0.6922 (w 0.03) · bets@0.04 n=5119 roi -0.029 z +1.1
+   closest miss: nhl|total|thr:0.08|nhl|disp=0.0|form=0.5|gain=3.0|hfa=learned|pace=0.33|park=0|regress=0.4|rest=0 z=2.9
+   closest miss: mlb|ml|thr:0.10|mlb|disp=7.0|form=0.25|gain=1.5|hfa=learned|pace=2.0|park=0|regress=0.1|rest=1 z=2.69
+   closest miss: nhl|total|thr:0.08|nhl|disp=10.0|form=0.5|gain=1.0|hfa=learned|pace=0.5|park=0|regress=0.2|rest=1 z=2.24
+TODAY'S SIMS: 296 upcoming games x 10000 sims in 6.0s -> data/sports/sim_today.json
+sim run done in 141s
