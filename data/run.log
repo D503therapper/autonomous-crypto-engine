@@ -35451,3 +35451,20 @@ $NKLA: No data found, symbol may be delisted
 [2026-12-03 20:06 UTC] stocks/trend     equity $434.20 (-13.2%) 4 open  market DOWN
 [2026-12-03 20:06 UTC] stocks/hold_spy  equity $481.78 (-3.6%) 1 open  market DOWN
    social heat top: STRK 49 (37/0/12), BTC 40 (40/0/0), ALGO 29 (29/0/0), NEAR 24 (24/0/0), SOL 20 (19/0/2)
+   dex screen: REJECT WARREN@solana liq $32,128,322 - holders unknown; lp holders unknown; rugcheck danger: Large Amount of LP Unlocked; rugcheck lp locked 0% < 95%; rugcheck score 60
+   dex screen: REJECT PNUT @solana liq $1,987,799 - top-10 holders 72%
+   dex screen: REJECT QANX@ethereum liq $334,211 - hidden_owner; owner_change_balance; top-10 holders 42%; lp locked 0% < 95%
+   listings: coinbase failed (1x, retry in 30s): TimeoutError: The read operation timed out
+   listings: coinbase failed (1x, retry in 30s): TimeoutError: The read operation timed out
+   dex screen: REJECT MIHAO@solana liq $246,013 - lp holders unknown; rugcheck lp locked 61% < 95%
+   dex scanner: 2,468 pools (solana 1,583 / base 448 / ethereum 437), refresh cycle 109s (hot 104s), 2828 calls (108 feed, 429s 0, failed 1), 81,567 refreshed (10005 no pair), +87 added / -76 dropped (dead 75, stale 1, cap 0), movers 0 + warming 0 -> queued 0, screened 0 (passed 0), bought 0
+[2026-12-03 21:05 UTC] crypto/early_mover equity $0.00 (-100.0%) 0 open  market DOWN
+[2026-12-03 21:05 UTC] crypto/mover     equity $91.31 (-81.7%) 2 open  market DOWN
+[2026-12-03 21:05 UTC] crypto/announce  equity $480.79 (-3.8%) 0 open  market DOWN
+[2026-12-03 21:05 UTC] crypto/chaser    equity $500.00 (+0.0%) 0 open  market DOWN
+[2026-12-03 21:05 UTC] crypto/social_heat equity $291.31 (-41.7%) 2 open  market DOWN
+[2026-12-03 21:05 UTC] crypto/breakout10 equity $385.19 (-23.0%) 0 open  market DOWN
+[2026-12-03 21:05 UTC] crypto/momentum  equity $418.69 (-16.3%) 0 open  market DOWN
+[2026-12-03 21:05 UTC] crypto/breakout  equity $477.30 (-4.5%) 0 open  market DOWN
+[2026-12-03 21:05 UTC] crypto/hold_btc  equity $331.25 (-33.7%) 1 open  market DOWN
+   social heat top: BTC 45 (40/0/5), STRK 35 (35/0/0), ALGO 32 (32/0/0), ETH 21 (21/0/0), QI 20 (0/0/20)
