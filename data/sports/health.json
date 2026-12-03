@@ -1,6 +1,8 @@
 {
- "at": "2026-12-03T16:03Z",
- "fixes": [],
+ "at": "2026-12-03T16:08Z",
+ "fixes": [
+  "live board 10 min stale with games on - sports-live.yml already running"
+ ],
  "problems": [
   "live tennis scores: tennis Tona vs Vogt: no points for 385s",
   "live tennis scores: tennis Cherubini vs Rencheli: no points for 385s",
@@ -9,7 +11,6 @@
   "live tennis points: none of 4 live matches has points + server on the 1-second route"
  ],
  "ok": [
-  "live watcher fresh (293s)",
   "every finished pick graded",
   "scores route up (200)",
   "question box answers",
@@ -25,11 +26,25 @@
   "every upcoming game has its real teams",
   "studies ran 1h ago",
   "simulator ran 1h ago",
-  "engine ran 23 min ago",
+  "engine ran 29 min ago",
   "pacer running",
-  "tennis slate on time"
+  "tennis slate on time",
+  "main board up"
  ],
  "history": [
+  {
+   "at": "2026-12-03T16:08Z",
+   "fixes": [
+    "live board 10 min stale with games on - sports-live.yml already running"
+   ],
+   "problems": [
+    "live tennis scores: tennis Tona vs Vogt: no points for 385s",
+    "live tennis scores: tennis Cherubini vs Rencheli: no points for 385s",
+    "live tennis scores: tennis Gonzalez vs Strakhova: no points for 385s",
+    "live tennis scores: tennis Semenistaja vs Labrana: no points for 385s",
+    "live tennis points: none of 4 live matches has points + server on the 1-second route"
+   ]
+  },
   {
    "at": "2026-12-03T16:03Z",
    "fixes": [],
@@ -585,11 +600,6 @@
    "fixes": [
     "live board 9 min stale with games on - sports-live.yml already running"
    ],
-   "problems": []
-  },
-  {
-   "at": "2026-12-02T05:45Z",
-   "fixes": [],
    "problems": []
   }
  ]
