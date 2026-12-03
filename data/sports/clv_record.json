@@ -1,17 +1,17 @@
 {
  "all": {
-  "n": 163,
+  "n": 164,
   "beat": 58,
   "same": 65,
-  "worse": 40,
-  "avg_pts": 0.36
+  "worse": 41,
+  "avg_pts": 0.34
  },
  "unit_plays": {
-  "n": 163,
+  "n": 164,
   "beat": 58,
   "same": 65,
-  "worse": 40,
-  "avg_pts": 0.36
+  "worse": 41,
+  "avg_pts": 0.34
  },
  "by_kind": {
   "dog": {
@@ -29,11 +29,11 @@
    "avg_pts": 1.16
   },
   "play": {
-   "n": 107,
+   "n": 108,
    "beat": 40,
    "same": 40,
-   "worse": 27,
-   "avg_pts": 0.4
+   "worse": 28,
+   "avg_pts": 0.38
   },
   "solo": {
    "n": 1,
@@ -59,11 +59,11 @@
    "avg_pts": 0.96
   },
   "ncaab": {
-   "n": 24,
+   "n": 25,
    "beat": 12,
    "same": 4,
-   "worse": 8,
-   "avg_pts": 0.52
+   "worse": 9,
+   "avg_pts": 0.43
   },
   "ncaaf": {
    "n": 44,
@@ -2511,6 +2511,20 @@
    "pts": 3.1,
    "units": 0.5,
    "result": "lost"
+  },
+  {
+   "date": "2026-12-02",
+   "kind": "play",
+   "lean": false,
+   "league": "ncaab",
+   "team": "New Hampshire",
+   "market": "ml",
+   "line": null,
+   "odds": 180,
+   "close": 195,
+   "pts": -1.8,
+   "units": 2.0,
+   "result": "won"
   }
  ]
 }
