@@ -1,12 +1,12 @@
 {
- "at": "2026-12-03T11:24Z",
+ "at": "2026-12-03T11:36Z",
  "fixes": [],
  "problems": [
-  "live tennis scores: tennis Falkowska vs Podrez: no points for 2609s",
+  "live tennis scores: tennis Falkowska vs Podrez: no points for 435s",
   "live tennis points: none of 1 live matches has points + server on the 1-second route"
  ],
  "ok": [
-  "live watcher fresh (160s)",
+  "live watcher fresh (245s)",
   "every finished pick graded",
   "scores route up (200)",
   "question box answers",
@@ -21,11 +21,19 @@
   "every upcoming game has its real teams",
   "studies ran 4h ago",
   "simulator ran 4h ago",
-  "engine ran 8 min ago",
+  "engine ran 20 min ago",
   "pacer running",
   "tennis slate on time"
  ],
  "history": [
+  {
+   "at": "2026-12-03T11:36Z",
+   "fixes": [],
+   "problems": [
+    "live tennis scores: tennis Falkowska vs Podrez: no points for 435s",
+    "live tennis points: none of 1 live matches has points + server on the 1-second route"
+   ]
+  },
   {
    "at": "2026-12-03T11:24Z",
    "fixes": [],
@@ -523,13 +531,6 @@
    "problems": [
     "simulator last ran 10h ago - restarted"
    ]
-  },
-  {
-   "at": "2026-12-02T01:07Z",
-   "fixes": [
-    "live board 11 min stale with games on - sports-live.yml already running"
-   ],
-   "problems": []
   }
  ]
 }
