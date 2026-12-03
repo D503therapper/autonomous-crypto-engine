@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-03T10:12Z",
+ "updated": "2026-12-03T10:22Z",
  "games": [
   {
    "id": "ncaab:401920696",
@@ -336,8 +336,8 @@
    "emoji": "\ud83c\udfc0",
    "h1": {
     "team": "Heat",
-    "p": 0.674,
-    "tie": 0.032,
+    "p": 0.671,
+    "tie": 0.033,
     "name": "1st half"
    },
    "sport": "NBA",
@@ -354,7 +354,7 @@
     "line": -10.5,
     "odds": -110,
     "p": 0.501,
-    "win_p": 0.772,
+    "win_p": 0.769,
     "reasons": [
      "the stronger team",
      "opponent drama: coach fired"
@@ -726,7 +726,7 @@
    "emoji": "\ud83c\udfc8",
    "h1": {
     "team": "Chiefs",
-    "p": 0.511,
+    "p": 0.51,
     "tie": 0.039,
     "name": "1st half"
    },
@@ -743,8 +743,8 @@
     "market": "ml",
     "line": null,
     "odds": -120,
-    "p": 0.537,
-    "win_p": 0.537,
+    "p": 0.536,
+    "win_p": 0.536,
     "reasons": [
      "better QB play lately",
      "sharp money moving this way"
@@ -1243,6 +1243,64 @@
    }
   },
   {
+   "id": "nhl:401892855",
+   "league": "nhl",
+   "emoji": "\ud83c\udfd2",
+   "h1": {
+    "team": "Islanders",
+    "p": 0.396,
+    "tie": 0.297,
+    "name": "1st period"
+   },
+   "sport": "NHL",
+   "season": "regular season",
+   "start": "2026-12-05T00:00Z",
+   "away": "Sharks",
+   "home": "Islanders",
+   "why": "no_value",
+   "board": null,
+   "lean": {
+    "team": "Sharks",
+    "opp": "Islanders",
+    "market": "spread",
+    "line": 1.5,
+    "odds": -200,
+    "p": 0.63,
+    "win_p": 0.413,
+    "reasons": []
+   }
+  },
+  {
+   "id": "nhl:401892856",
+   "league": "nhl",
+   "emoji": "\ud83c\udfd2",
+   "h1": {
+    "team": "Blues",
+    "p": 0.448,
+    "tie": 0.29,
+    "name": "1st period"
+   },
+   "sport": "NHL",
+   "season": "regular season",
+   "start": "2026-12-05T01:00Z",
+   "away": "Blackhawks",
+   "home": "Blues",
+   "why": "no_value",
+   "board": null,
+   "lean": {
+    "team": "Blues",
+    "opp": "Blackhawks",
+    "market": "ml",
+    "line": null,
+    "odds": -263,
+    "p": 0.695,
+    "win_p": 0.695,
+    "reasons": [
+     "the stronger team"
+    ]
+   }
+  },
+  {
    "id": "ncaaf:401869542",
    "league": "ncaaf",
    "emoji": "\ud83c\udfc8",
@@ -1337,6 +1395,36 @@
    }
   },
   {
+   "id": "nhl:401892857",
+   "league": "nhl",
+   "emoji": "\ud83c\udfd2",
+   "h1": {
+    "team": "Sabres",
+    "p": 0.412,
+    "tie": 0.296,
+    "name": "1st period"
+   },
+   "sport": "NHL",
+   "season": "regular season",
+   "start": "2026-12-05T02:00Z",
+   "away": "Sabres",
+   "home": "Canucks",
+   "why": "no_value",
+   "board": null,
+   "lean": {
+    "team": "Sabres",
+    "opp": "Canucks",
+    "market": "ml",
+    "line": null,
+    "odds": -182,
+    "p": 0.636,
+    "win_p": 0.636,
+    "reasons": [
+     "the stronger team"
+    ]
+   }
+  },
+  {
    "id": "nba:401909451",
    "league": "nba",
    "emoji": "\ud83c\udfc0",
@@ -1364,6 +1452,34 @@
     "reasons": [
      "the stronger team"
     ]
+   }
+  },
+  {
+   "id": "nhl:401892858",
+   "league": "nhl",
+   "emoji": "\ud83c\udfd2",
+   "h1": {
+    "team": "Ducks",
+    "p": 0.411,
+    "tie": 0.296,
+    "name": "1st period"
+   },
+   "sport": "NHL",
+   "season": "regular season",
+   "start": "2026-12-05T03:00Z",
+   "away": "Kraken",
+   "home": "Ducks",
+   "why": "no_value",
+   "board": null,
+   "lean": {
+    "team": "Ducks",
+    "opp": "Kraken",
+    "market": "ml",
+    "line": null,
+    "odds": -185,
+    "p": 0.627,
+    "win_p": 0.627,
+    "reasons": []
    }
   }
  ]
