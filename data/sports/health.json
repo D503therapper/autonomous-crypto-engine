@@ -1,14 +1,11 @@
 {
- "at": "2026-12-03T17:44Z",
+ "at": "2026-12-03T17:54Z",
  "fixes": [],
  "problems": [
-  "live tennis scores: tennis Tona vs Vogt: no points for 392s",
-  "live tennis scores: tennis Gonzalez vs Strakhova: no points for 392s",
-  "live tennis points: none of 2 live matches has points + server on the 1-second route",
   "card audit: SHORT CARD - UC Davis (2026-12-03): a short card: 4 fact lines on a unit play, the floor is 6 - the engine holds no more facts for this side (a new season, a team we don't fully see, or a side with little going for it but the price)"
  ],
  "ok": [
-  "live watcher fresh (57s)",
+  "live watcher fresh (13s)",
   "every finished pick graded",
   "scores route up (200)",
   "question box answers",
@@ -22,13 +19,20 @@
   "every live bet today saved",
   "every upcoming game has its real teams",
   "studies ran 3h ago",
-  "simulator ran 2h ago",
-  "engine ran 37 min ago",
+  "simulator ran 3h ago",
+  "engine ran 47 min ago",
   "pacer running",
   "tennis slate on time",
   "main board up"
  ],
  "history": [
+  {
+   "at": "2026-12-03T17:54Z",
+   "fixes": [],
+   "problems": [
+    "card audit: SHORT CARD - UC Davis (2026-12-03): a short card: 4 fact lines on a unit play, the floor is 6 - the engine holds no more facts for this side (a new season, a team we don't fully see, or a side with little going for it but the price)"
+   ]
+  },
   {
    "at": "2026-12-03T17:44Z",
    "fixes": [],
@@ -595,13 +599,6 @@
    "at": "2026-12-02T07:41Z",
    "fixes": [
     "live board 10 min stale with games on - sports-live.yml already running"
-   ],
-   "problems": []
-  },
-  {
-   "at": "2026-12-02T07:36Z",
-   "fixes": [
-    "live board 5 min stale with games on - sports-live.yml already running"
    ],
    "problems": []
   }
