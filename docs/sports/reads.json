@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-03T01:22Z",
+ "updated": "2026-12-03T01:29Z",
  "games": [
   {
    "id": "ncaab:401911396",
@@ -160,8 +160,8 @@
    "away": "UMass Lowell",
    "home": "Georgetown",
    "h1": null,
-   "why": "started",
-   "done": false,
+   "why": "final",
+   "done": true,
    "board": null,
    "lean": null
   },
@@ -1090,98 +1090,6 @@
    "done": false,
    "board": null,
    "lean": null
-  },
-  {
-   "id": "ncaab:401917955",
-   "league": "ncaab",
-   "emoji": "\ud83c\udfc0",
-   "h1": {
-    "team": "Wyoming",
-    "p": 0.834,
-    "tie": 0.026,
-    "name": "1st half"
-   },
-   "sport": "College Basketball",
-   "season": "regular season",
-   "start": "2026-12-03T02:00Z",
-   "away": "Austin Peay",
-   "home": "Wyoming",
-   "why": "coin_flip",
-   "board": null,
-   "lean": {
-    "team": "Austin Peay",
-    "opp": "Wyoming",
-    "market": "spread",
-    "line": 13.5,
-    "odds": -103,
-    "p": 0.507,
-    "win_p": 0.091,
-    "reasons": [
-     "sharp money moving this way"
-    ]
-   }
-  },
-  {
-   "id": "ncaab:401918058",
-   "league": "ncaab",
-   "emoji": "\ud83c\udfc0",
-   "h1": {
-    "team": "California",
-    "p": 0.478,
-    "tie": 0.044,
-    "name": "1st half"
-   },
-   "sport": "College Basketball",
-   "season": "regular season",
-   "start": "2026-12-03T02:00Z",
-   "away": "California",
-   "home": "Utah",
-   "why": "coin_flip",
-   "board": null,
-   "lean": {
-    "team": "California",
-    "opp": "Utah",
-    "market": "ml",
-    "line": null,
-    "odds": -115,
-    "p": 0.5,
-    "win_p": 0.5,
-    "reasons": [
-     "the stronger team",
-     "sharp money moving this way",
-     "the turnover matchup is ours by 6.5 a 100 possessions (what each team forces against what it gives away) - the dog on the wrong end of that lost -17% to its price (5 of 5 seasons)"
-    ]
-   }
-  },
-  {
-   "id": "nba:401910083",
-   "league": "nba",
-   "emoji": "\ud83c\udfc0",
-   "h1": {
-    "team": "Suns",
-    "p": 0.635,
-    "tie": 0.034,
-    "name": "1st half"
-   },
-   "sport": "NBA",
-   "season": "regular season",
-   "start": "2026-12-03T02:00Z",
-   "away": "Kings",
-   "home": "Suns",
-   "why": "coin_flip",
-   "board": null,
-   "lean": {
-    "team": "Suns",
-    "opp": "Kings",
-    "market": "spread",
-    "line": -9.5,
-    "odds": -105,
-    "p": 0.501,
-    "win_p": 0.721,
-    "reasons": [
-     "the stronger team"
-    ]
-   }
   },
   {
    "id": "ncaab:401906763",
