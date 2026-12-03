@@ -1,6 +1,6 @@
 {
- "matches": 73230,
- "rated": 57298,
+ "matches": 73231,
+ "rated": 57299,
  "weights": [
   0.001,
   0.868,
@@ -201,8 +201,8 @@
    }
   },
   "wta": {
-   "rated": 30962,
-   "fit": 28962,
+   "rated": 30963,
+   "fit": 28963,
    "graded": 2000,
    "own_weights": true,
    "weights": [
@@ -220,14 +220,14 @@
      5.377
     ]
    },
-   "acc": 0.6445,
-   "logloss": 0.6219,
-   "acc_elo": 0.6455,
-   "logloss_elo": 0.6222,
+   "acc": 0.644,
+   "logloss": 0.6223,
+   "acc_elo": 0.645,
+   "logloss_elo": 0.6227,
    "life": {
     "base": {
-     "logloss": 0.6219,
-     "acc": 0.6445
+     "logloss": 0.6223,
+     "acc": 0.644
     },
     "graded": 2000,
     "graded_with_both_ages": 2000,
@@ -241,7 +241,7 @@
      "28-29": -0.02588,
      "30-31": -0.03765,
      "32-33": -0.04356,
-     "34-35": -0.04008,
+     "34-35": -0.04007,
      "36-37": -0.02564,
      "38+": -0.05758
     },
@@ -250,7 +250,7 @@
      "18-19": 2775,
      "20-21": 6313,
      "22-23": 9081,
-     "24-25": 10315,
+     "24-25": 10317,
      "26-27": 9824,
      "28-29": 8199,
      "30-31": 5549,
@@ -264,10 +264,10 @@
      "experience": {
       "n": 2000,
       "active": 2000,
-      "logloss": 0.6194,
-      "acc": 0.647,
-      "gain_mnats": 2.516,
-      "z": 1.47,
+      "logloss": 0.6199,
+      "acc": 0.6465,
+      "gain_mnats": 2.462,
+      "z": 1.43,
       "weights": {
        "exp": -0.0773,
        "big": 0.1858
@@ -276,10 +276,10 @@
      "age": {
       "n": 2000,
       "active": 2000,
-      "logloss": 0.6211,
-      "acc": 0.653,
-      "gain_mnats": 0.804,
-      "z": 1.03,
+      "logloss": 0.6215,
+      "acc": 0.6525,
+      "gain_mnats": 0.831,
+      "z": 1.06,
       "weights": {
        "age_gap": -0.0599,
        "age_curve": 0.0705,
@@ -291,8 +291,8 @@
      "young_vs_aging": {
       "n": 2000,
       "active": 173,
-      "logloss": 0.6215,
-      "acc": 0.645,
+      "logloss": 0.622,
+      "acc": 0.6445,
       "gain_mnats": 0.363,
       "z": 2.33,
       "weights": {
@@ -303,24 +303,24 @@
      "last_match": {
       "n": 2000,
       "active": 1933,
-      "logloss": 0.622,
-      "acc": 0.6415,
-      "gain_mnats": -0.069,
-      "z": -0.07,
+      "logloss": 0.6224,
+      "acc": 0.641,
+      "gain_mnats": -0.085,
+      "z": -0.08,
       "weights": {
-       "last_sets": -0.026,
-       "last_dist": 0.0664,
+       "last_sets": -0.0262,
+       "last_dist": 0.0665,
        "last_long": -0.1362,
-       "rest": -0.1429
+       "rest": -0.143
       }
      },
      "streaks": {
       "n": 2000,
       "active": 636,
-      "logloss": 0.6218,
-      "acc": 0.645,
-      "gain_mnats": 0.132,
-      "z": 0.28,
+      "logloss": 0.6222,
+      "acc": 0.6445,
+      "gain_mnats": 0.14,
+      "z": 0.3,
       "weights": {
        "lost2": -0.1,
        "won3": 0.0112
@@ -329,22 +329,22 @@
      "first_set": {
       "n": 2000,
       "active": 1974,
-      "logloss": 0.6217,
-      "acc": 0.6445,
-      "gain_mnats": 0.173,
-      "z": 0.36,
+      "logloss": 0.6222,
+      "acc": 0.644,
+      "gain_mnats": 0.162,
+      "z": 0.34,
       "weights": {
-       "fs_rate": 0.2537,
-       "f2_rate": 0.1707
+       "fs_rate": 0.2536,
+       "f2_rate": 0.1703
       }
      },
      "injury": {
       "n": 2000,
-      "active": 1701,
-      "logloss": 0.6213,
-      "acc": 0.649,
-      "gain_mnats": 0.603,
-      "z": 1.03,
+      "active": 1702,
+      "logloss": 0.6218,
+      "acc": 0.6485,
+      "gain_mnats": 0.584,
+      "z": 1.0,
       "weights": {
        "inj_recent": -0.1792,
        "inj_12m": 0.1877
@@ -353,8 +353,8 @@
      "travel": {
       "n": 2000,
       "active": 36,
-      "logloss": 0.622,
-      "acc": 0.645,
+      "logloss": 0.6225,
+      "acc": 0.6445,
       "gain_mnats": -0.11,
       "z": -0.63,
       "weights": {
@@ -370,9 +370,9 @@
    }
   }
  },
- "acc": 0.645,
- "logloss": 0.6251,
- "acc_elo": 0.6448,
- "logloss_elo": 0.6258,
- "updated": "2026-12-03T20:09Z"
+ "acc": 0.6448,
+ "logloss": 0.6253,
+ "acc_elo": 0.6445,
+ "logloss_elo": 0.626,
+ "updated": "2026-12-03T21:15Z"
 }
