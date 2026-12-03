@@ -34873,3 +34873,43 @@ DEX: $950.87 (-49.13) · Scammed: 1 (-$25.00)
 [2026-12-03 08:06 UTC] crypto/breakout  equity $477.30 (-4.5%) 0 open  market DOWN
 [2026-12-03 08:06 UTC] crypto/hold_btc  equity $350.23 (-30.0%) 1 open  market DOWN
    social heat top: BTC 40 (40/0/0), RITUAL 35 (35/0/0), SOL 26 (19/0/8), ETH 24 (24/0/0), PENGU 21 (21/0/0)
+   dex screen: REJECT CARDS@solana liq $2,865,684 - top-10 holders 73%
+   dex screen: REJECT SYRUP@ethereum liq $913,224 - goplus partial data: is_honeypot unknown; goplus partial data: is_mintable/hidden_owner/can_take_back_ownership/owner_change_balance/transfer_pausable/is_blacklisted/selfdestruct unknown; is_proxy; top-10 holders 48%; lp locked 0% < 95%
+   dex screen: REJECT CBXRP@base liq $488,326 - pool age unknown
+   dex screen: REJECT MOG@ethereum liq $3,659,715 - top-10 holders 47%
+   dex screen: REJECT SNDKC@base liq $1,231,410 - goplus partial data: is_honeypot/cannot_buy unknown; goplus partial data: is_mintable/hidden_owner/can_take_back_ownership/owner_change_balance/transfer_pausable/is_blacklisted/is_proxy/selfdestruct unknown; top-10 holders 83%; lp locked 0% < 95%
+   social: reddit/CryptoMoonShots HTTP 403  (retry in 240 min)
+   social: reddit/SatoshiStreetBets HTTP 403  (retry in 240 min)
+   social: reddit/CryptoCurrency HTTP 403  (retry in 240 min)
+   social: reddit/memecoins HTTP 403  (retry in 240 min)
+   dex screen: REJECT SPCXC@base liq $1,087,439 - goplus partial data: is_honeypot/cannot_buy unknown; goplus partial data: is_mintable/hidden_owner/can_take_back_ownership/owner_change_balance/transfer_pausable/is_blacklisted/is_proxy/selfdestruct unknown; top-10 holders 73%; lp locked 0% < 95%
+   listings: coinbase failed (1x, retry in 30s): TimeoutError: The read operation timed out
+   dex screen: REJECT SURPLUS@base liq $985,484 - transfer_pausable; is_mintable; lp locked 0% < 95%
+   scanner: ALGO: +5.3% in 15 min on 11.9x volume @ 0.09234 spread 0.33%
+   take-off: BUY ALGO (scanner mover): ALGO: +5.3% in 15 min on 11.9x volume @ 0.09234 spread 0.33%
+   >> crypto/mover: BUY $37.58 of ALGO @ 0.092432 (scanner mover)
+   scanner: ALGO: +5.2% in 15 min on 12.4x volume @ 0.09177 spread 0.24%
+   scanner: ALGO: +6.1% in 15 min on 13.5x volume @ 0.09313 spread 0.32%
+   scanner: ALGO: +9.1% in 32 min on 17.6x volume @ 0.09415 spread 0.35%
+   scanner: ALGO: +8.6% in 30 min on 12.7x volume @ 0.09512 spread 0.26%
+   dex screen: PASS S-CLAUDIA@solana liq $101,154
+   scanner: ALGO: +9.3% in 30 min on 12.8x volume @ 0.09563 spread 0.26%
+   scanner: ALGO: +12.2% in 61 min on 11.9x volume @ 0.09721 spread 0.04%
+   scanner: ALGO: +13.7% in 60 min on 11.7x volume @ 0.09801 spread 0.43%
+   scanner: ALGO: +13.4% in 60 min on 11.8x volume @ 0.09733 spread 0.24%
+   scanner: ALGO: +12.6% in 60 min on 11.6x volume @ 0.09631 spread 0.26%
+   scanner: ALGO: +12.1% in 60 min on 11.9x volume @ 0.0957 spread 0.41%
+   dex screen: REJECT WETH@solana liq $3,760,146 - mint authority; top-10 holders 78%
+   dex screen: REJECT ELSA@base liq $575,771 - top-10 holders 89%; lp locked 0% < 95%
+   listings: coinbase failed (1x, retry in 30s): TimeoutError: The read operation timed out
+   dex scanner: 2,169 pools (solana 1,435 / base 351 / ethereum 383), refresh cycle 91s (hot 87s), 2948 calls (108 feed, 429s 0, failed 0), 85,196 refreshed (13178 no pair), +73 added / -59 dropped (dead 52, stale 7, cap 0), movers 0 + warming 0 -> queued 0, screened 0 (passed 0), bought 0
+[2026-12-03 09:06 UTC] crypto/early_mover equity $0.00 (-100.0%) 0 open  market DOWN
+[2026-12-03 09:06 UTC] crypto/mover     equity $83.99 (-83.2%) 1 open  market DOWN
+[2026-12-03 09:06 UTC] crypto/announce  equity $480.79 (-3.8%) 0 open  market DOWN
+[2026-12-03 09:06 UTC] crypto/chaser    equity $500.00 (+0.0%) 0 open  market DOWN
+[2026-12-03 09:06 UTC] crypto/social_heat equity $295.80 (-40.8%) 0 open  market DOWN
+[2026-12-03 09:06 UTC] crypto/breakout10 equity $385.19 (-23.0%) 0 open  market DOWN
+[2026-12-03 09:06 UTC] crypto/momentum  equity $418.69 (-16.3%) 0 open  market DOWN
+[2026-12-03 09:06 UTC] crypto/breakout  equity $477.30 (-4.5%) 0 open  market DOWN
+[2026-12-03 09:06 UTC] crypto/hold_btc  equity $349.01 (-30.2%) 1 open  market DOWN
+   social heat top: BTC 37 (37/0/0), APE 29 (16/0/13), ALGO 27 (27/0/0), RITUAL 24 (24/0/0), ETH 22 (19/0/4)
