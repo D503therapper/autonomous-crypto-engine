@@ -1,36 +1,35 @@
 {
- "updated": "2026-12-03T22:23Z",
+ "updated": "2026-12-03T23:24Z",
  "games": [
   {
    "id": "ncaab:401920696",
    "league": "ncaab",
    "emoji": "\ud83c\udfc0",
-   "h1": {
-    "team": "Princeton",
-    "p": 0.532,
-    "tie": 0.043,
-    "name": "1st half"
-   },
    "sport": "College Basketball",
    "season": "regular season",
    "start": "2026-12-03T23:00Z",
    "away": "Princeton",
    "home": "Vermont",
-   "why": "no_value",
+   "h1": null,
+   "why": "started",
+   "done": false,
    "board": null,
-   "lean": {
-    "team": "Princeton",
-    "opp": "Vermont",
-    "market": "ml",
-    "line": null,
-    "odds": -155,
-    "p": 0.576,
-    "win_p": 0.576,
-    "reasons": [
-     "sharp money moving this way",
-     "the turnover matchup is ours by 8.5 a 100 possessions (what each team forces against what it gives away) - the dog on the wrong end of that lost -17% to its price (5 of 5 seasons)"
-    ]
-   }
+   "lean": null
+  },
+  {
+   "id": "ncaab:401916292",
+   "league": "ncaab",
+   "emoji": "\ud83c\udfc0",
+   "sport": "College Basketball",
+   "season": "regular season",
+   "start": "2026-12-03T23:00Z",
+   "away": "W Illinois",
+   "home": "Indiana",
+   "h1": null,
+   "why": "started",
+   "done": false,
+   "board": null,
+   "lean": null
   },
   {
    "id": "nhl:401892845",
@@ -157,7 +156,7 @@
    "emoji": "\ud83c\udfc0",
    "h1": {
     "team": "James Madison",
-    "p": 0.529,
+    "p": 0.537,
     "tie": 0.043,
     "name": "1st half"
    },
@@ -173,13 +172,13 @@
     "opp": "Elon",
     "market": "ml",
     "line": null,
-    "odds": -148,
-    "p": 0.581,
-    "win_p": 0.581,
+    "odds": -155,
+    "p": 0.592,
+    "win_p": 0.592,
     "reasons": [
      "the stronger team",
-     "wins inside - the glass / few 3s (beat its price 3 of 3 seasons)",
-     "out-rebounding people by +7.4 a game to their -0.9 - the books don't price the glass (5 of 5 seasons)"
+     "sharp money moving this way",
+     "wins inside - the glass / few 3s (beat its price 3 of 3 seasons)"
     ]
    }
   },
@@ -263,7 +262,7 @@
     "opp": "South Dakota",
     "market": "ml",
     "line": null,
-    "odds": -112,
+    "odds": -108,
     "p": 0.513,
     "win_p": 0.513,
     "reasons": [
@@ -278,7 +277,7 @@
    "emoji": "\ud83c\udfd2",
    "h1": {
     "team": "Islanders",
-    "p": 0.35,
+    "p": 0.357,
     "tie": 0.299,
     "name": "1st period"
    },
@@ -287,19 +286,17 @@
    "start": "2026-12-04T00:30Z",
    "away": "Islanders",
    "home": "Flyers",
-   "why": "tight",
+   "why": "no_value",
    "board": null,
    "lean": {
-    "team": "Islanders",
-    "opp": "Flyers",
+    "team": "Flyers",
+    "opp": "Islanders",
     "market": "spread",
     "line": 1.5,
-    "odds": -290,
-    "p": 0.717,
-    "win_p": 0.5,
-    "reasons": [
-     "the stronger team"
-    ]
+    "odds": -278,
+    "p": 0.699,
+    "win_p": 0.486,
+    "reasons": []
    }
   },
   {
@@ -352,7 +349,7 @@
     "opp": "Wizards",
     "market": "spread",
     "line": -10.5,
-    "odds": -110,
+    "odds": -106,
     "p": 0.501,
     "win_p": 0.763,
     "reasons": [
@@ -728,8 +725,8 @@
    "league": "nfl",
    "emoji": "\ud83c\udfc8",
    "h1": {
-    "team": "Chiefs",
-    "p": 0.504,
+    "team": "Rams",
+    "p": 0.483,
     "tie": 0.039,
     "name": "1st half"
    },
@@ -741,15 +738,16 @@
    "why": "coin_flip",
    "board": null,
    "lean": {
-    "team": "Chiefs",
-    "opp": "Rams",
-    "market": "ml",
-    "line": null,
-    "odds": -113,
-    "p": 0.528,
-    "win_p": 0.528,
+    "team": "Rams",
+    "opp": "Chiefs",
+    "market": "spread",
+    "line": 1.5,
+    "odds": -127,
+    "p": 0.509,
+    "win_p": 0.504,
     "reasons": [
-     "better QB play lately"
+     "the stronger team",
+     "revenge game"
     ]
    }
   },
@@ -917,7 +915,7 @@
    "emoji": "\ud83c\udfc0",
    "h1": {
     "team": "Trail Blazers",
-    "p": 0.66,
+    "p": 0.665,
     "tie": 0.033,
     "name": "1st half"
    },
@@ -933,9 +931,9 @@
     "opp": "Jazz",
     "market": "spread",
     "line": -10.5,
-    "odds": -108,
+    "odds": -112,
     "p": 0.501,
-    "win_p": 0.756,
+    "win_p": 0.761,
     "reasons": [
      "the stronger team"
     ]
@@ -1039,7 +1037,7 @@
    "emoji": "\ud83c\udfc0",
    "h1": {
     "team": "UC Irvine",
-    "p": 0.761,
+    "p": 0.757,
     "tie": 0.033,
     "name": "1st half"
    },
@@ -1054,10 +1052,10 @@
     "team": "UC Riverside",
     "opp": "UC Irvine",
     "market": "spread",
-    "line": 9.5,
-    "odds": -111,
-    "p": 0.503,
-    "win_p": 0.16,
+    "line": 8.5,
+    "odds": -105,
+    "p": 0.502,
+    "win_p": 0.163,
     "reasons": [
      "sharp money moving this way",
      "off a tune-up against a school that isn't Division I while UC Irvine just played a real game - teams in that spot beat the spread in 8 of 9 seasons"
@@ -1130,7 +1128,7 @@
    "emoji": "\ud83c\udfc0",
    "h1": {
     "team": "UC San Diego",
-    "p": 0.817,
+    "p": 0.813,
     "tie": 0.028,
     "name": "1st half"
    },
@@ -1148,7 +1146,7 @@
     "line": 12.5,
     "odds": -111,
     "p": 0.506,
-    "win_p": 0.106,
+    "win_p": 0.11,
     "reasons": []
    }
   },
@@ -1295,7 +1293,7 @@
     "opp": "Seton Hall",
     "market": "spread",
     "line": 10.5,
-    "odds": -109,
+    "odds": -115,
     "p": 0.504,
     "win_p": 0.153,
     "reasons": []
@@ -1595,9 +1593,9 @@
     "team": "Bradley",
     "opp": "North Texas",
     "market": "spread",
-    "line": 10.5,
-    "odds": -117,
-    "p": 0.504,
+    "line": 9.5,
+    "odds": -110,
+    "p": 0.503,
     "win_p": 0.167,
     "reasons": [
      "sharp money moving this way",
