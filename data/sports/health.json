@@ -1,9 +1,9 @@
 {
- "at": "2026-12-03T05:30Z",
+ "at": "2026-12-03T05:40Z",
  "fixes": [],
  "problems": [],
  "ok": [
-  "live watcher fresh (16s)",
+  "live watcher fresh (112s)",
   "every finished pick graded",
   "scores route up (200)",
   "question box answers",
@@ -14,17 +14,22 @@
   "no failed workflows",
   "alerts: engine key works",
   "tennis live prices: 0 live lines, 0 fresh",
-  "all 4 backup sources answering",
+  "all 3 backup sources answering",
   "every live bet today saved",
   "every upcoming game has its real teams",
   "studies ran 8h ago",
   "simulator ran 8h ago",
-  "engine ran 12 min ago",
+  "engine ran 23 min ago",
   "pacer running",
   "tennis slate on time",
   "main board up"
  ],
  "history": [
+  {
+   "at": "2026-12-03T05:40Z",
+   "fixes": [],
+   "problems": []
+  },
   {
    "at": "2026-12-03T05:30Z",
    "fixes": [],
@@ -539,19 +544,6 @@
    "fixes": [],
    "problems": [
     "live tennis points: none of 4 live matches has points + server on the 1-second route",
-    "card audit: SHORT CARD - UNC Greensboro (2026-12-01): a short card: 5 fact lines on a unit play, the floor is 6 - the engine holds no more facts for this side (a new season, a team we don't fully see, or a side with little going for it but the price)"
-   ]
-  },
-  {
-   "at": "2026-12-01T18:35Z",
-   "fixes": [],
-   "problems": [
-    "live tennis scores: tennis Burel vs Ngounoue: no points for 2845s",
-    "live tennis scores: tennis Semenistaja vs Egorova: no points for 2845s",
-    "live tennis scores: tennis Cherubini vs Akli: no points for 2845s",
-    "live tennis scores: tennis Rencheli vs Lepchenko: no points for 2845s",
-    "live tennis scores: tennis Romero vs Vogt: no points for 1710s",
-    "live tennis points: none of 5 live matches has points + server on the 1-second route",
     "card audit: SHORT CARD - UNC Greensboro (2026-12-01): a short card: 5 fact lines on a unit play, the floor is 6 - the engine holds no more facts for this side (a new season, a team we don't fully see, or a side with little going for it but the price)"
    ]
   }
