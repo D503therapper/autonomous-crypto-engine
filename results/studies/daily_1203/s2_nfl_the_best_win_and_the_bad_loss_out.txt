@@ -1,0 +1,160 @@
+
+== dog +100..+350
+POOL every side                                                                        n  1864 won  658 vs  661.7 expected (z -0.18) flat   -4.9% | train -1.0%/816 held -7.9%/1048 | open -10.5%/583
+      seasons 18:-7/192 19:+2/200 20:-10/211 21:+10/213 22:-6/227 23:-10/226 24:-20/239 25:+9/211 26:-12/145
+BOTH 4+ games in                                                                       n  1377 won  476 vs  487.5 expected (z -0.65) flat   -6.5% | train -0.6%/601 held -11.1%/776 | open -10.9%/394
+      seasons 18:+0/142 19:-1/149 20:-9/154 21:+8/156 22:-13/174 23:-9/172 24:-30/182 25:+19/158 26:-24/90
+      price-matched placebo: 356 of 2000 random same-price sets did as badly
+RATED ABOVE them                                                                       n   256 won  102 vs  104.7 expected (z -0.35) flat   -7.1% | train +4.8%/114 held -16.7%/142 | open -11.4%/36
+      seasons 18:-12/30 19:-20/28 20:+29/20 21:+24/36 22:-4/33 23:-25/37 24:-11/38 25:-13/18 26:-42/16
+      price-matched placebo: 577 of 2000 random same-price sets did as badly
+rated above them | no such loss                                                        n   112 won   47 vs   45.9 expected (z +0.22) flat   -1.5% | train +7.1%/48 held -7.9%/64 | open -7.5%/18
+      seasons 18:-16/12 19:-20/14 20:+4/9 21:+60/13 22:-4/14 23:+17/14 24:-25/18 25:+10/8 26:-32/10
+      price-matched placebo: 1188 of 2000 random same-price sets did as badly
+rated above them | they have no such win                                               n   120 won   49 vs   49.2 expected (z -0.04) flat   -5.0% | train +14.0%/58 held -22.7%/62 | open -46.3%/18
+      seasons 18:-9/14 19:+9/15 20:+4/11 21:+43/18 22:-26/13 23:-14/16 24:-14/18 25:-48/8 26:-29/7
+      price-matched placebo: 951 of 2000 random same-price sets did as badly
+RATED BELOW them                                                                       n  1121 won  374 vs  382.8 expected (z -0.56) flat   -6.4% | train -1.9%/487 held -9.9%/634 | open -10.8%/358
+      seasons 18:+3/112 19:+3/121 20:-15/134 21:+3/120 22:-15/141 23:-5/135 24:-36/144 25:+23/140 26:-20/74
+      price-matched placebo: 594 of 2000 random same-price sets did as badly
+rated below them | no such win                                                         n   628 won  220 vs  209.1 expected (z +0.94) flat   +2.5% | train +5.1%/272 held +0.5%/356 | open -4.7%/197
+      seasons 18:+18/60 19:+12/69 20:-14/84 21:+11/59 22:+1/80 23:+21/69 24:-40/80 25:+43/74 26:-25/53
+      price-matched placebo: 1917 of 2000 random same-price sets did as badly
+rated below them | they have no such loss                                              n   640 won  216 vs  213.4 expected (z +0.22) flat   -3.2% | train +3.9%/286 held -8.9%/354 | open -16.6%/198
+      seasons 18:+3/57 19:+8/68 20:-2/86 21:+7/75 22:-9/79 23:-12/69 24:-26/86 25:+20/73 26:-17/47
+      price-matched placebo: 1414 of 2000 random same-price sets did as badly
+rated below them | NEITHER                                                             n   383 won  135 vs  123.8 expected (z +1.24) flat   +6.2% | train +7.2%/179 held +5.4%/204 | open -5.5%/114
+      seasons 18:-1/35 19:+18/45 20:-2/57 21:+15/42 22:+7/45 23:+19/35 24:-28/50 25:+65/38 26:-26/36
+      price-matched placebo: 1948 of 2000 random same-price sets did as badly
+rated below them | WE BEAT a team rated above THEM                                     n   493 won  154 vs  173.7 expected (z -1.88) flat  -17.7% | train -10.7%/215 held -23.1%/278 | open -18.2%/161
+      seasons 18:-14/52 19:-8/52 20:-17/50 21:-5/61 22:-36/61 23:-32/66 24:-30/64 25:-1/66 26:-8/21
+      price-matched placebo: 16 of 2000 random same-price sets did as badly
+rated below them | we beat a team rated above them AWAY from home                      n   251 won   82 vs   89.2 expected (z -0.96) flat  -13.7% | train -6.6%/113 held -19.5%/138 | open -19.4%/85
+      seasons 18:-1/22 19:-23/32 20:+3/28 21:-2/31 22:-26/25 23:-29/29 24:-29/45 25:+7/34 26:-26/5
+      price-matched placebo: 295 of 2000 random same-price sets did as badly
+rated above them | THEY BEAT a team rated above US                                     n   136 won   53 vs   55.5 expected (z -0.44) flat   -9.0% | train -4.8%/56 held -12.0%/80 | open +23.4%/18
+      seasons 18:-14/16 19:-53/13 20:+60/9 21:+6/18 22:+11/20 23:-33/21 24:-8/20 25:+15/10 26:-52/9
+      price-matched placebo: 553 of 2000 random same-price sets did as badly
+rated below them | THEY LOST to a team rated below US                                  n   481 won  158 vs  169.4 expected (z -1.10) flat  -10.7% | train -10.2%/201 held -11.0%/280 | open -3.7%/160
+      seasons 18:+3/55 19:-3/53 20:-39/48 21:-5/45 22:-22/62 23:+2/66 24:-50/58 25:+26/67 26:-26/27
+      price-matched placebo: 275 of 2000 random same-price sets did as badly
+rated above them | WE LOST to a team rated below THEM                                  n   144 won   55 vs   58.8 expected (z -0.66) flat  -11.5% | train +3.1%/66 held -23.9%/78 | open -15.4%/18
+      seasons 18:-9/18 19:-20/14 20:+49/11 21:+4/23 22:-4/19 23:-51/23 24:+2/20 25:-31/10 26:-59/6
+      price-matched placebo: 380 of 2000 random same-price sets did as badly
+rated below them | we beat a team rated 50+ above them                                 n   321 won   96 vs  113.2 expected (z -2.04) flat  -21.2% | train -3.4%/136 held -34.3%/185 | open -25.0%/107
+      seasons 18:-16/36 19:+11/25 20:-4/33 21:-1/42 22:-48/39 23:-41/52 24:-46/43 25:-8/40 26:-2/11
+      price-matched placebo: 23 of 2000 random same-price sets did as badly
+rated below them | BOTH: we beat a better one and they lost to a worse one             n   236 won   73 vs   84.1 expected (z -1.52) flat  -18.2% | train -19.8%/108 held -16.8%/128 | open -3.7%/77
+      seasons 18:-31/30 19:-6/29 20:-38/21 21:-9/28 22:-42/27 23:-19/32 24:-39/28 25:+31/31 26:-28/10
+      price-matched placebo: 92 of 2000 random same-price sets did as badly
+
+== small fav -150..-101
+POOL every side                                                                        n   636 won  339 vs  340.7 expected (z -0.13) flat   -4.5% | train -7.4%/273 held -2.3%/363 | open -12.7%/175
+      seasons 18:+3/62 19:-9/60 20:-6/74 21:-17/77 22:-5/81 23:+2/89 24:+0/71 25:-5/76 26:-6/46
+BOTH 4+ games in                                                                       n   444 won  245 vs  238.1 expected (z +0.65) flat   -1.3% | train -6.3%/197 held +2.6%/247 | open -8.7%/109
+      seasons 18:-0/41 19:-7/41 20:-4/58 21:-12/57 22:-1/56 23:+5/64 24:+5/49 25:-0/52 26:+4/26
+      price-matched placebo: 1824 of 2000 random same-price sets did as badly
+RATED ABOVE them                                                                       n   253 won  144 vs  136.7 expected (z +0.92) flat   +1.3% | train -10.3%/118 held +11.4%/135 | open -4.4%/65
+      seasons 18:+2/24 19:-19/22 20:-17/36 21:-7/36 22:-2/31 23:+3/36 24:+25/23 25:+16/31 26:+29/14
+      price-matched placebo: 1825 of 2000 random same-price sets did as badly
+rated above them | no such loss                                                        n   134 won   74 vs   72.5 expected (z +0.26) flat   -1.4% | train -16.5%/66 held +13.3%/68 | open -14.4%/31
+      seasons 18:-28/10 19:-3/13 20:-26/19 21:-11/24 22:+2/16 23:-7/17 24:+45/11 25:+15/14 26:+27/10
+      price-matched placebo: 1305 of 2000 random same-price sets did as badly
+rated above them | they have no such win                                               n   107 won   66 vs   57.9 expected (z +1.57) flat   +9.7% | train +1.9%/54 held +17.7%/53 | open +11.0%/22
+      seasons 18:-3/9 19:-4/13 20:-6/15 21:+16/17 22:+19/12 23:-11/12 24:+25/10 25:+28/11 26:+36/8
+      price-matched placebo: 1917 of 2000 random same-price sets did as badly
+RATED BELOW them                                                                       n   191 won  101 vs  101.4 expected (z -0.06) flat   -4.8% | train -0.3%/79 held -7.9%/112 | open -14.9%/44
+      seasons 18:-3/17 19:+7/19 20:+16/22 21:-22/21 22:+1/25 23:+8/28 24:-12/26 25:-24/21 26:-25/12
+      price-matched placebo: 950 of 2000 random same-price sets did as badly
+rated below them | no such win                                                         n    89 won   46 vs   47.5 expected (z -0.31) flat   -7.3% | train -13.6%/40 held -2.1%/49 | open -4.6%/22
+      seasons 18:-29/10 19:-6/10 20:+14/11 21:-39/9 22:+32/11 23:-11/12 24:-12/12 25:-3/9 26:-31/5
+      price-matched placebo: 729 of 2000 random same-price sets did as badly
+rated below them | they have no such loss                                              n    97 won   47 vs   51.3 expected (z -0.87) flat  -12.5% | train -10.4%/39 held -13.9%/58 | open -9.9%/24
+      seasons 18:-4/8 19:-10/10 20:+10/10 21:-34/11 22:-10/14 23:-4/11 24:+1/14 25:-19/11 26:-55/8
+      price-matched placebo: 346 of 2000 random same-price sets did as badly
+rated below them | NEITHER                                                             n    42 won   18 vs   22.3 expected (z -1.35) flat  -23.2% | train -65.8%/16 held +3.0%/26 | open -3.2%/11
+      seasons 18:-100/3 19:-55/4 20:-65/5 21:-52/4 22:+23/6 23:+8/5 24:+1/7 25:+5/5 26:-43/3
+rated below them | WE BEAT a team rated above THEM                                     n   102 won   55 vs   53.9 expected (z +0.21) flat   -2.6% | train +13.3%/39 held -12.5%/63 | open -25.3%/22
+      seasons 18:+34/7 19:+21/9 20:+18/11 21:-9/12 22:-24/14 23:+22/16 24:-11/14 25:-40/12 26:-22/7
+      price-matched placebo: 1123 of 2000 random same-price sets did as badly
+rated below them | we beat a team rated above them AWAY from home                      n    67 won   38 vs   35.5 expected (z +0.61) flat   +2.0% | train +17.0%/25 held -7.0%/42 | open +5.8%/14
+      seasons 18:+81/2 19:+19/6 20:+25/6 21:-0/11 22:-36/11 23:+32/12 24:-3/11 25:-54/4 26:-6/4
+      price-matched placebo: 1409 of 2000 random same-price sets did as badly
+rated above them | THEY BEAT a team rated above US                                     n   146 won   78 vs   78.8 expected (z -0.14) flat   -4.9% | train -20.6%/64 held +7.3%/82 | open -12.3%/43
+      seasons 18:+5/15 19:-42/9 20:-24/21 21:-27/19 22:-15/19 23:+10/24 24:+25/13 25:+10/20 26:+20/6
+      price-matched placebo: 943 of 2000 random same-price sets did as badly
+rated below them | THEY LOST to a team rated below US                                  n    94 won   54 vs   50.1 expected (z +0.80) flat   +3.1% | train +9.5%/40 held -1.6%/54 | open -21.0%/20
+      seasons 18:-2/9 19:+25/9 20:+22/12 21:-9/10 22:+14/11 23:+16/17 24:-27/12 25:-30/10 26:+33/4
+      price-matched placebo: 1574 of 2000 random same-price sets did as badly
+rated above them | WE LOST to a team rated below THEM                                  n   119 won   70 vs   64.2 expected (z +1.06) flat   +4.2% | train -2.5%/52 held +9.4%/67 | open +4.7%/34
+      seasons 18:+24/14 19:-43/9 20:-6/17 21:+2/12 22:-7/15 23:+12/19 24:+6/12 25:+17/17 26:+35/4
+      price-matched placebo: 1758 of 2000 random same-price sets did as badly
+rated below them | we beat a team rated 50+ above them                                 n    68 won   38 vs   36.0 expected (z +0.49) flat   +0.2% | train +17.0%/25 held -9.6%/43 | open -17.7%/18
+      seasons 18:+48/5 19:+20/6 20:+39/4 21:-9/10 22:-35/11 23:+44/11 24:-2/9 25:-57/8 26:-9/4
+      price-matched placebo: 1274 of 2000 random same-price sets did as badly
+rated below them | BOTH: we beat a better one and they lost to a worse one             n    47 won   26 vs   25.0 expected (z +0.29) flat   -0.7% | train -8.0%/16 held +3.1%/31 | open -39.4%/9
+      seasons 18:-16/2 19:+22/3 20:-37/6 21:+12/5 22:-12/6 23:+43/10 24:-25/7 25:-41/6 26:+77/2
+
+== favorite -151..-400
+POOL every side                                                                        n  1344 won  903 vs  895.8 expected (z +0.42) flat   -3.2% | train -7.9%/593 held +0.5%/751 | open +9.2%/509
+      seasons 18:-6/139 19:-7/153 20:-5/153 21:-13/148 22:-4/159 23:+1/151 24:+9/177 25:-7/151 26:+3/113
+BOTH 4+ games in                                                                       n   996 won  669 vs  663.4 expected (z +0.38) flat   -3.2% | train -8.1%/436 held +0.7%/560 | open +9.8%/363
+      seasons 18:-10/104 19:-5/114 20:-6/109 21:-12/109 22:-2/121 23:+1/114 24:+13/135 25:-13/117 26:+4/73
+      price-matched placebo: 981 of 2000 random same-price sets did as badly
+RATED ABOVE them                                                                       n   865 won  586 vs  580.8 expected (z +0.38) flat   -3.1% | train -8.5%/372 held +0.9%/493 | open +10.3%/333
+      seasons 18:-16/86 19:-9/100 20:-1/102 21:-10/84 22:-1/106 23:-0/98 24:+16/117 25:-13/109 26:+1/63
+      price-matched placebo: 1015 of 2000 random same-price sets did as badly
+rated above them | no such loss                                                        n   485 won  329 vs  328.1 expected (z +0.09) flat   -3.7% | train -11.1%/214 held +2.1%/271 | open +14.6%/181
+      seasons 18:-18/45 19:-13/54 20:-7/66 21:-9/49 22:-3/60 23:+6/46 24:+12/71 25:-6/55 26:-2/39
+      price-matched placebo: 753 of 2000 random same-price sets did as badly
+rated above them | they have no such win                                               n   495 won  320 vs  333.2 expected (z -1.27) flat   -7.8% | train -12.5%/211 held -4.3%/284 | open +6.1%/189
+      seasons 18:-24/47 19:-13/56 20:-4/67 21:-12/41 22:-15/62 23:-12/54 24:+21/66 25:-19/57 26:+2/45
+      price-matched placebo: 56 of 2000 random same-price sets did as badly
+RATED BELOW them                                                                       n   131 won   83 vs   82.6 expected (z +0.07) flat   -3.5% | train -5.9%/64 held -1.2%/67 | open +3.3%/30
+      seasons 18:+18/18 19:+22/14 20:-81/7 21:-18/25 22:-10/15 23:+9/16 24:-7/18 25:-21/8 26:+21/10
+      price-matched placebo: 1009 of 2000 random same-price sets did as badly
+rated below them | no such win                                                         n    60 won   38 vs   37.9 expected (z +0.03) flat   -3.5% | train -10.9%/32 held +4.9%/28 | open +13.0%/15
+      seasons 18:+55/5 19:+3/9 20:-66/4 21:-28/14 22:+1/6 23:+12/7 24:+0/9 25:+66/1 26:-3/5
+      price-matched placebo: 1005 of 2000 random same-price sets did as badly
+rated below them | they have no such loss                                              n    51 won   32 vs   32.7 expected (z -0.21) flat   -5.9% | train -5.0%/25 held -6.8%/26 | open -8.6%/13
+      seasons 18:+32/8 19:+27/6 20:-55/3 21:-47/8 22:-17/5 23:-34/5 24:+11/7 25:-100/2 26:+29/7
+rated below them | WE BEAT a team rated above THEM                                     n    71 won   45 vs   44.8 expected (z +0.06) flat   -3.5% | train -0.9%/32 held -5.6%/39 | open -6.4%/15
+      seasons 18:+4/13 19:+57/5 20:-100/3 21:-6/11 22:-17/9 23:+7/9 24:-13/9 25:-33/7 26:+44/5
+      price-matched placebo: 1009 of 2000 random same-price sets did as badly
+rated below them | we beat a team rated above them AWAY from home                      n    44 won   30 vs   27.6 expected (z +0.75) flat   +4.6% | train +13.5%/20 held -2.8%/24 | open +1.4%/12
+      seasons 18:+19/5 19:+57/5 20:-100/1 21:-1/9 22:-100/2 23:+20/8 24:-20/6 25:-6/5 26:+40/3
+rated above them | THEY BEAT a team rated above US                                     n   370 won  266 vs  247.6 expected (z +2.05) flat   +3.1% | train -3.3%/161 held +8.0%/209 | open +15.9%/144
+      seasons 18:-5/39 19:-3/44 20:+4/35 21:-7/43 22:+19/44 23:+15/44 24:+10/51 25:-6/52 26:-2/18
+      price-matched placebo: 1964 of 2000 random same-price sets did as badly
+rated below them | THEY LOST to a team rated below US                                  n    80 won   51 vs   49.9 expected (z +0.25) flat   -1.9% | train -6.5%/39 held +2.4%/41 | open +12.4%/17
+      seasons 18:+7/10 19:+19/8 20:-100/4 21:-4/17 22:-6/10 23:+29/11 24:-18/11 25:+6/6 26:+2/3
+      price-matched placebo: 1127 of 2000 random same-price sets did as badly
+rated above them | WE LOST to a team rated below THEM                                  n   380 won  257 vs  252.7 expected (z +0.47) flat   -2.3% | train -5.0%/158 held -0.4%/222 | open +5.3%/152
+      seasons 18:-14/41 19:-4/46 20:+9/36 21:-11/35 22:+1/46 23:-5/52 24:+23/46 25:-20/54 26:+6/24
+      price-matched placebo: 1293 of 2000 random same-price sets did as badly
+rated below them | we beat a team rated 50+ above them                                 n    49 won   30 vs   30.8 expected (z -0.24) flat   -7.5% | train +8.1%/21 held -19.2%/28 | open -16.4%/11
+      seasons 18:+8/7 19:+57/5 20:-100/1 21:-9/8 22:-38/7 23:+6/6 24:-12/7 25:-49/6 26:+34/2
+rated below them | BOTH: we beat a better one and they lost to a worse one             n    43 won   26 vs   26.8 expected (z -0.24) flat   -7.0% | train -9.9%/20 held -4.5%/23 | open +4.9%/10
+      seasons 18:-14/7 19:+54/2 20:-100/2 21:-1/9 22:-6/5 23:+5/6 24:-20/6 25:-6/5 26:+43/1
+
+== against the spread
+POOL every side ATS                                        ALL  4460   -4.3% z-3.01 | TRAIN  1990   -4.3% z-1.99 up 0/4 | 2022   528   -4.3% z-1.03 | 2023   526   -4.6% z-1.11 | 2024   534   -4.1% z-1.00 | 2025   538   -4.4% z-1.08 | 2026   344   -4.2% z-0.82 | HELD  2470   -4.4% z-2.26
+BOTH 4+ games in ATS                                       ALL  3348   -4.3% z-2.62 | TRAIN  1494   -4.3% z-1.75 up 0/4 | 2022   404   -4.3% z-0.90 | 2023   404   -4.6% z-0.97 | 2024   410   -4.1% z-0.87 | 2025   412   -4.5% z-0.95 | 2026   224   -4.2% z-0.65 | HELD  1854   -4.3% z-1.96
+RATED ABOVE them ATS                                       ALL  1674   -4.5% z-1.94 | TRAIN   747   -5.7% z-1.63 up 1/4 | 2022   202  -12.8% z-1.91 | 2023   202   -3.6% z-0.54 | 2024   205   +8.2% z+1.24 | 2025   206  -10.3% z-1.55 | 2026   112   +3.9% z+0.43 | HELD   927   -3.6% z-1.15
+rated above them | no such loss ATS                        ALL   988   -4.2% z-1.38 | TRAIN   457   -7.4% z-1.66 up 1/4 | 2022   113  -15.1% z-1.69 | 2023   103   +3.9% z+0.42 | 2024   125   +3.9% z+0.46 | 2025   113   -5.5% z-0.61 | 2026    77   +8.9% z+0.82 | HELD   531   -1.4% z-0.34
+rated above them | they have no such win ATS               ALL   973   -6.6% z-2.15 | TRAIN   444   -7.5% z-1.65 up 1/4 | 2022   117  -19.9% z-2.28 | 2023   107  -11.0% z-1.20 | 2024   115  +11.6% z+1.31 | 2025   113  -14.1% z-1.59 | 2026    77   +9.0% z+0.84 | HELD   529   -5.8% z-1.40
+RATED BELOW them ATS                                       ALL  1674   -4.1% z-1.77 | TRAIN   747   -2.9% z-0.84 up 3/4 | 2022   202   +4.3% z+0.64 | 2023   202   -5.5% z-0.82 | 2024   205  -16.5% z-2.47 | 2025   206   +1.3% z+0.20 | 2026   112  -12.2% z-1.34 | HELD   927   -5.1% z-1.62
+rated below them | no such win ATS                         ALL   973   -2.0% z-0.65 | TRAIN   444   -1.0% z-0.22 up 2/4 | 2022   117  +11.3% z+1.30 | 2023   107   +1.9% z+0.20 | 2024   115  -19.6% z-2.21 | 2025   113   +4.9% z+0.54 | 2026    77  -17.3% z-1.59 | HELD   529   -2.8% z-0.68
+rated below them | they have no such loss ATS              ALL   988   -4.5% z-1.49 | TRAIN   457   -1.4% z-0.30 up 3/4 | 2022   113   +6.8% z+0.76 | 2023   103  -12.9% z-1.38 | 2024   125  -12.4% z-1.45 | 2025   113   -3.7% z-0.41 | 2026    77  -17.1% z-1.56 | HELD   531   -7.3% z-1.75
+rated below them | NEITHER ATS                             ALL   620   -2.2% z-0.58 | TRAIN   299   -1.1% z-0.19 up 2/4 | 2022    66  +16.1% z+1.40 | 2023    56   -7.9% z-0.62 | 2024    77  -10.2% z-0.93 | 2025    66   +4.0% z+0.34 | 2026    56  -20.8% z-1.64 | HELD   321   -3.3% z-0.62
+rated below them | WE BEAT a team rated above THEM ATS     ALL   701   -7.1% z-1.96 | TRAIN   303   -5.8% z-1.05 up 1/4 | 2022    85   -5.5% z-0.53 | 2023    95  -13.9% z-1.43 | 2024    90  -12.4% z-1.23 | 2025    93   -3.0% z-0.30 | 2026    35   -1.1% z-0.07 | HELD   398   -8.1% z-1.69
+rated below them | we beat a team rated above them A ATS   ALL   372   -6.7% z-1.35 | TRAIN   162   -2.8% z-0.38 up 2/4 | 2022    38  -14.3% z-0.92 | 2023    49   -3.1% z-0.23 | 2024    64  -16.0% z-1.35 | 2025    46   +0.2% z+0.01 | 2026    13  -24.2% z-0.91 | HELD   210   -9.7% z-1.46
+rated above them | THEY BEAT a team rated above US ATS     ALL   701   -1.7% z-0.46 | TRAIN   303   -3.0% z-0.55 up 1/4 | 2022    85   -3.1% z-0.29 | 2023    95   +4.7% z+0.48 | 2024    90   +3.8% z+0.38 | 2025    93   -5.6% z-0.57 | 2026    35   -7.4% z-0.46 | HELD   398   -0.6% z-0.13
+rated below them | THEY LOST to a team rated below U ATS   ALL   686   -3.6% z-0.98 | TRAIN   290   -5.4% z-0.97 up 0/4 | 2022    89   +1.1% z+0.11 | 2023    99   +2.2% z+0.23 | 2024    80  -22.8% z-2.15 | 2025    93   +7.4% z+0.75 | 2026    35   -1.5% z-0.09 | HELD   396   -2.2% z-0.46
+rated above them | WE LOST to a team rated below THE ATS   ALL   686   -5.0% z-1.38 | TRAIN   290   -3.0% z-0.54 up 1/4 | 2022    89   -9.9% z-0.98 | 2023    99  -11.5% z-1.21 | 2024    80  +14.8% z+1.41 | 2025    93  -16.1% z-1.65 | 2026    35   -7.1% z-0.44 | HELD   396   -6.5% z-1.36
+rated below them | we beat a team rated 50+ above th ATS   ALL   462   -9.3% z-2.09 | TRAIN   196   -4.3% z-0.63 up 2/4 | 2022    58  -17.5% z-1.41 | 2023    70  -21.3% z-1.91 | 2024    62  -13.2% z-1.09 | 2025    58   -4.1% z-0.33 | 2026    18   +6.6% z+0.29 | HELD   266  -13.0% z-2.22
+rated below them | BOTH: we beat a better one and th ATS   ALL   333   -5.7% z-1.08 | TRAIN   145  -10.0% z-1.26 up 1/4 | 2022    38   -4.4% z-0.28 | 2023    48   -9.0% z-0.66 | 2024    42   -8.3% z-0.56 | 2025    46   +8.8% z+0.63 | 2026    14   +8.0% z+0.32 | HELD   188   -2.3% z-0.33
+
+== the total
+TOTAL BASE every game: over                                ALL  2265   -6.3% z-3.12 | TRAIN  1009   -6.9% z-2.30 up 0/4 | 2022   269  -15.3% z-2.64 | 2023   271  -12.7% z-2.19 | 2024   269   +2.2% z+0.37 | 2025   270   -1.2% z-0.21 | 2026   177   +0.5% z+0.06 | HELD  1256   -5.7% z-2.13
+TOTAL BASE every game: under                               ALL  2265   -2.6% z-1.28 | TRAIN  1009   -1.9% z-0.62 up 2/4 | 2022   269   +6.7% z+1.16 | 2023   271   +3.7% z+0.64 | 2024   269  -11.0% z-1.89 | 2025   270   -7.9% z-1.35 | 2026   177   -9.4% z-1.31 | HELD  1256   -3.1% z-1.16

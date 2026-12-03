@@ -33788,6 +33788,239 @@ def test_board_1203_a_rout_count_that_names_two_of_three_says_which_two():
     i = src.index('say("rout"')
     assert "if len(bad) > 2 else" in src[i:i + 600]
 
+
+def test_daily_1203_an_injury_hold_needs_two_clean_reads_in_a_row():
+    """12/3 board check: two days running a held hockey dog posted in the ONE run its men were missing from the injury
+    read - the Penguins +114 2u on 12/2 (held four runs "missing Egor Chinakhov, Nick Robertson", clean at 11:15, held
+    again after) and the Red Wings +124 on 12/3 (held 12/1, clean at the 8:00 board, the same two men back at 8:37).
+    From the 12/4 games a side held inside the last 72 hours stays held on its first clean read - unless one of the
+    men played since - and the second clean read in a row clears it. Never a pick changed; the memory rides in the
+    model, so a run that does not save the model writes nothing."""
+    from datetime import datetime, timedelta, timezone
+    assert sports.HOLD_TWO_READS_FROM == "2026-12-04" and sports.HOLD_MEMORY_H == 72
+    t0 = datetime(2026, 12, 4, 16, 0, tzinfo=timezone.utc)
+
+    def cand(hurt=(), team="5", lg="nhl", mk="ml"):
+        return {"league": lg, "team_id": team, "team": "Red Wings", "market": mk, "hurt": list(hurt), "game_id": f"{lg}:g"}
+    keep = sports.hold_played_since
+    try:
+        sports.hold_played_since = lambda lg, tid, men, since: False
+        model = {}
+        held = [cand(["William Wallinder", "Mason Appleton"]), cand(["William Wallinder", "Mason Appleton"], mk="spread")]
+        assert sports.hold_memory(held, model, t0, "2026-12-04") == []
+        assert model["hold_seen"]["nhl|5"]["men"] == ["William Wallinder", "Mason Appleton"] and not held[0].get("hurt_kept")
+        # the next read is clean: the hold stays this one read, both of the side's candidates get the men back
+        c1 = [cand(), cand(mk="spread"), cand(team="9")]
+        assert sports.hold_memory(c1, model, t0 + timedelta(minutes=40), "2026-12-04") == ["nhl|5"]
+        assert c1[0]["hurt"] == ["William Wallinder", "Mason Appleton"] and c1[0]["hurt_kept"] and c1[1]["hurt_kept"]
+        assert not c1[2]["hurt"] and "hurt_kept" not in c1[2]                      # another team is never touched
+        # a second clean read in a row clears it
+        c2 = [cand()]
+        assert sports.hold_memory(c2, model, t0 + timedelta(minutes=80), "2026-12-04") == [] and not c2[0]["hurt"]
+        assert "nhl|5" not in model["hold_seen"]
+        # ... and a dirty read in between starts the count again (the Penguins: clean, held, clean)
+        model = {}
+        sports.hold_memory([cand(["a", "b"])], model, t0, "2026-12-04")
+        assert sports.hold_memory([cand()], model, t0 + timedelta(minutes=40), "2026-12-04") == ["nhl|5"]
+        sports.hold_memory([cand(["a", "b"])], model, t0 + timedelta(minutes=80), "2026-12-04")
+        c3 = [cand()]
+        assert sports.hold_memory(c3, model, t0 + timedelta(minutes=120), "2026-12-04") == ["nhl|5"] and c3[0]["hurt"] == ["a", "b"]
+        # the 12/3 Red Wings: held two days before, the first read of the game day is clean - still one read's wait
+        model = {}
+        sports.hold_memory([cand(["a", "b"])], model, t0 - timedelta(hours=41), "2026-12-04")
+        assert sports.hold_memory([cand()], model, t0, "2026-12-04") == ["nhl|5"]
+        # older than the memory: forgotten; a man who played since: cleared at once; before the date / no model: off
+        model = {}
+        sports.hold_memory([cand(["a", "b"])], model, t0 - timedelta(hours=80), "2026-12-04")
+        c4 = [cand()]
+        assert sports.hold_memory(c4, model, t0, "2026-12-04") == [] and not c4[0]["hurt"] and not model["hold_seen"]
+        model = {}
+        sports.hold_memory([cand(["a", "b"])], model, t0, "2026-12-04")
+        sports.hold_played_since = lambda lg, tid, men, since: True
+        c5 = [cand()]
+        assert sports.hold_memory(c5, model, t0 + timedelta(minutes=40), "2026-12-04") == [] and not c5[0]["hurt"]
+        sports.hold_played_since = lambda lg, tid, men, since: False
+        model = {}
+        assert sports.hold_memory([cand(["a", "b"])], model, t0, "2026-12-03") == [] and model == {}
+        assert sports.hold_memory([cand(["a", "b"])], None, t0, "2026-12-04") == []
+        keep_from = sports.HOLD_TWO_READS_FROM
+        try:
+            sports.HOLD_TWO_READS_FROM = None
+            assert sports.hold_memory([cand(["a", "b"])], model, t0, "2026-12-04") == [] and model == {}
+        finally:
+            sports.HOLD_TWO_READS_FROM = keep_from
+    finally:
+        sports.hold_played_since = keep
+    # the box read: a man in a box score that started after the hold was seen has played
+    import sports_absences as sa
+    keep_g = sa._games
+    try:
+        sa._games = lambda lg: {"5": [("2026-12-02T00:00Z", "nhl:a", [{"player": "Mason Appleton"}]),
+                                       ("2026-12-05T00:00Z", "nhl:b", [{"player": "Lucas Raymond"}])]}
+        assert sports.hold_played_since("nhl", "5", ["Mason Appleton"], "2026-12-01T16:00Z") is True
+        assert sports.hold_played_since("nhl", "5", ["Mason Appleton"], "2026-12-03T16:00Z") is False
+        assert sports.hold_played_since("nhl", "7", ["Mason Appleton"], "2026-12-01T16:00Z") is False
+    finally:
+        sa._games = keep_g
+    import inspect
+    src = inspect.getsource(sports.post_board)
+    assert src.index("hold_memory(all_cands, model, now, iso)") < src.index('cands = [c for c in all_cands if not c.get("hurt")]')
+
+
+def test_daily_1203_the_resume_dog_reads_one_less_away_from_home_in_january_to_march():
+    """12/3 daily studies S1 -> f1: a college hoops dog rated below tonight's favorite that already beat a team rated
+    above that favorite, while the favorite lost to a team rated below the dog, won 1,288 of 3,844 where the close
+    expected 1,377.2 (-11.2% against -5.9%); January-March away from home 833 of 2,748 against 939.4 (-15.6% against
+    -5.0%, placebo 0 of 2,000), at home nothing, November-December the other way. From the 12/4 games that road /
+    neutral dog reads 1 less on its dog score in a January-March game: a weight inside the cap, never a gate - a home
+    dog, a favorite, a spread, a December game and an unread side read nothing. The NBA road dog facing a home team
+    that lost its last 3 at home is a tracker lead and moves nothing."""
+    import sports_leads as sl
+    import sports_resume as sr
+    assert sports.NCAAB_RESUME_FROM == "2026-12-04" and sports.NCAAB_RESUME_PTS == 1 <= sports.STUDY_CAP
+    assert sports.NCAAB_RESUME_MONTHS == ("01", "02", "03") and sr.MIN_GAMES == 5 and sl.DAILY_1203_FROM == "2026-12-04"
+
+    def side(s, odds, start="2027-01-16T00:00Z", lg="ncaab", **kw):
+        return {"league": lg, "market": "ml", "side": s, "home": s == "home", "neutral": False, "team": "T", "opp": "R",
+                "game_id": f"{lg}:t", "start": start, "odds": odds, "dog_ctx": {}, **kw}
+    dog, plain = side("away", 160, resume_dog=True), side("away", 160)
+    assert sports.ncaab_resume_pts(dog) == -1 and sports.dog_spots(dog) == sports.dog_spots(plain) - 1
+    assert sports.ncaab_resume_pts(plain) == 0 and sports.ncaab_resume_pts({**dog, "resume_dog": False}) == 0
+    assert sports.ncaab_resume_pts({**dog, "side": "home", "home": True}) == 0                 # at home: nothing
+    assert sports.ncaab_resume_pts({**dog, "side": "home", "home": True, "neutral": True}) == -1   # a neutral floor counts
+    assert sports.ncaab_resume_pts({**dog, "odds": -130}) == 0 and sports.ncaab_resume_pts({**dog, "odds": 400}) == 0
+    assert sports.ncaab_resume_pts({**dog, "market": "spread"}) == 0
+    assert sports.ncaab_resume_pts({**dog, "start": "2026-12-12T00:00Z"}) == 0                  # December: the other way
+    assert sports.ncaab_resume_pts({**dog, "start": "2026-11-20T00:00Z"}) == 0
+    assert sports.ncaab_resume_pts({**dog, "league": "nba"}) == 0
+    assert sl.daily_1203_tags(dog, sports) == [sl.NCAAB_RESUME_TAG] and sl.NCAAB_RESUME_TAG in sl.tags(dog, sports)
+    assert sl.daily_1203_tags(plain, sports) == [] and sl.daily_1203_tags({**dog, "start": "2026-12-12T00:00Z"}, sports) == []
+    keep_from = sports.NCAAB_RESUME_FROM
+    try:
+        sports.NCAAB_RESUME_FROM = None
+        assert sports.ncaab_resume_pts(dog) == 0
+    finally:
+        sports.NCAAB_RESUME_FROM = keep_from
+    # the NBA lead: a tag, no read
+    nba = side("away", 150, lg="nba", vs_home_l3=True)
+    assert sl.daily_1203_tags(nba, sports) == [sl.NBA_VS_HOME_L3_TAG]
+    assert sports.dog_spots(nba) == sports.dog_spots({k: v for k, v in nba.items() if k != "vs_home_l3"})
+    assert sl.daily_1203_tags({**nba, "vs_home_l3": False}, sports) == [] and sl.daily_1203_tags({**nba, "side": "home"}, sports) == []
+    assert sl.daily_1203_tags({**nba, "odds": -140}, sports) == []
+    # the read itself, off a little league of six D1 teams
+    import sports_ncaab_roster as nr
+    games, n = {}, [0]
+
+    def play(home, away, hs, as_, day, stype="2", lg="ncaab", neutral="0"):
+        n[0] += 1
+        gid = f"{lg}:r{n[0]}"
+        games[gid] = {"id": gid, "league": lg, "start": f"2026-{day}T00:00Z", "status": "final", "stype": stype,
+                      "home": home, "away": away, "home_name": home, "away_name": away, "home_score": str(hs),
+                      "away_score": str(as_), "neutral": neutral}
+    # G is the class of the league, F the favorite, D the dog, the X teams the rest
+    for i, (h_, a_, hs, as_) in enumerate([("G", "X1", 90, 60), ("G", "X2", 88, 61), ("G", "X3", 92, 65), ("G", "F", 80, 70),
+                                           ("F", "X1", 80, 62), ("F", "X2", 82, 65), ("F", "X3", 79, 60), ("X4", "F", 70, 68),
+                                           ("D", "X4", 66, 70), ("D", "X1", 64, 62), ("D", "X2", 61, 66), ("D", "X3", 60, 63),
+                                           ("D", "G", 71, 70), ("F", "X4", 75, 60), ("X4", "X1", 55, 70), ("X4", "X2", 58, 72),
+                                           ("X4", "X3", 50, 71), ("G", "X4", 95, 60)]):
+        play(h_, a_, hs, as_, f"11-{i + 3:02d}")
+    keep_d1 = nr.d1_set
+    try:
+        nr.d1_set = lambda g_: {"G", "F", "D", "X1", "X2", "X3", "X4"}
+        sr._C.clear()
+        x = sr.read(games, "D", "F", "2027-01-16T00:00Z")
+        assert x and x["below"] and x["wins"] == 1 and x["their_losses"] == 1 and x["resume"] is True, x
+        y = sr.read(games, "F", "D", "2027-01-16T00:00Z")
+        assert y and y["below"] is False and y["resume"] is False
+        assert sr.read(games, "D", "F", "2026-11-10T00:00Z") is None                     # under 5 games before it: unread
+        assert sr.read(games, "D", "Q", "2027-01-16T00:00Z") is None                     # a team we hold nothing on
+        tip = {"id": "ncaab:t", "league": "ncaab", "start": "2027-01-16T00:00Z", "status": "pre", "stype": "2", "home": "F",
+               "away": "D", "home_name": "F", "away_name": "D", "neutral": "0"}
+        gs = {**games, "ncaab:t": tip}
+        sr._C.clear()
+        a, b, sp = side("away", 160), side("home", -190), {**side("away", -110), "market": "spread", "line": 4.5}
+        sports.mark_resume(gs, [a, b, sp])
+        assert a["resume_dog"] is True and b["resume_dog"] is False and "resume_dog" not in sp
+        assert sports.ncaab_resume_pts(a) == -1 and sports.ncaab_resume_pts(b) == 0
+        nr.d1_set = lambda g_: None
+        sr._C.clear()
+        off = side("away", 160)
+        sports.mark_resume(gs, [off])
+        assert "resume_dog" not in off                                                   # can't tell who is D1: unread
+    finally:
+        nr.d1_set = keep_d1
+        sr._C.clear()
+    # the NBA home team that lost its last 3 at home
+    games = {}
+    for i in range(6):
+        play("H", f"V{i}", 100 if i < 3 else 90, 95 if i < 3 else 99, f"11-{i + 3:02d}", lg="nba")
+        play(f"W{i}", "A", 100, 90, f"11-{i + 3:02d}", lg="nba")
+    tip = {"id": "nba:t", "league": "nba", "start": "2026-12-05T01:00Z", "status": "pre", "stype": "2", "home": "H", "away": "A",
+           "neutral": "0"}
+    assert sr.home_lost3(games, "nba", tip) is True
+    play("H", "V9", 110, 100, "11-20", lg="nba")
+    assert sr.home_lost3(games, "nba", tip) is False                                     # a home win ends it
+    assert sr.home_lost3(games, "nba", {**tip, "neutral": "1"}) is None and sr.home_lost3(games, "nba", {**tip, "away": "Z"}) is None
+    road = side("away", 150, lg="nba", start="2026-12-05T01:00Z")
+    games_l3 = {k: v for k, v in games.items() if v["away"] != "V9"}
+    sports.mark_resume({**games_l3, "nba:t": tip}, [road])
+    assert road["vs_home_l3"] is True and sl.daily_1203_tags(road, sports) == [sl.NBA_VS_HOME_L3_TAG]
+
+
+def test_daily_1203_board_check_a_loss_to_a_better_team_is_never_trash_talk_and_the_defense_reason_keeps_its_line():
+    """12/3 board check, the UC Davis +170 card: "N Dakota St is in shambles — coming off a 97-73 beating from Boise
+    St" under the pick, "won only 2 of their last 10" and "84 a game allowed, 72 scored. They get outscored." in the
+    body - six of N Dakota St's eight losses came to teams rated above UC Davis (Boise St by 280 points): the 11/15
+    Oakland card again. In college THEIR last loss to a team rated above us is no line under the pick (a leg whose
+    read carries "the favorite lost its last" says it plain - no beating, no shambles), the last-3 / last-10 slide
+    with such a loss in it and a season scoreboard run up against a clearly tougher schedule are no lines; and the
+    leg's defense-first reason keeps its own-half line when the schedule guard takes every comparison."""
+    import inspect
+    import sports_breakdown as sb
+    import sports_breakdown_v24 as bd
+    import sports_card_sell as cs
+    assert bd.LOSS_FAIR is True and cs.DEF_ALONE is True and sb.VERSION >= 90
+
+    class E:
+        r = {"U": 1391.0, "T": 1363.0, "B": 1673.0, "W": 1302.0}
+
+    def game(opp, hs, as_):
+        return {"id": "ncaab:x" + opp, "league": "ncaab", "start": "2026-11-29T00:00Z", "status": "final", "stype": "2",
+                "home": opp, "away": "T", "home_name": {"B": "Boise St", "W": "Bakersfield"}[opp],
+                "away_name": "N Dakota St", "home_score": str(hs), "away_score": str(as_), "neutral": "0"}
+
+    def last_loss(opp, lg="ncaab", **kw):
+        return bd.why_map(lg, "UC Davis", "N Dakota St", "UC Davis", "N Dakota St", False, tid="U", oid="T",
+                          s_theirs=[game(opp, 97, 73)], **kw).get("their last loss")
+    assert last_loss("B", e=E) is None                                  # a loss to a team rated above us: no line
+    plain = last_loss("B", e=E, fav_lost=True)                          # ... the weight's fact, said plain
+    assert plain and all(any(x in w for x in bd.PLAIN_LOSS) for w in plain)
+    assert not any(k in w for w in plain for k in ("beating", "handled", "got beat", "shambles"))
+    trash = last_loss("W", e=E)                                         # a loss to a team rated below us: as before
+    assert trash and any("beating" in w for w in trash) and last_loss("W", e=E, fav_lost=True) == trash
+    assert last_loss("B") and last_loss("B", lg="nhl", e=E)             # no ratings / a pro league: the old words
+    keep = bd.LOSS_FAIR
+    try:
+        bd.LOSS_FAIR = False
+        assert last_loss("B", e=E) and any("beating" in w for w in last_loss("B", e=E))
+    finally:
+        bd.LOSS_FAIR = keep
+    src = inspect.getsource(bd.why_line)
+    assert "plain = any(x in w for w in ways for x in PLAIN_LOSS)" in src and "blow = not plain and" in src
+    fill = inspect.getsource(bd.fill_facts)
+    assert fill.count("LOSS_FAIR") >= 3                                 # the last 3, their season, the last 10
+    # the defense-first reason: our half alone when the schedule guard takes every comparison
+    pu = {"n": 8, "fgm": 200, "fga": 480, "o_fgm": 188, "o_fga": 455, "reb": 300, "o_reb": 270, "to": 100, "o_to": 100,
+          "pf": 560, "pa": 540, "tpm": 50, "tpa": 150, "o_tpm": 50, "o_tpa": 150, "ftm": 100, "fta": 140, "o_ftm": 100,
+          "o_fta": 140}
+    leg = {"dog_read_parts": {"facts": ["def_first_vs_bad_off"]}, "league": "ncaab", "market": "ml", "odds": 170}
+    made = cs.hoops_lines("ncaab", "UC Davis", "N Dakota St", pu, dict(pu), None, leg, "d1", False)
+    assert [m[0] for m in made] == ["defense"] and made[0][2] is True and "41%" in made[0][1][0] and "N Dakota St" not in made[0][1][0]
+    assert cs.hoops_lines("ncaab", "UC Davis", "N Dakota St", pu, dict(pu), None, {**leg, "dog_read_parts": {}}, "d1", False) == []
+    loose = {**pu, "o_fgm": 205}                                         # 45% allowed: no defense to sell
+    assert cs.hoops_lines("ncaab", "UC Davis", "N Dakota St", loose, dict(pu), None, leg, "d1", False) == []
+
+
 if __name__ == "__main__":
     os.environ.pop("ODDS_API_KEY", None)                 # (11/2: tests never spend the owner's Odds API credits)
     import sports_http as _sh

@@ -187,6 +187,77 @@ def board_ran(model, iso):
         return None
 
 
+HOLD_TWO_READS_FROM = "2026-12-04"   # 🩹 12/3 daily studies (the board check): AN INJURY HOLD NEEDS TWO CLEAN READS IN A ROW.
+HOLD_MEMORY_H = 72                   # The hockey "2+ out" no-units hold (hurt) reads THIS run's injury feed and nothing
+#   else. Two days running a held hockey dog posted in the ONE run its men were missing from the read: 12/2 the
+#   Penguins +114 2u (held at four runs in a row from 8:00 - "missing Egor Chinakhov, Nick Robertson" - clean at 11:15,
+#   it posted, and held again from the next run on); 12/3 the Red Wings +124 half a unit (held 12/1 "missing Mason
+#   Appleton, William Wallinder", clean at the 8:00 board, it posted, and the same two men back on the report at 8:37 -
+#   the card's own 🔄 lines say so). The 11/18 rule ("off the injury report needs two runs in a row" - Avdija) lived on
+#   the posted CARD only; the hold before the post took one read's word. From the games of this Pacific day a side that
+#   was held inside the last HOLD_MEMORY_H hours stays held on its FIRST clean read (the same men named, flagged
+#   hurt_kept) unless one of them has played a game since; the second clean read in a row clears it. A hold kept one
+#   read longer, never a pick changed: a posted pick is untouched (once posted, it stays), no read / price / size
+#   moves, and a side that really got its men back posts one run later. The memory rides in model.json ("hold_seen" -
+#   the board_ran pattern: a test or a preview that does not save the model writes nothing). None = off.
+
+
+def hold_played_since(league, team_id, men, since):
+    """Has one of `men` been in a box score of this team's that started after `since` ("YYYY-MM-DDTHH:MMZ")? Then he
+    is back and the remembered hold is old news. Can't read the boxes = no."""
+    try:
+        for start, _, rows in sports_absences._games(league).get(str(team_id), []):
+            if start > since and any(sports_absences.match(m, {sports_absences._nm(r["player"]) for r in rows})
+                                     for m in men):
+                return True
+    except Exception:                                        # noqa: BLE001 - unknown is not "he played"
+        pass
+    return False
+
+
+def hold_memory(cands, model, now, iso):
+    """🩹 12/3: an injury hold needs two clean reads in a row (HOLD_TWO_READS_FROM). `cands` are this run's candidates
+    with their "hurt" lists; the memory is model["hold_seen"] = {"<league>|<team id>": {"men", "at", "clean"}}. A side
+    held inside HOLD_MEMORY_H hours whose list is empty on THIS read keeps the remembered list for this one read (its
+    candidates get it back in "hurt", flagged hurt_kept) unless one of the men played since. Returns the kept keys."""
+    if not HOLD_TWO_READS_FROM or (iso or "") < HOLD_TWO_READS_FROM or not isinstance(model, dict):
+        return []
+    seen = model.setdefault("hold_seen", {})
+    stamp = now.strftime("%Y-%m-%dT%H:%MZ")
+    by = {}
+    for c in cands or []:
+        if c.get("league") and c.get("team_id") is not None:
+            by.setdefault(f"{c['league']}|{c['team_id']}", []).append(c)
+    kept = []
+    for key, cs in by.items():
+        men = next((list(c["hurt"]) for c in cs if c.get("hurt")), None)
+        if men:
+            seen[key] = {"men": men, "at": stamp, "clean": 0}
+            continue
+        rec = seen.get(key)
+        if not rec:
+            continue
+        try:
+            then = datetime.strptime(rec["at"][:16], "%Y-%m-%dT%H:%M").replace(tzinfo=timezone.utc)
+            age = (now - then).total_seconds() / 3600
+        except (KeyError, TypeError, ValueError):
+            age = 1e9
+        lg, tid = key.split("|", 1)
+        if age > HOLD_MEMORY_H or rec.get("clean") or \
+                hold_played_since(lg, tid, rec.get("men") or [], rec.get("at") or ""):
+            seen.pop(key, None)                              # two clean reads in a row / old news / he played: cleared
+            continue
+        rec["clean"] = 1
+        kept.append(key)
+        for c in cs:
+            c["hurt"] = list(rec["men"])
+            c["hurt_kept"] = True
+    old = (now - timedelta(hours=HOLD_MEMORY_H)).strftime("%Y-%m-%dT%H:%MZ")
+    for key in [k for k, v in seen.items() if (v.get("at") or "") < old]:
+        seen.pop(key, None)
+    return kept
+
+
 def note_board_ran(model, iso, now):
     if not isinstance(model, dict):
         return
@@ -1353,6 +1424,7 @@ def candidates(games, model, now=None, day=None, injuries=None):
     mark_glass_night(games, out)                      # 🏀 11/27 daily S2: beat up on the glass last game, neutral floor (a tracker lead)
     mark_low_night(games, out)                        # 📉 11/30 daily S4 / S5 / S8: the favorite's season-low night (the +2 taken back) + two leads
     mark_sched(games, out)                            # 🗓️ 12/1 daily S1 / S2 / S7: the NBA dog's second night (-1) + two hockey leads
+    mark_resume(games, out)                           # 🏆 12/3 daily S1 / S7: the college hoops resume dog (-1, Jan-Mar, away) + an NBA lead
     mark_ncaab_ranked_road(games, out, elo.get("ncaab"))   # 🏀 11/3 FABLE: the top-25 team on the road in Nov-Dec (fade)
     mark_ncaab_ats_gap(games, out)                    # 🏀 11/3 FABLE: the hot-ATS side (fade) / the cold one
     mark_ncaab_reb(games, out)                        # 🏀 11/3 FABLE: the glass - season rebound margin, both teams
@@ -2848,6 +2920,8 @@ def dog_spots(c):
         sc -= NCAAB_RUBBER_W       # 11/3: the rubber-match dog (3rd meeting after a 1-1 split) -22.1% on 457, 8 of 8 down
     if lg == "ncaab" and (c.get("ncaab_skid") or 0) >= NCAAB_SKID:
         sc -= COLD_DOG_PTS         # 11/3: the college hoops dog on a 5+ game losing streak -20.0% on 1,127 (Jan-Mar 8 of 8 down)
+    if lg == "ncaab":
+        sc += ncaab_resume_pts(c)  # 🏆 12/3: the road / neutral dog with the resume, January-March (-1): -15.6% on 2,748 vs -5.0%
     if lg == "ncaab" and c.get("top_out"):
         sc -= NCAAB_TOP_OUT_PTS    # 11/3 DEEP: the college hoops dog whose top scorer missed its last game -20.5% on 617 vs
         #                            -5.7% (train / held out 0 of 4 seasons at the base; the open -20.7% vs -7.9%)
@@ -6427,6 +6501,75 @@ def ncaab_low_night_pts(c):
         return 0.0
     import sports_low_night as ln
     return -float(NCAAB_LOW_NIGHT_PTS) if (x.get("n") or 0) >= ln.LOW_GAMES else 0.0
+
+
+NCAAB_RESUME_FROM = "2026-12-04"      # 🏆 12/3 DAILY STUDIES - S1 -> f1 (sports_resume.py; results/studies/daily_1203/): THE RESUME
+NCAAB_RESUME_PTS = 1                  # DOG. The cards sell a dog with its best win; put against the price, the dog with the resume a
+NCAAB_RESUME_MONTHS = ("01", "02", "03")   # tout quotes loses. A college hoops dog +100..+350 rated below tonight's favorite
+DAILY_1203_LEADS_FROM = "2026-12-04"  # (a walk-forward rating, D1 games) that already BEAT a team rated above that favorite while
+#   the favorite already LOST to a team rated below the dog, both 5+ D1 games in: 1,288 of 3,844 where the no-vig close
+#   expected 1,377.2 (z -3.0), -11.2% against -5.9% for the other dogs rated below their favorite (train -15.1% / held
+#   -8.3%, ESPN's open -9.4%, a price-matched set as bad 10 of 2,000). Not the cold dog and not the upset hangover (the
+#   controls); it is league play away from home - January-March on the road or a neutral floor 833 of 2,748 against
+#   939.4 (z -4.3), -15.6% (train -18.3% / held -13.6%, the open -12.8%, placebo 0 of 2,000, 7 of 8 seasons down, the
+#   last one +1%) against -5.0% on 3,364 without the resume; at home -3.5% on 848, November-December +11.9% on 248.
+#   The NFL twin runs the same way (154 of 493 against 173.7); college football says nothing. For a game on / after
+#   NCAAB_RESUME_FROM in NCAAB_RESUME_MONTHS, a road / neutral dog with the resume reads NCAAB_RESUME_PTS less on its
+#   dog score (dog_spots, inside STUDY_CAP) - a WEIGHT, never a gate, a pick or a size: no favorite read, spread or
+#   total moves; unread (no D1 set, under 5 D1 games) = 0. HALF the usual weight on purpose (the month / floor cut came
+#   out of the control table, the last full season is flat, ~730 cells that day, not replayed on the board): tracker
+#   tag sports_leads.NCAAB_RESUME_TAG judges it at 60 graded - over +5% = off, -15% or worse = the five checks for the
+#   full 2. None in the constant = off. DAILY_1203_LEADS_FROM: one stamp the tracker alone reads - vs_home_l3 (an NBA
+#   road side facing a home team that lost its last 3 home games: the dog 135 of 299 against 111.7, +16.4%).
+
+
+def mark_resume(games, cands):
+    """🏆 12/3: resume_dog on a college hoops moneyline side (sports_resume.read - True / False; unread = nothing; read
+    by ncaab_resume_pts) and vs_home_l3 on an NBA road moneyline side (the tracker only)."""
+    try:
+        import sports_resume as sr
+    except Exception:                                        # noqa: BLE001
+        return
+    seen = {}
+    for c in cands:
+        lg, side = c.get("league"), c.get("side")
+        if c.get("market") != "ml" or lg not in ("ncaab", "nba") or side not in ("home", "away"):
+            continue
+        g = (games or {}).get(c.get("game_id")) or {}
+        start = str(g.get("start") or c.get("start") or "")
+        if len(start) < 10 or not g.get("home") or not g.get("away"):
+            continue
+        day = pt_day(c) or ""
+        other = "away" if side == "home" else "home"
+        try:
+            if lg == "ncaab" and NCAAB_RESUME_FROM and day >= NCAAB_RESUME_FROM:
+                x = sr.read(games, g[side], g[other], start)
+                if x is not None:
+                    c["resume_dog"] = bool(x["resume"])
+            if lg == "nba" and side == "away" and DAILY_1203_LEADS_FROM and day >= DAILY_1203_LEADS_FROM:
+                k = g.get("id") or c.get("game_id")
+                if k not in seen:
+                    seen[k] = sr.home_lost3(games, "nba", g)
+                if seen[k] is not None:
+                    c["vs_home_l3"] = bool(seen[k])
+        except Exception:                                    # noqa: BLE001 - a weight never breaks the board
+            continue
+
+
+def ncaab_resume_pts(c):
+    """🏆 (12/3) what the resume takes off a college hoops dog's score: -NCAAB_RESUME_PTS for a moneyline dog
+    +100..+350 on the road or a neutral floor, in a NCAAB_RESUME_MONTHS game on / after NCAAB_RESUME_FROM, that
+    mark_resume stamped resume_dog True; 0 otherwise / unread."""
+    if not NCAAB_RESUME_FROM or c.get("league") != "ncaab" or c.get("market", "ml") != "ml" or c.get("resume_dog") is not True:
+        return 0.0
+    day = pt_day(c) or ""
+    if day < NCAAB_RESUME_FROM or day[5:7] not in NCAAB_RESUME_MONTHS:
+        return 0.0
+    if not DOG_MIN <= (c.get("odds") or 0) <= DAILY_DOG_MAX:
+        return 0.0
+    if c.get("home") and not c.get("neutral"):
+        return 0.0
+    return -float(NCAAB_RESUME_PTS)
 
 
 HALVES_FROM = "2026-11-26"         # ⏱️ 11/25 DAILY STUDIES - S9 (sports_second_half.py): the college hoops SECOND-HALF team (second-
@@ -10285,10 +10428,13 @@ def post_board(games, model, picks, now, day, force=False):
                  if not any("(not in our data)" in w for w in c.get("waiting") or [])]   # is off the table - never a
     #                                                  blind pick, and never a Lock / Dog left 'waiting' on a report that
     #                                                  never comes (Cal @ UNLV: Cal doesn't publish for non-conference)
+    hold_memory(all_cands, model, now, iso)                  # (🩹 12/3: one clean read never clears an injury hold)
     cands = [c for c in all_cands if not c.get("hurt")]      # (10/2: a side missing players the engine doesn't weigh
     for c in all_cands:                                      #  never carries units - a lean at most)
         if c.get("hurt") and c.get("market") == "ml":
-            print(f"   no units on {c['team']}: missing {', '.join(c['hurt'][:4])}")
+            print(f"   no units on {c['team']}: missing {', '.join(c['hurt'][:4])}"
+                  + (" (on the report last read, off it this one - a hold needs two clean reads in a row)"
+                     if c.get("hurt_kept") else ""))
     try:                                                     # 🧪 the lead tracker (for Claude, not the dashboard)
         import sports_leads
         sports_leads.log(iso, cands, sys.modules[__name__])

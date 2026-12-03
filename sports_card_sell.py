@@ -189,6 +189,7 @@ THREE_OPP_LOW = {"ncaab": 29.0, "nba": 33.0}   # teams shooting this or worse fr
 THREE_GOOD = 36.0
 THREE_HOT = 38.0                             # their own threes at this or better on the year = the hot half of 'lucky from three'
 DEF_REASON = True                            # 🛡️ 12/2: the defense-first reason gets its line when the matchup line can't stand
+DEF_ALONE = True                             # 🛡️ 12/3: ... and when the schedule guard takes every comparison (our half alone)
 REB_STACK = 6.0                              # (sports.NCAAB_REB_GAP - the stack's glass weight fires at this season gap)
 GLASS_REASON = 3.0                           # rebounds a game between the margins when the leg CARRIES the glass reason
 FT_GAP = {"ncaab": 5.0, "nba": 3.0}          # free throws a game: ours taken over theirs taken
@@ -781,6 +782,16 @@ def hoops_lines(lg, us, them, pu, pt, pt5, leg, d1="", cmp_ok=True, note=""):
                                    f"👌 {_r(t3_s)}% from deep{vs} for {them} ({m_} for {a_}). That's a hot stretch, not who they are - it cools off."],
                     True, 8.0))
     if not cmp_ok:
+        # 🛡️ 12/3 board check (the UC Davis +170 card: a dog read of 4, 2 of it "a defense-first team against a
+        # bottom-third offense", a schedule the guard could not level - and the card said nothing about the defense).
+        # The 12/2 defense-reason line is OUR half alone, a count of what teams shoot on us: no comparison in it, so
+        # the schedule guard does not take it.
+        dfu0 = pct(pu, "o_fgm", "o_fga")
+        if DEF_REASON and DEF_ALONE and dfu0 is not None and round(dfu0) <= D_FG[lg] and \
+                ("def_first_vs_bad_off" in facts or "def_first_vs_bad_offense" in facts):
+            out.append(("defense", [f"🛡️ {us} hold teams to {_r(dfu0)}% shooting{vs}.",
+                                    f"🛡️ {us} guard: teams shoot {_r(dfu0)}% against 'em{vs}.",
+                                    f"🛡️ {T} shoot {_r(dfu0)}% on {us}{yr}. Buckets don't come easy."], True, 9.0))
         return out
     n0 = len(out)                                         # (the lines from here set the two teams' numbers side by side)
     # 1. the glass

@@ -10,7 +10,10 @@ import sports_model as sm
 import sports_players as sp
 
 PT = ZoneInfo("America/Los_Angeles")
-VERSION = 89          # bump when the wording changes: posted plays get their breakdown rewritten (never the pick)
+VERSION = 90          # bump when the wording changes: posted plays get their breakdown rewritten (never the pick)
+#   (90 - 12/3 board check, the UC Davis +170 card: in college THEIR last loss, their last 3 / last 10 and their season
+#    scoreboard are no line when the losses came to teams rated above us or their schedule ran clearly tougher - the
+#    rest of the 11/15 Oakland class; the defense-first reason keeps its line when the schedule guard takes the rest)
 #   (86 - 11/23 EVERY REASON ON THE CARD, the owner: "they're really short and vague on some of them. We need to be more
 #    thorough on these breakdowns, on why we're choosing them, and sell our picks" - every reason a college hoops leg
 #    carries has its fact line (the man who sat, the hot threes, the glass, the schedule the ratings stand on - who they
