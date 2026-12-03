@@ -34977,3 +34977,37 @@ DEX: $950.87 (-49.13) · Scammed: 1 (-$25.00)
 [2026-12-03 11:05 UTC] crypto/breakout  equity $477.30 (-4.5%) 0 open  market DOWN
 [2026-12-03 11:05 UTC] crypto/hold_btc  equity $333.75 (-33.3%) 1 open  market DOWN
    social heat top: BTC 54 (40/0/14), HYPE 38 (24/0/14), ALGO 32 (32/0/0), STRK 29 (29/0/0), SOL 29 (27/0/2)
+   dex screen: PASS SPX@ethereum liq $7,301,028
+   dex screen: REJECT WBTC@ethereum liq $25,257,917 - transfer_pausable; is_mintable; top-10 holders 54%
+   dex screen: REJECT AAVE@ethereum liq $304,587 - goplus partial data: cannot_sell_all unknown; goplus partial data: is_mintable/hidden_owner/can_take_back_ownership/owner_change_balance/transfer_pausable/is_blacklisted/selfdestruct unknown; is_proxy; top-10 holders 43%; lp locked 0% < 95%
+   social: reddit/CryptoMoonShots HTTP 403  (retry in 60 min)
+   social: reddit/SatoshiStreetBets HTTP 403  (retry in 60 min)
+   social: reddit/CryptoCurrency HTTP 403  (retry in 60 min)
+   social: reddit/memecoins HTTP 403  (retry in 60 min)
+   scanner: STRK: +8.6% in 30 min on 13.7x volume @ 0.0331 spread 0.44%
+   take-off: BUY STRK (scanner mover): STRK: +8.6% in 30 min on 13.7x volume @ 0.0331 spread 0.44%
+   >> crypto/mover: BUY $37.46 of STRK @ 0.033133 (scanner mover)
+   dex screen: REJECT EURCV@ethereum liq $3,352,327 - goplus partial data: is_honeypot unknown; goplus partial data: is_mintable/hidden_owner/can_take_back_ownership/owner_change_balance/transfer_pausable/is_blacklisted/selfdestruct unknown; honeypot_with_same_creator; is_proxy; top-10 holders 93%
+   scanner: STRK: +5.2% in 15 min on 19.7x volume @ 0.032855 spread 0.63%
+   scanner: STRK: +5.1% in 15 min on 20.3x volume @ 0.033008 spread 0.45%
+   dex screen: REJECT PRIME@ethereum liq $8,994,996 - goplus partial data: is_honeypot unknown; goplus partial data: is_mintable/hidden_owner/can_take_back_ownership/owner_change_balance/transfer_pausable/is_blacklisted/selfdestruct unknown; is_proxy; top-10 holders 97%
+   dex screen: REJECT ENA@ethereum liq $183,605 - is_mintable; top-10 holders 59%; lp locked 0% < 95%
+   dex screen: REJECT NPC@ethereum liq $2,533,042 - top-10 holders 41%
+   dex screen: REJECT KIBO@solana liq $14,730,155 - holders unknown; lp holders unknown; rugcheck danger: Large Amount of LP Unlocked; rugcheck lp locked 0% < 95%; rugcheck score 61
+   dex screen: REJECT ICNT@base liq $109,058 - is_mintable; hidden_owner; owner_change_balance; top-10 holders 48%; lp locked 0% < 95%
+   scanner: ALGO: +6.2% in 15 min on 5.4x volume @ 0.10209 spread 0.29%
+   scanner: ALGO: +6.1% in 15 min on 5.3x volume @ 0.10204 spread 0.21%
+   scanner: ALGO: +5.4% in 15 min on 5.7x volume @ 0.10168 spread 0.40%
+   scanner: ALGO: +5.2% in 15 min on 6.0x volume @ 0.10147 spread 0.24%
+   dex scanner: 2,267 pools (solana 1,451 / base 397 / ethereum 419), refresh cycle 96s (hot 92s), 2941 calls (110 feed, 429s 0, failed 0), 84,928 refreshed (10974 no pair), +97 added / -96 dropped (dead 89, stale 7, cap 0), movers 0 + warming 0 -> queued 0, screened 0 (passed 0), bought 0
+   scanner: ALGO: +5.7% in 15 min on 7.5x volume @ 0.10287 spread 0.34%
+[2026-12-03 12:05 UTC] crypto/early_mover equity $0.00 (-100.0%) 0 open  market DOWN
+[2026-12-03 12:05 UTC] crypto/mover     equity $87.05 (-82.6%) 2 open  market DOWN
+[2026-12-03 12:05 UTC] crypto/announce  equity $480.79 (-3.8%) 0 open  market DOWN
+[2026-12-03 12:05 UTC] crypto/chaser    equity $500.00 (+0.0%) 0 open  market DOWN
+[2026-12-03 12:05 UTC] crypto/social_heat equity $295.80 (-40.8%) 0 open  market DOWN
+[2026-12-03 12:05 UTC] crypto/breakout10 equity $385.19 (-23.0%) 0 open  market DOWN
+[2026-12-03 12:05 UTC] crypto/momentum  equity $418.69 (-16.3%) 0 open  market DOWN
+[2026-12-03 12:05 UTC] crypto/breakout  equity $477.30 (-4.5%) 0 open  market DOWN
+[2026-12-03 12:05 UTC] crypto/hold_btc  equity $330.08 (-34.0%) 1 open  market DOWN
+   social heat top: BTC 44 (40/0/4), ALGO 35 (35/0/0), STRK 29 (29/0/0), SOL 24 (24/0/0), NEAR 21 (21/0/0)
