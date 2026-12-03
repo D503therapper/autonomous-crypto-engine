@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-03T22:22Z",
+ "updated": "2026-12-03T22:23Z",
  "games": [
   {
    "id": "ncaab:401920696",
@@ -729,7 +729,7 @@
    "emoji": "\ud83c\udfc8",
    "h1": {
     "team": "Chiefs",
-    "p": 0.502,
+    "p": 0.504,
     "tie": 0.039,
     "name": "1st half"
    },
@@ -746,8 +746,8 @@
     "market": "ml",
     "line": null,
     "odds": -113,
-    "p": 0.526,
-    "win_p": 0.526,
+    "p": 0.528,
+    "win_p": 0.528,
     "reasons": [
      "better QB play lately"
     ]
@@ -1220,7 +1220,7 @@
    "emoji": "\ud83c\udfc0",
    "h1": {
     "team": "76ers",
-    "p": 0.507,
+    "p": 0.491,
     "tie": 0.037,
     "name": "1st half"
    },
@@ -1236,14 +1236,41 @@
     "opp": "Hawks",
     "market": "ml",
     "line": null,
-    "odds": -125,
-    "p": 0.532,
-    "win_p": 0.532,
+    "odds": -117,
+    "p": 0.518,
+    "win_p": 0.518,
     "reasons": [
      "rolling off a blowout win",
-     "the stronger team",
-     "sharp money moving this way"
+     "the stronger team"
     ]
+   }
+  },
+  {
+   "id": "ncaab:401909569",
+   "league": "ncaab",
+   "emoji": "\ud83c\udfc0",
+   "h1": {
+    "team": "Duke",
+    "p": 0.947,
+    "tie": 0.011,
+    "name": "1st half"
+   },
+   "sport": "College Basketball",
+   "season": "regular season",
+   "start": "2026-12-05T00:00Z",
+   "away": "Harvard",
+   "home": "Duke",
+   "why": "coin_flip",
+   "board": null,
+   "lean": {
+    "team": "Harvard",
+    "opp": "Duke",
+    "market": "spread",
+    "line": 32.5,
+    "odds": -110,
+    "p": 0.528,
+    "win_p": 0.018,
+    "reasons": []
    }
   },
   {
@@ -1553,8 +1580,8 @@
    "emoji": "\ud83c\udfc0",
    "h1": {
     "team": "North Texas",
-    "p": 0.765,
-    "tie": 0.032,
+    "p": 0.754,
+    "tie": 0.033,
     "name": "1st half"
    },
    "sport": "College Basketball",
@@ -1571,8 +1598,9 @@
     "line": 10.5,
     "odds": -117,
     "p": 0.504,
-    "win_p": 0.155,
+    "win_p": 0.167,
     "reasons": [
+     "sharp money moving this way",
      "off a tune-up against a school that isn't Division I while North Texas just played a real game - teams in that spot beat the spread in 8 of 9 seasons"
     ]
    }
@@ -1751,9 +1779,9 @@
     "opp": "Mavericks",
     "market": "spread",
     "line": -8.5,
-    "odds": -111,
+    "odds": -110,
     "p": 0.5,
-    "win_p": 0.744,
+    "win_p": 0.745,
     "reasons": [
      "the stronger team"
     ]
