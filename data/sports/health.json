@@ -1,9 +1,12 @@
 {
- "at": "2026-12-03T09:46Z",
+ "at": "2026-12-03T11:18Z",
  "fixes": [],
- "problems": [],
+ "problems": [
+  "live tennis scores: tennis Falkowska vs Podrez: no points for 2379s",
+  "live tennis points: none of 1 live matches has points + server on the 1-second route"
+ ],
  "ok": [
-  "live watcher fresh (155s)",
+  "live watcher fresh (40s)",
   "every finished pick graded",
   "scores route up (200)",
   "question box answers",
@@ -16,13 +19,21 @@
   "all 1 backup sources answering",
   "every live bet today saved",
   "every upcoming game has its real teams",
-  "studies ran 2h ago",
-  "simulator ran 2h ago",
-  "engine ran 39 min ago",
+  "studies ran 4h ago",
+  "simulator ran 4h ago",
+  "engine ran 1 min ago",
   "pacer running",
   "tennis slate on time"
  ],
  "history": [
+  {
+   "at": "2026-12-03T11:18Z",
+   "fixes": [],
+   "problems": [
+    "live tennis scores: tennis Falkowska vs Podrez: no points for 2379s",
+    "live tennis points: none of 1 live matches has points + server on the 1-second route"
+   ]
+  },
   {
    "at": "2026-12-03T09:46Z",
    "fixes": [],
@@ -514,15 +525,6 @@
   {
    "at": "2026-12-02T00:47Z",
    "fixes": [],
-   "problems": [
-    "studies last ran 9h ago - restarted"
-   ]
-  },
-  {
-   "at": "2026-12-02T00:46Z",
-   "fixes": [
-    "studies overdue (9h) - started sports_studies.yml"
-   ],
    "problems": [
     "studies last ran 9h ago - restarted"
    ]
