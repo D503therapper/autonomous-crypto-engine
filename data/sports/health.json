@@ -1,7 +1,7 @@
 {
- "at": "2026-12-03T03:50Z",
+ "at": "2026-12-03T03:57Z",
  "fixes": [
-  "live board 7 min stale with games on - sports-live.yml already running"
+  "live board 14 min stale with games on - sports-live.yml already running"
  ],
  "problems": [],
  "ok": [
@@ -20,12 +20,19 @@
   "every upcoming game has its real teams",
   "studies ran 7h ago",
   "simulator ran 6h ago",
-  "engine ran 12 min ago",
+  "engine ran 19 min ago",
   "pacer running",
   "tennis slate on time",
   "main board up"
  ],
  "history": [
+  {
+   "at": "2026-12-03T03:57Z",
+   "fixes": [
+    "live board 14 min stale with games on - sports-live.yml already running"
+   ],
+   "problems": []
+  },
   {
    "at": "2026-12-03T03:50Z",
    "fixes": [
@@ -553,19 +560,6 @@
     "live tennis scores: tennis Cherubini vs Akli: no points for 2389s",
     "live tennis scores: tennis Rencheli vs Lepchenko: no points for 2389s",
     "live tennis scores: tennis Romero vs Vogt: no points for 1255s",
-    "live tennis points: none of 5 live matches has points + server on the 1-second route",
-    "card audit: SHORT CARD - UNC Greensboro (2026-12-01): a short card: 5 fact lines on a unit play, the floor is 6 - the engine holds no more facts for this side (a new season, a team we don't fully see, or a side with little going for it but the price)"
-   ]
-  },
-  {
-   "at": "2026-12-01T18:19Z",
-   "fixes": [],
-   "problems": [
-    "live tennis scores: tennis Burel vs Ngounoue: no points for 2067s",
-    "live tennis scores: tennis Semenistaja vs Egorova: no points for 2067s",
-    "live tennis scores: tennis Cherubini vs Akli: no points for 2067s",
-    "live tennis scores: tennis Rencheli vs Lepchenko: no points for 2067s",
-    "live tennis scores: tennis Romero vs Vogt: no points for 933s",
     "live tennis points: none of 5 live matches has points + server on the 1-second route",
     "card audit: SHORT CARD - UNC Greensboro (2026-12-01): a short card: 5 fact lines on a unit play, the floor is 6 - the engine holds no more facts for this side (a new season, a team we don't fully see, or a side with little going for it but the price)"
    ]
