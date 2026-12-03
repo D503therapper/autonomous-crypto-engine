@@ -35398,25 +35398,22 @@
     "ats_run": 1,
     "b2b_me": false,
     "bd_tags": [
-     "rec:0",
+     "rec:1",
      "latest:2",
-     "sell_sched_w:0",
-     "f_site:1",
-     "bottom_unit_fair:1",
-     "fill_year_t:0",
-     "deep_box_reb:1",
-     "deep_cover:2"
+     "sell_sched_w:1",
+     "sell_defense:2",
+     "f_site:0",
+     "deep_cover:1"
     ],
     "big_cover": false,
     "breakdown": [
-     "\ud83e\uddf2 Rebounds a night over the last 4: New Hampshire 33, Harvard 26. Second chances are ours.",
-     "\ud83e\uddf3 2-3 on the road for Harvard this season.",
-     "\ud83d\udcca Against D1 teams Harvard gives up 73 points a game and scores 67.",
+     "\ud83d\udee1\ufe0f D1 teams shoot 37% on New Hampshire. Buckets don't come easy.",
+     "\ud83e\uddf3 Harvard is 2-3 on the road this year.",
+     "\ud83c\udf9f\ufe0f 5 covers in the last 8 for New Hampshire. They been better than the book thinks.",
      "\ud83d\udcc5 Last game for each: New Hampshire got a 70-64 win over Holy Cross \u00b7 Harvard took a 63-60 loss to Fordham.",
-     "\ud83c\udf9f\ufe0f New Hampshire beat the spread 5 times in their last 8.",
-     "\u2705 Bottom line: New Hampshire (+180). We on New Hampshire."
+     "\u2705 Bottom line: New Hampshire (+180). Trust the algorithm."
     ],
-    "bv": 88,
+    "bv": 89,
     "coach": [
      null,
      false
@@ -35431,6 +35428,7 @@
     ],
     "day_game_me": false,
     "dec": 2.8,
+    "decider": {},
     "def_first": true,
     "dog_bad": [],
     "dog_ctx": {
@@ -35474,6 +35472,10 @@
     "fbs_game": null,
     "fired_on": null,
     "first_timer": false,
+    "flow": {
+     "a": "20,28",
+     "h": "31,24"
+    },
     "form_state": [
      6.0,
      1,
@@ -35558,7 +35560,7 @@
     "rep_off_wait": {},
     "rep_status": {},
     "rested_vs_b2b": false,
-    "result": null,
+    "result": "won",
     "revenge": false,
     "road_opener": false,
     "roster_cut": [
@@ -35567,9 +35569,12 @@
     ],
     "roster_new": 0.193,
     "roster_tin": 0.351,
+    "score": "Harvard 48 @ New Hampshire 55",
     "season_games": null,
+    "settled": "2026-12-03T01:09Z",
     "side": "home",
     "sold": [
+     "\ud83d\udee1|1,37",
      "\ud83e\udded|1,1,8,1"
     ],
     "spare": [],
@@ -35613,12 +35618,14 @@
    "two_at": 5
   },
   "p_hit": 0.3389,
-  "pnl": 0.0,
+  "pnl": 180.0,
   "posted": "2026-12-02T16:00Z",
   "round": 1,
+  "settled": "2026-12-03T01:09Z",
   "stake": 100.0,
-  "status": "open",
-  "tier": "value"
+  "status": "won",
+  "tier": "value",
+  "units": 2.0
  },
  {
   "american": 105,
@@ -35632,27 +35639,27 @@
     "b2b_me": false,
     "bd_tags": [
      "home:3",
-     "w_their_loss:102",
-     "sell_sched_w:2",
+     "w_their_loss:104",
+     "sell_sched_w:0",
      "f_last:0",
-     "f_site:2",
-     "f_gpg:3",
-     "bottom_unit_fair:0",
-     "fill_star:1",
+     "f_site:1",
+     "f_gpg:1",
+     "fill_star:2",
      "fill_pts:0",
+     "fill_year_t:1",
      "fill_l10_t:1"
     ],
     "big_cover": false,
     "breakdown": [
-     "\ud83e\uddf3 Bellarmine on the road this season: 2-5.",
+     "\ud83e\uddf3 2-5 on the road for Bellarmine this season.",
      "\ud83c\udfdf\ufe0f Home cooking for Morehead St - 3-0 in their own building this season.",
-     "\ud83d\udcca Morehead St put up 79 a game on the year; Bellarmine can only find 69.",
-     "\ud83d\udcaf Morehead St's top scorer Clayton Parker is putting up 23 a night lately (5 games).",
+     "\ud83d\udcca Offense: Morehead St is putting up 79 a game on the season, Bellarmine 69.",
+     "\ud83d\udcaf Clayton Parker been cooking for Morehead St - 23 a night over his last 5.",
      "\ud83d\udcc5 Bellarmine comes in off a 92-56 loss to Butler.",
      "\ud83d\uddd3\ufe0f Just 4 wins in the last 10 for Bellarmine.",
-     "\u2705 Bottom line: Morehead St (+105). Morehead St the side tonight."
+     "\u2705 Bottom line: Morehead St (+105). Tap in."
     ],
-    "bv": 88,
+    "bv": 89,
     "coach": [
      null,
      false
@@ -35667,6 +35674,7 @@
     ],
     "day_game_me": false,
     "dec": 2.05,
+    "decider": {},
     "def_first": false,
     "dog_bad": [],
     "dog_ctx": {
@@ -35721,6 +35729,10 @@
     "fbs_game": null,
     "fired_on": null,
     "first_timer": false,
+    "flow": {
+     "a": "24,34",
+     "h": "17,34"
+    },
     "form_state": [
      -4.0,
      -4,
@@ -35794,7 +35806,7 @@
      "ok": true,
      "src": "actionnetwork"
     },
-    "public": "fade",
+    "public": null,
     "pyth_luck": null,
     "raw_own": 0.5059,
     "reasons": [
@@ -35806,7 +35818,7 @@
     "rep_off_wait": {},
     "rep_status": {},
     "rested_vs_b2b": false,
-    "result": null,
+    "result": "lost",
     "revenge": false,
     "road_opener": false,
     "roster_cut": [
@@ -35815,7 +35827,9 @@
     ],
     "roster_new": 0.375,
     "roster_tin": 0.0,
+    "score": "Bellarmine 58 @ Morehead St 51",
     "season_games": null,
+    "settled": "2026-12-03T02:39Z",
     "side": "home",
     "sold": [
      "\ud83e\udded|1,6,21,1"
@@ -35863,11 +35877,200 @@
    "two_at": 5
   },
   "p_hit": 0.4847,
-  "pnl": 0.0,
+  "pnl": -100.0,
   "posted": "2026-12-02T16:00Z",
   "round": 1,
+  "settled": "2026-12-03T02:39Z",
   "stake": 100.0,
-  "status": "open",
-  "tier": "value"
+  "status": "lost",
+  "tier": "value",
+  "units": 2.0
+ },
+ {
+  "american": 114,
+  "date": "2026-12-02",
+  "dec": 2.14,
+  "dog_play": true,
+  "dog_play_2u": true,
+  "kind": "play",
+  "lean": false,
+  "legs": [
+   {
+    "ats_run": 0,
+    "b2b_me": false,
+    "bd_tags": [
+     "w_their_loss:83",
+     "sell_shots:2",
+     "m_rout:1",
+     "m_common:0",
+     "f_pts:1",
+     "f_pdo:1",
+     "bottom_so:5",
+     "fill_star:0",
+     "deep_big_t:2",
+     "deep_start:1"
+    ],
+    "big_cover": false,
+    "breakdown": [
+     "\ud83c\udff9 Blues get outshot by 4 a night this year and Penguins put 28 on net a game.",
+     "\ud83c\udf40 300 shots on net for Penguins their last 10 games. That many pucks at the net, the goals are coming.",
+     "\ud83d\udeaa 4+ goals allowed in 3 of the last 5 for Blues. That defense is giving it away.",
+     "\ud83d\udcca Penguins put up 4 a game and give up 3.3 over their last 3. Blues: 2.7 and 3.3.",
+     "\ud83d\udcaf Evgeni Malkin has 9 points in Penguins' last 8 games.",
+     "\ud83c\udfc1 The first period, last 10 games: 11 goals for Penguins, 5 against.",
+     "\u2705 Bottom line: Penguins (+114). That's the bet."
+    ],
+    "bv": 89,
+    "coach": [
+     null,
+     false
+    ],
+    "country": "USA",
+    "ctx": [],
+    "ctx_tags": [
+     "game:nonconf"
+    ],
+    "day_game_me": false,
+    "dec": 2.1399999999999997,
+    "decider": {},
+    "dog_ctx": {
+     "cw5": 0,
+     "hits_top": false,
+     "opp_won": false,
+     "ss_gap": 0.0802,
+     "won": false
+    },
+    "dog_more": {},
+    "dog_p": 0.513,
+    "dog_score": 6.44,
+    "drift": -0.0113,
+    "edge": -0.030653397960287432,
+    "edge_own": -0.030653397960287432,
+    "elo_edge": -79.1,
+    "elo_raw": -59.1,
+    "fact": "The Blues just got beat 4-1 by the Capitals.",
+    "facts": [
+     [
+      "The Blues just got beat 4-1 by the Capitals.",
+      "The Blues are coming off a 4-1 beating from the Capitals.",
+      "Last time out the Blues took a 4-1 L to the Capitals.",
+      "The Blues got handled 4-1 by the Capitals last time out."
+     ]
+    ],
+    "fbs_game": null,
+    "fired_on": null,
+    "first_timer": false,
+    "flow": {
+     "a": "1,1,1",
+     "h": "1,1,0"
+    },
+    "form_state": [
+     -2.0,
+     -1,
+     -118,
+     false,
+     0
+    ],
+    "g_role_me": null,
+    "g_role_opp": true,
+    "game_id": "nhl:401892841",
+    "games_in": null,
+    "home": false,
+    "hot_key": false,
+    "hrs_me": 49.0,
+    "hrs_opp": 97.0,
+    "hurt": [],
+    "inj_ok": true,
+    "inj_src": {},
+    "intl": false,
+    "is_lean": false,
+    "key_edge": -0.6649723647848438,
+    "key_out_me": false,
+    "key_seen": {},
+    "league": "nhl",
+    "line": null,
+    "lost_last": false,
+    "market": "ml",
+    "men_side": {},
+    "mkt_trend": 0.0907,
+    "n1_sat": null,
+    "neutral": false,
+    "neutral_back": null,
+    "odds": 114,
+    "off_wait": {},
+    "on_report": [],
+    "opp": "Blues",
+    "opp_games_in": null,
+    "opp_lost_last": false,
+    "opp_ot_last": null,
+    "opp_outs": [],
+    "ot_last": null,
+    "our_drama": [],
+    "outs": [],
+    "outshot_me": false,
+    "outshot_opp": false,
+    "p": 0.45296570188771623,
+    "p_market": 0.448558885283451,
+    "pdo": 953.09265944645,
+    "pdo_parts": [
+     0.08666666666666667,
+     0.8664259927797834,
+     26,
+     300,
+     37,
+     277
+    ],
+    "price_2nd": {
+     "at": "2026-12-02T19:15Z",
+     "odds": 115,
+     "ok": true,
+     "src": "actionnetwork"
+    },
+    "public": "fade",
+    "puck_sloppy": false,
+    "pyth_luck": null,
+    "raw_own": 0.3926,
+    "reasons": [
+     "the hockey dog score backs it: +6.4 (our read +0.4 points on the no-vig number, the puck luck's been against them (PDO 953), the books overpay for the other goalie's hot run - every hockey dog angle weighed)"
+    ],
+    "rep_off_wait": {},
+    "rep_status": {},
+    "rested_vs_b2b": false,
+    "result": "won",
+    "revenge": false,
+    "road_opener": false,
+    "score": "Penguins 3 @ Blues 2",
+    "season_games": null,
+    "settled": "2026-12-03T03:42Z",
+    "shelled": false,
+    "side": "away",
+    "sold": [],
+    "spare": [],
+    "special_top": false,
+    "start": "2026-12-03T01:00Z",
+    "stype": "2",
+    "talk_ours": [],
+    "talk_theirs": [],
+    "team": "Penguins",
+    "team_id": "16",
+    "their_drama": [],
+    "tier": "value",
+    "tired_vs_rested": false,
+    "trap": false,
+    "waiting": [],
+    "why_key": "w_their_loss",
+    "why_line": "\ud83e\udd4a Penguins the side: the Blues got handled 4-1 by the Capitals last time out, Penguins about to spank 'em."
+   }
+  ],
+  "midday": true,
+  "p_hit": 0.453,
+  "pnl": 114.0,
+  "posted": "2026-12-02T19:15Z",
+  "round": 1,
+  "settled": "2026-12-03T03:42Z",
+  "stake": 100.0,
+  "status": "won",
+  "tier": "value",
+  "units": 2.0
  }
 ]

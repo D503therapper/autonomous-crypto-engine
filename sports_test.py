@@ -33778,6 +33778,17 @@ def test_daily_1202_a_town_the_geocoder_cannot_place_in_its_state_is_unknown_and
     assert "count=100" in sw.GEO
 
 
+
+def test_board_1203_a_rout_count_that_names_two_of_three_says_which_two():
+    """12/3 board check: the Red Wings card said "3 times this year the Avalanche got blown out on the road: 7-2 by the
+    Blue Jackets and 4-1 by the Mammoth" - three routs, two named, read as the whole list. With 3+ the line names
+    "the last two"; with exactly two it names both, as before."""
+    import inspect, sports_breakdown_v24 as v
+    src = inspect.getsource(v)
+    assert 'named = f"the last two {named}"' in src
+    i = src.index('say("rout"')
+    assert "if len(bad) > 2 else" in src[i:i + 600]
+
 if __name__ == "__main__":
     os.environ.pop("ODDS_API_KEY", None)                 # (11/2: tests never spend the owner's Odds API credits)
     import sports_http as _sh

@@ -3020,7 +3020,10 @@ def matchup_facts(leg, v, g, us, them, the_us, the_them, pro, tid, oid, lg, side
             where = "in their own building" if ts == "home" else "on the road"
             named = _and([f"{_last_parts(x, oid, pro)[2]} by {_last_parts(x, oid, pro)[0]}" for x in bad[-2:]])
             n = "twice" if len(bad) == 2 else f"{len(bad)} times"
+            if len(bad) > 2:                              # (12/3 board check: "3 times ...: 7-2 by X and 4-1 by Y" named
+                named = f"the last two {named}"           #  two of three - the list reads as all of them; say which two)
             say("rout", [f"🥊 {_cap(the_them)} got run {where} {n} already this year - {named}.",
+                         f"🥊 {n.capitalize()} this year {the_them} got blown out {where}, {named}." if len(bad) > 2 else
                          f"🥊 {n.capitalize()} this year {the_them} got blown out {where}: {named}."])
     except Exception:                                     # noqa: BLE001
         pass
