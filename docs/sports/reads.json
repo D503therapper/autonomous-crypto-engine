@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-03T04:56Z",
+ "updated": "2026-12-03T05:40Z",
  "games": [
   {
    "id": "ncaab:401911396",
@@ -1221,8 +1221,8 @@
    "away": "Jets",
    "home": "Mammoth",
    "h1": null,
-   "why": "started",
-   "done": false,
+   "why": "final",
+   "done": true,
    "board": null,
    "lean": null
   },
@@ -1236,8 +1236,8 @@
    "away": "Eastern Oregon",
    "home": "Gonzaga",
    "h1": null,
-   "why": "started",
-   "done": false,
+   "why": "final",
+   "done": true,
    "board": null,
    "lean": null
   },
@@ -1281,8 +1281,8 @@
    "away": "UNLV",
    "home": "San Francisco",
    "h1": null,
-   "why": "started",
-   "done": false,
+   "why": "final",
+   "done": true,
    "board": null,
    "lean": null
   },
@@ -1828,8 +1828,8 @@
    "emoji": "\ud83c\udfc0",
    "h1": {
     "team": "Arkansas St",
-    "p": 0.757,
-    "tie": 0.033,
+    "p": 0.764,
+    "tie": 0.032,
     "name": "1st half"
    },
    "sport": "College Basketball",
@@ -1846,10 +1846,8 @@
     "line": 10.5,
     "odds": -109,
     "p": 0.504,
-    "win_p": 0.164,
-    "reasons": [
-     "sharp money moving this way"
-    ]
+    "win_p": 0.157,
+    "reasons": []
    }
   },
   {
@@ -2166,7 +2164,7 @@
    "emoji": "\ud83c\udfc0",
    "h1": {
     "team": "CSU Northridge",
-    "p": 0.617,
+    "p": 0.606,
     "tie": 0.041,
     "name": "1st half"
    },
@@ -2182,9 +2180,9 @@
     "opp": "Cal Poly",
     "market": "ml",
     "line": null,
-    "odds": -218,
-    "p": 0.68,
-    "win_p": 0.68,
+    "odds": -205,
+    "p": 0.667,
+    "win_p": 0.667,
     "reasons": [
      "rolling off a blowout win",
      "out-rebounding people by +13.8 a game to their +0.8 - the books don't price the glass (5 of 5 seasons)",
@@ -2260,8 +2258,8 @@
    "emoji": "\ud83c\udfd2",
    "h1": {
     "team": "Golden Knights",
-    "p": 0.412,
-    "tie": 0.296,
+    "p": 0.425,
+    "tie": 0.294,
     "name": "1st period"
    },
    "sport": "NHL",
@@ -2277,9 +2275,10 @@
     "market": "ml",
     "line": null,
     "odds": -185,
-    "p": 0.627,
-    "win_p": 0.627,
+    "p": 0.653,
+    "win_p": 0.653,
     "reasons": [
+     "opponent on a back-to-back",
      "the stronger team"
     ]
    }
@@ -2320,7 +2319,7 @@
    "emoji": "\ud83c\udfd2",
    "h1": {
     "team": "Stars",
-    "p": 0.414,
+    "p": 0.419,
     "tie": 0.295,
     "name": "1st period"
    },
@@ -2336,9 +2335,9 @@
     "opp": "Kraken",
     "market": "ml",
     "line": null,
-    "odds": -185,
-    "p": 0.642,
-    "win_p": 0.642,
+    "odds": -192,
+    "p": 0.651,
+    "win_p": 0.651,
     "reasons": [
      "the stronger team"
     ]
@@ -2456,7 +2455,7 @@
     "opp": "UC San Diego",
     "market": "spread",
     "line": 12.5,
-    "odds": -103,
+    "odds": -107,
     "p": 0.506,
     "win_p": 0.102,
     "reasons": []
