@@ -1,31 +1,55 @@
 {
- "at": "2026-12-03T13:35Z",
- "bad_cards": 0,
- "by_class": {},
- "cards": 4,
+ "at": "2026-12-03T18:23Z",
+ "bad_cards": 1,
+ "by_class": {
+  "short": 1
+ },
+ "cards": 6,
  "double_check": {
-  "cards": 0,
-  "claims": 0,
-  "confirmed": 0,
+  "cards": 2,
+  "claims": 3,
+  "confirmed": 1,
   "disagree": [],
-  "single": [],
+  "single": [
+   "Red Wings card (2026-12-03): Martin Necas out - only ESPN says so",
+   "UC Davis card (2026-12-03): the price 170 - no second source lists this game"
+  ],
   "unconfirmed": [],
   "waiting": []
  },
- "lines": 11,
- "problems": [],
+ "lines": 25,
+ "problems": [
+  {
+   "class": "short",
+   "date": "2026-12-03",
+   "kind": "play",
+   "league": "ncaab",
+   "line": "",
+   "team": "UC Davis",
+   "why": "a short card: 4 fact lines on a unit play, the floor is 6 - the engine holds no more facts for this side (a new season, a team we don't fully see, or a side with little going for it but the price)"
+  }
+ ],
  "quality": {
-  "avg_facts": 0.0,
-  "cards": 4,
-  "cards_that_say_why": 0,
-  "matchup_lines": 0,
+  "avg_facts": 1.7,
+  "cards": 6,
+  "cards_that_say_why": 2,
+  "matchup_lines": 2,
   "no_why": [],
-  "reason_lines": 0,
+  "reason_lines": 2,
   "score": 100,
-  "short": [],
+  "short": [
+   {
+    "date": "2026-12-03",
+    "facts": 4,
+    "floor": 6,
+    "league": "ncaab",
+    "team": "UC Davis",
+    "why": "the engine holds no more facts for this side (a new season, a team we don't fully see, or a side with little going for it but the price)"
+   }
+  ],
   "shown": {},
   "thin": 0,
-  "under_floor": 0,
+  "under_floor": 1,
   "worst": [],
   "written": {}
  },

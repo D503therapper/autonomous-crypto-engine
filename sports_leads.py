@@ -572,6 +572,7 @@ def tags(c, sports):
     t += daily_1130_tags(c, sports)                          # 11/30 daily studies: the favorite's season-low night (the built correction's record) + three LEADS
     t += daily_1201_tags(c, sports)                          # 12/1 daily studies: the NBA dog's second night (the built -1's record) + two hockey LEADS
     t += daily_1202_tags(c, sports)                          # 12/2 daily studies: a top-minutes man sat the last game (the built -1's two records) + four leads
+    t += daily_1203_tags(c, sports)                          # 12/3 daily studies: the college hoops resume dog (the built -1's record) + one NBA lead
     t += daily_1119_tags(c, sports)                          # 11/19 daily studies: the NHL dog off a wire-to-wire win vs
     #                                                          a team that never led, the hoops two-scorer dog (two LEADS)
     return t + sharp
@@ -1184,6 +1185,37 @@ NCAAB_2H_ROAD_FAV_TAG = "college hoops second-half road team laying points (fade
 
 NCAAB_GLASS_NIGHT_TAG = "college hoops neutral-floor spread side beat up on the glass last game (fade) (lead)"   # 11/27 daily S2:
 NCAAB_VS_GLASS_NIGHT_TAG = "college hoops neutral-floor spread side across a team beat up on the glass last game (lead)"   # LEADS, judge at 40 each
+
+
+DAILY_1203_FROM = "2026-12-04"   # 12/3 daily studies (results/studies/daily_1203/ S1 / S7; sports_resume.py): logs from the 12/4 games
+NCAAB_RESUME_TAG = "college hoops road / neutral dog with the resume, Jan-Mar (the -1's judge)"
+#   the BUILT weight's own record (sports.NCAAB_RESUME_FROM / ncaab_resume_pts): a dog +100..+350 rated below the favorite
+#   that beat a team rated above it while the favorite lost to a team rated below the dog - January-March away from home
+#   833 of 2,748 where the close expected 939.4 (z -4.3), -15.6% against -5.0% without the resume (train -18.3% / held
+#   -13.6%, the open -12.8%, placebo 0 of 2,000; the cut to the months and the floor came out of the control table).
+#   Judge at 60 graded: over +5% = the weight comes off; -15% or worse = the five checks for the full 2.
+NBA_VS_HOME_L3_TAG = "NBA road dog vs a home team that lost its last 3 home games (lead)"   # S7 -> f7n: 135 of 299 where the
+#   close expected 111.7 (z +2.8), +16.4% (train +20.4% / held +12.0%, 7 of 8 seasons up, the open +6.0% on 102, a
+#   price-matched set as good 7 of 2,000); not the cold-team skid (+13.8% on 230 without a 5+ losing streak); no college
+#   or hockey twin. A LEAD, judge at 40 graded (under 40% won = dead; 45%+ = the five checks for a +1 on the NBA dog score).
+
+
+def daily_1203_tags(c, sports):
+    """12/3 daily studies: the built resume weight's own record + one LEAD (the NBA road dog facing a home team that
+    lost its last 3 at home) - sports.mark_resume's stamps; the lead is never read by the board."""
+    try:
+        if sports.pt_day(c) < DAILY_1203_FROM:
+            return []
+        t = []
+        if c.get("market", "ml") != "ml" or not 100 <= (c.get("odds") or 0) <= 350:
+            return []
+        if c.get("league") == "ncaab" and sports.ncaab_resume_pts(c) < 0:
+            t.append(NCAAB_RESUME_TAG)
+        if c.get("league") == "nba" and c.get("side") == "away" and c.get("vs_home_l3") is True:
+            t.append(NBA_VS_HOME_L3_TAG)
+        return t
+    except Exception:                                        # noqa: BLE001 - a lead never breaks the board
+        return []
 
 
 DAILY_1202_FROM = "2026-12-03"   # 12/2 daily studies (results/studies/daily_1202/ S1 / S8 / S4 / S10; sports_sched.py): logs from the 12/3 games

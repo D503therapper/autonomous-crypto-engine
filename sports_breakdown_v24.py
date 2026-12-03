@@ -169,6 +169,16 @@ SCHEDULE_FAIR = ("ncaab", "ncaaf")   # (11/15, the owner's crew - Victor on the 
 #   against teams NOT rated above us (sports Elo, which counts the schedule).
 
 
+LOSS_FAIR = True       # 🥊 12/3 board check - THE REST OF THE OAKLAND CLASS (the UC Davis +170 card): in college the line
+#   under the pick never trash-talks THEIR last loss when it came to a team rated above us (why_map), "won only 2 of
+#   their last 10" is no line when one of those losses did (fill_facts), and their season scoreboard ("84 a game
+#   allowed, 72 scored. They get outscored.") is no line when their schedule ran clearly tougher than ours (the
+#   SCHED_EDGE guard the comparison already had). N Dakota St's 2-8 was Saint Mary's, San Francisco, Colorado St,
+#   North Texas, Drake and Boise St - six of the eight losses to teams rated above UC Davis. False = the old words.
+PLAIN_LOSS = (" lost their last one, ", " dropped their last game ")   # the plain wording of a loss to a better team -
+#   only for a leg whose read carries "the favorite lost its last" (the weight gets its fact, never a beatdown)
+
+
 def _tougher(x, tid, our_id, e):
     """In game x, was tid's opponent rated above our team (our_id)? No ratings = no (the old reading)."""
     if e is None:
@@ -1547,7 +1557,8 @@ def breakdown(leg, games, elo, injuries, used=None):
                    last_vs=[x for x in last_vs if (start - _t(x["start"])).days <= REVENGE_DAYS],   # (never a 2023 game)
                    tid=tid, oid=oid, s_ours=s_ours, s_theirs=s_theirs, nba_f=nba_f, form=FORM,
                    sp_us=g.get("sp_" + side) if lg == "mlb" else None, g=g, bench=_bench,
-                   pub=_pub, site=_site, their_site=_tsite)
+                   pub=_pub, site=_site, their_site=_tsite, e=e,
+                   fav_lost=any("favorite lost its last" in str(x) for x in (leg.get("ncaab_fired") or [])))
     leg["facts"] = top_facts(whyf, rsn)[:3]               # [[ways to say fact 1], [fact 2]...] best first
     leg["fact"] = leg["facts"][0][0] if leg["facts"] else ""
     # the line under the pick is written HERE, before the money / public lines pick their "because" - it gets first
@@ -3241,7 +3252,10 @@ def fill_facts(leg, v, g, us, them, tid, oid, lg, s_ours, s_theirs, r_ours, r_th
         out.append(say("fill_pts", [f"📊 {us} {vb(us, 'are', 'is')} winning by {net:g} a game over their last {pu[2]} ({pu[0]:g} scored, {pu[1]:g} allowed).",
                                       f"📊 Last {pu[2]} for {us}: {pu[0]:g} scored a game, {pu[1]:g} allowed.",
                                       f"📊 {us} put up {pu[0]:g} a game over their last {pu[2]} and gave up {pu[1]:g}."], fact=True))
-    elif pt and pt[1] - pt[0] >= _gap and not lately:           # ... or theirs, when they're losing it
+    elif pt and pt[1] - pt[0] >= _gap and not lately and not (
+            LOSS_FAIR and lg in SCHEDULE_FAIR and any(_tougher(x, oid, tid, e) for x in _real(s_theirs, oid, lg)[-pt[2]:])):
+        #   (🥊 12/3: "outscored over their last 3" by teams rated above US says nothing about tonight - no line)
+        #                                                         ... or theirs, when they're losing it
         out.append(say("fill_pts", [f"📊 {them} have been outscored {pt[1]:g} to {pt[0]:g} a game over their last {pt[2]}.",
                                       f"📊 Last {pt[2]} for {them}: {pt[0]:g} scored a game, {pt[1]:g} given up."], fact=True))
     year = bool(re.search(r"(?:📊|🛡)[^📊🛡⚠✅]*?(?:this year|on the year|this season|against D1 teams)", str(said)))
@@ -3273,6 +3287,12 @@ def fill_facts(leg, v, g, us, them, tid, oid, lg, s_ours, s_theirs, r_ours, r_th
                                                f"📊 {fmt(pg[0])} a game for {us} {yr_u[2]}, {fmt(pg[1])} against. They outscore people."], fact=True))
     if len(r_theirs) >= 5 and len(d1_t) >= need_y and not year:   # 4. their season, when it's in the red
         pg = _per_game(d1_t, oid)
+        try:                                              # 🥊 12/3: "they get outscored" by a schedule clearly tougher
+            import sports_card_sell as _cs3               # than ours (SCHED_EDGE) is the Oakland card again - no line
+            if LOSS_FAIR and lg in SCHEDULE_FAIR and e is not None and not _cs3.fair_cmp(d1_u, d1_t, tid, oid, e):
+                pg = None
+        except Exception:                                 # noqa: BLE001
+            pass
         if pg and pg[1] - pg[0] >= (0.3 if nhl or lg == "mlb" else 2):
             _l3 = next((x for x in out if x and keys.get(x) == "fill_pts" and them in str(x)), None)
             if pt and _l3 and _sell:
@@ -3310,6 +3330,10 @@ def fill_facts(leg, v, g, us, them, tid, oid, lg, s_ours, s_theirs, r_ours, r_th
         if any(nm_ in seg for seg in re.findall(r"🗓[^🗓⚠✅📋📅💯📊🏟🧳🥊]*", str(said))):
             continue                                      # (11/19, the Nuggets card: "won 6 of their last 10" next to
             #                                               "3-2 over their last 5" - one form line a team on a card)
+        if LOSS_FAIR and not ours_ and lg in SCHEDULE_FAIR and any(
+                _tougher(x, oid, tid, e) for x in (gs or [])[-10:] if _line(x, oid).startswith("L")):
+            continue                                      # (🥊 12/3: a slide with losses to teams rated above US in it
+            #                                               says nothing - the last-5 line's 11/15 rule, on the last 10)
         if l10 and "last 10" not in low and ((ours_ and l10[0] >= 6) or (not ours_ and l10[0] <= 4)):
             out.append(say("fill_l10" + ("" if ours_ else "_t"),
                              [f"🗓️ {nm_} won {l10[0]} of their last 10.", f"🗓️ {l10[0]} wins in the last 10 for {nm_}."] if ours_ else
@@ -3672,6 +3696,10 @@ def more_facts(leg, v, g, us, them, the_us, the_them, pro, tid, oid, start, s_ou
     pu, pt = _pts3(_real(s_ours, tid, lg), tid, dec=_dec), _pts3(_real(s_theirs, oid, lg), oid, dec=_dec)   # (11/22: no tune-ups)
     if pu and pt:
         pu, pt = (f"{pu[0]:g}", f"{pu[1]:g}", pu[2], round(pu[0] - pu[1], 1)), (f"{pt[0]:g}", f"{pt[1]:g}", pt[2], round(pt[0] - pt[1], 1))
+    if pu and pt and LOSS_FAIR and lg in SCHEDULE_FAIR and pt[3] < 0 and any(
+            _tougher(x, oid, tid, e) for x in _real(s_theirs, oid, lg)[-pt[2]:]):
+        pu = pt = None                                   # (🥊 12/3: THEIR scoreboard lately is under water against teams
+        #                                                  rated above US - the Oakland rule: it says nothing, no line)
     if pu and pt and f"{pu[0]} and " not in body:
         net_u, net_t = pu[3], pt[3]
         _net = net_u != 0 and net_t != 0                # (both margins say something)
@@ -4251,8 +4279,9 @@ def why_line(leg, v, g, us, them, the_us, the_them, rec_u=None, n_hot=0, rec_t=N
     # ---- facts about THEM (the owner, 10/23: "talk about the team itself getting their cheeks clapped or spanked") ----
     if "their last loss" in whyf:
         ways = whyf["their last loss"]
-        blow = any(_score_gap(w) >= 14 for w in ways)
-        pools.append(S("w_their_loss", ways, "🥊", trash=blow, beat=blow))
+        plain = any(x in w for w in ways for x in PLAIN_LOSS)   # (🥊 12/3: a loss to a team rated above us - said plain)
+        blow = not plain and any(_score_gap(w) >= 14 for w in ways)
+        pools.append(S("w_their_loss", ways, "📅" if plain else "🥊", trash=blow, beat=blow))
     if "cold opponent" in whyf:
         pools.append(S("w_cold", whyf["cold opponent"], "🧊", trash=True))
     if "their road record" in whyf:
@@ -4389,7 +4418,8 @@ SITE_BAD = 0.34        # ... or 34% or less (theirs) - 2-2 says nothing
 
 def why_map(lg, us, them, the_us, the_them, pro, rec_u=None, rec_t=None, n_hot=0, their_hot=0, n_cold=0, key_them=(),
             key_us=(), b2b=False, gap_d=0, last_vs=(), tid=None, oid=None, s_ours=(), s_theirs=(), nba_f=None,
-            form=None, sp_us=None, g=None, bench=None, pub=None, site=None, their_site=None, us_yday=False):
+            form=None, sp_us=None, g=None, bench=None, pub=None, site=None, their_site=None, us_yday=False,
+            e=None, fav_lost=False):
     """Every "because" the card can say, keyed by the engine's reason name, each one a FACT we hold (10/21, the owner:
     "they're the better team" / "they're banged up" / a bare verdict say nothing). A reason with no
     fact behind it isn't in the map - the weight still counts, the words don't guess. Two extra keys the one-liner can
@@ -4463,6 +4493,17 @@ def why_map(lg, us, them, the_us, the_them, pro, rec_u=None, rec_t=None, n_hot=0
                                 f"{T} are coming off a {sc} beating from {o2}",   # real beating, said about THEM, never
                                 f"last time out {T} took a {sc} L to {o2}",   # with a third team as the subject)
                                 f"{T} got handled {sc} by {o2} last time out"]
+        if LOSS_FAIR and lg in SCHEDULE_FAIR and _tougher(s_theirs[-1], oid, tid, e):
+            # 🥊 12/3 board check (the UC Davis +170 card: "N Dakota St is in shambles — coming off a 97-73 beating
+            # from Boise St" - Boise St are rated 280 points above UC Davis): the 11/15 Oakland rule kept a loss to a
+            # team rated above US out of the trash talk, the slide and the 🥊 body line, and this map still handed
+            # the line under the pick the same loss. It says nothing about tonight - no line. The one exception is a
+            # leg whose own read carries "the favorite lost its last" (a studied weight): the weight gets its fact,
+            # said plain - what happened, no beating, no shambles (why_line reads PLAIN_LOSS and drops the trash tail).
+            if fav_lost:
+                m["their last loss"] = [f"{T}{PLAIN_LOSS[0]}{sc} to {o2}", f"{T}{PLAIN_LOSS[1]}{sc} to {o2}"]
+            else:
+                m.pop("their last loss", None)
     if PUBLIC_CARD and pub and pub[0] is not None:        # the real public split (never a guess from the price; 11/12 off)
         t, mo = pub
         n = 100 - t
