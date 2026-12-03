@@ -1,13 +1,11 @@
 {
- "at": "2026-12-03T20:02Z",
- "fixes": [
-  "live board 10 min stale with games on - sports-live.yml already running"
- ],
+ "at": "2026-12-03T21:36Z",
+ "fixes": [],
  "problems": [
-  "live tennis points: none of 1 live matches has points + server on the 1-second route",
   "card audit: SHORT CARD - UC Davis (2026-12-03): a short card: 3 fact lines on a unit play, the floor is 6 - the engine holds no more facts for this side (a new season, a team we don't fully see, or a side with little going for it but the price)"
  ],
  "ok": [
+  "live watcher fresh (128s)",
   "every finished pick graded",
   "scores route up (200)",
   "question box answers",
@@ -20,14 +18,21 @@
   "all 1 backup sources answering",
   "every live bet today saved",
   "every upcoming game has its real teams",
-  "studies ran 1h ago",
-  "simulator ran 0h ago",
-  "engine ran 65 min ago",
+  "studies ran 2h ago",
+  "simulator ran 2h ago",
+  "engine ran 29 min ago",
   "pacer running",
   "tennis slate on time",
   "main board up"
  ],
  "history": [
+  {
+   "at": "2026-12-03T21:36Z",
+   "fixes": [],
+   "problems": [
+    "card audit: SHORT CARD - UC Davis (2026-12-03): a short card: 3 fact lines on a unit play, the floor is 6 - the engine holds no more facts for this side (a new season, a team we don't fully see, or a side with little going for it but the price)"
+   ]
+  },
   {
    "at": "2026-12-03T20:02Z",
    "fixes": [
@@ -613,11 +618,6 @@
     "live tennis scores: tennis Martynov vs Zavatska: no points for 462s",
     "live tennis points: none of 1 live matches has points + server on the 1-second route"
    ]
-  },
-  {
-   "at": "2026-12-02T11:23Z",
-   "fixes": [],
-   "problems": []
   }
  ]
 }
