@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-03T16:51Z",
+ "updated": "2026-12-03T16:55Z",
  "games": [
   {
    "id": "ncaab:401920696",
@@ -728,7 +728,7 @@
    "emoji": "\ud83c\udfc8",
    "h1": {
     "team": "Chiefs",
-    "p": 0.513,
+    "p": 0.507,
     "tie": 0.039,
     "name": "1st half"
    },
@@ -745,8 +745,8 @@
     "market": "ml",
     "line": null,
     "odds": -116,
-    "p": 0.538,
-    "win_p": 0.538,
+    "p": 0.531,
+    "win_p": 0.531,
     "reasons": [
      "better QB play lately"
     ]
@@ -838,7 +838,7 @@
     "opp": "Santa Barbara",
     "market": "spread",
     "line": 8.5,
-    "odds": -108,
+    "odds": -103,
     "p": 0.502,
     "win_p": 0.186,
     "reasons": [
@@ -946,8 +946,8 @@
    "emoji": "\ud83c\udfd2",
    "h1": {
     "team": "Golden Knights",
-    "p": 0.426,
-    "tie": 0.294,
+    "p": 0.43,
+    "tie": 0.293,
     "name": "1st period"
    },
    "sport": "NHL",
@@ -962,9 +962,9 @@
     "opp": "Mammoth",
     "market": "ml",
     "line": null,
-    "odds": -185,
-    "p": 0.654,
-    "win_p": 0.654,
+    "odds": -192,
+    "p": 0.662,
+    "win_p": 0.662,
     "reasons": [
      "opponent on a back-to-back",
      "the stronger team"
@@ -1252,8 +1252,8 @@
    "emoji": "\ud83c\udfd2",
    "h1": {
     "team": "Islanders",
-    "p": 0.396,
-    "tie": 0.297,
+    "p": 0.411,
+    "tie": 0.296,
     "name": "1st period"
    },
    "sport": "NHL",
@@ -1264,14 +1264,48 @@
    "why": "no_value",
    "board": null,
    "lean": {
-    "team": "Sharks",
-    "opp": "Islanders",
-    "market": "spread",
-    "line": 1.5,
-    "odds": -200,
-    "p": 0.63,
-    "win_p": 0.413,
-    "reasons": []
+    "team": "Islanders",
+    "opp": "Sharks",
+    "market": "ml",
+    "line": null,
+    "odds": -185,
+    "p": 0.626,
+    "win_p": 0.626,
+    "reasons": [
+     "the stronger team"
+    ]
+   }
+  },
+  {
+   "id": "ncaab:401913532",
+   "league": "ncaab",
+   "emoji": "\ud83c\udfc0",
+   "h1": {
+    "team": "Illinois",
+    "p": 0.679,
+    "tie": 0.038,
+    "name": "1st half"
+   },
+   "sport": "College Basketball",
+   "season": "regular season",
+   "start": "2026-12-05T00:00Z",
+   "away": "UConn",
+   "home": "Illinois",
+   "why": "tight",
+   "board": null,
+   "lean": {
+    "team": "Illinois",
+    "opp": "UConn",
+    "market": "ml",
+    "line": null,
+    "odds": -298,
+    "p": 0.755,
+    "win_p": 0.755,
+    "reasons": [
+     "the stronger team",
+     "opponent's body clock is off",
+     "wins inside - the glass / few 3s (beat its price 3 of 3 seasons)"
+    ]
    }
   },
   {
@@ -1280,7 +1314,7 @@
    "emoji": "\ud83c\udfd2",
    "h1": {
     "team": "Blues",
-    "p": 0.448,
+    "p": 0.453,
     "tie": 0.29,
     "name": "1st period"
    },
@@ -1296,9 +1330,9 @@
     "opp": "Blackhawks",
     "market": "ml",
     "line": null,
-    "odds": -263,
-    "p": 0.695,
-    "win_p": 0.695,
+    "odds": -270,
+    "p": 0.703,
+    "win_p": 0.703,
     "reasons": [
      "the stronger team"
     ]
@@ -1404,8 +1438,8 @@
    "emoji": "\ud83c\udfd2",
    "h1": {
     "team": "Sabres",
-    "p": 0.412,
-    "tie": 0.296,
+    "p": 0.419,
+    "tie": 0.295,
     "name": "1st period"
    },
    "sport": "NHL",
@@ -1420,9 +1454,9 @@
     "opp": "Canucks",
     "market": "ml",
     "line": null,
-    "odds": -182,
-    "p": 0.636,
-    "win_p": 0.636,
+    "odds": -192,
+    "p": 0.649,
+    "win_p": 0.649,
     "reasons": [
      "the stronger team"
     ]
@@ -1464,8 +1498,8 @@
    "emoji": "\ud83c\udfd2",
    "h1": {
     "team": "Ducks",
-    "p": 0.411,
-    "tie": 0.296,
+    "p": 0.415,
+    "tie": 0.295,
     "name": "1st period"
    },
    "sport": "NHL",
@@ -1480,9 +1514,9 @@
     "opp": "Kraken",
     "market": "ml",
     "line": null,
-    "odds": -185,
-    "p": 0.627,
-    "win_p": 0.627,
+    "odds": -192,
+    "p": 0.634,
+    "win_p": 0.634,
     "reasons": []
    }
   }
