@@ -1,9 +1,15 @@
 {
- "at": "2026-12-03T05:58Z",
- "fixes": [],
- "problems": [],
+ "at": "2026-12-03T07:32Z",
+ "fixes": [
+  "studies overdue (10h) - started sports_studies.yml",
+  "simulator overdue (10h) - started sports_sims.yml"
+ ],
+ "problems": [
+  "studies last ran 10h ago - restarted",
+  "simulator last ran 10h ago - restarted"
+ ],
  "ok": [
-  "live watcher fresh (234s)",
+  "live watcher fresh (41s)",
   "every finished pick graded",
   "scores route up (200)",
   "question box answers",
@@ -14,17 +20,26 @@
   "no failed workflows",
   "alerts: engine key works",
   "tennis live prices: 0 live lines, 0 fresh",
-  "all 4 backup sources answering",
+  "all 1 backup sources answering",
   "every live bet today saved",
   "every upcoming game has its real teams",
-  "studies ran 9h ago",
-  "simulator ran 8h ago",
-  "engine ran 40 min ago",
+  "engine ran 37 min ago",
   "pacer running",
   "tennis slate on time",
   "main board up"
  ],
  "history": [
+  {
+   "at": "2026-12-03T07:32Z",
+   "fixes": [
+    "studies overdue (10h) - started sports_studies.yml",
+    "simulator overdue (10h) - started sports_sims.yml"
+   ],
+   "problems": [
+    "studies last ran 10h ago - restarted",
+    "simulator last ran 10h ago - restarted"
+   ]
+  },
   {
    "at": "2026-12-03T05:58Z",
    "fixes": [],
@@ -516,16 +531,6 @@
    "at": "2026-12-01T22:29Z",
    "fixes": [],
    "problems": [
-    "live tennis points: none of 2 live matches has points + server on the 1-second route",
-    "card audit: SHORT CARD - UNC Greensboro (2026-12-01): a short card: 5 fact lines on a unit play, the floor is 6 - the engine holds no more facts for this side (a new season, a team we don't fully see, or a side with little going for it but the price)"
-   ]
-  },
-  {
-   "at": "2026-12-01T21:44Z",
-   "fixes": [],
-   "problems": [
-    "live tennis scores: tennis Strakhova vs Wolff: no points for 2614s",
-    "live tennis scores: tennis Osborne vs Gonzalez: no points for 2614s",
     "live tennis points: none of 2 live matches has points + server on the 1-second route",
     "card audit: SHORT CARD - UNC Greensboro (2026-12-01): a short card: 5 fact lines on a unit play, the floor is 6 - the engine holds no more facts for this side (a new season, a team we don't fully see, or a side with little going for it but the price)"
    ]
