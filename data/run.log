@@ -35101,3 +35101,63 @@ DEX: $950.87 (-49.13) · Scammed: 1 (-$25.00)
 [2026-12-03 14:05 UTC] crypto/breakout  equity $477.30 (-4.5%) 0 open  market DOWN
 [2026-12-03 14:05 UTC] crypto/hold_btc  equity $331.08 (-33.8%) 1 open  market DOWN
    social heat top: BTC 40 (40/0/0), ALGO 35 (35/0/0), SOL 31 (24/0/7), HYPE 30 (27/0/4), STRK 29 (29/0/0)
+   dex screen: REJECT EURC@solana liq $421,871 - freeze authority; mint authority; top-10 holders 70%; lp holders unknown
+   dex screen: REJECT BEAM@ethereum liq $2,479,082 - is_mintable; owner_change_balance; top-10 holders 60%
+   dex screen: PASS SNOWMOON@ethereum liq $167,731
+   social: reddit/CryptoMoonShots HTTP 403  (retry in 240 min)
+   social: reddit/SatoshiStreetBets HTTP 403  (retry in 240 min)
+   social: reddit/CryptoCurrency HTTP 403  (retry in 240 min)
+   social: reddit/memecoins HTTP 403  (retry in 240 min)
+   dex screen: REJECT HYPER@ethereum liq $118,864 - top-10 holders 93%
+   dex screen: REJECT RLUSD@ethereum liq $50,073,972 - goplus partial data: is_honeypot/cannot_sell_all unknown; goplus partial data: is_mintable/hidden_owner/can_take_back_ownership/owner_change_balance/transfer_pausable/is_blacklisted/selfdestruct unknown; is_proxy; top-10 holders 77%
+   listings: coinbase failed (1x, retry in 30s): TimeoutError: The read operation timed out
+   dex screen: REJECT 2027@solana liq $15,903,129 - holders unknown; lp holders unknown; rugcheck danger: Large Amount of LP Unlocked; rugcheck lp locked 0% < 95%; rugcheck score 61
+   listings: coinbase failed (1x, retry in 30s): TimeoutError: The read operation timed out
+   listings: coinbase failed (1x, retry in 30s): TimeoutError: The read operation timed out
+   >> stocks/trend: SELL $38.35 of AAPL @ 346.017, P/L $-0.56 (stop hit (live check))
+   scanner: STRK: +5.5% in 15 min on 4.0x volume @ 0.038752 spread 0.32%
+   dex screen: REJECT RAY@solana liq $1,323,038 - top-10 holders 83%
+   listings: coinbase failed (1x, retry in 30s): TimeoutError: The read operation timed out
+   scanner: STRK: +5.9% in 15 min on 3.0x volume @ 0.040149 spread 0.48%
+   dex screen: REJECT SKY@ethereum liq $957,938 - goplus partial data: cannot_sell_all unknown; is_mintable; top-10 holders 89%; lp locked 0% < 95%
+   dex screen: PASS LMEOW@ethereum liq $413,761
+   dex screen: REJECT USDG@ethereum liq $1,304,441 - goplus partial data: is_honeypot unknown; goplus partial data: is_mintable/hidden_owner/can_take_back_ownership/owner_change_balance/transfer_pausable/is_blacklisted/selfdestruct unknown; is_proxy; top-10 holders 86%; lp locked 0% < 95%
+   social heat: BUY QI: heat 55: geckoterminal_5m#1 geckoterminal_1h#4 boosted coingecko#3
+   >> crypto/social_heat: BUY $53.03 of QI @ 0.001509 (entry)
+   dex scanner: 2,310 pools (solana 1,470 / base 409 / ethereum 431), refresh cycle 108s (hot 103s), 2667 calls (110 feed, 429s 0, failed 2), 76,647 refreshed (7977 no pair), +91 added / -63 dropped (dead 60, stale 3, cap 0), movers 0 + warming 0 -> queued 0, screened 0 (passed 0), bought 0
+[2026-12-03 15:05 UTC] crypto/early_mover equity $0.00 (-100.0%) 0 open  market DOWN
+[2026-12-03 15:05 UTC] crypto/mover     equity $93.37 (-81.3%) 2 open  market DOWN
+[2026-12-03 15:05 UTC] crypto/announce  equity $480.79 (-3.8%) 0 open  market DOWN
+[2026-12-03 15:05 UTC] crypto/chaser    equity $500.00 (+0.0%) 0 open  market DOWN
+[2026-12-03 15:05 UTC] crypto/social_heat equity $295.54 (-40.9%) 1 open  market DOWN
+[2026-12-03 15:05 UTC] crypto/breakout10 equity $385.19 (-23.0%) 0 open  market DOWN
+[2026-12-03 15:05 UTC] crypto/momentum  equity $418.69 (-16.3%) 0 open  market DOWN
+[2026-12-03 15:05 UTC] crypto/breakout  equity $477.30 (-4.5%) 0 open  market DOWN
+[2026-12-03 15:05 UTC] crypto/hold_btc  equity $331.99 (-33.6%) 1 open  market DOWN
+$BITF: possibly delisted; no price data found  (period=407d)
+HTTP Error 404: {"quoteSummary":{"result":null,"error":{"code":"Not Found","description":"Quote not found for symbol: SAVA"}}}
+$SAVA: No data found, symbol may be delisted
+HTTP Error 404: {"quoteSummary":{"result":null,"error":{"code":"Not Found","description":"Quote not found for symbol: NKLA"}}}
+$NKLA: No data found, symbol may be delisted
+
+3 Failed downloads:
+['BITF']: possibly delisted; no price data found  (period=407d)
+['SAVA', 'NKLA']: No data found, symbol may be delisted
+   >> stocks/rsi2: SELL $153.65 of COST @ 1101.31, P/L $+3.33 (mean reversion: bounced or time limit)
+   >> stocks/rsi2: BUY $150.22 of AAPL @ 345.588 (entry)
+[2026-12-03 15:05 UTC] stocks/rsi2      equity $450.60 (-9.9%) 3 open  market DOWN
+   rsi2 closest to a buy (needs RSI2 < 25 and above its 200-day avg): IEF 4, TLT 9, MSFT 18 BUY, AAPL 23 BUY
+[2026-12-03 15:05 UTC] stocks/breakout52 equity $442.99 (-11.4%) 3 open  market UP
+   breakout52: SPY above its 200-day average: yes; 81 names with data; at a 52-week high: ELF (+124% 6-mo)
+[2026-12-03 15:05 UTC] stocks/tqqq200   equity $500.00 (+0.0%) 0 open  market UP
+   tqqq200: TQQQ last close 52.26 vs its 200-day average 65.35: BELOW (cash)
+[2026-12-03 15:05 UTC] stocks/dual_momentum equity $452.05 (-9.6%) 2 open  market DOWN
+[2026-12-03 15:05 UTC] stocks/trend_ensemble equity $490.72 (-1.9%) 0 open  market UP
+[2026-12-03 15:05 UTC] stocks/rotation10 equity $455.37 (-8.9%) 2 open  market UP
+[2026-12-03 15:05 UTC] stocks/momentum  equity $478.81 (-4.2%) 0 open  market DOWN
+   >> stocks/trend: SELL $128.87 of META @ 625.367, P/L $-3.70 (stop hit)
+   >> stocks/trend: BUY $128.94 of PLTR @ 183.178 (entry)
+   >> stocks/trend: BUY $85.98 of IWM @ 275.208 (entry)
+[2026-12-03 15:05 UTC] stocks/trend     equity $437.08 (-12.6%) 4 open  market DOWN
+[2026-12-03 15:05 UTC] stocks/hold_spy  equity $480.59 (-3.9%) 1 open  market DOWN
+   social heat top: QI 53 (35/0/18), BTC 40 (40/0/0), ALGO 29 (29/0/0), HYPE 27 (16/0/11), STRK 24 (24/0/0)
