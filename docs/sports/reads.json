@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-03T04:38Z",
+ "updated": "2026-12-03T04:44Z",
  "games": [
   {
    "id": "ncaab:401911396",
@@ -1206,8 +1206,8 @@
    "away": "Stanford",
    "home": "Texas A&M",
    "h1": null,
-   "why": "started",
-   "done": false,
+   "why": "final",
+   "done": true,
    "board": null,
    "lean": null
   },
@@ -1315,6 +1315,38 @@
    "done": false,
    "board": null,
    "lean": null
+  },
+  {
+   "id": "ncaab:401920696",
+   "league": "ncaab",
+   "emoji": "\ud83c\udfc0",
+   "h1": {
+    "team": "Vermont",
+    "p": 0.5,
+    "tie": 0.044,
+    "name": "1st half"
+   },
+   "sport": "College Basketball",
+   "season": "regular season",
+   "start": "2026-12-03T23:00Z",
+   "away": "Princeton",
+   "home": "Vermont",
+   "why": "coin_flip",
+   "board": null,
+   "lean": {
+    "team": "Vermont",
+    "opp": "Princeton",
+    "market": "ml",
+    "line": null,
+    "odds": -118,
+    "p": 0.529,
+    "win_p": 0.529,
+    "reasons": [
+     "wins inside - the glass / few 3s (beat its price 3 of 3 seasons)",
+     "out-rebounding people by +5.9 a game to their -2.9 - the books don't price the glass (5 of 5 seasons)",
+     "their Dalen Davis (29 minutes a game) has missed 4 straight - the books stop adjusting for a long absence (0 of 5 seasons at the base)"
+    ]
+   }
   },
   {
    "id": "nhl:401892845",
@@ -1568,19 +1600,17 @@
    "start": "2026-12-04T00:30Z",
    "away": "Islanders",
    "home": "Flyers",
-   "why": "tight",
+   "why": "no_value",
    "board": null,
    "lean": {
-    "team": "Islanders",
-    "opp": "Flyers",
+    "team": "Flyers",
+    "opp": "Islanders",
     "market": "spread",
     "line": 1.5,
-    "odds": -278,
-    "p": 0.729,
-    "win_p": 0.517,
-    "reasons": [
-     "the stronger team"
-    ]
+    "odds": -285,
+    "p": 0.699,
+    "win_p": 0.485,
+    "reasons": []
    }
   },
   {
