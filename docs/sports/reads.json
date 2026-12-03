@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-03T01:38Z",
+ "updated": "2026-12-03T02:01Z",
  "games": [
   {
    "id": "ncaab:401911396",
@@ -145,8 +145,8 @@
    "away": "UMass",
    "home": "E Michigan",
    "h1": null,
-   "why": "started",
-   "done": false,
+   "why": "final",
+   "done": true,
    "board": null,
    "lean": null
   },
@@ -220,8 +220,8 @@
    "away": "Bucknell",
    "home": "Delaware",
    "h1": null,
-   "why": "started",
-   "done": false,
+   "why": "final",
+   "done": true,
    "board": null,
    "lean": null
   },
@@ -280,8 +280,8 @@
    "away": "Coastal",
    "home": "Queens",
    "h1": null,
-   "why": "started",
-   "done": false,
+   "why": "final",
+   "done": true,
    "board": null,
    "lean": null
   },
@@ -370,8 +370,8 @@
    "away": "George Mason",
    "home": "High Point",
    "h1": null,
-   "why": "started",
-   "done": false,
+   "why": "final",
+   "done": true,
    "board": null,
    "lean": null
   },
@@ -400,8 +400,8 @@
    "away": "Holy Cross",
    "home": "Northeastern",
    "h1": null,
-   "why": "started",
-   "done": false,
+   "why": "final",
+   "done": true,
    "board": null,
    "lean": null
   },
@@ -415,8 +415,8 @@
    "away": "Loyola MD",
    "home": "Dayton",
    "h1": null,
-   "why": "started",
-   "done": false,
+   "why": "final",
+   "done": true,
    "board": null,
    "lean": null
   },
@@ -445,8 +445,8 @@
    "away": "N Kentucky",
    "home": "Oakland",
    "h1": null,
-   "why": "started",
-   "done": false,
+   "why": "final",
+   "done": true,
    "board": null,
    "lean": null
   },
@@ -505,8 +505,8 @@
    "away": "PSU York",
    "home": "Towson",
    "h1": null,
-   "why": "started",
-   "done": false,
+   "why": "final",
+   "done": true,
    "board": null,
    "lean": null
   },
@@ -535,8 +535,8 @@
    "away": "SIUE",
    "home": "Indiana St",
    "h1": null,
-   "why": "started",
-   "done": false,
+   "why": "final",
+   "done": true,
    "board": null,
    "lean": null
   },
@@ -565,8 +565,8 @@
    "away": "Texas Southern",
    "home": "Xavier",
    "h1": null,
-   "why": "started",
-   "done": false,
+   "why": "final",
+   "done": true,
    "board": null,
    "lean": null
   },
@@ -640,8 +640,8 @@
    "away": "UT Martin",
    "home": "E Kentucky",
    "h1": null,
-   "why": "started",
-   "done": false,
+   "why": "final",
+   "done": true,
    "board": null,
    "lean": null
   },
@@ -1122,129 +1122,6 @@
    "lean": null
   },
   {
-   "id": "ncaab:401906763",
-   "league": "ncaab",
-   "emoji": "\ud83c\udfc0",
-   "h1": {
-    "team": "Miami",
-    "p": 0.632,
-    "tie": 0.04,
-    "name": "1st half"
-   },
-   "sport": "College Basketball",
-   "season": "regular season",
-   "start": "2026-12-03T02:15Z",
-   "away": "Alabama",
-   "home": "Miami",
-   "why": "no_value",
-   "board": null,
-   "lean": {
-    "team": "Miami",
-    "opp": "Alabama",
-    "market": "ml",
-    "line": null,
-    "odds": -230,
-    "p": 0.699,
-    "win_p": 0.699,
-    "reasons": [
-     "the stronger team",
-     "opponent's body clock is off",
-     "Alabama is a top-25 team on the road in Nov-Dec - those lost to the number 7 of 8 seasons (-19%)"
-    ]
-   }
-  },
-  {
-   "id": "ncaab:401906795",
-   "league": "ncaab",
-   "emoji": "\ud83c\udfc0",
-   "h1": {
-    "team": "Mississippi St",
-    "p": 0.84,
-    "tie": 0.025,
-    "name": "1st half"
-   },
-   "sport": "College Basketball",
-   "season": "regular season",
-   "start": "2026-12-03T02:15Z",
-   "away": "Georgia Tech",
-   "home": "Mississippi St",
-   "why": "coin_flip",
-   "board": null,
-   "lean": {
-    "team": "Georgia Tech",
-    "opp": "Mississippi St",
-    "market": "spread",
-    "line": 14.5,
-    "odds": -107,
-    "p": 0.508,
-    "win_p": 0.086,
-    "reasons": [
-     "rolling off a blowout win",
-     "they're shooting 6 points under their season clip over the last five (45% effective) - a cold-shooting dog lost -15% in Jan-Mar"
-    ]
-   }
-  },
-  {
-   "id": "ncaab:401920811",
-   "league": "ncaab",
-   "emoji": "\ud83c\udfc0",
-   "h1": {
-    "team": "Texas A&M",
-    "p": 0.796,
-    "tie": 0.03,
-    "name": "1st half"
-   },
-   "sport": "College Basketball",
-   "season": "regular season",
-   "start": "2026-12-03T02:15Z",
-   "away": "Stanford",
-   "home": "Texas A&M",
-   "why": "coin_flip",
-   "board": null,
-   "lean": {
-    "team": "Stanford",
-    "opp": "Texas A&M",
-    "market": "spread",
-    "line": 11.5,
-    "odds": -114,
-    "p": 0.505,
-    "win_p": 0.125,
-    "reasons": [
-     "rolling off a blowout win"
-    ]
-   }
-  },
-  {
-   "id": "nhl:401892842",
-   "league": "nhl",
-   "emoji": "\ud83c\udfd2",
-   "h1": {
-    "team": "Mammoth",
-    "p": 0.365,
-    "tie": 0.299,
-    "name": "1st period"
-   },
-   "sport": "NHL",
-   "season": "regular season",
-   "start": "2026-12-03T02:30Z",
-   "away": "Jets",
-   "home": "Mammoth",
-   "why": "tight",
-   "board": null,
-   "lean": {
-    "team": "Jets",
-    "opp": "Mammoth",
-    "market": "spread",
-    "line": 1.5,
-    "odds": -225,
-    "p": 0.69,
-    "win_p": 0.472,
-    "reasons": [
-     "sharp money moving this way"
-    ]
-   }
-  },
-  {
    "id": "ncaab:401917556",
    "league": "ncaab",
    "emoji": "\ud83c\udfc0",
@@ -1266,7 +1143,7 @@
     "opp": "Santa Clara",
     "market": "spread",
     "line": 13.5,
-    "odds": -116,
+    "odds": -113,
     "p": 0.507,
     "win_p": 0.109,
     "reasons": [
@@ -1694,7 +1571,7 @@
    "emoji": "\ud83c\udfd2",
    "h1": {
     "team": "Oilers",
-    "p": 0.357,
+    "p": 0.353,
     "tie": 0.299,
     "name": "1st period"
    },
@@ -1711,8 +1588,8 @@
     "market": "spread",
     "line": 1.5,
     "odds": -250,
-    "p": 0.705,
-    "win_p": 0.488,
+    "p": 0.711,
+    "win_p": 0.494,
     "reasons": []
    }
   },
