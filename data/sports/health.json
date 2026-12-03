@@ -1,7 +1,7 @@
 {
- "at": "2026-12-03T03:42Z",
+ "at": "2026-12-03T03:50Z",
  "fixes": [
-  "live board 8 min stale with games on - sports-live.yml already running"
+  "live board 7 min stale with games on - sports-live.yml already running"
  ],
  "problems": [],
  "ok": [
@@ -9,23 +9,30 @@
   "scores route up (200)",
   "question box answers",
   "card audit: 4 live cards, 11 lines - nothing false, outdated or senseless",
-  "double check: 1 injury / starter / price claims on 1 live cards - 1 confirmed by a second source, 0 single-sourced, 0 waiting on a game-day word",
+  "double check: 0 injury / starter / price claims on 0 live cards - 0 confirmed by a second source, 0 single-sourced, 0 waiting on a game-day word",
   "card quality: 100/100 on 4 live cards (bad lines the write-up put on them: 0, thin cards: 0, fact lines a card: 0.0, unit cards under the floor: 0)",
   "slate check: all 85 of today's games named, priced and looked at",
   "no failed workflows",
   "alerts: engine key works",
   "tennis live prices: 0 live lines, 0 fresh",
-  "all 12 backup sources answering",
+  "all 7 backup sources answering",
   "every live bet today saved",
   "every upcoming game has its real teams",
-  "studies ran 6h ago",
+  "studies ran 7h ago",
   "simulator ran 6h ago",
-  "engine ran 5 min ago",
+  "engine ran 12 min ago",
   "pacer running",
   "tennis slate on time",
   "main board up"
  ],
  "history": [
+  {
+   "at": "2026-12-03T03:50Z",
+   "fixes": [
+    "live board 7 min stale with games on - sports-live.yml already running"
+   ],
+   "problems": []
+  },
   {
    "at": "2026-12-03T03:42Z",
    "fixes": [
@@ -560,18 +567,6 @@
     "live tennis scores: tennis Rencheli vs Lepchenko: no points for 2067s",
     "live tennis scores: tennis Romero vs Vogt: no points for 933s",
     "live tennis points: none of 5 live matches has points + server on the 1-second route",
-    "card audit: SHORT CARD - UNC Greensboro (2026-12-01): a short card: 5 fact lines on a unit play, the floor is 6 - the engine holds no more facts for this side (a new season, a team we don't fully see, or a side with little going for it but the price)"
-   ]
-  },
-  {
-   "at": "2026-12-01T16:46Z",
-   "fixes": [],
-   "problems": [
-    "live tennis scores: tennis Samson vs Zolotareva: no points for 503s",
-    "live tennis scores: tennis Ayala vs Labrana: no points for 503s",
-    "live tennis scores: tennis Semenistaja vs Egorova: no points for 503s",
-    "live tennis scores: tennis Guidi vs Maria: no points for 503s",
-    "live tennis points: none of 4 live matches has points + server on the 1-second route",
     "card audit: SHORT CARD - UNC Greensboro (2026-12-01): a short card: 5 fact lines on a unit play, the floor is 6 - the engine holds no more facts for this side (a new season, a team we don't fully see, or a side with little going for it but the price)"
    ]
   }
