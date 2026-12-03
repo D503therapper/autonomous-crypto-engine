@@ -1,31 +1,35 @@
 {
- "at": "2026-12-02T22:51Z",
+ "at": "2026-12-03T00:22Z",
  "fixes": [],
- "problems": [
-  "card audit: SHORT CARD - New Hampshire (2026-12-02): a short card: 3 fact lines on a unit play, the floor is 6 - the engine holds no more facts for this side (a new season, a team we don't fully see, or a side with little going for it but the price)"
- ],
+ "problems": [],
  "ok": [
-  "live watcher fresh (142s)",
+  "live watcher fresh (194s)",
   "every finished pick graded",
   "scores route up (200)",
   "question box answers",
+  "card audit: 7 live cards, 31 lines - nothing false, outdated or senseless",
   "double check: 3 injury / starter / price claims on 3 live cards - 3 confirmed by a second source, 0 single-sourced, 0 waiting on a game-day word",
-  "card quality: 100/100 on 8 live cards (bad lines the write-up put on them: 0, thin cards: 0, fact lines a card: 1.9, unit cards under the floor: 1)",
+  "card quality: 100/100 on 7 live cards (bad lines the write-up put on them: 0, thin cards: 0, fact lines a card: 1.7, unit cards under the floor: 0)",
   "slate check: all 85 of today's games named, priced and looked at",
   "no failed workflows",
   "alerts: engine key works",
   "tennis live prices: 0 live lines, 0 fresh",
-  "all 1 backup sources answering",
+  "all 4 backup sources answering",
   "every live bet today saved",
   "every upcoming game has its real teams",
-  "studies ran 2h ago",
-  "simulator ran 1h ago",
-  "engine ran 40 min ago",
+  "studies ran 3h ago",
+  "simulator ran 2h ago",
+  "engine ran 1 min ago",
   "pacer running",
   "tennis slate on time",
   "main board up"
  ],
  "history": [
+  {
+   "at": "2026-12-03T00:22Z",
+   "fixes": [],
+   "problems": []
+  },
   {
    "at": "2026-12-02T22:51Z",
    "fixes": [],
@@ -594,14 +598,6 @@
    "fixes": [],
    "problems": [
     "live tennis scores: tennis Boulard vs Jacquemot: no points for 525s",
-    "live tennis points: none of 1 live matches has points + server on the 1-second route"
-   ]
-  },
-  {
-   "at": "2026-12-01T14:19Z",
-   "fixes": [],
-   "problems": [
-    "live tennis scores: tennis Boulard vs Jacquemot: no points for 858s",
     "live tennis points: none of 1 live matches has points + server on the 1-second route"
    ]
   }
