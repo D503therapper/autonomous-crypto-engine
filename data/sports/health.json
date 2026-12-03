@@ -1,22 +1,19 @@
 {
- "at": "2026-12-03T16:08Z",
- "fixes": [
-  "live board 10 min stale with games on - sports-live.yml already running"
- ],
+ "at": "2026-12-03T17:40Z",
+ "fixes": [],
  "problems": [
-  "live tennis scores: tennis Tona vs Vogt: no points for 385s",
-  "live tennis scores: tennis Cherubini vs Rencheli: no points for 385s",
-  "live tennis scores: tennis Gonzalez vs Strakhova: no points for 385s",
-  "live tennis scores: tennis Semenistaja vs Labrana: no points for 385s",
-  "live tennis points: none of 4 live matches has points + server on the 1-second route"
+  "live tennis scores: tennis Tona vs Vogt: no points for 137s",
+  "live tennis scores: tennis Gonzalez vs Strakhova: no points for 137s",
+  "live tennis points: none of 2 live matches has points + server on the 1-second route",
+  "card audit: SHORT CARD - UC Davis (2026-12-03): a short card: 4 fact lines on a unit play, the floor is 6 - the engine holds no more facts for this side (a new season, a team we don't fully see, or a side with little going for it but the price)"
  ],
  "ok": [
+  "live watcher fresh (91s)",
   "every finished pick graded",
   "scores route up (200)",
   "question box answers",
-  "card audit: 5 live cards, 19 lines - nothing false, outdated or senseless",
-  "double check: 2 injury / starter / price claims on 1 live cards - 1 confirmed by a second source, 1 single-sourced, 0 waiting on a game-day word \u00b7 single: Red Wings card (2026-12-03): Martin Necas out - only ESPN says so",
-  "card quality: 100/100 on 5 live cards (bad lines the write-up put on them: 0, thin cards: 0, fact lines a card: 1.2, unit cards under the floor: 0)",
+  "double check: 3 injury / starter / price claims on 2 live cards - 1 confirmed by a second source, 2 single-sourced, 0 waiting on a game-day word \u00b7 single: Red Wings card (2026-12-03): Martin Necas out - only ESPN says so; UC Davis card (2026-12-03): the price 170 - no second source lists this game",
+  "card quality: 100/100 on 6 live cards (bad lines the write-up put on them: 0, thin cards: 0, fact lines a card: 1.7, unit cards under the floor: 1)",
   "slate check: all 45 of today's games named, priced and looked at",
   "no failed workflows",
   "alerts: engine key works",
@@ -24,14 +21,24 @@
   "all 1 backup sources answering",
   "every live bet today saved",
   "every upcoming game has its real teams",
-  "studies ran 1h ago",
-  "simulator ran 1h ago",
-  "engine ran 29 min ago",
+  "studies ran 3h ago",
+  "simulator ran 2h ago",
+  "engine ran 33 min ago",
   "pacer running",
   "tennis slate on time",
   "main board up"
  ],
  "history": [
+  {
+   "at": "2026-12-03T17:40Z",
+   "fixes": [],
+   "problems": [
+    "live tennis scores: tennis Tona vs Vogt: no points for 137s",
+    "live tennis scores: tennis Gonzalez vs Strakhova: no points for 137s",
+    "live tennis points: none of 2 live matches has points + server on the 1-second route",
+    "card audit: SHORT CARD - UC Davis (2026-12-03): a short card: 4 fact lines on a unit play, the floor is 6 - the engine holds no more facts for this side (a new season, a team we don't fully see, or a side with little going for it but the price)"
+   ]
+  },
   {
    "at": "2026-12-03T16:08Z",
    "fixes": [
@@ -592,13 +599,6 @@
    "at": "2026-12-02T06:02Z",
    "fixes": [
     "live board 5 min stale with games on - sports-live.yml already running"
-   ],
-   "problems": []
-  },
-  {
-   "at": "2026-12-02T05:50Z",
-   "fixes": [
-    "live board 9 min stale with games on - sports-live.yml already running"
    ],
    "problems": []
   }
