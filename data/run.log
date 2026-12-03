@@ -35468,3 +35468,18 @@ $NKLA: No data found, symbol may be delisted
 [2026-12-03 21:05 UTC] crypto/breakout  equity $477.30 (-4.5%) 0 open  market DOWN
 [2026-12-03 21:05 UTC] crypto/hold_btc  equity $331.25 (-33.7%) 1 open  market DOWN
    social heat top: BTC 45 (40/0/5), STRK 35 (35/0/0), ALGO 32 (32/0/0), ETH 21 (21/0/0), QI 20 (0/0/20)
+   dex screen: REJECT DOT@base liq $262,685 - lp locked 0% < 95%
+   dex screen: REJECT ANON@ethereum liq $199,066 - goplus partial data: cannot_sell_all unknown; top-10 holders 55%
+   dex screen: REJECT BNKR@base liq $1,186,936 - top-10 holders 52%
+   dex screen: PASS NEET@solana liq $1,199,152
+   dex screen: REJECT UMBRA@solana liq $1,100,402 - mint authority; top-10 holders 73%
+   listings: coinbase failed (1x, retry in 30s): TimeoutError: The read operation timed out
+   dex screen: PASS CBUCKS@solana liq $232,018
+   listings: coinbase failed (1x, retry in 30s): TimeoutError: The read operation timed out
+   listings: coinbase failed (1x, retry in 30s): TimeoutError: The read operation timed out
+   dex screen: REJECT AI@solana liq $33,901,037 - top-10 holders 100%
+   listings: coinbase failed (1x, retry in 30s): TimeoutError: The read operation timed out
+   listings: coinbase failed (1x, retry in 30s): TimeoutError: The read operation timed out
+   dex screen: PASS JOB@solana liq $281,912
+   dex screen: REJECT CLAUDIA@solana liq $510,257 - lp holders unknown; rugcheck lp locked 57% < 95%
+   dex scanner: 2,469 pools (solana 1,581 / base 455 / ethereum 433), refresh cycle 106s (hot 101s), 2922 calls (110 feed, 429s 0, failed 0), 84,358 refreshed (10500 no pair), +65 added / -64 dropped (dead 58, stale 6, cap 0), movers 0 + warming 0 -> queued 0, screened 0 (passed 0), bought 0
