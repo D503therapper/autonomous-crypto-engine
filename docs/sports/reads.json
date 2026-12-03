@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-03T17:12Z",
+ "updated": "2026-12-03T17:22Z",
  "games": [
   {
    "id": "ncaab:401920696",
@@ -99,7 +99,7 @@
    "emoji": "\ud83c\udfd2",
    "h1": {
     "team": "Hurricanes",
-    "p": 0.49,
+    "p": 0.488,
     "tie": 0.282,
     "name": "1st period"
    },
@@ -115,9 +115,9 @@
     "opp": "Blue Jackets",
     "market": "spread",
     "line": -1.5,
-    "odds": -118,
-    "p": 0.57,
-    "win_p": 0.765,
+    "odds": -115,
+    "p": 0.565,
+    "win_p": 0.762,
     "reasons": [
      "the stronger team",
      "sharp money moving this way"
@@ -146,7 +146,7 @@
     "opp": "Senators",
     "market": "spread",
     "line": 1.5,
-    "odds": -225,
+    "odds": -218,
     "p": 0.658,
     "win_p": 0.441,
     "reasons": []
@@ -1438,8 +1438,8 @@
    "emoji": "\ud83c\udfd2",
    "h1": {
     "team": "Sabres",
-    "p": 0.419,
-    "tie": 0.295,
+    "p": 0.426,
+    "tie": 0.294,
     "name": "1st period"
    },
    "sport": "NHL",
@@ -1454,9 +1454,9 @@
     "opp": "Canucks",
     "market": "ml",
     "line": null,
-    "odds": -192,
-    "p": 0.649,
-    "win_p": 0.649,
+    "odds": -205,
+    "p": 0.663,
+    "win_p": 0.663,
     "reasons": [
      "the stronger team"
     ]
@@ -1498,8 +1498,8 @@
    "emoji": "\ud83c\udfd2",
    "h1": {
     "team": "Ducks",
-    "p": 0.415,
-    "tie": 0.295,
+    "p": 0.404,
+    "tie": 0.297,
     "name": "1st period"
    },
    "sport": "NHL",
@@ -1507,17 +1507,19 @@
    "start": "2026-12-05T03:00Z",
    "away": "Kraken",
    "home": "Ducks",
-   "why": "no_value",
+   "why": "tight",
    "board": null,
    "lean": {
-    "team": "Ducks",
-    "opp": "Kraken",
-    "market": "ml",
-    "line": null,
-    "odds": -192,
-    "p": 0.634,
-    "win_p": 0.634,
-    "reasons": []
+    "team": "Kraken",
+    "opp": "Ducks",
+    "market": "spread",
+    "line": 1.5,
+    "odds": -148,
+    "p": 0.613,
+    "win_p": 0.396,
+    "reasons": [
+     "sharp money moving this way"
+    ]
    }
   }
  ]
