@@ -1,12 +1,12 @@
 {
- "at": "2026-12-04T19:26Z",
+ "at": "2026-12-04T19:32Z",
  "fixes": [],
  "problems": [
-  "live tennis scores: tennis Burel vs Kartal: no points for 2385s",
+  "live tennis scores: tennis Burel vs Kartal: no points for 2614s",
   "live tennis points: none of 1 live matches has points + server on the 1-second route"
  ],
  "ok": [
-  "live watcher fresh (4s)",
+  "live watcher fresh (89s)",
   "every finished pick graded",
   "scores route up (200)",
   "question box answers",
@@ -22,12 +22,20 @@
   "every upcoming game has its real teams",
   "studies ran 9h ago",
   "simulator ran 9h ago",
-  "engine ran 29 min ago",
+  "engine ran 34 min ago",
   "pacer running",
   "tennis slate on time",
   "main board up"
  ],
  "history": [
+  {
+   "at": "2026-12-04T19:32Z",
+   "fixes": [],
+   "problems": [
+    "live tennis scores: tennis Burel vs Kartal: no points for 2614s",
+    "live tennis points: none of 1 live matches has points + server on the 1-second route"
+   ]
+  },
   {
    "at": "2026-12-04T19:26Z",
    "fixes": [],
@@ -585,14 +593,6 @@
    "fixes": [
     "live board 9 min stale with games on - sports-live.yml already running"
    ],
-   "problems": [
-    "live tennis scores: tennis Falkowska vs Podrez: no points for 435s",
-    "live tennis points: none of 1 live matches has points + server on the 1-second route"
-   ]
-  },
-  {
-   "at": "2026-12-03T11:36Z",
-   "fixes": [],
    "problems": [
     "live tennis scores: tennis Falkowska vs Podrez: no points for 435s",
     "live tennis points: none of 1 live matches has points + server on the 1-second route"
