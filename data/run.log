@@ -35696,3 +35696,30 @@ DEX: $950.63 (-49.37) · Scammed: 1 (-$25.00)
 [2026-12-04 05:05 UTC] crypto/breakout  equity $477.30 (-4.5%) 0 open  market DOWN
 [2026-12-04 05:05 UTC] crypto/hold_btc  equity $326.53 (-34.7%) 1 open  market DOWN
    social heat top: BTC 40 (40/0/0), ETH 32 (32/0/0), PENGU 27 (27/0/0), ALGO 24 (24/0/0), SOL 21 (21/0/0)
+   dex screen: REJECT CBZEC@base liq $389,759 - pool age unknown
+   dex screen: REJECT NAORIS@ethereum liq $143,348 - goplus partial data: is_honeypot unknown; goplus partial data: is_mintable/hidden_owner/can_take_back_ownership/owner_change_balance/transfer_pausable/is_blacklisted/selfdestruct unknown; is_proxy; top-10 holders 99%; lp locked 0% < 95%
+   dex screen: REJECT NVDAC@base liq $2,529,952 - goplus partial data: is_honeypot/cannot_buy unknown; goplus partial data: is_mintable/hidden_owner/can_take_back_ownership/owner_change_balance/transfer_pausable/is_blacklisted/is_proxy/selfdestruct unknown; top-10 holders 79%; lp locked 0% < 95%
+   dex screen: REJECT DRV@ethereum liq $987,651 - goplus partial data: is_honeypot/cannot_sell_all unknown; goplus partial data: is_mintable/hidden_owner/can_take_back_ownership/owner_change_balance/transfer_pausable/is_blacklisted/selfdestruct unknown; is_proxy; buy tax unknown; sell tax unknown; top-10 holders 82%; lp locked 0% < 95%
+   dex screen: REJECT CBBTC@ethereum liq $6,315,688 - goplus partial data: is_honeypot/cannot_sell_all unknown; goplus partial data: is_mintable/hidden_owner/can_take_back_ownership/owner_change_balance/transfer_pausable/is_blacklisted/selfdestruct unknown; is_proxy; top-10 holders 84%
+   listing: upbit_markets #STABLE 'New Upbit listing (STABLE)' -> ['STABLE']
+   listing: STABLE: upbit_markets notice "New Upbit listing (STABLE)" -> thin $61,573/24h
+   dex screen: REJECT SNDKC@base liq $1,052,393 - goplus partial data: is_honeypot/cannot_buy unknown; goplus partial data: is_mintable/hidden_owner/can_take_back_ownership/owner_change_balance/transfer_pausable/is_blacklisted/is_proxy/selfdestruct unknown; top-10 holders 84%; lp locked 0% < 95%
+   dex screen: REJECT MOONBOY@solana liq $164,458,043 - holders unknown; lp holders unknown; rugcheck danger: Large Amount of LP Unlocked; rugcheck lp locked 0% < 95%; rugcheck score 61
+   dashboard push skipped: To https://github.com/D503therapper/autonomous-crypto-engine
+ ! [remote rejected]       f0abba75c232d8beba4545efb3c9a9ebde953b3b -> main (cannot lock ref 'refs/heads/main': is at d15cc192af6f1dd3a326c
+   social: reddit/CryptoMoonShots HTTP 403  (retry in 120 min)
+   dex screen: REJECT TBTC@ethereum liq $4,674,215 - is_mintable; honeypot_with_same_creator; top-10 holders 76%
+   social: reddit/SatoshiStreetBets HTTP 403  (retry in 120 min)
+   social: reddit/CryptoCurrency HTTP 403  (retry in 120 min)
+   social: reddit/memecoins HTTP 403  (retry in 120 min)
+   dex scanner: 2,307 pools (solana 1,563 / base 404 / ethereum 340), refresh cycle 97s (hot 92s), 2979 calls (108 feed, 429s 0, failed 0), 86,129 refreshed (12199 no pair), +58 added / -72 dropped (dead 70, stale 2, cap 0), movers 0 + warming 0 -> queued 0, screened 0 (passed 0), bought 0
+[2026-12-04 06:06 UTC] crypto/early_mover equity $0.00 (-100.0%) 0 open  market DOWN
+[2026-12-04 06:06 UTC] crypto/mover     equity $86.96 (-82.6%) 1 open  market DOWN
+[2026-12-04 06:06 UTC] crypto/announce  equity $480.79 (-3.8%) 0 open  market DOWN
+[2026-12-04 06:06 UTC] crypto/chaser    equity $500.00 (+0.0%) 0 open  market DOWN
+[2026-12-04 06:06 UTC] crypto/social_heat equity $282.38 (-43.5%) 2 open  market DOWN
+[2026-12-04 06:06 UTC] crypto/breakout10 equity $385.19 (-23.0%) 0 open  market DOWN
+[2026-12-04 06:06 UTC] crypto/momentum  equity $418.69 (-16.3%) 0 open  market DOWN
+[2026-12-04 06:06 UTC] crypto/breakout  equity $477.30 (-4.5%) 0 open  market DOWN
+[2026-12-04 06:06 UTC] crypto/hold_btc  equity $325.30 (-34.9%) 1 open  market DOWN
+   social heat top: BTC 40 (40/0/0), STABLE 40 (32/0/8), ALGO 37 (37/0/0), STRK 24 (24/0/0), SOL 21 (21/0/0)
