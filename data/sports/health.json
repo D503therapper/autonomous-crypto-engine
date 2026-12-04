@@ -1,9 +1,12 @@
 {
- "at": "2026-12-04T12:57Z",
+ "at": "2026-12-04T13:07Z",
  "fixes": [],
- "problems": [],
+ "problems": [
+  "live tennis scores: tennis Zhang Shuai vs Hodzic: no points for 318s",
+  "live tennis points: none of 1 live matches has points + server on the 1-second route"
+ ],
  "ok": [
-  "live watcher fresh (234s)",
+  "live watcher fresh (27s)",
   "every finished pick graded",
   "scores route up (200)",
   "question box answers",
@@ -18,11 +21,19 @@
   "every upcoming game has its real teams",
   "studies ran 2h ago",
   "simulator ran 2h ago",
-  "engine ran 47 min ago",
+  "engine ran 57 min ago",
   "pacer running",
   "tennis slate on time"
  ],
  "history": [
+  {
+   "at": "2026-12-04T13:07Z",
+   "fixes": [],
+   "problems": [
+    "live tennis scores: tennis Zhang Shuai vs Hodzic: no points for 318s",
+    "live tennis points: none of 1 live matches has points + server on the 1-second route"
+   ]
+  },
   {
    "at": "2026-12-04T12:57Z",
    "fixes": [],
@@ -558,13 +569,6 @@
    "at": "2026-12-03T03:50Z",
    "fixes": [
     "live board 7 min stale with games on - sports-live.yml already running"
-   ],
-   "problems": []
-  },
-  {
-   "at": "2026-12-03T03:42Z",
-   "fixes": [
-    "live board 8 min stale with games on - sports-live.yml already running"
    ],
    "problems": []
   }
