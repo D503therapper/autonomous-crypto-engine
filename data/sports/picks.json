@@ -36398,6 +36398,7 @@
     ],
     "day_game_me": false,
     "dec": 2.7,
+    "decider": {},
     "def_first": true,
     "dog_bad": [],
     "dog_ctx": {
@@ -36439,6 +36440,10 @@
     "fbs_game": null,
     "fired_on": null,
     "first_timer": false,
+    "flow": {
+     "a": "42,56",
+     "h": "51,44"
+    },
     "form_state": [
      -6.0,
      -2,
@@ -36520,7 +36525,7 @@
     "rep_off_wait": {},
     "rep_status": {},
     "rested_vs_b2b": false,
-    "result": null,
+    "result": "won",
     "revenge": false,
     "road_opener": false,
     "roster_cut": [
@@ -36529,8 +36534,10 @@
     ],
     "roster_new": 0.15,
     "roster_tin": 0.233,
+    "score": "UC Davis 98 @ N Dakota St 95",
     "season_games": null,
     "second_half_road": true,
+    "settled": "2026-12-04T03:44Z",
     "side": "away",
     "sold": [
      "\ud83d\udee1|41,1"
@@ -36575,11 +36582,13 @@
    "two_at": 5
   },
   "p_hit": 0.3314,
-  "pnl": 0.0,
+  "pnl": 170.0,
   "posted": "2026-12-03T16:37Z",
   "round": 1,
+  "settled": "2026-12-04T03:44Z",
   "stake": 100.0,
-  "status": "open",
-  "tier": "value"
+  "status": "won",
+  "tier": "value",
+  "units": 1.0
  }
 ]
