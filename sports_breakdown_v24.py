@@ -204,6 +204,23 @@ def unfair_losses(games_, tid, our_id, e, lg):
     return [x for x in games_ or [] if _line(x, tid).startswith("L") and _tougher(x, tid, our_id, e)]
 
 
+SITE_FAIR = True       # 🧳 12/4 board check - THE OAKLAND CLASS, THE HOME / ROAD RECORD (the FDU +100 card: "🧳 0-4 on the
+#   road for Lafayette." - the four were at Butler, Saint Joseph's, St Bonaventure and Syracuse, every one rated above
+#   FDU): the 11/16 rule ("a record with a loss to a team rated above us in it is never held against that team") covered
+#   the overall record, the skid, the last loss, the last 3 / 10 and the season scoreboard - THEIR record at tonight's
+#   kind of site still went on the card and into the pool for the line under the pick. In college a bad home / road
+#   record of theirs with a loss to a team rated above us in it is no line. False = the old words.
+
+
+def site_unfair(games_, tid, our_id, side, e, lg):
+    """Is tid's record at this kind of site (side 'home' / 'away', never a neutral floor) no yardstick against our
+    team - a SCHEDULE_FAIR league and one of its losses there came to a team rated above us? No ratings = no."""
+    if not SITE_FAIR or side is None:
+        return False
+    at = [x for x in games_ or [] if x.get("home" if side == "home" else "away") == tid and not _neutral(x)]
+    return bool(unfair_losses(at, tid, our_id, e, lg))
+
+
 def _said_d1(g, tid, pro, lg):
     """_said, with '(a non-D1 school)' after a non-D1 college hoops opponent - never a tune-up dressed as a result."""
     s = _said(g, tid, pro)
@@ -1548,6 +1565,8 @@ def breakdown(leg, games, elo, injuries, used=None):
     _pub = public_split(leg)                              # (10/23: the real split is a fact the one-liner can open with)
     _site = _site_rec(r_ours, tid, _site_side(g, side))                  # our home / road record, theirs
     _tsite = _site_rec(r_theirs, oid, _site_side(g, other))
+    if _tsite and site_unfair(r_theirs, oid, tid, _site_side(g, other), e, lg):
+        _tsite = None                                      # (🧳 12/4: 0-4 on the road at four teams rated above us)
     _rt_w = rec_t if (lg not in SCHEDULE_FAIR or rec_t_cmp or not (rec_u and rec_t)) else (   # (11/16: the one-liner
         rec_t if (lambda a, b: a[0] * (b[0] + b[1]) <= b[0] * (a[0] + a[1]))(                    #  never sells our record
             [int(x) for x in rec_u.split("-")[:2]], [int(x) for x in rec_t.split("-")[:2]]) else None)   # over buy-game L's)
@@ -3524,7 +3543,9 @@ def more_facts(leg, v, g, us, them, the_us, the_them, pro, tid, oid, start, s_ou
     ts = _site_rec(r_theirs, oid, _site_side(g, other))
     if ts and ts[1] >= 2 and f"{ts[3]} " not in body and f"{them} are {ts[3]}" not in body:
         where = "at home" if ts[0] == "home" else "on the road"
-        if 2 * ts[2] < ts[1]:                              # their bad record at this site: a fact for us
+        if 2 * ts[2] < ts[1] and site_unfair(r_theirs, oid, tid, _site_side(g, other), e, lg):
+            pass                                           # (🧳 12/4 SITE_FAIR: lost there to teams rated above us - no line)
+        elif 2 * ts[2] < ts[1]:                            # their bad record at this site: a fact for us
             add.append(v.say("f_site", [f"🏟️ {them} are {ts[3]} {where} this year. That ain't a fortress." if ts[0] == "home"
                                         else f"🧳 {them} are {ts[3]} {where} this year. They don't travel.",
                                         f"🏟️ {ts[3]} {where} for {them}. {_cap(_pos(them))} own building ain't saving them." if ts[0] == "home"

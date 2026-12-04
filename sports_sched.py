@@ -62,7 +62,28 @@ THREE MORE TRACKER LEADS the board never reads (sports.DAILY_1202_LEADS_FROM):
   longest_price  S10: a hockey dog at the LONGEST price of its season (15+ priced games in) - 155 of 517 against 171.0
                  (-13.6%, both halves, the open -21.9%); the NBA 42 of 182 against 51.8.
   (the NBA small favorite whose three all played its last game and who is not on a second night - 555 of 965 against
-  513.3 at the early price, +3.7% - is logged off the top_sat_last stamp.)"""
+  513.3 at the early price, +3.7% - is logged off the top_sat_last stamp.)
+
+🏈 12/4 DAILY STUDIES (results/studies/daily_1204/ S4 -> f4, S8 -> f8) - WHAT THE TEAM DID IN ITS LAST GAME, AGAINST
+THE NUMBER (tracker LEADS only, sports.DAILY_1204_LEADS_FROM - nothing on the board reads them). last_result() reads a
+team's last regular-season game: did it win, did it cover the closing spread, what was its closing moneyline.
+  THE WIN THAT DIDN'T COVER, college football 2018-26, one row a team-game at every price: the team won 822 of 1,350
+                 where the close expected 783.1 (z +2.5; FBS against FBS 711 of 1,194 against 682.0) and covered 53.9%
+                 (+3.0% against -4.6% for every side, both halves, a random set as good 1 of 2,000) - the market
+                 marks a team down for the cover it missed; the team that won AND covered is at its price (2,229 of
+                 3,955 against 2,238.8, 49.0% covered). In the engine's bands: the team as a dog 136 of 351 against
+                 121.7 (+7.7%; at the first fair number 100 of 238 against 82.6), the dog FACING one 130 of 441
+                 against 148.7 (-16.5%, placebo 21 of 2,000 - the first half flat). Neither band clears on its own
+                 (the dog's price-matched placebo is 158 of 2,000) - LEADS. The NFL twin is nothing (208 of 349
+                 against 200.7); the NBA runs the other way against the spread (-8.7% on 1,630).
+  THE LOSS THAT COVERED (the moral victory), football: the NFL team won 129 of 351 against 146.8 (z -2.1, both halves,
+                 7 of 9 seasons down) and covered 44.7% the next time (-14.4%, placebo 41 of 2,000); its dog 52 of
+                 176 against 59.5; college football 465 of 1,180 against 487.2, the small favorite 44 of 107 against
+                 56.4. LEADS.
+  THE UPSET VICTIM, the pros: a team that lost its last game outright as a -200 (hockey) / -250 (NBA) or shorter
+                 favorite. Hockey: it won 416 of 694 against 392.1 the next time out (z +1.9, 8 of 9 seasons up), the
+                 dog FACING it 168 of 470 against 180.4. NBA: 573 of 950 against 556.8, and the SMALL FAVORITE facing
+                 it 57 of 131 against 69.5 (-21.5%, both halves, placebo 40 of 2,000). LEADS."""
 from datetime import datetime
 
 HIGH_HOME = {"nhl": frozenset(("Avalanche", "Mammoth", "Utah Hockey Club", "Utah"))}   # the buildings a mile up
@@ -119,6 +140,38 @@ def last_game(games, lg, team, start):
     lo = f"{season_of(start)}-07-01"
     mine = [x for x in _idx(games, lg).get(str(team)) or [] if lo <= x[0] < start]
     return (games or {}).get(mine[-1][1]) if mine else None
+
+
+UPSET_CUT = {"nba": -250, "nhl": -200}   # 🏈 12/4: "lost outright as a big favorite" - the closing moneyline at or under this
+
+
+def last_result(games, lg, team, start):
+    """🏈 12/4 (the tracker's leads): what `team` did in its LAST game this season before `start` -
+    {"won": bool, "cov": True / False / None (no spread on file, or a push), "ml": its closing moneyline or None,
+    "home": bool}; None = unread (no earlier game on file, that game is not final or not a regular-season game, a tie)."""
+    g = last_game(games, lg, team, start)
+    if not g or g.get("status") != "final" or str(g.get("stype") or "2") != "2":
+        return None
+    try:
+        hs, as_ = float(g["home_score"]), float(g["away_score"])
+    except (KeyError, TypeError, ValueError):
+        return None
+    if hs == as_:
+        return None
+    home = str(g.get("home")) == str(team)
+    m = (hs - as_) if home else (as_ - hs)
+
+    def num(x):
+        try:
+            return float(x)
+        except (TypeError, ValueError):
+            return None
+    sp, ml = num(g.get("spread_home")), num(g.get("ml_home" if home else "ml_away"))
+    cov = None
+    if sp is not None:
+        r = m + (sp if home else -sp)
+        cov = None if r == 0 else r > 0
+    return {"won": m > 0, "cov": cov, "ml": ml if ml else None, "home": home}
 
 
 def second_night(games, lg, team, start):
