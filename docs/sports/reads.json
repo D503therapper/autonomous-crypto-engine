@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-04T02:50Z",
+ "updated": "2026-12-04T02:57Z",
  "games": [
   {
    "id": "ncaab:401920696",
@@ -83,8 +83,8 @@
    "away": "Blue Jackets",
    "home": "Hurricanes",
    "h1": null,
-   "why": "started",
-   "done": false,
+   "why": "final",
+   "done": true,
    "board": null,
    "lean": null
   },
@@ -173,8 +173,8 @@
    "away": "Sharks",
    "home": "Rangers",
    "h1": null,
-   "why": "started",
-   "done": false,
+   "why": "final",
+   "done": true,
    "board": null,
    "lean": null
   },
@@ -486,8 +486,8 @@
    "away": "Wright St",
    "home": "Milwaukee",
    "h1": null,
-   "why": "started",
-   "done": false,
+   "why": "final",
+   "done": true,
    "board": null,
    "lean": null
   },
@@ -550,34 +550,6 @@
    "done": false,
    "board": null,
    "lean": null
-  },
-  {
-   "id": "ncaab:401917377",
-   "league": "ncaab",
-   "emoji": "\ud83c\udfc0",
-   "h1": {
-    "team": "UC San Diego",
-    "p": 0.813,
-    "tie": 0.028,
-    "name": "1st half"
-   },
-   "sport": "College Basketball",
-   "season": "regular season",
-   "start": "2026-12-04T03:30Z",
-   "away": "CA Baptist",
-   "home": "UC San Diego",
-   "why": "coin_flip",
-   "board": null,
-   "lean": {
-    "team": "CA Baptist",
-    "opp": "UC San Diego",
-    "market": "spread",
-    "line": 12.5,
-    "odds": -111,
-    "p": 0.506,
-    "win_p": 0.11,
-    "reasons": []
-   }
   },
   {
    "id": "ncaab:401911708",
@@ -1004,8 +976,8 @@
    "emoji": "\ud83c\udfd2",
    "h1": {
     "team": "Islanders",
-    "p": 0.408,
-    "tie": 0.296,
+    "p": 0.423,
+    "tie": 0.294,
     "name": "1st period"
    },
    "sport": "NHL",
@@ -1021,10 +993,11 @@
     "market": "ml",
     "line": null,
     "odds": -180,
-    "p": 0.62,
-    "win_p": 0.62,
+    "p": 0.648,
+    "win_p": 0.648,
     "reasons": [
-     "the stronger team"
+     "the stronger team",
+     "opponent on a back-to-back"
     ]
    }
   },
