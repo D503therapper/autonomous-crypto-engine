@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-04T01:38Z",
+ "updated": "2026-12-04T01:43Z",
  "games": [
   {
    "id": "ncaab:401920696",
@@ -857,6 +857,94 @@
    }
   },
   {
+   "id": "ncaab:401911708",
+   "league": "ncaab",
+   "emoji": "\ud83c\udfc0",
+   "h1": {
+    "team": "Tennessee St",
+    "p": 0.682,
+    "tie": 0.038,
+    "name": "1st half"
+   },
+   "sport": "College Basketball",
+   "season": "regular season",
+   "start": "2026-12-04T22:00Z",
+   "away": "Grambling",
+   "home": "Tennessee St",
+   "why": "coin_flip",
+   "board": null,
+   "lean": {
+    "team": "Grambling",
+    "opp": "Tennessee St",
+    "market": "spread",
+    "line": 7.5,
+    "odds": -105,
+    "p": 0.501,
+    "win_p": 0.246,
+    "reasons": []
+   }
+  },
+  {
+   "id": "ncaab:401911314",
+   "league": "ncaab",
+   "emoji": "\ud83c\udfc0",
+   "h1": {
+    "team": "Bryant",
+    "p": 0.552,
+    "tie": 0.043,
+    "name": "1st half"
+   },
+   "sport": "College Basketball",
+   "season": "regular season",
+   "start": "2026-12-04T23:00Z",
+   "away": "Brown",
+   "home": "Bryant",
+   "why": "tight",
+   "board": null,
+   "lean": {
+    "team": "Bryant",
+    "opp": "Brown",
+    "market": "ml",
+    "line": null,
+    "odds": -155,
+    "p": 0.597,
+    "win_p": 0.597,
+    "reasons": [
+     "the stronger team"
+    ]
+   }
+  },
+  {
+   "id": "ncaab:401924706",
+   "league": "ncaab",
+   "emoji": "\ud83c\udfc0",
+   "h1": {
+    "team": "Columbia",
+    "p": 0.715,
+    "tie": 0.036,
+    "name": "1st half"
+   },
+   "sport": "College Basketball",
+   "season": "regular season",
+   "start": "2026-12-04T23:00Z",
+   "away": "Columbia",
+   "home": "New Haven",
+   "why": "coin_flip",
+   "board": null,
+   "lean": {
+    "team": "New Haven",
+    "opp": "Columbia",
+    "market": "spread",
+    "line": 8.5,
+    "odds": -110,
+    "p": 0.502,
+    "win_p": 0.204,
+    "reasons": [
+     "Columbia are laying 8.5 on the road outside their league - road favorites in a non-league game covered 45% in Nov-Dec, down 9 seasons of 9"
+    ]
+   }
+  },
+  {
    "id": "ncaaf:401869535",
    "league": "ncaaf",
    "emoji": "\ud83c\udfc8",
@@ -983,7 +1071,7 @@
    "emoji": "\ud83c\udfc0",
    "h1": {
     "team": "Seton Hall",
-    "p": 0.767,
+    "p": 0.774,
     "tie": 0.032,
     "name": "1st half"
    },
@@ -998,10 +1086,10 @@
     "team": "Kansas St",
     "opp": "Seton Hall",
     "market": "spread",
-    "line": 10.5,
-    "odds": -115,
-    "p": 0.504,
-    "win_p": 0.153,
+    "line": 9.5,
+    "odds": -111,
+    "p": 0.503,
+    "win_p": 0.147,
     "reasons": []
    }
   },
@@ -1254,8 +1342,8 @@
    "emoji": "\ud83c\udfd2",
    "h1": {
     "team": "Blues",
-    "p": 0.444,
-    "tie": 0.291,
+    "p": 0.477,
+    "tie": 0.285,
     "name": "1st period"
    },
    "sport": "NHL",
@@ -1263,16 +1351,16 @@
    "start": "2026-12-05T01:00Z",
    "away": "Blackhawks",
    "home": "Blues",
-   "why": "no_value",
+   "why": "tight",
    "board": null,
    "lean": {
     "team": "Blues",
     "opp": "Blackhawks",
     "market": "ml",
     "line": null,
-    "odds": -250,
-    "p": 0.688,
-    "win_p": 0.688,
+    "odds": -278,
+    "p": 0.745,
+    "win_p": 0.745,
     "reasons": [
      "the stronger team"
     ]
@@ -1400,6 +1488,37 @@
     "win_p": 0.563,
     "reasons": [
      "the stronger team"
+    ]
+   }
+  },
+  {
+   "id": "ncaab:401925899",
+   "league": "ncaab",
+   "emoji": "\ud83c\udfc0",
+   "h1": {
+    "team": "Norfolk St",
+    "p": 0.638,
+    "tie": 0.04,
+    "name": "1st half"
+   },
+   "sport": "College Basketball",
+   "season": "regular season",
+   "start": "2026-12-05T01:30Z",
+   "away": "Florida A&M",
+   "home": "Norfolk St",
+   "why": "tight",
+   "board": null,
+   "lean": {
+    "team": "Norfolk St",
+    "opp": "Florida A&M",
+    "market": "ml",
+    "line": null,
+    "odds": -250,
+    "p": 0.706,
+    "win_p": 0.706,
+    "reasons": [
+     "out-rebounding people by -6.3 a game to their -15.0 - the books don't price the glass (5 of 5 seasons)",
+     "the turnover matchup is ours by 5.6 a 100 possessions (what each team forces against what it gives away) - the dog on the wrong end of that lost -17% to its price (5 of 5 seasons)"
     ]
    }
   },
