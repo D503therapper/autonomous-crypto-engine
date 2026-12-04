@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-04T05:31Z",
+ "updated": "2026-12-04T05:59Z",
  "games": [
   {
    "id": "ncaab:401920696",
@@ -591,8 +591,8 @@
    "away": "Jazz",
    "home": "Trail Blazers",
    "h1": null,
-   "why": "started",
-   "done": false,
+   "why": "final",
+   "done": true,
    "board": null,
    "lean": null
   },
@@ -606,8 +606,8 @@
    "away": "Mammoth",
    "home": "Golden Knights",
    "h1": null,
-   "why": "started",
-   "done": false,
+   "why": "final",
+   "done": true,
    "board": null,
    "lean": null
   },
@@ -636,8 +636,8 @@
    "away": "Stars",
    "home": "Kraken",
    "h1": null,
-   "why": "started",
-   "done": false,
+   "why": "final",
+   "done": true,
    "board": null,
    "lean": null
   },
@@ -681,8 +681,8 @@
    "away": "Wild",
    "home": "Kings",
    "h1": null,
-   "why": "started",
-   "done": false,
+   "why": "final",
+   "done": true,
    "board": null,
    "lean": null
   },
@@ -696,8 +696,8 @@
    "away": "CA Baptist",
    "home": "UC San Diego",
    "h1": null,
-   "why": "started",
-   "done": false,
+   "why": "final",
+   "done": true,
    "board": null,
    "lean": null
   },
@@ -738,7 +738,7 @@
    "emoji": "\ud83c\udfc0",
    "h1": {
     "team": "Columbia",
-    "p": 0.72,
+    "p": 0.719,
     "tie": 0.036,
     "name": "1st half"
    },
@@ -935,9 +935,9 @@
     "team": "Kansas St",
     "opp": "Seton Hall",
     "market": "spread",
-    "line": 9.5,
-    "odds": -111,
-    "p": 0.503,
+    "line": 8.5,
+    "odds": -108,
+    "p": 0.502,
     "win_p": 0.147,
     "reasons": []
    }
@@ -1025,8 +1025,8 @@
     "market": "ml",
     "line": null,
     "odds": -192,
-    "p": 0.66,
-    "win_p": 0.66,
+    "p": 0.661,
+    "win_p": 0.661,
     "reasons": [
      "the stronger team",
      "out-rebounding people by -2.4 a game to their -11.9 - the books don't price the glass (5 of 5 seasons)"
@@ -1099,7 +1099,7 @@
    "emoji": "\ud83c\udfc0",
    "h1": {
     "team": "Marist",
-    "p": 0.579,
+    "p": 0.58,
     "tie": 0.042,
     "name": "1st half"
    },
@@ -1392,8 +1392,8 @@
     "market": "ml",
     "line": null,
     "odds": -278,
-    "p": 0.732,
-    "win_p": 0.732,
+    "p": 0.731,
+    "win_p": 0.731,
     "reasons": [
      "sharp money moving this way",
      "out-rebounding people by -6.3 a game to their -15.0 - the books don't price the glass (5 of 5 seasons)",
@@ -1495,7 +1495,7 @@
    "emoji": "\ud83c\udfc0",
    "h1": {
     "team": "LMU",
-    "p": 0.59,
+    "p": 0.58,
     "tie": 0.042,
     "name": "1st half"
    },
@@ -1504,16 +1504,16 @@
    "start": "2026-12-05T03:00Z",
    "away": "Hawai'i",
    "home": "LMU",
-   "why": "tight",
+   "why": "no_value",
    "board": null,
    "lean": {
     "team": "LMU",
     "opp": "Hawai'i",
     "market": "ml",
     "line": null,
-    "odds": -185,
-    "p": 0.646,
-    "win_p": 0.646,
+    "odds": -175,
+    "p": 0.633,
+    "win_p": 0.633,
     "reasons": [
      "the stronger team",
      "opponent's body clock is off",
@@ -1527,8 +1527,8 @@
    "emoji": "\ud83c\udfd2",
    "h1": {
     "team": "Ducks",
-    "p": 0.411,
-    "tie": 0.296,
+    "p": 0.425,
+    "tie": 0.294,
     "name": "1st period"
    },
    "sport": "NHL",
@@ -1536,7 +1536,7 @@
    "start": "2026-12-05T03:00Z",
    "away": "Kraken",
    "home": "Ducks",
-   "why": "no_value",
+   "why": "tight",
    "board": null,
    "lean": {
     "team": "Ducks",
@@ -1544,9 +1544,11 @@
     "market": "ml",
     "line": null,
     "odds": -185,
-    "p": 0.626,
-    "win_p": 0.626,
-    "reasons": []
+    "p": 0.652,
+    "win_p": 0.652,
+    "reasons": [
+     "opponent on a back-to-back"
+    ]
    }
   }
  ]
