@@ -1,17 +1,20 @@
 {
- "at": "2026-12-04T15:38Z",
+ "at": "2026-12-04T17:09Z",
  "fixes": [],
  "problems": [
-  "live tennis points: none of 4 live matches has points + server on the 1-second route"
+  "live tennis scores: tennis Pridankina vs Falei: no points for 2380s",
+  "live tennis scores: tennis Zolotareva vs Strakhova: no points for 2380s",
+  "live tennis scores: tennis Oz vs Riera: no points for 1715s",
+  "live tennis points: none of 3 live matches has points + server on the 1-second route"
  ],
  "ok": [
-  "live watcher fresh (15s)",
+  "live watcher fresh (3s)",
   "every finished pick graded",
   "scores route up (200)",
   "question box answers",
-  "card audit: 1 live cards, 1 lines - nothing false, outdated or senseless",
-  "double check: 0 injury / starter / price claims on 0 live cards - 0 confirmed by a second source, 0 single-sourced, 0 waiting on a game-day word",
-  "card quality: 100/100 on 1 live cards (bad lines the write-up put on them: 0, thin cards: 0, fact lines a card: 0.0, unit cards under the floor: 0)",
+  "card audit: 2 live cards, 10 lines - nothing false, outdated or senseless",
+  "double check: 1 injury / starter / price claims on 1 live cards - 0 confirmed by a second source, 1 single-sourced, 0 waiting on a game-day word \u00b7 single: FDU card (2026-12-04): the price 100 - no second source lists this game",
+  "card quality: 100/100 on 2 live cards (bad lines the write-up put on them: 0, thin cards: 0, fact lines a card: 3.5, unit cards under the floor: 0)",
   "slate check: all 32 of today's games named, priced and looked at",
   "no failed workflows",
   "alerts: engine key works",
@@ -19,13 +22,24 @@
   "all 1 backup sources answering",
   "every live bet today saved",
   "every upcoming game has its real teams",
-  "studies ran 5h ago",
-  "simulator ran 5h ago",
-  "engine ran 33 min ago",
+  "studies ran 6h ago",
+  "simulator ran 6h ago",
+  "engine ran 17 min ago",
   "pacer running",
-  "tennis slate on time"
+  "tennis slate on time",
+  "main board up"
  ],
  "history": [
+  {
+   "at": "2026-12-04T17:09Z",
+   "fixes": [],
+   "problems": [
+    "live tennis scores: tennis Pridankina vs Falei: no points for 2380s",
+    "live tennis scores: tennis Zolotareva vs Strakhova: no points for 2380s",
+    "live tennis scores: tennis Oz vs Riera: no points for 1715s",
+    "live tennis points: none of 3 live matches has points + server on the 1-second route"
+   ]
+  },
   {
    "at": "2026-12-04T15:38Z",
    "fixes": [],
@@ -571,17 +585,6 @@
    ],
    "problems": [
     "studies last ran 10h ago - restarted"
-   ]
-  },
-  {
-   "at": "2026-12-03T07:32Z",
-   "fixes": [
-    "studies overdue (10h) - started sports_studies.yml",
-    "simulator overdue (10h) - started sports_sims.yml"
-   ],
-   "problems": [
-    "studies last ran 10h ago - restarted",
-    "simulator last ran 10h ago - restarted"
    ]
   }
  ]
