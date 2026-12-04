@@ -10212,5 +10212,58 @@
   "score": "3-2",
   "margin": 1.0,
   "pnl_units": 2.28
+ },
+ {
+  "date": "2026-12-03",
+  "kind": "play",
+  "lean": false,
+  "tier": "value",
+  "league": "nhl",
+  "game_id": "nhl:401892845",
+  "team": "Red Wings",
+  "opp": "Avalanche",
+  "home": true,
+  "market": "ml",
+  "line": null,
+  "odds": 124,
+  "posted": "2026-12-03T16:00Z",
+  "price_says": 0.446,
+  "win_p": 0.41773166256552774,
+  "own_read": 0.418,
+  "weighed": null,
+  "dog_p": null,
+  "edge_own": -0.06428107585321774,
+  "near_lock": false,
+  "units": 0.5,
+  "reasons": [
+   "sharp money moving this way"
+  ],
+  "angles": [
+   "m_rout:1",
+   "m_common:0",
+   "f_pdo:2",
+   "fill_star:2",
+   "deep_gone:0",
+   "deep_start:0",
+   "deep_close_t:1"
+  ],
+  "injuries_seen": {
+   "Mackenzie Blackwood (Avalanche G)": "Day-To-Day"
+  },
+  "ours_out": [],
+  "theirs_out": [
+   "Martin Necas (C)"
+  ],
+  "goalie_roles": {
+   "ours_is_1": null,
+   "theirs_is_1": null
+  },
+  "public": "fade",
+  "close": 114,
+  "beat_close_pts": 2.1,
+  "result": "lost",
+  "score": "0-4",
+  "margin": -4.0,
+  "pnl_units": -0.5
  }
 ]

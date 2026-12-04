@@ -1,31 +1,31 @@
 {
- "games": 9851,
- "test_games": 3284,
- "ll_market": 0.66747,
+ "games": 9854,
+ "test_games": 3285,
+ "ll_market": 0.6674,
  "factors": {
   "goalie": {
-   "w": 0.1399,
-   "ll": 0.66752,
+   "w": 0.1388,
+   "ll": 0.66743,
    "better": false
   },
   "backup": {
-   "w": -0.0365,
-   "ll": 0.66746,
+   "w": -0.0373,
+   "ll": 0.66739,
    "better": true
   },
   "b2b": {
    "w": 0.1119,
-   "ll": 0.66718,
+   "ll": 0.66712,
    "better": true
   },
   "rest": {
    "w": 0.0523,
-   "ll": 0.66738,
+   "ll": 0.66732,
    "better": true
   },
   "travel": {
-   "w": -0.0369,
-   "ll": 0.66741,
+   "w": -0.0389,
+   "ll": 0.66735,
    "better": true
   }
  },
@@ -35,13 +35,13 @@
   "rest",
   "travel"
  ],
- "ll_kept": 0.6671,
- "acc": 0.5807,
- "acc_market": 0.5837,
+ "ll_kept": 0.66703,
+ "acc": 0.5814,
+ "acc_market": 0.5842,
  "weights": {
-  "backup": -0.0456,
-  "b2b": 0.119,
-  "rest": 0.0113,
-  "travel": -0.0469
+  "backup": -0.046,
+  "b2b": 0.1194,
+  "rest": 0.0099,
+  "travel": -0.047
  }
 }
