@@ -35563,3 +35563,26 @@ DEX: $950.63 (-49.37) · Scammed: 1 (-$25.00)
 [2026-12-04 00:05 UTC] crypto/breakout  equity $477.30 (-4.5%) 0 open  market DOWN
 [2026-12-04 00:05 UTC] crypto/hold_btc  equity $332.89 (-33.4%) 1 open  market DOWN
    social heat top: STRK 41 (29/0/11), BTC 40 (40/0/0), ALGO 32 (32/0/0), NEAR 27 (27/0/0), HYPE 21 (21/0/0)
+   dex screen: REJECT XDP@base liq $638,594 - top-10 holders 94%; lp locked 0% < 95%
+   dex screen: REJECT FRXETH@ethereum liq $6,565,574 - goplus partial data: cannot_sell_all unknown; is_mintable; top-10 holders 98%
+   listings: coinbase failed (1x, retry in 30s): TimeoutError: The read operation timed out
+   listings: coinbase failed (1x, retry in 30s): TimeoutError: The read operation timed out
+   dex screen: REJECT DJT@solana liq $128,875 - freeze authority; mint authority; balance_mutable_authority; transfer hook; top-10 holders 50%; lp holders unknown
+   listings: coinbase failed (1x, retry in 30s): TimeoutError: The read operation timed out
+   listings: coinbase failed (1x, retry in 30s): TimeoutError: The read operation timed out
+   listings: coinbase failed (1x, retry in 30s): TimeoutError: The read operation timed out
+   listings: coinbase failed (1x, retry in 30s): TimeoutError: The read operation timed out
+   dex screen: REJECT ZRO@base liq $218,775 - pool age unknown
+   listings: coinbase failed (1x, retry in 30s): TimeoutError: The read operation timed out
+   dex screen: REJECT XDP@base liq $640,627 - top-10 holders 94%; lp locked 0% < 95%
+   dex scanner: 2,143 pools (solana 1,479 / base 353 / ethereum 311), refresh cycle 91s (hot 87s), 2977 calls (111 feed, 429s 0, failed 0), 85,896 refreshed (13908 no pair), +52 added / -211 dropped (dead 196, stale 15, cap 0), movers 0 + warming 0 -> queued 0, screened 0 (passed 0), bought 0
+[2026-12-04 01:05 UTC] crypto/early_mover equity $0.00 (-100.0%) 0 open  market DOWN
+[2026-12-04 01:05 UTC] crypto/mover     equity $87.07 (-82.6%) 1 open  market DOWN
+[2026-12-04 01:05 UTC] crypto/announce  equity $480.79 (-3.8%) 0 open  market DOWN
+[2026-12-04 01:05 UTC] crypto/chaser    equity $500.00 (+0.0%) 0 open  market DOWN
+[2026-12-04 01:05 UTC] crypto/social_heat equity $286.61 (-42.7%) 2 open  market DOWN
+[2026-12-04 01:05 UTC] crypto/breakout10 equity $385.19 (-23.0%) 0 open  market DOWN
+[2026-12-04 01:05 UTC] crypto/momentum  equity $418.69 (-16.3%) 0 open  market DOWN
+[2026-12-04 01:05 UTC] crypto/breakout  equity $477.30 (-4.5%) 0 open  market DOWN
+[2026-12-04 01:05 UTC] crypto/hold_btc  equity $333.52 (-33.3%) 1 open  market DOWN
+   social heat top: ALGO 40 (40/0/0), STRK 37 (37/0/0), BTC 35 (35/0/0), ETH 24 (24/0/0), PENGU 21 (21/0/0)
