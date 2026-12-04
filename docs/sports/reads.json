@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-04T17:28Z",
+ "updated": "2026-12-04T18:06Z",
  "games": [
   {
    "id": "ncaab:401911314",
@@ -791,7 +791,7 @@
    "emoji": "\ud83c\udfc0",
    "h1": {
     "team": "Spurs",
-    "p": 0.645,
+    "p": 0.646,
     "tie": 0.034,
     "name": "1st half"
    },
@@ -807,9 +807,9 @@
     "opp": "Mavericks",
     "market": "spread",
     "line": -8.5,
-    "odds": -108,
+    "odds": -112,
     "p": 0.5,
-    "win_p": 0.734,
+    "win_p": 0.735,
     "reasons": [
      "the stronger team"
     ]
@@ -1123,8 +1123,8 @@
    "emoji": "\ud83c\udfd2",
    "h1": {
     "team": "Bruins",
-    "p": 0.401,
-    "tie": 0.297,
+    "p": 0.405,
+    "tie": 0.296,
     "name": "1st period"
    },
    "sport": "NHL",
@@ -1135,14 +1135,17 @@
    "why": "no_value",
    "board": null,
    "lean": {
-    "team": "Red Wings",
-    "opp": "Bruins",
-    "market": "spread",
-    "line": 1.5,
-    "odds": -180,
-    "p": 0.621,
-    "win_p": 0.405,
-    "reasons": []
+    "team": "Bruins",
+    "opp": "Red Wings",
+    "market": "ml",
+    "line": null,
+    "odds": -175,
+    "p": 0.614,
+    "win_p": 0.614,
+    "reasons": [
+     "the stronger team",
+     "sharp money moving this way"
+    ]
    }
   },
   {
@@ -1151,7 +1154,7 @@
    "emoji": "\ud83c\udfc8",
    "h1": {
     "team": "Prairie View",
-    "p": 0.503,
+    "p": 0.499,
     "tie": 0.034,
     "name": "1st half"
    },
@@ -1167,12 +1170,10 @@
     "opp": "Alabama A&M",
     "market": "ml",
     "line": null,
-    "odds": -137,
-    "p": 0.525,
-    "win_p": 0.525,
-    "reasons": [
-     "sharp money moving this way"
-    ]
+    "odds": -129,
+    "p": 0.519,
+    "win_p": 0.519,
+    "reasons": []
    }
   },
   {
@@ -1297,8 +1298,8 @@
    "emoji": "\ud83c\udfc8",
    "h1": {
     "team": "Montana St",
-    "p": 0.758,
-    "tie": 0.026,
+    "p": 0.772,
+    "tie": 0.025,
     "name": "1st half"
    },
    "sport": "College Football",
@@ -1315,7 +1316,7 @@
     "line": 18.5,
     "odds": -110,
     "p": 0.511,
-    "win_p": 0.155,
+    "win_p": 0.14,
     "reasons": []
    }
   },
@@ -1533,8 +1534,8 @@
    "league": "nhl",
    "emoji": "\ud83c\udfd2",
    "h1": {
-    "team": "Lightning",
-    "p": 0.351,
+    "team": "Senators",
+    "p": 0.365,
     "tie": 0.299,
     "name": "1st period"
    },
@@ -1543,19 +1544,17 @@
    "start": "2026-12-06T00:00Z",
    "away": "Lightning",
    "home": "Senators",
-   "why": "tight",
+   "why": "no_value",
    "board": null,
    "lean": {
     "team": "Lightning",
     "opp": "Senators",
     "market": "spread",
     "line": 1.5,
-    "odds": -250,
-    "p": 0.718,
-    "win_p": 0.501,
-    "reasons": [
-     "the stronger team"
-    ]
+    "odds": -230,
+    "p": 0.69,
+    "win_p": 0.473,
+    "reasons": []
    }
   },
   {
