@@ -35933,3 +35933,50 @@ DEX: $950.63 (-49.37) · Scammed: 1 (-$25.00)
 [2026-12-04 14:05 UTC] crypto/breakout  equity $477.30 (-4.5%) 0 open  market DOWN
 [2026-12-04 14:05 UTC] crypto/hold_btc  equity $327.94 (-34.4%) 1 open  market DOWN
    social heat top: BTC 40 (40/0/0), STRK 35 (35/0/0), ALGO 29 (29/0/0), ETH 24 (24/0/0), PENGU 21 (21/0/0)
+   dex screen: REJECT SOGNI@base liq $569,072 - goplus partial data: cannot_sell_all unknown; is_mintable; top-10 holders 106%; lp locked 0% < 95%
+   >> stocks/trend: SELL $113.80 of AVGO @ 327.758, P/L $-6.16 (stop hit (live check))
+   dex screen: REJECT RAY@solana liq $1,283,768 - top-10 holders 83%
+   >> stocks/trend: SELL $46.25 of TSLA @ 416.067, P/L $+2.69 (stop hit (live check))
+   >> stocks/trend: SELL $125.49 of PLTR @ 178.271, P/L $-3.45 (stop hit (live check))
+   dex screen: REJECT QEPE@solana liq $62,718 - liquidity $62,718 < $100,000
+   dex scanner: 2,099 pools (solana 1,476 / base 346 / ethereum 277), refresh cycle 238s (hot 229s), 1197 calls (109 feed, 429s 0, failed 16), 32,159 refreshed (4984 no pair), +26 added / -84 dropped (dead 67, stale 17, cap 0), movers 0 + warming 0 -> queued 0, screened 0 (passed 0), bought 0
+[2026-12-04 15:05 UTC] crypto/early_mover equity $0.00 (-100.0%) 0 open  market DOWN
+[2026-12-04 15:05 UTC] crypto/mover     equity $87.23 (-82.6%) 0 open  market DOWN
+[2026-12-04 15:05 UTC] crypto/announce  equity $480.79 (-3.8%) 0 open  market DOWN
+[2026-12-04 15:05 UTC] crypto/chaser    equity $500.00 (+0.0%) 0 open  market DOWN
+[2026-12-04 15:05 UTC] crypto/social_heat equity $279.96 (-44.0%) 1 open  market DOWN
+[2026-12-04 15:05 UTC] crypto/breakout10 equity $385.19 (-23.0%) 0 open  market DOWN
+[2026-12-04 15:05 UTC] crypto/momentum  equity $418.69 (-16.3%) 0 open  market DOWN
+[2026-12-04 15:05 UTC] crypto/breakout  equity $477.30 (-4.5%) 0 open  market DOWN
+[2026-12-04 15:05 UTC] crypto/hold_btc  equity $325.20 (-35.0%) 1 open  market DOWN
+$BITF: possibly delisted; no price data found  (period=407d)
+HTTP Error 404: {"quoteSummary":{"result":null,"error":{"code":"Not Found","description":"Quote not found for symbol: SAVA"}}}
+$SAVA: No data found, symbol may be delisted
+HTTP Error 404: {"quoteSummary":{"result":null,"error":{"code":"Not Found","description":"Quote not found for symbol: NKLA"}}}
+$NKLA: No data found, symbol may be delisted
+
+3 Failed downloads:
+['BITF']: possibly delisted; no price data found  (period=407d)
+['SAVA', 'NKLA']: No data found, symbol may be delisted
+   >> stocks/rsi2: SELL $154.28 of XLP @ 93.3133, P/L $+3.96 (mean reversion: bounced or time limit)
+   >> stocks/rsi2: BUY $150.67 of META @ 632.746 (entry)
+[2026-12-04 15:06 UTC] stocks/rsi2      equity $451.95 (-9.6%) 3 open  market DOWN
+   rsi2 closest to a buy (needs RSI2 < 25 and above its 200-day avg): IEF 4, AAPL 6 BUY, MSFT 6 BUY, MSTR 11
+   >> stocks/breakout52: SELL $92.44 of GME @ 25.2074, P/L $-9.49 (closed below its 50-day average)
+   >> stocks/breakout52: BUY $89.06 of NET @ 369.8 (entry)
+[2026-12-04 15:06 UTC] stocks/breakout52 equity $445.28 (-10.9%) 3 open  market UP
+   breakout52: SPY above its 200-day average: yes; 81 names with data; at a 52-week high: ELF (+141% 6-mo), NET (+37% 6-mo)
+[2026-12-04 15:06 UTC] stocks/tqqq200   equity $500.00 (+0.0%) 0 open  market UP
+   tqqq200: TQQQ last close 53.64 vs its 200-day average 65.38: BELOW (cash)
+[2026-12-04 15:06 UTC] stocks/dual_momentum equity $451.40 (-9.7%) 2 open  market DOWN
+[2026-12-04 15:06 UTC] stocks/trend_ensemble equity $490.72 (-1.9%) 0 open  market DOWN
+   >> stocks/rotation10: SELL $196.64 of TSLA @ 409.325, P/L $-4.14 (rebalance: dropped out of top picks)
+   >> stocks/rotation10: SELL $202.34 of PLTR @ 178.821, P/L $+1.56 (rebalance: dropped out of top picks)
+[2026-12-04 15:06 UTC] stocks/rotation10 equity $443.59 (-11.3%) 0 open  market DOWN
+[2026-12-04 15:06 UTC] stocks/momentum  equity $478.81 (-4.2%) 0 open  market DOWN
+   >> stocks/trend: BUY $127.78 of TSLA @ 409.735 (entry)
+   >> stocks/trend: BUY $127.78 of META @ 632.746 (entry)
+   >> stocks/trend: BUY $41.31 of LLY @ 1409.42 (entry)
+[2026-12-04 15:06 UTC] stocks/trend     equity $425.79 (-14.8%) 4 open  market DOWN
+[2026-12-04 15:06 UTC] stocks/hold_spy  equity $477.61 (-4.5%) 1 open  market DOWN
+   social heat top: BTC 37 (37/0/0), ALGO 35 (35/0/0), NEAR 32 (32/0/0), STRK 27 (27/0/0), PENGU 24 (24/0/0)
