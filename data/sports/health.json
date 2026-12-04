@@ -1,9 +1,11 @@
 {
- "at": "2026-12-04T09:02Z",
- "fixes": [],
+ "at": "2026-12-04T09:07Z",
+ "fixes": [
+  "live watch 47296924565 froze (5 min) - cancelled",
+  "live board 5 min stale with games on - sports-live.yml already running"
+ ],
  "problems": [],
  "ok": [
-  "live watcher fresh (41s)",
   "every finished pick graded",
   "scores route up (200)",
   "question box answers",
@@ -18,11 +20,19 @@
   "every upcoming game has its real teams",
   "studies ran 8h ago",
   "simulator ran 8h ago",
-  "engine ran 7 min ago",
+  "engine ran 12 min ago",
   "pacer running",
   "tennis slate on time"
  ],
  "history": [
+  {
+   "at": "2026-12-04T09:07Z",
+   "fixes": [
+    "live watch 47296924565 froze (5 min) - cancelled",
+    "live board 5 min stale with games on - sports-live.yml already running"
+   ],
+   "problems": []
+  },
   {
    "at": "2026-12-04T09:02Z",
    "fixes": [],
@@ -548,13 +558,6 @@
    "at": "2026-12-03T00:22Z",
    "fixes": [],
    "problems": []
-  },
-  {
-   "at": "2026-12-02T22:51Z",
-   "fixes": [],
-   "problems": [
-    "card audit: SHORT CARD - New Hampshire (2026-12-02): a short card: 3 fact lines on a unit play, the floor is 6 - the engine holds no more facts for this side (a new season, a team we don't fully see, or a side with little going for it but the price)"
-   ]
   }
  ]
 }
