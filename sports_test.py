@@ -17952,7 +17952,12 @@ def test_cbb_knowledge_a_1103_coach_table_long_absence_race_dog_turnover_fav_and
             sports.mark_ncaab_identity(GF, [pf, qd])
             assert pf["to_margin"] == -6.0 and qd["to_margin"] == 0.0 and pf["off_first"] is False
             own = (pf["edge_own"] + 1) / pf["dec"]
-            sports.weigh_ncaab_to_fav([pf, qd])
+            _off = sports.NCAAB_TO_FAV_OFF_FROM              # (12/4: the weight came off at its judge - this checks
+            sports.NCAAB_TO_FAV_OFF_FROM = None              #  the weight as it was built; the judge has its own test)
+            try:
+                sports.weigh_ncaab_to_fav([pf, qd])
+            finally:
+                sports.NCAAB_TO_FAV_OFF_FROM = _off
             assert pf.get("ncaab_to_fav") and abs(pf["w_p"] - (own + sports.NCAAB_TO_FAV_W)) < 1e-6 and qd.get("w_p") is None
             assert any("coughing it up 6.0 more a game" in r for r in pf["reasons"])
             assert "college hoops small fav, turnover-prone (fade)" in sl.tags(pf, sports)
@@ -34020,6 +34025,175 @@ def test_daily_1203_board_check_a_loss_to_a_better_team_is_never_trash_talk_and_
     assert cs.hoops_lines("ncaab", "UC Davis", "N Dakota St", pu, dict(pu), None, {**leg, "dog_read_parts": {}}, "d1", False) == []
     loose = {**pu, "o_fgm": 205}                                         # 45% allowed: no defense to sell
     assert cs.hoops_lines("ncaab", "UC Davis", "N Dakota St", loose, dict(pu), None, leg, "d1", False) == []
+
+
+def test_daily_1204_board_check_a_road_record_run_up_at_better_teams_is_never_held_against_them():
+    """12/4 board check, the FDU +100 card: "🧳 0-4 on the road for Lafayette." - the four were at Butler, Saint
+    Joseph's, St Bonaventure and Syracuse, every one rated above FDU. The Oakland class once more: in college THEIR
+    bad home / road record with a loss to a team rated above us in it is no body line and no line under the pick
+    (sports_breakdown_v24.SITE_FAIR / site_unfair). A record made against teams rated below us, a pro league, a
+    neutral floor and no ratings read as before; words only - the pick, price and units never move."""
+    import inspect
+    import sports_breakdown as sb
+    import sports_breakdown_v24 as bd
+    assert bd.SITE_FAIR is True and sb.VERSION >= 91
+
+    class E:
+        r = {"U": 1402.0, "T": 1320.0, "B": 1583.0, "S": 1611.0, "M": 1285.0, "N": 1290.0}
+
+    def game(home, hs, as_, neutral="0", lg="ncaab"):
+        return {"id": lg + ":x" + home, "league": lg, "start": "2026-11-20T00:00Z", "status": "final", "stype": "2",
+                "home": home, "away": "T", "home_name": home, "away_name": "Lafayette", "home_score": str(hs),
+                "away_score": str(as_), "neutral": neutral}
+    tough = [game("B", 96, 60), game("S", 84, 81)]                      # lost at two teams rated above us
+    soft = [game("M", 82, 73), game("N", 70, 61)]                       # lost at two teams rated below us
+    assert bd.site_unfair(tough, "T", "U", "away", E, "ncaab") is True
+    assert bd.site_unfair(soft + tough[:1], "T", "U", "away", E, "ncaab") is True     # one such loss is enough
+    assert bd.site_unfair(soft, "T", "U", "away", E, "ncaab") is False               # a real bad road record stands
+    assert bd.site_unfair(tough, "T", "U", "away", None, "ncaab") is False           # no ratings: the old reading
+    assert bd.site_unfair([dict(x, league="nhl") for x in tough], "T", "U", "away", E, "nhl") is False   # the pros
+    assert bd.site_unfair([game("B", 96, 60, "1")], "T", "U", "away", E, "ncaab") is False   # a neutral floor is no road game
+    assert bd.site_unfair(tough, "T", "U", None, E, "ncaab") is False
+    assert bd.site_unfair(tough, "T", "U", "home", E, "ncaab") is False               # their home record: not these games
+    keep = bd.SITE_FAIR
+    try:
+        bd.SITE_FAIR = False
+        assert bd.site_unfair(tough, "T", "U", "away", E, "ncaab") is False
+    finally:
+        bd.SITE_FAIR = keep
+    assert "site_unfair(r_theirs, oid, tid, _site_side(g, other), e, lg)" in inspect.getsource(bd.more_facts)
+    src = inspect.getsource(bd.breakdown)
+    assert "if _tsite and site_unfair(r_theirs, oid, tid, _site_side(g, other), e, lg):" in src
+
+
+def test_daily_1204_the_turnover_prone_favorites_weight_comes_off_at_its_judge_from_the_12_5_games():
+    """12/4 lead tracker: the built 11/3 weight on the turnover-prone college hoops small favorite (-2 on its weighed
+    read) carried its own judge - "at 50 graded: the faded favorites at or above -4.2% = the weight comes off". Its
+    tag reached 50 at 29-21, +6.2% (33-27, +1.0% on 60 to 12/3). From the 12/5 Pacific games the weight and its
+    reason line are off (sports.NCAAB_TO_FAV_OFF_FROM); the stamp and the tracker tag keep logging; a game before
+    that day and the switch at None read as built. A posted pick never moves - the weight is read when a board is
+    built."""
+    import sports_leads as sl
+    import sports_ncaab_box as nb
+    assert sports.NCAAB_TO_FAV_OFF_FROM == "2026-12-05" and sports.NCAAB_TO_FAV_W == -0.02
+
+    def fav(start, odds=-125):
+        return {"league": "ncaab", "market": "ml", "side": "home", "home": True, "team": "P", "opp": "Q", "game_id": "ncaab:x",
+                "start": start, "odds": odds, "dec": 1.8, "edge_own": 0.044, "to_margin": nb.TOM_PRONE - 1.0, "reasons": [],
+                "dog_ctx": {}}
+    before, after = fav("2026-12-05T03:00Z"), fav("2026-12-06T03:00Z")      # 7 PM Pacific on 12/4 and on 12/5
+    own = (before["edge_own"] + 1) / before["dec"]
+    sports.weigh_ncaab_to_fav([before, after])
+    assert before["ncaab_to_fav"] is True and abs(before["w_p"] - (own + sports.NCAAB_TO_FAV_W)) < 1e-6
+    assert any("turnover-" in r for r in before["reasons"])
+    assert after["ncaab_to_fav"] is True and after.get("w_p") is None and after["reasons"] == []   # off: no weight, no reason
+    assert "college hoops small fav, turnover-prone (fade)" in sl.tags(after, sports)             # ... the record runs on
+    keep = sports.NCAAB_TO_FAV_OFF_FROM
+    try:
+        sports.NCAAB_TO_FAV_OFF_FROM = None
+        again = fav("2026-12-06T03:00Z")
+        sports.weigh_ncaab_to_fav([again])
+        assert abs(again["w_p"] - (own + sports.NCAAB_TO_FAV_W)) < 1e-6
+    finally:
+        sports.NCAAB_TO_FAV_OFF_FROM = keep
+    big = fav("2026-12-06T03:00Z", odds=-200)                                # outside the band: never stamped
+    sports.weigh_ncaab_to_fav([big])
+    assert "ncaab_to_fav" not in big
+
+
+def test_daily_1204_the_win_that_did_not_cover_the_loss_that_covered_and_the_upset_victim_are_leads_and_move_nothing():
+    """12/4 daily studies S4 / S8: what a team did in its LAST game against the number. College football: a team that
+    WON and did NOT cover won 822 of 1,350 where the close expected 783.1 and covered 53.9% the next time; football: a
+    team that LOST and COVERED (the NFL 129 of 351 against 146.8, 44.7% covered); the pros: the upset victim (hockey
+    416 of 694 against 392.1; the NBA small favorite facing one 57 of 131 against 69.5). No band clears on its own -
+    tracker LEADS from the 12/5 games: stamps and tags only, a regular-season game only, unread = nothing, and
+    nothing on the board reads them."""
+    import sports_leads as sl
+    import sports_sched as ss
+    assert sports.DAILY_1204_LEADS_FROM == "2026-12-05" and sl.DAILY_1204_FROM == "2026-12-05"
+    assert ss.UPSET_CUT == {"nba": -250, "nhl": -200}
+
+    def gm(lg, n, start, home, away, hs=None, as_=None, sp=None, mh=None, ma=None, stype="2"):
+        return {"id": f"{lg}:{n}", "league": lg, "start": start, "status": "final" if hs is not None else "pre", "stype": stype,
+                "home": home, "away": away, "home_name": home, "away_name": away, "neutral": "0",
+                "home_score": "" if hs is None else str(hs), "away_score": "" if as_ is None else str(as_),
+                "spread_home": "" if sp is None else str(sp), "ml_home": "" if mh is None else str(mh),
+                "ml_away": "" if ma is None else str(ma)}
+    rows = [gm("ncaaf", "w", "2026-11-28T20:00Z", "A", "X", 24, 20, -7.5, -300, 240),      # A won by 4 laying 7.5
+            gm("ncaaf", "l", "2026-11-28T20:00Z", "Y", "B", 31, 27, -10.5, -400, 310),     # B lost by 4 getting 10.5
+            gm("ncaaf", "t", "2026-12-05T20:00Z", "A", "B", sp=-3.5, mh=-160, ma=135),     # tonight, a regular-season game
+            gm("ncaaf", "p", "2026-11-28T20:00Z", "C", "Z", 27, 20, -7, -280, 230),        # C won by 7 laying 7: a push
+            gm("ncaaf", "t2", "2026-12-05T21:00Z", "C", "D", sp=-3, mh=-150, ma=130),      # D has no earlier game
+            gm("ncaaf", "bw", "2026-12-06T20:00Z", "A", "D", sp=-3, mh=-150, ma=130, stype="3"),   # a bowl: unread
+            gm("nfl", "l", "2026-11-29T18:00Z", "N1", "N2", 20, 17, -6.5, -260, 215),      # N2 lost by 3 getting 6.5
+            gm("nfl", "t", "2026-12-06T18:00Z", "N3", "N2", sp=-3, mh=-155, ma=130),
+            gm("nhl", "u", "2026-12-03T00:00Z", "H1", "H9", 1, 4, None, -220, 180),        # H1 lost at home as -220
+            gm("nhl", "c", "2026-12-03T00:00Z", "H2", "H8", 2, 3, None, -150, 130),        # H2 lost as -150: no upset
+            gm("nhl", "t", "2026-12-06T00:00Z", "H2", "H1", mh=-125, ma=105),
+            gm("nba", "u", "2026-12-03T00:00Z", "B1", "B9", 100, 110, -8.5, -300, 240),    # B1 lost as -300
+            gm("nba", "t", "2026-12-06T00:30Z", "B2", "B1", mh=-130, ma=110)]
+    games = {g["id"]: g for g in rows}
+    ss._IDX.clear()
+    assert ss.last_result(games, "ncaaf", "A", "2026-12-05T20:00Z") == {"won": True, "cov": False, "ml": -300.0, "home": True}
+    assert ss.last_result(games, "ncaaf", "B", "2026-12-05T20:00Z") == {"won": False, "cov": True, "ml": 310.0, "home": False}
+    assert ss.last_result(games, "ncaaf", "C", "2026-12-05T21:00Z")["cov"] is None        # a push covers nothing
+    assert ss.last_result(games, "ncaaf", "D", "2026-12-05T21:00Z") is None               # no earlier game: unread
+    assert ss.last_result(games, "nhl", "H1", "2026-12-06T00:00Z")["ml"] == -220.0
+
+    def side(gid, s, odds, market="ml", **kw):
+        g = games[gid]
+        return {"league": g["league"], "market": market, "side": s, "home": s == "home", "team": g[s], "game_id": gid,
+                "opp": g["away" if s == "home" else "home"], "start": g["start"], "odds": odds, "dog_ctx": {}, **kw}
+    a_ml, b_ml = side("ncaaf:t", "home", -160), side("ncaaf:t", "away", 135)
+    a_sp, b_sp = side("ncaaf:t", "home", -110, "spread", line=-3.5), side("ncaaf:t", "away", -110, "spread", line=3.5)
+    c_ml, d_ml = side("ncaaf:t2", "home", -150), side("ncaaf:t2", "away", 130)
+    bowl = side("ncaaf:bw", "home", -150)
+    n2, n3 = side("nfl:t", "away", 130), side("nfl:t", "home", -155)
+    n2_sp = side("nfl:t", "away", -110, "spread", line=3.0)
+    h1, h2 = side("nhl:t", "away", 105), side("nhl:t", "home", -125)
+    b1, b2 = side("nba:t", "away", 110), side("nba:t", "home", -130)
+    early = side("nhl:t", "away", 105, start="2026-12-04T03:00Z")                         # a game before the 12/5 day
+    plain = dict(h2)
+    cands = [a_ml, b_ml, a_sp, b_sp, c_ml, d_ml, bowl, n2, n3, n2_sp, h1, h2, b1, b2, early]
+    try:
+        sports.mark_last(games, cands)
+    finally:
+        ss._IDX.clear()
+    assert a_ml["last_wnc"] is True and a_ml["last_lc"] is False and a_ml["vs_lc"] is True and a_ml["vs_wnc"] is False
+    assert b_ml["last_lc"] is True and b_ml["vs_wnc"] is True and a_sp["last_wnc"] is True and b_sp["last_lc"] is True
+    assert "last_wnc" not in c_ml and "vs_wnc" not in d_ml                              # a push / no earlier game: no stamp
+    assert not any(k in bowl for k in ("last_wnc", "last_lc", "vs_wnc", "vs_lc"))       # a bowl is not a regular-season game
+    assert n2["last_lc"] is True and n3["vs_lc"] is True and n2_sp["last_lc"] is True
+    assert h1["upset_victim"] is True and h1["vs_upset_victim"] is False               # H2 lost as -150: no upset
+    assert h2["vs_upset_victim"] is True and h2["upset_victim"] is False
+    assert b1["upset_victim"] is True and b2["vs_upset_victim"] is True
+    assert "upset_victim" not in early
+    # the tags - leads only
+    assert sl.daily_1204_tags(b_ml, sports) == [sl.CFB_VS_WNC_DOG_TAG]
+    assert sl.daily_1204_tags({**a_ml, "odds": 120}, sports) == [sl.CFB_WNC_DOG_TAG]    # the team itself, were it the dog
+    assert sl.daily_1204_tags(a_ml, sports) == []                                       # a favorite past the small band
+    assert sl.daily_1204_tags({**b_ml, "odds": -130}, sports) == [sl.CFB_LC_FAV_TAG]
+    assert sl.daily_1204_tags(a_sp, sports) == [sl.CFB_WNC_SPREAD_TAG] and sl.daily_1204_tags(b_sp, sports) == [sl.FB_LC_SPREAD_TAG]
+    assert sl.daily_1204_tags(n2, sports) == [sl.NFL_LC_DOG_TAG] and sl.daily_1204_tags(n2_sp, sports) == [sl.FB_LC_SPREAD_TAG]
+    assert sl.daily_1204_tags(n3, sports) == []
+    assert sl.daily_1204_tags(h1, sports) == [sl.NHL_VICTIM_TAG]
+    assert sl.daily_1204_tags(h2, sports) == [] and sl.daily_1204_tags({**h2, "odds": 110}, sports) == [sl.NHL_VS_VICTIM_DOG_TAG]
+    assert sl.daily_1204_tags(b2, sports) == [sl.NBA_VS_VICTIM_FAV_TAG] and sl.NBA_VS_VICTIM_FAV_TAG in sl.tags(b2, sports)
+    assert sl.daily_1204_tags(b1, sports) == [] and sl.daily_1204_tags({**b2, "odds": -180}, sports) == []
+    assert sl.daily_1204_tags({**h1, "start": "2026-12-04T03:00Z"}, sports) == []       # before the 12/5 games: nothing logs
+    assert sports.dog_spots({**h2, "odds": 110}) == sports.dog_spots({**plain, "odds": 110})   # a lead moves nothing
+    keep = sports.DAILY_1204_LEADS_FROM
+    try:
+        sports.DAILY_1204_LEADS_FROM = None
+        off = side("nhl:t", "away", 105)
+        sports.mark_last(games, [off])
+        assert "upset_victim" not in off
+    finally:
+        sports.DAILY_1204_LEADS_FROM = keep
+        ss._IDX.clear()
+    src = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "sports.py")).read()
+    for k in ("last_wnc", "last_lc", "vs_wnc", "vs_lc", "upset_victim", "vs_upset_victim"):   # nothing on the board reads the stamps
+        assert src.count(f'"{k}"') == 1, k
 
 
 if __name__ == "__main__":

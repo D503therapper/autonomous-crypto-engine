@@ -10,7 +10,9 @@ import sports_model as sm
 import sports_players as sp
 
 PT = ZoneInfo("America/Los_Angeles")
-VERSION = 90          # bump when the wording changes: posted plays get their breakdown rewritten (never the pick)
+VERSION = 91          # bump when the wording changes: posted plays get their breakdown rewritten (never the pick)
+#   (91 - 12/4 board check, the FDU +100 card: in college THEIR bad home / road record with a loss to a team rated
+#    above us in it is no line - "0-4 on the road for Lafayette" was Butler, Saint Joseph's, St Bonaventure, Syracuse)
 #   (90 - 12/3 board check, the UC Davis +170 card: in college THEIR last loss, their last 3 / last 10 and their season
 #    scoreboard are no line when the losses came to teams rated above us or their schedule ran clearly tougher - the
 #    rest of the 11/15 Oakland class; the defense-first reason keeps its line when the schedule guard takes the rest)

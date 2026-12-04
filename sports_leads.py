@@ -573,6 +573,7 @@ def tags(c, sports):
     t += daily_1201_tags(c, sports)                          # 12/1 daily studies: the NBA dog's second night (the built -1's record) + two hockey LEADS
     t += daily_1202_tags(c, sports)                          # 12/2 daily studies: a top-minutes man sat the last game (the built -1's two records) + four leads
     t += daily_1203_tags(c, sports)                          # 12/3 daily studies: the college hoops resume dog (the built -1's record) + one NBA lead
+    t += daily_1204_tags(c, sports)                          # 12/4 daily studies: the win that didn't cover / the loss that covered (football), the upset victim (the pros) - LEADS
     t += daily_1119_tags(c, sports)                          # 11/19 daily studies: the NHL dog off a wire-to-wire win vs
     #                                                          a team that never led, the hoops two-scorer dog (two LEADS)
     return t + sharp
@@ -1185,6 +1186,67 @@ NCAAB_2H_ROAD_FAV_TAG = "college hoops second-half road team laying points (fade
 
 NCAAB_GLASS_NIGHT_TAG = "college hoops neutral-floor spread side beat up on the glass last game (fade) (lead)"   # 11/27 daily S2:
 NCAAB_VS_GLASS_NIGHT_TAG = "college hoops neutral-floor spread side across a team beat up on the glass last game (lead)"   # LEADS, judge at 40 each
+
+
+DAILY_1204_FROM = "2026-12-05"   # 12/4 daily studies (results/studies/daily_1204/ S4 -> f4, S8 -> f8; sports_sched.last_result): logs from the 12/5 games
+#   LEADS only - sports.mark_last's stamps, never read by the board. Football, a regular-season game:
+CFB_WNC_DOG_TAG = "college football dog that won and did not cover its last game (lead)"   # the team at every price won 822 of
+#   1,350 where the close expected 783.1 (z +2.5) and covered 53.9%; as a dog +100..+350 136 of 351 against 121.7,
+#   +7.7% (both halves; the first fair number 100 of 238 against 82.6) - a price-matched set as good 158 of 2,000, so
+#   no weight. Judge at 40 graded: under -5% = dead; +10% or better = the five checks for a +1 on the dog score.
+CFB_VS_WNC_DOG_TAG = "college football dog facing a team that won and did not cover its last game (fade) (lead)"   # 130 of 441
+#   against 148.7 (z -1.9), -16.5% (placebo 21 of 2,000; 2018-21 flat, 2022-26 83 against 100.2). Judge at 40.
+CFB_WNC_SPREAD_TAG = "college football spread side off a win that did not cover (lead)"   # covered 53.9% on 1,318, +3.0% against
+#   -4.6% (2018-21 +3.3% / 2022-26 +2.9%, a random set as good 1 of 2,000; FBS against FBS 54.2%). Judge at 60: under 50% = dead.
+NFL_LC_DOG_TAG = "NFL dog that lost and covered its last game (fade) (lead)"   # the team at every price 129 of 351 against 146.8
+#   (z -2.1, both halves, 7 of 9 seasons down); the dog 52 of 176 against 59.5, -19.1%. Judge at 40.
+FB_LC_SPREAD_TAG = "football spread side off a loss that covered (fade) (lead)"   # the NFL covered 44.7% on 342 (-14.4%, placebo
+#   41 of 2,000), college 48.5% on 1,167 (-7.5%; getting 7+ that day 47.2%). Judge at 60: 52%+ covered = dead.
+CFB_LC_FAV_TAG = "college football small fav -150..-101 that lost and covered its last game (fade) (lead)"   # 44 of 107 against
+#   56.4 (z -2.4), -25.3% (both halves, placebo 21 of 2,000) - the Lock's own band. Judge at 30.
+NHL_VICTIM_TAG = "NHL side that lost its last game as a -200 or shorter favorite (the upset victim) (lead)"   # 416 of 694 against
+#   392.1 the next time out (z +1.9, 8 of 9 seasons up; the dog 67 of 144 against 60.5). Judge at 60.
+NHL_VS_VICTIM_DOG_TAG = "NHL dog facing a team that lost its last game as a -200 or shorter favorite (fade) (lead)"   # 168 of 470
+#   against 180.4, -10.1% (both halves, the open -21.9% on 170). Judge at 40.
+NBA_VS_VICTIM_FAV_TAG = "NBA small fav -150..-101 facing a team that lost its last game as a -250 or shorter favorite (fade) (lead)"
+#   57 of 131 against 69.5 (z -2.2), -21.5% (train -16.6% / held -27.4%, placebo 40 of 2,000) - the NBA favorite play's band. Judge at 30.
+
+
+def daily_1204_tags(c, sports):
+    """12/4 daily studies: nine LEADS off sports.mark_last's stamps (what a team did in its last game against the
+    number) - never read by the board."""
+    try:
+        if sports.pt_day(c) < DAILY_1204_FROM:
+            return []
+        t, lg, o = [], c.get("league"), c.get("odds") or 0
+        if c.get("market") == "spread":
+            if lg == "ncaaf" and c.get("last_wnc") is True:
+                t.append(CFB_WNC_SPREAD_TAG)
+            if lg in ("nfl", "ncaaf") and c.get("last_lc") is True:
+                t.append(FB_LC_SPREAD_TAG)
+            return t
+        if c.get("market", "ml") != "ml":
+            return []
+        dog, small = 100 <= o <= 350, -150 <= o <= -101
+        if lg == "ncaaf":
+            if dog and c.get("last_wnc") is True:
+                t.append(CFB_WNC_DOG_TAG)
+            if dog and c.get("vs_wnc") is True:
+                t.append(CFB_VS_WNC_DOG_TAG)
+            if small and c.get("last_lc") is True:
+                t.append(CFB_LC_FAV_TAG)
+        if lg == "nfl" and dog and c.get("last_lc") is True:
+            t.append(NFL_LC_DOG_TAG)
+        if lg == "nhl":
+            if c.get("upset_victim") is True and -400 <= o <= 350:
+                t.append(NHL_VICTIM_TAG)
+            if dog and c.get("vs_upset_victim") is True:
+                t.append(NHL_VS_VICTIM_DOG_TAG)
+        if lg == "nba" and small and c.get("vs_upset_victim") is True:
+            t.append(NBA_VS_VICTIM_FAV_TAG)
+        return t
+    except Exception:                                        # noqa: BLE001 - a lead never breaks the board
+        return []
 
 
 DAILY_1203_FROM = "2026-12-04"   # 12/3 daily studies (results/studies/daily_1203/ S1 / S7; sports_resume.py): logs from the 12/4 games

@@ -1425,6 +1425,7 @@ def candidates(games, model, now=None, day=None, injuries=None):
     mark_low_night(games, out)                        # 📉 11/30 daily S4 / S5 / S8: the favorite's season-low night (the +2 taken back) + two leads
     mark_sched(games, out)                            # 🗓️ 12/1 daily S1 / S2 / S7: the NBA dog's second night (-1) + two hockey leads
     mark_resume(games, out)                           # 🏆 12/3 daily S1 / S7: the college hoops resume dog (-1, Jan-Mar, away) + an NBA lead
+    mark_last(games, out)                             # 🏈 12/4 daily S4 / S8: the win that didn't cover, the loss that covered, the upset victim (tracker leads)
     mark_ncaab_ranked_road(games, out, elo.get("ncaab"))   # 🏀 11/3 FABLE: the top-25 team on the road in Nov-Dec (fade)
     mark_ncaab_ats_gap(games, out)                    # 🏀 11/3 FABLE: the hot-ATS side (fade) / the cold one
     mark_ncaab_reb(games, out)                        # 🏀 11/3 FABLE: the glass - season rebound margin, both teams
@@ -5593,6 +5594,12 @@ NCAAB_TO_FAV_W = -0.02            # (4) IDENTITY (sports_ncaab_box.identity): th
 NCAAB_TO_FAV_BAND = (-150, -101)  # game or worse, the bottom third) as a -101..-150 favorite -9.7% on 1,314 (0 of 2 /
 #                                   0 of 3, the open -7.2%; the bottom sixth -13.2%; home / away / both halves of the
 #                                   season / both price halves all down) vs -4.2%. -2 on the favorite's weighed read.
+NCAAB_TO_FAV_OFF_FROM = "2026-12-05"   # ⚖️ 12/4 - THE TRACKER'S JUDGE (the weight's own rule, written 11/3: "judge at 50:
+#   the faded favorites at or above -4.2% = the weight comes off"). Its tag "college hoops small fav, turnover-prone
+#   (fade)" at its judge size: the first 50 graded 29-21, +6.2% (the prices expected 27.3 wins); all 60 to 12/3 33-27,
+#   +1.0% - the faded favorites are NOT losing to their price live. For a game on / after this Pacific day the -2
+#   comes off the favorite's weighed read (no reason line either); the stamp and the tag keep logging so the record
+#   runs on. Back on = the five checks on new games. None = the weight as it was built.
 NCAAB_ROSTER_W = 0.02             # (3) NEW PLAYERS (sports_ncaab_roster.roster_mix): Feb-Mar spread rank -0.02 on the
 NCAAB_ROSTER_MONTHS = ("02", "03")   # TRANSFER-heavy side (28%+ of the minutes by D1 transfers: ATS -7% vs -4.4%, the
 #                                   60%+-new roster -8.8% on 3,519, 0 of 4 seasons up - new rosters fade late), +0.02 on
@@ -5914,6 +5921,9 @@ def weigh_ncaab_to_fav(cands):
         if not (NCAAB_TO_FAV_BAND[0] <= c.get("odds", 0) <= NCAAB_TO_FAV_BAND[1]) or c["to_margin"] > nb.TOM_PRONE:
             continue
         if c.get("edge_own") is None or not c.get("dec"):
+            continue
+        if NCAAB_TO_FAV_OFF_FROM and (pt_day(c) or "") >= NCAAB_TO_FAV_OFF_FROM:
+            c["ncaab_to_fav"] = True                         # ⚖️ 12/4 judge: the weight is off - the tracker's tag keeps logging
             continue
         own = (c["edge_own"] + 1) / c["dec"]
         base = c["w_p"] if c.get("w_p") is not None else own
@@ -6553,6 +6563,61 @@ def mark_resume(games, cands):
                 if seen[k] is not None:
                     c["vs_home_l3"] = bool(seen[k])
         except Exception:                                    # noqa: BLE001 - a weight never breaks the board
+            continue
+
+
+DAILY_1204_LEADS_FROM = "2026-12-05"  # 🏈 12/4 DAILY STUDIES - S4 -> f4, S8 -> f8 (sports_sched.last_result; results/studies/
+#   daily_1204/): WHAT THE TEAM DID IN ITS LAST GAME AGAINST THE NUMBER - stamps the TRACKER alone reads, never the
+#   board (no weight cleared the five checks on its own band): on a football side (moneyline or spread, a regular-
+#   season game) last_wnc (it WON its last game and did NOT cover: college 822 of 1,350 against 783.1 at every price,
+#   53.9% covered the next time, a random set as good 1 of 2,000) / vs_wnc (the side across one) / last_lc (it LOST and
+#   COVERED: the NFL 129 of 351 against 146.8, 44.7% covered the next time) / vs_lc; on an NBA / hockey moneyline side
+#   upset_victim (it lost its last game outright as a sports_sched.UPSET_CUT or shorter favorite: hockey 416 of 694
+#   against 392.1 the next time out) / vs_upset_victim (the NBA small favorite facing one 57 of 131 against 69.5).
+#   Unread (no earlier game, that game has no closing number) = no stamp. None = off.
+
+
+def mark_last(games, cands):
+    """🏈 12/4: last_wnc / last_lc / vs_wnc / vs_lc on a football side and upset_victim / vs_upset_victim on an NBA /
+    hockey moneyline side - what each team did in its last regular-season game against the number
+    (sports_sched.last_result). The tracker only; unread = nothing."""
+    if not DAILY_1204_LEADS_FROM:
+        return
+    try:
+        import sports_sched as ss
+    except Exception:                                        # noqa: BLE001
+        return
+    seen = {}
+    for c in cands:
+        lg, side = c.get("league"), c.get("side")
+        if lg not in ("nfl", "ncaaf", "nba", "nhl") or side not in ("home", "away"):
+            continue
+        if c.get("market", "ml") not in (("ml", "spread") if lg in ("nfl", "ncaaf") else ("ml",)):
+            continue
+        g = (games or {}).get(c.get("game_id")) or {}
+        start = str(g.get("start") or c.get("start") or "")
+        if len(start) < 16 or not g.get("home") or not g.get("away") or str(g.get("stype") or "2") != "2":
+            continue
+        if (pt_day(c) or "") < DAILY_1204_LEADS_FROM:
+            continue
+        other = "away" if side == "home" else "home"
+        gid = g.get("id") or c.get("game_id")
+        try:
+            for who in (side, other):
+                if (gid, who) not in seen:
+                    seen[(gid, who)] = ss.last_result(games, lg, g[who], start)
+            me, th = seen[(gid, side)], seen[(gid, other)]
+            if lg in ("nfl", "ncaaf"):
+                for x, wnc, lc in ((me, "last_wnc", "last_lc"), (th, "vs_wnc", "vs_lc")):
+                    if x is not None and x["cov"] is not None:
+                        c[wnc] = bool(x["won"] and not x["cov"])
+                        c[lc] = bool(not x["won"] and x["cov"])
+            else:
+                cut = ss.UPSET_CUT[lg]
+                for x, key in ((me, "upset_victim"), (th, "vs_upset_victim")):
+                    if x is not None and x["ml"] is not None:
+                        c[key] = bool(not x["won"] and x["ml"] <= cut)
+        except Exception:                                    # noqa: BLE001 - a lead never breaks the board
             continue
 
 
