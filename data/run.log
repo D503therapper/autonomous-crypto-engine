@@ -35667,3 +35667,32 @@ DEX: $950.63 (-49.37) · Scammed: 1 (-$25.00)
 [2026-12-04 04:03 UTC] crypto/breakout  equity $477.30 (-4.5%) 0 open  market DOWN
 [2026-12-04 04:03 UTC] crypto/hold_btc  equity $328.41 (-34.3%) 1 open  market DOWN
    social heat top: BTC 37 (37/0/0), SOL 30 (29/0/1), STRK 24 (24/0/0), ETH 21 (21/0/0), ALGO 19 (19/0/0)
+   scanner: 962 tickers, sample: {'i': 'BTC_USD', 'h': '59388.97', 'l': '50749.01', 'a': '51974.93', 'v': '20852.7629', 'vv': '1113737634.62', 'c': '-0.1242', 'b': '51973.03', 'k': '51973.04', 'oi': '0', 't': 1796357034820}
+   dex scanner: 2,119 pools (solana 1,451 / base 358 / ethereum 310), refresh cycle n/a (hot n/a), 0 calls (0 feed, 429s 0, failed 0), 0 refreshed (0 no pair), +0 added / -0 dropped (dead 0, stale 0, cap 0), movers 0 + warming 0 -> queued 0, screened 0 (passed 0), bought 0
+   dex screen: REJECT ANSEM@solana liq $317,701,546 - top-10 holders 100%
+   dex screen: REJECT ANSEM@solana liq $262,454,314 - top-10 holders 100%
+   dex screen: REJECT SOL@base liq $229,101 - pool age unknown
+   dex screen: REJECT JIMMY@solana liq $62,916,486 - holders unknown; lp holders unknown; rugcheck danger: Large Amount of LP Unlocked; rugcheck lp locked 0% < 95%; rugcheck score 61
+   social: reddit/CryptoMoonShots HTTP 403  (retry in 30 min)
+   social: reddit/SatoshiStreetBets HTTP 403  (retry in 30 min)
+   social: reddit/CryptoCurrency HTTP 403  (retry in 30 min)
+   social: reddit/memecoins HTTP 403  (retry in 30 min)
+   dex screen: REJECT FLOAT@solana liq $208,015 - lp locked 0% < 95%
+   dex screen: REJECT SPCXX@solana liq $155,300 - freeze authority; mint authority; balance_mutable_authority; transfer hook; top-10 holders 77%; lp holders unknown
+   listings: coinbase failed (1x, retry in 30s): TimeoutError: The read operation timed out
+   dex screen: REJECT BATON@solana liq $296,395 - lp holders unknown; rugcheck lp locked 65% < 95%
+   social: reddit/CryptoMoonShots HTTP 403  (retry in 60 min)
+   social: reddit/SatoshiStreetBets HTTP 403  (retry in 60 min)
+   social: reddit/CryptoCurrency HTTP 403  (retry in 60 min)
+   social: reddit/memecoins HTTP 403  (retry in 60 min)
+   dex scanner: 2,321 pools (solana 1,558 / base 421 / ethereum 342), refresh cycle 87s (hot 83s), 3094 calls (128 feed, 429s 1, failed 1), 88,955 refreshed (12480 no pair), +301 added / -99 dropped (dead 86, stale 13, cap 0), movers 0 + warming 0 -> queued 0, screened 0 (passed 0), bought 0
+[2026-12-04 05:05 UTC] crypto/early_mover equity $0.00 (-100.0%) 0 open  market DOWN
+[2026-12-04 05:05 UTC] crypto/mover     equity $86.12 (-82.8%) 1 open  market DOWN
+[2026-12-04 05:05 UTC] crypto/announce  equity $480.79 (-3.8%) 0 open  market DOWN
+[2026-12-04 05:05 UTC] crypto/chaser    equity $500.00 (+0.0%) 0 open  market DOWN
+[2026-12-04 05:05 UTC] crypto/social_heat equity $282.94 (-43.4%) 2 open  market DOWN
+[2026-12-04 05:05 UTC] crypto/breakout10 equity $385.19 (-23.0%) 0 open  market DOWN
+[2026-12-04 05:05 UTC] crypto/momentum  equity $418.69 (-16.3%) 0 open  market DOWN
+[2026-12-04 05:05 UTC] crypto/breakout  equity $477.30 (-4.5%) 0 open  market DOWN
+[2026-12-04 05:05 UTC] crypto/hold_btc  equity $326.53 (-34.7%) 1 open  market DOWN
+   social heat top: BTC 40 (40/0/0), ETH 32 (32/0/0), PENGU 27 (27/0/0), ALGO 24 (24/0/0), SOL 21 (21/0/0)
