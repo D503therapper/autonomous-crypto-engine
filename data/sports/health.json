@@ -1,15 +1,9 @@
 {
- "at": "2026-12-04T10:45Z",
- "fixes": [
-  "live watch 47314020770 froze (5 min) - cancelled",
-  "live board 5 min stale with games on - sports-live.yml already running",
-  "simulator overdue (9h) - started sports_sims.yml"
- ],
- "problems": [
-  "studies last ran 10h ago - restarted",
-  "simulator last ran 9h ago - restarted"
- ],
+ "at": "2026-12-04T11:19Z",
+ "fixes": [],
+ "problems": [],
  "ok": [
+  "live watcher fresh (215s)",
   "every finished pick graded",
   "scores route up (200)",
   "question box answers",
@@ -22,11 +16,18 @@
   "all 1 backup sources answering",
   "every live bet today saved",
   "every upcoming game has its real teams",
-  "engine ran 45 min ago",
+  "studies ran 1h ago",
+  "simulator ran 1h ago",
+  "engine ran 14 min ago",
   "pacer running",
   "tennis slate on time"
  ],
  "history": [
+  {
+   "at": "2026-12-04T11:19Z",
+   "fixes": [],
+   "problems": []
+  },
   {
    "at": "2026-12-04T10:45Z",
    "fixes": [
@@ -566,11 +567,6 @@
   },
   {
    "at": "2026-12-03T02:05Z",
-   "fixes": [],
-   "problems": []
-  },
-  {
-   "at": "2026-12-03T00:33Z",
    "fixes": [],
    "problems": []
   }
