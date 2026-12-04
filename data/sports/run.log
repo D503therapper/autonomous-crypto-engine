@@ -1,27 +1,3 @@
-rate|total: following hit 50.9% vs 50.0% the price said over 4014 (edge +1.2% older, +0.6% newer, z 1.17) -> watch only
-rate|fav_ml: following hit 73.8% vs 72.9% the price said over 119585 (edge +0.9% older, +1.1% newer, z 7.89) -> watch only
-rate|fav_cover: following hit 48.9% vs 50.0% the price said over 1922 (edge +0.1% older, -2.3% newer, z -1.0) -> watch only
-rate|home: following hit 66.5% vs 65.5% the price said over 44909 (edge +1.1% older, +1.0% newer, z 5.42) -> watch only
-nfl|streak: following hit 59.1% vs 59.9% the price said over 1625 (edge -2.7% older, +1.2% newer, z -0.66) -> watch only
-nfl|rate: following hit 65.5% vs 65.2% the price said over 4286 (edge +0.2% older, +0.4% newer, z 0.46) -> watch only
-ncaaf|streak: following hit 70.0% vs 69.5% the price said over 7716 (edge -0.3% older, +1.3% newer, z 1.12) -> watch only
-ncaaf|rate: following hit 72.2% vs 71.5% the price said over 24187 (edge +0.7% older, +0.7% newer, z 2.67) -> watch only
-nba|streak: following hit 61.3% vs 61.3% the price said over 10095 (edge -0.2% older, +0.1% newer, z -0.02) -> watch only
-nba|rate: following hit 68.3% vs 68.6% the price said over 24570 (edge -0.3% older, -0.2% newer, z -0.99) -> watch only
-ncaab|streak: following hit 68.1% vs 67.2% the price said over 37391 (edge +1.1% older, +0.9% newer, z 4.26) -> watch only
-ncaab|rate: following hit 72.7% vs 71.4% the price said over 106422 (edge +1.3% older, +1.3% newer, z 10.47) -> watch only
-mlb|streak: following hit 53.7% vs 53.6% the price said over 10773 (edge +0.6% older, -0.4% newer, z 0.16) -> watch only
-mlb|rate: following hit 60.7% vs 59.5% the price said over 5362 (edge +0.0% older, +2.3% newer, z 1.73) -> watch only
-nhl|streak: following hit 56.7% vs 55.4% the price said over 5258 (edge +1.4% older, +1.2% newer, z 1.98) -> watch only
-nhl|rate: following hit 61.7% vs 60.8% the price said over 5603 (edge +0.3% older, +1.5% newer, z 1.41) -> watch only
-proven: ncaab|rate|fav_cover, ncaaf|rate|total
-ACTIVE nhl saturday: favorites win 84-32 (prices said 68) (11 straight) -> coin flip · next: Red Wings @ Bruins, Panthers @ Canadiens, Blue Jackets @ Predators
-ACTIVE ncaab big favorite: favorites win 714-99 (prices said 710.4) (16 straight) -> coin flip · next: Jackson St @ Memphis, UMass Lowell @ Georgetown, Minnesota @ Michigan St
-ACTIVE ncaab big favorite: home team wins 672-141 (prices said 676.3) (16 straight) -> coin flip · next: Jackson St @ Memphis, UMass Lowell @ Georgetown, Minnesota @ Michigan St
-ACTIVE nba thursday: favorites win 14-1 (prices said 10) (10 straight) -> coin flip · next: Wizards @ Heat, Cavaliers @ Bulls, Jazz @ Trail Blazers
-ACTIVE mlb monday: over 146-116 (6 straight) -> coin flip
-ACTIVE ncaab sunday: favorites win 108-39 (prices said 104.9) (8 straight) -> coin flip
-ACTIVE nhl friday: underdogs win 21-15 (prices said 15.1) (5 straight) -> coin flip · next: Sharks @ Islanders, Blackhawks @ Blues, Sabres @ Canucks
 ACTIVE nba friday: under 34-23 (5 straight) -> coin flip · next: 76ers @ Hawks, Spurs @ Mavericks
 totals study: {'nfl': (0.5316, False), 'ncaaf': (0.4984, False), 'nba': (0.5168, False), 'ncaab': (0.5196, False), 'mlb': (0.4862, False), 'nhl': (0.4838, False)}
 public splits: 19 upcoming games
@@ -2998,3 +2974,27 @@ tennis first-set lines: 0 first-set winner markets seen (0 matches with any set 
 tennis odds: no new prices this run - the last prices stay (odds api: not due (pulled since the 23:00 PT slot); bovada empty)
 1H line log: 20 rows (3 with a 1st-half line) from 136 AN games
 source check (2.9s): plain requests answered by 204 of 207 sources - quiet: espn_depth_ncaaf, rotowire_ncaab, rotowire_ncaaf
+sync: 134344 games stored, 52 calls, 0 failed, 6s
+odds history: 0 games got odds, 55 calls, 0 failed, 5s
+player stats: 0 box scores added, 0 to fetch, 0 failed, 1s
+weather: 24 games got weather, 0 new stadiums located, 3s
+4th-down rates: 32 NFL teams
+news: 0 new drama tags
+goalies: 4 games on the page, 4 matched, 1 confirmed
+qb depth charts: {'nfl': 25, 'ncaaf': 0} read, 0s
+nfl starters (snap counts): 32 teams read
+nba rosters: 30 teams as of 2026-12-04, 0 failed, 0 moves
+beat the close: unit plays 59 of 168 better than the close, avg +0.3 pts
+public splits: 48 upcoming games
+   ncaaf web injuries: only 5 rows - not used
+   ncaaf injury page: 221 stale rows dropped (a note dated before a game the player played since)
+   ncaaf injury page: 138 schools (588 players), 138 matched, 0 unmatched
+tennis sync: 74174 matches stored, 18 calls, 0 failed
+tennis study ATP: 26336 rated matches, acc 0.6455 (surface ratings alone 0.644), loss 0.6283 vs 0.6294, own weights [-0.004, 0.826, 0.073, 0.159, 0.421, 0.05, 0.05]
+tennis study ATP life factors vs current loss 0.6283: experience 0.6277 (+0.64 mnats, z 0.74), age 0.6269 (+1.38 mnats, z 0.97), young_vs_aging 0.6281 (+0.24 mnats, z 0.58), last_match 0.6256 (+2.73 mnats, z 1.93), streaks 0.6287 (-0.42 mnats, z -0.41), first_set 0.6276 (+0.74 mnats, z 1.12), injury 0.6293 (-0.94 mnats, z -1.45), travel 0.6283 (+0.02 mnats, z 0.43) -> none kept (weights 0) · 2000/2000 graded matches have both ages
+tennis study WTA: 30964 rated matches, acc 0.644 (surface ratings alone 0.645), loss 0.6224 vs 0.6226, own weights [0.005, 0.904, 0.001, -0.073, 0.296, 0.024, -0.197]
+tennis study WTA life factors vs current loss 0.6224: experience 0.62 (+2.36 mnats, z 1.37), age 0.6215 (+0.84 mnats, z 1.07), young_vs_aging 0.622 (+0.36 mnats, z 2.33), last_match 0.6224 (-0.07 mnats, z -0.07), streaks 0.6222 (+0.13 mnats, z 0.27), first_set 0.6222 (+0.16 mnats, z 0.34), injury 0.6218 (+0.58 mnats, z 0.99), travel 0.6225 (-0.11 mnats, z -0.63) -> KEPT young_vs_aging · 2000/2000 graded matches have both ages
+tennis first-set lines: 0 first-set winner markets seen (0 matches with any set market)
+tennis odds: no new prices this run - the last prices stay (odds api: not due (pulled since the 23:00 PT slot); bovada empty)
+1H line log: 20 rows (9 with a 1st-half line) from 136 AN games
+source check (4.9s): plain requests answered by 203 of 207 sources - quiet: bovada, espn_depth_ncaaf, rotowire_ncaab, rotowire_ncaaf
