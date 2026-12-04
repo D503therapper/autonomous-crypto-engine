@@ -1,16 +1,16 @@
 {
  "all": {
-  "n": 166,
-  "beat": 58,
+  "n": 168,
+  "beat": 59,
   "same": 66,
-  "worse": 42,
+  "worse": 43,
   "avg_pts": 0.33
  },
  "unit_plays": {
-  "n": 166,
-  "beat": 58,
+  "n": 168,
+  "beat": 59,
   "same": 66,
-  "worse": 42,
+  "worse": 43,
   "avg_pts": 0.33
  },
  "by_kind": {
@@ -29,10 +29,10 @@
    "avg_pts": 1.16
   },
   "play": {
-   "n": 110,
-   "beat": 40,
+   "n": 112,
+   "beat": 41,
    "same": 41,
-   "worse": 29,
+   "worse": 30,
    "avg_pts": 0.36
   },
   "solo": {
@@ -59,11 +59,11 @@
    "avg_pts": 0.96
   },
   "ncaab": {
-   "n": 26,
+   "n": 27,
    "beat": 12,
    "same": 5,
-   "worse": 9,
-   "avg_pts": 0.42
+   "worse": 10,
+   "avg_pts": 0.35
   },
   "ncaaf": {
    "n": 44,
@@ -80,11 +80,11 @@
    "avg_pts": 0.6
   },
   "nhl": {
-   "n": 57,
-   "beat": 17,
+   "n": 58,
+   "beat": 18,
    "same": 26,
    "worse": 14,
-   "avg_pts": 0.18
+   "avg_pts": 0.21
   }
  },
  "lock_by_size": {
@@ -2552,6 +2552,34 @@
    "close": 120,
    "pts": -1.3,
    "units": 2.0,
+   "result": "won"
+  },
+  {
+   "date": "2026-12-03",
+   "kind": "play",
+   "lean": false,
+   "league": "nhl",
+   "team": "Red Wings",
+   "market": "ml",
+   "line": null,
+   "odds": 124,
+   "close": 114,
+   "pts": 2.1,
+   "units": 0.5,
+   "result": "lost"
+  },
+  {
+   "date": "2026-12-03",
+   "kind": "play",
+   "lean": false,
+   "league": "ncaab",
+   "team": "UC Davis",
+   "market": "ml",
+   "line": null,
+   "odds": 170,
+   "close": 180,
+   "pts": -1.3,
+   "units": 1.0,
    "result": "won"
   }
  ]
