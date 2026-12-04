@@ -1,7 +1,7 @@
 {
- "at": "2026-12-04T05:32Z",
+ "at": "2026-12-04T07:05Z",
  "fixes": [
-  "live board 10 min stale with games on - sports-live.yml already running"
+  "live board 8 min stale with games on - sports-live.yml already running"
  ],
  "problems": [],
  "ok": [
@@ -15,17 +15,24 @@
   "no failed workflows",
   "alerts: engine key works",
   "tennis live prices: 0 live lines, 0 fresh",
-  "all 5 backup sources answering",
+  "all 1 backup sources answering",
   "every live bet today saved",
   "every upcoming game has its real teams",
-  "studies ran 5h ago",
-  "simulator ran 4h ago",
-  "engine ran 49 min ago",
+  "studies ran 6h ago",
+  "simulator ran 6h ago",
+  "engine ran 20 min ago",
   "pacer running",
   "tennis slate on time",
   "main board up"
  ],
  "history": [
+  {
+   "at": "2026-12-04T07:05Z",
+   "fixes": [
+    "live board 8 min stale with games on - sports-live.yml already running"
+   ],
+   "problems": []
+  },
   {
    "at": "2026-12-04T05:32Z",
    "fixes": [
@@ -556,15 +563,6 @@
   },
   {
    "at": "2026-12-02T20:34Z",
-   "fixes": [],
-   "problems": [
-    "live tennis scores: tennis Pigato vs Pridankina: no points for 2597s",
-    "live tennis points: none of 2 live matches has points + server on the 1-second route",
-    "card audit: SHORT CARD - New Hampshire (2026-12-02): a short card: 3 fact lines on a unit play, the floor is 6 - the engine holds no more facts for this side (a new season, a team we don't fully see, or a side with little going for it but the price)"
-   ]
-  },
-  {
-   "at": "2026-12-02T20:33Z",
    "fixes": [],
    "problems": [
     "live tennis scores: tennis Pigato vs Pridankina: no points for 2597s",
