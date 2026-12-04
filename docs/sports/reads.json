@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-04T16:02Z",
+ "updated": "2026-12-04T16:11Z",
  "games": [
   {
    "id": "ncaab:401911314",
@@ -96,7 +96,7 @@
    "emoji": "\ud83c\udfc8",
    "h1": {
     "team": "Liberty",
-    "p": 0.706,
+    "p": 0.705,
     "tie": 0.029,
     "name": "1st half"
    },
@@ -217,8 +217,8 @@
    "emoji": "\ud83c\udfc0",
    "h1": {
     "team": "Seton Hall",
-    "p": 0.708,
-    "tie": 0.036,
+    "p": 0.702,
+    "tie": 0.037,
     "name": "1st half"
    },
    "sport": "College Basketball",
@@ -235,7 +235,7 @@
     "line": 7.5,
     "odds": -115,
     "p": 0.501,
-    "win_p": 0.217,
+    "win_p": 0.223,
     "reasons": [
      "sharp money moving this way"
     ]
@@ -993,7 +993,7 @@
     "line": 11.5,
     "odds": -112,
     "p": 0.506,
-    "win_p": 0.243,
+    "win_p": 0.242,
     "reasons": []
    }
   },
@@ -1094,8 +1094,8 @@
    "league": "nhl",
    "emoji": "\ud83c\udfd2",
    "h1": {
-    "team": "Panthers",
-    "p": 0.371,
+    "team": "Canadiens",
+    "p": 0.353,
     "tie": 0.299,
     "name": "1st period"
    },
@@ -1107,13 +1107,13 @@
    "why": "no_value",
    "board": null,
    "lean": {
-    "team": "Canadiens",
-    "opp": "Panthers",
+    "team": "Panthers",
+    "opp": "Canadiens",
     "market": "spread",
     "line": 1.5,
-    "odds": -263,
-    "p": 0.673,
-    "win_p": 0.457,
+    "odds": -245,
+    "p": 0.711,
+    "win_p": 0.494,
     "reasons": []
    }
   },
@@ -1123,8 +1123,8 @@
    "emoji": "\ud83c\udfd2",
    "h1": {
     "team": "Bruins",
-    "p": 0.389,
-    "tie": 0.298,
+    "p": 0.401,
+    "tie": 0.297,
     "name": "1st period"
    },
    "sport": "NHL",
@@ -1139,9 +1139,9 @@
     "opp": "Bruins",
     "market": "spread",
     "line": 1.5,
-    "odds": -222,
-    "p": 0.645,
-    "win_p": 0.429,
+    "odds": -180,
+    "p": 0.621,
+    "win_p": 0.405,
     "reasons": []
    }
   },
@@ -1207,8 +1207,8 @@
    "emoji": "\ud83c\udfd2",
    "h1": {
     "team": "Predators",
-    "p": 0.401,
-    "tie": 0.297,
+    "p": 0.375,
+    "tie": 0.299,
     "name": "1st period"
    },
    "sport": "NHL",
@@ -1216,17 +1216,19 @@
    "start": "2026-12-05T19:00Z",
    "away": "Blue Jackets",
    "home": "Predators",
-   "why": "no_value",
+   "why": "tight",
    "board": null,
    "lean": {
     "team": "Blue Jackets",
     "opp": "Predators",
     "market": "spread",
     "line": 1.5,
-    "odds": -200,
-    "p": 0.621,
-    "win_p": 0.405,
-    "reasons": []
+    "odds": -218,
+    "p": 0.671,
+    "win_p": 0.454,
+    "reasons": [
+     "sharp money moving this way"
+    ]
    }
   },
   {
@@ -1523,6 +1525,36 @@
    }
   },
   {
+   "id": "nhl:401892864",
+   "league": "nhl",
+   "emoji": "\ud83c\udfd2",
+   "h1": {
+    "team": "Lightning",
+    "p": 0.351,
+    "tie": 0.299,
+    "name": "1st period"
+   },
+   "sport": "NHL",
+   "season": "regular season",
+   "start": "2026-12-06T00:00Z",
+   "away": "Lightning",
+   "home": "Senators",
+   "why": "tight",
+   "board": null,
+   "lean": {
+    "team": "Lightning",
+    "opp": "Senators",
+    "market": "spread",
+    "line": 1.5,
+    "odds": -250,
+    "p": 0.718,
+    "win_p": 0.501,
+    "reasons": [
+     "the stronger team"
+    ]
+   }
+  },
+  {
    "id": "nhl:401892866",
    "league": "nhl",
    "emoji": "\ud83c\udfd2",
@@ -1589,8 +1621,8 @@
    "emoji": "\ud83c\udfd2",
    "h1": {
     "team": "Wild",
-    "p": 0.444,
-    "tie": 0.291,
+    "p": 0.437,
+    "tie": 0.292,
     "name": "1st period"
    },
    "sport": "NHL",
@@ -1605,9 +1637,9 @@
     "opp": "Flyers",
     "market": "ml",
     "line": null,
-    "odds": -250,
-    "p": 0.687,
-    "win_p": 0.687,
+    "odds": -230,
+    "p": 0.674,
+    "win_p": 0.674,
     "reasons": [
      "the stronger team"
     ]
