@@ -1,18 +1,18 @@
 {
- "at": "2026-12-04T18:57Z",
+ "at": "2026-12-04T19:06Z",
  "fixes": [],
  "problems": [
-  "live tennis scores: tennis Burel vs Kartal: no points for 583s",
+  "live tennis scores: tennis Burel vs Kartal: no points for 899s",
   "live tennis points: none of 1 live matches has points + server on the 1-second route"
  ],
  "ok": [
-  "live watcher fresh (15s)",
+  "live watcher fresh (291s)",
   "every finished pick graded",
   "scores route up (200)",
   "question box answers",
-  "card audit: 2 live cards, 10 lines - nothing false, outdated or senseless",
-  "double check: 1 injury / starter / price claims on 1 live cards - 0 confirmed by a second source, 1 single-sourced, 0 waiting on a game-day word \u00b7 single: FDU card (2026-12-04): the price 100 - no second source lists this game",
-  "card quality: 100/100 on 2 live cards (bad lines the write-up put on them: 0, thin cards: 0, fact lines a card: 3.5, unit cards under the floor: 0)",
+  "card audit: 3 live cards, 19 lines - nothing false, outdated or senseless",
+  "double check: 3 injury / starter / price claims on 2 live cards - 1 confirmed by a second source, 2 single-sourced, 0 waiting on a game-day word \u00b7 single: FDU card (2026-12-04): the price 100 - no second source lists this game; Sharks card (2026-12-04): Ryan Pulock out - only ESPN says so",
+  "card quality: 100/100 on 3 live cards (bad lines the write-up put on them: 0, thin cards: 0, fact lines a card: 4.3, unit cards under the floor: 0)",
   "slate check: all 32 of today's games named, priced and looked at",
   "no failed workflows",
   "alerts: engine key works",
@@ -22,12 +22,20 @@
   "every upcoming game has its real teams",
   "studies ran 8h ago",
   "simulator ran 8h ago",
-  "engine ran 57 min ago",
+  "engine ran 9 min ago",
   "pacer running",
   "tennis slate on time",
   "main board up"
  ],
  "history": [
+  {
+   "at": "2026-12-04T19:06Z",
+   "fixes": [],
+   "problems": [
+    "live tennis scores: tennis Burel vs Kartal: no points for 899s",
+    "live tennis points: none of 1 live matches has points + server on the 1-second route"
+   ]
+  },
   {
    "at": "2026-12-04T18:57Z",
    "fixes": [],
@@ -587,14 +595,6 @@
    "fixes": [],
    "problems": [
     "live tennis scores: tennis Falkowska vs Podrez: no points for 2609s",
-    "live tennis points: none of 1 live matches has points + server on the 1-second route"
-   ]
-  },
-  {
-   "at": "2026-12-03T11:18Z",
-   "fixes": [],
-   "problems": [
-    "live tennis scores: tennis Falkowska vs Podrez: no points for 2379s",
     "live tennis points: none of 1 live matches has points + server on the 1-second route"
    ]
   }
