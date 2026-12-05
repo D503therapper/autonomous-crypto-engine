@@ -1,33 +1,248 @@
 {
- "at": "2026-12-04T18:57Z",
+ "at": "2026-12-05T09:05Z",
  "fixes": [],
- "problems": [
-  "live tennis scores: tennis Burel vs Kartal: no points for 583s",
-  "live tennis points: none of 1 live matches has points + server on the 1-second route"
- ],
+ "problems": [],
  "ok": [
-  "live watcher fresh (15s)",
+  "live watcher fresh (58s)",
   "every finished pick graded",
   "scores route up (200)",
   "question box answers",
-  "card audit: 2 live cards, 10 lines - nothing false, outdated or senseless",
-  "double check: 1 injury / starter / price claims on 1 live cards - 0 confirmed by a second source, 1 single-sourced, 0 waiting on a game-day word \u00b7 single: FDU card (2026-12-04): the price 100 - no second source lists this game",
-  "card quality: 100/100 on 2 live cards (bad lines the write-up put on them: 0, thin cards: 0, fact lines a card: 3.5, unit cards under the floor: 0)",
-  "slate check: all 32 of today's games named, priced and looked at",
+  "card audit: 7 live cards, 29 lines - nothing false, outdated or senseless",
+  "double check: 0 injury / starter / price claims on 0 live cards - 0 confirmed by a second source, 0 single-sourced, 0 waiting on a game-day word",
+  "card quality: 100/100 on 7 live cards (bad lines the write-up put on them: 0, thin cards: 0, fact lines a card: 0.0, unit cards under the floor: 0)",
   "no failed workflows",
   "alerts: engine key works",
   "tennis live prices: 0 live lines, 0 fresh",
   "all 1 backup sources answering",
   "every live bet today saved",
   "every upcoming game has its real teams",
-  "studies ran 8h ago",
-  "simulator ran 8h ago",
-  "engine ran 57 min ago",
+  "studies ran 2h ago",
+  "simulator ran 1h ago",
+  "engine ran 15 min ago",
   "pacer running",
-  "tennis slate on time",
-  "main board up"
+  "tennis slate on time"
  ],
  "history": [
+  {
+   "at": "2026-12-05T09:05Z",
+   "fixes": [],
+   "problems": []
+  },
+  {
+   "at": "2026-12-05T07:33Z",
+   "fixes": [],
+   "problems": []
+  },
+  {
+   "at": "2026-12-05T07:21Z",
+   "fixes": [],
+   "problems": []
+  },
+  {
+   "at": "2026-12-05T07:20Z",
+   "fixes": [],
+   "problems": []
+  },
+  {
+   "at": "2026-12-05T06:45Z",
+   "fixes": [],
+   "problems": []
+  },
+  {
+   "at": "2026-12-05T05:12Z",
+   "fixes": [
+    "live board 5 min stale with games on - sports-live.yml already running"
+   ],
+   "problems": []
+  },
+  {
+   "at": "2026-12-05T05:09Z",
+   "fixes": [],
+   "problems": []
+  },
+  {
+   "at": "2026-12-05T04:20Z",
+   "fixes": [],
+   "problems": []
+  },
+  {
+   "at": "2026-12-05T03:33Z",
+   "fixes": [],
+   "problems": []
+  },
+  {
+   "at": "2026-12-05T02:41Z",
+   "fixes": [],
+   "problems": []
+  },
+  {
+   "at": "2026-12-05T01:57Z",
+   "fixes": [],
+   "problems": []
+  },
+  {
+   "at": "2026-12-05T01:45Z",
+   "fixes": [],
+   "problems": []
+  },
+  {
+   "at": "2026-12-05T01:44Z",
+   "fixes": [],
+   "problems": []
+  },
+  {
+   "at": "2026-12-05T01:40Z",
+   "fixes": [],
+   "problems": []
+  },
+  {
+   "at": "2026-12-05T00:08Z",
+   "fixes": [
+    "live watch 47446114472 froze (5 min) - cancelled",
+    "live board 5 min stale with games on - sports-live.yml already running"
+   ],
+   "problems": []
+  },
+  {
+   "at": "2026-12-05T00:06Z",
+   "fixes": [],
+   "problems": []
+  },
+  {
+   "at": "2026-12-05T00:01Z",
+   "fixes": [],
+   "problems": []
+  },
+  {
+   "at": "2026-12-04T23:51Z",
+   "fixes": [],
+   "problems": []
+  },
+  {
+   "at": "2026-12-04T23:41Z",
+   "fixes": [],
+   "problems": []
+  },
+  {
+   "at": "2026-12-04T23:33Z",
+   "fixes": [],
+   "problems": []
+  },
+  {
+   "at": "2026-12-04T22:01Z",
+   "fixes": [],
+   "problems": [
+    "live tennis scores: tennis Kostovic vs Falkowska: no points for 544s",
+    "live tennis points: none of 1 live matches has points + server on the 1-second route"
+   ]
+  },
+  {
+   "at": "2026-12-04T21:50Z",
+   "fixes": [],
+   "problems": [
+    "live tennis scores: tennis Kostovic vs Falkowska: no points for 2616s",
+    "live tennis points: none of 1 live matches has points + server on the 1-second route",
+    "sources down (the backups took over): betrivers:tennis HTTP 410"
+   ]
+  },
+  {
+   "at": "2026-12-04T21:49Z",
+   "fixes": [],
+   "problems": [
+    "live tennis scores: tennis Kostovic vs Falkowska: no points for 2616s",
+    "live tennis points: none of 1 live matches has points + server on the 1-second route",
+    "sources down (the backups took over): betrivers:tennis HTTP 410"
+   ]
+  },
+  {
+   "at": "2026-12-04T21:44Z",
+   "fixes": [],
+   "problems": [
+    "live tennis scores: tennis Kostovic vs Falkowska: no points for 2394s",
+    "live tennis points: none of 1 live matches has points + server on the 1-second route",
+    "sources down (the backups took over): betrivers:tennis HTTP 410"
+   ]
+  },
+  {
+   "at": "2026-12-04T21:34Z",
+   "fixes": [],
+   "problems": [
+    "live tennis scores: tennis Kostovic vs Falkowska: no points for 1513s",
+    "live tennis points: none of 1 live matches has points + server on the 1-second route",
+    "sources down (the backups took over): betrivers:tennis HTTP 410"
+   ]
+  },
+  {
+   "at": "2026-12-04T21:30Z",
+   "fixes": [],
+   "problems": [
+    "live tennis scores: tennis Kostovic vs Falkowska: no points for 1566s",
+    "live tennis points: none of 1 live matches has points + server on the 1-second route",
+    "sources down (the backups took over): betrivers:tennis HTTP 410"
+   ]
+  },
+  {
+   "at": "2026-12-04T19:55Z",
+   "fixes": [
+    "simulator overdue (9h) - started sports_sims.yml"
+   ],
+   "problems": [
+    "live tennis scores: tennis Burel vs Kartal: no points for 1247s",
+    "live tennis points: none of 1 live matches has points + server on the 1-second route",
+    "simulator last ran 9h ago - restarted"
+   ]
+  },
+  {
+   "at": "2026-12-04T19:42Z",
+   "fixes": [
+    "studies overdue (9h) - started sports_studies.yml"
+   ],
+   "problems": [
+    "live tennis scores: tennis Burel vs Kartal: no points for 518s",
+    "live tennis points: none of 1 live matches has points + server on the 1-second route",
+    "studies last ran 9h ago - restarted"
+   ]
+  },
+  {
+   "at": "2026-12-04T19:33Z",
+   "fixes": [],
+   "problems": [
+    "live tennis scores: tennis Burel vs Kartal: no points for 2614s",
+    "live tennis points: none of 1 live matches has points + server on the 1-second route"
+   ]
+  },
+  {
+   "at": "2026-12-04T19:32Z",
+   "fixes": [],
+   "problems": [
+    "live tennis scores: tennis Burel vs Kartal: no points for 2614s",
+    "live tennis points: none of 1 live matches has points + server on the 1-second route"
+   ]
+  },
+  {
+   "at": "2026-12-04T19:26Z",
+   "fixes": [],
+   "problems": [
+    "live tennis scores: tennis Burel vs Kartal: no points for 2385s",
+    "live tennis points: none of 1 live matches has points + server on the 1-second route"
+   ]
+  },
+  {
+   "at": "2026-12-04T19:16Z",
+   "fixes": [],
+   "problems": [
+    "live tennis scores: tennis Burel vs Kartal: no points for 1765s",
+    "live tennis points: none of 1 live matches has points + server on the 1-second route"
+   ]
+  },
+  {
+   "at": "2026-12-04T19:06Z",
+   "fixes": [],
+   "problems": [
+    "live tennis scores: tennis Burel vs Kartal: no points for 899s",
+    "live tennis points: none of 1 live matches has points + server on the 1-second route"
+   ]
+  },
   {
    "at": "2026-12-04T18:57Z",
    "fixes": [],
@@ -304,298 +519,6 @@
    "fixes": [],
    "problems": [
     "card audit: SHORT CARD - UC Davis (2026-12-03): a short card: 3 fact lines on a unit play, the floor is 6 - the engine holds no more facts for this side (a new season, a team we don't fully see, or a side with little going for it but the price)"
-   ]
-  },
-  {
-   "at": "2026-12-03T22:01Z",
-   "fixes": [],
-   "problems": [
-    "card audit: SHORT CARD - UC Davis (2026-12-03): a short card: 3 fact lines on a unit play, the floor is 6 - the engine holds no more facts for this side (a new season, a team we don't fully see, or a side with little going for it but the price)"
-   ]
-  },
-  {
-   "at": "2026-12-03T21:55Z",
-   "fixes": [],
-   "problems": [
-    "card audit: SHORT CARD - UC Davis (2026-12-03): a short card: 3 fact lines on a unit play, the floor is 6 - the engine holds no more facts for this side (a new season, a team we don't fully see, or a side with little going for it but the price)"
-   ]
-  },
-  {
-   "at": "2026-12-03T21:51Z",
-   "fixes": [],
-   "problems": [
-    "card audit: SHORT CARD - UC Davis (2026-12-03): a short card: 3 fact lines on a unit play, the floor is 6 - the engine holds no more facts for this side (a new season, a team we don't fully see, or a side with little going for it but the price)"
-   ]
-  },
-  {
-   "at": "2026-12-03T21:45Z",
-   "fixes": [],
-   "problems": [
-    "card audit: SHORT CARD - UC Davis (2026-12-03): a short card: 3 fact lines on a unit play, the floor is 6 - the engine holds no more facts for this side (a new season, a team we don't fully see, or a side with little going for it but the price)"
-   ]
-  },
-  {
-   "at": "2026-12-03T21:36Z",
-   "fixes": [],
-   "problems": [
-    "card audit: SHORT CARD - UC Davis (2026-12-03): a short card: 3 fact lines on a unit play, the floor is 6 - the engine holds no more facts for this side (a new season, a team we don't fully see, or a side with little going for it but the price)"
-   ]
-  },
-  {
-   "at": "2026-12-03T20:02Z",
-   "fixes": [
-    "live board 10 min stale with games on - sports-live.yml already running"
-   ],
-   "problems": [
-    "live tennis points: none of 1 live matches has points + server on the 1-second route",
-    "card audit: SHORT CARD - UC Davis (2026-12-03): a short card: 3 fact lines on a unit play, the floor is 6 - the engine holds no more facts for this side (a new season, a team we don't fully see, or a side with little going for it but the price)"
-   ]
-  },
-  {
-   "at": "2026-12-03T19:57Z",
-   "fixes": [],
-   "problems": [
-    "live tennis points: none of 1 live matches has points + server on the 1-second route",
-    "card audit: SHORT CARD - UC Davis (2026-12-03): a short card: 3 fact lines on a unit play, the floor is 6 - the engine holds no more facts for this side (a new season, a team we don't fully see, or a side with little going for it but the price)"
-   ]
-  },
-  {
-   "at": "2026-12-03T19:44Z",
-   "fixes": [],
-   "problems": [
-    "live tennis scores: tennis Burel vs Zavatska: no points for 1551s",
-    "live tennis points: none of 2 live matches has points + server on the 1-second route",
-    "card audit: SHORT CARD - UC Davis (2026-12-03): a short card: 3 fact lines on a unit play, the floor is 6 - the engine holds no more facts for this side (a new season, a team we don't fully see, or a side with little going for it but the price)"
-   ]
-  },
-  {
-   "at": "2026-12-03T19:43Z",
-   "fixes": [],
-   "problems": [
-    "live tennis scores: tennis Burel vs Zavatska: no points for 1551s",
-    "live tennis points: none of 2 live matches has points + server on the 1-second route",
-    "card audit: SHORT CARD - UC Davis (2026-12-03): a short card: 3 fact lines on a unit play, the floor is 6 - the engine holds no more facts for this side (a new season, a team we don't fully see, or a side with little going for it but the price)"
-   ]
-  },
-  {
-   "at": "2026-12-03T18:08Z",
-   "fixes": [],
-   "problems": [
-    "live tennis points: none of 2 live matches has points + server on the 1-second route",
-    "card audit: SHORT CARD - UC Davis (2026-12-03): a short card: 4 fact lines on a unit play, the floor is 6 - the engine holds no more facts for this side (a new season, a team we don't fully see, or a side with little going for it but the price)"
-   ]
-  },
-  {
-   "at": "2026-12-03T18:06Z",
-   "fixes": [],
-   "problems": [
-    "card audit: SHORT CARD - UC Davis (2026-12-03): a short card: 4 fact lines on a unit play, the floor is 6 - the engine holds no more facts for this side (a new season, a team we don't fully see, or a side with little going for it but the price)"
-   ]
-  },
-  {
-   "at": "2026-12-03T18:04Z",
-   "fixes": [],
-   "problems": [
-    "card audit: SHORT CARD - UC Davis (2026-12-03): a short card: 4 fact lines on a unit play, the floor is 6 - the engine holds no more facts for this side (a new season, a team we don't fully see, or a side with little going for it but the price)"
-   ]
-  },
-  {
-   "at": "2026-12-03T17:54Z",
-   "fixes": [],
-   "problems": [
-    "card audit: SHORT CARD - UC Davis (2026-12-03): a short card: 4 fact lines on a unit play, the floor is 6 - the engine holds no more facts for this side (a new season, a team we don't fully see, or a side with little going for it but the price)"
-   ]
-  },
-  {
-   "at": "2026-12-03T17:44Z",
-   "fixes": [],
-   "problems": [
-    "live tennis scores: tennis Tona vs Vogt: no points for 392s",
-    "live tennis scores: tennis Gonzalez vs Strakhova: no points for 392s",
-    "live tennis points: none of 2 live matches has points + server on the 1-second route",
-    "card audit: SHORT CARD - UC Davis (2026-12-03): a short card: 4 fact lines on a unit play, the floor is 6 - the engine holds no more facts for this side (a new season, a team we don't fully see, or a side with little going for it but the price)"
-   ]
-  },
-  {
-   "at": "2026-12-03T17:40Z",
-   "fixes": [],
-   "problems": [
-    "live tennis scores: tennis Tona vs Vogt: no points for 137s",
-    "live tennis scores: tennis Gonzalez vs Strakhova: no points for 137s",
-    "live tennis points: none of 2 live matches has points + server on the 1-second route",
-    "card audit: SHORT CARD - UC Davis (2026-12-03): a short card: 4 fact lines on a unit play, the floor is 6 - the engine holds no more facts for this side (a new season, a team we don't fully see, or a side with little going for it but the price)"
-   ]
-  },
-  {
-   "at": "2026-12-03T16:08Z",
-   "fixes": [
-    "live board 10 min stale with games on - sports-live.yml already running"
-   ],
-   "problems": [
-    "live tennis scores: tennis Tona vs Vogt: no points for 385s",
-    "live tennis scores: tennis Cherubini vs Rencheli: no points for 385s",
-    "live tennis scores: tennis Gonzalez vs Strakhova: no points for 385s",
-    "live tennis scores: tennis Semenistaja vs Labrana: no points for 385s",
-    "live tennis points: none of 4 live matches has points + server on the 1-second route"
-   ]
-  },
-  {
-   "at": "2026-12-03T16:03Z",
-   "fixes": [],
-   "problems": [
-    "live tennis scores: tennis Tona vs Vogt: no points for 385s",
-    "live tennis scores: tennis Cherubini vs Rencheli: no points for 385s",
-    "live tennis scores: tennis Gonzalez vs Strakhova: no points for 385s",
-    "live tennis scores: tennis Semenistaja vs Labrana: no points for 385s",
-    "live tennis points: none of 4 live matches has points + server on the 1-second route"
-   ]
-  },
-  {
-   "at": "2026-12-03T15:51Z",
-   "fixes": [],
-   "problems": [
-    "live tennis scores: tennis Tona vs Vogt: no points for 2277s",
-    "live tennis scores: tennis Cherubini vs Rencheli: no points for 2345s",
-    "live tennis scores: tennis Gonzalez vs Strakhova: no points for 2345s",
-    "live tennis scores: tennis Semenistaja vs Labrana: no points for 2486s",
-    "live tennis points: none of 4 live matches has points + server on the 1-second route"
-   ]
-  },
-  {
-   "at": "2026-12-03T15:49Z",
-   "fixes": [],
-   "problems": [
-    "live tennis scores: tennis Tona vs Vogt: no points for 2277s",
-    "live tennis scores: tennis Cherubini vs Rencheli: no points for 2345s",
-    "live tennis scores: tennis Gonzalez vs Strakhova: no points for 2345s",
-    "live tennis scores: tennis Semenistaja vs Labrana: no points for 2486s",
-    "live tennis points: none of 4 live matches has points + server on the 1-second route"
-   ]
-  },
-  {
-   "at": "2026-12-03T15:45Z",
-   "fixes": [],
-   "problems": [
-    "live tennis scores: tennis Tona vs Vogt: no points for 2040s",
-    "live tennis scores: tennis Cherubini vs Rencheli: no points for 2108s",
-    "live tennis scores: tennis Gonzalez vs Strakhova: no points for 2108s",
-    "live tennis scores: tennis Semenistaja vs Labrana: no points for 2248s",
-    "live tennis points: none of 4 live matches has points + server on the 1-second route"
-   ]
-  },
-  {
-   "at": "2026-12-03T15:34Z",
-   "fixes": [],
-   "problems": [
-    "live tennis scores: tennis Tona vs Vogt: no points for 1164s",
-    "live tennis scores: tennis Cherubini vs Rencheli: no points for 1233s",
-    "live tennis scores: tennis Gonzalez vs Strakhova: no points for 1233s",
-    "live tennis scores: tennis Semenistaja vs Labrana: no points for 1373s",
-    "live tennis points: none of 4 live matches has points + server on the 1-second route"
-   ]
-  },
-  {
-   "at": "2026-12-03T15:25Z",
-   "fixes": [],
-   "problems": [
-    "live tennis scores: tennis Tona vs Vogt: no points for 868s",
-    "live tennis scores: tennis Cherubini vs Rencheli: no points for 937s",
-    "live tennis scores: tennis Gonzalez vs Strakhova: no points for 937s",
-    "live tennis scores: tennis Semenistaja vs Labrana: no points for 1077s",
-    "live tennis points: none of 4 live matches has points + server on the 1-second route"
-   ]
-  },
-  {
-   "at": "2026-12-03T15:20Z",
-   "fixes": [],
-   "problems": [
-    "live tennis scores: tennis Tona vs Vogt: no points for 568s",
-    "live tennis scores: tennis Cherubini vs Rencheli: no points for 636s",
-    "live tennis scores: tennis Gonzalez vs Strakhova: no points for 636s",
-    "live tennis scores: tennis Semenistaja vs Labrana: no points for 776s",
-    "live tennis points: none of 4 live matches has points + server on the 1-second route"
-   ]
-  },
-  {
-   "at": "2026-12-03T13:44Z",
-   "fixes": [],
-   "problems": [
-    "live tennis scores: tennis Hodzic vs Dodin: no points for 537s",
-    "live tennis points: none of 1 live matches has points + server on the 1-second route"
-   ]
-  },
-  {
-   "at": "2026-12-03T13:33Z",
-   "fixes": [],
-   "problems": [
-    "live tennis scores: tennis Hodzic vs Dodin: no points for 1531s",
-    "live tennis points: none of 1 live matches has points + server on the 1-second route"
-   ]
-  },
-  {
-   "at": "2026-12-03T13:32Z",
-   "fixes": [],
-   "problems": [
-    "live tennis scores: tennis Hodzic vs Dodin: no points for 1531s",
-    "live tennis points: none of 1 live matches has points + server on the 1-second route"
-   ]
-  },
-  {
-   "at": "2026-12-03T13:27Z",
-   "fixes": [],
-   "problems": [
-    "live tennis scores: tennis Hodzic vs Dodin: no points for 1291s",
-    "live tennis points: none of 1 live matches has points + server on the 1-second route"
-   ]
-  },
-  {
-   "at": "2026-12-03T11:53Z",
-   "fixes": [],
-   "problems": [
-    "live tennis scores: tennis Falkowska vs Podrez: no points for 294s",
-    "live tennis points: none of 1 live matches has points + server on the 1-second route"
-   ]
-  },
-  {
-   "at": "2026-12-03T11:42Z",
-   "fixes": [
-    "live board 9 min stale with games on - sports-live.yml already running"
-   ],
-   "problems": [
-    "live tennis scores: tennis Falkowska vs Podrez: no points for 435s",
-    "live tennis points: none of 1 live matches has points + server on the 1-second route"
-   ]
-  },
-  {
-   "at": "2026-12-03T11:36Z",
-   "fixes": [],
-   "problems": [
-    "live tennis scores: tennis Falkowska vs Podrez: no points for 435s",
-    "live tennis points: none of 1 live matches has points + server on the 1-second route"
-   ]
-  },
-  {
-   "at": "2026-12-03T11:24Z",
-   "fixes": [],
-   "problems": [
-    "live tennis scores: tennis Falkowska vs Podrez: no points for 2609s",
-    "live tennis points: none of 1 live matches has points + server on the 1-second route"
-   ]
-  },
-  {
-   "at": "2026-12-03T11:23Z",
-   "fixes": [],
-   "problems": [
-    "live tennis scores: tennis Falkowska vs Podrez: no points for 2609s",
-    "live tennis points: none of 1 live matches has points + server on the 1-second route"
-   ]
-  },
-  {
-   "at": "2026-12-03T11:18Z",
-   "fixes": [],
-   "problems": [
-    "live tennis scores: tennis Falkowska vs Podrez: no points for 2379s",
-    "live tennis points: none of 1 live matches has points + server on the 1-second route"
    ]
   }
  ]

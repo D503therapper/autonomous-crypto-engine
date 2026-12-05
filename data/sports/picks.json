@@ -36552,28 +36552,26 @@
     "bd_tags": [
      "hot:5",
      "home:1",
-     "w_their_road:111",
+     "w_home:79",
      "sell_sched_w:1",
-     "sell_fast:2",
-     "f_last:1",
-     "f_site:3",
-     "bottom_floor_low:3",
-     "fill_star:1",
+     "sell_fast:1",
+     "f_last:3",
+     "fill_star:2",
      "fill_pts:1",
      "fill_year_t:0"
     ],
     "big_cover": false,
     "breakdown": [
-     "\ud83d\udca8 D1 teams get 15 fast-break points a game on Lafayette. Lafayette gets 5.",
+     "\ud83d\udca8 On the break against D1 teams: 5 points a game for Lafayette, 15 against. They don't get back.",
      "\ud83d\udd25 Heat check: FDU has won 4 in a row (6-3).",
-     "\ud83e\uddf3 0-4 on the road for Lafayette.",
      "\ud83c\udfdf\ufe0f FDU takes care of home: 4-0 in their building so far.",
      "\ud83d\udcca Last 3 for FDU: 68 scored a game, 61 allowed.",
      "\ud83d\udcca Against D1 teams Lafayette gives up 74 points a game and scores 71.",
-     "\ud83d\udcc5 Last time out, FDU got a 76-70 win over Binghamton.",
-     "\u2705 Bottom line: FDU (+100). Half-unit play on FDU."
+     "\ud83d\udcc5 FDU handled business last time, a 76-70 win over Binghamton.",
+     "\ud83d\udcaf Bol Agu been cooking for FDU - 16 a night over his last 5.",
+     "\u2705 Bottom line: FDU (+100). Half a unit. Let it ride."
     ],
-    "bv": 90,
+    "bv": 91,
     "coach": [
      null,
      false
@@ -36588,6 +36586,7 @@
     ],
     "day_game_me": false,
     "dec": 2.0,
+    "decider": {},
     "def_first": false,
     "dog_bad": [],
     "dog_ctx": {
@@ -36627,12 +36626,6 @@
       "4-0 at home for FDU this season.",
       "FDU haven't lost at home this year (4-0).",
       "FDU at home this year: 4-0."
-     ],
-     [
-      "Lafayette are 0-4 on the road this year.",
-      "0-4 on the road for Lafayette this season.",
-      "Lafayette haven't won on the road this year (0-4).",
-      "Lafayette on the road this season: 0-4."
      ]
     ],
     "fbs_game": null,
@@ -36640,6 +36633,10 @@
     "first_timer": false,
     "floor_fallback": "college hoops sits out the floor (its dogs run the dog slot)",
     "floor_score": 2.46,
+    "flow": {
+     "a": "39,35",
+     "h": "41,37"
+    },
     "form_state": [
      6.0,
      4,
@@ -36714,7 +36711,7 @@
     "rep_off_wait": {},
     "rep_status": {},
     "rested_vs_b2b": false,
-    "result": null,
+    "result": "won",
     "resume_dog": false,
     "revenge": false,
     "road_opener": false,
@@ -36724,14 +36721,14 @@
     ],
     "roster_new": 0.189,
     "roster_tin": 0.336,
+    "score": "Lafayette 74 @ FDU 78",
     "season_games": null,
+    "settled": "2026-12-05T02:35Z",
     "side": "home",
     "sold": [
      "\ud83e\udded|1,9,26,1"
     ],
-    "spare": [
-     "\ud83d\udcaf FDU's top scorer Bol Agu is putting up 16 a night lately (5 games)."
-    ],
+    "spare": [],
     "start": "2026-12-05T00:00Z",
     "stype": "2",
     "talk_ours": [],
@@ -36760,12 +36757,14 @@
    }
   ],
   "p_hit": 0.5029,
-  "pnl": 0.0,
+  "pnl": 100.0,
   "posted": "2026-12-04T16:00Z",
   "round": 1,
+  "settled": "2026-12-05T02:35Z",
   "stake": 100.0,
-  "status": "open",
-  "tier": "value"
+  "status": "won",
+  "tier": "value",
+  "units": 0.5
  },
  {
   "american": 130,
@@ -36782,31 +36781,34 @@
     "ats_run": 0,
     "b2b_me": true,
     "bd_tags": [
-     "m_h2h:1",
+     "m_h2h:0",
      "m_thin:1",
      "m_rout:0",
-     "f_site:2",
+     "f_site:3",
      "f_net:0",
-     "bottom_floor:2",
      "fill_star:1",
-     "deep_win_t:2",
-     "deep_close:1"
+     "deep_win_t:1",
+     "deep_close:0"
     ],
     "big_cover": false,
     "breakdown": [
      "\ud83e\udd4a The Islanders got run in their own building twice already this year - 4-0 by the Oilers and 6-3 by the Panthers.",
      "\ud83c\udfac The Islanders keep winning by one goal: 8 of their 14 wins this year, the last two 2-1 over the Flyers and 3-2 over the Flyers.",
-     "\ud83c\udfac In one-goal games this year Sharks won 9 of 13.",
-     "\ud83c\udfdf\ufe0f Islanders at home this season: 6-8.",
-     "\ud83e\uddfe Islanders only got 3 wins in 11 games against winning teams this year.",
+     "\ud83c\udfac Sharks won 9 of their 13 one-goal games this year. They finish.",
+     "\ud83c\udfdf\ufe0f 6-8 at home for Islanders.",
+     "\ud83e\uddfe Against teams with a winning record Islanders won just 3 of 11 this year.",
      "\ud83e\udd45 Goalie edge is ours: Yaroslav Askarov (projected, not confirmed for Sharks) has a 0.910 save % (8 goals on 89 shots) over his last 3 starts; Semyon Varlamov (confirmed in net for Islanders) has a 0.897 save % (9 goals on 87 shots) over his last 3 starts.",
      "\ud83d\udcaf Sharks' top scorer lately is Macklin Celebrini - 15 points in the last 10 games.",
-     "\u2705 Bottom line: Sharks at +130. Thin edge - go light, half a unit."
+     "\u2705 Bottom line: Sharks (+130). Already beat 'em once this year. The dog angles like it. Smart side."
     ],
-    "bv": 90,
+    "bv": 91,
     "coach": [
      null,
      false
+    ],
+    "confirmed": [
+     "Semyon Varlamov",
+     "Yaroslav Askarov"
     ],
     "country": "USA",
     "ctx": [],
@@ -36816,6 +36818,7 @@
     ],
     "day_game_me": false,
     "dec": 2.3,
+    "decider": {},
     "dog_ctx": {
      "cw5": 0,
      "hits_top": false,
@@ -36835,12 +36838,20 @@
     "fired_on": null,
     "first_timer": false,
     "floor_score": 4.5,
+    "flow": {
+     "a": "0,3,0",
+     "h": "1,0,1"
+    },
     "form_state": [
      -7.0,
      -3,
      145,
      false,
      1
+    ],
+    "fresh": [
+     "\u2705 Update: Semyon Varlamov is confirmed in net for the Islanders.",
+     "\u2705 Update: Yaroslav Askarov is confirmed in net for the Sharks."
     ],
     "g_role_me": null,
     "g_role_opp": false,
@@ -36851,6 +36862,10 @@
     "hrs_me": 24.0,
     "hrs_opp": 23.5,
     "hurt": [],
+    "inj_now": {
+     "away": "",
+     "home": ""
+    },
     "inj_ok": true,
     "inj_src": {
      "Ryan Pulock": [
@@ -36874,6 +36889,7 @@
     "neutral": false,
     "neutral_back": null,
     "odds": 130,
+    "off_wait": {},
     "on_report": [
      "Ryan Pulock"
     ],
@@ -36913,18 +36929,23 @@
     "reasons": [
      "sharp money moving this way"
     ],
+    "rep_off_wait": {},
     "rep_status": {
      "Ryan Pulock": "out"
     },
     "rested_vs_b2b": false,
+    "result": "won",
     "revenge": false,
     "road_opener": false,
+    "score": "Sharks 3 @ Islanders 2",
     "season_games": null,
+    "settled": "2026-12-05T02:43Z",
     "shelled": false,
     "side": "away",
     "sold": [],
     "spare": [],
     "special_top": false,
+    "stale": [],
     "start": "2026-12-05T00:00Z",
     "stype": "2",
     "talk_ours": [],
@@ -36939,17 +36960,19 @@
     "waiting": [],
     "was_fav_last": false,
     "why_key": "w_up",
-    "why_line": "\ud83c\udd9a Sharks the side: These two met this year and Sharks got a 3-2 win at home on 11/9.",
+    "why_line": "\ud83c\udd9a Sharks already beat the Islanders this year - a 3-2 win at home on 11/9. Sharks the side.",
     "won_last_meeting": true
    }
   ],
   "midday": true,
   "p_hit": 0.422,
-  "pnl": 0.0,
+  "pnl": 130.0,
   "posted": "2026-12-04T18:47Z",
   "round": 1,
+  "settled": "2026-12-05T02:43Z",
   "stake": 100.0,
-  "status": "open",
-  "tier": "value"
+  "status": "won",
+  "tier": "value",
+  "units": 0.5
  }
 ]
