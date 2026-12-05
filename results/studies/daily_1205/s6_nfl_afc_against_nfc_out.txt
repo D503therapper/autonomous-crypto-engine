@@ -1,0 +1,129 @@
+
+== dog +100..+350
+POOL every side                                                                        n  1864 won  658 vs  661.7 expected (z -0.18) flat   -4.9% | train -1.0%/816 held -7.9%/1048 | open -10.5%/583
+      seasons 18:-7/192 19:+2/200 20:-10/211 21:+10/213 22:-6/227 23:-10/226 24:-20/239 25:+9/211 26:-12/145
+CONTROL same-conference game, at home                                                  n   528 won  190 vs  190.7 expected (z -0.07) flat   -5.5% | train +2.1%/233 held -11.4%/295 | open -13.9%/134
+      seasons 18:+16/43 19:-12/61 20:-12/69 21:+24/60 22:-12/57 23:-5/60 24:-35/73 25:+12/65 26:-17/40
+      price-matched placebo: 809 of 2000 random same-price sets did as badly
+CONTROL same-conference game, on the road                                              n   787 won  284 vs  274.0 expected (z +0.76) flat   -0.5% | train +7.0%/364 held -7.0%/423 | open -1.0%/259
+      seasons 18:-15/98 19:+19/84 20:+1/91 21:+26/91 22:-21/100 23:-4/96 24:-17/93 25:+15/79 26:-2/55
+      price-matched placebo: 1798 of 2000 random same-price sets did as badly
+CROSS-CONFERENCE game (AFC against NFC)                                                n   509 won  172 vs  182.3 expected (z -0.96) flat  -10.0% | train -17.8%/210 held -4.5%/299 | open -19.5%/173
+      seasons 18:-5/48 19:-12/51 20:-25/51 21:-27/60 22:+20/64 23:-22/66 24:-9/68 25:+2/60 26:-15/41
+      price-matched placebo: 368 of 2000 random same-price sets did as badly
+cross-conference, at home                                                              n   211 won   64 vs   77.8 expected (z -1.99) flat  -20.8% | train -30.6%/93 held -13.2%/118 | open -23.8%/56
+      seasons 18:+26/19 19:-9/21 20:-48/24 21:-69/29 22:+3/28 23:-11/25 24:-39/25 25:-2/23 26:-20/17
+      price-matched placebo: 54 of 2000 random same-price sets did as badly
+the NFC team in a cross-conference game                                                n   255 won   90 vs   92.5 expected (z -0.33) flat   -7.8% | train -29.1%/99 held +5.7%/156 | open -6.3%/87
+      seasons 18:-12/23 19:-23/22 20:-44/25 21:-34/29 22:+28/39 23:-19/37 24:+16/36 25:-16/30 26:+30/14
+      price-matched placebo: 745 of 2000 random same-price sets did as badly
+the NFC team at home against the AFC                                                   n   108 won   35 vs   40.4 expected (z -1.09) flat  -15.5% | train -41.3%/41 held +0.2%/67 | open -16.4%/29
+      seasons 18:+48/10 19:-51/9 20:-76/11 21:-79/11 22:-2/22 23:+13/13 24:-12/15 25:-6/9 26:+15/8
+      price-matched placebo: 378 of 2000 random same-price sets did as badly
+cross-conference, on the road                                                          n   298 won  108 vs  104.5 expected (z +0.43) flat   -2.3% | train -7.7%/117 held +1.1%/181 | open -17.5%/117
+      seasons 18:-25/29 19:-15/30 20:-4/27 21:+12/31 22:+33/36 23:-30/41 24:+8/43 25:+5/37 26:-12/24
+      price-matched placebo: 1309 of 2000 random same-price sets did as badly
+the AFC team in a cross-conference game                                                n   254 won   82 vs   89.7 expected (z -1.03) flat  -12.2% | train -7.8%/111 held -15.6%/143 | open -32.9%/86
+      seasons 18:+2/25 19:-4/29 20:-6/26 21:-21/31 22:+7/25 23:-26/29 24:-38/32 25:+20/30 26:-39/27
+      price-matched placebo: 414 of 2000 random same-price sets did as badly
+the AFC team on the road against the NFC                                               n   151 won   53 vs   52.4 expected (z +0.11) flat   -2.5% | train +4.8%/59 held -7.2%/92 | open -33.4%/59
+      seasons 18:+2/16 19:-23/17 20:+12/13 21:+37/13 22:+3/19 23:-19/17 24:-19/22 25:+38/16 26:-33/18
+      price-matched placebo: 1137 of 2000 random same-price sets did as badly
+the AFC team at home against the NFC                                                   n   103 won   29 vs   37.3 expected (z -1.73) flat  -26.4% | train -22.1%/52 held -30.7%/51 | open -31.7%/27
+      seasons 18:+2/9 19:+23/12 20:-25/13 21:-62/18 22:+20/6 23:-37/12 24:-80/10 25:+0/14 26:-51/9
+      price-matched placebo: 106 of 2000 random same-price sets did as badly
+the NFC team on the road against the AFC                                               n   147 won   55 vs   52.1 expected (z +0.50) flat   -2.1% | train -20.4%/58 held +9.8%/89 | open -1.3%/58
+      seasons 18:-58/13 19:-4/13 20:-19/14 21:-6/18 22:+66/17 23:-37/24 24:+36/21 25:-20/21 26:+50/6
+      price-matched placebo: 1245 of 2000 random same-price sets did as badly
+
+== small fav -150..-101
+POOL every side                                                                        n   638 won  340 vs  341.7 expected (z -0.13) flat   -4.5% | train -7.4%/273 held -2.3%/365 | open -13.2%/176
+      seasons 18:+3/62 19:-9/60 20:-6/74 21:-17/77 22:-5/81 23:+2/89 24:+0/71 25:-5/76 26:-6/48
+CONTROL same-conference game, at home                                                  n   229 won  121 vs  122.6 expected (z -0.22) flat   -5.1% | train -9.7%/102 held -1.4%/127 | open -11.0%/62
+      seasons 18:+19/24 19:+3/18 20:-22/37 21:-29/23 22:-2/29 23:-11/26 24:+19/27 25:+6/24 26:-23/21
+      price-matched placebo: 864 of 2000 random same-price sets did as badly
+CONTROL same-conference game, on the road                                              n   206 won  110 vs  110.4 expected (z -0.06) flat   -4.2% | train -12.4%/88 held +1.9%/118 | open -9.6%/55
+      seasons 18:-6/19 19:-24/24 20:-2/22 21:-15/23 22:+3/23 23:-8/29 24:+15/20 25:-2/29 26:+8/17
+      price-matched placebo: 1050 of 2000 random same-price sets did as badly
+CROSS-CONFERENCE game (AFC against NFC)                                                n   187 won  100 vs   99.9 expected (z +0.01) flat   -4.2% | train +1.5%/79 held -8.4%/108 | open -18.0%/54
+      seasons 18:-7/19 19:+2/16 20:+29/15 21:-8/29 22:-13/27 23:+20/31 24:-40/21 25:-21/21 26:+13/8
+      price-matched placebo: 1052 of 2000 random same-price sets did as badly
+cross-conference, at home                                                              n    95 won   45 vs   51.0 expected (z -1.23) flat  -15.8% | train -15.8%/38 held -15.7%/57 | open -11.1%/31
+      seasons 18:-12/8 19:-34/8 20:+58/8 21:-50/14 22:-24/12 23:+26/18 24:-50/11 25:-56/12 26:+35/4
+      price-matched placebo: 173 of 2000 random same-price sets did as badly
+the NFC team in a cross-conference game                                                n    83 won   40 vs   44.2 expected (z -0.92) flat  -13.4% | train -3.3%/35 held -20.7%/48 | open -21.3%/25
+      seasons 18:-36/8 19:+23/6 20:+2/7 21:+2/14 22:-50/11 23:+18/15 24:-72/7 25:-5/10 26:-31/5
+      price-matched placebo: 300 of 2000 random same-price sets did as badly
+the NFC team at home against the AFC                                                   n    42 won   17 vs   22.5 expected (z -1.69) flat  -27.6% | train -23.8%/14 held -29.5%/28 | open -29.6%/12
+      seasons 18:-31/5 19:-100/1 20:+36/4 21:-56/4 22:-39/9 23:+14/6 24:-67/6 25:-50/4 26:+16/3
+cross-conference, on the road                                                          n    92 won   55 vs   49.0 expected (z +1.26) flat   +7.7% | train +17.6%/41 held -0.2%/51 | open -27.4%/23
+      seasons 18:-3/11 19:+38/8 20:-4/7 21:+32/15 22:-4/15 23:+12/13 24:-28/10 25:+25/9 26:-10/4
+      price-matched placebo: 1824 of 2000 random same-price sets did as badly
+the AFC team in a cross-conference game                                                n   104 won   60 vs   55.7 expected (z +0.84) flat   +3.1% | train +5.4%/44 held +1.4%/60 | open -15.2%/29
+      seasons 18:+15/11 19:-11/10 20:+52/8 21:-16/15 22:+13/16 23:+22/16 24:-24/14 25:-36/11 26:+84/3
+      price-matched placebo: 1632 of 2000 random same-price sets did as badly
+the AFC team on the road against the NFC                                               n    51 won   32 vs   27.2 expected (z +1.34) flat  +12.9% | train +25.2%/20 held +5.0%/31 | open -45.2%/10
+      seasons 18:+13/8 19:+22/3 20:+26/4 21:+46/5 22:+10/13 23:-7/4 24:-20/9 25:+24/3 26:+80/2
+the AFC team at home against the NFC                                                   n    53 won   28 vs   28.5 expected (z -0.14) flat   -6.4% | train -11.1%/24 held -2.5%/29 | open +0.6%/19
+      seasons 18:+21/3 19:-25/7 20:+79/4 21:-47/10 22:+22/3 23:+32/12 24:-30/5 25:-58/8 26:+93/1
+the NFC team on the road against the AFC                                               n    41 won   23 vs   21.7 expected (z +0.40) flat   +1.2% | train +10.4%/21 held -8.4%/20 | open -13.7%/13
+      seasons 18:-44/3 19:+47/5 20:-44/3 21:+25/10 22:-100/2 23:+20/9 24:-100/1 25:+25/6 26:-100/2
+
+== favorite -151..-400
+POOL every side                                                                        n  1344 won  903 vs  895.8 expected (z +0.42) flat   -3.2% | train -7.9%/593 held +0.5%/751 | open +9.2%/509
+      seasons 18:-6/139 19:-7/153 20:-5/153 21:-13/148 22:-4/159 23:+1/151 24:+9/177 25:-7/151 26:+3/113
+CONTROL same-conference game, at home                                                  n   585 won  382 vs  390.8 expected (z -0.78) flat   -6.0% | train -11.0%/275 held -1.6%/310 | open +5.1%/215
+      seasons 18:-6/74 19:-12/71 20:-5/63 21:-21/67 22:+2/73 23:-4/70 24:+11/66 25:-14/60 26:-5/41
+      price-matched placebo: 190 of 2000 random same-price sets did as badly
+CONTROL same-conference game, on the road                                              n   375 won  251 vs  248.9 expected (z +0.23) flat   -3.5% | train -10.8%/166 held +2.3%/209 | open +10.3%/126
+      seasons 18:-21/29 19:-2/43 20:-4/54 21:-22/40 22:-2/40 23:+7/38 24:+9/59 25:-11/42 26:+8/30
+      price-matched placebo: 950 of 2000 random same-price sets did as badly
+CROSS-CONFERENCE game (AFC against NFC)                                                n   360 won  251 vs  240.0 expected (z +1.23) flat   +0.6% | train +0.5%/147 held +0.7%/213 | open +13.2%/152
+      seasons 18:-1/33 19:-4/37 20:-4/36 21:+9/41 22:-18/44 23:+3/40 24:+8/50 25:+6/44 26:+4/35
+      price-matched placebo: 1777 of 2000 random same-price sets did as badly
+cross-conference, at home                                                              n   217 won  145 vs  145.3 expected (z -0.05) flat   -4.3% | train -5.4%/85 held -3.5%/132 | open +8.4%/97
+      seasons 18:+12/23 19:-4/22 20:-22/18 21:-11/22 22:-18/28 23:+4/26 24:-8/32 25:+7/26 26:+1/20
+      price-matched placebo: 818 of 2000 random same-price sets did as badly
+the NFC team in a cross-conference game                                                n   188 won  139 vs  125.5 expected (z +2.10) flat   +7.1% | train -3.6%/84 held +15.8%/104 | open +28.0%/76
+      seasons 18:-5/19 19:-6/23 20:-4/21 21:+1/21 22:+7/18 23:+5/16 24:+27/26 25:+16/22 26:+18/22
+      price-matched placebo: 1971 of 2000 random same-price sets did as badly
+the NFC team at home against the AFC                                                   n   113 won   80 vs   75.6 expected (z +0.88) flat   +2.3% | train -10.6%/46 held +11.1%/67 | open +22.2%/50
+      seasons 18:-9/12 19:+2/14 20:-15/10 21:-25/10 22:+13/13 23:-6/11 24:+17/17 25:+13/12 26:+14/14
+      price-matched placebo: 1664 of 2000 random same-price sets did as badly
+cross-conference, on the road                                                          n   143 won  106 vs   94.7 expected (z +2.01) flat   +8.0% | train +8.6%/62 held +7.6%/81 | open +21.6%/55
+      seasons 18:-28/10 19:-3/15 20:+14/18 21:+31/19 22:-17/16 23:+2/14 24:+37/18 25:+5/18 26:+8/15
+      price-matched placebo: 1959 of 2000 random same-price sets did as badly
+the AFC team in a cross-conference game                                                n   172 won  112 vs  114.5 expected (z -0.41) flat   -6.5% | train +5.9%/63 held -13.7%/109 | open -1.6%/76
+      seasons 18:+6/14 19:+1/14 20:-3/15 21:+17/20 22:-35/26 23:+2/24 24:-12/24 25:-4/22 26:-20/13
+      price-matched placebo: 493 of 2000 random same-price sets did as badly
+the AFC team on the road against the NFC                                               n    68 won   47 vs   44.8 expected (z +0.56) flat   +1.1% | train +14.6%/24 held -6.3%/44 | open +6.0%/29
+      seasons 18:-100/3 19:+21/6 20:+29/7 21:+40/8 22:-20/11 23:-13/9 24:+29/9 25:-14/8 26:-12/7
+      price-matched placebo: 1403 of 2000 random same-price sets did as badly
+the AFC team at home against the NFC                                                   n   104 won   65 vs   69.7 expected (z -0.99) flat  -11.5% | train +0.6%/39 held -18.7%/65 | open -6.2%/47
+      seasons 18:+34/11 19:-14/8 20:-31/8 21:+1/12 22:-45/15 23:+12/15 24:-37/15 25:+1/14 26:-29/6
+      price-matched placebo: 206 of 2000 random same-price sets did as badly
+the NFC team on the road against the AFC                                               n    75 won   59 vs   49.9 expected (z +2.25) flat  +14.3% | train +4.7%/38 held +24.1%/37 | open +39.1%/26
+      seasons 18:+2/7 19:-18/9 20:+5/11 21:+25/11 22:-10/5 23:+29/5 24:+44/9 25:+20/10 26:+26/8
+      price-matched placebo: 1986 of 2000 random same-price sets did as badly
+
+== against the spread
+POOL every side ATS                                        ALL  4462   -4.3% z-3.01 | TRAIN  1990   -4.3% z-1.99 up 0/4 | 2022   528   -4.3% z-1.03 | 2023   526   -4.6% z-1.11 | 2024   534   -4.1% z-1.00 | 2025   538   -4.4% z-1.08 | 2026   346   -4.2% z-0.82 | HELD  2472   -4.4% z-2.26
+CONTROL same-conference game, at home ATS                  ALL  1587   -6.6% z-2.75 | TRAIN   731   -7.0% z-1.98 up 0/4 | 2022   179   -5.8% z-0.81 | 2023   185   -6.3% z-0.90 | 2024   186   -1.0% z-0.15 | 2025   188   -3.7% z-0.53 | 2026   118  -19.2% z-2.21 | HELD   856   -6.3% z-1.92
+CONTROL same-conference game, on the road ATS              ALL  1587   -2.1% z-0.85 | TRAIN   731   -1.5% z-0.41 up 1/4 | 2022   179   -3.0% z-0.42 | 2023   185   -3.0% z-0.42 | 2024   186   -7.3% z-1.05 | 2025   188   -5.3% z-0.76 | 2026   118  +10.6% z+1.22 | HELD   856   -2.6% z-0.78
+CROSS-CONFERENCE game (AFC against NFC) ATS                ALL  1208   -4.2% z-1.54 | TRAIN   508   -4.3% z-1.02 up 0/4 | 2022   160   -4.0% z-0.53 | 2023   146   -4.5% z-0.57 | 2024   152   -4.0% z-0.52 | 2025   148   -4.3% z-0.55 | 2026    94   -4.0% z-0.40 | HELD   700   -4.2% z-1.15
+cross-conference, at home ATS                              ALL   604  -11.3% z-2.92 | TRAIN   254  -15.1% z-2.53 up 0/4 | 2022    80   -6.4% z-0.59 | 2023    73   -0.6% z-0.05 | 2024    76  -16.7% z-1.53 | 2025    74  -15.1% z-1.37 | 2026    47   -1.8% z-0.13 | HELD   350   -8.6% z-1.69
+the NFC team in a cross-conference game ATS                ALL   604   -5.1% z-1.32 | TRAIN   254   -6.7% z-1.12 up 0/4 | 2022    80   -6.2% z-0.58 | 2023    73   -3.2% z-0.28 | 2024    76   -1.4% z-0.13 | 2025    74   +3.7% z+0.33 | 2026    47  -17.8% z-1.28 | HELD   350   -4.0% z-0.78
+the NFC team at home against the AFC ATS                   ALL   301  -12.1% z-2.20 | TRAIN   119  -18.1% z-2.08 up 0/4 | 2022    48   -7.7% z-0.55 | 2023    30   +1.6% z+0.09 | 2024    46  -12.1% z-0.86 | 2025    31   -7.9% z-0.46 | 2026    27  -14.0% z-0.75 | HELD   182   -8.2% z-1.16
+cross-conference, on the road ATS                          ALL   604   +2.8% z+0.73 | TRAIN   254   +6.4% z+1.07 up 3/4 | 2022    80   -1.7% z-0.15 | 2023    73   -8.4% z-0.75 | 2024    76   +8.6% z+0.79 | 2025    74   +6.5% z+0.58 | 2026    47   -6.2% z-0.44 | HELD   350   +0.3% z+0.05
+the AFC team in a cross-conference game ATS                ALL   604   -3.3% z-0.86 | TRAIN   254   -1.9% z-0.32 up 1/4 | 2022    80   -1.8% z-0.17 | 2023    73   -5.9% z-0.53 | 2024    76   -6.7% z-0.61 | 2025    74  -12.3% z-1.11 | 2026    47   +9.8% z+0.71 | HELD   350   -4.4% z-0.85
+the AFC team on the road against the NFC ATS               ALL   301   +3.9% z+0.71 | TRAIN   119  +10.0% z+1.14 up 3/4 | 2022    48   -0.0% z-0.00 | 2023    30  -11.3% z-0.65 | 2024    46   +4.3% z+0.31 | 2025    31   -1.2% z-0.07 | 2026    27   +6.3% z+0.34 | HELD   182   -0.1% z-0.01
+the AFC team at home against the NFC ATS                   ALL   303  -10.5% z-1.93 | TRAIN   135  -12.4% z-1.51 up 0/4 | 2022    32   -4.4% z-0.26 | 2023    43   -2.1% z-0.15 | 2024    30  -23.6% z-1.38 | 2025    43  -20.2% z-1.41 | 2026    20  +14.5% z+0.70 | HELD   168   -9.1% z-1.23
+the NFC team on the road against the AFC ATS               ALL   303   +1.8% z+0.32 | TRAIN   135   +3.3% z+0.40 up 2/4 | 2022    32   -4.1% z-0.24 | 2023    43   -6.5% z-0.44 | 2024    30  +15.1% z+0.88 | 2025    43  +12.0% z+0.83 | 2026    20  -23.0% z-1.09 | HELD   168   +0.6% z+0.08
+
+== the total
+TOTAL BASE every game: over                                ALL  2266   -6.3% z-3.14 | TRAIN  1009   -6.9% z-2.30 up 0/4 | 2022   269  -15.3% z-2.64 | 2023   271  -12.7% z-2.19 | 2024   269   +2.2% z+0.37 | 2025   270   -1.2% z-0.21 | 2026   178   -0.1% z-0.01 | HELD  1257   -5.8% z-2.16
+TOTAL BASE every game: under                               ALL  2266   -2.5% z-1.26 | TRAIN  1009   -1.9% z-0.62 up 2/4 | 2022   269   +6.7% z+1.16 | 2023   271   +3.7% z+0.64 | 2024   269  -11.0% z-1.89 | 2025   270   -7.9% z-1.35 | 2026   178   -8.9% z-1.24 | HELD  1257   -3.1% z-1.14
+TOTAL CONTROL same-conference game: over                   ALL  1606   -5.2% z-2.20 | TRAIN   741   -5.5% z-1.57 up 0/4 | 2022   183  -20.4% z-2.92 | 2023   188   -4.5% z-0.65 | 2024   186   +5.7% z+0.81 | 2025   188   -6.8% z-0.98 | 2026   120   +3.8% z+0.44 | HELD   865   -5.0% z-1.55
+TOTAL CONTROL same-conference game: under                  ALL  1606   -3.5% z-1.49 | TRAIN   741   -3.3% z-0.93 up 1/4 | 2022   183  +11.9% z+1.70 | 2023   188   -4.4% z-0.63 | 2024   186  -14.6% z-2.09 | 2025   188   -2.3% z-0.33 | 2026   120  -12.4% z-1.43 | HELD   865   -3.8% z-1.17
+TOTAL cross-conference game: over                          ALL   618   -7.6% z-1.99 | TRAIN   258   -9.6% z-1.61 up 1/4 | 2022    80   -6.9% z-0.65 | 2023    78  -26.6% z-2.53 | 2024    78   -7.0% z-0.64 | 2025    75  +11.9% z+1.09 | 2026    49   +0.7% z+0.05 | HELD   360   -6.2% z-1.24
+TOTAL cross-conference game: under                         ALL   618   -1.3% z-0.34 | TRAIN   258   +0.7% z+0.12 up 1/4 | 2022    80   -1.8% z-0.16 | 2023    78  +17.5% z+1.66 | 2024    78   -1.7% z-0.16 | 2025    75  -20.9% z-1.92 | 2026    49  -10.7% z-0.79 | HELD   360   -2.8% z-0.55

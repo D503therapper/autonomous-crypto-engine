@@ -574,6 +574,7 @@ def tags(c, sports):
     t += daily_1202_tags(c, sports)                          # 12/2 daily studies: a top-minutes man sat the last game (the built -1's two records) + four leads
     t += daily_1203_tags(c, sports)                          # 12/3 daily studies: the college hoops resume dog (the built -1's record) + one NBA lead
     t += daily_1204_tags(c, sports)                          # 12/4 daily studies: the win that didn't cover / the loss that covered (football), the upset victim (the pros) - LEADS
+    t += daily_1205_tags(c, sports)                          # 12/5 daily studies: the weak building (the built weights' two records) + the early league game, the short night, AFC-NFC, the game after the best - LEADS
     t += daily_1119_tags(c, sports)                          # 11/19 daily studies: the NHL dog off a wire-to-wire win vs
     #                                                          a team that never led, the hoops two-scorer dog (two LEADS)
     return t + sharp
@@ -1186,6 +1187,74 @@ NCAAB_2H_ROAD_FAV_TAG = "college hoops second-half road team laying points (fade
 
 NCAAB_GLASS_NIGHT_TAG = "college hoops neutral-floor spread side beat up on the glass last game (fade) (lead)"   # 11/27 daily S2:
 NCAAB_VS_GLASS_NIGHT_TAG = "college hoops neutral-floor spread side across a team beat up on the glass last game (lead)"   # LEADS, judge at 40 each
+
+
+DAILY_1205_FROM = "2026-12-06"   # 12/5 daily studies (results/studies/daily_1205/; sports_building.py, sports_sched.short_night / nfl_cross / faced_best): logs from the 12/6 games
+NCAAB_BUILDING_FAV_TAG = "college hoops home small fav -150..-101 in a weak building (the -1's judge)"   # the BUILT weight's own
+#   record (sports.NCAAB_BUILDING_FROM / weigh_ncaab_building_fav): 357 of 723 where the close expected 386.4 (z -2.2),
+#   -11.6% (train -14.0% / held -10.0%, 9 of 9 seasons down, placebo 23 of 2,000). Judge at 50 graded: the faded
+#   favorites at -4% or better = the weight comes off; -12% or worse = the five checks for the full -0.02.
+NCAAB_BUILDING_SPREAD_TAG = "college hoops spread side getting points in a weak building (the rank weight's judge)"   # the visitor
+#   +1.5% on 3,440 (the home side laying them -10.5%, a random set as bad 0 of 2,000). Judge at 100 graded: under 50%
+#   covered = the rank weight comes off; 54%+ = the stack play's replay for a place in the stack.
+NCAAB_BUILDING_HOME_SPREAD_TAG = "college hoops home spread side laying points in a weak building (fade)"   # the other bench of the same games
+NCAAB_LEAGUE_HOME_SPREAD_TAG = "college hoops home spread side in a league game before Jan 1 (fade) (lead)"   # S1: ATS -9.2% on 972
+#   (train -7.3% / held -10.4%, 9 of 9 seasons down; against the non-league home side a random set as bad 46 of 2,000;
+#   laying points -11.7%). Judge at 60: 52%+ covered = dead.
+NCAAB_LEAGUE_ROAD_DOG_TAG = "college hoops road dog in a league game before Jan 1 (lead)"   # 160 of 412 against 147.1 (z +1.4), +4.4%
+#   (train +1.0% / held +6.5%) against -6.7% for the non-league road dog. Judge at 40: +10% or better = the five checks.
+NBA_SHORT_NIGHT_SPREAD_TAG = "NBA spread side whose top-3 minutes man had a short night last game, no blowout (lead)"   # S2: ATS +11.8%
+#   on 296 (train +20.5%, 4 of 4 / held +4.3%); about 33 a season. Judge at 30: under 50% covered = dead.
+NBA_VS_SHORT_NIGHT_DOG_TAG = "NBA dog facing a team whose top-3 minutes man had a short night last game (fade) (lead)"   # 25 of 97
+#   against 34.8 (z -2.1), -36.8% (train -53.6% / held -19.7%, placebo 12 of 2,000). Judge at 30.
+NFL_CROSS_HOME_DOG_TAG = "NFL home dog in a cross-conference game (fade) (lead)"   # S6: 64 of 211 against 77.8 (z -2.0), -20.8% (train
+#   -30.6% / held -13.2%, placebo 54 of 2,000); the first fair number 52 of 175 against 64.4; the same-conference home
+#   dog -3.5% early. Judge at 30.
+NFL_FACED_BEST_DOG_TAG = "NFL dog whose last game was against a top-tenth team (fade) (lead)"   # S7: 37 of 133 against 47.0 (z -1.8),
+#   -29.3% (train -19.2% / held -37.8%; on the road in that game 13 of 64; the first fair number 32 of 103 against 37.5,
+#   college football's 39 of 134 against 46.7). Judge at 30.
+
+
+def daily_1205_tags(c, sports):
+    """12/5 daily studies: the built weak-building weights' records + six LEADS (sports.mark_building / mark_1205's
+    stamps) - the leads are never read by the board."""
+    try:
+        if sports.pt_day(c) < DAILY_1205_FROM:
+            return []
+        t, lg, o, side = [], c.get("league"), c.get("odds") or 0, c.get("side")
+        dog, small = 100 <= o <= 350, -150 <= o <= -101
+        if c.get("market") == "spread":
+            try:
+                line = float(c.get("line"))
+            except (TypeError, ValueError):
+                line = None
+            if lg == "ncaab" and c.get("weak_building") is True and line is not None:
+                if side == "away" and line > 0:
+                    t.append(NCAAB_BUILDING_SPREAD_TAG)
+                if side == "home" and line < 0:
+                    t.append(NCAAB_BUILDING_HOME_SPREAD_TAG)
+            if lg == "ncaab" and c.get("league_early") is True and side == "home":
+                t.append(NCAAB_LEAGUE_HOME_SPREAD_TAG)
+            if lg == "nba" and c.get("short_night") is True:
+                t.append(NBA_SHORT_NIGHT_SPREAD_TAG)
+            return t
+        if c.get("market", "ml") != "ml":
+            return []
+        if lg == "ncaab":
+            if small and side == "home" and c.get("weak_building") is True:
+                t.append(NCAAB_BUILDING_FAV_TAG)
+            if dog and side == "away" and c.get("league_early") is True:
+                t.append(NCAAB_LEAGUE_ROAD_DOG_TAG)
+        if lg == "nba" and dog and c.get("vs_short_night") is True:
+            t.append(NBA_VS_SHORT_NIGHT_DOG_TAG)
+        if lg == "nfl" and dog:
+            if side == "home" and c.get("cross_conf") is True:
+                t.append(NFL_CROSS_HOME_DOG_TAG)
+            if c.get("faced_best") is True:
+                t.append(NFL_FACED_BEST_DOG_TAG)
+        return t
+    except Exception:                                        # noqa: BLE001 - a lead never breaks the board
+        return []
 
 
 DAILY_1204_FROM = "2026-12-05"   # 12/4 daily studies (results/studies/daily_1204/ S4 -> f4, S8 -> f8; sports_sched.last_result): logs from the 12/5 games

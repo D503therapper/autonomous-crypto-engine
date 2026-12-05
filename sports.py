@@ -1426,6 +1426,8 @@ def candidates(games, model, now=None, day=None, injuries=None):
     mark_sched(games, out)                            # 🗓️ 12/1 daily S1 / S2 / S7: the NBA dog's second night (-1) + two hockey leads
     mark_resume(games, out)                           # 🏆 12/3 daily S1 / S7: the college hoops resume dog (-1, Jan-Mar, away) + an NBA lead
     mark_last(games, out)                             # 🏈 12/4 daily S4 / S8: the win that didn't cover, the loss that covered, the upset victim (tracker leads)
+    mark_building(games, out)                         # 🏟️ 12/5 daily S4 / S1: the college hoops weak building (a fav weight + a spread rank weight) + the early league game (leads)
+    mark_1205(games, out, elo)                        # 🪫 12/5 daily S2 / S6 / S7: the NBA short night, the NFL cross-conference game, the game after the best (tracker leads)
     mark_ncaab_ranked_road(games, out, elo.get("ncaab"))   # 🏀 11/3 FABLE: the top-25 team on the road in Nov-Dec (fade)
     mark_ncaab_ats_gap(games, out)                    # 🏀 11/3 FABLE: the hot-ATS side (fade) / the cold one
     mark_ncaab_reb(games, out)                        # 🏀 11/3 FABLE: the glass - season rebound margin, both teams
@@ -1449,6 +1451,7 @@ def candidates(games, model, now=None, day=None, injuries=None):
     weigh_ncaab_eff_fav(games, out)                   # 🏀 11/3 DEEP: the slight favorite our efficiency ratings don't buy
     weigh_ncaab_new_coach_fav(games, out)             # 🏀 11/3 KNOWLEDGE (A): a first-year coach's small favorite, Jan-Mar
     weigh_ncaab_to_fav(out)                           # 🏀 11/3 KNOWLEDGE (A): the turnover-prone small favorite
+    weigh_ncaab_building_fav(out)                     # 🏟️ 12/5 daily S4: the small home favorite in a weak building (-1 point)
     weigh_ncaab_star_back_fav(out)                    # 🏀 11/4 EXPERT: the favorite in its star's 2nd game back
     weigh_ncaab_tp_net_fav(out)                       # 🏀 11/9 daily: the favorite lucky from three this season (-2)
     mark_ncaab_dog_read(out)                          # 🐶🏀 11/4 DOG EXPERT: the dog read (weights + ratings + knowledge)
@@ -4526,6 +4529,7 @@ def rank_p(c):
             + ncaab_star_back_spread_w(c)                      # (11/4 EXPERT: the star's 2nd game back -0.03 / +0.03 across)
             + ncaab_tuneup_spread_w(c)                         # (11/20 daily: off a non-D1 tune-up vs a team off a D1 game ±0.02)
             + ncaab_deep_spread_w(c)                           # (11/24 daily: the deep team on its second day -0.02 / +0.02 across)
+            + ncaab_building_spread_w(c)                       # (12/5 daily: the home team laying points in a weak building -0.02 / +0.02 across)
             + ncaab_across_spread_w(c)                         # (11/11 FABLE: ACROSS a lucky-from-three team +0.02 / a
             #                                                     top scorer out +0.03 - the built fades' other bench)
             + ncaaf_yard_luck_spread_w(c)                      # (11/10 daily: the college side 6+ a game over its yards -0.02)
@@ -6563,6 +6567,160 @@ def mark_resume(games, cands):
                 if seen[k] is not None:
                     c["vs_home_l3"] = bool(seen[k])
         except Exception:                                    # noqa: BLE001 - a weight never breaks the board
+            continue
+
+
+NCAAB_BUILDING_FROM = "2026-12-06"    # 🏟️ 12/5 DAILY STUDIES - S4 -> f4 (sports_building.py; results/studies/daily_1205/s_today.py s4,
+NCAAB_BUILDING_FAV_W = -0.01          # s_follow.py f4; SPORTS_FINDINGS "12/5 - DAILY STUDIES"): THE BUILDING. The books price home
+NCAAB_BUILDING_FAV_BAND = (-150, -101)   # court about flat; a team's own home edge is not flat and it carries over. HOME EDGE =
+NCAAB_BUILDING_SPREAD_W = 0.02        # (margin a game at home - margin a game on the road) / 2 over the TWO SEASONS BEFORE this one,
+#   Division I games on true home floors, 12+ of each, ranked among the teams that have one; the bottom fifth = a WEAK
+#   building (mostly good road teams - Toledo, Belmont, Charleston, UC Irvine this season). At ESPN's close 2018-26 the
+#   home team in one fails its number: ATS -8.4% on 5,066 (train 2018-21 -10.6% / held 2022-26 -6.6%, 8 of 9 seasons
+#   down, a random set of home sides as bad 2 of 2,000), LAYING POINTS -10.5% on 3,440 (train -11.9%, every held season
+#   down, 0 of 2,000; the visitor getting them +1.5% - about 53 covers in 100), and as a SMALL FAVORITE -150..-101 it
+#   won 357 of 723 where the close expected 386.4 (z -2.2), -11.6% (train -14.0% / held -10.0%, 9 of 9 seasons down,
+#   the open -9.7%, a price-matched set as bad 23 of 2,000) - the favorite slot's and the college max play's band.
+#   HONEST: a STEP, not a slope (the other four fifths of buildings sit on the base, -0.1% to -2.3% for the small
+#   favorite); the same read off ONE season back says it more quietly (ATS -6.2% on 4,910, the small favorite -8.7% on
+#   696); the home DOG in a weak building is at its price (477 of 1,253 against 463.4); the NBA and hockey twins lean
+#   the same way against the number (the NBA home team in a bottom-tenth building ATS -7.2% on 965, the hockey visitor
+#   as a favorite in a weak building 255 of 360 against 229.5) and are not built; ~1,400 cells were read that day; the
+#   stack play's own replay rows are not on this machine. SO, from the games of NCAAB_BUILDING_FROM (Pacific), true
+#   home floors only, WEIGHTS, never a gate, a pick or a size: (1) a college hoops HOME moneyline favorite in
+#   NCAAB_BUILDING_FAV_BAND in a weak building reads NCAAB_BUILDING_FAV_W on its weighed read (floor own - FAV_CAP) -
+#   HALF the usual favorite fade on purpose; it only ever lowers a favorite's read; (2) the SPREAD RANK reads
+#   -NCAAB_BUILDING_SPREAD_W on a home side laying points there and + on the visitor getting them (rank_p) - NOT in the
+#   1/2u stack play's stack until the stack play's own replay sees it (the 11/20 tune-up's path), so with leans off it
+#   changes no pick. Unread (no D1 set, a building without two seasons on file, a neutral floor) = nothing. No dog
+#   read, total or size moves. The tracker judges both (sports_leads.NCAAB_BUILDING_FAV_TAG at 50 graded: the faded
+#   favorites at -4% or better = the weight comes off, -12% or worse = the five checks for the full -0.02;
+#   NCAAB_BUILDING_SPREAD_TAG at 100: the visitor under 50% covered = off). None = off.
+DAILY_1205_LEADS_FROM = "2026-12-06"  # 🪫 12/5 DAILY STUDIES - S1 / S2 / S6 / S7 (results/studies/daily_1205/): stamps the TRACKER
+#   alone reads, never the board (nothing here cleared the five checks in a band the engine bets): league_early on a
+#   college hoops side (last season's league mates meeting before Jan 1 on a true home floor - the home side ATS -9.2%
+#   on 972, 9 of 9 seasons down; the road dog 160 of 412 against 147.1); short_night / vs_short_night on an NBA side (a
+#   top-3 minutes man played 60% or less of his minutes last game, no blowout: that team ATS +11.8% on 296, the dog
+#   facing it 25 of 97 against 34.8); cross_conf on an NFL side (the home dog in an AFC-NFC game 64 of 211 against
+#   77.8, the first fair number 52 of 175 against 64.4); faced_best on an NFL moneyline side (its last game was
+#   against a top-tenth team: the dog 37 of 133 against 47.0). Unread = no stamp. None = off.
+
+
+def mark_building(games, cands):
+    """🏟️ 12/5: weak_building on a college hoops side (ml / spread) of a true home game whose HOME team's building is
+    in the bottom fifth of home edges (sports_building.weak) - True / False, unread = no stamp; from
+    NCAAB_BUILDING_FROM. league_early on the same sides from DAILY_1205_LEADS_FROM (sports_building.league_early)."""
+    if not NCAAB_BUILDING_FROM and not DAILY_1205_LEADS_FROM:
+        return
+    hoops = [c for c in cands if c.get("league") == "ncaab" and c.get("market") in ("ml", "spread")
+             and c.get("side") in ("home", "away")]
+    if not hoops:
+        return
+    try:
+        import sports_building as sb_
+    except Exception:                                        # noqa: BLE001
+        return
+    seen = {}
+    for c in hoops:
+        g = (games or {}).get(c.get("game_id")) or {}
+        start = str(g.get("start") or c.get("start") or "")
+        if len(start) < 10 or not g.get("home") or not g.get("away") or str(g.get("stype") or "2") != "2":
+            continue
+        gid, day = g.get("id") or c.get("game_id"), pt_day(c) or ""
+        try:
+            if gid not in seen:
+                neutral = str(g.get("neutral") or "0") == "1"
+                seen[gid] = (None if neutral else sb_.weak(games, g["home"], start), sb_.league_early(games, g))
+            wk, le = seen[gid]
+            if NCAAB_BUILDING_FROM and day >= NCAAB_BUILDING_FROM and wk is not None:
+                c["weak_building"] = bool(wk)
+            if DAILY_1205_LEADS_FROM and day >= DAILY_1205_LEADS_FROM and le is not None:
+                c["league_early"] = bool(le)
+        except Exception:                                    # noqa: BLE001 - a weight never breaks the board
+            continue
+
+
+def weigh_ncaab_building_fav(cands):
+    """🏟️ 12/5: the college hoops HOME moneyline favorite in NCAAB_BUILDING_FAV_BAND in a weak building - its weighed
+    read goes down NCAAB_BUILDING_FAV_W (floor own - FAV_CAP). A weight, never a trigger; it only lowers a read."""
+    if not NCAAB_BUILDING_FROM:
+        return
+    for c in cands:
+        if c.get("league") != "ncaab" or c.get("market") != "ml" or c.get("side") != "home" or c.get("weak_building") is not True:
+            continue
+        if not (NCAAB_BUILDING_FAV_BAND[0] <= (c.get("odds") or 0) <= NCAAB_BUILDING_FAV_BAND[1]):
+            continue
+        if c.get("edge_own") is None or not c.get("dec") or (pt_day(c) or "") < NCAAB_BUILDING_FROM:
+            continue
+        own = (c["edge_own"] + 1) / c["dec"]
+        base = c["w_p"] if c.get("w_p") is not None else own
+        c["w_p"] = round(min(0.95, max(0.05, max(own - FAV_CAP, base + NCAAB_BUILDING_FAV_W))), 4)
+        c["building_fav"] = True
+
+
+def ncaab_building_spread_w(c):
+    """🏟️ 12/5: the rank weight on a college hoops SPREAD side of a true home game in a weak building: the home side
+    laying points -NCAAB_BUILDING_SPREAD_W, the visitor getting them +; anything else / unread = 0."""
+    if not NCAAB_BUILDING_FROM or c.get("league") != "ncaab" or c.get("market") != "spread" or c.get("weak_building") is not True:
+        return 0.0
+    if (pt_day(c) or "") < NCAAB_BUILDING_FROM:
+        return 0.0
+    try:
+        line = float(c.get("line"))
+    except (TypeError, ValueError):
+        return 0.0
+    if c.get("side") == "home" and line < 0:
+        return -NCAAB_BUILDING_SPREAD_W
+    if c.get("side") == "away" and line > 0:
+        return NCAAB_BUILDING_SPREAD_W
+    return 0.0
+
+
+def mark_1205(games, cands, elo=None):
+    """🪫 12/5 (the tracker's leads): short_night / vs_short_night on an NBA side (sports_sched.short_night), cross_conf
+    on an NFL side (sports_sched.nfl_cross), faced_best on an NFL moneyline side (sports_sched.faced_best off the
+    engine's ratings). Never read by the board; unread = no stamp."""
+    if not DAILY_1205_LEADS_FROM:
+        return
+    try:
+        import sports_sched as ss
+    except Exception:                                        # noqa: BLE001
+        return
+    seen = {}
+    for c in cands:
+        lg, side = c.get("league"), c.get("side")
+        if lg not in ("nba", "nfl") or side not in ("home", "away") or c.get("market", "ml") not in ("ml", "spread"):
+            continue
+        g = (games or {}).get(c.get("game_id")) or {}
+        start = str(g.get("start") or c.get("start") or "")
+        if len(start) < 16 or not g.get("home") or not g.get("away") or str(g.get("stype") or "2") != "2":
+            continue
+        if (pt_day(c) or "") < DAILY_1205_LEADS_FROM:
+            continue
+        other = "away" if side == "home" else "home"
+        gid = g.get("id") or c.get("game_id")
+        try:
+            if lg == "nba":
+                for who in (side, other):
+                    if (gid, who) not in seen:
+                        seen[(gid, who)] = ss.short_night(games, lg, g[who], start)
+                me, th = seen[(gid, side)], seen[(gid, other)]
+                if me is not None:
+                    c["short_night"] = bool(me)
+                if th is not None:
+                    c["vs_short_night"] = bool(th)
+            else:
+                if (gid, "x") not in seen:
+                    seen[(gid, "x")] = None if str(g.get("neutral") or "0") == "1" else ss.nfl_cross(g)
+                if seen[(gid, "x")] is not None:
+                    c["cross_conf"] = bool(seen[(gid, "x")])
+                r = getattr((elo or {}).get("nfl"), "r", None)
+                if c.get("market", "ml") == "ml" and r:
+                    if (gid, side) not in seen:
+                        seen[(gid, side)] = ss.faced_best(games, lg, g[side], start, g[other], r)
+                    if seen[(gid, side)] is not None:
+                        c["faced_best"] = bool(seen[(gid, side)])
+        except Exception:                                    # noqa: BLE001 - a lead never breaks the board
             continue
 
 

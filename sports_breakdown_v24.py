@@ -179,10 +179,26 @@ PLAIN_LOSS = (" lost their last one, ", " dropped their last game ")   # the pla
 #   only for a leg whose read carries "the favorite lost its last" (the weight gets its fact, never a beatdown)
 
 
+RATED_ONLY = True      # 🏫 12/5 board check: _tougher answers "no" for an opponent the ratings don't hold (False = as before)
+SEASON_FAIR = True     # 🏫 12/5 board check - THE OAKLAND CLASS, THE SEASON SCOREBOARD AND THE DOG RECORD (the Nebraska +110
+#   card: "Nebraska gives up 67 points a game this year; Creighton gives up 76. Our D is the better one." - Creighton's
+#   schedule ran 82 rating points tougher (Louisville, Gonzaga, Iowa, TCU, Michigan); the NC A&T -5.5 card: "NC A&T scores
+#   80 points a game this year; MD Eastern manages 60" - 90 of ours a night against Wash Adventist, theirs at Wake Forest,
+#   High Point, DePaul, a schedule 260 points tougher - and "7 losses in 7 games as the underdog for MD Eastern", six of
+#   the seven at teams rated above NC A&T). The 11/24 / 12/3 guards covered the refill (fill_facts) and the sell lines;
+#   the first pool (more_facts' season scoring lines) and the deep refill's dog / favorite record of THEIRS did not ask.
+#   From breakdown VERSION 92, in college: the season scoring comparison reads Division I games only in hoops (and says
+#   so), is no line when their schedule ran SCHED_EDGE+ tougher than ours, and THEIR record as the dog / the favorite
+#   with a loss to a team rated above us in it is no line. False = as before.
+
+
 def _tougher(x, tid, our_id, e):
     """In game x, was tid's opponent rated above our team (our_id)? No ratings = no (the old reading)."""
     if e is None:
         return False
+    if RATED_ONLY and _opp_id(x, tid) not in e.r:
+        return False                                     # (🏫 12/5: a school the ratings don't hold - a non-D1 tune-up -
+        #                                                  read as 1,500, "above" every team under it. Unknown = no.)
     return e.r.get(_opp_id(x, tid), 1500.0) > e.r.get(our_id, 1500.0)
 
 
@@ -2695,6 +2711,8 @@ def deep_facts(leg, v, g, us, them, tid, oid, lg, s_ours, s_theirs, r_ours, r_th
                      f"🏦 When the book makes {us} the favorite they won {_of(w, w + lo)} this year.",
                      f"🏦 {w} wins in {w + lo} games as the favorite for {us} this season."])
             w, lo = role_record(r_theirs, oid, his)
+            if SEASON_FAIR and unfair_losses([x for x in r_theirs or [] if ml_role(x, oid) == his], oid, tid, e, lg):
+                w = lo = 0                                # (🏫 12/5: lost in that role to teams rated above us - no line)
             if w + lo >= ROLE_MIN and (lo >= 3 and lo * 20 >= (w + lo) * 9 if dog else lo >= 3 and lo >= 2 * w):   # (a favorite that loses 45%+)
                 say("role_t", [f"💸 {them} lost {_of(lo, w + lo)} as the favorite this year. That's a favorite that loses.",
                                f"💸 When the book makes {them} the favorite, they lost {_of(lo, w + lo)} this year.",
@@ -3784,21 +3802,33 @@ def more_facts(leg, v, g, us, them, the_us, the_them, pro, tid, oid, start, s_ou
 
     # season scoring: our offense or our defense better than theirs on the year (10+ games pro, 4+ college)
     need = 4 if lg in ("ncaaf",) else 8
-    if len(r_ours) >= need and len(r_theirs) >= need:
-        pg_u, pg_t = _per_game(r_ours, tid), _per_game(r_theirs, oid)
+    yr_ours, yr_theirs, _yr_ok, _yr_d1 = r_ours, r_theirs, True, False
+    if SEASON_FAIR and lg in SCHEDULE_FAIR:               # 🏫 12/5: D1 games only in hoops, never against a schedule
+        yr_ours, yr_theirs = _real(r_ours, tid, lg), _real(r_theirs, oid, lg)   # clearly tougher than ours
+        _yr_d1 = len(yr_ours) != len(r_ours) or len(yr_theirs) != len(r_theirs)
+        try:
+            import sports_card_sell as _cs5
+            _yr_ok = e is None or bool(_cs5.fair_cmp(yr_ours, yr_theirs, tid, oid, e))
+        except Exception:                                 # noqa: BLE001
+            _yr_ok = True
+    _d1w = (lambda ws: [w.replace(" this year", " against D1 teams").replace("On the year ", "Against D1 teams ")
+                        .replace(" this season", " against D1 teams").replace(" on the season", " against D1 teams")
+                        .replace(" on the year", " against D1 teams") for w in ws]) if _yr_d1 else (lambda ws: ws)
+    if _yr_ok and len(yr_ours) >= need and len(yr_theirs) >= need:
+        pg_u, pg_t = _per_game(yr_ours, tid), _per_game(yr_theirs, oid)
         fmt = (lambda x: f"{x:.1f}") if nhl or lg == "mlb" else (lambda x: f"{round(x)}")
         if pg_u[1] < pg_t[1] - (0.3 if nhl or lg == "mlb" else 3) and fmt(pg_u[1]) not in body \
                 and season_still(r_theirs, oid, 1, lg):      # (🧊 11/27: never "leaking 21" off a defense that stopped leaking)
-            add.append(v.say("f_wall", [f"🛡️ {us} {vb(us, 'give', 'gives')} up {fmt(pg_u[1])} {unit} a game this year; {them} {vb(them, 'give', 'gives')} up {fmt(pg_t[1])}. Our D is the better one.",
+            add.append(v.say("f_wall", _d1w([f"🛡️ {us} {vb(us, 'give', 'gives')} up {fmt(pg_u[1])} {unit} a game this year; {them} {vb(them, 'give', 'gives')} up {fmt(pg_t[1])}. Our D is the better one.",
                                         f"🛡️ On the year {us} {vb(us, 'allow', 'allows')} {fmt(pg_u[1])} a game, {them} {fmt(pg_t[1])}. Our D shows up.",
-                                        f"🛡️ {them} {vb(them, 'are', 'is')} leaking {fmt(pg_t[1])} {unit} a game this season. {us} {vb(us, 'hold', 'holds')} teams to {fmt(pg_u[1])}."]))
+                                        f"🛡️ {them} {vb(them, 'are', 'is')} leaking {fmt(pg_t[1])} {unit} a game this season. {us} {vb(us, 'hold', 'holds')} teams to {fmt(pg_u[1])}."])))
         if pg_u[0] > pg_t[0] + (0.3 if nhl or lg == "mlb" else 3) and fmt(pg_u[0]) not in body \
                 and season_still(r_theirs, oid, 0, lg):      # (11/18: both when
             #   both are true - the offense AND the defense better on the year are two facts for our side)
-            add.append(v.say("f_gpg", [f"📊 {us} {vb(us, 'score', 'scores')} {fmt(pg_u[0])} {unit} a game this year; {them} {vb(them, 'manage', 'manages')} {fmt(pg_t[0])}.",
+            add.append(v.say("f_gpg", _d1w([f"📊 {us} {vb(us, 'score', 'scores')} {fmt(pg_u[0])} {unit} a game this year; {them} {vb(them, 'manage', 'manages')} {fmt(pg_t[0])}.",
                                        f"📊 Offense: {us} {vb(us, 'are', 'is')} putting up {fmt(pg_u[0])} a game on the season, {them} {fmt(pg_t[0])}.",
                                        f"📊 {us} at {fmt(pg_u[0])} {unit} a game this year. {them} at {fmt(pg_t[0])}. Ours scores more.",
-                                       f"📊 {us} put up {fmt(pg_u[0])} a game on the year; {them} can only find {fmt(pg_t[0])}."]))
+                                       f"📊 {us} put up {fmt(pg_u[0])} a game on the year; {them} can only find {fmt(pg_t[0])}."])))
 
     # hockey: puck luck, the unlucky record, the 40-shot night
     if nhl:
@@ -3906,16 +3936,16 @@ def more_facts(leg, v, g, us, them, the_us, the_them, pro, tid, oid, start, s_ou
             add.append(v.say("f_theirrec", [f"📋 {them} come in {rt} on the year.",
                                             f"📋 {rt} for {them} this season - more L's than W's.",
                                             f"📋 {them} sit {rt}. Losing record."], fact=True))
-    if len(r_ours) >= need and len(r_theirs) >= need and not any(str(x)[:1] in "🛡📊" and "this year" in str(x) or
-                                                                 "on the year" in str(x) or "this season" in str(x)
-                                                                 for x in add if str(x)[:1] in "🛡📊"):
-        pg_u, pg_t = _per_game(r_ours, tid), _per_game(r_theirs, oid)
+    if _yr_ok and len(yr_ours) >= need and len(yr_theirs) >= need and not any(
+            str(x)[:1] in "🛡📊" and "this year" in str(x) or "on the year" in str(x) or "this season" in str(x)
+            or (str(x)[:1] in "🛡📊" and "gainst D1 teams" in str(x)) for x in add if str(x)[:1] in "🛡📊"):
+        pg_u, pg_t = _per_game(yr_ours, tid), _per_game(yr_theirs, oid)   # (🏫 12/5 SEASON_FAIR: D1 games, a fair schedule)
         mu, mt = pg_u[0] - pg_u[1], pg_t[0] - pg_t[1]
         fm = (lambda x: f"{abs(x):.1f}") if nhl or lg == "mlb" else (lambda x: f"{round(abs(x))}")
         if mu >= (0.3 if nhl or lg == "mlb" else 2) and mt <= -(0.2 if nhl or lg == "mlb" else 1):
-            add.append(v.say("f_margin", [f"📊 On the year {us} win by {fm(mu)} a game on average; {them} lose by {fm(mt)}.",
-                                          f"📊 {us} outscore teams by {fm(mu)} a game this year. {them} get outscored by {fm(mt)}.",
-                                          f"📊 This season: {us} plus {fm(mu)} a game on the scoreboard, {them} minus {fm(mt)}."], fact=True))
+            add.append(v.say("f_margin", _d1w([f"📊 On the year {us} win by {fm(mu)} a game on average; {them} lose by {fm(mt)}.",
+                                               f"📊 {us} outscore teams by {fm(mu)} a game this year. {them} get outscored by {fm(mt)}."]
+                                              + ([] if _yr_d1 else [f"📊 This season: {us} plus {fm(mu)} a game on the scoreboard, {them} minus {fm(mt)}."])), fact=True))
     return [x for x in add if x]
 
 
@@ -4029,7 +4059,7 @@ def long_dog(leg, read=None):
         return False
 
 
-def _tails(lean, us, them, trash=False, beat=False, long=False):
+def _tails(lean, us, them, trash=False, beat=False, long=False, plain=False):
     """What the one-liner says after the fact (the owner, 10/23: "throw out cuss words and use our lingo ... talk about
     the team itself getting their cheeks clapped or spanked"). lean: no hype, no units talk (the units line has it).
     trash: a fact says the other side's been bad (a skid, a blowout loss) - "trash ass team" is fair. beat: a beatdown
@@ -4065,15 +4095,23 @@ def _tails(lean, us, them, trash=False, beat=False, long=False):
     return out
 
 
-def _spin(key, ways, lean, us, them, em, trash=False, beat=False, names=(), long=False):
+PLAIN_TAIL = True      # 🥊 12/5: a plain loss line (PLAIN_LOSS) never carries a tail about THEM (False = as before)
+
+
+def _spin(key, ways, lean, us, them, em, trash=False, beat=False, names=(), long=False, plain=False):
     """Every way to say a fact x every tail, in a few shapes (the owner, 10/23: never 'Team fact. Kicker.' every time)."""
     tails = _tails(lean, us, them, trash=trash, beat=beat, long=long)
+    if plain and PLAIN_TAIL and them:
+        # 🥊 12/5 board check (the Nebraska +110 card: "Creighton ain't ready for this shit — Creighton dropped their last
+        # game 96-69 to Louisville" - Louisville are rated above Nebraska): the 12/3 rule said the loss plain and still
+        # hung the everyday trash tails on it. A loss to a team rated above us carries a tail about OUR side only.
+        tails = [f"We on {us}.", f"Give me {us}.", f"We got {us}.", f"Ride {us}.", f"We riding {us}."] if not lean else tails
     opts, tags = [], []
     for i, w in enumerate(ways):
         W = w.strip().rstrip(".") + "."
         W = W[:1].upper() + W[1:]
         for j, t in enumerate(tails):
-            shape = (i + j) % 3 if ":" not in t else 0
+            shape = (i + j) % 3 if ":" not in t and not (plain and PLAIN_TAIL) else 0   # (a plain loss: "Fact. Tail.")
             if shape == 0:
                 opts.append(f"{em} {W} {t}")
             elif shape == 1:
@@ -4302,7 +4340,7 @@ def why_line(leg, v, g, us, them, the_us, the_them, rec_u=None, n_hot=0, rec_t=N
         ways = whyf["their last loss"]
         plain = any(x in w for w in ways for x in PLAIN_LOSS)   # (🥊 12/3: a loss to a team rated above us - said plain)
         blow = not plain and any(_score_gap(w) >= 14 for w in ways)
-        pools.append(S("w_their_loss", ways, "📅" if plain else "🥊", trash=blow, beat=blow))
+        pools.append(S("w_their_loss", ways, "📅" if plain else "🥊", trash=blow, beat=blow, plain=plain))
     if "cold opponent" in whyf:
         pools.append(S("w_cold", whyf["cold opponent"], "🧊", trash=True))
     if "their road record" in whyf:
