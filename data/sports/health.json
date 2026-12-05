@@ -1,9 +1,9 @@
 {
- "at": "2026-12-05T00:01Z",
+ "at": "2026-12-05T00:06Z",
  "fixes": [],
  "problems": [],
  "ok": [
-  "live watcher fresh (10s)",
+  "live watcher fresh (74s)",
   "every finished pick graded",
   "scores route up (200)",
   "question box answers",
@@ -19,12 +19,17 @@
   "every upcoming game has its real teams",
   "studies ran 3h ago",
   "simulator ran 3h ago",
-  "engine ran 19 min ago",
+  "engine ran 24 min ago",
   "pacer running",
   "tennis slate on time",
   "main board up"
  ],
  "history": [
+  {
+   "at": "2026-12-05T00:06Z",
+   "fixes": [],
+   "problems": []
+  },
   {
    "at": "2026-12-05T00:01Z",
    "fixes": [],
@@ -556,19 +561,6 @@
     "live tennis scores: tennis Gonzalez vs Strakhova: no points for 137s",
     "live tennis points: none of 2 live matches has points + server on the 1-second route",
     "card audit: SHORT CARD - UC Davis (2026-12-03): a short card: 4 fact lines on a unit play, the floor is 6 - the engine holds no more facts for this side (a new season, a team we don't fully see, or a side with little going for it but the price)"
-   ]
-  },
-  {
-   "at": "2026-12-03T16:08Z",
-   "fixes": [
-    "live board 10 min stale with games on - sports-live.yml already running"
-   ],
-   "problems": [
-    "live tennis scores: tennis Tona vs Vogt: no points for 385s",
-    "live tennis scores: tennis Cherubini vs Rencheli: no points for 385s",
-    "live tennis scores: tennis Gonzalez vs Strakhova: no points for 385s",
-    "live tennis scores: tennis Semenistaja vs Labrana: no points for 385s",
-    "live tennis points: none of 4 live matches has points + server on the 1-second route"
    ]
   }
  ]
