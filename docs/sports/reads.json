@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-05T21:08Z",
+ "updated": "2026-12-05T21:22Z",
  "games": [
   {
    "id": "ncaab:401909745",
@@ -471,8 +471,8 @@
    "away": "Cleveland St",
    "home": "Purdue FW",
    "h1": null,
-   "why": "started",
-   "done": false,
+   "why": "final",
+   "done": true,
    "board": null,
    "lean": null
   },
@@ -531,8 +531,8 @@
    "away": "Furman",
    "home": "UNC Greensboro",
    "h1": null,
-   "why": "started",
-   "done": false,
+   "why": "final",
+   "done": true,
    "board": null,
    "lean": null
   },
@@ -666,8 +666,8 @@
    "away": "Mercyhurst",
    "home": "Morgan St",
    "h1": null,
-   "why": "started",
-   "done": false,
+   "why": "final",
+   "done": true,
    "board": null,
    "lean": null
   },
@@ -756,7 +756,7 @@
    "home": "Lindenwood",
    "h1": null,
    "why": "on_board",
-   "done": false,
+   "done": true,
    "board": "play",
    "lean": {
     "team": "Lindenwood",
@@ -771,7 +771,7 @@
      "rolling off a blowout win",
      "out-rebounding people by +10.0 a game to their +3.4 - the books don't price the glass (5 of 5 seasons)"
     ],
-    "result": null
+    "result": "lost"
    }
   },
   {
@@ -784,8 +784,8 @@
    "away": "Pensacola Chrs",
    "home": "West Florida",
    "h1": null,
-   "why": "started",
-   "done": false,
+   "why": "final",
+   "done": true,
    "board": null,
    "lean": null
   },
@@ -874,8 +874,8 @@
    "away": "TCU",
    "home": "Notre Dame",
    "h1": null,
-   "why": "started",
-   "done": false,
+   "why": "final",
+   "done": true,
    "board": null,
    "lean": null
   },
@@ -919,8 +919,8 @@
    "away": "Western KY",
    "home": "Evansville",
    "h1": null,
-   "why": "started",
-   "done": false,
+   "why": "final",
+   "done": true,
    "board": null,
    "lean": null
   },
@@ -949,8 +949,8 @@
    "away": "Wright St",
    "home": "Green Bay",
    "h1": null,
-   "why": "started",
-   "done": false,
+   "why": "final",
+   "done": true,
    "board": null,
    "lean": null
   },
@@ -1222,6 +1222,36 @@
    "lean": null
   },
   {
+   "id": "ncaab:401926147",
+   "league": "ncaab",
+   "emoji": "\ud83c\udfc0",
+   "sport": "College Basketball",
+   "season": "regular season",
+   "start": "2026-12-05T21:00Z",
+   "away": "Denver",
+   "home": "SIUE",
+   "h1": null,
+   "why": "started",
+   "done": false,
+   "board": null,
+   "lean": null
+  },
+  {
+   "id": "ncaab:401913421",
+   "league": "ncaab",
+   "emoji": "\ud83c\udfc0",
+   "sport": "College Basketball",
+   "season": "regular season",
+   "start": "2026-12-05T21:00Z",
+   "away": "E Washington",
+   "home": "N Colorado",
+   "h1": null,
+   "why": "started",
+   "done": false,
+   "board": null,
+   "lean": null
+  },
+  {
    "id": "ncaaf:401934106",
    "league": "ncaaf",
    "emoji": "\ud83c\udfc8",
@@ -1230,6 +1260,36 @@
    "start": "2026-12-05T21:00Z",
    "away": "Montana",
    "home": "Tarleton St",
+   "h1": null,
+   "why": "started",
+   "done": false,
+   "board": null,
+   "lean": null
+  },
+  {
+   "id": "ncaab:401911536",
+   "league": "ncaab",
+   "emoji": "\ud83c\udfc0",
+   "sport": "College Basketball",
+   "season": "regular season",
+   "start": "2026-12-05T21:00Z",
+   "away": "North Dakota",
+   "home": "UTEP",
+   "h1": null,
+   "why": "started",
+   "done": false,
+   "board": null,
+   "lean": null
+  },
+  {
+   "id": "ncaab:401920738",
+   "league": "ncaab",
+   "emoji": "\ud83c\udfc0",
+   "sport": "College Basketball",
+   "season": "regular season",
+   "start": "2026-12-05T21:00Z",
+   "away": "Northwestern",
+   "home": "BYU",
    "h1": null,
    "why": "started",
    "done": false,
@@ -1252,35 +1312,79 @@
    "lean": null
   },
   {
-   "id": "ncaab:401929279",
+   "id": "ncaab:401917382",
    "league": "ncaab",
    "emoji": "\ud83c\udfc0",
-   "h1": {
-    "team": "Temple",
-    "p": 0.516,
-    "tie": 0.043,
-    "name": "1st half"
-   },
    "sport": "College Basketball",
    "season": "regular season",
-   "start": "2026-12-05T21:45Z",
-   "away": "Temple",
-   "home": "Penn",
-   "why": "no_value",
+   "start": "2026-12-05T21:00Z",
+   "away": "Sacramento St",
+   "home": "Utah Valley",
+   "h1": null,
+   "why": "started",
+   "done": false,
    "board": null,
-   "lean": {
-    "team": "Temple",
-    "opp": "Penn",
-    "market": "ml",
-    "line": null,
-    "odds": -142,
-    "p": 0.553,
-    "win_p": 0.553,
-    "reasons": [
-     "sharp money moving this way",
-     "a small favorite away from home in Nov-Dec - those lose to their price (8 of 8 seasons)"
-    ]
-   }
+   "lean": null
+  },
+  {
+   "id": "ncaab:401917560",
+   "league": "ncaab",
+   "emoji": "\ud83c\udfc0",
+   "sport": "College Basketball",
+   "season": "regular season",
+   "start": "2026-12-05T21:00Z",
+   "away": "San Diego",
+   "home": "Wyoming",
+   "h1": null,
+   "why": "started",
+   "done": false,
+   "board": null,
+   "lean": null
+  },
+  {
+   "id": "ncaab:401925069",
+   "league": "ncaab",
+   "emoji": "\ud83c\udfc0",
+   "sport": "College Basketball",
+   "season": "regular season",
+   "start": "2026-12-05T21:00Z",
+   "away": "Texas A&M-CC",
+   "home": "Nicholls",
+   "h1": null,
+   "why": "started",
+   "done": false,
+   "board": null,
+   "lean": null
+  },
+  {
+   "id": "ncaab:401921880",
+   "league": "ncaab",
+   "emoji": "\ud83c\udfc0",
+   "sport": "College Basketball",
+   "season": "regular season",
+   "start": "2026-12-05T21:00Z",
+   "away": "USC",
+   "home": "Oregon",
+   "h1": null,
+   "why": "started",
+   "done": false,
+   "board": null,
+   "lean": null
+  },
+  {
+   "id": "ncaab:401911823",
+   "league": "ncaab",
+   "emoji": "\ud83c\udfc0",
+   "sport": "College Basketball",
+   "season": "regular season",
+   "start": "2026-12-05T21:00Z",
+   "away": "Wofford",
+   "home": "Mercer",
+   "h1": null,
+   "why": "started",
+   "done": false,
+   "board": null,
+   "lean": null
   },
   {
    "id": "ncaab:401917385",
@@ -1350,7 +1454,7 @@
    "emoji": "\ud83c\udfc0",
    "h1": {
     "team": "Portland St",
-    "p": 0.683,
+    "p": 0.682,
     "tie": 0.038,
     "name": "1st half"
    },
@@ -1437,7 +1541,7 @@
    "emoji": "\ud83c\udfc0",
    "h1": {
     "team": "Miami",
-    "p": 0.948,
+    "p": 0.947,
     "tie": 0.011,
     "name": "1st half"
    },
@@ -1559,7 +1663,7 @@
    "emoji": "\ud83c\udfc0",
    "h1": {
     "team": "Houston",
-    "p": 0.92,
+    "p": 0.919,
     "tie": 0.015,
     "name": "1st half"
    },
@@ -1680,8 +1784,8 @@
    "emoji": "\ud83c\udfc0",
    "h1": {
     "team": "Utah State",
-    "p": 0.931,
-    "tie": 0.013,
+    "p": 0.93,
+    "tie": 0.014,
     "name": "1st half"
    },
    "sport": "College Basketball",
@@ -1786,8 +1890,8 @@
     "market": "ml",
     "line": null,
     "odds": -278,
-    "p": 0.738,
-    "win_p": 0.738,
+    "p": 0.737,
+    "win_p": 0.737,
     "reasons": [
      "the stronger team",
      "sharp money moving this way",
@@ -1911,7 +2015,7 @@
     "line": 9.5,
     "odds": -105,
     "p": 0.503,
-    "win_p": 0.151,
+    "win_p": 0.15,
     "reasons": [
      "sharp money moving this way"
     ]
@@ -2042,7 +2146,7 @@
    "emoji": "\ud83c\udfc0",
    "h1": {
     "team": "Abilene Chrstn",
-    "p": 0.53,
+    "p": 0.529,
     "tie": 0.043,
     "name": "1st half"
    },
@@ -2102,7 +2206,7 @@
    "emoji": "\ud83c\udfc0",
    "h1": {
     "team": "Boston College",
-    "p": 0.885,
+    "p": 0.884,
     "tie": 0.02,
     "name": "1st half"
    },
@@ -2147,8 +2251,8 @@
     "market": "ml",
     "line": null,
     "odds": -258,
-    "p": 0.726,
-    "win_p": 0.726,
+    "p": 0.725,
+    "win_p": 0.725,
     "reasons": [
      "the stronger team",
      "opponent's body clock is off",
@@ -2238,9 +2342,9 @@
     "team": "East Texas A&M",
     "opp": "SF Austin",
     "market": "spread",
-    "line": 11.5,
-    "odds": -103,
-    "p": 0.505,
+    "line": 12.5,
+    "odds": -118,
+    "p": 0.506,
     "win_p": 0.112,
     "reasons": []
    }
@@ -2309,7 +2413,7 @@
    "emoji": "\ud83c\udfc0",
    "h1": {
     "team": "Belmont",
-    "p": 0.649,
+    "p": 0.648,
     "tie": 0.04,
     "name": "1st half"
    },
@@ -2339,7 +2443,7 @@
    "emoji": "\ud83c\udfc0",
    "h1": {
     "team": "Montana St",
-    "p": 0.675,
+    "p": 0.674,
     "tie": 0.038,
     "name": "1st half"
    },
@@ -2357,7 +2461,7 @@
     "line": 6.5,
     "odds": -108,
     "p": 0.5,
-    "win_p": 0.25,
+    "win_p": 0.251,
     "reasons": [
      "altitude edge"
     ]
@@ -2399,7 +2503,7 @@
    "emoji": "\ud83c\udfc0",
    "h1": {
     "team": "Iowa State",
-    "p": 0.747,
+    "p": 0.746,
     "tie": 0.034,
     "name": "1st half"
    },
@@ -2457,8 +2561,8 @@
    "emoji": "\ud83c\udfc8",
    "h1": {
     "team": "Indiana",
-    "p": 0.661,
-    "tie": 0.03,
+    "p": 0.66,
+    "tie": 0.031,
     "name": "1st half"
    },
    "sport": "College Football",
@@ -2474,7 +2578,7 @@
     "market": "spread",
     "line": -14.0,
     "odds": -110,
-    "p": 0.522,
+    "p": 0.529,
     "win_p": 0.711,
     "reasons": [
      "sharp money moving this way",
@@ -2564,7 +2668,7 @@
     "market": "spread",
     "line": 17.5,
     "odds": -115,
-    "p": 0.511,
+    "p": 0.512,
     "win_p": 0.05,
     "reasons": [
      "their top scorer Daniel Freitag (16.8 a game) missed their last game - the books under-price that (4 of 4 seasons)"
@@ -2654,9 +2758,9 @@
     "team": "Cal Poly",
     "opp": "Santa Barbara",
     "market": "spread",
-    "line": 10.5,
-    "odds": -107,
-    "p": 0.504,
+    "line": 11.5,
+    "odds": -118,
+    "p": 0.505,
     "win_p": 0.129,
     "reasons": []
    }
@@ -2667,7 +2771,7 @@
    "emoji": "\ud83c\udfc0",
    "h1": {
     "team": "Utah Tech",
-    "p": 0.552,
+    "p": 0.551,
     "tie": 0.043,
     "name": "1st half"
    },
@@ -2684,8 +2788,8 @@
     "market": "ml",
     "line": null,
     "odds": -155,
-    "p": 0.597,
-    "win_p": 0.597,
+    "p": 0.596,
+    "win_p": 0.596,
     "reasons": [
      "the stronger team"
     ]
@@ -2714,8 +2818,8 @@
     "market": "ml",
     "line": null,
     "odds": -142,
-    "p": 0.563,
-    "win_p": 0.563,
+    "p": 0.562,
+    "win_p": 0.562,
     "reasons": [
      "wins inside - the glass / few 3s (beat its price 3 of 3 seasons)",
      "the turnover matchup is ours by 7.4 a 100 possessions (what each team forces against what it gives away) - the dog on the wrong end of that lost -17% to its price (5 of 5 seasons)",
@@ -2729,7 +2833,7 @@
    "emoji": "\ud83c\udfc0",
    "h1": {
     "team": "Colorado",
-    "p": 0.568,
+    "p": 0.567,
     "tie": 0.043,
     "name": "1st half"
    },
@@ -2759,7 +2863,7 @@
    "emoji": "\ud83c\udfc0",
    "h1": {
     "team": "Trail Blazers",
-    "p": 0.563,
+    "p": 0.554,
     "tie": 0.036,
     "name": "1st half"
    },
@@ -2775,9 +2879,9 @@
     "opp": "Grizzlies",
     "market": "ml",
     "line": null,
-    "odds": -192,
-    "p": 0.62,
-    "win_p": 0.62,
+    "odds": -181,
+    "p": 0.608,
+    "win_p": 0.608,
     "reasons": [
      "the stronger team",
      "wins inside - the glass / few 3s (beat its price 3 of 3 seasons)"
@@ -2807,7 +2911,7 @@
     "market": "spread",
     "line": 1.5,
     "odds": -270,
-    "p": 0.712,
+    "p": 0.711,
     "win_p": 0.494,
     "reasons": []
    }
@@ -2818,7 +2922,7 @@
    "emoji": "\ud83c\udfc8",
    "h1": {
     "team": "South Dakota",
-    "p": 0.638,
+    "p": 0.634,
     "tie": 0.031,
     "name": "1st half"
    },
@@ -2835,8 +2939,8 @@
     "market": "spread",
     "line": 7.5,
     "odds": -119,
-    "p": 0.512,
-    "win_p": 0.283,
+    "p": 0.516,
+    "win_p": 0.285,
     "reasons": [
      "rolling off a blowout win"
     ]
@@ -2869,7 +2973,8 @@
     "win_p": 0.778,
     "reasons": [
      "the stronger team",
-     "sharp money moving this way"
+     "sharp money moving this way",
+     "opponent on a back-to-back"
     ]
    }
   },
@@ -2897,7 +3002,7 @@
     "line": 6.5,
     "odds": -108,
     "p": 0.5,
-    "win_p": 0.245,
+    "win_p": 0.244,
     "reasons": []
    }
   },
@@ -2939,7 +3044,7 @@
    "emoji": "\ud83c\udfc8",
    "h1": {
     "team": "49ers",
-    "p": 0.652,
+    "p": 0.668,
     "tie": 0.035,
     "name": "1st half"
    },
@@ -2954,10 +3059,10 @@
     "team": "Giants",
     "opp": "49ers",
     "market": "spread",
-    "line": 6.5,
-    "odds": -108,
-    "p": 0.502,
-    "win_p": 0.259,
+    "line": 7.0,
+    "odds": -109,
+    "p": 0.504,
+    "win_p": 0.238,
     "reasons": [
      "revenge game",
      "cold-weather edge",
@@ -3015,7 +3120,7 @@
     "opp": "Chargers",
     "market": "ml",
     "line": null,
-    "odds": -294,
+    "odds": -295,
     "p": 0.666,
     "win_p": 0.666,
     "reasons": [
@@ -3030,7 +3135,7 @@
    "emoji": "\ud83c\udfc8",
    "h1": {
     "team": "Commanders",
-    "p": 0.596,
+    "p": 0.595,
     "tie": 0.037,
     "name": "1st half"
    },
@@ -3046,7 +3151,7 @@
     "opp": "Titans",
     "market": "ml",
     "line": null,
-    "odds": -201,
+    "odds": -200,
     "p": 0.648,
     "win_p": 0.648,
     "reasons": [
@@ -3091,7 +3196,7 @@
    "emoji": "\ud83c\udfc8",
    "h1": {
     "team": "Lions",
-    "p": 0.675,
+    "p": 0.673,
     "tie": 0.034,
     "name": "1st half"
    },
@@ -3109,7 +3214,7 @@
     "line": -6.5,
     "odds": -112,
     "p": 0.502,
-    "win_p": 0.753,
+    "win_p": 0.75,
     "reasons": [
      "the stronger team",
      "sharp money moving this way",
@@ -3123,7 +3228,7 @@
    "emoji": "\ud83c\udfc8",
    "h1": {
     "team": "Packers",
-    "p": 0.638,
+    "p": 0.637,
     "tie": 0.036,
     "name": "1st half"
    },
@@ -3139,9 +3244,9 @@
     "opp": "Saints",
     "market": "ml",
     "line": null,
-    "odds": -273,
-    "p": 0.705,
-    "win_p": 0.705,
+    "odds": -272,
+    "p": 0.704,
+    "win_p": 0.704,
     "reasons": [
      "the stronger team",
      "better rested",
@@ -3385,8 +3490,8 @@
     "market": "ml",
     "line": null,
     "odds": -270,
-    "p": 0.754,
-    "win_p": 0.754,
+    "p": 0.753,
+    "win_p": 0.753,
     "reasons": [
      "the stronger team",
      "rolling off a blowout win",
@@ -3416,7 +3521,7 @@
     "opp": "Blues",
     "market": "spread",
     "line": 1.5,
-    "odds": -205,
+    "odds": -192,
     "p": 0.638,
     "win_p": 0.422,
     "reasons": []
@@ -3548,7 +3653,7 @@
    "emoji": "\ud83c\udfc0",
    "h1": {
     "team": "Tennessee",
-    "p": 0.624,
+    "p": 0.623,
     "tie": 0.041,
     "name": "1st half"
    },

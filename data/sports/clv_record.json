@@ -1,17 +1,17 @@
 {
  "all": {
-  "n": 172,
-  "beat": 60,
-  "same": 68,
+  "n": 174,
+  "beat": 61,
+  "same": 69,
   "worse": 44,
-  "avg_pts": 0.33
+  "avg_pts": 0.34
  },
  "unit_plays": {
-  "n": 172,
-  "beat": 60,
-  "same": 68,
+  "n": 174,
+  "beat": 61,
+  "same": 69,
   "worse": 44,
-  "avg_pts": 0.33
+  "avg_pts": 0.34
  },
  "by_kind": {
   "dog": {
@@ -29,11 +29,11 @@
    "avg_pts": 1.16
   },
   "play": {
-   "n": 116,
-   "beat": 42,
-   "same": 43,
+   "n": 118,
+   "beat": 43,
+   "same": 44,
    "worse": 31,
-   "avg_pts": 0.36
+   "avg_pts": 0.37
   },
   "solo": {
    "n": 1,
@@ -59,11 +59,11 @@
    "avg_pts": 0.96
   },
   "ncaab": {
-   "n": 30,
-   "beat": 13,
-   "same": 7,
+   "n": 32,
+   "beat": 14,
+   "same": 8,
    "worse": 10,
-   "avg_pts": 0.4
+   "avg_pts": 0.43
   },
   "ncaaf": {
    "n": 44,
@@ -2637,6 +2637,34 @@
    "pts": 2.4,
    "units": 1.0,
    "result": "won"
+  },
+  {
+   "date": "2026-12-05",
+   "kind": "play",
+   "lean": false,
+   "league": "ncaab",
+   "team": "NC A&T",
+   "market": "spread",
+   "line": -5.5,
+   "odds": -113,
+   "close": -113,
+   "pts": 0.0,
+   "units": 0.5,
+   "result": "won"
+  },
+  {
+   "date": "2026-12-05",
+   "kind": "play",
+   "lean": false,
+   "league": "ncaab",
+   "team": "Lindenwood",
+   "market": "ml",
+   "line": null,
+   "odds": 100,
+   "close": -108,
+   "pts": 1.9,
+   "units": 1.0,
+   "result": "lost"
   }
  ]
 }
