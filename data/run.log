@@ -37090,3 +37090,22 @@ DEX: $950.63 (-49.37) · Scammed: 1 (-$25.00)
 [2026-12-05 19:06 UTC] crypto/breakout  equity $477.30 (-4.5%) 0 open  market DOWN
 [2026-12-05 19:06 UTC] crypto/hold_btc  equity $282.04 (-43.6%) 1 open  market DOWN
    social heat top: BTC 40 (40/0/0), ALGO 37 (37/0/0), STRK 35 (35/0/0), CKB 32 (32/0/0), ETH 24 (24/0/0)
+   dex screen: REJECT ALGO@solana liq $97,904,575 - holders unknown; lp holders unknown; rugcheck danger: Large Amount of LP Unlocked; rugcheck lp locked 0% < 95%; rugcheck score 62
+   dex screen: REJECT TRUMP@solana liq $3,174,464 - top-10 holders 88%
+   dex screen: REJECT ZCAT@solana liq $548,173 - lp holders unknown; rugcheck lp locked 68% < 95%
+   dex screen: REJECT FLOAT@solana liq $161,601 - lp locked 0% < 95%
+   dex screen: PASS PEPE@ethereum liq $18,770,648
+   dex screen: REJECT SDLR@ethereum liq $628,835 - transfer_pausable; is_blacklisted; lp locked 0% < 95%
+   >> crypto/mover: SELL $31.78 of XPL @ 0.024386, P/L $-7.60 (stop hit (live check))
+   dex screen: REJECT TTWO@solana liq $261,783 - freeze authority; mint authority; balance_mutable_authority; transfer hook; lp holders unknown
+   dex scanner: 2,123 pools (solana 1,477 / base 379 / ethereum 267), refresh cycle 88s (hot 83s), 3013 calls (109 feed, 429s 0, failed 0), 87,117 refreshed (13660 no pair), +64 added / -84 dropped (dead 82, stale 2, cap 0), movers 0 + warming 0 -> queued 0, screened 0 (passed 0), bought 0
+[2026-12-05 20:05 UTC] crypto/early_mover equity $0.00 (-100.0%) 0 open  market DOWN
+[2026-12-05 20:05 UTC] crypto/mover     equity $76.14 (-84.8%) 1 open  market DOWN
+[2026-12-05 20:05 UTC] crypto/announce  equity $480.79 (-3.8%) 0 open  market DOWN
+[2026-12-05 20:05 UTC] crypto/chaser    equity $500.00 (+0.0%) 0 open  market DOWN
+[2026-12-05 20:05 UTC] crypto/social_heat equity $277.36 (-44.5%) 0 open  market DOWN
+[2026-12-05 20:05 UTC] crypto/breakout10 equity $385.19 (-23.0%) 0 open  market DOWN
+[2026-12-05 20:05 UTC] crypto/momentum  equity $418.69 (-16.3%) 0 open  market DOWN
+[2026-12-05 20:05 UTC] crypto/breakout  equity $477.30 (-4.5%) 0 open  market DOWN
+[2026-12-05 20:05 UTC] crypto/hold_btc  equity $281.47 (-43.7%) 1 open  market DOWN
+   social heat top: BTC 40 (40/0/0), ALGO 37 (37/0/0), STRK 35 (35/0/0), CKB 32 (32/0/0), ETH 29 (29/0/0)
