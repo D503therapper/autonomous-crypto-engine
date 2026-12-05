@@ -296,6 +296,99 @@ def top_sat_last(games, lg, team, start, boxes=None):
     return sum(1 for p in reg if p not in last_played)
 
 
+SHORT_SHARE = 0.6                         # 🪫 12/5: "a short night" - 60% or less of the man's minutes a game this season
+SHORT_BLOWOUT = {"nba": 20}               # ...in a game decided by fewer than this (a blowout is rest, not news)
+
+
+def short_night(games, lg, team, start, boxes=None):
+    """🪫 12/5 daily studies S2 (a tracker lead): did one of the team's three top-minutes men of the season to date
+    PLAY its last game at SHORT_SHARE or less of his usual minutes, in a game that was no blowout? True / False; None =
+    unread (a league we don't read, a short season, the last game's box not on file, a man who SAT that game - that is
+    top_sat_last's cell, not this one - or a blowout). `boxes` as in top_sat_last."""
+    need, blow = TOP_MIN_GAMES.get(lg), SHORT_BLOWOUT.get(lg)
+    start = str(start or "")
+    if not need or not blow or len(start) < 16:
+        return None
+    if boxes is None:
+        try:
+            import sports_absences as sa
+            boxes = sa._real(games, lg, str(team), start)
+        except Exception:                                    # noqa: BLE001
+            return None
+    lo = f"{season_of(start)}-07-01"
+    mine = []
+    for s, gid, rows in boxes or []:
+        if not lo <= str(s) < start:
+            continue
+        played = {}
+        for r in rows:
+            m = _minutes(lg, r)
+            if m > 0:
+                played[str(r.get("pid") or r.get("player"))] = m
+        if played:
+            mine.append((gid, played))
+    if len(mine) < need + 1:
+        return None
+    last = last_game(games, lg, team, start)
+    if last is None or last.get("status") != "final" or str(last.get("id")) != str(mine[-1][0]):
+        return None                                          # the newest box on file is not the team's last game
+    try:
+        if abs(float(last["home_score"]) - float(last["away_score"])) >= blow:
+            return None
+    except (KeyError, TypeError, ValueError):
+        return None
+    before, last_played = mine[:-1], mine[-1][1]
+    mins = {}
+    for _, played in before:
+        for p, m in played.items():
+            mins.setdefault(p, []).append(m)
+    reg = sorted((p for p, v in mins.items() if len(v) >= TOP_SHARE * len(before)),
+                 key=lambda p: -sum(mins[p]) / len(mins[p]))[:TOP_N]
+    if len(reg) < TOP_N or any(p not in last_played for p in reg):
+        return None
+    return any(last_played[p] <= SHORT_SHARE * sum(mins[p]) / len(mins[p]) for p in reg)
+
+
+NFL_AFC = frozenset(("Bills", "Dolphins", "Patriots", "Jets", "Ravens", "Bengals", "Browns", "Steelers", "Texans", "Colts",
+                     "Jaguars", "Titans", "Broncos", "Chiefs", "Raiders", "Chargers"))
+NFL_NFC = frozenset(("Cowboys", "Giants", "Eagles", "Commanders", "Bears", "Lions", "Packers", "Vikings", "Falcons",
+                     "Panthers", "Saints", "Buccaneers", "Cardinals", "Rams", "49ers", "Seahawks"))
+
+
+def nfl_cross(g):
+    """🏈 12/5 daily studies S6 (a tracker lead): True = an AFC team against an NFC team, False = the same conference,
+    None = a name we can't place (never a guess)."""
+    def conf(name):
+        n = str(name or "")
+        for c, teams in (("AFC", NFL_AFC), ("NFC", NFL_NFC)):
+            if any(n == t or n.endswith(" " + t) for t in teams):
+                return c
+        return None
+    a, b = conf((g or {}).get("home_name")), conf((g or {}).get("away_name"))
+    return None if a is None or b is None else a != b
+
+
+BEST_Q = 0.9                              # 🥊 12/5: "a top-tenth team" - the top tenth of the league's ratings
+
+
+def faced_best(games, lg, team, start, opp, ratings):
+    """🥊 12/5 daily studies S7 (a tracker lead): True = the team's LAST game this season (a final) was against a team
+    in the top tenth of the league's ratings and tonight's opponent `opp` is not one; False = it was not; None =
+    unread (no ratings, no earlier game, that game not final). `ratings`: {team id: rating} for the league."""
+    if not ratings or len(ratings) < 20:
+        return None
+    last = last_game(games, lg, team, start)
+    if not last or last.get("status") != "final":
+        return None
+    foe = str(last.get("away") if str(last.get("home")) == str(team) else last.get("home"))
+    vals = sorted(ratings.values())
+    cut = vals[min(len(vals) - 1, int(BEST_Q * len(vals)))]
+    get = lambda t: ratings.get(t, ratings.get(str(t)))      # noqa: E731
+    if get(foe) is None or get(opp) is None:
+        return None
+    return bool(get(foe) >= cut and get(opp) < cut)
+
+
 def was_fav_last(games, lg, g, side):
     """S4: was `side`'s team the FAVORITE the last time these two met this season (a final with both closing prices)?
     -> (True / False, did it win that game) or None when they have not met / no price / nobody was the favorite."""

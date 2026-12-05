@@ -1,0 +1,139 @@
+
+== dog +100..+350
+POOL every side                                                                        n 19484 won 6786 vs 6910.7 expected (z -1.89) flat   -6.5% | train -6.9%/8826 held -6.1%/10658 | open -7.8%/7158
+      seasons 18:-7/2192 19:-7/2393 20:-3/1856 21:-10/2385 22:-9/2532 23:-8/2549 24:-7/2470 25:-3/2403 26:+3/704
+FACING a team that LOST its last game                                                  n  7750 won 2864 vs 2788.7 expected (z +1.80) flat   -2.1% | train -4.9%/3398 held -0.0%/4352 | open -2.7%/2905
+      seasons 18:-3/870 19:-2/983 20:-6/637 21:-9/908 22:+2/1031 23:-4/1032 24:-4/1022 25:+5/977 26:+6/290
+      price-matched placebo: 1999 of 2000 random same-price sets did as badly
+facing a team that lost its last game ON THE ROAD                                      n  4804 won 1727 vs 1712.9 expected (z +0.43) flat   -3.6% | train -8.1%/2075 held -0.2%/2729 | open -2.6%/1865
+      seasons 18:-6/535 19:-5/624 20:-12/383 21:-10/533 22:+1/625 23:-1/654 24:-7/675 25:+7/606 26:+1/169
+      price-matched placebo: 1891 of 2000 random same-price sets did as badly
+facing a team that lost its last inside 3 days                                         n  3397 won 1269 vs 1229.5 expected (z +1.43) flat   -1.9% | train -6.4%/1554 held +1.8%/1843 | open +1.4%/1177
+      seasons 18:-6/339 19:-5/437 20:-9/297 21:-6/481 22:-1/484 23:+5/419 24:-2/411 25:+5/407 26:+10/122
+      price-matched placebo: 1968 of 2000 random same-price sets did as badly
+facing a team that lost its last by 10+                                                n  3460 won 1292 vs 1254.1 expected (z +1.36) flat   -2.3% | train -7.8%/1505 held +1.9%/1955 | open -4.0%/1310
+      seasons 18:-13/373 19:-6/458 20:-2/254 21:-9/420 22:+9/447 23:-7/468 24:-1/455 25:+7/429 26:+2/156
+      price-matched placebo: 1943 of 2000 random same-price sets did as badly
+facing a team that lost its last game AT HOME                                          n  2403 won  915 vs  880.1 expected (z +1.50) flat   -1.4% | train -0.1%/1115 held -2.6%/1288 | open -6.9%/833
+      seasons 18:+0/276 19:-1/296 20:+4/234 21:-3/309 22:+5/321 23:-8/299 24:-8/294 25:+0/327 26:-3/47
+      price-matched placebo: 1943 of 2000 random same-price sets did as badly
+CONTROL facing a team that WON its last game                                           n 10644 won 3542 vs 3733.6 expected (z -3.94) flat   -9.4% | train -8.3%/4873 held -10.3%/5771 | open -11.1%/3879
+      seasons 18:-9/1244 19:-11/1292 20:-2/1017 21:-10/1320 22:-17/1403 23:-10/1395 24:-9/1341 25:-9/1298 26:+1/334
+      price-matched placebo: 2 of 2000 random same-price sets did as badly
+facing a team that lost its last by under 10                                           n  4290 won 1572 vs 1534.6 expected (z +1.21) flat   -2.0% | train -2.6%/1893 held -1.6%/2397 | open -1.7%/1595
+      seasons 18:+4/497 19:+0/525 20:-9/383 21:-8/488 22:-3/584 23:-2/564 24:-7/567 25:+3/548 26:+11/134
+      price-matched placebo: 1988 of 2000 random same-price sets did as badly
+facing a HOME team back from a road loss                                               n  3327 won 1162 vs 1166.6 expected (z -0.17) flat   -4.9% | train -7.3%/1392 held -3.2%/1935 | open -4.1%/1331
+      seasons 18:-3/371 19:-5/446 20:-18/214 21:-8/361 22:-3/448 23:-4/462 24:-6/481 25:+1/426 26:-2/118
+      price-matched placebo: 1554 of 2000 random same-price sets did as badly
+facing a ROAD team that lost its last game at home                                     n   827 won  310 vs  312.9 expected (z -0.21) flat   -6.0% | train -2.0%/369 held -9.3%/458 | open -16.6%/302
+      seasons 18:+12/86 19:+2/95 20:+5/72 21:-19/116 22:+6/107 23:-16/99 24:-19/115 25:-7/119 26:-10/18
+      price-matched placebo: 978 of 2000 random same-price sets did as badly
+facing a HOME team that lost its last game at home                                     n  1415 won  536 vs  506.6 expected (z +1.65) flat   +0.2% | train -2.2%/676 held +2.5%/739 | open +1.5%/473
+      seasons 18:-6/165 19:-2/184 20:-4/149 21:+3/178 22:+3/191 23:-1/183 24:+2/155 25:+5/188 26:+15/22
+      price-matched placebo: 1937 of 2000 random same-price sets did as badly
+facing a team that lost its last 4+ days ago                                           n  4353 won 1595 vs 1559.2 expected (z +1.15) flat   -2.3% | train -3.6%/1844 held -1.4%/2509 | open -5.5%/1728
+      seasons 18:-1/531 19:-1/546 20:-3/340 21:-11/427 22:+5/547 23:-10/613 24:-6/611 25:+5/570 26:+3/168
+      price-matched placebo: 1980 of 2000 random same-price sets did as badly
+facing a team that lost its last game on a NEUTRAL floor                               n   543 won  222 vs  195.7 expected (z +2.38) flat   +7.3% | train +1.0%/208 held +11.2%/335 | open +12.9%/207
+      seasons 18:+13/59 19:+19/63 20:-11/20 21:-23/66 22:+3/85 23:-13/79 24:+51/53 25:+4/44 26:+22/74
+      price-matched placebo: 1986 of 2000 random same-price sets did as badly
+
+== small fav -150..-101
+POOL every side                                                                        n  7302 won 3880 vs 3887.8 expected (z -0.18) flat   -4.5% | train -4.8%/3159 held -4.2%/4143 | open -4.3%/2728
+      seasons 18:-5/778 19:-5/933 20:-4/601 21:-5/847 22:-2/974 23:-3/905 24:-4/907 25:-7/997 26:-7/360
+FACING a team that LOST its last game                                                  n  3330 won 1736 vs 1771.8 expected (z -1.24) flat   -6.2% | train -5.0%/1396 held -7.1%/1934 | open -7.9%/1300
+      seasons 18:-5/366 19:-9/433 20:-9/243 21:+3/354 22:-6/449 23:-0/413 24:-9/412 25:-11/485 26:-11/175
+      price-matched placebo: 128 of 2000 random same-price sets did as badly
+facing a team that lost its last game ON THE ROAD                                      n  1986 won 1062 vs 1057.6 expected (z +0.20) flat   -4.0% | train -2.3%/815 held -5.1%/1171 | open -5.5%/781
+      seasons 18:+0/216 19:-11/254 20:-0/133 21:+4/212 22:-5/270 23:-1/246 24:-3/251 25:-8/291 26:-10/113
+      price-matched placebo: 1195 of 2000 random same-price sets did as badly
+facing a team that lost its last inside 3 days                                         n  1550 won  791 vs  824.4 expected (z -1.70) flat   -8.1% | train -5.9%/687 held -9.9%/863 | open -9.4%/584
+      seasons 18:-3/171 19:-15/216 20:-15/129 21:+9/171 22:-8/206 23:-11/187 24:-13/182 25:-6/210 26:-17/78
+      price-matched placebo: 76 of 2000 random same-price sets did as badly
+facing a team that lost its last by 10+                                                n  1603 won  835 vs  853.3 expected (z -0.92) flat   -6.4% | train -11.5%/655 held -2.9%/948 | open -2.2%/645
+      seasons 18:-9/190 19:-14/200 20:-29/106 21:-1/159 22:-3/208 23:+11/199 24:-10/196 25:-6/231 26:-7/114
+      price-matched placebo: 321 of 2000 random same-price sets did as badly
+facing a team that lost its last game AT HOME                                          n  1119 won  564 vs  594.4 expected (z -1.82) flat   -9.0% | train -9.3%/490 held -8.8%/629 | open -10.8%/430
+      seasons 18:-13/128 19:-5/151 20:-17/96 21:-5/115 22:-5/151 23:-0/140 24:-17/139 25:-13/173 26:-6/26
+      price-matched placebo: 70 of 2000 random same-price sets did as badly
+CONTROL facing a team that WON its last game                                           n  3520 won 1901 vs 1875.7 expected (z +0.86) flat   -3.0% | train -5.1%/1559 held -1.3%/1961 | open -0.6%/1261
+      seasons 18:-6/389 19:-1/448 20:-1/278 21:-11/444 22:+1/478 23:-4/438 24:+2/445 25:-3/457 26:-4/143
+      price-matched placebo: 1824 of 2000 random same-price sets did as badly
+facing a team that lost its last by under 10                                           n  1727 won  901 vs  918.5 expected (z -0.84) flat   -6.1% | train +0.7%/741 held -11.2%/986 | open -13.4%/655
+      seasons 18:-1/176 19:-6/233 20:+6/137 21:+6/195 22:-9/241 23:-11/214 24:-7/216 25:-15/254 26:-18/61
+      price-matched placebo: 407 of 2000 random same-price sets did as badly
+facing a HOME team back from a road loss                                               n  1085 won  563 vs  576.6 expected (z -0.83) flat   -6.7% | train -4.6%/452 held -8.2%/633 | open -11.2%/410
+      seasons 18:+1/108 19:-16/162 20:+4/60 21:+2/122 22:+0/145 23:-5/133 24:-14/143 25:-13/166 26:-9/46
+      price-matched placebo: 422 of 2000 random same-price sets did as badly
+facing a ROAD team that lost its last game at home                                     n   572 won  292 vs  304.8 expected (z -1.08) flat   -8.1% | train -6.8%/239 held -9.0%/333 | open -12.9%/231
+      seasons 18:-11/64 19:-1/73 20:-22/39 21:-0/63 22:+2/78 23:-7/71 24:-18/69 25:-11/99 26:-19/16
+      price-matched placebo: 335 of 2000 random same-price sets did as badly
+facing a HOME team that lost its last game at home                                     n   484 won  242 vs  256.2 expected (z -1.30) flat   -9.5% | train -11.4%/224 held -8.0%/260 | open -7.2%/175
+      seasons 18:-17/55 19:-7/71 20:-13/52 21:-11/46 22:-12/66 23:+9/63 24:-16/62 25:-13/61 26:-5/8
+      price-matched placebo: 183 of 2000 random same-price sets did as badly
+facing a team that lost its last 4+ days ago                                           n  1780 won  945 vs  947.4 expected (z -0.11) flat   -4.6% | train -4.2%/709 held -4.9%/1071 | open -6.6%/716
+      seasons 18:-7/195 19:-4/217 20:-3/114 21:-2/183 22:-5/243 23:+8/226 24:-5/230 25:-15/275 26:-6/97
+      price-matched placebo: 939 of 2000 random same-price sets did as badly
+facing a team that lost its last game on a NEUTRAL floor                               n   225 won  110 vs  119.7 expected (z -1.30) flat  -12.2% | train -6.2%/91 held -16.4%/134 | open -14.8%/89
+      seasons 18:-12/22 19:-17/28 20:-37/14 21:+26/27 22:-21/28 23:+8/27 24:-18/22 25:-33/21 26:-20/36
+      price-matched placebo: 187 of 2000 random same-price sets did as badly
+
+== favorite -151..-400
+POOL every side                                                                        n 13615 won 9220 vs 9091.7 expected (z +2.35) flat   -2.9% | train -2.7%/6151 held -3.1%/7464 | open -1.1%/5550
+      seasons 18:-1/1518 19:-2/1625 20:-4/1304 21:-4/1704 22:-2/1771 23:-2/1801 24:-3/1782 25:-4/1654 26:-7/456
+FACING a team that LOST its last game                                                  n  6667 won 4554 vs 4467.8 expected (z +2.26) flat   -2.4% | train -1.7%/3038 held -3.0%/3629 | open -1.2%/2721
+      seasons 18:-1/719 19:-0/818 20:-2/638 21:-3/863 22:-3/847 23:-3/864 24:-3/884 25:-3/827 26:-1/207
+      price-matched placebo: 1533 of 2000 random same-price sets did as badly
+facing a team that lost its last game ON THE ROAD                                      n  3762 won 2572 vs 2518.0 expected (z +1.89) flat   -2.3% | train -2.9%/1741 held -1.8%/2021 | open +0.1%/1519
+      seasons 18:-2/401 19:-2/477 20:-1/367 21:-5/496 22:-2/475 23:-3/480 24:-0/491 25:-4/452 26:+4/123
+      price-matched placebo: 1437 of 2000 random same-price sets did as badly
+facing a team that lost its last inside 3 days                                         n  3176 won 2183 vs 2131.5 expected (z +1.96) flat   -1.9% | train -0.1%/1528 held -3.6%/1648 | open -0.8%/1219
+      seasons 18:+3/346 19:+2/363 20:-6/337 21:-0/482 22:-5/402 23:-3/392 24:-2/394 25:-3/373 26:-9/87
+      price-matched placebo: 1655 of 2000 random same-price sets did as badly
+facing a team that lost its last by 10+                                                n  3434 won 2346 vs 2309.0 expected (z +1.35) flat   -2.7% | train -2.4%/1534 held -3.0%/1900 | open -1.2%/1420
+      seasons 18:+1/378 19:-3/404 20:-3/336 21:-4/416 22:-3/444 23:-2/448 24:-4/464 25:-4/433 26:+2/111
+      price-matched placebo: 1047 of 2000 random same-price sets did as badly
+facing a team that lost its last game AT HOME                                          n  2520 won 1725 vs 1692.6 expected (z +1.38) flat   -2.3% | train -0.1%/1147 held -4.0%/1373 | open -2.2%/1030
+      seasons 18:-1/271 19:+3/302 20:-2/246 21:-1/328 22:-5/316 23:-3/334 24:-3/347 25:-5/336 26:-11/40
+      price-matched placebo: 1374 of 2000 random same-price sets did as badly
+CONTROL facing a team that WON its last game                                           n  6078 won 4103 vs 4041.0 expected (z +1.70) flat   -2.8% | train -3.0%/2676 held -2.7%/3402 | open -0.4%/2499
+      seasons 18:-1/735 19:-2/705 20:-6/506 21:-3/730 22:-1/835 23:-2/830 24:-1/799 25:-4/740 26:-13/198
+      price-matched placebo: 1260 of 2000 random same-price sets did as badly
+facing a team that lost its last by under 10                                           n  3233 won 2208 vs 2158.8 expected (z +1.85) flat   -2.1% | train -1.1%/1504 held -3.0%/1729 | open -1.2%/1301
+      seasons 18:-3/341 19:+2/414 20:-1/302 21:-3/447 22:-2/403 23:-5/416 24:-2/420 25:-3/394 26:-4/96
+      price-matched placebo: 1548 of 2000 random same-price sets did as badly
+facing a HOME team back from a road loss                                               n  1560 won 1065 vs 1034.9 expected (z +1.62) flat   -1.8% | train -3.9%/715 held -0.1%/845 | open +1.0%/658
+      seasons 18:-2/168 19:-8/203 20:+1/136 21:-4/208 22:+5/178 23:-8/216 24:+4/211 25:-1/205 26:+2/35
+      price-matched placebo: 1536 of 2000 random same-price sets did as badly
+facing a ROAD team that lost its last game at home                                     n  1617 won 1112 vs 1091.9 expected (z +1.07) flat   -2.3% | train -0.6%/692 held -3.6%/925 | open -3.4%/685
+      seasons 18:-4/174 19:+2/207 20:-1/121 21:+0/190 22:-1/215 23:-7/223 24:-3/233 25:-2/229 26:-18/25
+      price-matched placebo: 1212 of 2000 random same-price sets did as badly
+facing a HOME team that lost its last game at home                                     n   787 won  540 vs  523.8 expected (z +1.23) flat   -1.1% | train +3.0%/407 held -5.6%/380 | open -0.3%/293
+      seasons 18:+5/88 19:+5/88 20:-1/114 21:+4/117 22:-16/86 23:+6/95 24:-6/101 25:-11/87 26:+23/11
+      price-matched placebo: 1587 of 2000 random same-price sets did as badly
+facing a team that lost its last 4+ days ago                                           n  3491 won 2371 vs 2336.3 expected (z +1.26) flat   -2.9% | train -3.4%/1510 held -2.5%/1981 | open -1.4%/1502
+      seasons 18:-5/373 19:-2/455 20:+2/301 21:-7/381 22:-1/445 23:-4/472 24:-4/490 25:-4/454 26:+5/120
+      price-matched placebo: 962 of 2000 random same-price sets did as badly
+facing a team that lost its last game on a NEUTRAL floor                               n   385 won  257 vs  257.2 expected (z -0.02) flat   -4.7% | train -1.0%/150 held -7.2%/235 | open -6.6%/172
+      seasons 18:+10/47 19:-5/39 20:-16/25 21:+0/39 22:-3/56 23:-4/50 24:-31/46 25:+8/39 26:-5/44
+      price-matched placebo: 586 of 2000 random same-price sets did as badly
+
+== against the spread
+POOL every side ATS                                        ALL 60426   -4.5% z-11.51 | TRAIN 26434   -4.5% z-7.67 up 0/4 | 2022  7774   -4.5% z-4.19 | 2023  7762   -4.6% z-4.21 | 2024  7830   -4.4% z-4.06 | 2025  7792   -4.3% z-3.94 | 2026  2834   -4.5% z-2.53 | HELD 33992   -4.4% z-8.58
+FACING a team that LOST its last game ATS                  ALL 26251   -4.4% z-7.47 | TRAIN 11363   -4.5% z-5.05 up 0/4 | 2022  3435   -3.9% z-2.38 | 2023  3413   -4.9% z-2.99 | 2024  3431   -5.1% z-3.13 | 2025  3424   -4.0% z-2.45 | 2026  1185   -2.5% z-0.90 | HELD 14888   -4.3% z-5.51
+facing a team that lost its last game ON THE ROAD ATS      ALL 15518   -4.3% z-5.66 | TRAIN  6678   -5.5% z-4.73 up 0/4 | 2022  2022   -4.0% z-1.90 | 2023  2031   -2.8% z-1.31 | 2024  2061   -4.8% z-2.29 | 2025  2019   -3.6% z-1.70 | 2026   707   +0.8% z+0.23 | HELD  8840   -3.4% z-3.39
+facing a team that lost its last inside 3 days ATS         ALL 12008   -4.9% z-5.57 | TRAIN  5533   -5.6% z-4.38 up 0/4 | 2022  1588   -5.7% z-2.38 | 2023  1461   -3.7% z-1.48 | 2024  1460   -2.7% z-1.07 | 2025  1453   -4.1% z-1.61 | 2026   513   -5.8% z-1.37 | HELD  6475   -4.2% z-3.54
+facing a team that lost its last by 10+ ATS                ALL 13222   -5.5% z-6.59 | TRAIN  5668   -7.6% z-5.98 up 0/4 | 2022  1692   -3.1% z-1.32 | 2023  1729   -2.9% z-1.27 | 2024  1709   -6.1% z-2.64 | 2025  1733   -4.1% z-1.77 | 2026   691   -2.4% z-0.66 | HELD  7554   -3.9% z-3.54
+facing a team that lost its last game AT HOME ATS          ALL  8936   -4.7% z-4.65 | TRAIN  4029   -3.3% z-2.19 up 0/4 | 2022  1145   -3.1% z-1.11 | 2023  1158   -8.7% z-3.10 | 2024  1150   -5.0% z-1.76 | 2025  1226   -5.3% z-1.95 | 2026   228  -12.3% z-1.96 | HELD  4907   -5.8% z-4.29
+CONTROL facing a team that WON its last game ATS           ALL 29328   -4.4% z-7.91 | TRAIN 12904   -4.6% z-5.44 up 0/4 | 2022  3823   -4.3% z-2.80 | 2023  3766   -4.9% z-3.17 | 2024  3830   -3.4% z-2.20 | 2025  3794   -4.1% z-2.65 | 2026  1211   -5.5% z-2.02 | HELD 16424   -4.3% z-5.75
+facing a team that lost its last by under 10 ATS           ALL 13029   -3.3% z-3.97 | TRAIN  5695   -1.5% z-1.17 up 0/4 | 2022  1743   -4.7% z-2.04 | 2023  1684   -6.9% z-2.97 | 2024  1722   -4.1% z-1.79 | 2025  1691   -4.0% z-1.70 | 2026   494   -2.6% z-0.61 | HELD  7334   -4.7% z-4.25
+facing a HOME team back from a road loss ATS               ALL  7859   -4.1% z-3.82 | TRAIN  3345   -4.6% z-2.77 up 0/4 | 2022  1039   -4.6% z-1.55 | 2023  1076   -4.1% z-1.39 | 2024  1079   -5.9% z-2.01 | 2025  1074   -2.4% z-0.81 | 2026   246   +3.8% z+0.64 | HELD  4514   -3.8% z-2.66
+facing a ROAD team that lost its last game at home ATS     ALL  4952   -7.3% z-5.35 | TRAIN  2112   -6.3% z-3.04 up 0/4 | 2022   636   -4.9% z-1.30 | 2023   662  -10.1% z-2.74 | 2024   686   -7.5% z-2.05 | 2025   730   -5.5% z-1.54 | 2026   126  -28.8% z-3.51 | HELD  2840   -8.0% z-4.44
+facing a HOME team that lost its last game at home ATS     ALL  3548   -2.2% z-1.36 | TRAIN  1734   -0.5% z-0.23 up 2/4 | 2022   445   -0.3% z-0.08 | 2023   446   -6.1% z-1.36 | 2024   408   -3.7% z-0.79 | 2025   432   -6.6% z-1.43 | 2026    83   +5.4% z+0.52 | HELD  1814   -3.8% z-1.67
+facing a team that lost its last 4+ days ago ATS           ALL 14243   -4.0% z-5.03 | TRAIN  5830   -3.5% z-2.78 up 0/4 | 2022  1847   -2.3% z-1.04 | 2023  1952   -5.8% z-2.67 | 2024  1971   -6.9% z-3.21 | 2025  1971   -4.0% z-1.85 | 2026   672   +0.0% z+0.00 | HELD  8413   -4.4% z-4.22
+facing a team that lost its last game on a NEUTRAL f ATS   ALL  1797   -3.5% z-1.56 | TRAIN   656   -1.9% z-0.51 up 2/4 | 2022   268   -5.9% z-1.00 | 2023   224   -4.5% z-0.70 | 2024   220   -8.6% z-1.34 | 2025   179   +0.6% z+0.08 | 2026   250   -2.9% z-0.47 | HELD  1141   -4.5% z-1.57
+
+== the total
+TOTAL BASE every game: over                                ALL 30011   -4.1% z-7.38 | TRAIN 13282   -4.9% z-5.97 up 0/4 | 2022  3907   -1.5% z-0.99 | 2023  3903   -2.8% z-1.87 | 2024  3935   -2.9% z-1.89 | 2025  3898   -5.4% z-3.55 | 2026  1086   -6.2% z-2.15 | HELD 16729   -3.4% z-4.56
+TOTAL BASE every game: under                               ALL 30011   -5.1% z-9.17 | TRAIN 13282   -4.2% z-5.10 up 0/4 | 2022  3907   -7.5% z-4.93 | 2023  3903   -6.2% z-4.08 | 2024  3935   -6.3% z-4.14 | 2025  3898   -3.5% z-2.30 | 2026  1086   -3.0% z-1.04 | HELD 16729   -5.7% z-7.74
