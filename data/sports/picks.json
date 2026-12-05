@@ -36644,6 +36644,7 @@
     ],
     "day_game_me": false,
     "dec": 2.0,
+    "decider": {},
     "def_first": false,
     "dog_bad": [],
     "dog_ctx": {
@@ -36690,6 +36691,10 @@
     "first_timer": false,
     "floor_fallback": "college hoops sits out the floor (its dogs run the dog slot)",
     "floor_score": 2.46,
+    "flow": {
+     "a": "39,35",
+     "h": "41,37"
+    },
     "form_state": [
      6.0,
      4,
@@ -36764,7 +36769,7 @@
     "rep_off_wait": {},
     "rep_status": {},
     "rested_vs_b2b": false,
-    "result": null,
+    "result": "won",
     "resume_dog": false,
     "revenge": false,
     "road_opener": false,
@@ -36774,7 +36779,9 @@
     ],
     "roster_new": 0.189,
     "roster_tin": 0.336,
+    "score": "Lafayette 74 @ FDU 78",
     "season_games": null,
+    "settled": "2026-12-05T02:35Z",
     "side": "home",
     "sold": [
      "\ud83e\udded|1,9,26,1"
@@ -36808,12 +36815,14 @@
    }
   ],
   "p_hit": 0.5029,
-  "pnl": 0.0,
+  "pnl": 100.0,
   "posted": "2026-12-04T16:00Z",
   "round": 1,
+  "settled": "2026-12-05T02:35Z",
   "stake": 100.0,
-  "status": "open",
-  "tier": "value"
+  "status": "won",
+  "tier": "value",
+  "units": 0.5
  },
  {
   "american": 130,

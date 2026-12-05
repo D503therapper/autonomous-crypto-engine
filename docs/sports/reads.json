@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-05T02:07Z",
+ "updated": "2026-12-05T02:37Z",
  "games": [
   {
    "id": "ncaab:401926079",
@@ -71,8 +71,8 @@
    "away": "Jax State",
    "home": "Liberty",
    "h1": null,
-   "why": "started",
-   "done": false,
+   "why": "final",
+   "done": true,
    "board": null,
    "lean": null
   },
@@ -131,8 +131,8 @@
    "away": "Kansas St",
    "home": "Seton Hall",
    "h1": null,
-   "why": "started",
-   "done": false,
+   "why": "final",
+   "done": true,
    "board": null,
    "lean": null
   },
@@ -147,7 +147,7 @@
    "home": "FDU",
    "h1": null,
    "why": "on_board",
-   "done": false,
+   "done": true,
    "board": "play",
    "lean": {
     "team": "FDU",
@@ -160,7 +160,7 @@
     "reasons": [
      "the stronger team"
     ],
-    "result": null
+    "result": "won"
    }
   },
   {
@@ -188,8 +188,8 @@
    "away": "Manhattan",
    "home": "Fairfield",
    "h1": null,
-   "why": "started",
-   "done": false,
+   "why": "final",
+   "done": true,
    "board": null,
    "lean": null
   },
@@ -203,8 +203,8 @@
    "away": "Merrimack",
    "home": "Siena",
    "h1": null,
-   "why": "started",
-   "done": false,
+   "why": "final",
+   "done": true,
    "board": null,
    "lean": null
   },
@@ -248,8 +248,8 @@
    "away": "Sacred Heart",
    "home": "Marist",
    "h1": null,
-   "why": "started",
-   "done": false,
+   "why": "final",
+   "done": true,
    "board": null,
    "lean": null
   },
@@ -290,8 +290,8 @@
    "away": "UConn",
    "home": "Illinois",
    "h1": null,
-   "why": "started",
-   "done": false,
+   "why": "final",
+   "done": true,
    "board": null,
    "lean": null
   },
@@ -431,66 +431,34 @@
    "lean": null
   },
   {
-   "id": "ncaab:401917557",
-   "league": "ncaab",
-   "emoji": "\ud83c\udfc0",
-   "h1": {
-    "team": "LMU",
-    "p": 0.553,
-    "tie": 0.043,
-    "name": "1st half"
-   },
-   "sport": "College Basketball",
+   "id": "ncaaf:401874049",
+   "league": "ncaaf",
+   "emoji": "\ud83c\udfc8",
+   "sport": "College Football",
    "season": "regular season",
-   "start": "2026-12-05T03:00Z",
-   "away": "Hawai'i",
-   "home": "LMU",
-   "why": "no_value",
+   "start": "2026-12-05T02:00Z",
+   "away": "N Dakota St",
+   "home": "New Mexico",
+   "h1": null,
+   "why": "started",
+   "done": false,
    "board": null,
-   "lean": {
-    "team": "LMU",
-    "opp": "Hawai'i",
-    "market": "ml",
-    "line": null,
-    "odds": -155,
-    "p": 0.599,
-    "win_p": 0.599,
-    "reasons": [
-     "the stronger team",
-     "opponent's body clock is off",
-     "out-rebounding people by +7.3 a game to their +0.6 - the books don't price the glass (5 of 5 seasons)"
-    ]
-   }
+   "lean": null
   },
   {
-   "id": "nhl:401892858",
+   "id": "nhl:401892857",
    "league": "nhl",
    "emoji": "\ud83c\udfd2",
-   "h1": {
-    "team": "Ducks",
-    "p": 0.437,
-    "tie": 0.292,
-    "name": "1st period"
-   },
    "sport": "NHL",
    "season": "regular season",
-   "start": "2026-12-05T03:00Z",
-   "away": "Kraken",
-   "home": "Ducks",
-   "why": "tight",
+   "start": "2026-12-05T02:00Z",
+   "away": "Sabres",
+   "home": "Canucks",
+   "h1": null,
+   "why": "started",
+   "done": false,
    "board": null,
-   "lean": {
-    "team": "Ducks",
-    "opp": "Kraken",
-    "market": "ml",
-    "line": null,
-    "odds": -205,
-    "p": 0.675,
-    "win_p": 0.675,
-    "reasons": [
-     "opponent on a back-to-back"
-    ]
-   }
+   "lean": null
   },
   {
    "id": "ncaab:401909745",
