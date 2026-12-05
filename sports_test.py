@@ -27023,7 +27023,8 @@ def test_owner_1117_the_phone_layout_check_catches_anything_cropped_or_off_the_s
                 'initial-scale=1"><style>' + c + '</style></head><body><main>' + LAYOUT_FIXTURE_1117 + '</main></body></html>')
     old = (css.replace(".egr{display:flex;flex-wrap:wrap;", ".egr{display:flex;").replace(".egl{flex:1 1 220px;min-width:0}", "")
               .replace(".egp{text-align:right;white-space:nowrap;margin-left:auto;flex:0 0 auto;max-width:100%}",
-                       ".egp{text-align:right;white-space:nowrap}"))
+                       ".egp{text-align:right;white-space:nowrap}")
+              .replace(" .lt.egt>.tm{white-space:normal}", ""))          # (12/5: the early time wraps now - the old CSS had no such rule)
     with tempfile.TemporaryDirectory() as d:
         for name, c, want in (("now", css, 0), ("old", old, 1)):
             p_ = os.path.join(d, name + ".html")
@@ -27033,6 +27034,39 @@ def test_owner_1117_the_phone_layout_check_catches_anything_cropped_or_off_the_s
             assert r.returncode == want, (name, r.returncode, r.stdout[-800:], r.stderr[-400:])
     assert ".pk-h{{display:flex;flex-wrap:wrap;" in src, "a card header wraps (BET IT NOW ran off a 320px phone)"
 
+
+def test_board_1205_the_early_box_game_time_wraps_on_a_320px_phone():
+    """12/5, the layout check on the live page (GitHub's runner, its fonts): at 320px the 🎯 box's "Today · game starts
+    at 11:15 AM PT" ran 6px past its box - the live header's .lt>.tm rule (white-space:nowrap) also hit the early row's
+    time (.lt.egt). The early row's time may wrap (.lt.egt>.tm white-space:normal) and the page stays clean; the live
+    header keeps its one line. (This container's fonts are narrower, so the check is on the computed style.)"""
+    import json as _j, shutil, subprocess, tempfile, sports_dashboard as dash_
+    src = open(dash_.__file__).read()
+    assert ".lt.egt>.tm{{white-space:normal}}" in src
+    assert "white-space:nowrap}} .lt.egt>.tm{{white-space:normal}}" in src            # after the header rule: it wins
+    node = shutil.which("node")
+    root = os.path.dirname(os.path.abspath(__file__))
+    if not node or subprocess.run([node, "-e", "require('playwright')"], capture_output=True, cwd=root).returncode:
+        print("   (skipped: no node / playwright here)")
+        return
+    css = src[src.index("<style>") + 7:src.index("</style>")].replace("{{", "{").replace("}}", "}")
+    fx = (LAYOUT_FIXTURE_1117.replace("Today · game starts at 5:30 PM PT", "Today · game starts at 11:15 AM PT")
+          + '<div class="lt"><span class="tm">7:30 PM PT</span></div>')
+    html = ('<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,'
+            'initial-scale=1"><style>' + css + '</style></head><body><main>' + fx + '</main></body></html>')
+    with tempfile.TemporaryDirectory() as d:
+        p_ = os.path.join(d, "p.html")
+        open(p_, "w").write(html)
+        js = ("const {chromium}=require('playwright');(async()=>{const b=await chromium.launch();const pg=await b.newPage("
+              "{viewport:{width:320,height:800}});await pg.goto('file://'+process.argv[1]);const r=await pg.evaluate(()=>"
+              "[...document.querySelectorAll('.lt>.tm')].map(e=>[e.parentElement.classList.contains('egt'),"
+              "getComputedStyle(e).whiteSpace]));console.log(JSON.stringify(r));await b.close();})()")
+        r = subprocess.run([node, "-e", js, p_], capture_output=True, text=True, cwd=root, timeout=240)
+        got = _j.loads(r.stdout.strip().splitlines()[-1])
+        assert [True, "normal"] in got and [False, "nowrap"] in got, got              # early row wraps, header doesn't
+        r = subprocess.run([node, os.path.join(root, "tools", "layout_check.js"), p_, os.path.join(d, "p.json")],
+                           capture_output=True, text=True, cwd=root, timeout=240)
+        assert r.returncode == 0, (r.stdout[-800:], r.stderr[-400:])
 
 def test_daily_1117_nhl_bad_record_on_a_tough_schedule_dog_is_a_tracker_lead_only():
     """11/17 daily studies (results/studies/daily_1117/ s5 / s5b): an NHL dog +100..+350 at .400 or worse after 5-30

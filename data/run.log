@@ -36752,3 +36752,98 @@ DEX: $950.63 (-49.37) · Scammed: 1 (-$25.00)
    dex screen: REJECT ELSA@base liq $551,304 - top-10 holders 88%; lp locked 0% < 95%
    dex screen: REJECT XAUT@ethereum liq $1,705,561 - goplus partial data: is_honeypot unknown; goplus partial data: is_mintable/hidden_owner/can_take_back_ownership/owner_change_balance/transfer_pausable/is_blacklisted/selfdestruct unknown; is_proxy; top-10 holders 55%
    dex screen: PASS CATE@solana liq $1,163,323
+   social: reddit/CryptoMoonShots HTTP 403  (retry in 15 min)
+   social: reddit/SatoshiStreetBets HTTP 403  (retry in 15 min)
+   social: reddit/CryptoCurrency HTTP 403  (retry in 15 min)
+   social: reddit/memecoins HTTP 403  (retry in 15 min)
+   social self-check: coingecko 200 | reddit/CryptoMoonShots 403 | reddit/SatoshiStreetBets 403 | reddit/CryptoCurrency 403 | reddit/memecoins 403 | dexscreener 200 | geckoterminal_5m 200 | geckoterminal_1h 200
+   dex self-check: goplus 200 | honeypot.is 200 | rugcheck 200 | dexscreener 200 | geckoterminal 200
+[2026-12-05 09:20 UTC] crypto/early_mover equity $0.00 (-100.0%) 0 open  market DOWN
+[2026-12-05 09:20 UTC] crypto/mover     equity $83.17 (-83.4%) 2 open  market DOWN
+[2026-12-05 09:20 UTC] crypto/announce  equity $480.79 (-3.8%) 0 open  market DOWN
+[2026-12-05 09:20 UTC] crypto/chaser    equity $500.00 (+0.0%) 0 open  market DOWN
+[2026-12-05 09:20 UTC] crypto/social_heat equity $277.36 (-44.5%) 0 open  market DOWN
+[2026-12-05 09:20 UTC] crypto/breakout10 equity $385.19 (-23.0%) 0 open  market DOWN
+[2026-12-05 09:20 UTC] crypto/momentum  equity $418.69 (-16.3%) 0 open  market DOWN
+[2026-12-05 09:20 UTC] crypto/breakout  equity $477.30 (-4.5%) 0 open  market DOWN
+[2026-12-05 09:20 UTC] crypto/hold_btc  equity $289.54 (-42.1%) 1 open  market DOWN
+   social heat top: BTC 40 (40/0/0), SOL 39 (29/0/10), ALGO 37 (37/0/0), HYPE 32 (32/0/0), NEAR 27 (27/0/0)
+   scanner: 961 tickers, sample: {'i': 'BTC_USD', 'h': '52690.39', 'l': '41750.00', 'a': '44703.23', 'v': '21203.6794', 'vv': '1004806974.53', 'c': '-0.1218', 'b': '44696.59', 'k': '44696.60', 'oi': '0', 't': 1796462409934}
+   dex screen: REJECT AMZNC@base liq $28,284 - liquidity $28,284 < $100,000; 24h volume $6,530 < $100,000
+   dex screen: PASS TIBBIR@base liq $1,346,386
+   social: reddit/CryptoMoonShots HTTP 403  (retry in 30 min)
+   social: reddit/SatoshiStreetBets HTTP 403  (retry in 30 min)
+   social: reddit/CryptoCurrency HTTP 403  (retry in 30 min)
+   social: reddit/memecoins HTTP 403  (retry in 30 min)
+   dex screen: REJECT NEAR@ethereum liq $794,151 - goplus partial data: is_honeypot unknown; goplus partial data: is_mintable/hidden_owner/can_take_back_ownership/owner_change_balance/transfer_pausable/is_blacklisted/selfdestruct unknown; is_proxy; lp locked 0% < 95%
+   dex scanner: 2,265 pools (solana 1,543 / base 420 / ethereum 302), refresh cycle 86s (hot 83s), 2200 calls (83 feed, 429s 1, failed 1), 63,464 refreshed (8540 no pair), +39 added / -48 dropped (dead 47, stale 1, cap 0), movers 0 + warming 0 -> queued 0, screened 0 (passed 0), bought 0
+   dex screen: PASS JOB@solana liq $209,026
+   dex screen: REJECT GOOGLC@base liq $1,859,898 - goplus partial data: is_honeypot/cannot_buy unknown; goplus partial data: is_mintable/hidden_owner/can_take_back_ownership/owner_change_balance/transfer_pausable/is_blacklisted/is_proxy/selfdestruct unknown; top-10 holders 84%; lp locked 0% < 95%
+   dex screen: REJECT STEADY@base liq $162,217 - goplus partial data: is_honeypot unknown; goplus partial data: is_mintable/hidden_owner/can_take_back_ownership/owner_change_balance/transfer_pausable/is_blacklisted/is_proxy/selfdestruct unknown; not open source; lp locked 0% < 95%
+[2026-12-05 10:06 UTC] crypto/early_mover equity $0.00 (-100.0%) 0 open  market DOWN
+[2026-12-05 10:06 UTC] crypto/mover     equity $83.30 (-83.3%) 2 open  market DOWN
+[2026-12-05 10:06 UTC] crypto/announce  equity $480.79 (-3.8%) 0 open  market DOWN
+[2026-12-05 10:06 UTC] crypto/chaser    equity $500.00 (+0.0%) 0 open  market DOWN
+[2026-12-05 10:06 UTC] crypto/social_heat equity $277.36 (-44.5%) 0 open  market DOWN
+[2026-12-05 10:06 UTC] crypto/breakout10 equity $385.19 (-23.0%) 0 open  market DOWN
+[2026-12-05 10:06 UTC] crypto/momentum  equity $418.69 (-16.3%) 0 open  market DOWN
+[2026-12-05 10:06 UTC] crypto/breakout  equity $477.30 (-4.5%) 0 open  market DOWN
+[2026-12-05 10:06 UTC] crypto/hold_btc  equity $288.23 (-42.4%) 1 open  market DOWN
+   social heat top: BTC 47 (40/0/7), SOL 44 (35/0/9), ALGO 37 (37/0/0), NEAR 32 (32/0/0), HYPE 29 (29/0/0)
+   social: reddit/CryptoMoonShots HTTP 403  (retry in 60 min)
+   social: reddit/SatoshiStreetBets HTTP 403  (retry in 60 min)
+   social: reddit/CryptoCurrency HTTP 403  (retry in 60 min)
+   social: reddit/memecoins HTTP 403  (retry in 60 min)
+   dex screen: REJECT ANTC@base liq $117,097 - goplus partial data: is_honeypot/cannot_buy unknown; goplus partial data: is_mintable/hidden_owner/can_take_back_ownership/owner_change_balance/transfer_pausable/is_blacklisted/is_proxy/selfdestruct unknown; top-10 holders 63%; lp locked 0% < 95%
+   dex screen: REJECT SYRUPUSDC@solana liq $4,976,883 - freeze authority; mint authority; top-10 holders 95%
+   dex scanner: 2,264 pools (solana 1,552 / base 411 / ethereum 301), refresh cycle 97s (hot 93s), 2906 calls (108 feed, 429s 0, failed 0), 83,784 refreshed (11357 no pair), +50 added / -51 dropped (dead 40, stale 11, cap 0), movers 0 + warming 0 -> queued 0, screened 0 (passed 0), bought 0
+[2026-12-05 11:06 UTC] crypto/early_mover equity $0.00 (-100.0%) 0 open  market DOWN
+[2026-12-05 11:06 UTC] crypto/mover     equity $81.32 (-83.7%) 2 open  market DOWN
+[2026-12-05 11:06 UTC] crypto/announce  equity $480.79 (-3.8%) 0 open  market DOWN
+[2026-12-05 11:06 UTC] crypto/chaser    equity $500.00 (+0.0%) 0 open  market DOWN
+[2026-12-05 11:06 UTC] crypto/social_heat equity $277.36 (-44.5%) 0 open  market DOWN
+[2026-12-05 11:06 UTC] crypto/breakout10 equity $385.19 (-23.0%) 0 open  market DOWN
+[2026-12-05 11:06 UTC] crypto/momentum  equity $418.69 (-16.3%) 0 open  market DOWN
+[2026-12-05 11:06 UTC] crypto/breakout  equity $477.30 (-4.5%) 0 open  market DOWN
+[2026-12-05 11:06 UTC] crypto/hold_btc  equity $285.89 (-42.8%) 1 open  market DOWN
+   social heat top: HYPE 44 (35/0/9), BTC 40 (40/0/0), ALGO 37 (37/0/0), STRK 29 (29/0/0), SOL 27 (27/0/0)
+   social: reddit/CryptoMoonShots HTTP 403  (retry in 120 min)
+   social: reddit/SatoshiStreetBets HTTP 403  (retry in 120 min)
+   dex screen: REJECT BORG@solana liq $297,176 - mint authority; top-10 holders 71%; lp holders unknown
+   social: reddit/CryptoCurrency HTTP 403  (retry in 120 min)
+   social: reddit/memecoins HTTP 403  (retry in 120 min)
+   dex screen: REJECT ICNT@base liq $100,126 - is_mintable; hidden_owner; owner_change_balance; top-10 holders 48%; lp locked 0% < 95%
+   dex scanner: 2,259 pools (solana 1,550 / base 408 / ethereum 301), refresh cycle 95s (hot 91s), 2981 calls (108 feed, 429s 0, failed 0), 85,839 refreshed (11533 no pair), +63 added / -68 dropped (dead 66, stale 2, cap 0), movers 0 + warming 0 -> queued 0, screened 0 (passed 0), bought 0
+[2026-12-05 12:06 UTC] crypto/early_mover equity $0.00 (-100.0%) 0 open  market DOWN
+[2026-12-05 12:06 UTC] crypto/mover     equity $81.47 (-83.7%) 2 open  market DOWN
+[2026-12-05 12:06 UTC] crypto/announce  equity $480.79 (-3.8%) 0 open  market DOWN
+[2026-12-05 12:06 UTC] crypto/chaser    equity $500.00 (+0.0%) 0 open  market DOWN
+[2026-12-05 12:06 UTC] crypto/social_heat equity $277.36 (-44.5%) 0 open  market DOWN
+[2026-12-05 12:06 UTC] crypto/breakout10 equity $385.19 (-23.0%) 0 open  market DOWN
+[2026-12-05 12:06 UTC] crypto/momentum  equity $418.69 (-16.3%) 0 open  market DOWN
+[2026-12-05 12:06 UTC] crypto/breakout  equity $477.30 (-4.5%) 0 open  market DOWN
+[2026-12-05 12:06 UTC] crypto/hold_btc  equity $281.27 (-43.7%) 1 open  market DOWN
+   social heat top: BTC 40 (40/0/0), SOL 39 (35/0/4), STRK 37 (37/0/0), HYPE 35 (32/0/3), TAO 24 (24/0/0)
+   dex screen: PASS SPX@ethereum liq $6,490,844
+   dex screen: REJECT BTW@solana liq $2,249,866,931 - holders unknown; lp holders unknown; rugcheck danger: Large Amount of LP Unlocked; rugcheck lp locked 0% < 95%; rugcheck score 61
+   dex screen: REJECT ENA@ethereum liq $143,008 - is_mintable; top-10 holders 59%; lp locked 0% < 95%
+   dex screen: REJECT CBBTC@base liq $2,748,317 - goplus partial data: is_mintable/hidden_owner/can_take_back_ownership/owner_change_balance/transfer_pausable/is_blacklisted/selfdestruct unknown; is_proxy; top-10 holders 89%
+   dex screen: REJECT CBBTC@ethereum liq $1,488,016 - goplus partial data: is_honeypot/cannot_sell_all unknown; goplus partial data: is_mintable/hidden_owner/can_take_back_ownership/owner_change_balance/transfer_pausable/is_blacklisted/selfdestruct unknown; is_proxy; top-10 holders 85%
+   dex screen: REJECT CBBTC@solana liq $2,697,048 - freeze authority; mint authority; top-10 holders 55%
+   dex screen: REJECT CBBTC@base liq $2,738,985 - goplus partial data: is_mintable/hidden_owner/can_take_back_ownership/owner_change_balance/transfer_pausable/is_blacklisted/selfdestruct unknown; is_proxy; top-10 holders 89%
+   dex screen: REJECT PUMP@solana liq $16,693,151 - transfer hook; top-10 holders 60%
+   dex screen: REJECT BUFFETT@solana liq $138,294,444 - holders unknown; lp holders unknown; rugcheck danger: Large Amount of LP Unlocked; rugcheck danger: Low Liquidity; rugcheck lp locked 0% < 95%; rugcheck score 62
+   dex screen: REJECT LTC@solana liq $1,224,804,360 - top-10 holders 100%
+   dex screen: PASS CBUCKS@solana liq $204,462
+   dex screen: REJECT METAC@base liq $1,123,045 - goplus partial data: is_honeypot/cannot_buy unknown; goplus partial data: is_mintable/hidden_owner/can_take_back_ownership/owner_change_balance/transfer_pausable/is_blacklisted/is_proxy/selfdestruct unknown; top-10 holders 92%; lp locked 0% < 95%
+   dex scanner: 2,236 pools (solana 1,524 / base 413 / ethereum 299), refresh cycle 96s (hot 92s), 2922 calls (108 feed, 429s 0, failed 0), 84,415 refreshed (10444 no pair), +70 added / -93 dropped (dead 86, stale 7, cap 0), movers 0 + warming 0 -> queued 0, screened 0 (passed 0), bought 0
+[2026-12-05 13:07 UTC] crypto/early_mover equity $0.00 (-100.0%) 0 open  market DOWN
+[2026-12-05 13:07 UTC] crypto/mover     equity $77.47 (-84.5%) 2 open  market DOWN
+[2026-12-05 13:07 UTC] crypto/announce  equity $480.79 (-3.8%) 0 open  market DOWN
+[2026-12-05 13:07 UTC] crypto/chaser    equity $500.00 (+0.0%) 0 open  market DOWN
+[2026-12-05 13:07 UTC] crypto/social_heat equity $277.36 (-44.5%) 0 open  market DOWN
+[2026-12-05 13:07 UTC] crypto/breakout10 equity $385.19 (-23.0%) 0 open  market DOWN
+[2026-12-05 13:07 UTC] crypto/momentum  equity $418.69 (-16.3%) 0 open  market DOWN
+[2026-12-05 13:07 UTC] crypto/breakout  equity $477.30 (-4.5%) 0 open  market DOWN
+[2026-12-05 13:07 UTC] crypto/hold_btc  equity $271.47 (-45.7%) 1 open  market DOWN
+   social heat top: BTC 40 (40/0/0), SOL 38 (37/0/1), ETH 35 (35/0/0), HYPE 34 (29/0/4), STRK 27 (27/0/0)
