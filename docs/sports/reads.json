@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-05T20:54Z",
+ "updated": "2026-12-05T21:08Z",
  "games": [
   {
    "id": "ncaab:401909745",
@@ -456,8 +456,8 @@
    "away": "Brescia",
    "home": "Chattanooga",
    "h1": null,
-   "why": "started",
-   "done": false,
+   "why": "final",
+   "done": true,
    "board": null,
    "lean": null
   },
@@ -486,8 +486,8 @@
    "away": "Cornell",
    "home": "Colgate",
    "h1": null,
-   "why": "started",
-   "done": false,
+   "why": "final",
+   "done": true,
    "board": null,
    "lean": null
   },
@@ -501,8 +501,8 @@
    "away": "E Illinois",
    "home": "Bellarmine",
    "h1": null,
-   "why": "started",
-   "done": false,
+   "why": "final",
+   "done": true,
    "board": null,
    "lean": null
   },
@@ -546,8 +546,8 @@
    "away": "Georgia St",
    "home": "UL Monroe",
    "h1": null,
-   "why": "started",
-   "done": false,
+   "why": "final",
+   "done": true,
    "board": null,
    "lean": null
   },
@@ -561,8 +561,8 @@
    "away": "Hofstra",
    "home": "LSU",
    "h1": null,
-   "why": "started",
-   "done": false,
+   "why": "final",
+   "done": true,
    "board": null,
    "lean": null
   },
@@ -697,7 +697,7 @@
    "home": "MD Eastern",
    "h1": null,
    "why": "on_board",
-   "done": false,
+   "done": true,
    "board": "play",
    "lean": {
     "team": "NC A&T",
@@ -712,7 +712,7 @@
      "sharp money moving this way",
      "their top scorer Bobby Gardner (16.3 a game) missed their last game - the books under-price that (4 of 4 seasons)"
     ],
-    "result": null
+    "result": "won"
    }
   },
   {
@@ -725,8 +725,8 @@
    "away": "Norfolk St",
    "home": "Campbell",
    "h1": null,
-   "why": "started",
-   "done": false,
+   "why": "final",
+   "done": true,
    "board": null,
    "lean": null
   },
@@ -799,8 +799,8 @@
    "away": "Presbyterian",
    "home": "Morehead St",
    "h1": null,
-   "why": "started",
-   "done": false,
+   "why": "final",
+   "done": true,
    "board": null,
    "lean": null
   },
@@ -859,8 +859,8 @@
    "away": "St Thomas",
    "home": "Bucknell",
    "h1": null,
-   "why": "started",
-   "done": false,
+   "why": "final",
+   "done": true,
    "board": null,
    "lean": null
   },
@@ -934,8 +934,8 @@
    "away": "Wisconsin",
    "home": "Marquette",
    "h1": null,
-   "why": "started",
-   "done": false,
+   "why": "final",
+   "done": true,
    "board": null,
    "lean": null
   },
@@ -1222,93 +1222,34 @@
    "lean": null
   },
   {
-   "id": "ncaab:401923403",
-   "league": "ncaab",
-   "emoji": "\ud83c\udfc0",
-   "h1": {
-    "team": "Boston U",
-    "p": 0.726,
-    "tie": 0.035,
-    "name": "1st half"
-   },
-   "sport": "College Basketball",
+   "id": "ncaaf:401934106",
+   "league": "ncaaf",
+   "emoji": "\ud83c\udfc8",
+   "sport": "College Football",
    "season": "regular season",
-   "start": "2026-12-05T21:30Z",
-   "away": "New Hampshire",
-   "home": "Boston U",
-   "why": "coin_flip",
+   "start": "2026-12-05T21:00Z",
+   "away": "Montana",
+   "home": "Tarleton St",
+   "h1": null,
+   "why": "started",
+   "done": false,
    "board": null,
-   "lean": {
-    "team": "New Hampshire",
-    "opp": "Boston U",
-    "market": "spread",
-    "line": 8.5,
-    "odds": -109,
-    "p": 0.502,
-    "win_p": 0.196,
-    "reasons": [
-     "sharp money moving this way"
-    ]
-   }
+   "lean": null
   },
   {
-   "id": "ncaab:401924914",
+   "id": "ncaab:401929374",
    "league": "ncaab",
    "emoji": "\ud83c\udfc0",
-   "h1": {
-    "team": "San Diego St",
-    "p": 0.715,
-    "tie": 0.036,
-    "name": "1st half"
-   },
    "sport": "College Basketball",
    "season": "regular season",
-   "start": "2026-12-05T21:30Z",
-   "away": "UNLV",
-   "home": "San Diego St",
-   "why": "coin_flip",
+   "start": "2026-12-05T21:00Z",
+   "away": "Oral Roberts",
+   "home": "Arkansas",
+   "h1": null,
+   "why": "started",
+   "done": false,
    "board": null,
-   "lean": {
-    "team": "UNLV",
-    "opp": "San Diego St",
-    "market": "spread",
-    "line": 8.5,
-    "odds": -108,
-    "p": 0.502,
-    "win_p": 0.208,
-    "reasons": [
-     "rolling off a blowout win",
-     "San Diego St haven't played in 8 days, we played 3 days ago - a home team off a week-plus hosting a team in rhythm lost -14% against the number (8 of 8 seasons)"
-    ]
-   }
-  },
-  {
-   "id": "ncaab:401920384",
-   "league": "ncaab",
-   "emoji": "\ud83c\udfc0",
-   "h1": {
-    "team": "West Virginia",
-    "p": 0.702,
-    "tie": 0.037,
-    "name": "1st half"
-   },
-   "sport": "College Basketball",
-   "season": "regular season",
-   "start": "2026-12-05T21:30Z",
-   "away": "Virginia Tech",
-   "home": "West Virginia",
-   "why": "coin_flip",
-   "board": null,
-   "lean": {
-    "team": "Virginia Tech",
-    "opp": "West Virginia",
-    "market": "spread",
-    "line": 7.5,
-    "odds": -108,
-    "p": 0.501,
-    "win_p": 0.222,
-    "reasons": []
-   }
+   "lean": null
   },
   {
    "id": "ncaab:401929279",
@@ -1379,7 +1320,7 @@
    "emoji": "\ud83c\udfc0",
    "h1": {
     "team": "McNeese",
-    "p": 0.741,
+    "p": 0.737,
     "tie": 0.034,
     "name": "1st half"
    },
@@ -1397,7 +1338,7 @@
     "line": 9.5,
     "odds": -112,
     "p": 0.503,
-    "win_p": 0.18,
+    "win_p": 0.184,
     "reasons": [
      "sharp money moving this way"
     ]
@@ -1634,7 +1575,7 @@
     "opp": "Houston",
     "market": "spread",
     "line": 23.5,
-    "odds": -113,
+    "odds": -108,
     "p": 0.518,
     "win_p": 0.03,
     "reasons": []

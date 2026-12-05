@@ -37797,6 +37797,12 @@
     ],
     "day_game_me": false,
     "dec": 1.8849557522123894,
+    "decider": {
+     "h": "36-21",
+     "s": "72-41",
+     "type": "blowout",
+     "win": "away"
+    },
     "def_first": true,
     "dog_ctx": {
      "cw5": 1,
@@ -37822,6 +37828,10 @@
     "fbs_game": null,
     "fired_on": null,
     "first_timer": false,
+    "flow": {
+     "a": "36,36",
+     "h": "21,20"
+    },
     "form_state": [
      23.0,
      5,
@@ -37904,7 +37914,7 @@
     "rep_off_wait": {},
     "rep_status": {},
     "rested_vs_b2b": false,
-    "result": null,
+    "result": "won",
     "revenge": false,
     "road_cm": 3.83,
     "road_games": 3,
@@ -37915,7 +37925,9 @@
     ],
     "roster_new": 0.352,
     "roster_tin": 0.35,
+    "score": "NC A&T 72 @ MD Eastern 41",
     "season_games": null,
+    "settled": "2026-12-05T21:01Z",
     "side": "away",
     "sold": [
      "\ud83e\ude91|16.3"
@@ -37953,17 +37965,19 @@
    }
   ],
   "p_hit": 0.5,
-  "pnl": 0.0,
+  "pnl": 88.5,
   "posted": "2026-12-05T16:00Z",
   "round": 1,
+  "settled": "2026-12-05T21:01Z",
   "stack_play": {
    "line": -5.5,
    "n": 3,
    "stack": 0.07
   },
   "stake": 100.0,
-  "status": "open",
-  "tier": "value"
+  "status": "won",
+  "tier": "value",
+  "units": 0.5
  },
  {
   "american": -103,
