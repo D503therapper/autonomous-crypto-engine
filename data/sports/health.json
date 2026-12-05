@@ -1,12 +1,11 @@
 {
- "at": "2026-12-05T16:03Z",
+ "at": "2026-12-05T16:04Z",
  "fixes": [],
  "problems": [
-  "live tennis scores: tennis Oz vs Pigossi: no points for 1213s",
   "live tennis points: none of 1 live matches has points + server on the 1-second route"
  ],
  "ok": [
-  "live watcher fresh (83s)",
+  "live watcher fresh (147s)",
   "every finished pick graded",
   "scores route up (200)",
   "question box answers",
@@ -22,11 +21,18 @@
   "every upcoming game has its real teams",
   "studies ran 9h ago",
   "simulator ran 8h ago",
-  "engine ran 24 min ago",
+  "engine ran 25 min ago",
   "pacer running",
   "tennis slate on time"
  ],
  "history": [
+  {
+   "at": "2026-12-05T16:04Z",
+   "fixes": [],
+   "problems": [
+    "live tennis points: none of 1 live matches has points + server on the 1-second route"
+   ]
+  },
   {
    "at": "2026-12-05T16:03Z",
    "fixes": [],
@@ -506,13 +512,6 @@
    "at": "2026-12-04T07:05Z",
    "fixes": [
     "live board 8 min stale with games on - sports-live.yml already running"
-   ],
-   "problems": []
-  },
-  {
-   "at": "2026-12-04T05:32Z",
-   "fixes": [
-    "live board 10 min stale with games on - sports-live.yml already running"
    ],
    "problems": []
   }
