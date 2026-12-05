@@ -1,27 +1,3 @@
-ACTIVE mlb monday: over 146-116 (6 straight) -> coin flip
-ACTIVE ncaab sunday: favorites win 108-39 (prices said 104.9) (8 straight) -> coin flip · next: Vermont @ Florida, UT Martin @ South Carolina, Maryland @ Ohio State
-ACTIVE nhl friday: underdogs win 21-15 (prices said 15.1) (5 straight) -> coin flip · next: Sharks @ Islanders, Blackhawks @ Blues, Sabres @ Canucks
-ACTIVE ncaab wednesday: favorites win 176-55 (prices said 173.3) (8 straight) -> coin flip
-ACTIVE nba friday: under 34-23 (5 straight) -> coin flip · next: 76ers @ Hawks, Spurs @ Mavericks
-ACTIVE ncaab away favorite: favorites win 179-104 (prices said 175.8) (7 straight) -> coin flip · next: Princeton @ Vermont, James Madison @ Elon, Idaho @ N Colorado
-totals study: {'nfl': (0.5316, False), 'ncaaf': (0.4984, False), 'nba': (0.5163, False), 'ncaab': (0.5217, False), 'mlb': (0.4862, False), 'nhl': (0.4838, False)}
-public splits: 44 upcoming games
-   ncaaf web injuries: only 5 rows - not used
-   ncaaf injury page: 221 stale rows dropped (a note dated before a game the player played since)
-   ncaaf injury page: 138 schools (588 players), 138 matched, 0 unmatched
-   ncaaf web injuries: only 5 rows - not used
-   ncaaf injury page: 221 stale rows dropped (a note dated before a game the player played since)
-   ncaaf injury page: 138 schools (588 players), 138 matched, 0 unmatched
-   ncaab web injuries: only 5 rows - not used
-   ncaab injury page: 13 stale rows dropped (a note dated before a game the player played since)
-   ncaab injury page: 365 schools (126 players), 365 matched, 0 unmatched
-tennis sync: 74174 matches stored, 18 calls, 0 failed
-tennis study ATP: 26336 rated matches, acc 0.6455 (surface ratings alone 0.644), loss 0.6283 vs 0.6294, own weights [-0.004, 0.826, 0.073, 0.159, 0.421, 0.05, 0.05]
-tennis study ATP life factors vs current loss 0.6283: experience 0.6277 (+0.64 mnats, z 0.74), age 0.6269 (+1.38 mnats, z 0.97), young_vs_aging 0.6281 (+0.24 mnats, z 0.58), last_match 0.6256 (+2.73 mnats, z 1.93), streaks 0.6287 (-0.42 mnats, z -0.41), first_set 0.6276 (+0.74 mnats, z 1.12), injury 0.6293 (-0.94 mnats, z -1.45), travel 0.6283 (+0.02 mnats, z 0.43) -> none kept (weights 0) · 2000/2000 graded matches have both ages
-tennis study WTA: 30958 rated matches, acc 0.645 (surface ratings alone 0.646), loss 0.6223 vs 0.6227, own weights [0.005, 0.905, 0.001, -0.074, 0.296, 0.025, -0.198]
-tennis study WTA life factors vs current loss 0.6223: experience 0.6198 (+2.59 mnats, z 1.51), age 0.6215 (+0.84 mnats, z 1.08), young_vs_aging 0.622 (+0.36 mnats, z 2.33), last_match 0.6224 (-0.03 mnats, z -0.03), streaks 0.6222 (+0.14 mnats, z 0.29), first_set 0.6222 (+0.15 mnats, z 0.31), injury 0.6218 (+0.58 mnats, z 1.0), travel 0.6225 (-0.11 mnats, z -0.63) -> KEPT young_vs_aging · 2000/2000 graded matches have both ages
-tennis first-set lines: 0 first-set winner markets seen (0 matches with any set market)
-tennis odds: no new prices this run - the last prices stay (odds api: not due (pulled since the 15:00 PT slot); bovada empty)
 1H line log: 27 rows (3 with a 1st-half line) from 104 AN games
 source check (4.1s): plain requests answered by 204 of 207 sources - quiet: espn_depth_ncaaf, rotowire_ncaab, rotowire_ncaaf
 sync: 134311 games stored, 52 calls, 0 failed, 6s
@@ -2998,3 +2974,27 @@ tennis first-set lines: 0 first-set winner markets seen (0 matches with any set 
 tennis odds: no new prices this run - the last prices stay (odds api: not due (pulled since the 23:00 PT slot); bovada empty)
 1H line log: 115 rows (10 with a 1st-half line) from 160 AN games
 source check (5.1s): plain requests answered by 204 of 207 sources - quiet: espn_depth_ncaaf, rotowire_ncaab, rotowire_ncaaf
+sync: 134425 games stored, 52 calls, 0 failed, 11s
+odds history: 0 games got odds, 55 calls, 0 failed, 5s
+player stats: 0 box scores added, 0 to fetch, 0 failed, 1s
+weather: 31 games got weather, 0 new stadiums located, 4s
+4th-down rates: 32 NFL teams
+news: 1 new drama tags
+goalies: 12 games on the page, 12 matched, 4 confirmed
+qb depth charts: {'nfl': 25, 'ncaaf': 0} read, 1s
+nfl starters (snap counts): 0 teams read
+nba rosters: 30 teams as of 2026-12-05, 2 failed, 0 moves
+beat the close: unit plays 59 of 170 better than the close, avg +0.3 pts
+public splits: 109 upcoming games
+   ncaaf web injuries: only 5 rows - not used
+   ncaaf injury page: 222 stale rows dropped (a note dated before a game the player played since)
+   ncaaf injury page: 138 schools (588 players), 138 matched, 0 unmatched
+tennis sync: 74174 matches stored, 18 calls, 0 failed
+tennis study ATP: 26336 rated matches, acc 0.6455 (surface ratings alone 0.644), loss 0.6283 vs 0.6294, own weights [-0.004, 0.826, 0.073, 0.159, 0.421, 0.05, 0.05]
+tennis study ATP life factors vs current loss 0.6283: experience 0.6277 (+0.64 mnats, z 0.74), age 0.6269 (+1.38 mnats, z 0.97), young_vs_aging 0.6281 (+0.24 mnats, z 0.58), last_match 0.6256 (+2.73 mnats, z 1.93), streaks 0.6287 (-0.42 mnats, z -0.41), first_set 0.6276 (+0.74 mnats, z 1.12), injury 0.6293 (-0.94 mnats, z -1.45), travel 0.6283 (+0.02 mnats, z 0.43) -> none kept (weights 0) · 2000/2000 graded matches have both ages
+tennis study WTA: 30971 rated matches, acc 0.643 (surface ratings alone 0.6445), loss 0.6233 vs 0.6235, own weights [0.005, 0.904, 0.0, -0.072, 0.296, 0.024, -0.197]
+tennis study WTA life factors vs current loss 0.6233: experience 0.6206 (+2.65 mnats, z 1.54), age 0.6225 (+0.79 mnats, z 1.0), young_vs_aging 0.6229 (+0.35 mnats, z 2.23), last_match 0.6234 (-0.10 mnats, z -0.1), streaks 0.6232 (+0.10 mnats, z 0.2), first_set 0.6231 (+0.20 mnats, z 0.42), injury 0.6227 (+0.57 mnats, z 0.97), travel 0.6234 (-0.11 mnats, z -0.63) -> KEPT young_vs_aging · 2000/2000 graded matches have both ages
+tennis first-set lines: 0 first-set winner markets seen (0 matches with any set market)
+tennis odds: no new prices this run - the last prices stay (odds api: not due (pulled since the 23:00 PT slot); bovada empty)
+1H line log: 115 rows (60 with a 1st-half line) from 160 AN games
+source check (2.3s): plain requests answered by 204 of 207 sources - quiet: espn_depth_ncaaf, rotowire_ncaab, rotowire_ncaaf
