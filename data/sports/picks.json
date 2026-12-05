@@ -36876,6 +36876,7 @@
     ],
     "day_game_me": false,
     "dec": 2.3,
+    "decider": {},
     "dog_ctx": {
      "cw5": 0,
      "hits_top": false,
@@ -36895,6 +36896,10 @@
     "fired_on": null,
     "first_timer": false,
     "floor_score": 4.5,
+    "flow": {
+     "a": "0,3,0",
+     "h": "1,0,1"
+    },
     "form_state": [
      -7.0,
      -3,
@@ -36987,10 +36992,12 @@
      "Ryan Pulock": "out"
     },
     "rested_vs_b2b": false,
-    "result": null,
+    "result": "won",
     "revenge": false,
     "road_opener": false,
+    "score": "Sharks 3 @ Islanders 2",
     "season_games": null,
+    "settled": "2026-12-05T02:43Z",
     "shelled": false,
     "side": "away",
     "sold": [],
@@ -37017,11 +37024,13 @@
   ],
   "midday": true,
   "p_hit": 0.422,
-  "pnl": 0.0,
+  "pnl": 130.0,
   "posted": "2026-12-04T18:47Z",
   "round": 1,
+  "settled": "2026-12-05T02:43Z",
   "stake": 100.0,
-  "status": "open",
-  "tier": "value"
+  "status": "won",
+  "tier": "value",
+  "units": 0.5
  }
 ]
