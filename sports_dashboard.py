@@ -2635,7 +2635,7 @@ box-shadow:0 0 14px -2px #ff2d2d;animation:evp 1.4s ease-in-out infinite}} @keyf
 .big{{font-size:42px;font-weight:900;letter-spacing:-.02em;line-height:1;color:#fff;font-variant-numeric:tabular-nums;text-shadow:0 0 24px color-mix(in srgb,var(--c1) 60%,transparent)}}
 .pay{{text-align:right;font-size:14px;color:#fff;font-weight:700}} .pay b{{color:var(--c1);font-size:18px}} .pay span{{color:var(--c1);font-size:12px}}
 .leg{{border-top:1px solid rgba(255,255,255,.07);padding:10px 0 8px}}
-.lt{{display:flex;justify-content:space-between;font-size:11px;font-weight:800;letter-spacing:.08em;color:var(--c1)}} .lt>.tm{{font-size:13px;font-weight:900;letter-spacing:.04em;color:var(--gold);text-shadow:0 0 10px rgba(255,194,51,.35);white-space:nowrap}}
+.lt{{display:flex;justify-content:space-between;font-size:11px;font-weight:800;letter-spacing:.08em;color:var(--c1)}} .lt>.tm{{font-size:13px;font-weight:900;letter-spacing:.04em;color:var(--gold);text-shadow:0 0 10px rgba(255,194,51,.35);white-space:nowrap}} .lt.egt>.tm{{white-space:normal}}
 .lgb{{color:#fff}}
 .lm{{display:flex;justify-content:space-between;align-items:baseline;margin-top:3px}}
 .pick{{font-size:18px;font-weight:850;color:#fff}} .pick em{{font-style:normal;color:#fff;font-weight:900;margin-left:2px}}
