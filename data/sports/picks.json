@@ -37018,6 +37018,7 @@
     ],
     "day_game_me": false,
     "dec": 2.3600000000000003,
+    "decider": {},
     "def_first": false,
     "dog_bad": [],
     "dog_ctx": {
@@ -37048,6 +37049,10 @@
     "fbs_game": null,
     "fired_on": null,
     "first_timer": false,
+    "flow": {
+     "a": "42,49",
+     "h": "33,44"
+    },
     "form_state": [
      -10.0,
      -4,
@@ -37122,7 +37127,7 @@
     "rep_off_wait": {},
     "rep_status": {},
     "rested_vs_b2b": false,
-    "result": null,
+    "result": "lost",
     "resume_dog": false,
     "revenge": false,
     "road_opener": false,
@@ -37132,7 +37137,9 @@
     ],
     "roster_new": 0.28,
     "roster_tin": 0.11,
+    "score": "Ohio 91 @ C Michigan 77",
     "season_games": null,
+    "settled": "2026-12-05T22:04Z",
     "side": "home",
     "sold": [
      "\ud83e\udea3|45,1,47",
@@ -37167,12 +37174,14 @@
    }
   ],
   "p_hit": 0.4189,
-  "pnl": 0.0,
+  "pnl": -100.0,
   "posted": "2026-12-05T16:00Z",
   "round": 1,
+  "settled": "2026-12-05T22:04Z",
   "stake": 100.0,
-  "status": "open",
-  "tier": "value"
+  "status": "lost",
+  "tier": "value",
+  "units": 2.0
  },
  {
   "american": 110,
@@ -37222,6 +37231,7 @@
     ],
     "day_game_me": false,
     "dec": 2.1,
+    "decider": {},
     "def_first": false,
     "dog_bad": [],
     "dog_ctx": {
@@ -37259,6 +37269,10 @@
     "fbs_game": null,
     "fired_on": null,
     "first_timer": false,
+    "flow": {
+     "a": "36,42",
+     "h": "37,36"
+    },
     "form_state": [
      -10.0,
      -1,
@@ -37354,7 +37368,7 @@
      "J. Lanier": "out"
     },
     "rested_vs_b2b": false,
-    "result": null,
+    "result": "won",
     "resume_dog": false,
     "revenge": false,
     "road_opener": false,
@@ -37364,7 +37378,9 @@
     ],
     "roster_new": 0.073,
     "roster_tin": 0.45,
+    "score": "Nebraska 78 @ Creighton 73",
     "season_games": null,
+    "settled": "2026-12-05T20:09Z",
     "side": "away",
     "sold": [],
     "spare": [
@@ -37409,12 +37425,14 @@
    "two_at": 5
   },
   "p_hit": 0.452,
-  "pnl": 0.0,
+  "pnl": 110.0,
   "posted": "2026-12-05T16:00Z",
   "round": 1,
+  "settled": "2026-12-05T20:09Z",
   "stake": 100.0,
-  "status": "open",
-  "tier": "value"
+  "status": "won",
+  "tier": "value",
+  "units": 1.0
  },
  {
   "american": 102,
@@ -37468,6 +37486,7 @@
     ],
     "day_game_me": false,
     "dec": 2.02,
+    "decider": {},
     "def_first": false,
     "dog_bad": [],
     "dog_ctx": {
@@ -37513,6 +37532,10 @@
     "fbs_game": null,
     "fired_on": null,
     "first_timer": false,
+    "flow": {
+     "a": "38,31",
+     "h": "19,40"
+    },
     "form_state": [
      10.0,
      3,
@@ -37600,7 +37623,7 @@
     "rep_off_wait": {},
     "rep_status": {},
     "rested_vs_b2b": false,
-    "result": null,
+    "result": "won",
     "resume_dog": false,
     "revenge": false,
     "road_cm": 2.9,
@@ -37612,7 +37635,9 @@
     ],
     "roster_new": 0.18,
     "roster_tin": 0.59,
+    "score": "Youngstown St 69 @ Robert Morris 59",
     "season_games": null,
+    "settled": "2026-12-05T20:09Z",
     "side": "away",
     "sold": [
      "\ud83e\ude91|14.3",
@@ -37664,12 +37689,14 @@
    "two_at": 5
   },
   "p_hit": 0.4689,
-  "pnl": 0.0,
+  "pnl": 102.0,
   "posted": "2026-12-05T16:00Z",
   "round": 1,
+  "settled": "2026-12-05T20:09Z",
   "stake": 100.0,
-  "status": "open",
-  "tier": "value"
+  "status": "won",
+  "tier": "value",
+  "units": 1.0
  },
  {
   "american": -113,
@@ -37721,6 +37748,12 @@
     ],
     "day_game_me": false,
     "dec": 1.8849557522123894,
+    "decider": {
+     "h": "36-21",
+     "s": "72-41",
+     "type": "blowout",
+     "win": "away"
+    },
     "def_first": true,
     "dog_ctx": {
      "cw5": 1,
@@ -37746,6 +37779,10 @@
     "fbs_game": null,
     "fired_on": null,
     "first_timer": false,
+    "flow": {
+     "a": "36,36",
+     "h": "21,20"
+    },
     "form_state": [
      23.0,
      5,
@@ -37828,7 +37865,7 @@
     "rep_off_wait": {},
     "rep_status": {},
     "rested_vs_b2b": false,
-    "result": null,
+    "result": "won",
     "revenge": false,
     "road_cm": 3.83,
     "road_games": 3,
@@ -37839,7 +37876,9 @@
     ],
     "roster_new": 0.352,
     "roster_tin": 0.35,
+    "score": "NC A&T 72 @ MD Eastern 41",
     "season_games": null,
+    "settled": "2026-12-05T21:01Z",
     "side": "away",
     "sold": [
      "\ud83e\ude91|16.3"
@@ -37877,17 +37916,19 @@
    }
   ],
   "p_hit": 0.5,
-  "pnl": 0.0,
+  "pnl": 88.5,
   "posted": "2026-12-05T16:00Z",
   "round": 1,
+  "settled": "2026-12-05T21:01Z",
   "stack_play": {
    "line": -5.5,
    "n": 3,
    "stack": 0.07
   },
   "stake": 100.0,
-  "status": "open",
-  "tier": "value"
+  "status": "won",
+  "tier": "value",
+  "units": 0.5
  },
  {
   "american": -103,
@@ -38137,6 +38178,7 @@
     ],
     "day_game_me": false,
     "dec": 2.0,
+    "decider": {},
     "def_first": false,
     "dog_bad": [],
     "dog_ctx": {
@@ -38176,6 +38218,10 @@
     "fbs_game": null,
     "fired_on": null,
     "first_timer": false,
+    "flow": {
+     "a": "45,39",
+     "h": "34,37"
+    },
     "form_state": [
      23.0,
      1,
@@ -38254,7 +38300,7 @@
     "rep_off_wait": {},
     "rep_status": {},
     "rested_vs_b2b": false,
-    "result": null,
+    "result": "lost",
     "resume_dog": false,
     "revenge": false,
     "road_opener": false,
@@ -38264,7 +38310,9 @@
     ],
     "roster_new": 0.552,
     "roster_tin": 0.447,
+    "score": "Omaha 84 @ Lindenwood 71",
     "season_games": null,
+    "settled": "2026-12-05T21:14Z",
     "side": "home",
     "sold": [
      "\ud83d\udee1|42,1,39",
@@ -38306,11 +38354,13 @@
   ],
   "midday": true,
   "p_hit": 0.5044,
-  "pnl": 0.0,
+  "pnl": -100.0,
   "posted": "2026-12-05T16:18Z",
   "round": 1,
+  "settled": "2026-12-05T21:14Z",
   "stake": 100.0,
-  "status": "open",
-  "tier": "value"
+  "status": "lost",
+  "tier": "value",
+  "units": 1.0
  }
 ]
