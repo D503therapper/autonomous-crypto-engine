@@ -1,0 +1,73 @@
+1. WHEN WAS THE PRICE READ
+   priced + timed + stamped rows: 8007 of 12392 priced
+   hours from first-saved to the start: 10th 0.7  25th 2.5  median 5.5  75th 10.1  90th 13.9 ; saved AFTER the start: 4.7%
+   hour of day the priced rows were first saved: {0: 3495, 8: 2225, 9: 2588, 10: 1275, 11: 389, 12: 368, 13: 332, 14: 7, 15: 3, 16: 352, 17: 6, 18: 45, 19: 2, 20: 415, 22: 1, 23: 353}
+
+2. THE FAVORITE THE MODEL LIKES MORE THAN ITS PRICE DOES
+-- dose
+favorite, model value > +0%                                  831   524-307  exp  472.6 z +3.62  ROI   +0.9%  pt worse   -0.7%  halves   -4.3% (407) /   +5.8% (424)  wks 6/8  placebo 0/2000
+favorite, model value > +3%                                  515   335-180  exp  289.8 z +4.03  ROI   +5.3%  pt worse   +3.6%  halves   -0.6% (256) /  +11.1% (259)  wks 6/7  placebo 0/2000
+favorite, model value > +5%                                  372   242-130  exp  207.7 z +3.59  ROI   +6.3%  pt worse   +4.6%  halves   +3.0% (183) /   +9.5% (189)  wks 6/7  placebo 0/2000
+favorite, model value > +8%                                  223   153-70   exp  123.3 z +4.01  ROI  +13.2%  pt worse  +11.4%  halves   +9.3% (114) /  +17.3% (109)  wks 6/6  placebo 0/2000
+favorite, model value > +12%                                  99    71-28   exp   54.2 z +3.41  ROI  +19.3%  pt worse  +17.4%  halves  +15.5% (45) /  +22.5% (54)  wks 3/4  placebo 0/2000
+-- the control: favorites the model does NOT like (value < 0) and plain short favorites
+favorite, model value < 0                                   8315  5088-3227 exp 5172.2 z -1.93  ROI  -10.7%  pt worse  -12.0%  halves  -11.4% (3923) /  -10.1% (4392)  wks 0/10  placebo 1975/2000
+favorite, model value < -10%                                6101  3750-2351 exp 3843.5 z -2.51  ROI  -11.5%  pt worse  -12.7%  halves  -12.2% (2881) /  -10.9% (3220)  wks 0/10  placebo 1995/2000
+every favorite at 1.55 or shorter (no model)                6810  4537-2273 exp 4494.6 z +1.09  ROI   -8.2%  pt worse   -9.4%  halves   -8.4% (3305) /   -8.0% (3505)  wks 0/10  placebo 893/2000
+-- by the favorite's price
+favorite 1.00-1.40, model value > 5%                          14    11-3    exp    9.5 z +0.87  ROI   +5.6%  pt worse   +4.2%  halves   +7.2% (5) /   +4.8% (9)  wks 0/0  placebo -
+favorite 1.40-1.60, model value > 5%                         112    73-39   exp   66.5 z +1.24  ROI   -0.3%  pt worse   -1.9%  halves   -9.6% (59) /  +10.0% (53)  wks 1/4  placebo 185/2000
+favorite 1.60-1.75, model value > 5%                         175   111-64   exp   95.3 z +2.39  ROI   +6.0%  pt worse   +4.2%  halves   +2.8% (83) /   +8.8% (92)  wks 5/6  placebo 7/2000
+favorite 1.75-2.00, model value > 5%                          71    47-24   exp   36.5 z +2.50  ROI  +17.8%  pt worse  +15.8%  halves  +23.7% (36) /  +11.7% (35)  wks 2/4  placebo 11/2000
+-- by league
+favorite, model value > 5% - Liga Pro                        129    92-37   exp   71.4 z +3.66  ROI  +18.1%  pt worse  +16.2%  halves  +23.9% (53) /  +14.1% (76)  wks 5/6  placebo 0/2000
+favorite, model value > 5% - Setka Cup                        74    51-23   exp   41.8 z +2.16  ROI  +10.5%  pt worse   +8.8%  halves   +2.1% (35) /  +18.1% (39)  wks 4/5  placebo 39/2000
+favorite, model value > 5% - TT Cup                           93    57-36   exp   51.4 z +1.17  ROI   +0.4%  pt worse   -1.3%  halves   -2.8% (55) /   +4.9% (38)  wks 2/4  placebo 219/2000
+favorite, model value > 5% - Win Cup                          76    42-34   exp   43.1 z -0.25  ROI  -10.6%  pt worse  -12.0%  halves  -15.8% (40) /   -4.8% (36)  wks 1/3  placebo 1082/2000
+-- other rating speeds (the same rule on a different model - is it one lucky setting?)
+favorite, value > 5% [K 16/6/40]                             370   248-122  exp  206.5 z +4.35  ROI   +9.6%  pt worse   +7.8%  halves   +3.2% (187) /  +16.1% (183)  wks 7/7  placebo 0/2000
+all sides, value > 5% [K 16/6/40]                           4433  1772-2661 exp 1675.4 z +3.05  ROI   -4.6%  pt worse   -7.0%  halves   -3.9% (2139) /   -5.2% (2294)  wks 2/10  placebo 0/2000
+favorite, value > 5% [K 24/10/60]                            368   240-128  exp  205.6 z +3.63  ROI   +6.4%  pt worse   +4.6%  halves   -0.0% (180) /  +12.5% (188)  wks 6/7  placebo 1/2000
+all sides, value > 5% [K 24/10/60]                          4426  1769-2657 exp 1671.4 z +3.09  ROI   -4.3%  pt worse   -6.7%  halves   -4.0% (2119) /   -4.5% (2307)  wks 2/10  placebo 1/2000
+favorite, value > 5% [K 32/14/80]                            355   228-127  exp  198.5 z +3.17  ROI   +4.6%  pt worse   +2.9%  halves   -0.1% (180) /   +9.5% (175)  wks 6/7  placebo 2/2000
+all sides, value > 5% [K 32/14/80]                          4387  1735-2652 exp 1650.6 z +2.68  ROI   -4.8%  pt worse   -7.2%  halves   -4.8% (2116) /   -4.8% (2271)  wks 1/10  placebo 0/2000
+favorite, value > 5% [K 48/20/120]                           315   198-117  exp  175.2 z +2.59  ROI   +3.2%  pt worse   +1.5%  halves   -1.0% (168) /   +7.9% (147)  wks 5/6  placebo 9/2000
+all sides, value > 5% [K 48/20/120]                         4353  1698-2655 exp 1621.1 z +2.46  ROI   -5.2%  pt worse   -7.6%  halves   -5.3% (2112) /   -5.1% (2241)  wks 2/10  placebo 3/2000
+favorite, value > 5%, both players 50+ matches               253   162-91   exp  141.3 z +2.63  ROI   +4.8%  pt worse   +3.1%  halves   +3.2% (110) /   +6.0% (143)  wks 6/7  placebo 4/2000
+-- by how long before the start the row was saved (timed + stamped rows)
+favorite, value > 5%, saved -99-1 h before                    30    21-9    exp   16.8 z +1.55  ROI  +13.2%  pt worse  +11.4%  halves   +9.3% (12) /  +15.7% (18)  wks 0/0  placebo 143/2000
+favorite, value > 5%, saved 1-4 h before                      83    53-30   exp   47.0 z +1.33  ROI   +3.1%  pt worse   +1.4%  halves   +1.2% (51) /   +6.2% (32)  wks 2/3  placebo 131/2000
+favorite, value > 5%, saved 4-9 h before                      68    40-28   exp   38.1 z +0.47  ROI   -4.1%  pt worse   -5.6%  halves   -7.0% (37) /   -0.5% (31)  wks 2/4  placebo 579/2000
+favorite, value > 5%, saved 9-99 h before                     95    60-35   exp   52.7 z +1.51  ROI   +4.6%  pt worse   +2.9%  halves   +3.0% (60) /   +7.3% (35)  wks 3/4  placebo 91/2000
+-- week by week (favorite, model value > 5%)
+   2021-W04  n  44   30-14   exp  24.7  ROI  +11.9%
+   2021-W05  n  77   47-30   exp  43.1  ROI   -0.7%
+   2021-W06  n  88   54-34   exp  48.9  ROI   +0.9%
+   2021-W07  n  89   60-29   exp  49.8  ROI   +9.9%
+   2021-W08  n  33   23-10   exp  18.3  ROI  +14.6%
+   2021-W09  n  13    9-4    exp   7.2  ROI  +13.2%
+   2021-W10  n   6    3-3    exp   3.4  ROI  -24.2%
+   2021-W11  n  22   16-6    exp  12.3  ROI  +18.5%
+   the same bets at a price 2 points of win chance worse: ROI +2.9%
+   the same bets at a price 3 points of win chance worse: ROI +1.3%
+   the same bets at a price 5 points of win chance worse: ROI -1.8%
+   mean price 1.64, the price's no-vig chance 55.8%, the model's 67.6%, won 65.1%
+
+3. THE WIN CUP
+Win Cup: every dog (no model)                               1096   448-648  exp  416.1 z +2.01  ROI   -1.1%  pt worse   -3.6%  halves   -0.4% (535) /   -1.8% (561)  wks 4/8  placebo 25/2000
+Win Cup: model value > +0%                                   764   350-414  exp  309.5 z +3.06  ROI   +4.5%  pt worse   +1.9%  halves   +4.0% (372) /   +4.9% (392)  wks 4/8  placebo 1/2000
+Win Cup: model value > +5%                                   585   266-319  exp  228.1 z +3.29  ROI   +8.2%  pt worse   +5.5%  halves   +4.3% (281) /  +11.8% (304)  wks 5/8  placebo 0/2000
+Win Cup: model value > +10%                                  421   195-226  exp  153.7 z +4.28  ROI  +15.8%  pt worse  +12.7%  halves  +10.8% (202) /  +20.3% (219)  wks 5/7  placebo 0/2000
+Win Cup: model value > 5%, favorites                          76    42-34   exp   43.1 z -0.25  ROI  -10.6%  pt worse  -12.0%  halves  -15.8% (40) /   -4.8% (36)  wks 1/3  placebo 1082/2000
+Win Cup: model value > 5%, dogs                              456   192-264  exp  158.6 z +3.34  ROI  +11.1%  pt worse   +8.1%  halves   +8.9% (218) /  +13.1% (238)  wks 5/7  placebo 0/2000
+   2021-W04  n  47   20-27   exp  18.7  ROI   -0.0%
+   2021-W05  n 146   70-76   exp  57.3  ROI  +11.2%
+   2021-W06  n 139   60-79   exp  55.6  ROI   +2.2%
+   2021-W07  n 126   61-65   exp  47.7  ROI  +18.1%
+   2021-W08  n  57   24-33   exp  22.2  ROI   -4.9%
+   2021-W09  n  11    7-4    exp   5.2  ROI  +21.7%
+   2021-W10  n  16    6-10   exp   5.4  ROI   -3.8%
+   2021-W11  n  39   18-21   exp  14.4  ROI  +27.7%
+   2021-W15  n   4    0-4    exp   1.6  ROI -100.0%
+
+cells read in part 2: 35

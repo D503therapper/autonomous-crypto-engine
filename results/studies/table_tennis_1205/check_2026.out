@@ -1,0 +1,40 @@
+4519 priced + finished
+-- all (matches with a favorite at 1.35 or shorter: favorite won / n, the price's own share)
+   all                          n  686  favorite won  70.4%  price said  76.9%
+-- by link (matches with a favorite at 1.35 or shorter: favorite won / n, the price's own share)
+   www.aiscore.com              n   50  favorite won  70.0%  price said  76.4%
+   www.sofascore.com            n  636  favorite won  70.4%  price said  77.0%
+-- by file focus (matches with a favorite at 1.35 or shorter: favorite won / n, the price's own share)
+   away                         n  327  favorite won  70.9%  price said  76.8%
+   home                         n  359  favorite won  69.9%  price said  77.1%
+-- by row source (matches with a favorite at 1.35 or shorter: favorite won / n, the price's own share)
+   None                         n    3  favorite won  33.3%  price said  73.1%
+   aiscore                      n   47  favorite won  72.3%  price said  76.6%
+   sofascore                    n  636  favorite won  70.4%  price said  77.0%
+-- by month (matches with a favorite at 1.35 or shorter: favorite won / n, the price's own share)
+                                n    6  favorite won  50.0%  price said  75.2%
+   06.2026                      n  128  favorite won  72.7%  price said  75.6%
+   07.2026                      n   16  favorite won  68.8%  price said  78.7%
+   08.2026                      n   14  favorite won  64.3%  price said  73.7%
+   09.2026                      n    8  favorite won  87.5%  price said  75.8%
+   10.2026                      n  245  favorite won  68.2%  price said  77.1%
+   11.2026                      n  269  favorite won  71.7%  price said  77.5%
+-- by read lead (matches with a favorite at 1.35 or shorter: favorite won / n, the price's own share)
+   0-3h                         n  252  favorite won  67.1%  price said  78.1%
+   3-8h                         n  236  favorite won  78.4%  price said  75.6%
+   8h+                          n  151  favorite won  72.2%  price said  75.3%
+   after start                  n   41  favorite won  41.5%  price said  83.5%
+   unknown                      n    6  favorite won  50.0%  price said  75.2%
+-- names in the result store vs the row (matches with a favorite at 1.35 or shorter: favorite won / n, the price's own share)
+   same order                   n  686  favorite won  70.4%  price said  76.9%
+-- lopsided head to head (8+ meetings, 6+ apart) against a clear price favorite (1.50 or shorter):
+   ('h2h says away', 'price says away') 309
+   ('h2h says away', 'price says home') 9
+   ('h2h says home', 'price says away') 13
+   ('h2h says home', 'price says home') 312
+   upset example: matches_2026-06-08_table_tennis_aiscore_away.json ('Melisek M.', 'Vana M.', 'Melisek M.', 'Vana M.') 1.02 11.0 away 3 5 1.46
+   upset example: matches_2026-06-08_table_tennis_aiscore_away.json ('Stetsenko M.', 'Novakov D.', 'Stetsenko M.', 'Novakov D.') 7.0 1.08 home 3 6 1.4933333333333334
+   upset example: matches_2026-06-09_table_tennis_aiscore_away.json ('Kotik A.', 'Zeniuk D.', 'Kotik A.', 'Zeniuk D.') 4.33 1.2 home 1 2 5.562222222222222
+   upset example: matches_2026-06-16_table_tennis_aiscore_home.json ('Bruk M.', 'Kolman L.', 'Bruk M.', 'Kolman L.') 4.33 1.2 home 8 2 1.5341666666666667
+   upset example: matches_2026-06-18_table_tennis_aiscore_away.json ('Osadchyi O.', 'Kurtenko A.', 'Osadchyi O.', 'Kurtenko A.') 4.33 1.2 home 4 6 1.7238888888888888
+   upset example: matches_2026-06-18_table_tennis_aiscore_away.json ('Kohut B.', 'Grebeniuk A.', 'Kohut B.', 'Grebeniuk A.') 5.0 1.14 home 4 6 11.140555555555556
