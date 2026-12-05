@@ -1,31 +1,75 @@
 {
- "at": "2026-12-05T15:37Z",
- "bad_cards": 0,
- "by_class": {},
- "cards": 7,
+ "at": "2026-12-05T16:04Z",
+ "bad_cards": 2,
+ "by_class": {
+  "short": 2
+ },
+ "cards": 12,
  "double_check": {
-  "cards": 0,
-  "claims": 0,
-  "confirmed": 0,
+  "cards": 5,
+  "claims": 6,
+  "confirmed": 2,
   "disagree": [],
-  "single": [],
-  "unconfirmed": [],
+  "single": [
+   "C Michigan card (2026-12-05): the price 136 - no second source lists this game",
+   "Nebraska card (2026-12-05): J. Lanier out - only Covers says so",
+   "NC A&T card (2026-12-05): the price -113 - no second source lists this game"
+  ],
+  "unconfirmed": [
+   "Southern Miss card (2026-12-05): the price -103 - posted +16.5 (-103), Action Network's consensus line has +17.5 (-108)"
+  ],
   "waiting": []
  },
- "lines": 29,
- "problems": [],
+ "lines": 66,
+ "problems": [
+  {
+   "class": "short",
+   "date": "2026-12-05",
+   "kind": "play",
+   "league": "ncaab",
+   "line": "",
+   "team": "C Michigan",
+   "why": "a short card: 5 fact lines on a unit play, the floor is 6 - the engine holds no more facts for this side (a new season, a team we don't fully see, or a side with little going for it but the price)"
+  },
+  {
+   "class": "short",
+   "date": "2026-12-05",
+   "kind": "play",
+   "league": "ncaab",
+   "line": "",
+   "team": "Southern Miss",
+   "why": "a short card: 3 fact lines on a unit play, the floor is 6 - the engine holds no more facts for this side (a new season, a team we don't fully see, or a side with little going for it but the price)"
+  }
+ ],
  "quality": {
-  "avg_facts": 0.0,
-  "cards": 7,
-  "cards_that_say_why": 0,
-  "matchup_lines": 0,
+  "avg_facts": 2.2,
+  "cards": 12,
+  "cards_that_say_why": 5,
+  "matchup_lines": 4,
   "no_why": [],
-  "reason_lines": 0,
+  "reason_lines": 12,
   "score": 100,
-  "short": [],
+  "short": [
+   {
+    "date": "2026-12-05",
+    "facts": 5,
+    "floor": 6,
+    "league": "ncaab",
+    "team": "C Michigan",
+    "why": "the engine holds no more facts for this side (a new season, a team we don't fully see, or a side with little going for it but the price)"
+   },
+   {
+    "date": "2026-12-05",
+    "facts": 3,
+    "floor": 6,
+    "league": "ncaab",
+    "team": "Southern Miss",
+    "why": "the engine holds no more facts for this side (a new season, a team we don't fully see, or a side with little going for it but the price)"
+   }
+  ],
   "shown": {},
   "thin": 0,
-  "under_floor": 0,
+  "under_floor": 2,
   "worst": [],
   "written": {}
  },

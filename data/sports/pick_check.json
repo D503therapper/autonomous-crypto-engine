@@ -1,11 +1,74 @@
 {
- "day": "2026-12-04",
+ "day": "2026-12-05",
  "picks": {
-  "play|ncaab:401919763|home|ml": {
-   "key": "play|ncaab:401919763|home|ml",
-   "kind": "floor",
-   "team": "FDU",
-   "odds": 100,
+  "play|ncaab:401911043|home|ml": {
+   "key": "play|ncaab:401911043|home|ml",
+   "kind": "gap",
+   "team": "C Michigan",
+   "odds": 136,
+   "league": "ncaab",
+   "units": 2.0,
+   "lean": false,
+   "held": false,
+   "why": "",
+   "checks": {
+    "game": "pass",
+    "read": "pass",
+    "price_fresh": "pass",
+    "injuries": "pass",
+    "college_games": "pass",
+    "d1": "pass",
+    "price_2nd": "warn: no second source lists this game",
+    "card": "fixed: 1 line(s) rewritten or dropped"
+   }
+  },
+  "play|ncaab:401909497|away|ml": {
+   "key": "play|ncaab:401909497|away|ml",
+   "kind": "ncaabplay",
+   "team": "Nebraska",
+   "odds": 110,
+   "league": "ncaab",
+   "units": 1.0,
+   "lean": false,
+   "held": false,
+   "why": "",
+   "checks": {
+    "game": "pass",
+    "read": "pass",
+    "price_fresh": "pass",
+    "injuries": "pass",
+    "college_games": "pass",
+    "d1": "pass",
+    "price_2nd": "pass",
+    "card": "pass"
+   }
+  },
+  "play|ncaab:401919213|away|ml": {
+   "key": "play|ncaab:401919213|away|ml",
+   "kind": "ncaabplay",
+   "team": "Youngstown St",
+   "odds": 102,
+   "league": "ncaab",
+   "units": 1.0,
+   "lean": false,
+   "held": false,
+   "why": "",
+   "checks": {
+    "game": "pass",
+    "read": "pass",
+    "price_fresh": "pass",
+    "injuries": "pass",
+    "college_games": "pass",
+    "d1": "pass",
+    "price_2nd": "pass",
+    "card": "pass"
+   }
+  },
+  "play|ncaab:401921160|away|spread": {
+   "key": "play|ncaab:401921160|away|spread",
+   "kind": "stackplay",
+   "team": "NC A&T",
+   "odds": -113,
    "league": "ncaab",
    "units": 0.5,
    "lean": false,
@@ -18,11 +81,34 @@
     "injuries": "pass",
     "college_games": "pass",
     "d1": "pass",
+    "stack": "pass",
     "price_2nd": "warn: no second source lists this game",
+    "card": "pass"
+   }
+  },
+  "play|ncaab:401929193|away|spread": {
+   "key": "play|ncaab:401929193|away|spread",
+   "kind": "stackplay",
+   "team": "Southern Miss",
+   "odds": -103,
+   "league": "ncaab",
+   "units": 0.5,
+   "lean": false,
+   "held": false,
+   "why": "",
+   "checks": {
+    "game": "pass",
+    "read": "pass",
+    "price_fresh": "pass",
+    "injuries": "pass",
+    "college_games": "pass",
+    "d1": "pass",
+    "stack": "pass",
+    "price_2nd": "warn: posted +16.5 (-103), Action Network's consensus line has +17.5 (-108)",
     "card": "pass"
    }
   }
  },
- "updated": "2026-12-04T16:00Z",
+ "updated": "2026-12-05T16:00Z",
  "held": []
 }
