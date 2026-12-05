@@ -1,44 +1,3 @@
-self-check: 235 graded picks - we said 48%, they hit 54% (hitting at or above what we said)
-  market:ml: 217 graded, said 48%, hit 54% - hitting at or above what we said
-  drama:none: 211 graded, said 48%, hit 56% - hitting at or above what we said
-  source:pregame: 209 graded, said 47%, hit 55% - hitting at or above what we said
-  label:parlay leg: 149 graded, said 47%, hit 56% - hitting at or above what we said
-  price:+101..+179: 138 graded, said 46%, hit 46% - hitting at or above what we said
-  ctx:game:conf: 83 graded, said 45%, hit 45% - a little below what we said - within noise (report only: forward-only tag)
-  price:-149..-101: 71 graded, said 56%, hit 70% - hitting at or above what we said
-  ctx:game:nonconf: 68 graded, said 46%, hit 65% - hitting at or above what we said (report only: forward-only tag)
-  league:nhl: 66 graded, said 48%, hit 55% - hitting at or above what we said
-  league:ncaaf: 51 graded, said 46%, hit 39% - a little below what we said - within noise
-  ctx:game:div: 42 graded, said 49%, hit 48% - a little below what we said - within noise (report only: forward-only tag)
-  label:dog: 40 graded, said 42%, hit 45% - hitting at or above what we said
-  league:ncaab: 35 graded, said 46%, hit 60% - only 35 graded - report only
-  ctx:us:trip1000: 31 graded, said 47%, hit 48% - only 31 graded - report only (report only: forward-only tag)
-  ctx:them:trip1000: 29 graded, said 45%, hit 76% - only 29 graded - report only (report only: forward-only tag)
-  league:nfl: 29 graded, said 56%, hit 66% - only 29 graded - report only
-  label:live: 26 graded, said 57%, hit 50% - only 26 graded - report only
-  source:live: 26 graded, said 57%, hit 50% - only 26 graded - report only
-  ctx:them:week3000: 24 graded, said 46%, hit 54% - only 24 graded - report only (report only: forward-only tag)
-  ctx:us:road3in6: 23 graded, said 46%, hit 74% - only 23 graded - report only (report only: forward-only tag)
-  league:nba: 23 graded, said 40%, hit 39% - only 23 graded - report only
-  ctx:game:rival: 22 graded, said 52%, hit 46% - only 22 graded - report only (report only: forward-only tag)
-  league:mlb: 21 graded, said 54%, hit 86% - only 21 graded - report only
-  price:+180+: 21 graded, said 32%, hit 38% - only 21 graded - report only
-  ctx:us:week3000: 20 graded, said 45%, hit 60% - only 20 graded - report only (report only: forward-only tag)
-  label:lock: 19 graded, said 57%, hit 58% - only 19 graded - report only
-  market:spread: 18 graded, said 51%, hit 50% - only 18 graded - report only
-  ctx:us:west1000: 17 graded, said 47%, hit 53% - only 17 graded - report only (report only: forward-only tag)
-  drama:theirs: 17 graded, said 48%, hit 41% - only 17 graded - report only
-  ctx:them:east1000: 16 graded, said 46%, hit 69% - only 16 graded - report only (report only: forward-only tag)
-  ctx:them:road3in6: 14 graded, said 42%, hit 36% - only 14 graded - report only (report only: forward-only tag)
-  ctx:us:east1000: 14 graded, said 47%, hit 43% - only 14 graded - report only (report only: forward-only tag)
-  ctx:them:west1000: 13 graded, said 44%, hit 85% - only 13 graded - report only (report only: forward-only tag)
-  league:tennis: 10 graded, said 52%, hit 40% - only 10 graded - report only
-  ctx:them:trip2000: 8 graded, said 50%, hit 75% - only 8 graded - report only (report only: forward-only tag)
-  drama:ours: 8 graded, said 53%, hit 25% - only 8 graded - report only
-  ctx:them:hotseat: 7 graded, said 49%, hit 43% - only 7 graded - report only (report only: forward-only tag)
-  ctx:us:trip2000: 6 graded, said 53%, hit 33% - only 6 graded - report only (report only: forward-only tag)
-  price:pick'em: 5 graded, said 52%, hit 100% - only 5 graded - report only
-  talk:ours:rivalry week: 5 graded, said 41%, hit 20% - only 5 graded - report only (report only: forward-only tag)
   talk:theirs:rivalry week: 4 graded, said 37%, hit 25% - only 4 graded - report only (report only: forward-only tag)
   ctx:them:bowl5: 3 graded, said 39%, hit 33% - only 3 graded - report only (report only: forward-only tag)
   ctx:them:out_dome: 3 graded, said 51%, hit 67% - only 3 graded - report only (report only: forward-only tag)
@@ -2997,4 +2956,45 @@ tennis first-set lines: 0 first-set winner markets seen (0 matches with any set 
 tennis odds: no new prices this run - the last prices stay (odds api: odds api sports list: HTTP Error 401: Unauthorized)
 1H line log: 0 rows (0 with a 1st-half line) from 160 AN games
 source check (6.7s): plain requests answered by 204 of 207 sources - quiet: espn_depth_ncaaf, rotowire_ncaab, rotowire_ncaaf
+CARD AUDIT: SHORT on the Southern Miss card (2026-12-05): a short card: 3 fact lines on a unit play, the floor is 6 - the engine holds no more facts for this side (a new season, a team we don't fully see, or a side with little going for it but the price) - ""
+sync: 134425 games stored, 52 calls, 0 failed, 10s
+odds history: 0 games got odds, 55 calls, 0 failed, 4s
+player stats: 0 box scores added, 0 to fetch, 0 failed, 1s
+weather: 22 games got weather, 0 new stadiums located, 3s
+4th-down rates: 32 NFL teams
+news: 0 new drama tags
+goalies: 12 games on the page, 9 matched, 11 confirmed
+qb depth charts: {'nfl': 1} read, 0s
+nfl starters (snap counts): 0 teams read
+nba rosters: 30 teams as of 2026-12-05, 2 failed, 0 moves
+beat the close: unit plays 61 of 175 better than the close, avg +0.3 pts
+public splits: 138 upcoming games
+   ncaab web injuries: only 5 rows - not used
+   ncaab injury page: 14 stale rows dropped (a note dated before a game the player played since)
+   ncaab injury page: 365 schools (125 players), 365 matched, 0 unmatched
+   ncaaf web injuries: only 5 rows - not used
+   ncaaf injury page: 222 stale rows dropped (a note dated before a game the player played since)
+   ncaaf injury page: 138 schools (588 players), 138 matched, 0 unmatched
+   ncaaf web injuries: only 5 rows - not used
+   ncaaf injury page: 222 stale rows dropped (a note dated before a game the player played since)
+   ncaaf injury page: 138 schools (588 players), 138 matched, 0 unmatched
+   ncaab web injuries: only 5 rows - not used
+   ncaab injury page: 14 stale rows dropped (a note dated before a game the player played since)
+   ncaab injury page: 365 schools (125 players), 365 matched, 0 unmatched
+   no units on Iowa State: missing C. Wiggins, K. Toure
+   no units on Lightning: missing Sam O'Reilly, Nikita Kucherov, Victor Hedman, Anthony Cirelli
+   no units on Rangers: missing Pavel Dorofeyev, Gabe Perreault, Oliver Bjorkstrand, Adam Fox
+   no units on Hurricanes: missing Andrei Svechnikov, Nikolaj Ehlers
+   no units on Mammoth: missing Kailer Yamamoto, Mikhail Sergachev, Michael Carcone
+   no units on Canucks: missing Zeev Buium, Filip Chytil, Elias Pettersson, Brendan Gallagher
+tennis sync: 74174 matches stored, 18 calls, 0 failed
+tennis study ATP: 26336 rated matches, acc 0.6455 (surface ratings alone 0.644), loss 0.6283 vs 0.6294, own weights [-0.004, 0.826, 0.073, 0.159, 0.421, 0.05, 0.05]
+tennis study ATP life factors vs current loss 0.6283: experience 0.6277 (+0.64 mnats, z 0.74), age 0.6269 (+1.38 mnats, z 0.97), young_vs_aging 0.6281 (+0.24 mnats, z 0.58), last_match 0.6256 (+2.73 mnats, z 1.93), streaks 0.6287 (-0.42 mnats, z -0.41), first_set 0.6276 (+0.74 mnats, z 1.12), injury 0.6293 (-0.94 mnats, z -1.45), travel 0.6283 (+0.02 mnats, z 0.43) -> none kept (weights 0) · 2000/2000 graded matches have both ages
+tennis study WTA: 30975 rated matches, acc 0.6425 (surface ratings alone 0.6435), loss 0.6233 vs 0.6236, own weights [0.005, 0.904, 0.001, -0.071, 0.296, 0.024, -0.197]
+tennis study WTA life factors vs current loss 0.6233: experience 0.6206 (+2.72 mnats, z 1.58), age 0.6225 (+0.80 mnats, z 1.01), young_vs_aging 0.623 (+0.35 mnats, z 2.21), last_match 0.6234 (-0.09 mnats, z -0.09), streaks 0.6233 (+0.06 mnats, z 0.13), first_set 0.6231 (+0.21 mnats, z 0.44), injury 0.6228 (+0.59 mnats, z 1.01), travel 0.6235 (-0.11 mnats, z -0.63) -> KEPT young_vs_aging · 2000/2000 graded matches have both ages
+tennis odds: THE ODDS API FAILED (odds api sports list: HTTP Error 401: Unauthorized)
+tennis first-set lines: 0 first-set winner markets seen (0 matches with any set market)
+tennis odds: no new prices this run - the last prices stay (odds api: odds api sports list: HTTP Error 401: Unauthorized)
+1H line log: 4 rows (0 with a 1st-half line) from 160 AN games
+source check (3.2s): plain requests answered by 203 of 207 sources - quiet: actionnetwork_h1, espn_depth_ncaaf, rotowire_ncaab, rotowire_ncaaf
 CARD AUDIT: SHORT on the Southern Miss card (2026-12-05): a short card: 3 fact lines on a unit play, the floor is 6 - the engine holds no more facts for this side (a new season, a team we don't fully see, or a side with little going for it but the price) - ""

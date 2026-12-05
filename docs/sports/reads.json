@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-05T22:31Z",
+ "updated": "2026-12-05T22:39Z",
  "games": [
   {
    "id": "ncaab:401909745",
@@ -1567,6 +1567,36 @@
    "lean": null
   },
   {
+   "id": "ncaab:401919023",
+   "league": "ncaab",
+   "emoji": "\ud83c\udfc0",
+   "sport": "College Basketball",
+   "season": "regular season",
+   "start": "2026-12-05T22:15Z",
+   "away": "UAB",
+   "home": "Troy",
+   "h1": null,
+   "why": "started",
+   "done": false,
+   "board": null,
+   "lean": null
+  },
+  {
+   "id": "ncaab:401909508",
+   "league": "ncaab",
+   "emoji": "\ud83c\udfc0",
+   "sport": "College Basketball",
+   "season": "regular season",
+   "start": "2026-12-05T22:30Z",
+   "away": "SMU",
+   "home": "DePaul",
+   "h1": null,
+   "why": "started",
+   "done": false,
+   "board": null,
+   "lean": null
+  },
+  {
    "id": "ncaab:401922033",
    "league": "ncaab",
    "emoji": "\ud83c\udfc0",
@@ -2085,7 +2115,7 @@
    "emoji": "\ud83c\udfc0",
    "h1": {
     "team": "Villanova",
-    "p": 0.745,
+    "p": 0.738,
     "tie": 0.034,
     "name": "1st half"
    },
@@ -2103,7 +2133,7 @@
     "line": 9.5,
     "odds": -108,
     "p": 0.503,
-    "win_p": 0.172,
+    "win_p": 0.179,
     "reasons": [
      "they're shooting 4 points under their season clip over the last five (48% effective) - a cold-shooting dog lost -15% in Jan-Mar"
     ]
@@ -2859,7 +2889,7 @@
    "emoji": "\ud83c\udfc8",
    "h1": {
     "team": "49ers",
-    "p": 0.668,
+    "p": 0.669,
     "tie": 0.035,
     "name": "1st half"
    },
@@ -2891,7 +2921,7 @@
    "emoji": "\ud83c\udfc8",
    "h1": {
     "team": "Bengals",
-    "p": 0.662,
+    "p": 0.663,
     "tie": 0.035,
     "name": "1st half"
    },
@@ -2907,9 +2937,9 @@
     "opp": "Bengals",
     "market": "spread",
     "line": 7.0,
-    "odds": -109,
+    "odds": -108,
     "p": 0.504,
-    "win_p": 0.246,
+    "win_p": 0.245,
     "reasons": []
    }
   },
@@ -2950,7 +2980,7 @@
    "emoji": "\ud83c\udfc8",
    "h1": {
     "team": "Commanders",
-    "p": 0.595,
+    "p": 0.599,
     "tie": 0.037,
     "name": "1st half"
    },
@@ -2967,8 +2997,8 @@
     "market": "ml",
     "line": null,
     "odds": -200,
-    "p": 0.647,
-    "win_p": 0.647,
+    "p": 0.652,
+    "win_p": 0.652,
     "reasons": [
      "the stronger team"
     ]
@@ -2992,15 +3022,16 @@
    "why": "coin_flip",
    "board": null,
    "lean": {
-    "team": "Fairfield",
-    "opp": "Merrimack",
+    "team": "Merrimack",
+    "opp": "Fairfield",
     "market": "spread",
-    "line": 6.5,
-    "odds": -108,
+    "line": -6.5,
+    "odds": -106,
     "p": 0.5,
-    "win_p": 0.239,
+    "win_p": 0.764,
     "reasons": [
-     "out-rebounding people by +3.1 a game to their -11.4 - the books don't price the glass (5 of 5 seasons)"
+     "opponent drama: suspension",
+     "suspension on their side this week: Suspensions added to 5 players involved in Fairfield-Manhattan brawl"
     ]
    }
   },
@@ -3010,7 +3041,7 @@
    "emoji": "\ud83c\udfc8",
    "h1": {
     "team": "Bears",
-    "p": 0.517,
+    "p": 0.518,
     "tie": 0.039,
     "name": "1st half"
    },
@@ -3027,8 +3058,8 @@
     "market": "ml",
     "line": null,
     "odds": -167,
-    "p": 0.553,
-    "win_p": 0.553,
+    "p": 0.555,
+    "win_p": 0.555,
     "reasons": [
      "the stronger team",
      "better rested"
@@ -3059,7 +3090,7 @@
     "line": -6.5,
     "odds": -112,
     "p": 0.502,
-    "win_p": 0.756,
+    "win_p": 0.757,
     "reasons": [
      "the stronger team",
      "sharp money moving this way",
@@ -3381,7 +3412,7 @@
    "emoji": "\ud83c\udfc8",
    "h1": {
     "team": "Vikings",
-    "p": 0.611,
+    "p": 0.612,
     "tie": 0.037,
     "name": "1st half"
    },
@@ -3399,7 +3430,7 @@
     "line": 7.0,
     "odds": -110,
     "p": 0.512,
-    "win_p": 0.296,
+    "win_p": 0.295,
     "reasons": [
      "better QB play lately"
     ]
@@ -3742,8 +3773,8 @@
    "emoji": "\ud83c\udfd2",
    "h1": {
     "team": "Sabres",
-    "p": 0.39,
-    "tie": 0.298,
+    "p": 0.395,
+    "tie": 0.297,
     "name": "1st period"
    },
    "sport": "NHL",
@@ -3759,8 +3790,8 @@
     "market": "spread",
     "line": 1.5,
     "odds": -185,
-    "p": 0.636,
-    "win_p": 0.417,
+    "p": 0.625,
+    "win_p": 0.406,
     "reasons": []
    }
   },
