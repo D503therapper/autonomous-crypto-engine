@@ -1,12 +1,13 @@
 {
- "at": "2026-12-05T21:05Z",
- "fixes": [],
+ "at": "2026-12-05T21:06Z",
+ "fixes": [
+  "live board 6 min stale with games on - sports-live.yml already running"
+ ],
  "problems": [
   "card audit: SHORT CARD - Southern Miss (2026-12-05): a short card: 3 fact lines on a unit play, the floor is 6 - the engine holds no more facts for this side (a new season, a team we don't fully see, or a side with little going for it but the price)",
   "double check: PRICE NOT CONFIRMED - Southern Miss card (2026-12-05): the price -103 - posted +16.5 (-103), Action Network's consensus line has +17.5 (-108)"
  ],
  "ok": [
-  "live watcher fresh (287s)",
   "every finished pick graded",
   "scores route up (200)",
   "question box answers",
@@ -21,12 +22,22 @@
   "every upcoming game has its real teams",
   "studies ran 1h ago",
   "simulator ran 0h ago",
-  "engine ran 62 min ago",
+  "engine ran 63 min ago",
   "pacer running",
   "tennis slate on time",
   "main board up"
  ],
  "history": [
+  {
+   "at": "2026-12-05T21:06Z",
+   "fixes": [
+    "live board 6 min stale with games on - sports-live.yml already running"
+   ],
+   "problems": [
+    "card audit: SHORT CARD - Southern Miss (2026-12-05): a short card: 3 fact lines on a unit play, the floor is 6 - the engine holds no more facts for this side (a new season, a team we don't fully see, or a side with little going for it but the price)",
+    "double check: PRICE NOT CONFIRMED - Southern Miss card (2026-12-05): the price -103 - posted +16.5 (-103), Action Network's consensus line has +17.5 (-108)"
+   ]
+  },
   {
    "at": "2026-12-05T21:05Z",
    "fixes": [],
@@ -551,11 +562,6 @@
   },
   {
    "at": "2026-12-04T12:53Z",
-   "fixes": [],
-   "problems": []
-  },
-  {
-   "at": "2026-12-04T11:19Z",
    "fixes": [],
    "problems": []
   }
