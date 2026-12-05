@@ -37076,6 +37076,7 @@
     ],
     "day_game_me": false,
     "dec": 2.3600000000000003,
+    "decider": {},
     "def_first": false,
     "dog_bad": [],
     "dog_ctx": {
@@ -37106,6 +37107,10 @@
     "fbs_game": null,
     "fired_on": null,
     "first_timer": false,
+    "flow": {
+     "a": "42,49",
+     "h": "33,44"
+    },
     "form_state": [
      -10.0,
      -4,
@@ -37180,7 +37185,7 @@
     "rep_off_wait": {},
     "rep_status": {},
     "rested_vs_b2b": false,
-    "result": null,
+    "result": "lost",
     "resume_dog": false,
     "revenge": false,
     "road_opener": false,
@@ -37190,7 +37195,9 @@
     ],
     "roster_new": 0.28,
     "roster_tin": 0.11,
+    "score": "Ohio 91 @ C Michigan 77",
     "season_games": null,
+    "settled": "2026-12-05T22:04Z",
     "side": "home",
     "sold": [
      "\ud83e\udea3|45,1,47",
@@ -37225,12 +37232,14 @@
    }
   ],
   "p_hit": 0.4189,
-  "pnl": 0.0,
+  "pnl": -100.0,
   "posted": "2026-12-05T16:00Z",
   "round": 1,
+  "settled": "2026-12-05T22:04Z",
   "stake": 100.0,
-  "status": "open",
-  "tier": "value"
+  "status": "lost",
+  "tier": "value",
+  "units": 2.0
  },
  {
   "american": 110,
