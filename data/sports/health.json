@@ -1,31 +1,82 @@
 {
- "at": "2026-12-05T16:04Z",
+ "at": "2026-12-05T18:21Z",
  "fixes": [],
  "problems": [
-  "live tennis points: none of 1 live matches has points + server on the 1-second route"
+  "live tennis scores: tennis Kostovic vs Burel: no points for 2614s",
+  "live tennis scores: tennis Zolotareva vs Semenistaja: no points for 1877s",
+  "live tennis points: none of 2 live matches has points + server on the 1-second route",
+  "card audit: SHORT CARD - C Michigan (2026-12-05): a short card: 5 fact lines on a unit play, the floor is 6 - the engine holds no more facts for this side (a new season, a team we don't fully see, or a side with little going for it but the price)",
+  "card audit: SHORT CARD - Southern Miss (2026-12-05): a short card: 3 fact lines on a unit play, the floor is 6 - the engine holds no more facts for this side (a new season, a team we don't fully see, or a side with little going for it but the price)",
+  "card audit: SHORT CARD - Lindenwood (2026-12-05): a short card: 5 fact lines on a unit play, the floor is 6 - the engine holds no more facts for this side (a new season, a team we don't fully see, or a side with little going for it but the price)",
+  "double check: PRICE NOT CONFIRMED - Southern Miss card (2026-12-05): the price -103 - posted +16.5 (-103), Action Network's consensus line has +17.5 (-108)"
  ],
  "ok": [
-  "live watcher fresh (147s)",
+  "live watcher fresh (72s)",
   "every finished pick graded",
   "scores route up (200)",
   "question box answers",
-  "card audit: 7 live cards, 29 lines - nothing false, outdated or senseless",
-  "double check: 0 injury / starter / price claims on 0 live cards - 0 confirmed by a second source, 0 single-sourced, 0 waiting on a game-day word",
-  "card quality: 100/100 on 7 live cards (bad lines the write-up put on them: 0, thin cards: 0, fact lines a card: 0.0, unit cards under the floor: 0)",
+  "double check: 7 injury / starter / price claims on 6 live cards - 3 confirmed by a second source, 3 single-sourced, 0 waiting on a game-day word \u00b7 single: C Michigan card (2026-12-05): the price 136 - no second source lists this game; Nebraska card (2026-12-05): J. Lanier out - only Covers says so; NC A&T card (2026-12-05): the price -113 - no second source lists this game",
+  "card quality: 100/100 on 12 live cards (bad lines the write-up put on them: 0, thin cards: 0, fact lines a card: 2.7, unit cards under the floor: 3)",
   "slate check: all 149 of today's games named, priced and looked at",
   "no failed workflows",
   "alerts: engine key works",
   "tennis live prices: 0 live lines, 0 fresh",
-  "all 1 backup sources answering",
+  "all 4 backup sources answering",
   "every live bet today saved",
   "every upcoming game has its real teams",
-  "studies ran 9h ago",
-  "simulator ran 8h ago",
-  "engine ran 25 min ago",
+  "studies ran 1h ago",
+  "simulator ran 1h ago",
+  "engine ran 1 min ago",
   "pacer running",
-  "tennis slate on time"
+  "tennis slate on time",
+  "main board up"
  ],
  "history": [
+  {
+   "at": "2026-12-05T18:21Z",
+   "fixes": [],
+   "problems": [
+    "live tennis scores: tennis Kostovic vs Burel: no points for 2614s",
+    "live tennis scores: tennis Zolotareva vs Semenistaja: no points for 1877s",
+    "live tennis points: none of 2 live matches has points + server on the 1-second route",
+    "card audit: SHORT CARD - C Michigan (2026-12-05): a short card: 5 fact lines on a unit play, the floor is 6 - the engine holds no more facts for this side (a new season, a team we don't fully see, or a side with little going for it but the price)",
+    "card audit: SHORT CARD - Southern Miss (2026-12-05): a short card: 3 fact lines on a unit play, the floor is 6 - the engine holds no more facts for this side (a new season, a team we don't fully see, or a side with little going for it but the price)",
+    "card audit: SHORT CARD - Lindenwood (2026-12-05): a short card: 5 fact lines on a unit play, the floor is 6 - the engine holds no more facts for this side (a new season, a team we don't fully see, or a side with little going for it but the price)",
+    "double check: PRICE NOT CONFIRMED - Southern Miss card (2026-12-05): the price -103 - posted +16.5 (-103), Action Network's consensus line has +17.5 (-108)"
+   ]
+  },
+  {
+   "at": "2026-12-05T17:45Z",
+   "fixes": [
+    "studies overdue (10h) - started sports_studies.yml"
+   ],
+   "problems": [
+    "live tennis scores: tennis Kostovic vs Burel: no points for 493s",
+    "live tennis points: none of 1 live matches has points + server on the 1-second route",
+    "card audit: SHORT CARD - C Michigan (2026-12-05): a short card: 5 fact lines on a unit play, the floor is 6 - the engine holds no more facts for this side (a new season, a team we don't fully see, or a side with little going for it but the price)",
+    "card audit: SHORT CARD - Southern Miss (2026-12-05): a short card: 3 fact lines on a unit play, the floor is 6 - the engine holds no more facts for this side (a new season, a team we don't fully see, or a side with little going for it but the price)",
+    "card audit: SHORT CARD - Lindenwood (2026-12-05): a short card: 5 fact lines on a unit play, the floor is 6 - the engine holds no more facts for this side (a new season, a team we don't fully see, or a side with little going for it but the price)",
+    "double check: PRICE NOT CONFIRMED - Southern Miss card (2026-12-05): the price -103 - posted +16.5 (-103), Action Network's consensus line has +17.5 (-108)",
+    "studies last ran 10h ago - restarted"
+   ]
+  },
+  {
+   "at": "2026-12-05T17:35Z",
+   "fixes": [
+    "studies overdue (10h) - started sports_studies.yml",
+    "simulator overdue (9h) - started sports_sims.yml"
+   ],
+   "problems": [
+    "live tennis scores: tennis Kostovic vs Burel: no points for 2619s",
+    "live tennis points: none of 1 live matches has points + server on the 1-second route",
+    "card audit: SHORT CARD - C Michigan (2026-12-05): a short card: 5 fact lines on a unit play, the floor is 6 - the engine holds no more facts for this side (a new season, a team we don't fully see, or a side with little going for it but the price)",
+    "card audit: SHORT CARD - Southern Miss (2026-12-05): a short card: 3 fact lines on a unit play, the floor is 6 - the engine holds no more facts for this side (a new season, a team we don't fully see, or a side with little going for it but the price)",
+    "card audit: SHORT CARD - Lindenwood (2026-12-05): a short card: 5 fact lines on a unit play, the floor is 6 - the engine holds no more facts for this side (a new season, a team we don't fully see, or a side with little going for it but the price)",
+    "double check: PRICE NOT CONFIRMED - Southern Miss card (2026-12-05): the price -103 - posted +16.5 (-103), Action Network's consensus line has +17.5 (-108)",
+    "studies last ran 10h ago - restarted",
+    "simulator last ran 9h ago - restarted"
+   ]
+  },
   {
    "at": "2026-12-05T16:04Z",
    "fixes": [],
@@ -494,25 +545,6 @@
   {
    "at": "2026-12-04T08:52Z",
    "fixes": [],
-   "problems": []
-  },
-  {
-   "at": "2026-12-04T08:42Z",
-   "fixes": [],
-   "problems": []
-  },
-  {
-   "at": "2026-12-04T07:06Z",
-   "fixes": [
-    "live board 9 min stale with games on - sports-live.yml already running"
-   ],
-   "problems": []
-  },
-  {
-   "at": "2026-12-04T07:05Z",
-   "fixes": [
-    "live board 8 min stale with games on - sports-live.yml already running"
-   ],
    "problems": []
   }
  ]
