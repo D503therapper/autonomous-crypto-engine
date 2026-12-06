@@ -37492,3 +37492,44 @@ DEX: $950.63 (-49.37) · Scammed: 1 (-$25.00)
 [2026-12-06 09:04 UTC] crypto/breakout  equity $477.30 (-4.5%) 0 open  market DOWN
 [2026-12-06 09:04 UTC] crypto/hold_btc  equity $284.43 (-43.1%) 1 open  market DOWN
    social heat top: STRK 40 (40/0/0), BTC 37 (37/0/0), SOL 37 (32/0/5), HYPE 35 (35/0/0), ALGO 29 (29/0/0)
+   social: reddit/CryptoMoonShots HTTP 403  (retry in 30 min)
+   social: reddit/SatoshiStreetBets HTTP 403  (retry in 30 min)
+   social: reddit/CryptoCurrency HTTP 403  (retry in 30 min)
+   social: reddit/memecoins HTTP 403  (retry in 30 min)
+   dex screen: REJECT WETH@solana liq $3,295,905 - mint authority; top-10 holders 77%
+   dex screen: REJECT WETH@ethereum liq $56,495,601 - goplus partial data: cannot_sell_all unknown; top-10 holders 57%
+   dex screen: REJECT DOGE@solana liq $136,894 - mint authority; top-10 holders 45%; lp holders unknown
+   dex screen: REJECT WSTETH@ethereum liq $3,629,827 - is_mintable; honeypot_with_same_creator; top-10 holders 71%
+   dex screen: UNREACHABLE JESUS@ethereum liq $159,470 - goplus partial data: cannot_sell_all unknown; honeypot.is unreachable
+   dex screen: REJECT ELSA@base liq $568,888 - top-10 holders 89%; lp locked 0% < 95%
+   dex screen: PASS SNOWMOON@ethereum liq $149,961
+   dex screen: REJECT CTR@base liq $635,063 - pool age unknown
+   dex screen: UNREACHABLE JESUS@ethereum liq $161,596 - goplus partial data: cannot_sell_all unknown; honeypot.is unreachable
+   social: reddit/CryptoMoonShots HTTP 403  (retry in 60 min)
+   social: reddit/SatoshiStreetBets HTTP 403  (retry in 60 min)
+   social: reddit/CryptoCurrency HTTP 403  (retry in 60 min)
+   social: reddit/memecoins HTTP 403  (retry in 60 min)
+   dex screen: REJECT ZRO@base liq $142,461 - pool age unknown
+   dex screen: REJECT ZRO@ethereum liq $213,567 - lp locked 0% < 95%
+   dashboard push skipped: To https://github.com/D503therapper/autonomous-crypto-engine
+ ! [remote rejected]       ba8b8b522399c0e9a593dae2eb7adb5778a81973 -> main (cannot lock ref 'refs/heads/main': is at 3c8e320134cbbfcd77a9a
+   dex screen: PASS QI@solana liq $104,123
+   dex screen: REJECT ACT@solana liq $1,123,855 - top-10 holders 81%
+   dex screen: UNREACHABLE JESUS@ethereum liq $161,947 - goplus partial data: cannot_sell_all unknown; honeypot.is unreachable
+   dex screen: REJECT VVV@base liq $6,141,839 - is_mintable; owner_percent 29%; top-10 holders 60%
+   listings: coinbase failed (1x, retry in 30s): TimeoutError: The read operation timed out
+   listings: coinbase failed (1x, retry in 30s): TimeoutError: The read operation timed out
+   listings: coinbase failed (1x, retry in 30s): TimeoutError: The read operation timed out
+   listings: coinbase failed (1x, retry in 30s): TimeoutError: The read operation timed out
+   dex screen: UNREACHABLE JESUS@ethereum liq $169,324 - goplus partial data: cannot_sell_all unknown; honeypot.is unreachable
+   dex scanner: 2,231 pools (solana 1,548 / base 408 / ethereum 275), refresh cycle 91s (hot 87s), 3000 calls (112 feed, 429s 0, failed 0), 86,630 refreshed (12897 no pair), +97 added / -73 dropped (dead 71, stale 2, cap 0), movers 0 + warming 0 -> queued 0, screened 0 (passed 0), bought 0
+[2026-12-06 10:04 UTC] crypto/early_mover equity $0.00 (-100.0%) 0 open  market DOWN
+[2026-12-06 10:04 UTC] crypto/mover     equity $77.02 (-84.6%) 0 open  market DOWN
+[2026-12-06 10:04 UTC] crypto/announce  equity $480.79 (-3.8%) 0 open  market DOWN
+[2026-12-06 10:04 UTC] crypto/chaser    equity $500.00 (+0.0%) 0 open  market DOWN
+[2026-12-06 10:04 UTC] crypto/social_heat equity $287.72 (-42.5%) 2 open  market DOWN
+[2026-12-06 10:04 UTC] crypto/breakout10 equity $385.19 (-23.0%) 0 open  market DOWN
+[2026-12-06 10:04 UTC] crypto/momentum  equity $418.69 (-16.3%) 0 open  market DOWN
+[2026-12-06 10:04 UTC] crypto/breakout  equity $477.30 (-4.5%) 0 open  market DOWN
+[2026-12-06 10:04 UTC] crypto/hold_btc  equity $289.47 (-42.1%) 1 open  market DOWN
+   social heat top: STRK 40 (40/0/0), BTC 37 (37/0/0), ALGO 35 (35/0/0), CKB 32 (32/0/0), SOL 30 (27/0/4)
