@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-06T04:30Z",
+ "updated": "2026-12-06T05:22Z",
  "games": [
   {
    "id": "ncaab:401909745",
@@ -2026,8 +2026,8 @@
    "away": "North Texas",
    "home": "UTSA",
    "h1": null,
-   "why": "started",
-   "done": false,
+   "why": "final",
+   "done": true,
    "board": null,
    "lean": null
   },
@@ -2071,8 +2071,8 @@
    "away": "UCLA",
    "home": "Indiana",
    "h1": null,
-   "why": "started",
-   "done": false,
+   "why": "final",
+   "done": true,
    "board": null,
    "lean": null
   },
@@ -2218,8 +2218,8 @@
    "away": "Colorado St",
    "home": "Colorado",
    "h1": null,
-   "why": "started",
-   "done": false,
+   "why": "final",
+   "done": true,
    "board": null,
    "lean": null
   },
@@ -2292,6 +2292,21 @@
    "start": "2026-12-06T03:00Z",
    "away": "UC San Diego",
    "home": "UC Irvine",
+   "h1": null,
+   "why": "final",
+   "done": true,
+   "board": null,
+   "lean": null
+  },
+  {
+   "id": "ncaab:401926138",
+   "league": "ncaab",
+   "emoji": "\ud83c\udfc0",
+   "sport": "College Basketball",
+   "season": "regular season",
+   "start": "2026-12-06T04:30Z",
+   "away": "Gonzaga",
+   "home": "UCLA",
    "h1": null,
    "why": "started",
    "done": false,
@@ -2392,7 +2407,7 @@
    "emoji": "\ud83c\udfc8",
    "h1": {
     "team": "49ers",
-    "p": 0.679,
+    "p": 0.68,
     "tie": 0.034,
     "name": "1st half"
    },
@@ -2410,7 +2425,7 @@
     "line": 7.5,
     "odds": -115,
     "p": 0.503,
-    "win_p": 0.225,
+    "win_p": 0.224,
     "reasons": [
      "revenge game",
      "opponent drama: family/personal"
@@ -2451,7 +2466,7 @@
    "emoji": "\ud83c\udfc8",
    "h1": {
     "team": "Bengals",
-    "p": 0.677,
+    "p": 0.679,
     "tie": 0.034,
     "name": "1st half"
    },
@@ -2467,9 +2482,9 @@
     "opp": "Bengals",
     "market": "spread",
     "line": 7.0,
-    "odds": -102,
+    "odds": -103,
     "p": 0.504,
-    "win_p": 0.227,
+    "win_p": 0.226,
     "reasons": []
    }
   },
@@ -2510,7 +2525,7 @@
    "emoji": "\ud83c\udfc8",
    "h1": {
     "team": "Commanders",
-    "p": 0.594,
+    "p": 0.591,
     "tie": 0.037,
     "name": "1st half"
    },
@@ -2527,8 +2542,8 @@
     "market": "ml",
     "line": null,
     "odds": -199,
-    "p": 0.645,
-    "win_p": 0.645,
+    "p": 0.641,
+    "win_p": 0.641,
     "reasons": [
      "the stronger team"
     ]
@@ -2540,7 +2555,7 @@
    "emoji": "\ud83c\udfc0",
    "h1": {
     "team": "Merrimack",
-    "p": 0.667,
+    "p": 0.671,
     "tie": 0.039,
     "name": "1st half"
    },
@@ -2556,9 +2571,9 @@
     "opp": "Fairfield",
     "market": "ml",
     "line": null,
-    "odds": -285,
-    "p": 0.741,
-    "win_p": 0.741,
+    "odds": -290,
+    "p": 0.745,
+    "win_p": 0.745,
     "reasons": [
      "opponent drama: suspension",
      "suspension on their side this week: Suspensions added to 5 players involved in Fairfield-Manhattan brawl"
@@ -2571,7 +2586,7 @@
    "emoji": "\ud83c\udfc8",
    "h1": {
     "team": "Bears",
-    "p": 0.518,
+    "p": 0.519,
     "tie": 0.039,
     "name": "1st half"
    },
@@ -2588,8 +2603,8 @@
     "market": "ml",
     "line": null,
     "odds": -169,
-    "p": 0.555,
-    "win_p": 0.555,
+    "p": 0.557,
+    "win_p": 0.557,
     "reasons": [
      "the stronger team",
      "better rested",
@@ -2696,7 +2711,7 @@
    "emoji": "\ud83c\udfc0",
    "h1": {
     "team": "Mount St Marys",
-    "p": 0.547,
+    "p": 0.568,
     "tie": 0.043,
     "name": "1st half"
    },
@@ -2712,9 +2727,9 @@
     "opp": "Canisius",
     "market": "ml",
     "line": null,
-    "odds": -166,
-    "p": 0.605,
-    "win_p": 0.605,
+    "odds": -180,
+    "p": 0.632,
+    "win_p": 0.632,
     "reasons": [
      "the stronger team",
      "sharp money moving this way",
@@ -2791,7 +2806,7 @@
    "emoji": "\ud83c\udfc0",
    "h1": {
     "team": "Indiana St",
-    "p": 0.786,
+    "p": 0.787,
     "tie": 0.03,
     "name": "1st half"
    },
@@ -2819,8 +2834,8 @@
    "emoji": "\ud83c\udfc0",
    "h1": {
     "team": "Wake Forest",
-    "p": 0.759,
-    "tie": 0.033,
+    "p": 0.779,
+    "tie": 0.031,
     "name": "1st half"
    },
    "sport": "College Basketball",
@@ -2834,10 +2849,10 @@
     "team": "UMass",
     "opp": "Wake Forest",
     "market": "spread",
-    "line": 10.5,
+    "line": 11.5,
     "odds": -111,
-    "p": 0.504,
-    "win_p": 0.157,
+    "p": 0.505,
+    "win_p": 0.137,
     "reasons": []
    }
   },
@@ -2879,7 +2894,7 @@
    "emoji": "\ud83c\udfc0",
    "h1": {
     "team": "Tulane",
-    "p": 0.625,
+    "p": 0.615,
     "tie": 0.041,
     "name": "1st half"
    },
@@ -2895,9 +2910,9 @@
     "opp": "Louisiana",
     "market": "ml",
     "line": null,
-    "odds": -218,
-    "p": 0.69,
-    "win_p": 0.69,
+    "odds": -205,
+    "p": 0.677,
+    "win_p": 0.677,
     "reasons": [
      "the stronger team"
     ]
@@ -2956,9 +2971,9 @@
     "team": "North Alabama",
     "opp": "Charlotte",
     "market": "spread",
-    "line": 15.5,
-    "odds": -103,
-    "p": 0.509,
+    "line": 16.5,
+    "odds": -113,
+    "p": 0.511,
     "win_p": 0.052,
     "reasons": []
    }
@@ -3062,7 +3077,7 @@
    "emoji": "\ud83c\udfc0",
    "h1": {
     "team": "Siena",
-    "p": 0.538,
+    "p": 0.559,
     "tie": 0.043,
     "name": "1st half"
    },
@@ -3078,11 +3093,12 @@
     "opp": "Quinnipiac",
     "market": "ml",
     "line": null,
-    "odds": -155,
-    "p": 0.592,
-    "win_p": 0.592,
+    "odds": -166,
+    "p": 0.62,
+    "win_p": 0.62,
     "reasons": [
      "the stronger team",
+     "sharp money moving this way",
      "wins inside - the glass / few 3s (beat its price 3 of 3 seasons)"
     ]
    }
@@ -3299,7 +3315,7 @@
    "emoji": "\ud83c\udfc0",
    "h1": {
     "team": "Jax State",
-    "p": 0.55,
+    "p": 0.524,
     "tie": 0.043,
     "name": "1st half"
    },
@@ -3308,16 +3324,16 @@
    "start": "2026-12-06T21:00Z",
    "away": "Louisiana Tech",
    "home": "Jax State",
-   "why": "tight",
+   "why": "no_value",
    "board": null,
    "lean": {
     "team": "Jax State",
     "opp": "Louisiana Tech",
     "market": "ml",
     "line": null,
-    "odds": -155,
-    "p": 0.594,
-    "win_p": 0.594,
+    "odds": -135,
+    "p": 0.561,
+    "win_p": 0.561,
     "reasons": [
      "Louisiana Tech have come up 11.2 points a game short of their number on the road this year (3 road games) - that road dog lost 8 of 8 seasons"
     ]
@@ -3372,9 +3388,9 @@
     "team": "Georgia Tech",
     "opp": "Murray St",
     "market": "spread",
-    "line": 7.5,
-    "odds": -103,
-    "p": 0.501,
+    "line": 8.5,
+    "odds": -115,
+    "p": 0.502,
     "win_p": 0.203,
     "reasons": []
    }
@@ -3403,7 +3419,7 @@
     "line": 10.5,
     "odds": -105,
     "p": 0.504,
-    "win_p": 0.125,
+    "win_p": 0.124,
     "reasons": []
    }
   },
@@ -3507,7 +3523,7 @@
    "emoji": "\ud83c\udfc8",
    "h1": {
     "team": "Bills",
-    "p": 0.668,
+    "p": 0.669,
     "tie": 0.035,
     "name": "1st half"
    },
@@ -3781,8 +3797,8 @@
    "emoji": "\ud83c\udfc0",
    "h1": {
     "team": "Tennessee",
-    "p": 0.624,
-    "tie": 0.041,
+    "p": 0.634,
+    "tie": 0.04,
     "name": "1st half"
    },
    "sport": "College Basketball",
@@ -3797,9 +3813,9 @@
     "opp": "NC State",
     "market": "ml",
     "line": null,
-    "odds": -205,
-    "p": 0.688,
-    "win_p": 0.688,
+    "odds": -218,
+    "p": 0.701,
+    "win_p": 0.701,
     "reasons": [
      "the stronger team",
      "wins inside - the glass / few 3s (beat its price 3 of 3 seasons)"
@@ -3870,8 +3886,8 @@
    "emoji": "\ud83c\udfc0",
    "h1": {
     "team": "Tulsa",
-    "p": 0.762,
-    "tie": 0.033,
+    "p": 0.766,
+    "tie": 0.032,
     "name": "1st half"
    },
    "sport": "College Basketball",
@@ -3885,12 +3901,12 @@
     "team": "Missouri St",
     "opp": "Tulsa",
     "market": "spread",
-    "line": 10.5,
-    "odds": -113,
-    "p": 0.504,
-    "win_p": 0.154,
+    "line": 11.5,
+    "odds": -116,
+    "p": 0.505,
+    "win_p": 0.15,
     "reasons": [
-     "Tulsa are laying 10.5 on the road outside their league - road favorites in a non-league game covered 45% in Nov-Dec, down 9 seasons of 9"
+     "Tulsa are laying 11.5 on the road outside their league - road favorites in a non-league game covered 45% in Nov-Dec, down 9 seasons of 9"
     ]
    }
   },
