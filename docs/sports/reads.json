@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-06T00:52Z",
+ "updated": "2026-12-06T00:56Z",
  "games": [
   {
    "id": "ncaab:401909745",
@@ -1576,8 +1576,8 @@
    "away": "Kennesaw St",
    "home": "Austin Peay",
    "h1": null,
-   "why": "started",
-   "done": false,
+   "why": "final",
+   "done": true,
    "board": null,
    "lean": null
   },
@@ -1942,93 +1942,30 @@
    "lean": null
   },
   {
-   "id": "ncaab:401929290",
-   "league": "ncaab",
-   "emoji": "\ud83c\udfc0",
-   "h1": {
-    "team": "Howard",
-    "p": 0.697,
-    "tie": 0.037,
-    "name": "1st half"
-   },
-   "sport": "College Basketball",
-   "season": "regular season",
-   "start": "2026-12-06T01:30Z",
-   "away": "Hampton",
-   "home": "Howard",
-   "why": "coin_flip",
-   "board": null,
-   "lean": {
-    "team": "Hampton",
-    "opp": "Howard",
-    "market": "spread",
-    "line": 7.5,
-    "odds": -108,
-    "p": 0.501,
-    "win_p": 0.228,
-    "reasons": []
-   }
-  },
-  {
    "id": "ncaab:401929193",
    "league": "ncaab",
    "emoji": "\ud83c\udfc0",
-   "h1": {
-    "team": "Oregon St",
-    "p": 0.887,
-    "tie": 0.02,
-    "name": "1st half"
-   },
    "sport": "College Basketball",
    "season": "regular season",
    "start": "2026-12-06T01:30Z",
    "away": "Southern Miss",
    "home": "Oregon St",
+   "h1": null,
    "why": "on_board",
+   "done": false,
    "board": "play",
    "lean": {
     "team": "Southern Miss",
     "opp": "Oregon St",
     "market": "spread",
-    "line": 17.5,
-    "odds": -106,
-    "p": 0.512,
-    "win_p": 0.05,
+    "line": 16.5,
+    "odds": -103,
+    "p": 0.51,
+    "win_p": 0.51,
     "reasons": [
      "their top scorer Daniel Freitag (16.8 a game) missed their last game - the books under-price that (4 of 4 seasons)"
-    ]
-   }
-  },
-  {
-   "id": "ncaab:401913425",
-   "league": "ncaab",
-   "emoji": "\ud83c\udfc0",
-   "h1": {
-    "team": "Southern Utah",
-    "p": 0.586,
-    "tie": 0.042,
-    "name": "1st half"
-   },
-   "sport": "College Basketball",
-   "season": "regular season",
-   "start": "2026-12-06T01:30Z",
-   "away": "Weber St",
-   "home": "Southern Utah",
-   "why": "tight",
-   "board": null,
-   "lean": {
-    "team": "Southern Utah",
-    "opp": "Weber St",
-    "market": "ml",
-    "line": null,
-    "odds": -170,
-    "p": 0.64,
-    "win_p": 0.64,
-    "reasons": [
-     "sharp money moving this way",
-     "altitude edge",
-     "wins inside - the glass / few 3s (beat its price 3 of 3 seasons)"
-    ]
+    ],
+    "result": null
    }
   },
   {
