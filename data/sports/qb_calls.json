@@ -1845,5 +1845,41 @@
    "start": "2026-12-07T01:20Z",
    "team": "Steelers"
   }
+ },
+ "nfl:401873108": {
+  "away": {
+   "at": "2026-12-06T19:15Z",
+   "box": [
+    "Dak Prescott",
+    "Dak Prescott"
+   ],
+   "called": "Dak Prescott",
+   "chart": [
+    "Dak Prescott",
+    "Sam Howell"
+   ],
+   "chart_top": "Dak Prescott",
+   "how": "chart + box",
+   "start": "2026-12-08T01:15Z",
+   "team": "Cowboys"
+  },
+  "home": {
+   "at": "2026-12-06T19:15Z",
+   "box": [
+    "Sam Darnold",
+    "Drew Lock"
+   ],
+   "called": "Sam Darnold",
+   "chart": [
+    "Sam Darnold",
+    "Jalen Milroe",
+    "Nick Mullens",
+    "Drew Lock"
+   ],
+   "chart_top": "Sam Darnold",
+   "how": "chart + last start",
+   "start": "2026-12-08T01:15Z",
+   "team": "Seahawks"
+  }
  }
 }
