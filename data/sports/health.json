@@ -1,31 +1,41 @@
 {
- "at": "2026-12-05T22:42Z",
- "fixes": [],
+ "at": "2026-12-06T00:14Z",
+ "fixes": [
+  "live board 11 min stale with games on - sports-live.yml already running"
+ ],
  "problems": [
   "card audit: SHORT CARD - Southern Miss (2026-12-05): a short card: 3 fact lines on a unit play, the floor is 6 - the engine holds no more facts for this side (a new season, a team we don't fully see, or a side with little going for it but the price)"
  ],
  "ok": [
-  "live watcher fresh (187s)",
   "every finished pick graded",
   "scores route up (200)",
   "question box answers",
   "double check: 1 injury / starter / price claims on 1 live cards - 0 confirmed by a second source, 1 single-sourced, 0 waiting on a game-day word \u00b7 single: Southern Miss card (2026-12-05): the price -103 - not confirmed at the post - posted +16.5 (-103), Action Network's consensus line has +17.5 (-108)",
-  "card quality: 100/100 on 4 live cards (bad lines the write-up put on them: 0, thin cards: 0, fact lines a card: 0.8, unit cards under the floor: 1)",
+  "card quality: 100/100 on 5 live cards (bad lines the write-up put on them: 0, thin cards: 0, fact lines a card: 0.6, unit cards under the floor: 1)",
   "slate check: all 149 of today's games named, priced and looked at",
   "no failed workflows",
   "alerts: engine key works",
   "tennis live prices: 0 live lines, 0 fresh",
-  "all 10 backup sources answering",
+  "all 6 backup sources answering",
   "every live bet today saved",
   "every upcoming game has its real teams",
-  "studies ran 2h ago",
-  "simulator ran 2h ago",
-  "engine ran 19 min ago",
+  "studies ran 0h ago",
+  "simulator ran 3h ago",
+  "engine ran 34 min ago",
   "pacer running",
   "tennis slate on time",
   "main board up"
  ],
  "history": [
+  {
+   "at": "2026-12-06T00:14Z",
+   "fixes": [
+    "live board 11 min stale with games on - sports-live.yml already running"
+   ],
+   "problems": [
+    "card audit: SHORT CARD - Southern Miss (2026-12-05): a short card: 3 fact lines on a unit play, the floor is 6 - the engine holds no more facts for this side (a new season, a team we don't fully see, or a side with little going for it but the price)"
+   ]
+  },
   {
    "at": "2026-12-05T22:42Z",
    "fixes": [],
@@ -559,11 +569,6 @@
     "live tennis scores: tennis Zhang Shuai vs Hodzic: no points for 318s",
     "live tennis points: none of 1 live matches has points + server on the 1-second route"
    ]
-  },
-  {
-   "at": "2026-12-04T12:57Z",
-   "fixes": [],
-   "problems": []
   }
  ]
 }
