@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-06T02:05Z",
+ "updated": "2026-12-06T02:07Z",
  "games": [
   {
    "id": "ncaab:401909745",
@@ -2149,51 +2149,6 @@
    "lean": null
   },
   {
-   "id": "ncaab:401917383",
-   "league": "ncaab",
-   "emoji": "\ud83c\udfc0",
-   "sport": "College Basketball",
-   "season": "regular season",
-   "start": "2026-12-06T02:00Z",
-   "away": "CA Baptist",
-   "home": "UC Riverside",
-   "h1": null,
-   "why": "started",
-   "done": false,
-   "board": null,
-   "lean": null
-  },
-  {
-   "id": "ncaab:401917380",
-   "league": "ncaab",
-   "emoji": "\ud83c\udfc0",
-   "sport": "College Basketball",
-   "season": "regular season",
-   "start": "2026-12-06T02:00Z",
-   "away": "Cal Poly",
-   "home": "Santa Barbara",
-   "h1": null,
-   "why": "started",
-   "done": false,
-   "board": null,
-   "lean": null
-  },
-  {
-   "id": "ncaab:401913423",
-   "league": "ncaab",
-   "emoji": "\ud83c\udfc0",
-   "sport": "College Basketball",
-   "season": "regular season",
-   "start": "2026-12-06T02:00Z",
-   "away": "Idaho St",
-   "home": "Utah Tech",
-   "h1": null,
-   "why": "started",
-   "done": false,
-   "board": null,
-   "lean": null
-  },
-  {
    "id": "ncaab:401909765",
    "league": "ncaab",
    "emoji": "\ud83c\udfc0",
@@ -2341,7 +2296,8 @@
     "win_p": 0.793,
     "reasons": [
      "the stronger team",
-     "sharp money moving this way"
+     "sharp money moving this way",
+     "opponent on a back-to-back"
     ]
    }
   },
@@ -2411,8 +2367,8 @@
    "emoji": "\ud83c\udfc0",
    "h1": {
     "team": "Ohio State",
-    "p": 0.724,
-    "tie": 0.035,
+    "p": 0.704,
+    "tie": 0.037,
     "name": "1st half"
    },
    "sport": "College Basketball",
@@ -2427,10 +2383,42 @@
     "opp": "Ohio State",
     "market": "spread",
     "line": 7.5,
-    "odds": -111,
+    "odds": -115,
     "p": 0.501,
-    "win_p": 0.198,
-    "reasons": []
+    "win_p": 0.22,
+    "reasons": [
+     "sharp money moving this way"
+    ]
+   }
+  },
+  {
+   "id": "ncaab:401921822",
+   "league": "ncaab",
+   "emoji": "\ud83c\udfc0",
+   "h1": {
+    "team": "South Carolina",
+    "p": 0.852,
+    "tie": 0.024,
+    "name": "1st half"
+   },
+   "sport": "College Basketball",
+   "season": "regular season",
+   "start": "2026-12-06T17:00Z",
+   "away": "UT Martin",
+   "home": "South Carolina",
+   "why": "coin_flip",
+   "board": null,
+   "lean": {
+    "team": "UT Martin",
+    "opp": "South Carolina",
+    "market": "spread",
+    "line": 13.5,
+    "odds": -104,
+    "p": 0.507,
+    "win_p": 0.076,
+    "reasons": [
+     "out-rebounding people by +15.1 a game to their +3.9 - the books don't price the glass (5 of 5 seasons)"
+    ]
    }
   },
   {
@@ -2456,7 +2444,7 @@
     "market": "spread",
     "line": 33.5,
     "odds": -105,
-    "p": 0.53,
+    "p": 0.529,
     "win_p": 0.017,
     "reasons": []
    }
@@ -2485,7 +2473,7 @@
     "line": 7.5,
     "odds": -115,
     "p": 0.503,
-    "win_p": 0.227,
+    "win_p": 0.226,
     "reasons": [
      "revenge game",
      "opponent drama: family/personal"
@@ -2526,8 +2514,8 @@
    "emoji": "\ud83c\udfc8",
    "h1": {
     "team": "Bengals",
-    "p": 0.664,
-    "tie": 0.035,
+    "p": 0.677,
+    "tie": 0.034,
     "name": "1st half"
    },
    "sport": "NFL",
@@ -2542,9 +2530,9 @@
     "opp": "Bengals",
     "market": "spread",
     "line": 7.0,
-    "odds": -109,
+    "odds": -102,
     "p": 0.504,
-    "win_p": 0.244,
+    "win_p": 0.227,
     "reasons": []
    }
   },
@@ -2585,7 +2573,7 @@
    "emoji": "\ud83c\udfc8",
    "h1": {
     "team": "Commanders",
-    "p": 0.594,
+    "p": 0.592,
     "tie": 0.037,
     "name": "1st half"
    },
@@ -2601,9 +2589,9 @@
     "opp": "Titans",
     "market": "ml",
     "line": null,
-    "odds": -198,
-    "p": 0.646,
-    "win_p": 0.646,
+    "odds": -199,
+    "p": 0.643,
+    "win_p": 0.643,
     "reasons": [
      "the stronger team"
     ]
@@ -2646,7 +2634,7 @@
    "emoji": "\ud83c\udfc8",
    "h1": {
     "team": "Bears",
-    "p": 0.518,
+    "p": 0.519,
     "tie": 0.039,
     "name": "1st half"
    },
@@ -2663,8 +2651,8 @@
     "market": "ml",
     "line": null,
     "odds": -167,
-    "p": 0.554,
-    "win_p": 0.554,
+    "p": 0.556,
+    "win_p": 0.556,
     "reasons": [
      "the stronger team",
      "better rested"
@@ -2694,7 +2682,7 @@
     "market": "spread",
     "line": 24.5,
     "odds": -107,
-    "p": 0.52,
+    "p": 0.519,
     "win_p": 0.021,
     "reasons": [
      "they're shooting 6 points under their season clip over the last five (47% effective) - a cold-shooting dog lost -15% in Jan-Mar"
@@ -2707,7 +2695,7 @@
    "emoji": "\ud83c\udfc8",
    "h1": {
     "team": "Lions",
-    "p": 0.678,
+    "p": 0.674,
     "tie": 0.034,
     "name": "1st half"
    },
@@ -2725,7 +2713,7 @@
     "line": -6.5,
     "odds": -112,
     "p": 0.502,
-    "win_p": 0.757,
+    "win_p": 0.752,
     "reasons": [
      "the stronger team",
      "sharp money moving this way",
@@ -3000,7 +2988,7 @@
     "market": "spread",
     "line": 16.5,
     "odds": -115,
-    "p": 0.511,
+    "p": 0.51,
     "win_p": 0.062,
     "reasons": []
    }
@@ -3252,7 +3240,7 @@
    "emoji": "\ud83c\udfc0",
    "h1": {
     "team": "Murray St",
-    "p": 0.722,
+    "p": 0.723,
     "tie": 0.035,
     "name": "1st half"
    },
@@ -3310,8 +3298,8 @@
    "emoji": "\ud83c\udfc8",
    "h1": {
     "team": "Broncos",
-    "p": 0.797,
-    "tie": 0.026,
+    "p": 0.809,
+    "tie": 0.025,
     "name": "1st half"
    },
    "sport": "NFL",
@@ -3326,13 +3314,13 @@
     "opp": "Dolphins",
     "market": "spread",
     "line": -16.5,
-    "odds": -122,
+    "odds": -121,
     "p": 0.506,
-    "win_p": 0.902,
+    "win_p": 0.913,
     "reasons": [
      "the stronger team",
-     "altitude edge",
-     "sharp money moving this way"
+     "sharp money moving this way",
+     "altitude edge"
     ]
    }
   },
@@ -3342,7 +3330,7 @@
    "emoji": "\ud83c\udfc8",
    "h1": {
     "team": "Eagles",
-    "p": 0.596,
+    "p": 0.607,
     "tie": 0.037,
     "name": "1st half"
    },
@@ -3358,9 +3346,9 @@
     "opp": "Cardinals",
     "market": "ml",
     "line": null,
-    "odds": -188,
-    "p": 0.649,
-    "win_p": 0.649,
+    "odds": -205,
+    "p": 0.664,
+    "win_p": 0.664,
     "reasons": [
      "the stronger team",
      "better rested",
@@ -3374,7 +3362,7 @@
    "emoji": "\ud83c\udfc8",
    "h1": {
     "team": "Bills",
-    "p": 0.682,
+    "p": 0.675,
     "tie": 0.034,
     "name": "1st half"
    },
@@ -3392,7 +3380,7 @@
     "line": 8.5,
     "odds": -110,
     "p": 0.513,
-    "win_p": 0.221,
+    "win_p": 0.231,
     "reasons": [
      "sharp money moving this way"
     ]
@@ -3404,7 +3392,7 @@
    "emoji": "\ud83c\udfc8",
    "h1": {
     "team": "Vikings",
-    "p": 0.612,
+    "p": 0.611,
     "tie": 0.037,
     "name": "1st half"
    },
@@ -3422,7 +3410,7 @@
     "line": 7.0,
     "odds": -110,
     "p": 0.512,
-    "win_p": 0.295,
+    "win_p": 0.296,
     "reasons": [
      "better QB play lately"
     ]
@@ -3482,8 +3470,8 @@
     "market": "ml",
     "line": null,
     "odds": -298,
-    "p": 0.77,
-    "win_p": 0.77,
+    "p": 0.771,
+    "win_p": 0.771,
     "reasons": [
      "the stronger team",
      "rolling off a blowout win",
@@ -3617,8 +3605,8 @@
    "emoji": "\ud83c\udfc0",
    "h1": {
     "team": "Lakers",
-    "p": 0.521,
-    "tie": 0.037,
+    "p": 0.527,
+    "tie": 0.036,
     "name": "1st half"
    },
    "sport": "NBA",
@@ -3633,9 +3621,9 @@
     "opp": "Thunder",
     "market": "ml",
     "line": null,
-    "odds": -136,
-    "p": 0.563,
-    "win_p": 0.563,
+    "odds": -142,
+    "p": 0.573,
+    "win_p": 0.573,
     "reasons": [
      "the stronger team",
      "wins inside - the glass / few 3s (beat its price 3 of 3 seasons)"
@@ -3823,8 +3811,8 @@
    "emoji": "\ud83c\udfc0",
    "h1": {
     "team": "Vanderbilt",
-    "p": 0.733,
-    "tie": 0.035,
+    "p": 0.737,
+    "tie": 0.034,
     "name": "1st half"
    },
    "sport": "College Basketball",
@@ -3841,7 +3829,7 @@
     "line": 9.5,
     "odds": -104,
     "p": 0.503,
-    "win_p": 0.184,
+    "win_p": 0.18,
     "reasons": [
      "opponent's body clock is off",
      "Vanderbilt is a top-25 team on the road in Nov-Dec - those lost to the number 7 of 8 seasons (-19%)",
@@ -3855,7 +3843,7 @@
    "emoji": "\ud83c\udfc8",
    "h1": {
     "team": "Texans",
-    "p": 0.502,
+    "p": 0.501,
     "tie": 0.039,
     "name": "1st half"
    },
@@ -3872,8 +3860,8 @@
     "market": "ml",
     "line": null,
     "odds": -131,
-    "p": 0.523,
-    "win_p": 0.523,
+    "p": 0.522,
+    "win_p": 0.522,
     "reasons": [
      "better QB play lately",
      "opponent drama: relationship drama"
