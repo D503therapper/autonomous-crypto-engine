@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-06T18:34Z",
+ "updated": "2026-12-06T19:09Z",
  "games": [
   {
    "id": "ncaab:401921881",
@@ -41,8 +41,8 @@
    "away": "Vermont",
    "home": "Florida",
    "h1": null,
-   "why": "started",
-   "done": false,
+   "why": "final",
+   "done": true,
    "board": null,
    "lean": null
   },
@@ -766,7 +766,7 @@
    "emoji": "\ud83c\udfc8",
    "h1": {
     "team": "Vikings",
-    "p": 0.605,
+    "p": 0.597,
     "tie": 0.037,
     "name": "1st half"
    },
@@ -778,15 +778,16 @@
    "why": "on_board",
    "board": "dog",
    "lean": {
-    "team": "Panthers",
-    "opp": "Vikings",
-    "market": "spread",
-    "line": 7.0,
-    "odds": -115,
-    "p": 0.514,
-    "win_p": 0.304,
+    "team": "Vikings",
+    "opp": "Panthers",
+    "market": "ml",
+    "line": null,
+    "odds": -295,
+    "p": 0.667,
+    "win_p": 0.667,
     "reasons": [
-     "better QB play lately"
+     "the stronger team",
+     "sharp money moving this way"
     ]
    }
   },
@@ -1120,7 +1121,7 @@
     "line": 10.5,
     "odds": -104,
     "p": 0.504,
-    "win_p": 0.146,
+    "win_p": 0.145,
     "reasons": [
      "Tulsa are laying 10.5 on the road outside their league - road favorites in a non-league game covered 45% in Nov-Dec, down 9 seasons of 9"
     ]
@@ -1223,7 +1224,7 @@
    "emoji": "\ud83c\udfc8",
    "h1": {
     "team": "Texans",
-    "p": 0.493,
+    "p": 0.498,
     "tie": 0.039,
     "name": "1st half"
    },
@@ -1235,13 +1236,13 @@
    "why": "coin_flip",
    "board": null,
    "lean": {
-    "team": "Steelers",
-    "opp": "Texans",
-    "market": "spread",
-    "line": 2.5,
-    "odds": -115,
-    "p": 0.518,
-    "win_p": 0.481,
+    "team": "Texans",
+    "opp": "Steelers",
+    "market": "ml",
+    "line": null,
+    "odds": -131,
+    "p": 0.519,
+    "win_p": 0.519,
     "reasons": [
      "better QB play lately",
      "opponent drama: relationship drama"
@@ -1331,8 +1332,8 @@
     "market": "spread",
     "line": 1.5,
     "odds": -192,
-    "p": 0.636,
-    "win_p": 0.636,
+    "p": 0.628,
+    "win_p": 0.411,
     "reasons": [
      "sharp money moving this way"
     ]
@@ -1404,8 +1405,8 @@
    "emoji": "\ud83c\udfc8",
    "h1": {
     "team": "Seahawks",
-    "p": 0.623,
-    "tie": 0.036,
+    "p": 0.622,
+    "tie": 0.037,
     "name": "1st half"
    },
    "sport": "NFL",
@@ -1422,7 +1423,7 @@
     "line": 7.0,
     "odds": -112,
     "p": 0.508,
-    "win_p": 0.279,
+    "win_p": 0.281,
     "reasons": [
      "better QB play lately"
     ]
