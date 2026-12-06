@@ -1428,6 +1428,7 @@ def candidates(games, model, now=None, day=None, injuries=None):
     mark_last(games, out)                             # 🏈 12/4 daily S4 / S8: the win that didn't cover, the loss that covered, the upset victim (tracker leads)
     mark_building(games, out)                         # 🏟️ 12/5 daily S4 / S1: the college hoops weak building (a fav weight + a spread rank weight) + the early league game (leads)
     mark_1205(games, out, elo)                        # 🪫 12/5 daily S2 / S6 / S7: the NBA short night, the NFL cross-conference game, the game after the best (tracker leads)
+    mark_1206(games, out)                             # 👌 12/6 daily S2: the side the card's threes edge would sell (a tracker lead)
     mark_ncaab_ranked_road(games, out, elo.get("ncaab"))   # 🏀 11/3 FABLE: the top-25 team on the road in Nov-Dec (fade)
     mark_ncaab_ats_gap(games, out)                    # 🏀 11/3 FABLE: the hot-ATS side (fade) / the cold one
     mark_ncaab_reb(games, out)                        # 🏀 11/3 FABLE: the glass - season rebound margin, both teams
@@ -6676,6 +6677,44 @@ def ncaab_building_spread_w(c):
     return 0.0
 
 
+DAILY_1206_LEADS_FROM = "2026-12-07"  # 👌 12/6 DAILY STUDIES - S2 (results/studies/daily_1206/): a stamp the TRACKER alone
+#   reads, never the board. case_threes on a college hoops side (ml / spread): the card's own "threes" matchup edge
+#   would fire for it (sports_card_sell.threes_edge - we shoot it well from three, they let teams shoot it well, both
+#   teams' D1 boxes before the game). That side ATS -9.5% on 3,418 at the close 2021-26 (train -12.0% / held -6.2%)
+#   and as a small favorite -150..-101 213 of 463 where the close expected 246.3 (z -3.1, both halves, the open
+#   -18.9%, a price-matched set as bad 0 of 2,000). About 130 cells were read that day - counted against all of them
+#   it does not clear (z 3.4 would), and it is the built three-point-luck read's cousin, so NO WEIGHT: a lead.
+#   Unread = no stamp. None = off.
+
+
+def mark_1206(games, cands):
+    """👌 12/6 (the tracker's lead): case_threes on a college hoops moneyline / spread side - True / False, unread = no
+    stamp (sports_card_sell.threes_edge). Never read by the board."""
+    if not DAILY_1206_LEADS_FROM:
+        return
+    hoops = [c for c in cands if c.get("league") == "ncaab" and c.get("market") in ("ml", "spread")
+             and c.get("side") in ("home", "away") and (pt_day(c) or "") >= DAILY_1206_LEADS_FROM]
+    if not hoops:
+        return
+    try:
+        import sports_card_sell as cs_
+    except Exception:                                        # noqa: BLE001
+        return
+    seen = {}
+    for c in hoops:
+        g = (games or {}).get(c.get("game_id")) or {}
+        if not g.get("home") or not g.get("away") or str(g.get("stype") or "2") != "2":
+            continue
+        key = (c.get("game_id"), c["side"])
+        try:
+            if key not in seen:
+                seen[key] = cs_.threes_edge(games, g, c["side"])
+            if seen[key] is not None:
+                c["case_threes"] = bool(seen[key])
+        except Exception:                                    # noqa: BLE001 - a lead never breaks the board
+            continue
+
+
 def mark_1205(games, cands, elo=None):
     """🪫 12/5 (the tracker's leads): short_night / vs_short_night on an NBA side (sports_sched.short_night), cross_conf
     on an NFL side (sports_sched.nfl_cross), faced_best on an NFL moneyline side (sports_sched.faced_best off the
@@ -6882,6 +6921,51 @@ def ncaab_star_back_spread_w(c):
     return 0.0
 
 
+SUSP_HOLD_FROM = "2026-12-07"   # 🚫 12/6 daily studies (the board check): A SUSPENSION IN THE NEWS SINCE THE TEAM LAST
+#   PLAYED = WHO PLAYS IS UNKNOWN. Fairfield +230 went up 2u on 12/6 - the biggest play on the board - the morning after
+#   "9 ejected, 6 suspended as benches clear in wild Manhattan-Fairfield brawl" and "Suspensions added to 5 players
+#   involved in Fairfield-Manhattan brawl". Both headlines were in our own news file and stamped on the leg
+#   (turmoil_news - "fields and a tracker"); the injury feed listed one Fairfield man out, college feeds carry no
+#   suspensions, and the box scores can't say who sits until the team has played again. The owner's rule (10/1 / 10/2:
+#   "never false information"; a team whose availability we can't see is UNKNOWN, never healthy - it gets no pick).
+#   For a game on / after this Pacific day a college hoops side with a suspension headline ABOUT ITS OWN TEAM dated on
+#   / after the day of its last finished game (US Eastern day; no game on file this season = every headline inside the
+#   news window) is held before the post like a side the injury rules hold (the run log names the headline). Once the
+#   team has played a game after the headline the box scores show who sat (the roster reads take it from there) and
+#   the hold is gone. A pre-post hold only: a posted pick stays (once posted, it stays), no read / price / size moves,
+#   their suspension stays the reason it was. None = off.
+
+
+def susp_fresh(c, events, start):
+    """🚫 12/6: the newest suspension headline about this side's own team that its box scores can't have seen yet -
+    dated on / after the US Eastern day of the team's last game before `start` (events: [(date, headline)]). None when
+    there is none, the switch is off or the game is before SUSP_HOLD_FROM."""
+    if not SUSP_HOLD_FROM or not events or pt_day(c) < SUSP_HOLD_FROM:
+        return None
+    team = c.get("team_id")
+    prev = [s for k in (("ncaab", team), ("ncaab", str(team))) for s in LAST_STARTS.get(k, []) if s < start]
+    last = ""
+    if prev:
+        try:
+            last = (datetime.strptime(max(prev)[:16], "%Y-%m-%dT%H:%M") - timedelta(hours=5)).date().isoformat()
+        except ValueError:
+            last = max(prev)[:10]
+    fresh = sorted((d, h) for d, h in events if d >= last)
+    return fresh[-1][1] if fresh else None
+
+
+def susp_hold(cands):
+    """🚫 12/6: every side stamped susp_hold (susp_fresh) is held like a side the injury rules hold - its "hurt" list
+    names the headline. Returns the held sides (the board prints them)."""
+    out = []
+    for c in cands or []:
+        if c.get("susp_hold") and not c.get("hurt"):
+            c["hurt"] = [f'a suspension in the news since their last game - who plays is unknown ("{c["susp_hold"]}")']
+            c["hurt_susp"] = True
+            out.append(c)
+    return out
+
+
 def mark_ncaab_turmoil(games, cands):
     """The team-in-shambles read: turmoil (regulars lost within 3 weeks, from the box - sports_ncaab_roster.turmoil)
     and turmoil_news (this team's recent news of NCAAB_TURMOIL_KINDS, sports_news) on every college hoops side,
@@ -6895,7 +6979,7 @@ def mark_ncaab_turmoil(games, cands):
         news = sports_news.load()
     except Exception:                                        # noqa: BLE001
         news = {}
-    seen, nseen = {}, {}
+    seen, nseen, sus = {}, {}, {}
     for c in hoops:
         g = (games or {}).get(c.get("game_id")) or {}
         start = str(g.get("start") or c.get("start") or "")
@@ -6910,10 +6994,12 @@ def mark_ncaab_turmoil(games, cands):
             if t and t not in nseen:
                 try:
                     cut = _days_back(start, sports_news.DRAMA_DAYS)
-                    nseen[t] = [(e["kind"], e["headline"]) for e in sports_news.drama(
+                    evs = [e for e in sports_news.drama(
                         news, "ncaab", t, name=g.get(side + "_name") or "?",   # (11/11: a headline ABOUT this team only)
                         others=league_team_names(games or {}).get("ncaab", ()))
                         if e.get("kind") in NCAAB_TURMOIL_KINDS and str(e.get("date", "")) >= cut]
+                    nseen[t] = [(e["kind"], e["headline"]) for e in evs]
+                    sus[t] = [(str(e.get("date", "")), e["headline"]) for e in evs if e.get("kind") == "suspension"]
                 except Exception:                            # noqa: BLE001
                     nseen[t] = []
         me = seen.get((c.get("game_id"), c.get("side")))
@@ -6925,6 +7011,9 @@ def mark_ncaab_turmoil(games, cands):
             c["turmoil_who"] = me["who"]
         if mine_news:
             c["turmoil_news"] = mine_news
+        sh = susp_fresh(c, sus.get(g.get(c.get("side")) or "", []), start)
+        if sh:
+            c["susp_hold"] = sh                              # 🚫 12/6: who plays is UNKNOWN (susp_hold in the board)
         if op and op["lost"]:
             c["opp_turmoil"] = op["lost"]
             names = ", ".join(f"{n} ({m:.0f} minutes a game)" for n, m, _ in op["who"][:3])
@@ -10652,9 +10741,12 @@ def post_board(games, model, picks, now, day, force=False):
     #                                                  blind pick, and never a Lock / Dog left 'waiting' on a report that
     #                                                  never comes (Cal @ UNLV: Cal doesn't publish for non-conference)
     hold_memory(all_cands, model, now, iso)                  # (🩹 12/3: one clean read never clears an injury hold)
+    susp_hold(all_cands)                                     # (🚫 12/6: a suspension since the last game = unknown)
     cands = [c for c in all_cands if not c.get("hurt")]      # (10/2: a side missing players the engine doesn't weigh
     for c in all_cands:                                      #  never carries units - a lean at most)
-        if c.get("hurt") and c.get("market") == "ml":
+        if c.get("hurt_susp") and c.get("market") == "ml":
+            print(f"   no units on {c['team']}: {c['hurt'][0]}")
+        elif c.get("hurt") and c.get("market") == "ml":
             print(f"   no units on {c['team']}: missing {', '.join(c['hurt'][:4])}"
                   + (" (on the report last read, off it this one - a hold needs two clean reads in a row)"
                      if c.get("hurt_kept") else ""))

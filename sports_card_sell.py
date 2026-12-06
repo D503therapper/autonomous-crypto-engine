@@ -667,9 +667,22 @@ CASE_BASE = {   # stat -> (an ordinary team's number, one spread) a league
 }
 
 
-def case_edges(lg, us, them, pu, pt, d1=""):
+THREES_SELL = False   # 👌 12/6 daily studies S2 (results/studies/daily_1206/ - the card's own matchup edges rebuilt
+#   walk-forward off the team boxes 2021-26 and put against the close): as a group the edges say nothing against the
+#   price (a college dog with one won 1,588 where the close expected 1,556.1; against the spread -4.5%, the base to the
+#   decimal) - they are a description of the game, never a study. Two of them mark the side that FAILS its number: the
+#   👌 "threes" edge (we shoot it well from three, they let teams shoot it well) ATS -9.5% on 3,418 in college (train
+#   -12.0% / held -6.2%; the small favorite 213 of 463 where the close expected 246.3, both halves, a price-matched set
+#   as bad 0 of 2,000) and -8.1% on 1,042 in the NBA, and the 👌 "arc" edge (they miss from three, teams miss against
+#   us) ATS -8.0% on 3,191 / -7.6% on 1,842 - hot and cold shooting from three comes back, which is what the engine's
+#   own three-point-luck read has said since 11/3. So no card sells our side with either: False = case_edges leaves
+#   both out (every=True still returns them - the tracker's stamp) and the pool's own "threes" line is not written.
+#   The "their threes come back down" line (three_luck) is untouched - that one argues the right way. Words only.
+
+
+def case_edges(lg, us, them, pu, pt, d1="", every=False):
     """The matchup edges for our side, biggest first: [(key, size, ways)] - see CASE. `pu` / `pt`: the two teams'
-    box-score profiles over the same kind of games."""
+    box-score profiles over the same kind of games. every=True: the threes / arc edges too (THREES_SELL)."""
     base = CASE_BASE.get(lg)
     if not CASE or not base or not pu or not pt:
         return []
@@ -740,8 +753,60 @@ def case_edges(lg, us, them, pu, pt, d1=""):
              [f"💨 {us} get {_r(fb_u)} fast-break points a game{vs} and {them} give up {_r(fb_a)} on the break.",
               f"💨 {them} give up {_r(fb_a)} fast-break points a game{vs}. {us} score {_r(fb_u)} on the break.",
               f"💨 On the break{vs}: {_r(fb_u)} points a game for {us}, {_r(fb_a)} allowed by {them}."])
+    if not THREES_SELL and not every:                         # 👌 12/6: hot / cold from three is no edge to sell
+        out = [r for r in out if r[0] not in ("threes", "arc")]
     out.sort(key=lambda r: -r[1])
     return out[:CASE_MAX]
+
+
+_TE = {}
+THREES_MIN_GAMES = 5   # (the study's gate: both teams 5+ boxed D1 games this season)
+
+
+def _season_games(games):
+    """{team id: its finished regular-season college hoops games, oldest first} - built once a games file."""
+    key = (id(games), len(games or {}))
+    if _TE.get("key") != key:
+        idx = {}
+        for x in (games or {}).values():
+            if x.get("league") == "ncaab" and x.get("status") == "final" and str(x.get("stype") or "2") == "2" \
+                    and x.get("start"):
+                idx.setdefault(str(x.get("home")), []).append(x)
+                idx.setdefault(str(x.get("away")), []).append(x)
+        for v in idx.values():
+            v.sort(key=lambda x: x["start"])
+        _TE.clear()
+        _TE.update(key=key, idx=idx)
+    return _TE["idx"]
+
+
+def threes_edge(games, g, side, data=None):
+    """👌 12/6 (the tracker's stamp, never a card line or a read): would the case builder's "threes" edge fire for this
+    side of a college hoops game - we shoot it well from three, they let teams shoot it well - off both teams' Division
+    I box scores this season BEFORE the game (THREES_MIN_GAMES each)? True / False; None = can't read (no D1 set, a
+    short season, no boxes)."""
+    try:
+        import sports_ncaab_roster as nr
+        d1 = nr.d1_set(games)
+        if not d1 or side not in ("home", "away"):
+            return None
+        d1 = {str(t) for t in d1}
+        start = str(g.get("start") or "")
+        if len(start) < 10:
+            return None
+        y = int(start[:4]) if int(start[5:7]) >= 7 else int(start[:4]) - 1
+        lo, idx = f"{y}-07-01", _season_games(games)
+        us, them = str(g[side]), str(g["away" if side == "home" else "home"])
+
+        def gs(t):
+            return [x for x in idx.get(t, []) if lo <= x["start"] < start and str(x.get("home")) in d1
+                    and str(x.get("away")) in d1]
+        pu, pt = profile("ncaab", gs(us), us, data=data), profile("ncaab", gs(them), them, data=data)
+        if not pu or not pt or pu["n"] < THREES_MIN_GAMES or pt["n"] < THREES_MIN_GAMES:
+            return None
+        return any(k == "threes" for k, *_ in case_edges("ncaab", "U", "T", pu, pt, "d1", every=True))
+    except Exception:                                        # noqa: BLE001 - unread is unread
+        return None
 
 
 def hoops_lines(lg, us, them, pu, pt, pt5, leg, d1="", cmp_ok=True, note=""):
@@ -876,8 +941,8 @@ def hoops_lines(lg, us, them, pu, pt, pt5, leg, d1="", cmp_ok=True, note=""):
     # 5. our threes against what they give up
     u3 = pct(pu, "tpm", "tpa")
     u3m = pu["tpm"] / pu["n"]
-    if u3 is not None and o3_t is not None and u3 >= THREE_GOOD and o3_t >= THREE_GOOD and pu["tpa"] >= 50 \
-            and not any(k == "three_luck" for k, *_ in out):
+    if THREES_SELL and u3 is not None and o3_t is not None and u3 >= THREE_GOOD and o3_t >= THREE_GOOD \
+            and pu["tpa"] >= 50 and not any(k == "three_luck" for k, *_ in out):
         out.append(("threes", [f"👌 {us} hit {_r(u3)}% from three{vs} and {them} let teams shoot {_r(o3_t)}% from out there.",
                                f"👌 {them} give up {_r(o3_t)}% from three{vs}. {us} make {_r(u3m)} a game at {_r(u3)}%.",
                                f"👌 {_r(u3m)} threes a game at {_r(u3)}% for {us}{vs} - and {them} can't guard the arc ({_r(o3_t)}% allowed)."],
