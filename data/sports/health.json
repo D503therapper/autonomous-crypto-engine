@@ -1,12 +1,12 @@
 {
- "at": "2026-12-06T15:08Z",
+ "at": "2026-12-06T15:18Z",
  "fixes": [],
  "problems": [
-  "live tennis scores: tennis Falei vs Burel: no points for 258s",
+  "live tennis scores: tennis Falei vs Burel: no points for 867s",
   "live tennis points: none of 1 live matches has points + server on the 1-second route"
  ],
  "ok": [
-  "live watcher fresh (52s)",
+  "live watcher fresh (46s)",
   "every finished pick graded",
   "scores route up (200)",
   "question box answers",
@@ -21,11 +21,19 @@
   "every upcoming game has its real teams",
   "studies ran 8h ago",
   "simulator ran 7h ago",
-  "engine ran 19 min ago",
+  "engine ran 30 min ago",
   "pacer running",
   "tennis slate on time"
  ],
  "history": [
+  {
+   "at": "2026-12-06T15:18Z",
+   "fixes": [],
+   "problems": [
+    "live tennis scores: tennis Falei vs Burel: no points for 867s",
+    "live tennis points: none of 1 live matches has points + server on the 1-second route"
+   ]
+  },
   {
    "at": "2026-12-06T15:08Z",
    "fixes": [],
@@ -500,11 +508,6 @@
   },
   {
    "at": "2026-12-05T01:57Z",
-   "fixes": [],
-   "problems": []
-  },
-  {
-   "at": "2026-12-05T01:45Z",
    "fixes": [],
    "problems": []
   }
