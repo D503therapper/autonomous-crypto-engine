@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-06T02:07Z",
+ "updated": "2026-12-06T02:50Z",
  "games": [
   {
    "id": "ncaab:401909745",
@@ -1711,8 +1711,8 @@
    "away": "Avalanche",
    "home": "Rangers",
    "h1": null,
-   "why": "started",
-   "done": false,
+   "why": "final",
+   "done": true,
    "board": null,
    "lean": null
   },
@@ -1726,8 +1726,8 @@
    "away": "Bethune",
    "home": "Marshall",
    "h1": null,
-   "why": "started",
-   "done": false,
+   "why": "final",
+   "done": true,
    "board": null,
    "lean": null
   },
@@ -1741,8 +1741,8 @@
    "away": "Boise St",
    "home": "Wichita St",
    "h1": null,
-   "why": "started",
-   "done": false,
+   "why": "final",
+   "done": true,
    "board": null,
    "lean": null
   },
@@ -1756,8 +1756,8 @@
    "away": "Charleston So",
    "home": "SC State",
    "h1": null,
-   "why": "started",
-   "done": false,
+   "why": "final",
+   "done": true,
    "board": null,
    "lean": null
   },
@@ -1771,8 +1771,8 @@
    "away": "Jets",
    "home": "Golden Knights",
    "h1": null,
-   "why": "started",
-   "done": false,
+   "why": "final",
+   "done": true,
    "board": null,
    "lean": null
   },
@@ -1786,8 +1786,8 @@
    "away": "Kansas City",
    "home": "Duquesne",
    "h1": null,
-   "why": "started",
-   "done": false,
+   "why": "final",
+   "done": true,
    "board": null,
    "lean": null
   },
@@ -1801,8 +1801,8 @@
    "away": "Lightning",
    "home": "Senators",
    "h1": null,
-   "why": "started",
-   "done": false,
+   "why": "final",
+   "done": true,
    "board": null,
    "lean": null
   },
@@ -1816,8 +1816,8 @@
    "away": "Long Beach St",
    "home": "Fullerton",
    "h1": null,
-   "why": "started",
-   "done": false,
+   "why": "final",
+   "done": true,
    "board": null,
    "lean": null
   },
@@ -1846,8 +1846,8 @@
    "away": "N'Western St",
    "home": "Lamar",
    "h1": null,
-   "why": "started",
-   "done": false,
+   "why": "final",
+   "done": true,
    "board": null,
    "lean": null
   },
@@ -1876,8 +1876,8 @@
    "away": "South Dakota",
    "home": "San Francisco",
    "h1": null,
-   "why": "started",
-   "done": false,
+   "why": "final",
+   "done": true,
    "board": null,
    "lean": null
   },
@@ -1906,8 +1906,8 @@
    "away": "Valparaiso",
    "home": "UNC Wilmington",
    "h1": null,
-   "why": "started",
-   "done": false,
+   "why": "final",
+   "done": true,
    "board": null,
    "lean": null
   },
@@ -2207,187 +2207,6 @@
    "done": false,
    "board": null,
    "lean": null
-  },
-  {
-   "id": "ncaab:401909765",
-   "league": "ncaab",
-   "emoji": "\ud83c\udfc0",
-   "h1": {
-    "team": "Colorado",
-    "p": 0.568,
-    "tie": 0.043,
-    "name": "1st half"
-   },
-   "sport": "College Basketball",
-   "season": "regular season",
-   "start": "2026-12-06T03:00Z",
-   "away": "Colorado St",
-   "home": "Colorado",
-   "why": "tight",
-   "board": null,
-   "lean": {
-    "team": "Colorado",
-    "opp": "Colorado St",
-    "market": "ml",
-    "line": null,
-    "odds": -166,
-    "p": 0.617,
-    "win_p": 0.617,
-    "reasons": [
-     "sharp money moving this way"
-    ]
-   }
-  },
-  {
-   "id": "nba:401909453",
-   "league": "nba",
-   "emoji": "\ud83c\udfc0",
-   "h1": {
-    "team": "Trail Blazers",
-    "p": 0.544,
-    "tie": 0.036,
-    "name": "1st half"
-   },
-   "sport": "NBA",
-   "season": "regular season",
-   "start": "2026-12-06T03:00Z",
-   "away": "Grizzlies",
-   "home": "Trail Blazers",
-   "why": "no_value",
-   "board": null,
-   "lean": {
-    "team": "Trail Blazers",
-    "opp": "Grizzlies",
-    "market": "ml",
-    "line": null,
-    "odds": -170,
-    "p": 0.593,
-    "win_p": 0.593,
-    "reasons": [
-     "the stronger team",
-     "wins inside - the glass / few 3s (beat its price 3 of 3 seasons)"
-    ]
-   }
-  },
-  {
-   "id": "nhl:401892869",
-   "league": "nhl",
-   "emoji": "\ud83c\udfd2",
-   "h1": {
-    "team": "Mammoth",
-    "p": 0.353,
-    "tie": 0.299,
-    "name": "1st period"
-   },
-   "sport": "NHL",
-   "season": "regular season",
-   "start": "2026-12-06T03:00Z",
-   "away": "Mammoth",
-   "home": "Kings",
-   "why": "tight",
-   "board": null,
-   "lean": {
-    "team": "Mammoth",
-    "opp": "Kings",
-    "market": "spread",
-    "line": 1.5,
-    "odds": -270,
-    "p": 0.721,
-    "win_p": 0.506,
-    "reasons": [
-     "the stronger team"
-    ]
-   }
-  },
-  {
-   "id": "ncaaf:401934103",
-   "league": "ncaaf",
-   "emoji": "\ud83c\udfc8",
-   "h1": {
-    "team": "South Dakota",
-    "p": 0.632,
-    "tie": 0.031,
-    "name": "1st half"
-   },
-   "sport": "College Football",
-   "season": "regular season",
-   "start": "2026-12-06T03:00Z",
-   "away": "N Arizona",
-   "home": "South Dakota",
-   "why": "coin_flip",
-   "board": null,
-   "lean": {
-    "team": "N Arizona",
-    "opp": "South Dakota",
-    "market": "spread",
-    "line": 7.5,
-    "odds": -119,
-    "p": 0.512,
-    "win_p": 0.286,
-    "reasons": [
-     "rolling off a blowout win"
-    ]
-   }
-  },
-  {
-   "id": "nhl:401892870",
-   "league": "nhl",
-   "emoji": "\ud83c\udfd2",
-   "h1": {
-    "team": "Stars",
-    "p": 0.503,
-    "tie": 0.278,
-    "name": "1st period"
-   },
-   "sport": "NHL",
-   "season": "regular season",
-   "start": "2026-12-06T03:00Z",
-   "away": "Stars",
-   "home": "Canucks",
-   "why": "tight",
-   "board": null,
-   "lean": {
-    "team": "Stars",
-    "opp": "Canucks",
-    "market": "spread",
-    "line": -1.5,
-    "odds": -148,
-    "p": 0.603,
-    "win_p": 0.793,
-    "reasons": [
-     "the stronger team",
-     "sharp money moving this way",
-     "opponent on a back-to-back"
-    ]
-   }
-  },
-  {
-   "id": "ncaab:401917384",
-   "league": "ncaab",
-   "emoji": "\ud83c\udfc0",
-   "h1": {
-    "team": "UC Irvine",
-    "p": 0.683,
-    "tie": 0.038,
-    "name": "1st half"
-   },
-   "sport": "College Basketball",
-   "season": "regular season",
-   "start": "2026-12-06T03:00Z",
-   "away": "UC San Diego",
-   "home": "UC Irvine",
-   "why": "coin_flip",
-   "board": null,
-   "lean": {
-    "team": "UC San Diego",
-    "opp": "UC Irvine",
-    "market": "spread",
-    "line": 6.5,
-    "odds": -108,
-    "p": 0.5,
-    "win_p": 0.244,
-    "reasons": []
-   }
   },
   {
    "id": "ncaab:401926138",
@@ -3757,7 +3576,7 @@
    "emoji": "\ud83c\udfd2",
    "h1": {
     "team": "Canadiens",
-    "p": 0.359,
+    "p": 0.374,
     "tie": 0.299,
     "name": "1st period"
    },
@@ -3774,8 +3593,8 @@
     "market": "spread",
     "line": 1.5,
     "odds": -245,
-    "p": 0.701,
-    "win_p": 0.484,
+    "p": 0.673,
+    "win_p": 0.456,
     "reasons": []
    }
   },
@@ -3815,8 +3634,8 @@
    "emoji": "\ud83c\udfd2",
    "h1": {
     "team": "Ducks",
-    "p": 0.381,
-    "tie": 0.298,
+    "p": 0.396,
+    "tie": 0.297,
     "name": "1st period"
    },
    "sport": "NHL",
@@ -3832,8 +3651,8 @@
     "market": "spread",
     "line": 1.5,
     "odds": -205,
-    "p": 0.659,
-    "win_p": 0.442,
+    "p": 0.63,
+    "win_p": 0.415,
     "reasons": []
    }
   },
