@@ -312,15 +312,15 @@
   "w": 2
  },
  "NFL dog getting 7.5-9.5": {
-  "l": 4,
-  "roi": -0.615,
-  "units": -3.074,
+  "l": 5,
+  "roi": -0.679,
+  "units": -4.074,
   "w": 1
  },
  "NFL dog scored 10 or fewer last game": {
-  "l": 14,
-  "roi": -0.456,
-  "units": -7.75,
+  "l": 15,
+  "roi": -0.486,
+  "units": -8.75,
   "w": 3
  },
  "NFL dog vs a team off its bye (fade)": {
@@ -330,16 +330,22 @@
   "w": 2
  },
  "NFL dog, 2+ more regulars out than the favorite (fade)": {
-  "l": 2,
-  "roi": -0.267,
-  "units": -0.8,
+  "l": 3,
+  "roi": -0.45,
+  "units": -1.8,
+  "w": 1
+ },
+ "NFL dog, 2+ more starting linemen out than the favorite (fade)": {
+  "l": 0,
+  "roi": 1.71,
+  "units": 1.71,
   "w": 1
  },
  "NFL dog, a dog in each of its last 4 (fade)": {
   "l": 14,
-  "roi": -0.401,
-  "units": -7.21,
-  "w": 4
+  "roi": -0.289,
+  "units": -5.5,
+  "w": 5
  },
  "NFL dog, scoreboard 4+ a game over its yards (fade)": {
   "l": 2,
@@ -353,7 +359,19 @@
   "units": 2.62,
   "w": 4
  },
+ "NFL home dog in a cross-conference game (fade) (lead)": {
+  "l": 0,
+  "roi": 1.71,
+  "units": 1.71,
+  "w": 1
+ },
  "NFL road dog +100..+199 on a short Thursday (fade)": {
+  "l": 1,
+  "roi": -1.0,
+  "units": -1.0,
+  "w": 0
+ },
+ "NFL road dog, dog score 4+, the studies beat the price (the gate is 8 - a lead)": {
   "l": 1,
   "roi": -1.0,
   "units": -1.0,
@@ -361,9 +379,9 @@
  },
  "NFL spread side, scoreboard 4+ a game over its yards (fade)": {
   "l": 4,
-  "roi": 0.372,
-  "units": 5.208,
-  "w": 10
+  "roi": 0.404,
+  "units": 6.055,
+  "w": 11
  },
  "NHL dog +220 or longer (fade)": {
   "l": 13,
@@ -594,9 +612,9 @@
   "w": 0
  },
  "bold 4th-down dog": {
-  "l": 13,
-  "roi": 0.264,
-  "units": 6.59,
+  "l": 14,
+  "roi": 0.215,
+  "units": 5.59,
   "w": 12
  },
  "college dog +100..+350 whose coach goes for it on 4th down 2+ a game": {
@@ -762,9 +780,9 @@
   "w": 4
  },
  "college hoops dog off a home loss as a small favorite (fade)": {
-  "l": 10,
-  "roi": 0.084,
-  "units": 1.35,
+  "l": 11,
+  "roi": 0.021,
+  "units": 0.35,
   "w": 6
  },
  "college hoops dog off a non-D1 tune-up vs a team off a D1 game (lead)": {
@@ -882,9 +900,9 @@
   "w": 0
  },
  "college hoops home dog across a second-half road favorite (lead)": {
-  "l": 7,
-  "roi": -0.383,
-  "units": -3.45,
+  "l": 8,
+  "roi": -0.445,
+  "units": -4.45,
   "w": 2
  },
  "college hoops home dog the 11/14 home-dog weight took under the dog read gate (the cut's record)": {
@@ -894,9 +912,9 @@
   "w": 2
  },
  "college hoops home dog vs a non-league road favorite, Nov-Dec": {
-  "l": 66,
-  "roi": -0.025,
-  "units": -3.367,
+  "l": 67,
+  "roi": -0.032,
+  "units": -4.367,
   "w": 70
  },
  "college hoops home dog vs a top-25 road team, Nov-Dec": {
@@ -924,16 +942,16 @@
   "w": 4
  },
  "college hoops home small fav -150..-101 in a weak building (the -1's judge)": {
-  "l": 0,
-  "roi": 0.952,
-  "units": 0.952,
+  "l": 1,
+  "roi": -0.024,
+  "units": -0.048,
   "w": 1
  },
  "college hoops home spread side getting points across a second-half road team (lead)": {
-  "l": 7,
-  "roi": -0.041,
-  "units": -0.573,
-  "w": 7
+  "l": 8,
+  "roi": -0.04,
+  "units": -0.647,
+  "w": 8
  },
  "college hoops host in its first game back from 3+ neutral games (fade)": {
   "l": 17,
@@ -972,9 +990,9 @@
   "w": 11
  },
  "college hoops road dog 6+ short of its number on the road (fade)": {
-  "l": 12,
-  "roi": -0.379,
-  "units": -6.06,
+  "l": 13,
+  "roi": -0.415,
+  "units": -7.06,
   "w": 4
  },
  "college hoops road dog in a league game before Jan 1 (lead)": {
@@ -997,15 +1015,15 @@
  },
  "college hoops road favorite outside its league, Nov-Dec (fade)": {
   "l": 68,
-  "roi": -0.027,
-  "units": -3.701,
-  "w": 69
+  "roi": -0.02,
+  "units": -2.784,
+  "w": 70
  },
  "college hoops second-half road team laying points (fade) (lead)": {
-  "l": 7,
-  "roi": 0.041,
-  "units": 0.611,
-  "w": 8
+  "l": 8,
+  "roi": 0.031,
+  "units": 0.528,
+  "w": 9
  },
  "college hoops short dog +100..+150, games 1-2": {
   "l": 11,
@@ -1022,8 +1040,8 @@
  "college hoops side lucky from three, NET +5+ (fade)": {
   "l": 134,
   "roi": 0.028,
-  "units": 10.843,
-  "w": 249
+  "units": 10.858,
+  "w": 250
  },
  "college hoops side the day after a 15+ loss (fade)": {
   "l": 11,
@@ -1044,16 +1062,16 @@
   "w": 0
  },
  "college hoops slight fav the efficiency read is 3+ under (fade)": {
-  "l": 75,
-  "roi": -0.128,
-  "units": -18.288,
+  "l": 76,
+  "roi": -0.134,
+  "units": -19.288,
   "w": 68
  },
  "college hoops small fav away from home, Nov-Dec (fade)": {
-  "l": 110,
-  "roi": -0.013,
-  "units": -3.193,
-  "w": 129
+  "l": 111,
+  "roi": -0.014,
+  "units": -3.346,
+  "w": 130
  },
  "college hoops small fav away from home, games 1-3 (fade)": {
   "l": 22,
@@ -1069,15 +1087,15 @@
  },
  "college hoops small fav, 42%+ of its shots threes (fade)": {
   "l": 52,
-  "roi": -0.039,
-  "units": -4.278,
-  "w": 58
+  "roi": -0.03,
+  "units": -3.385,
+  "w": 59
  },
  "college hoops small fav, turnover-prone (fade)": {
   "l": 39,
-  "roi": -0.057,
-  "units": -4.595,
-  "w": 41
+  "roi": -0.046,
+  "units": -3.702,
+  "w": 42
  },
  "college hoops small fav, under 33% of its shots threes": {
   "l": 8,
@@ -1092,9 +1110,9 @@
   "w": 50
  },
  "college hoops spread side across a 3P-lucky team / a top scorer out": {
-  "l": 171,
-  "roi": -0.039,
-  "units": -13.574,
+  "l": 172,
+  "roi": -0.042,
+  "units": -14.574,
   "w": 173
  },
  "college hoops spread side across a deep team on its second day": {
@@ -1104,28 +1122,28 @@
   "w": 6
  },
  "college hoops spread side losing the turnover matchup by .07+ a possession (fade)": {
-  "l": 80,
-  "roi": -0.106,
-  "units": -15.975,
+  "l": 81,
+  "roi": -0.112,
+  "units": -16.975,
   "w": 70
  },
  "college hoops spread side off a non-D1 tune-up vs a team off a D1 game": {
-  "l": 37,
-  "roi": 0.173,
-  "units": 16.474,
+  "l": 38,
+  "roi": 0.161,
+  "units": 15.474,
   "w": 58
  },
  "college hoops spread side on 4-5 nights rest vs a team on 2 (fade)": {
   "l": 40,
-  "roi": -0.179,
-  "units": -12.543,
-  "w": 30
+  "roi": -0.162,
+  "units": -11.473,
+  "w": 31
  },
  "college hoops spread side out-rebounded by 6+ a game (fade)": {
   "l": 161,
-  "roi": -0.062,
-  "units": -19.744,
-  "w": 155
+  "roi": -0.059,
+  "units": -18.843,
+  "w": 156
  },
  "college hoops spread side the big-favorite dial alone leans (no studied weight)": {
   "l": 65,
@@ -1140,21 +1158,21 @@
   "w": 1
  },
  "college hoops spread side, studied weights +0.05+ outside the stack": {
-  "l": 15,
-  "roi": -0.084,
-  "units": -2.433,
+  "l": 16,
+  "roi": -0.114,
+  "units": -3.433,
   "w": 14
  },
  "college hoops spread side, study stack +0.05+": {
-  "l": 5,
-  "roi": 0.27,
-  "units": 4.045,
+  "l": 6,
+  "roi": 0.19,
+  "units": 3.045,
   "w": 10
  },
  "college hoops spread side, study stack +0.06+": {
-  "l": 1,
-  "roi": 0.27,
-  "units": 0.811,
+  "l": 2,
+  "roi": -0.047,
+  "units": -0.189,
   "w": 2
  },
  "college hoops spread side, the deep team on its second day (fade)": {
@@ -1194,9 +1212,9 @@
   "w": 16
  },
  "college hoops visitor on a 5,900 ft+ floor": {
-  "l": 4,
-  "roi": -0.045,
-  "units": -0.364,
+  "l": 5,
+  "roi": -0.152,
+  "units": -1.364,
   "w": 4
  },
  "college small fav off a loss allowing 40+ (fade)": {
@@ -1278,9 +1296,9 @@
   "w": 12
  },
  "football dog the re-based check keeps (own read + its studies over the price)": {
-  "l": 3,
-  "roi": 0.27,
-  "units": 1.35,
+  "l": 4,
+  "roi": 0.058,
+  "units": 0.35,
   "w": 2
  },
  "football dog, key player out (fade)": {
@@ -1290,9 +1308,9 @@
   "w": 8
  },
  "football dog, the money left it 2+ since the first fair number (fade)": {
-  "l": 45,
-  "roi": 0.005,
-  "units": 0.39,
+  "l": 46,
+  "roi": -0.008,
+  "units": -0.61,
   "w": 27
  },
  "football fav -101..-150, the dog at the first fair number (fade)": {
@@ -1345,14 +1363,14 @@
  },
  "hoops fav wins inside": {
   "l": 49,
-  "roi": -0.006,
-  "units": -0.814,
-  "w": 79
+  "roi": 0.011,
+  "units": 1.414,
+  "w": 82
  },
  "money 10+ over tickets": {
-  "l": 415,
-  "roi": -0.042,
-  "units": -29.806,
+  "l": 417,
+  "roi": -0.045,
+  "units": -31.806,
   "w": 293
  },
  "neutral-site dog": {
@@ -1368,10 +1386,10 @@
   "w": 12
  },
  "reverse line move to it": {
-  "l": 257,
-  "roi": -0.043,
-  "units": -18.613,
-  "w": 171
+  "l": 258,
+  "roi": -0.042,
+  "units": -17.903,
+  "w": 172
  },
  "sharp dog: line to it + money over tickets": {
   "l": 72,
@@ -1410,10 +1428,10 @@
   "w": 8
  },
  "small fav, weighed read 2+ under the market (fade) - ncaab": {
-  "l": 118,
-  "roi": -0.056,
-  "units": -13.675,
-  "w": 126
+  "l": 120,
+  "roi": -0.06,
+  "units": -14.828,
+  "w": 127
  },
  "small fav, weighed read 2+ under the market (fade) - ncaaf": {
   "l": 11,
@@ -1434,15 +1452,15 @@
   "w": 6
  },
  "timid 4th-down dog (fade)": {
-  "l": 21,
-  "roi": -0.384,
-  "units": -10.36,
+  "l": 22,
+  "roi": -0.406,
+  "units": -11.36,
   "w": 6
  },
  "\ud83c\udfc0 college hoops spread stack": {
-  "l": 5,
-  "roi": 0.27,
-  "units": 4.045,
+  "l": 6,
+  "roi": 0.19,
+  "units": 3.045,
   "w": 10
  }
 }
