@@ -1,9 +1,10 @@
 {
- "at": "2026-12-06T09:52Z",
- "fixes": [],
+ "at": "2026-12-06T09:56Z",
+ "fixes": [
+  "live board 7 min stale with games on - sports-live.yml already running"
+ ],
  "problems": [],
  "ok": [
-  "live watcher fresh (150s)",
   "every finished pick graded",
   "scores route up (200)",
   "question box answers",
@@ -18,11 +19,18 @@
   "every upcoming game has its real teams",
   "studies ran 3h ago",
   "simulator ran 2h ago",
-  "engine ran 23 min ago",
+  "engine ran 28 min ago",
   "pacer running",
   "tennis slate on time"
  ],
  "history": [
+  {
+   "at": "2026-12-06T09:56Z",
+   "fixes": [
+    "live board 7 min stale with games on - sports-live.yml already running"
+   ],
+   "problems": []
+  },
   {
    "at": "2026-12-06T09:52Z",
    "fixes": [],
@@ -485,14 +493,6 @@
    "at": "2026-12-04T23:33Z",
    "fixes": [],
    "problems": []
-  },
-  {
-   "at": "2026-12-04T22:01Z",
-   "fixes": [],
-   "problems": [
-    "live tennis scores: tennis Kostovic vs Falkowska: no points for 544s",
-    "live tennis points: none of 1 live matches has points + server on the 1-second route"
-   ]
   }
  ]
 }
