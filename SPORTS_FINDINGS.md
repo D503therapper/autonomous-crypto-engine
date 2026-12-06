@@ -3936,3 +3936,7 @@ at today's sizing (Lock by read, Dog 1u, plays ½u). Nothing changed in the engi
   84-132, -7.9% again. VERDICT: the own-read fact stays a CARD FACT in football (score_fact), never a reason that unlocks
   units - sports.SCORE_REASON_LEAGUES = {"nba"}. The owner's KEEP A holds; the absence / depth reasons are kept (real facts
   the read counts; the replay rows carried no injuries, so they are untested as a gate - a watch item).
+
+
+## 12/6 - THE SKEPTIC'S AUDIT (results/studies/skeptic_1206/README.md)
+Every live kind against its own results and the close: the board 139-137 +43.5u (122 wins expected at the close; beat 107 / worse 89, about half a point a bet); no kind has 50 graded; college hoops the best case (34-25, 30 beat / 14 worse), college football and the early plays as groups look like noise; the daily-study weights with 30+ live games 33 the stated way / 29 the other - a coin flip; the old public / sharp-money tags are level with the close on 400-800 games each. The paused kinds (blowout / college engine / hammered spots, the 🔍 college football play) were real losers - the quit rules worked. Options to the owner in STATUS.md (12/6).
