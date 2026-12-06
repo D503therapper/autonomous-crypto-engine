@@ -37263,3 +37263,30 @@ DEX: $950.63 (-49.37) · Scammed: 1 (-$25.00)
 [2026-12-06 01:05 UTC] crypto/breakout  equity $477.30 (-4.5%) 0 open  market DOWN
 [2026-12-06 01:05 UTC] crypto/hold_btc  equity $281.24 (-43.8%) 1 open  market DOWN
    social heat top: STRK 48 (40/0/8), BTC 37 (37/0/0), ALGO 35 (35/0/0), SOL 32 (29/0/3), NEAR 27 (27/0/0)
+   dex screen: REJECT OHM@ethereum liq $2,962,511 - is_mintable; honeypot_with_same_creator; top-10 holders 99%
+   dex screen: REJECT AI@solana liq $33,901,069 - top-10 holders 100%
+   dex screen: REJECT AERO@base liq $5,685 - liquidity $5,685 < $100,000; 24h volume $29,214 < $100,000
+   dex screen: REJECT SPCX@solana liq $2,935,903,326 - top-10 holders 100%; lp holders unknown
+   dex screen: REJECT SPCX@solana liq $1,247,432,356 - top-10 holders 100%
+   dex screen: UNREACHABLE SPCX@solana liq $452,655,916 - goplus unreachable
+   dex screen: REJECT MSTRC@base liq $74,782 - liquidity $74,782 < $100,000; 24h volume $45,398 < $100,000
+   dex screen: REJECT POIS@solana liq $103,870 - lp holders unknown; rugcheck lp locked 44% < 95%
+   dex screen: REJECT SPCX@solana liq $2,388,118 - freeze authority; mint authority; balance_mutable_authority; transfer hook; top-10 holders 40%
+   dex screen: REJECT DCTY@solana liq $13,947,785 - top-10 holders 100%; lp holders unknown
+   dex screen: REJECT DCTY@solana liq $135,458 - lp holders unknown; rugcheck lp locked 85% < 95%
+   dex screen: REJECT STRK@solana liq $106,364 - mint authority; top-10 holders 66%; lp holders unknown
+   dex screen: REJECT CATE@solana liq $73,764,181 - top-10 holders 100%
+   dex screen: REJECT CATE@solana liq $11,692,649 - holders unknown; lp holders unknown; rugcheck danger: Large Amount of LP Unlocked; rugcheck lp locked 0% < 95%; rugcheck score 62
+   dex screen: UNREACHABLE CATE@solana liq $11,375,957 - goplus unreachable
+   dex screen: UNREACHABLE CATE@solana liq $1,477,160 - goplus unreachable
+   dex scanner: 2,071 pools (solana 1,479 / base 355 / ethereum 237), refresh cycle 87s (hot 83s), 2960 calls (110 feed, 429s 0, failed 0), 85,484 refreshed (14359 no pair), +74 added / -96 dropped (dead 69, stale 27, cap 0), movers 1 + warming 0 -> queued 0, screened 0 (passed 0), bought 0
+[2026-12-06 02:05 UTC] crypto/early_mover equity $0.00 (-100.0%) 0 open  market DOWN
+[2026-12-06 02:05 UTC] crypto/mover     equity $77.02 (-84.6%) 0 open  market DOWN
+[2026-12-06 02:05 UTC] crypto/announce  equity $480.79 (-3.8%) 0 open  market DOWN
+[2026-12-06 02:05 UTC] crypto/chaser    equity $500.00 (+0.0%) 0 open  market DOWN
+[2026-12-06 02:05 UTC] crypto/social_heat equity $285.00 (-43.0%) 2 open  market DOWN
+[2026-12-06 02:05 UTC] crypto/breakout10 equity $385.19 (-23.0%) 0 open  market DOWN
+[2026-12-06 02:05 UTC] crypto/momentum  equity $418.69 (-16.3%) 0 open  market DOWN
+[2026-12-06 02:05 UTC] crypto/breakout  equity $477.30 (-4.5%) 0 open  market DOWN
+[2026-12-06 02:05 UTC] crypto/hold_btc  equity $282.72 (-43.5%) 1 open  market DOWN
+   social heat top: STRK 51 (40/0/11), BTC 37 (37/0/0), SOL 36 (29/0/7), CKB 35 (35/0/0), ALGO 27 (27/0/0)
