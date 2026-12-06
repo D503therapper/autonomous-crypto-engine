@@ -1,0 +1,94 @@
+THE CLOSE: hours between the last price read and the start, finals since 10/1: n 3473, median 0.1, 75th 0.4, 90th 0.7, share inside 2h 100%, share 6h+ 0%
+SANITY: every tracked moneyline row against the no-vig close: 3454 rows, won 1708, the close expected 1711.6, z -0.13
+
+tags logged: 239; with any graded row: 239
+tags with  20+ graded rows and a stated direction:  84 | running the way the study said:  49 (58%) | clearly right (z 1.64+): 7 | clearly wrong: 4 | pooled z in the studies' direction +1.69
+tags with  30+ graded rows and a stated direction:  62 | running the way the study said:  33 (53%) | clearly right (z 1.64+): 4 | clearly wrong: 4 | pooled z in the studies' direction +0.86
+tags with  50+ graded rows and a stated direction:  40 | running the way the study said:  23 (58%) | clearly right (z 1.64+): 2 | clearly wrong: 1 | pooled z in the studies' direction +1.12
+tags with 100+ graded rows and a stated direction:  19 | running the way the study said:  11 (58%) | clearly right (z 1.64+): 0 | clearly wrong: 0 | pooled z in the studies' direction +0.33
+THE SPREAD OF THE z SCORES across the 68 tags with 30+ rows: standard deviation 0.98 (pure noise = 1.00), share beyond +/-1.64: 12% (pure noise = 10%)
+  first logged before 11/15                        20+ rows:  65 tags,  35 the study's way (54%), pooled z +0.62
+  first logged before 11/15                        30+ rows:  48 tags,  23 the study's way (48%), pooled z -0.02
+  first logged 11/15 on (the daily-studies era)    20+ rows:  19 tags,  14 the study's way (74%), pooled z +2.05
+  first logged 11/15 on (the daily-studies era)    30+ rows:  14 tags,  10 the study's way (71%), pooled z +1.50
+  all tags by era: Counter({'before 11/15': 131, '11/15 on': 108})
+  tags by graded rows: Counter({'0-9': 93, '10-29': 78, '100+': 23, '30-49': 23, '50-99': 22})
+
+EVERY TAG WITH 30+ GRADED ROWS (moneyline: won vs what the no-vig close expected; spread: covered vs half) - want: -1 the study said it loses, +1 wins
+want ok?      n  won  expect      z     ROI first      tag
+  +0 -      823  534   536.1  -0.16   -4.2% 2026-10-01 70%+ of tickets
+  +0 -      764  302   303.1  -0.09   +1.6% 2026-10-01 money 10+ over tickets
+  +0 -      441  172   175.2  -0.32   -4.3% 2026-10-01 reverse line move to it
+  -1 NO     380  246   235.7  +1.21   +2.7% 2026-11-17 college hoops side lucky from three, NET +5+ (fade)
+  +1 yes    342  173   171.0  +0.22   -3.4% 2026-11-15 college hoops spread side across a 3P-lucky team / a top scorer out  [spread]
+  -1 yes    312  155   156.0  -0.11   -5.0% 2026-11-16 college hoops spread side out-rebounded by 6+ a game (fade)  [spread]
+  -1 yes    243  126   126.6  -0.08   -5.2% 2026-11-11 small fav, weighed read 2+ under the market (fade) - ncaab
+  -1 NO     237  128   123.6  +0.57   -1.3% 2026-11-04 college hoops small fav away from home, Nov-Dec (fade)
+  -1 yes    163   81    81.5  -0.08   -5.2% 2026-11-02 NBA spread fav 3.5-12.5, games 1-20 (fade)  [spread]
+  +1 yes    156  101    95.1  +0.98   +2.2% 2026-10-01 hockey fav weighed UP
+  -1 yes    149   70    74.5  -0.74  -10.1% 2026-11-18 college hoops spread side losing the turnover matchup by .07+ a possession (fade)  [spread]
+  +1 yes    148   64    56.1  +1.37  +16.8% 2026-11-18 college hoops new-look dog (transfer-heavy), games 6-10
+  -1 NO     146   31    28.0  +0.68  -30.8% 2026-11-02 college hoops road dog, games 1-3 (fade)
+  +0 -      145   81    72.5  +1.41   +6.9% 2026-11-14 college hoops spread side the big-favorite dial alone leans (no studied weight)  [spread]
+  -1 yes    143   68    74.8  -1.15  -12.8% 2026-11-05 college hoops slight fav the efficiency read is 3+ under (fade)
+  -1 NO     136   69    68.0  +0.17   -2.0% 2026-11-13 college hoops road favorite outside its league, Nov-Dec (fade)  [spread]
+  +1 yes    135   69    67.5  +0.26   -3.1% 2026-11-13 college hoops home dog vs a non-league road favorite, Nov-Dec  [spread]
+  +1 yes    132   60    58.2  +0.31   +0.4% 2026-11-05 college hoops short dog the efficiency read is 3+ over
+  +1 yes    123   75    72.9  +0.39   -1.9% 2026-11-09 hoops fav wins inside
+  -1 NO     113   68    65.4  +0.49   -0.4% 2026-10-01 hockey fav weighed DOWN (fade)
+  +1 NO     113   41    43.0  -0.39   -1.4% 2026-10-02 sharp dog: line to it + money over tickets
+  -1 NO     109   58    57.3  +0.14   -3.0% 2026-11-16 college hoops small fav, 42%+ of its shots threes (fade)
+  -1 NO     107   75    73.6  +0.29   -2.2% 2026-10-23 NBA fav vs a team missing a top-2 man (fade)
+  +1 yes     95   58    47.5  +2.15  +17.3% 2026-11-21 college hoops spread side off a non-D1 tune-up vs a team off a D1 game  [spread]
+  -1 NO      87   49    43.5  +1.18   +7.5% 2026-11-14 college hoops spread dog getting 25+ (fade)  [spread]
+  +0 -       84   36    35.0  +0.22   -0.3% 2026-10-01 hockey dog score 0-6
+  -1 yes     83   21    29.5  -2.00  -24.9% 2026-11-18 college hoops dog losing the turnover matchup by .05+ a possession (fade)
+  -1 yes     79   49    52.5  -0.85  -11.1% 2026-10-23 NBA fav missing a top-2 man (fade)
+  -1 yes     79   40    41.1  -0.25   -7.0% 2026-11-14 college hoops small fav, turnover-prone (fade)
+  +1 NO      77   23    26.7  -0.91  -20.5% 2026-10-01 .700 college dog
+  -1 NO      72   27    25.0  +0.49   +0.5% 2026-11-14 football dog, the money left it 2+ since the first fair number (fade)
+  -1 yes     70   30    35.0  -1.20  -17.9% 2026-11-06 college hoops spread side on 4-5 nights rest vs a team on 2 (fade)  [spread]
+  -1 NO      67   24    23.8  +0.06   -4.6% 2026-10-30 NBA / NHL dog, the market faded its last 3 games (fade)
+  -1 yes     67   22    25.6  -0.92  -14.2% 2026-11-03 NHL dog, the money left it 2+ since the open (fade)
+  +1 NO      61   19    22.1  -0.83  -18.4% 2026-11-13 college dog +100..+350 whose coach goes for it on 4th down 2+ a game
+  -1 yes     60   16    20.3  -1.20  -24.0% 2026-10-23 NBA dog, 10/21 dog score -4 or less (fade)
+  +1 NO      58   19    20.3  -0.36   -8.9% 2026-10-17 college dog, engine 10+ over the books
+  -1 yes     57   19    23.3  -1.15  -18.7% 2026-10-19 NHL dog vs a slumping goalie (fade)
+  -1 yes     57   28    30.5  -0.67  -12.4% 2026-11-16 college hoops fav -101..-200 out-rebounded by 6+ a game (fade)
+  -1 yes     55   12    16.9  -1.45  -34.0% 2026-11-14 football dog the re-based check drops (own read over, studies under the price) (fade)
+  -1 yes     54   27    27.0  +0.00   -4.4% 2026-11-10 college football spread side, scoreboard 6+ a game over its yards (fade)  [spread]
+  -1 yes     54   23    27.0  -1.09  -18.8% 2026-11-14 college football team with 7+ losses in November vs a team with 6 or fewer (fade)  [spread]
+  -1 NO      53   27    26.5  +0.14   -2.8% 2026-11-15 college hoops spread side, top scorer missed its last game (fade)  [spread]
+  -1 NO      51   20    18.3  +0.51  +16.9% 2026-11-08 NBA dog, favorite's next game is soft (fade)
+  -1 NO      50   33    26.8  +1.75  +19.0% 2026-10-14 college favorite off a loss (fade)
+  +1 NO      49   18    19.9  -0.55  -14.3% 2026-10-30 NBA home dog, games 6-20
+  +1 yes     47   18    16.0  +0.64   +7.1% 2026-10-28 NBA dog on a 12+ game slate
+  -1 NO      45   29    22.5  +1.94  +22.9% 2026-11-14 college football spread side that won last season's meeting by 17+ (fade)  [spread]
+  +1 NO      45   16    22.5  -1.94  -32.6% 2026-11-14 college football payback side (lost last season's meeting by 17+)  [spread]
+  -1 yes     42   11    14.7  -1.21  -27.8% 2026-10-30 college dog off a win over a winning team (fade)
+  +1 NO      40   26    28.4  -0.87  -15.0% 2026-10-23 NBA fav off a 20+ win
+  -1 yes     40   18    21.1  -0.98  -17.0% 2026-11-02 college hoops small fav away from home, games 1-3 (fade)
+  +0 -       40   12    16.5  -1.47  -28.5% 2026-11-21 NHL dog, the favorite's goalie tonight IS its #1 (the lead's control)
+  -1 NO      39   16    12.9  +1.08  +10.6% 2026-11-09 college hoops road dog, first game back from a neutral site (fade)
+  +1 yes     38   16    15.0  +0.33   +6.3% 2026-11-08 college hoops dog, 1+ good fact and no bad fact
+  +1 yes     35   14    11.0  +1.11  +33.3% 2026-10-02 off a bye
+  +1 yes     35   14    12.5  +0.53  +18.6% 2026-10-03 dog score college 4+
+  +1 yes     34   15    13.9  +0.40   +9.7% 2026-11-19 college hoops dog out-rebounding by 8+ a game
+  -1 yes     34   17    17.0  +0.00   -4.5% 2026-11-23 college hoops host in its first game back from 3+ neutral games (fade)  [spread]
+  -1 NO      33   14    11.8  +0.81  +14.1% 2026-10-28 NBA / NHL dog, lost the 1st quarter / period 3 straight (fade)
+  -1 yes     33    6    10.8  -1.80  -43.3% 2026-11-18 college hoops dog, 2+ bad facts (fade)
+  -1 NO      32   21    20.6  +0.14   +0.6% 2026-11-06 college hoops side the line jumped 8+ to, games 1-6 (fade)
+  +1 yes     32   22    16.6  +1.91  +26.5% 2026-11-12 NHL road favorite -101..-150
+  -1 NO      31   19    16.3  +0.98  +10.2% 2026-10-19 NHL side off an OT loss (fade)
+  -1 NO      31   12    10.8  +0.45   +3.2% 2026-11-03 college dog needing its 6th win (fade)
+  +1 NO      31   11    11.2  -0.09   -2.8% 2026-11-06 college football dog, interception-unlucky (-0.5 a game or worse)
+  -1 NO      30   15    10.0  +1.97  +48.2% 2026-11-04 NBA dog 4+ possessions faster than the favorite (fade)
+  +1 NO      30   11    11.0  -0.00  -10.0% 2026-11-21 college hoops dog off a non-D1 tune-up vs a team off a D1 game (lead)
+
+dated rule switches (*_FROM) in sports.py: 93; in sports_early.py: 13; tag constants in sports_leads.py: 115
+daily study folders: 42 | all study folders: 127
+
+THE BUILT WEIGHTS' OWN JUDGES (a tag that says 'judge' / is named as a built weight's record):
+  n   4  won   2  expect   1.4  z +0.60  ROI  +44.0%  NBA dog on the second night of a back-to-back, the 8 AM price (the -1's judge)
+  n   3  won   0  expect   1.1  z -1.33  ROI -100.0%  NHL dog whose top-3 ice-time skater sat its last game, the 8 AM price (the -1's judge)
+  n   2  won   0  expect   0.7  z -1.07  ROI -100.0%  NBA dog whose top-3 minutes man sat its last game, the 8 AM price (the -1's judge)
