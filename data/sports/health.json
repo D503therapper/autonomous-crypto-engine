@@ -1,31 +1,49 @@
 {
- "at": "2026-12-06T15:23Z",
- "fixes": [],
+ "at": "2026-12-06T16:59Z",
+ "fixes": [
+  "studies overdue (10h) - started sports_studies.yml"
+ ],
  "problems": [
-  "live tennis scores: tennis Falei vs Burel: no points for 1075s",
-  "live tennis points: none of 1 live matches has points + server on the 1-second route"
+  "live tennis scores: tennis Falei vs Burel: no points for 1202s",
+  "live tennis scores: tennis Semenistaja vs Oz: no points for 1202s",
+  "live tennis points: none of 2 live matches has points + server on the 1-second route",
+  "card audit: SHORT CARD - SE Missouri (2026-12-06): a short card: 4 fact lines on a unit play, the floor is 6 - the engine holds no more facts for this side (a new season, a team we don't fully see, or a side with little going for it but the price)",
+  "studies last ran 10h ago - restarted"
  ],
  "ok": [
-  "live watcher fresh (154s)",
+  "live watcher fresh (92s)",
   "every finished pick graded",
   "scores route up (200)",
   "question box answers",
-  "card audit: 1 live cards, 4 lines - nothing false, outdated or senseless",
-  "double check: 0 injury / starter / price claims on 0 live cards - 0 confirmed by a second source, 0 single-sourced, 0 waiting on a game-day word",
-  "card quality: 100/100 on 1 live cards (bad lines the write-up put on them: 0, thin cards: 0, fact lines a card: 0.0, unit cards under the floor: 0)",
+  "double check: 10 injury / starter / price claims on 5 live cards - 4 confirmed by a second source, 4 single-sourced, 2 waiting on a game-day word \u00b7 single: Panthers card (2026-12-06): Blake Cashman out - only ESPN says so; Panthers card (2026-12-06): Isaiah Rodgers out - only ESPN says so; Fairfield card (2026-12-06): J. Brown out - only Covers says so; SE Missouri card (2026-12-06): the price -108 - no second source lists this game \u00b7 waiting: Panthers card (2026-12-06): Monroe Freeling questionable - no game-day word on him yet - the card says game-time, never out; Panthers card (2026-12-06):",
+  "card quality: 100/100 on 6 live cards (bad lines the write-up put on them: 0, thin cards: 0, fact lines a card: 5.5, unit cards under the floor: 1)",
+  "slate check: all 66 of today's games named, priced and looked at",
   "no failed workflows",
   "alerts: engine key works",
   "tennis live prices: 0 live lines, 0 fresh",
   "all 1 backup sources answering",
   "every live bet today saved",
   "every upcoming game has its real teams",
-  "studies ran 8h ago",
-  "simulator ran 7h ago",
-  "engine ran 35 min ago",
+  "simulator ran 9h ago",
+  "engine ran 14 min ago",
   "pacer running",
-  "tennis slate on time"
+  "tennis slate on time",
+  "main board up"
  ],
  "history": [
+  {
+   "at": "2026-12-06T16:59Z",
+   "fixes": [
+    "studies overdue (10h) - started sports_studies.yml"
+   ],
+   "problems": [
+    "live tennis scores: tennis Falei vs Burel: no points for 1202s",
+    "live tennis scores: tennis Semenistaja vs Oz: no points for 1202s",
+    "live tennis points: none of 2 live matches has points + server on the 1-second route",
+    "card audit: SHORT CARD - SE Missouri (2026-12-06): a short card: 4 fact lines on a unit play, the floor is 6 - the engine holds no more facts for this side (a new season, a team we don't fully see, or a side with little going for it but the price)",
+    "studies last ran 10h ago - restarted"
+   ]
+  },
   {
    "at": "2026-12-06T15:23Z",
    "fixes": [],
@@ -509,11 +527,6 @@
   },
   {
    "at": "2026-12-05T04:20Z",
-   "fixes": [],
-   "problems": []
-  },
-  {
-   "at": "2026-12-05T03:33Z",
    "fixes": [],
    "problems": []
   }
