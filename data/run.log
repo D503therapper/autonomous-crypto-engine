@@ -37234,3 +37234,32 @@ DEX: $950.63 (-49.37) · Scammed: 1 (-$25.00)
 [2026-12-06 00:05 UTC] crypto/breakout  equity $477.30 (-4.5%) 0 open  market DOWN
 [2026-12-06 00:05 UTC] crypto/hold_btc  equity $280.54 (-43.9%) 1 open  market DOWN
    social heat top: STRK 52 (40/0/12), ALGO 37 (37/0/0), CKB 32 (32/0/0), BTC 29 (29/0/0), NEAR 24 (24/0/0)
+   dex screen: REJECT JLP@solana liq $398,726 - freeze authority; mint authority; top-10 holders 82%; lp holders unknown
+   dex screen: REJECT XCN@ethereum liq $472,497 - is_mintable; top-10 holders 52%; lp locked 0% < 95%
+   dex screen: REJECT FRXUSD@ethereum liq $1,005,963 - goplus partial data: is_honeypot/cannot_sell_all unknown; goplus partial data: is_mintable/hidden_owner/can_take_back_ownership/owner_change_balance/transfer_pausable/is_blacklisted/selfdestruct unknown; is_proxy; top-10 holders 86%
+   dex screen: PASS SPX@ethereum liq $6,476,086
+   dex screen: REJECT XDP@base liq $617,683 - top-10 holders 94%; lp locked 0% < 95%
+   scanner: STRK: +12.2% in 60 min on 14.2x volume @ 0.064349 spread 0.48%
+   take-off: STRK vetoed by pump guard: blocked 7 more min
+   dex screen: PASS CATE@solana liq $1,140,331
+   dex screen: REJECT JELLYJELLY@solana liq $2,748,809 - top-10 holders 75%
+   dex screen: REJECT WOJAK@ethereum liq $537,784 - honeypot.is: no data
+   dex screen: REJECT B3@base liq $382,178 - goplus partial data: cannot_sell_all unknown; is_mintable; top-10 holders 61%; lp locked 0% < 95%
+   dex screen: PASS CBUCKS@solana liq $197,663
+   dex screen: REJECT SPCXX@solana liq $136,270 - freeze authority; mint authority; balance_mutable_authority; transfer hook; top-10 holders 74%; lp holders unknown
+   social: reddit/CryptoMoonShots HTTP 403  (retry in 240 min)
+   social: reddit/SatoshiStreetBets HTTP 403  (retry in 240 min)
+   social: reddit/CryptoCurrency HTTP 403  (retry in 240 min)
+   social: reddit/memecoins HTTP 403  (retry in 240 min)
+   dex scanner: 2,093 pools (solana 1,493 / base 364 / ethereum 236), refresh cycle 89s (hot 84s), 2951 calls (110 feed, 429s 0, failed 0), 85,222 refreshed (13853 no pair), +62 added / -74 dropped (dead 57, stale 17, cap 0), movers 1 + warming 0 -> queued 0, screened 0 (passed 0), bought 0
+[2026-12-06 01:05 UTC] crypto/early_mover equity $0.00 (-100.0%) 0 open  market DOWN
+   early_mover: STRK vetoed by pump guard: already +84% in 24h
+[2026-12-06 01:05 UTC] crypto/mover     equity $77.02 (-84.6%) 0 open  market DOWN
+[2026-12-06 01:05 UTC] crypto/announce  equity $480.79 (-3.8%) 0 open  market DOWN
+[2026-12-06 01:05 UTC] crypto/chaser    equity $500.00 (+0.0%) 0 open  market DOWN
+[2026-12-06 01:05 UTC] crypto/social_heat equity $283.48 (-43.3%) 2 open  market DOWN
+[2026-12-06 01:05 UTC] crypto/breakout10 equity $385.19 (-23.0%) 0 open  market DOWN
+[2026-12-06 01:05 UTC] crypto/momentum  equity $418.69 (-16.3%) 0 open  market DOWN
+[2026-12-06 01:05 UTC] crypto/breakout  equity $477.30 (-4.5%) 0 open  market DOWN
+[2026-12-06 01:05 UTC] crypto/hold_btc  equity $281.24 (-43.8%) 1 open  market DOWN
+   social heat top: STRK 48 (40/0/8), BTC 37 (37/0/0), ALGO 35 (35/0/0), SOL 32 (29/0/3), NEAR 27 (27/0/0)
