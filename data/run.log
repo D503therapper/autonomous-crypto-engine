@@ -37562,3 +37562,20 @@ DEX: $950.63 (-49.37) · Scammed: 1 (-$25.00)
 [2026-12-06 11:04 UTC] crypto/breakout  equity $477.30 (-4.5%) 0 open  market DOWN
 [2026-12-06 11:04 UTC] crypto/hold_btc  equity $290.75 (-41.8%) 1 open  market DOWN
    social heat top: STRK 40 (40/0/0), BTC 37 (37/0/0), ALGO 35 (35/0/0), HYPE 32 (32/0/0), PENGU 27 (27/0/0)
+   listings: coinbase failed (1x, retry in 30s): TimeoutError: The read operation timed out
+   listings: coinbase failed (1x, retry in 30s): TimeoutError: The read operation timed out
+   dex screen: REJECT ANTS@base liq $2,815,954 - top-10 holders 73%; lp locked 0% < 95%
+   dex screen: REJECT MET@solana liq $73,649,309 - top-10 holders 80%
+   dex screen: REJECT ICNT@base liq $109,339 - is_mintable; hidden_owner; owner_change_balance; top-10 holders 48%; lp locked 0% < 95%
+   dex screen: UNREACHABLE JESUS@ethereum liq $170,540 - goplus partial data: cannot_sell_all unknown; honeypot.is unreachable
+   dex scanner: 2,320 pools (solana 1,583 / base 453 / ethereum 284), refresh cycle 95s (hot 91s), 3018 calls (112 feed, 429s 0, failed 0), 87,179 refreshed (12450 no pair), +75 added / -64 dropped (dead 63, stale 1, cap 0), movers 0 + warming 0 -> queued 0, screened 0 (passed 0), bought 0
+[2026-12-06 12:04 UTC] crypto/early_mover equity $0.00 (-100.0%) 0 open  market DOWN
+[2026-12-06 12:04 UTC] crypto/mover     equity $77.02 (-84.6%) 0 open  market DOWN
+[2026-12-06 12:04 UTC] crypto/announce  equity $480.79 (-3.8%) 0 open  market DOWN
+[2026-12-06 12:04 UTC] crypto/chaser    equity $500.00 (+0.0%) 0 open  market DOWN
+[2026-12-06 12:04 UTC] crypto/social_heat equity $288.84 (-42.2%) 2 open  market DOWN
+[2026-12-06 12:04 UTC] crypto/breakout10 equity $385.19 (-23.0%) 0 open  market DOWN
+[2026-12-06 12:04 UTC] crypto/momentum  equity $418.69 (-16.3%) 0 open  market DOWN
+[2026-12-06 12:04 UTC] crypto/breakout  equity $477.30 (-4.5%) 0 open  market DOWN
+[2026-12-06 12:04 UTC] crypto/hold_btc  equity $290.55 (-41.9%) 1 open  market DOWN
+   social heat top: STRK 40 (40/0/0), BTC 37 (37/0/0), ALGO 35 (35/0/0), PENGU 32 (32/0/0), SOL 32 (27/0/5)
