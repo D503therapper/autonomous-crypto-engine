@@ -1,31 +1,35 @@
 {
- "at": "2026-12-06T03:01Z",
- "fixes": [
-  "live board 6 min stale with games on - sports-live.yml already running"
- ],
+ "at": "2026-12-06T04:34Z",
+ "fixes": [],
  "problems": [],
  "ok": [
+  "live watcher fresh (32s)",
   "every finished pick graded",
   "scores route up (200)",
   "question box answers",
-  "card audit: 2 live cards, 9 lines - nothing false, outdated or senseless",
-  "double check: 1 injury / starter / price claims on 1 live cards - 0 confirmed by a second source, 1 single-sourced, 0 waiting on a game-day word \u00b7 single: Southern Miss card (2026-12-05): the price -103 - not confirmed at the post - posted +16.5 (-103), Action Network's consensus line has +17.5 (-108)",
-  "card quality: 100/100 on 2 live cards (bad lines the write-up put on them: 0, thin cards: 0, fact lines a card: 0.0, unit cards under the floor: 0)",
+  "card audit: 1 live cards, 4 lines - nothing false, outdated or senseless",
+  "double check: 0 injury / starter / price claims on 0 live cards - 0 confirmed by a second source, 0 single-sourced, 0 waiting on a game-day word",
+  "card quality: 100/100 on 1 live cards (bad lines the write-up put on them: 0, thin cards: 0, fact lines a card: 0.0, unit cards under the floor: 0)",
   "slate check: all 149 of today's games named, priced and looked at",
   "no failed workflows",
   "alerts: engine key works",
   "tennis live prices: 0 live lines, 0 fresh",
-  "all 11 backup sources answering",
+  "all 6 backup sources answering",
   "every live bet today saved",
   "every upcoming game has its real teams",
-  "studies ran 3h ago",
-  "simulator ran 3h ago",
-  "engine ran 6 min ago",
+  "studies ran 5h ago",
+  "simulator ran 4h ago",
+  "engine ran 32 min ago",
   "pacer running",
   "tennis slate on time",
   "main board up"
  ],
  "history": [
+  {
+   "at": "2026-12-06T04:34Z",
+   "fixes": [],
+   "problems": []
+  },
   {
    "at": "2026-12-06T03:01Z",
    "fixes": [
@@ -566,11 +570,6 @@
     "live tennis scores: tennis Vogt vs Pigossi: no points for 265s",
     "live tennis points: none of 4 live matches has points + server on the 1-second route"
    ]
-  },
-  {
-   "at": "2026-12-04T15:03Z",
-   "fixes": [],
-   "problems": []
   }
  ]
 }
