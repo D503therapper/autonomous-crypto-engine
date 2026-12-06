@@ -1,9 +1,10 @@
 {
- "at": "2026-12-06T23:21Z",
- "fixes": [],
+ "at": "2026-12-06T23:23Z",
+ "fixes": [
+  "live board 5 min stale with games on - sports-live.yml already running"
+ ],
  "problems": [],
  "ok": [
-  "live watcher fresh (293s)",
   "every finished pick graded",
   "scores route up (200)",
   "question box answers",
@@ -18,13 +19,20 @@
   "every live bet today saved",
   "every upcoming game has its real teams",
   "studies ran 3h ago",
-  "simulator ran 2h ago",
-  "engine ran 63 min ago",
+  "simulator ran 3h ago",
+  "engine ran 1 min ago",
   "pacer running",
   "tennis slate on time",
   "main board up"
  ],
  "history": [
+  {
+   "at": "2026-12-06T23:23Z",
+   "fixes": [
+    "live board 5 min stale with games on - sports-live.yml already running"
+   ],
+   "problems": []
+  },
   {
    "at": "2026-12-06T23:21Z",
    "fixes": [],
@@ -531,11 +539,6 @@
   },
   {
    "at": "2026-12-05T11:14Z",
-   "fixes": [],
-   "problems": []
-  },
-  {
-   "at": "2026-12-05T09:49Z",
    "fixes": [],
    "problems": []
   }
