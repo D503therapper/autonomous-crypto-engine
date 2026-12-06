@@ -1,31 +1,60 @@
 {
- "at": "2026-12-06T15:39Z",
- "bad_cards": 0,
- "by_class": {},
- "cards": 1,
- "double_check": {
-  "cards": 0,
-  "claims": 0,
-  "confirmed": 0,
-  "disagree": [],
-  "single": [],
-  "unconfirmed": [],
-  "waiting": []
+ "at": "2026-12-06T16:03Z",
+ "bad_cards": 1,
+ "by_class": {
+  "short": 1
  },
- "lines": 4,
- "problems": [],
+ "cards": 6,
+ "double_check": {
+  "cards": 5,
+  "claims": 10,
+  "confirmed": 4,
+  "disagree": [],
+  "single": [
+   "Panthers card (2026-12-06): Blake Cashman out - only ESPN says so",
+   "Panthers card (2026-12-06): Isaiah Rodgers out - only ESPN says so",
+   "Fairfield card (2026-12-06): J. Brown out - only Covers says so",
+   "SE Missouri card (2026-12-06): the price -108 - no second source lists this game"
+  ],
+  "unconfirmed": [],
+  "waiting": [
+   "Panthers card (2026-12-06): Rasheed Walker questionable - no game-day word on him yet - the card says game-time, never out",
+   "Panthers card (2026-12-06): Monroe Freeling questionable - no game-day word on him yet - the card says game-time, never out"
+  ]
+ },
+ "lines": 47,
+ "problems": [
+  {
+   "class": "short",
+   "date": "2026-12-06",
+   "kind": "play",
+   "league": "ncaab",
+   "line": "",
+   "team": "SE Missouri",
+   "why": "a short card: 4 fact lines on a unit play, the floor is 6 - the engine holds no more facts for this side (a new season, a team we don't fully see, or a side with little going for it but the price)"
+  }
+ ],
  "quality": {
-  "avg_facts": 0.0,
-  "cards": 1,
-  "cards_that_say_why": 0,
-  "matchup_lines": 0,
+  "avg_facts": 5.5,
+  "cards": 6,
+  "cards_that_say_why": 5,
+  "matchup_lines": 10,
   "no_why": [],
-  "reason_lines": 0,
+  "reason_lines": 10,
   "score": 100,
-  "short": [],
+  "short": [
+   {
+    "date": "2026-12-06",
+    "facts": 4,
+    "floor": 6,
+    "league": "ncaab",
+    "team": "SE Missouri",
+    "why": "the engine holds no more facts for this side (a new season, a team we don't fully see, or a side with little going for it but the price)"
+   }
+  ],
   "shown": {},
   "thin": 0,
-  "under_floor": 0,
+  "under_floor": 1,
   "worst": [],
   "written": {}
  },
