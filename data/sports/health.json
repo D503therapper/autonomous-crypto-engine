@@ -1,9 +1,9 @@
 {
- "at": "2026-12-06T07:34Z",
+ "at": "2026-12-06T07:43Z",
  "fixes": [],
  "problems": [],
  "ok": [
-  "live watcher fresh (146s)",
+  "live watcher fresh (223s)",
   "every finished pick graded",
   "scores route up (200)",
   "question box answers",
@@ -17,14 +17,19 @@
   "all 1 backup sources answering",
   "every live bet today saved",
   "every upcoming game has its real teams",
-  "studies ran 0h ago",
+  "studies ran 1h ago",
   "simulator ran 7h ago",
-  "engine ran 17 min ago",
+  "engine ran 25 min ago",
   "pacer running",
   "tennis slate on time",
   "main board up"
  ],
  "history": [
+  {
+   "at": "2026-12-06T07:43Z",
+   "fixes": [],
+   "problems": []
+  },
   {
    "at": "2026-12-06T07:34Z",
    "fixes": [],
@@ -507,17 +512,6 @@
     "live tennis scores: tennis Kostovic vs Falkowska: no points for 1566s",
     "live tennis points: none of 1 live matches has points + server on the 1-second route",
     "sources down (the backups took over): betrivers:tennis HTTP 410"
-   ]
-  },
-  {
-   "at": "2026-12-04T19:55Z",
-   "fixes": [
-    "simulator overdue (9h) - started sports_sims.yml"
-   ],
-   "problems": [
-    "live tennis scores: tennis Burel vs Kartal: no points for 1247s",
-    "live tennis points: none of 1 live matches has points + server on the 1-second route",
-    "simulator last ran 9h ago - restarted"
    ]
   }
  ]
