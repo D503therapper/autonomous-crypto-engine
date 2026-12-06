@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-06T22:09Z",
+ "updated": "2026-12-06T22:25Z",
  "games": [
   {
    "id": "ncaab:401921881",
@@ -489,8 +489,8 @@
    "away": "Butler",
    "home": "North Carolina",
    "h1": null,
-   "why": "started",
-   "done": false,
+   "why": "final",
+   "done": true,
    "board": null,
    "lean": null
   },
@@ -519,8 +519,8 @@
    "away": "Little Rock",
    "home": "Arkansas St",
    "h1": null,
-   "why": "started",
-   "done": false,
+   "why": "final",
+   "done": true,
    "board": null,
    "lean": null
   },
@@ -763,6 +763,21 @@
    }
   },
   {
+   "id": "nba:401937097",
+   "league": "nba",
+   "emoji": "\ud83c\udfc0",
+   "sport": "NBA",
+   "season": "regular season",
+   "start": "2026-12-06T22:00Z",
+   "away": "Bucks",
+   "home": "Jazz",
+   "h1": null,
+   "why": "started",
+   "done": false,
+   "board": null,
+   "lean": null
+  },
+  {
    "id": "ncaab:401909791",
    "league": "ncaab",
    "emoji": "\ud83c\udfc0",
@@ -793,65 +808,19 @@
    "lean": null
   },
   {
-   "id": "nba:401937098",
-   "league": "nba",
-   "emoji": "\ud83c\udfc0",
-   "h1": {
-    "team": "Magic",
-    "p": 0.482,
-    "tie": 0.037,
-    "name": "1st half"
-   },
-   "sport": "NBA",
+   "id": "nhl:401892872",
+   "league": "nhl",
+   "emoji": "\ud83c\udfd2",
+   "sport": "NHL",
    "season": "regular season",
-   "start": "2026-12-06T23:00Z",
-   "away": "Magic",
-   "home": "Cavaliers",
-   "why": "coin_flip",
+   "start": "2026-12-06T22:00Z",
+   "away": "Predators",
+   "home": "Blues",
+   "h1": null,
+   "why": "started",
+   "done": false,
    "board": null,
-   "lean": {
-    "team": "Magic",
-    "opp": "Cavaliers",
-    "market": "ml",
-    "line": null,
-    "odds": -109,
-    "p": 0.5,
-    "win_p": 0.5,
-    "reasons": [
-     "sharp money moving this way"
-    ]
-   }
-  },
-  {
-   "id": "nba:401937099",
-   "league": "nba",
-   "emoji": "\ud83c\udfc0",
-   "h1": {
-    "team": "Knicks",
-    "p": 0.648,
-    "tie": 0.034,
-    "name": "1st half"
-   },
-   "sport": "NBA",
-   "season": "regular season",
-   "start": "2026-12-06T23:00Z",
-   "away": "Wizards",
-   "home": "Knicks",
-   "why": "coin_flip",
-   "board": null,
-   "lean": {
-    "team": "Knicks",
-    "opp": "Wizards",
-    "market": "spread",
-    "line": -9.5,
-    "odds": -105,
-    "p": 0.5,
-    "win_p": 0.739,
-    "reasons": [
-     "the stronger team",
-     "opponent drama: coach fired"
-    ]
-   }
+   "lean": null
   },
   {
    "id": "nba:401937100",
@@ -1025,12 +994,12 @@
     "team": "Missouri St",
     "opp": "Tulsa",
     "market": "spread",
-    "line": 10.5,
-    "odds": -104,
-    "p": 0.504,
+    "line": 11.5,
+    "odds": -117,
+    "p": 0.505,
     "win_p": 0.145,
     "reasons": [
-     "Tulsa are laying 10.5 on the road outside their league - road favorites in a non-league game covered 45% in Nov-Dec, down 9 seasons of 9"
+     "Tulsa are laying 11.5 on the road outside their league - road favorites in a non-league game covered 45% in Nov-Dec, down 9 seasons of 9"
     ]
    }
   },
@@ -1222,8 +1191,8 @@
    "emoji": "\ud83c\udfd2",
    "h1": {
     "team": "Lightning",
-    "p": 0.392,
-    "tie": 0.298,
+    "p": 0.397,
+    "tie": 0.297,
     "name": "1st period"
    },
    "sport": "NHL",
@@ -1239,8 +1208,8 @@
     "market": "spread",
     "line": 1.5,
     "odds": -192,
-    "p": 0.638,
-    "win_p": 0.422,
+    "p": 0.628,
+    "win_p": 0.411,
     "reasons": [
      "sharp money moving this way"
     ]
