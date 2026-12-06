@@ -1,9 +1,11 @@
 {
- "at": "2026-12-06T13:30Z",
- "fixes": [],
+ "at": "2026-12-06T13:35Z",
+ "fixes": [
+  "live watch 47651455653 froze (5 min) - cancelled",
+  "live board 5 min stale with games on - sports-live.yml already running"
+ ],
  "problems": [],
  "ok": [
-  "live watcher fresh (42s)",
   "every finished pick graded",
   "scores route up (200)",
   "question box answers",
@@ -18,11 +20,19 @@
   "every upcoming game has its real teams",
   "studies ran 6h ago",
   "simulator ran 5h ago",
-  "engine ran 47 min ago",
+  "engine ran 51 min ago",
   "pacer running",
   "tennis slate on time"
  ],
  "history": [
+  {
+   "at": "2026-12-06T13:35Z",
+   "fixes": [
+    "live watch 47651455653 froze (5 min) - cancelled",
+    "live board 5 min stale with games on - sports-live.yml already running"
+   ],
+   "problems": []
+  },
   {
    "at": "2026-12-06T13:30Z",
    "fixes": [],
@@ -489,14 +499,6 @@
   {
    "at": "2026-12-05T01:40Z",
    "fixes": [],
-   "problems": []
-  },
-  {
-   "at": "2026-12-05T00:08Z",
-   "fixes": [
-    "live watch 47446114472 froze (5 min) - cancelled",
-    "live board 5 min stale with games on - sports-live.yml already running"
-   ],
    "problems": []
   }
  ]
