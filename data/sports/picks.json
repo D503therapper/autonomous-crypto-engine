@@ -38544,6 +38544,10 @@
     "g_role_me": null,
     "g_role_opp": null,
     "game_id": "nfl:401873106",
+    "gameday": {
+     "Blake Cashman": "inactive",
+     "Isaiah Rodgers": "inactive"
+    },
     "games_in": null,
     "home": false,
     "hot_key": false,
@@ -38939,6 +38943,7 @@
     ],
     "day_game_me": false,
     "dec": 3.3,
+    "decider": {},
     "def_first": true,
     "dog_bad": [],
     "dog_ctx": {
@@ -38989,6 +38994,10 @@
     "fbs_game": null,
     "fired_on": null,
     "first_timer": false,
+    "flow": {
+     "a": "22,38",
+     "h": "36,31"
+    },
     "form_state": [
      11.0,
      6,
@@ -39094,7 +39103,7 @@
      "J. Brown": "out"
     },
     "rested_vs_b2b": false,
-    "result": null,
+    "result": "lost",
     "resume_dog": false,
     "revenge": false,
     "road_cm": -2.5,
@@ -39106,8 +39115,10 @@
     ],
     "roster_new": 0.306,
     "roster_tin": 0.085,
+    "score": "Fairfield 60 @ Merrimack 67",
     "season_games": null,
     "second_half_road": true,
+    "settled": "2026-12-06T20:07Z",
     "side": "away",
     "sold": [
      "\ud83d\udee1|41,1"
@@ -39166,12 +39177,14 @@
    "two_at": 5
   },
   "p_hit": 0.263,
-  "pnl": 0.0,
+  "pnl": -100.0,
   "posted": "2026-12-06T16:00Z",
   "round": 1,
+  "settled": "2026-12-06T20:07Z",
   "stake": 100.0,
-  "status": "open",
-  "tier": "value"
+  "status": "lost",
+  "tier": "value",
+  "units": 2.0
  },
  {
   "american": -105,
