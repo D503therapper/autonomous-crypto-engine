@@ -1,0 +1,50 @@
+(a) the read's miss - the real margin minus the read's margin, from the named team's side (minus = the read was too high on it)
+   a 40+ non-D1 win behind this team, none behind the other                               all              +0.29 pts (z +2.9) on 13340
+   a 40+ non-D1 win behind this team, none behind the other                               held             +0.37 pts (z +2.8) on 7536
+   a 40+ non-D1 win behind this team, none behind the other                               its games 13+    +0.32 pts (z +2.8) on 9319
+   a 40+ non-D1 win behind this team, none behind the other                               its games 5-12   +0.20 pts (z +1.1) on 4021
+   a 40+ non-D1 win behind this team, none behind the other                               one such win     +0.25 pts (z +2.2) on 9827
+   a 40+ non-D1 win behind this team, none behind the other                               train            +0.18 pts (z +1.3) on 5804
+   a 40+ non-D1 win behind this team, none behind the other                               two or more      +0.39 pts (z +2.1) on 3513
+   a non-D1 game won by under 10 (or lost) behind this team, none behind the other        all              -0.78 pts (z -2.6) on 1360
+   a non-D1 game won by under 10 (or lost) behind this team, none behind the other        held             -0.58 pts (z -1.2) on 607
+   a non-D1 game won by under 10 (or lost) behind this team, none behind the other        train            -0.95 pts (z -2.3) on 753
+   neither team has one                                                                   all              +0.00 pts (z +0.0) on 33788
+    the read against what happened: mean miss in points / log loss
+   a 40+ non-D1 win behind one team only              held   miss 9.024  log loss 0.5333 on 7536
+   a 40+ non-D1 win behind one team only              train  miss 8.635  log loss 0.5250 on 5804
+   every D1 game, both 4+ in                          held   miss 8.939  log loss 0.5436 on 20725
+   every D1 game, both 4+ in                          train  miss 8.809  log loss 0.5431 on 17202
+
+(b) dogs +100..+350 against the no-vig close
+POOL every D1 dog side, both 4+ in                                                     n 17759 won 6176 vs 6304.1 expected (z -2.03) flat   -6.6% | train -6.6%/8031 held -6.6%/9728 | open -8.0%/6531
+      seasons 18:-7/2038 19:-7/2199 20:-2/1602 21:-10/2192 22:-10/2330 23:-7/2359 24:-8/2282 25:-2/2224 26:-7/533
+the ratings back the dog (the read 50%+), a 40+ non-D1 win behind it                   n   433 won  211 vs  191.8 expected (z +1.86) flat   +5.5% | train +2.4%/181 held +7.8%/252 | open +9.4%/95
+      seasons 18:-2/48 19:-7/39 20:-0/26 21:+12/68 22:+7/43 23:+18/60 24:+15/62 25:-1/66 26:-15/21
+      price-matched placebo: 1945 of 2000 random same-price sets did as badly
+any dog with a 40+ non-D1 win behind it, none behind the favorite                      n  2614 won  938 vs  936.2 expected (z +0.08) flat   -5.6% | train -5.6%/1131 held -5.6%/1483 | open -3.4%/982
+      seasons 18:+1/283 19:-7/275 20:-1/185 21:-11/388 22:-16/358 23:+6/372 24:-6/341 25:-3/311 26:-16/101
+      price-matched placebo: 1359 of 2000 random same-price sets did as badly
+any dog facing a team with a 40+ non-D1 win behind it, none behind the dog             n  3018 won 1007 vs 1065.5 expected (z -2.26) flat  -10.1% | train -9.4%/1282 held -10.6%/1736 | open -11.6%/1227
+      seasons 18:-10/305 19:-15/378 20:-5/224 21:-6/375 22:-19/371 23:-12/428 24:-12/400 25:+1/431 26:-14/106
+      price-matched placebo: 130 of 2000 random same-price sets did as badly
+the gap play's shape (the read 50%+ and 15+ over the no-vig)                           n   288 won  129 vs  113.7 expected (z +1.86) flat  +14.1% | train +7.1%/164 held +23.2%/124 | open +2.6%/45
+      seasons 18:-20/37 19:+11/19 20:+12/52 21:+19/56 22:-5/34 23:+28/36 24:+72/13 25:+49/22 26:-0/19
+      price-matched placebo: 1991 of 2000 random same-price sets did as badly
+the gap shape, no 40+ non-D1 win behind the dog                                        n   226 won   98 vs   88.7 expected (z +1.28) flat  +12.2% | train +2.2%/127 held +25.1%/99 | open +10.2%/33
+      seasons 18:-27/28 19:+4/14 20:+6/49 21:+20/36 22:-19/28 23:+36/34 24:+67/9 25:+73/15 26:+7/13
+      price-matched placebo: 1962 of 2000 random same-price sets did as badly
+the gap shape, the gap 15-25                                                           n   234 won   98 vs   95.8 expected (z +0.29) flat   -0.4% | train -0.9%/136 held +0.4%/98 | open -26.2%/32
+      seasons 18:-17/31 19:+10/17 20:+8/46 21:-3/42 22:-17/29 23:-1/29 24:+55/12 25:+25/18 26:-55/10
+      price-matched placebo: 1424 of 2000 random same-price sets did as badly
+the ratings back the dog (the read 50%+), none                                         n   978 won  440 vs  424.6 expected (z +1.00) flat   +1.3% | train -2.4%/492 held +5.0%/486 | open +5.5%/153
+      seasons 18:-10/117 19:-7/121 20:+3/139 21:+3/115 22:-0/143 23:+4/125 24:-5/104 25:+28/73 26:+12/41
+      price-matched placebo: 1916 of 2000 random same-price sets did as badly
+the gap shape, the gap 25+                                                             n    54 won   31 vs   17.9 expected (z +3.84) flat  +76.6% | train +46.2%/28 held +109.4%/26 | open +73.7%/13
+      seasons 18:-39/6 19:+15/2 20:+49/6 21:+86/14 22:+68/5 23:+150/7 24:+270/1 25:+160/4 26:+61/9
+the gap shape, a 40+ non-D1 win behind the dog                                         n    62 won   31 vs   25.0 expected (z +1.56) flat  +20.7% | train +24.0%/37 held +15.9%/25 | open -18.2%/12
+      seasons 18:+1/9 19:+29/5 20:+125/3 21:+18/20 22:+62/6 23:-100/2 24:+82/4 25:-2/7 26:-15/6
+      price-matched placebo: 1898 of 2000 random same-price sets did as badly
+the gap shape, a 40+ non-D1 win behind the dog and none behind the favorite            n    39 won   22 vs   15.2 expected (z +2.23) flat  +36.0% | train +46.5%/21 held +23.8%/18 | open -4.9%/8
+      seasons 18:+52/6 19:-30/3 20:+120/1 21:+58/11 22:+62/6 23:-100/1 24:+145/2 25:-13/3 26:-15/6
+cells: 21

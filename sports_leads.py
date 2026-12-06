@@ -575,6 +575,7 @@ def tags(c, sports):
     t += daily_1203_tags(c, sports)                          # 12/3 daily studies: the college hoops resume dog (the built -1's record) + one NBA lead
     t += daily_1204_tags(c, sports)                          # 12/4 daily studies: the win that didn't cover / the loss that covered (football), the upset victim (the pros) - LEADS
     t += daily_1205_tags(c, sports)                          # 12/5 daily studies: the weak building (the built weights' two records) + the early league game, the short night, AFC-NFC, the game after the best - LEADS
+    t += daily_1206_tags(c, sports)                          # 12/6 daily studies: the side the card's threes edge would sell - two LEADS
     t += daily_1119_tags(c, sports)                          # 11/19 daily studies: the NHL dog off a wire-to-wire win vs
     #                                                          a team that never led, the hoops two-scorer dog (two LEADS)
     return t + sharp
@@ -1213,6 +1214,31 @@ NFL_CROSS_HOME_DOG_TAG = "NFL home dog in a cross-conference game (fade) (lead)"
 NFL_FACED_BEST_DOG_TAG = "NFL dog whose last game was against a top-tenth team (fade) (lead)"   # S7: 37 of 133 against 47.0 (z -1.8),
 #   -29.3% (train -19.2% / held -37.8%; on the road in that game 13 of 64; the first fair number 32 of 103 against 37.5,
 #   college football's 39 of 134 against 46.7). Judge at 30.
+
+
+DAILY_1206_FROM = "2026-12-07"   # 12/6 daily studies (results/studies/daily_1206/ S2; sports_card_sell.threes_edge): logs from the 12/7 games
+NCAAB_THREES_FAV_TAG = "college hoops small fav -150..-101 the card's threes edge would sell (fade)"   # 213 of 463 against 246.3
+#   (z -3.1), -17.3%, train -17.1% / held -17.5%, the open -18.9%, a price-matched set as bad 0 of 2,000 - but ~130 cells
+#   were read that day (counted against all of them it does not clear) and it is the built three-point-luck read's
+#   cousin: a LEAD. Judge at 50 graded: -10% or worse = the five checks for a -1 on the favorite's weighed read;
+#   -2% or better = dropped.
+NCAAB_THREES_SPREAD_TAG = "college hoops spread side the card's threes edge would sell (fade)"   # ATS -9.5% on 3,418
+#   (train -12.0% / held -6.2%; 2025-26 -2.4%). Judge at 100 graded: under 47% covered = the stack play's replay for
+#   a -0.02 in the stack; 51%+ = dropped.
+
+
+def daily_1206_tags(c, sports):
+    """12/6 daily studies: two LEADS off sports.mark_1206's stamp (case_threes) - never read by the board."""
+    try:
+        if sports.pt_day(c) < DAILY_1206_FROM or c.get("league") != "ncaab" or c.get("case_threes") is not True:
+            return []
+        if c.get("market") == "spread":
+            return [NCAAB_THREES_SPREAD_TAG]
+        if c.get("market", "ml") == "ml" and -150 <= (c.get("odds") or 0) <= -101:
+            return [NCAAB_THREES_FAV_TAG]
+        return []
+    except Exception:                                        # noqa: BLE001 - a lead never breaks the board
+        return []
 
 
 def daily_1205_tags(c, sports):

@@ -34504,6 +34504,150 @@ def test_daily_1205_the_short_night_the_cross_conference_home_dog_and_the_game_a
         assert src.count(f'"{k}"') == 1, k
 
 
+def test_daily_1206_board_check_a_suspension_in_the_news_since_the_last_game_holds_the_side_before_the_post():
+    """12/6 board check - Fairfield +230 went up 2u (the biggest play on the board) the morning after "9 ejected, 6
+    suspended as benches clear in wild Manhattan-Fairfield brawl" and "Suspensions added to 5 players involved in
+    Fairfield-Manhattan brawl". Both headlines were in our news file and stamped on the leg (turmoil_news); the
+    college injury feed carries no suspensions and the box scores can't say who sits until the team plays again. From
+    the 12/7 games a college hoops side with a suspension headline about its own team dated on / after the day of its
+    last game is held before the post like a side the injury rules hold (sports.SUSP_HOLD_FROM / susp_fresh /
+    susp_hold); a headline from before a game the team has played since is the box scores' to read - no hold; the
+    other team's suspension never holds OUR side; None = off. A pre-post hold only - no posted pick, read, price or
+    size moves."""
+    import inspect
+    assert sports.SUSP_HOLD_FROM == "2026-12-07"
+    keep_ls = dict(sports.LAST_STARTS)
+    keep = sports.SUSP_HOLD_FROM
+    try:
+        sports.LAST_STARTS.clear()
+        sports.LAST_STARTS[("ncaab", "2217")] = ["2026-11-29T19:00Z", "2026-12-05T19:00Z"]
+        c = {"league": "ncaab", "team_id": "2217", "team": "Fairfield", "start": "2026-12-08T00:00Z", "market": "ml"}
+        ev = [("2026-12-05", "9 ejected, 6 suspended as benches clear in wild Manhattan-Fairfield brawl"),
+              ("2026-12-05", "Suspensions added to 5 players involved in Fairfield-Manhattan brawl")]
+        got = sports.susp_fresh(c, ev, c["start"])
+        assert got and "Fairfield-Manhattan brawl" in got                   # the day of the last game: nobody has seen who sits
+        assert sports.susp_fresh(c, [("2026-12-02", "Fairfield suspends guard for two games")], c["start"]) is None   # played since
+        assert sports.susp_fresh(c, [], c["start"]) is None
+        # a late tip is the US day before in the game file's clock: 12/6 00:30Z is still the night of 12/5
+        sports.LAST_STARTS[("ncaab", "2217")] = ["2026-12-06T00:30Z"]
+        assert sports.susp_fresh(c, [("2026-12-05", "Fairfield suspends two after brawl")], c["start"])
+        # no game on file this season: every headline inside the news window is one the boxes can't have seen
+        sports.LAST_STARTS.clear()
+        assert sports.susp_fresh(c, [("2026-12-01", "Fairfield suspends two")], c["start"])
+        # a game before the rule's day: nothing (the 12/6 Fairfield play itself is untouched)
+        old = dict(c, start="2026-12-06T18:00Z")
+        assert sports.susp_fresh(old, ev, old["start"]) is None
+        sports.SUSP_HOLD_FROM = None
+        assert sports.susp_fresh(c, ev, c["start"]) is None                  # the switch
+        sports.SUSP_HOLD_FROM = keep
+        # the hold: the side is off the board's candidates, the log names the headline, a side already held keeps its men
+        a = dict(c, susp_hold=got, hurt=[])
+        b = {"league": "ncaab", "team_id": "2771", "team": "Merrimack", "hurt": [], "market": "ml"}
+        d = dict(c, susp_hold=got, hurt=["A. Man", "B. Man"])
+        held = sports.susp_hold([a, b, d])
+        assert held == [a] and a["hurt_susp"] is True and "who plays is unknown" in a["hurt"][0] and got in a["hurt"][0]
+        assert b["hurt"] == [] and d["hurt"] == ["A. Man", "B. Man"] and not d.get("hurt_susp")
+    finally:
+        sports.SUSP_HOLD_FROM = keep
+        sports.LAST_STARTS.clear()
+        sports.LAST_STARTS.update(keep_ls)
+    # wired where the board drops held sides, after the injury hold's memory (so the memory never keeps a headline as a man)
+    src = inspect.getsource(sports)
+    i, j, k = src.index("    hold_memory(all_cands, model, now, iso)"), src.index("    susp_hold(all_cands)"), \
+        src.index('    cands = [c for c in all_cands if not c.get("hurt")]')
+    assert i < j < k
+    # the stamp reads OUR team's headlines only (the other side's suspension stays a reason, never a hold)
+    tm = inspect.getsource(sports.mark_ncaab_turmoil)
+    assert 'susp_fresh(c, sus.get(g.get(c.get("side")) or "", []), start)' in tm and 'if e.get("kind") == "suspension"]' in tm
+
+
+def test_daily_1206_the_card_never_sells_our_side_with_hot_or_cold_shooting_from_three():
+    """12/6 daily studies S2 - the card's own matchup edges rebuilt walk-forward and put against the close: as a group
+    they say nothing against the price, and two of them mark the side that FAILS its number - the "threes" edge (we
+    shoot it well from three, they let teams shoot it well: ATS -9.5% on 3,418 in college, both halves; the small
+    favorite 213 of 463 where the close expected 246.3) and the "arc" edge (ATS -8.0% on 3,191). Hot and cold shooting
+    from three comes back - the engine's own three-point-luck read. No card sells our side with either
+    (sports_card_sell.THREES_SELL False): the case builder leaves both out, the pool's own "threes" line is not
+    written, every=True still returns them for the tracker's stamp. Words only - no pick, read, price or size."""
+    import inspect
+    import sports_card_sell as cs
+    assert cs.THREES_SELL is False
+
+    def prof(tp=(60, 180), otp=(60, 180), n=8):
+        return {"n": n, "pf": 70 * n, "pa": 70 * n, "fgm": 25 * n, "fga": 57 * n, "o_fgm": 25 * n, "o_fga": 57 * n,
+                "tpm": tp[0], "tpa": tp[1], "o_tpm": otp[0], "o_tpa": otp[1], "to": 12.5 * n, "o_to": 12.5 * n,
+                "reb": 35 * n, "o_reb": 35 * n, "fta": 20 * n, "o_fta": 20 * n}
+    hot, leaky = prof(tp=(80, 200)), prof(otp=(80, 200))             # we hit 40% from three, they allow 40%
+    assert not any(k in ("threes", "arc") for k, *_ in cs.case_edges("ncaab", "Us", "Them", hot, leaky, "d1"))
+    assert [k for k, *_ in cs.case_edges("ncaab", "Us", "Them", hot, leaky, "d1", every=True)] == ["threes"]
+    cold, tight = prof(tp=(50, 200)), prof(otp=(50, 200))             # they hit 25%, teams hit 25% against us
+    assert not cs.case_edges("ncaab", "Us", "Them", tight, cold, "d1")
+    assert [k for k, *_ in cs.case_edges("ncaab", "Us", "Them", tight, cold, "d1", every=True)] == ["arc"]
+    keep = cs.THREES_SELL
+    try:
+        cs.THREES_SELL = True                                        # the switch: as written 11/24
+        assert [k for k, *_ in cs.case_edges("ncaab", "Us", "Them", hot, leaky, "d1")] == ["threes"]
+    finally:
+        cs.THREES_SELL = keep
+    # every other edge still makes the case (the line, here)
+    line = [k for k, *_ in cs.case_edges("ncaab", "Us", "Them", dict(hot, fta=28 * 8), dict(leaky, o_fta=26 * 8), "d1")]
+    assert line == ["line"]
+    src = inspect.getsource(cs.hoops_lines)
+    assert "if THREES_SELL and u3 is not None and o3_t is not None" in src          # the pool's own threes line is off too
+    assert '"three_luck"' in src                                                   # "their threes come back down" stays
+
+
+def test_daily_1206_the_side_the_threes_edge_would_sell_is_a_tracker_lead_and_moves_nothing():
+    """12/6 daily studies S2: the college hoops side the card's "threes" edge would sell is two tracker LEADS (the small
+    favorite -150..-101, the spread side) from the 12/7 games - sports.mark_1206 stamps case_threes off
+    sports_card_sell.threes_edge (both teams' D1 boxes before the game; unread = no stamp), sports_leads.daily_1206_tags
+    logs it. About 130 cells were read that day and counted against all of them it does not clear, so it is never a
+    weight: nothing on the board reads the stamp."""
+    import inspect
+    import sports_card_sell as cs
+    import sports_leads as sl
+    assert sports.DAILY_1206_LEADS_FROM == "2026-12-07" and sl.DAILY_1206_FROM == "2026-12-07"
+    games = {"ncaab:1": {"id": "ncaab:1", "league": "ncaab", "home": "1", "away": "2", "start": "2026-12-08T00:00Z",
+                         "stype": "2", "status": "pre"}}
+
+    def mk(**kw):
+        return dict({"league": "ncaab", "market": "ml", "side": "home", "game_id": "ncaab:1", "odds": -130,
+                     "start": "2026-12-08T00:00Z", "team": "Us"}, **kw)
+    cands = [mk(), mk(side="away", odds=110), mk(market="spread", line=-2.5), mk(start="2026-12-06T20:00Z"),
+             mk(league="nba")]
+    keep = cs.threes_edge
+    try:
+        cs.threes_edge = lambda games_, g, side, data=None: {"home": True, "away": None}[side]
+        sports.mark_1206(games, cands)
+    finally:
+        cs.threes_edge = keep
+    assert cands[0]["case_threes"] is True and cands[2]["case_threes"] is True
+    assert "case_threes" not in cands[1]                              # unread = no stamp
+    assert "case_threes" not in cands[3] and "case_threes" not in cands[4]   # before the day / another league
+    assert sl.daily_1206_tags(cands[0], sports) == [sl.NCAAB_THREES_FAV_TAG]
+    assert sl.daily_1206_tags(cands[2], sports) == [sl.NCAAB_THREES_SPREAD_TAG]
+    assert sl.daily_1206_tags(mk(case_threes=True, odds=120), sports) == []          # a dog: no tag
+    assert sl.daily_1206_tags(mk(case_threes=True, odds=-200), sports) == []
+    assert sl.daily_1206_tags(mk(case_threes=False), sports) == []
+    assert sl.daily_1206_tags(mk(case_threes=True, start="2026-12-06T20:00Z"), sports) == []
+    assert sl.NCAAB_THREES_FAV_TAG in sl.tags(cands[0], sports)
+    # a read off an empty file is unread, never an error
+    assert cs.threes_edge({}, {"start": "2026-12-08T00:00Z", "home": "1", "away": "2"}, "home") is None
+    keep_from = sports.DAILY_1206_LEADS_FROM
+    try:
+        sports.DAILY_1206_LEADS_FROM = None                           # the switch
+        c = mk()
+        sports.mark_1206(games, [c])
+        assert "case_threes" not in c
+    finally:
+        sports.DAILY_1206_LEADS_FROM = keep_from
+    # never read by the board: the stamp lives in mark_1206 and the tracker only
+    src = inspect.getsource(sports)
+    assert src.count('"case_threes"') == 1 and 'c["case_threes"] = bool(seen[key])' in inspect.getsource(sports.mark_1206)
+    for fn in (sports.dog_spots, sports.rank_p, sports.ncaab_spread_stack):
+        assert "case_threes" not in inspect.getsource(fn)
+
+
 if __name__ == "__main__":
     os.environ.pop("ODDS_API_KEY", None)                 # (11/2: tests never spend the owner's Odds API credits)
     import sports_http as _sh
