@@ -1,11 +1,12 @@
 {
- "at": "2026-12-06T13:35Z",
- "fixes": [
-  "live watch 47651455653 froze (5 min) - cancelled",
-  "live board 5 min stale with games on - sports-live.yml already running"
+ "at": "2026-12-06T15:07Z",
+ "fixes": [],
+ "problems": [
+  "live tennis scores: tennis Falei vs Burel: no points for 138s",
+  "live tennis points: none of 1 live matches has points + server on the 1-second route"
  ],
- "problems": [],
  "ok": [
+  "live watcher fresh (110s)",
   "every finished pick graded",
   "scores route up (200)",
   "question box answers",
@@ -18,13 +19,21 @@
   "all 1 backup sources answering",
   "every live bet today saved",
   "every upcoming game has its real teams",
-  "studies ran 6h ago",
-  "simulator ran 5h ago",
-  "engine ran 51 min ago",
+  "studies ran 8h ago",
+  "simulator ran 7h ago",
+  "engine ran 18 min ago",
   "pacer running",
   "tennis slate on time"
  ],
  "history": [
+  {
+   "at": "2026-12-06T15:07Z",
+   "fixes": [],
+   "problems": [
+    "live tennis scores: tennis Falei vs Burel: no points for 138s",
+    "live tennis points: none of 1 live matches has points + server on the 1-second route"
+   ]
+  },
   {
    "at": "2026-12-06T13:35Z",
    "fixes": [
@@ -493,11 +502,6 @@
   },
   {
    "at": "2026-12-05T01:44Z",
-   "fixes": [],
-   "problems": []
-  },
-  {
-   "at": "2026-12-05T01:40Z",
    "fixes": [],
    "problems": []
   }
