@@ -79,7 +79,11 @@ def key_players(games, league, team, before):
         return {}
     top = lambda k, m: [p for p, v in sorted(tot.items(), key=lambda x: -x[1].get(k, 0)) if v.get(k, 0) > 0][:m]   # noqa: E731
     if league in ("nfl", "ncaaf"):
-        return {"qb": (top("pass", 1) or [None])[0], "rb": (top("rush", 1) or [None])[0], "wr": top("rec", 2)}
+        qb = (top("pass", 1) or [None])[0]
+        conf = chart_qb(league, team, before)        # 🏈 12/7: the chart-confirmed starter, never the fill-in with the
+        if conf and qb and not match(qb, {_nm(conf)}):   # most passes (QB_CHART_REG_FROM)
+            qb = conf
+        return {"qb": qb, "rb": (top("rush", 1) or [None])[0], "wr": top("rec", 2)}
     return {"top": top("pts", 3)}
 
 
@@ -218,7 +222,11 @@ def regulars(games, league, team, before):
     if not tot:
         return None
     out = set()
-    for k, n in REGULARS.items():
+    conf = chart_qb(league, team, before)            # 🏈 12/7 (QB_CHART_REG_FROM): the chart-confirmed starter is the
+    for k, n in REGULARS.items():                    # regular at quarterback - the fill-in with the most passes is not
+        if k == "pass" and conf:
+            out.add(_nm(conf))
+            continue
         out |= {_nm(p) for p, v in sorted(tot.items(), key=lambda x: -x[1].get(k, 0))[:n] if v.get(k, 0) > 0}
     return out
 
@@ -428,6 +436,50 @@ def called_qb(g, side):
     if c.get("called") and str(c.get("how") or "").startswith("chart"):
         return c["called"]
     return None
+
+
+QB_CHART_REG_FROM = "2026-12-08"   # 🏈 12/7 daily board check - THE REST OF THE FILL-IN CLASS. The morning's two fixes
+#   (sports_players.CHART_OVER_REG_FROM, QB_CALL_KEY_FROM above) took the fill-in out of "the starting QB is out" and out
+#   of the absence weight. Two more readers still took "the man with the most passes in the last 3 box scores" for the
+#   quarterback: key_players itself (the card check's man_weight - an out Drew Lock weighed 4, "the quarterback", and an
+#   out Sam Darnold 0) and regulars (who counts in the banged-up count / who matters on a card: Lock was a "regular",
+#   Darnold - the chart's starter, who started the last game - was not). For a game starting on / after this date both
+#   read the engine's own chart-confirmed call for that game (qb_calls.json, how 'chart ...') when there is one; no
+#   confirmed call = the box scores as before. None = off.
+_CHART_QB = {}
+
+
+def chart_qb(league, team, before):
+    """The chart-confirmed QB the engine called for `team`'s game starting `before` (qb_calls.json, how 'chart ...'),
+    or None. The file is keyed by game and side and carries no team id, so the side is the one whose called man is in
+    THIS team's own box scores (a confirmed call always started the team's last game)."""
+    before = str(before or "")
+    if QB_CHART_REG_FROM is None or league not in ("nfl", "ncaaf") or before[:10] < QB_CHART_REG_FROM:
+        return None
+    k = (league, str(team), before[:16])
+    if k in _CHART_QB:
+        return _CHART_QB[k]
+    if "log" not in _CALLS:
+        try:
+            import sports_qb
+            with open(sports_qb.CALLS) as f:
+                _CALLS["log"] = json.load(f)
+        except Exception:                            # noqa: BLE001 - no file = no call
+            _CALLS["log"] = {}
+    mine = {_nm(r["player"]) for _, _, rs in _games(league).get(str(team), [])[-WINDOW[league]:] for r in rs
+            if r.get("group") == "passing"}
+    got = None
+    for gid, sides in _CALLS["log"].items():
+        if not str(gid).startswith(league + ":") or not isinstance(sides, dict):
+            continue
+        for c in sides.values():
+            if (str(c.get("start") or "")[:16] == before[:16] and c.get("called")
+                    and str(c.get("how") or "").startswith("chart") and match(c["called"], mine)):
+                got = c["called"]
+    if len(_CHART_QB) > 4000:
+        _CHART_QB.clear()
+    _CHART_QB[k] = got
+    return got
 
 
 def penalty(games, g, side, injuries, skip_qb=False):

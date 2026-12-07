@@ -34713,6 +34713,94 @@ def test_board_1207_the_absence_weight_reads_the_chart_confirmed_qb_not_the_fill
         sa_.key_players, sa_.QB_CALL_KEY_FROM = keep[0], keep[2]
         sa_._CALLS.clear(); sa_._CALLS.update(keep[1])
 
+
+def test_daily_1207_board_check_the_chart_confirmed_qb_is_the_quarterback_for_every_reader_of_the_box_scores():
+    """12/7 daily board check - the rest of the fill-in class. The morning's two fixes took the Seahawks' fill-in (Drew
+    Lock) out of "the starting QB is out" and out of the absence weight. key_players and regulars still read "the man
+    with the most passes in the last 3 box scores" as the quarterback: Lock 45 passes to Sam Darnold's 27, so the card
+    check's man_weight had an out Lock as "the quarterback" (4) and an out Darnold as nobody, and the regulars - who
+    counts in the banged-up count, who matters on a card - held Lock and not Darnold. For a game from 12/8 both read
+    the engine's own chart-confirmed call for that game (qb_calls.json, how 'chart ...'); no confirmed call, a call
+    for another team, an earlier game or the switch off = the box scores as before. No pick, price or size moves."""
+    import json as _json
+    import sports_absences as sa_
+
+    def box(player, att, **more):
+        return {"player": player, "group": "passing" if att else "rushing",
+                "stats": _json.dumps({"completions/passingAttempts": f"10/{att}", **more})}
+    team = [("2026-11-08T21:00Z", "nfl:a", [box("Drew Lock", 28), box("Zach Charbonnet", 0, rushingYards=80, rushingAttempts=18)]),
+            ("2026-11-15T21:00Z", "nfl:b", [box("Drew Lock", 17), box("Zach Charbonnet", 0, rushingYards=70, rushingAttempts=15)]),
+            ("2026-11-29T21:00Z", "nfl:c", [box("Sam Darnold", 27), box("Zach Charbonnet", 0, rushingYards=60, rushingAttempts=14)])]
+    start = "2026-12-08T01:15Z"
+    keep = (dict(sa_._TEAM), dict(sa_._CALLS), dict(sa_._CHART_QB), sa_.QB_CHART_REG_FROM)
+    try:
+        sa_._TEAM.clear()
+        sa_._TEAM["nfl"] = {"26": team}
+
+        def read(log):
+            sa_._CALLS.clear()
+            sa_._CALLS["log"] = log
+            sa_._CHART_QB.clear()
+            return sa_.key_players({}, "nfl", "26", start).get("qb"), sa_.regulars({}, "nfl", "26", start)
+        call = {"start": start, "called": "Sam Darnold", "how": "chart + last start"}
+        qb, reg = read({"nfl:t": {"home": call, "away": {"start": start, "called": "Dak Prescott", "how": "chart + box"}}})
+        assert qb == "Sam Darnold" and "sam darnold" in reg and "drew lock" not in reg     # the chart's man, not the fill-in
+        assert "zach charbonnet" in reg                                                   # the other regulars as before
+        assert sa_.chart_qb("nfl", "26", start) == "Sam Darnold"
+        qb, reg = read({})                                                                # no call on file: the box scores
+        assert qb == "Drew Lock" and "drew lock" in reg and "sam darnold" not in reg
+        qb, reg = read({"nfl:t": {"home": {**call, "how": "box"}}})                       # not a chart-confirmed call
+        assert qb == "Drew Lock"
+        qb, reg = read({"nfl:t": {"home": {**call, "called": None, "how": "chart disagrees"}}})
+        assert qb == "Drew Lock"
+        qb, reg = read({"nfl:t": {"away": {"start": start, "called": "Dak Prescott", "how": "chart + box"}}})
+        assert qb == "Drew Lock"                                                          # another team's man: never ours
+        qb, reg = read({"nfl:t": {"home": {**call, "start": "2026-12-14T18:00Z"}}})      # a call for another game
+        assert qb == "Drew Lock"
+        qb, reg = read({"ncaaf:t": {"home": call}})                                       # another league's file row
+        assert qb == "Drew Lock"
+        sa_._CALLS.clear(); sa_._CALLS["log"] = {"nfl:t": {"home": {**call, "start": "2026-12-06T18:00Z"}}}
+        sa_._CHART_QB.clear()
+        assert sa_.key_players({}, "nfl", "26", "2026-12-06T18:00Z").get("qb") == "Drew Lock"   # before the date
+        sa_.QB_CHART_REG_FROM = None
+        qb, reg = read({"nfl:t": {"home": call}})
+        assert qb == "Drew Lock" and "drew lock" in reg                                   # off = the old reading
+    finally:
+        sa_._TEAM.clear(); sa_._TEAM.update(keep[0])
+        sa_._CALLS.clear(); sa_._CALLS.update(keep[1])
+        sa_._CHART_QB.clear(); sa_._CHART_QB.update(keep[2])
+        sa_.QB_CHART_REG_FROM = keep[3]
+    assert sa_.QB_CHART_REG_FROM == "2026-12-08"
+
+
+def test_daily_1207_board_check_a_losing_record_never_rides_on_the_heater_line():
+    """12/7 daily board check, the Blue Jackets +124 card: "🔥 Blue Jackets (12-15) won 3 in a row and they ain't done."
+    against a 17-11 Lightning team. The 11/18 rule - our losing record is no body line - never reached the heater
+    line, which carried our record whatever it was. The streak is the fact; from here the 🔥 line says the record only
+    when it is a winning one. Words only - no pick, price or size."""
+    import sports_breakdown as sb
+    import sports_breakdown_v24 as bd
+    assert bd.HOT_REC_WIN is True and sb.VERSION >= 93
+    assert bd.hot_rec("12-15") is None and bd.hot_rec("14-14") is None and bd.hot_rec("19-10") == "19-10"
+    assert bd.hot_rec("") in (None, "") and bd.hot_rec("7-2-1") == "7-2-1"
+    losing = bd.hot_lines("Blue Jackets", "Lightning", 3, "12-15")
+    assert losing and all("12-15" not in x and "3" in x and "Blue Jackets" in x and x.startswith("🔥") for x in losing)
+    assert not any(w in " ".join(losing).lower() for w in ("on the year", "overall", "("))
+    winning = bd.hot_lines("Avalanche", "Islanders", 7, "19-10")
+    assert winning and all("19-10" in x and "7" in x for x in winning)
+    keep = bd.HOT_REC_WIN
+    try:
+        bd.HOT_REC_WIN = False                                                    # off = the old words
+        assert all("12-15" in x for x in bd.hot_lines("Blue Jackets", "Lightning", 3, "12-15"))
+    finally:
+        bd.HOT_REC_WIN = keep
+    import inspect
+    src = inspect.getsource(bd)
+    assert src.count("hot_lines(us, them, n_hot, rec_u)") == 1
+    for ln in src.split("\n"):                                                    # every 🔥 heater wording asks hot_rec
+        if "🔥" in ln and "rec_u" in ln:
+            assert "hot_rec(rec_u)" in ln or "hot_lines(" in ln, ln
+
 if __name__ == "__main__":
     os.environ.pop("ODDS_API_KEY", None)                 # (11/2: tests never spend the owner's Odds API credits)
     import sports_http as _sh

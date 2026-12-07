@@ -220,6 +220,46 @@ def unfair_losses(games_, tid, our_id, e, lg):
     return [x for x in games_ or [] if _line(x, tid).startswith("L") and _tougher(x, tid, our_id, e)]
 
 
+HOT_REC_WIN = True     # 🔥 12/7 board check (the Blue Jackets +124 card: "🔥 Blue Jackets (12-15) won 3 in a row and they ain't
+#   done." - against a 17-11 Lightning team): the 11/18 rule - "our losing record is no body line" - never reached the
+#   heater line, which carried our record whatever it was. The streak is the fact; a record under .500 rides along only
+#   to knock our own side. From here the heater line says the record only when it is a WINNING one. False = the old words.
+
+
+def hot_rec(rec):
+    """Our record as the heater line may say it: the record when it is a winning one, else None (HOT_REC_WIN)."""
+    if not rec or not HOT_REC_WIN:
+        return rec
+    try:
+        w, l = [int(x) for x in str(rec).split("-")[:2]]
+    except ValueError:
+        return None
+    return rec if w > l else None
+
+
+def hot_lines(us, them, n_hot, rec):
+    """The 🔥 heater line's wordings: with our record when it is a winning one, the streak alone when it isn't."""
+    rec = hot_rec(rec)
+    if not rec:
+        return [f"🔥 {us} have won {n_hot} straight and they're rolling.",
+                f"🔥 {us} are rolling — {n_hot} wins in a row.",
+                f"🔥 {us} can't stop winning: {n_hot} straight.",
+                f"🔥 {us} are cooking — {n_hot} straight W's.",
+                f"🔥 Heat check: {us} have won {n_hot} in a row.",
+                f"🔥 {n_hot} straight for {us}. {them} fin to catch that heat.",
+                f"🔥 {us} won {n_hot} in a row and they ain't done. Say less.",
+                f"🔥 {us} are on a heater - {n_hot} straight."]
+    return [f"🔥 {us} are {rec} and on {_an(n_hot)} {n_hot}-game heater.",
+            f"🔥 {us} ({rec}) have won {n_hot} straight and they're rolling.",
+            f"🔥 {us} are rolling — {n_hot} wins in a row, {rec} on the year.",
+            f"🔥 {us} can't stop winning: {n_hot} straight, {rec} overall.",
+            f"🔥 {us} are cooking — {n_hot} straight W's, {rec} overall.",
+            f"🔥 Heat check: {us} have won {n_hot} in a row ({rec}).",
+            f"🔥 {n_hot} straight for {us} ({rec}). {them} fin to catch that heat.",
+            f"🔥 {us} ({rec}) won {n_hot} in a row and they ain't done. Say less.",
+            f"🔥 {us} are on a heater - {n_hot} straight, {rec} on the year."]
+
+
 SITE_FAIR = True       # 🧳 12/4 board check - THE OAKLAND CLASS, THE HOME / ROAD RECORD (the FDU +100 card: "🧳 0-4 on the
 #   road for Lafayette." - the four were at Butler, Saint Joseph's, St Bonaventure and Syracuse, every one rated above
 #   FDU): the 11/16 rule ("a record with a loss to a team rated above us in it is never held against that team") covered
@@ -987,22 +1027,15 @@ def breakdown(leg, games, elo, injuries, used=None):
         #   (11/18, cards_1118: "Both teams are rolling: Ducks have won 5 straight, Predators 5" argued their side in our
         #    body - our streak is the body line, THEIR heater is a knock for the one ⚠️ line; the one-liner still never
         #    sells "the heater's ours")
-        out.append(v.say("bothhot", [f"🔥 {us} have won {n_hot} straight" + (f" ({rec_u})." if rec_u else "."),
-                                      f"🔥 {n_hot} straight W's for {us}" + (f", {rec_u} on the year." if rec_u else "."),
-                                      f"🔥 {us} haven't lost in {n_hot}" + (f" - {rec_u} overall." if rec_u else ".")]))
+        _rec_h = hot_rec(rec_u)
+        out.append(v.say("bothhot", [f"🔥 {us} have won {n_hot} straight" + (f" ({_rec_h})." if _rec_h else "."),
+                                      f"🔥 {n_hot} straight W's for {us}" + (f", {_rec_h} on the year." if _rec_h else "."),
+                                      f"🔥 {us} haven't lost in {n_hot}" + (f" - {_rec_h} overall." if _rec_h else ".")]))
         v.knock(5, f"{them} come in on {_an(their_hot)} {their_hot}-game heater")
         n_hot = 0                                                             # (no 'hot hand' line in the why either)
     elif rec_u and n_hot >= HOT_MIN:                                          # (10/29: a "heater" is 3+ straight, never 2)
         said.add("hotter recent form")
-        out.append(v.say("hot", [f"🔥 {us} are {rec_u} and on {_an(n_hot)} {n_hot}-game heater.",
-                                  f"🔥 {us} ({rec_u}) have won {n_hot} straight and they're rolling.",
-                                  f"🔥 {us} are rolling — {n_hot} wins in a row, {rec_u} on the year.",
-                                  f"🔥 {us} can't stop winning: {n_hot} straight, {rec_u} overall.",
-            f"🔥 {us} are cooking — {n_hot} straight W's, {rec_u} overall.",
-            f"🔥 Heat check: {us} have won {n_hot} in a row ({rec_u}).",
-            f"🔥 {n_hot} straight for {us} ({rec_u}). {them} fin to catch that heat.",
-            f"🔥 {us} ({rec_u}) won {n_hot} in a row and they ain't done. Say less.",
-            f"🔥 {us} are on a heater - {n_hot} straight, {rec_u} on the year."]))
+        out.append(v.say("hot", hot_lines(us, them, n_hot, rec_u)))
     rec_line = bool(rec_u) and n_hot < HOT_MIN and len(r_ours) >= MIN_REC_GAMES   # (10/21, the owner: a record with a tag-line
     #                                                  after it says nothing - the record line waits to see if the
     #                                                  records get compared below; if not, it says the record WITH
@@ -4298,12 +4331,12 @@ def why_line(leg, v, g, us, them, the_us, the_them, rec_u=None, n_hot=0, rec_t=N
                     f"💪 {us} won {ru.split('-')[0]} games last year to {_pos(them)} {rt.split('-')[0]}. " + (f"Lean {us}." if lean else f"Tap in.")])))
         elif r == "hotter recent form" and n_hot >= 2 and "hotter recent form" in whyf:
             pools.append(("w_hot", _ok([
-                f"🔥 {us} are rolling — {n_hot} straight W's{f', {rec_u} on the year' if rec_u else ''}. Ride the heater." if n_hot >= HOT_MIN else   # (11/11: a heater is 3+)
-                f"🔥 {n_hot} straight W's for {us}{f', {rec_u} on the year' if rec_u else ''}. " + (f"Lean {us}." if lean else f"Give me {us}."),
+                f"🔥 {us} are rolling — {n_hot} straight W's{f', {hot_rec(rec_u)} on the year' if hot_rec(rec_u) else ''}. Ride the heater." if n_hot >= HOT_MIN else   # (11/11: a heater is 3+)
+                f"🔥 {n_hot} straight W's for {us}{f', {hot_rec(rec_u)} on the year' if hot_rec(rec_u) else ''}. " + (f"Lean {us}." if lean else f"Give me {us}."),
                 f"🔥 {us} are cooking right now ({n_hot} straight) and {them} ain't matching that energy.",
                 f"🔥 Hot hand goes to {us} — {n_hot} straight. " + ("We don't bet against a heater." if n_hot >= HOT_MIN else f"{us} been winning."),
                 f"🔥 {n_hot} straight for {us}. " + (f"We lean {us}." if lean else f"{them} fin to get spanked."),
-                f"🔥 {us} haven't lost in {n_hot}{f' — {_an(n_hot)} {n_hot}-game heater' if n_hot >= HOT_MIN else ''}{f' ({rec_u})' if rec_u else ''}. " + (f"{us} the side here." if lean else f"Ride {us}."),
+                f"🔥 {us} haven't lost in {n_hot}{f' — {_an(n_hot)} {n_hot}-game heater' if n_hot >= HOT_MIN else ''}{f' ({hot_rec(rec_u)})' if hot_rec(rec_u) else ''}. " + (f"{us} the side here." if lean else f"Ride {us}."),
                 f"🔥 Nobody's beaten {us} in {n_hot} games, {n_hot} straight W's. " + (f"We tilt {us}." if lean else f"{them} ain't ready for this shit.")])))
         elif r == "better starting pitcher" and sp_us and "better starting pitcher" in whyf:
             pools.append(S("w_arm", whyf["better starting pitcher"], "⚾"))
