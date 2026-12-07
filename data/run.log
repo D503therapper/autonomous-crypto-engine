@@ -38561,3 +38561,37 @@ $BITF: possibly delisted; no price data found  (period=407d)
 [2026-12-07 20:05 UTC] stocks/trend     equity $413.60 (-17.3%) 4 open  market DOWN
 [2026-12-07 20:05 UTC] stocks/hold_spy  equity $471.09 (-5.8%) 1 open  market DOWN
    social heat top: BTC 45 (40/0/5), STRK 35 (35/0/0), TRUMP 32 (32/0/0), PENGU 29 (29/0/0), ZETA 27 (27/0/0)
+   footprint: CRO: footprint 3/4 (drift+hikes+rising_lows) 48h +10.4%, 6 volume hikes, 21% quiet hours @ 0.03489
+   footprint: LTC: footprint 3/4 (drift+hikes+rising_lows) 48h +7.4%, 5 volume hikes, 10% quiet hours @ 34.799
+   footprint: SUI: footprint 3/4 (drift+quiet+hikes) 48h +6.4%, 3 volume hikes, 77% quiet hours @ 0.59147
+   scanner: 961 tickers, sample: {'i': 'BTC_USD', 'h': '48753.50', 'l': '45500.00', 'a': '47677.12', 'v': '6659.5691', 'vv': '313391220.86', 'c': '0.0209', 'b': '47677.59', 'k': '47677.60', 'oi': '0', 't': 1796673934253}
+   dex scanner: 2,021 pools (solana 1,323 / base 389 / ethereum 309), refresh cycle n/a (hot n/a), 0 calls (0 feed, 429s 0, failed 0), 0 refreshed (0 no pair), +0 added / -0 dropped (dead 0, stale 0, cap 0), movers 0 + warming 0 -> queued 0, screened 0 (passed 0), bought 0
+   dex screen: REJECT BOME@solana liq $8,310,444 - top-10 holders 70%
+   listings: coinbase failed (1x, retry in 30s): TimeoutError: The read operation timed out
+   dex screen: REJECT SIMD@ethereum liq $171,845 - goplus partial data: cannot_sell_all unknown; sell tax unknown; top-10 holders 85%; lp locked 0% < 95%
+   dex screen: REJECT SPCXON@ethereum liq $1,082,748 - goplus partial data: is_honeypot unknown; goplus partial data: is_mintable/hidden_owner/can_take_back_ownership/owner_change_balance/transfer_pausable/is_blacklisted/selfdestruct unknown; is_proxy; top-10 holders 68%
+   dex screen: REJECT CTM@ethereum liq $2,069,170 - goplus partial data: cannot_sell_all unknown; is_mintable
+   social: reddit/CryptoMoonShots HTTP 403  (retry in 30 min)
+   social: reddit/SatoshiStreetBets HTTP 403  (retry in 30 min)
+   social: reddit/CryptoCurrency HTTP 403  (retry in 30 min)
+   social: reddit/memecoins HTTP 403  (retry in 30 min)
+   dex screen: REJECT USDE@ethereum liq $708,713 - goplus partial data: cannot_sell_all unknown; is_mintable; top-10 holders 95%; lp locked 0% < 95%
+   dex screen: REJECT MIHAO@solana liq $216,490 - lp holders unknown; rugcheck lp locked 61% < 95%
+   social: reddit/CryptoMoonShots HTTP 403  (retry in 60 min)
+   social: reddit/SatoshiStreetBets HTTP 403  (retry in 60 min)
+   social: reddit/CryptoCurrency HTTP 403  (retry in 60 min)
+   social: reddit/memecoins HTTP 403  (retry in 60 min)
+   dex screen: REJECT DRV@base liq $2,792,564 - goplus partial data: is_honeypot unknown; goplus partial data: is_mintable/hidden_owner/can_take_back_ownership/owner_change_balance/transfer_pausable/is_blacklisted/selfdestruct unknown; honeypot_with_same_creator; is_proxy; top-10 holders 54%
+   listing: kraken_pairs #VERONA 'New Kraken listing (VERONA)' -> ['VERONA']
+   listing: VERONA: kraken_pairs notice "New Kraken listing (VERONA)" -> not on Crypto.com USD
+   dex scanner: 2,016 pools (solana 1,308 / base 399 / ethereum 309), refresh cycle 113s (hot 108s), 2096 calls (121 feed, 429s 1, failed 9), 59,002 refreshed (7216 no pair), +234 added / -239 dropped (dead 231, stale 8, cap 0), movers 0 + warming 0 -> queued 0, screened 0 (passed 0), bought 0
+[2026-12-07 21:05 UTC] crypto/early_mover equity $0.00 (-100.0%) 0 open  market DOWN
+[2026-12-07 21:05 UTC] crypto/mover     equity $70.39 (-85.9%) 2 open  market DOWN
+[2026-12-07 21:05 UTC] crypto/announce  equity $480.79 (-3.8%) 0 open  market DOWN
+[2026-12-07 21:05 UTC] crypto/chaser    equity $500.00 (+0.0%) 0 open  market DOWN
+[2026-12-07 21:05 UTC] crypto/social_heat equity $279.39 (-44.1%) 1 open  market DOWN
+[2026-12-07 21:05 UTC] crypto/breakout10 equity $385.19 (-23.0%) 0 open  market DOWN
+[2026-12-07 21:05 UTC] crypto/momentum  equity $418.69 (-16.3%) 0 open  market DOWN
+[2026-12-07 21:05 UTC] crypto/breakout  equity $477.30 (-4.5%) 0 open  market DOWN
+[2026-12-07 21:05 UTC] crypto/hold_btc  equity $305.28 (-38.9%) 1 open  market DOWN
+   social heat top: BTC 40 (40/0/0), TRUMP 37 (37/0/0), STRK 32 (32/0/0), ALGO 29 (29/0/0), ZETA 27 (27/0/0)
