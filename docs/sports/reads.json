@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-07T17:42Z",
+ "updated": "2026-12-07T17:52Z",
  "games": [
   {
    "id": "ncaab:401926209",
@@ -11,10 +11,38 @@
    "away": "S Virginia",
    "home": "W Carolina",
    "h1": null,
-   "why": "started",
-   "done": false,
+   "why": "final",
+   "done": true,
    "board": null,
    "lean": null
+  },
+  {
+   "id": "nhl:401892877",
+   "league": "nhl",
+   "emoji": "\ud83c\udfd2",
+   "sport": "NHL",
+   "season": "regular season",
+   "start": "2026-12-07T18:00Z",
+   "away": "Avalanche",
+   "home": "Islanders",
+   "h1": null,
+   "why": "on_board",
+   "done": false,
+   "board": "play",
+   "lean": {
+    "team": "Avalanche",
+    "opp": "Islanders",
+    "market": "ml",
+    "line": null,
+    "odds": -148,
+    "p": 0.584,
+    "win_p": 0.584,
+    "reasons": [
+     "the stronger team",
+     "sharp money moving this way"
+    ],
+    "result": null
+   }
   },
   {
    "id": "ncaab:401906796",
@@ -168,7 +196,7 @@
    "emoji": "\ud83c\udfc0",
    "h1": {
     "team": "Pacers",
-    "p": 0.495,
+    "p": 0.5,
     "tie": 0.037,
     "name": "1st half"
    },
@@ -184,9 +212,9 @@
     "opp": "Heat",
     "market": "ml",
     "line": null,
-    "odds": -125,
-    "p": 0.521,
-    "win_p": 0.521,
+    "odds": -130,
+    "p": 0.528,
+    "win_p": 0.528,
     "reasons": [
      "sharp money moving this way"
     ]
