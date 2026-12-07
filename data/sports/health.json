@@ -1,29 +1,34 @@
 {
- "at": "2026-12-07T03:24Z",
+ "at": "2026-12-07T05:00Z",
  "fixes": [],
  "problems": [],
  "ok": [
-  "live watcher fresh (196s)",
+  "live watcher fresh (171s)",
   "every finished pick graded",
   "scores route up (200)",
   "question box answers",
   "card audit: 0 live cards, 0 lines - nothing false, outdated or senseless",
-  "double check: 1 injury / starter / price claims on 1 live cards - 1 confirmed by a second source, 0 single-sourced, 0 waiting on a game-day word",
+  "double check: 0 injury / starter / price claims on 0 live cards - 0 confirmed by a second source, 0 single-sourced, 0 waiting on a game-day word",
   "slate check: all 66 of today's games named, priced and looked at",
   "no failed workflows",
   "alerts: engine key works",
   "tennis live prices: 0 live lines, 0 fresh",
-  "all 5 backup sources answering",
+  "all 1 backup sources answering",
   "every live bet today saved",
   "every upcoming game has its real teams",
-  "studies ran 3h ago",
-  "simulator ran 3h ago",
-  "engine ran 11 min ago",
+  "studies ran 5h ago",
+  "simulator ran 4h ago",
+  "engine ran 19 min ago",
   "pacer running",
   "tennis slate on time",
   "main board up"
  ],
  "history": [
+  {
+   "at": "2026-12-07T05:00Z",
+   "fixes": [],
+   "problems": []
+  },
   {
    "at": "2026-12-07T03:24Z",
    "fixes": [],
@@ -512,23 +517,6 @@
     "card audit: SHORT CARD - Lindenwood (2026-12-05): a short card: 5 fact lines on a unit play, the floor is 6 - the engine holds no more facts for this side (a new season, a team we don't fully see, or a side with little going for it but the price)",
     "double check: PRICE NOT CONFIRMED - Southern Miss card (2026-12-05): the price -103 - posted +16.5 (-103), Action Network's consensus line has +17.5 (-108)",
     "studies last ran 10h ago - restarted"
-   ]
-  },
-  {
-   "at": "2026-12-05T17:35Z",
-   "fixes": [
-    "studies overdue (10h) - started sports_studies.yml",
-    "simulator overdue (9h) - started sports_sims.yml"
-   ],
-   "problems": [
-    "live tennis scores: tennis Kostovic vs Burel: no points for 2619s",
-    "live tennis points: none of 1 live matches has points + server on the 1-second route",
-    "card audit: SHORT CARD - C Michigan (2026-12-05): a short card: 5 fact lines on a unit play, the floor is 6 - the engine holds no more facts for this side (a new season, a team we don't fully see, or a side with little going for it but the price)",
-    "card audit: SHORT CARD - Southern Miss (2026-12-05): a short card: 3 fact lines on a unit play, the floor is 6 - the engine holds no more facts for this side (a new season, a team we don't fully see, or a side with little going for it but the price)",
-    "card audit: SHORT CARD - Lindenwood (2026-12-05): a short card: 5 fact lines on a unit play, the floor is 6 - the engine holds no more facts for this side (a new season, a team we don't fully see, or a side with little going for it but the price)",
-    "double check: PRICE NOT CONFIRMED - Southern Miss card (2026-12-05): the price -103 - posted +16.5 (-103), Action Network's consensus line has +17.5 (-108)",
-    "studies last ran 10h ago - restarted",
-    "simulator last ran 9h ago - restarted"
    ]
   }
  ]
