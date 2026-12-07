@@ -404,6 +404,32 @@ def _gone(status):
     return any(x in s for x in sd.SHORT_TERM + sd.LONG_OUT)
 
 
+QB_CALL_KEY_FROM = "2026-12-07"   # 🏈 12/7 pre-board check (the Cowboys +236 Dog: "opponent missing key players: QB Drew
+#   Lock (their read -3)"): key_players takes the man with the most passes over the last few box scores - Drew Lock, the
+#   Seahawks' fill-in for two of the last three - while Sam Darnold started the last game and ESPN's depth chart has him
+#   first (qb_calls.json 'chart + last start'). From the games of this date the QB in the absence weight is the engine's
+#   own call for THIS game when the chart confirmed him (sports_qb.call, logged per game / side); no chart call = the box
+#   scores as before. None = off.
+_CALLS = {}
+
+
+def called_qb(g, side):
+    """The chart-confirmed QB the engine called for this game and side (qb_calls.json, how 'chart ...'), else None."""
+    if QB_CALL_KEY_FROM is None or (g.get("start") or "")[:10] < QB_CALL_KEY_FROM:
+        return None
+    if "log" not in _CALLS:
+        try:
+            import sports_qb
+            with open(sports_qb.CALLS) as f:
+                _CALLS["log"] = json.load(f)
+        except Exception:                            # noqa: BLE001 - no log = no call
+            _CALLS["log"] = {}
+    c = ((_CALLS["log"].get(str(g.get("id"))) or {}).get(side)) or {}
+    if c.get("called") and str(c.get("how") or "").startswith("chart"):
+        return c["called"]
+    return None
+
+
 def penalty(games, g, side, injuries, skip_qb=False):
     """(points of win prob off this side's OWN read, [who's out]) - 0 when nobody key is out."""
     lg = g.get("league")
@@ -430,6 +456,10 @@ def penalty(games, g, side, injuries, skip_qb=False):
         return base[0] + (1 - sq.USUALLY_PLAYS) * max(0.0, worst[0] - base[0]), base[1]
     kp = key_players(games, lg, g[side], g.get("start") or "9")
     is_out = lambda p: p is not None and match(p, out)          # noqa: E731
+    if lg in ("nfl", "ncaaf") and kp.get("qb"):      # 🏈 12/7: the QB is the engine's own call for THIS game when the
+        conf = called_qb(g, side)                    # depth chart confirmed him - never the fill-in with the most passes
+        if conf and not match(kp["qb"], {_nm(conf)}) and not is_out(conf):
+            kp = {**kp, "qb": conf}
     if lg in ("nfl", "ncaaf"):
         roles = [("QB", kp.get("qb"))] if not skip_qb else []
         roles += [("RB", kp.get("rb"))] + [("WR", w) for w in kp.get("wr") or []]
