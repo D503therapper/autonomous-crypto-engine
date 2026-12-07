@@ -1,9 +1,10 @@
 {
- "at": "2026-12-07T00:57Z",
- "fixes": [],
+ "at": "2026-12-07T01:00Z",
+ "fixes": [
+  "live board 5 min stale with games on - sports-live.yml already running"
+ ],
  "problems": [],
  "ok": [
-  "live watcher fresh (158s)",
   "every finished pick graded",
   "scores route up (200)",
   "question box answers",
@@ -19,12 +20,19 @@
   "every upcoming game has its real teams",
   "studies ran 1h ago",
   "simulator ran 0h ago",
-  "engine ran 5 min ago",
+  "engine ran 7 min ago",
   "pacer running",
   "tennis slate on time",
   "main board up"
  ],
  "history": [
+  {
+   "at": "2026-12-07T01:00Z",
+   "fixes": [
+    "live board 5 min stale with games on - sports-live.yml already running"
+   ],
+   "problems": []
+  },
   {
    "at": "2026-12-07T00:57Z",
    "fixes": [],
@@ -527,13 +535,6 @@
   },
   {
    "at": "2026-12-05T12:06Z",
-   "fixes": [],
-   "problems": [
-    "workflow failed: layout-check 2026-12-05T11:48 https://github.com/D503therapper/autonomous-crypto-engine/actions/runs/47516377873"
-   ]
-  },
-  {
-   "at": "2026-12-05T11:56Z",
    "fixes": [],
    "problems": [
     "workflow failed: layout-check 2026-12-05T11:48 https://github.com/D503therapper/autonomous-crypto-engine/actions/runs/47516377873"
