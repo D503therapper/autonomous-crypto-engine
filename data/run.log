@@ -38097,3 +38097,36 @@ error: failed to push some refs to 'https://githu
 [2026-12-07 09:05 UTC] crypto/breakout  equity $477.30 (-4.5%) 0 open  market DOWN
 [2026-12-07 09:05 UTC] crypto/hold_btc  equity $310.20 (-38.0%) 1 open  market DOWN
    social heat top: BTC 42 (37/0/5), STRK 40 (40/0/0), PENGU 35 (35/0/0), ETH 29 (29/0/0), HYPE 27 (27/0/0)
+   footprint: DOGE: footprint 3/4 (drift+hikes+rising_lows) 48h +11.5%, 6 volume hikes, 44% quiet hours @ 0.050702
+   footprint: ADA: footprint 3/4 (drift+hikes+rising_lows) 48h +8.4%, 4 volume hikes, 44% quiet hours @ 0.1317
+   social: reddit/CryptoMoonShots HTTP 403  (retry in 60 min)
+   social: reddit/SatoshiStreetBets HTTP 403  (retry in 60 min)
+   dex screen: PASS PEPE@ethereum liq $22,849,720
+   social: reddit/CryptoCurrency HTTP 403  (retry in 60 min)
+   social: reddit/memecoins HTTP 403  (retry in 60 min)
+   dex screen: REJECT WETH@solana liq $3,509,646 - mint authority; top-10 holders 77%
+   listings: coinbase failed (1x, retry in 30s): TimeoutError: The read operation timed out
+   dex screen: REJECT WETH@ethereum liq $55,699,766 - goplus partial data: cannot_sell_all unknown; top-10 holders 57%
+   dex screen: REJECT BTC@solana liq $147,105 - 24h volume $41,141 < $100,000
+   dex screen: REJECT ELSA@base liq $650,659 - top-10 holders 89%; lp locked 0% < 95%
+   dex screen: UNREACHABLE BLEP@ethereum liq $213,766 - goplus partial data: cannot_sell_all unknown; honeypot.is unreachable
+   dex screen: REJECT STETH@ethereum liq $55,758,654 - goplus partial data: is_honeypot unknown; goplus partial data: is_mintable/hidden_owner/can_take_back_ownership/owner_change_balance/transfer_pausable/is_blacklisted/selfdestruct unknown; is_proxy; top-10 holders 63%
+   dex screen: PASS PUMPFROG@solana liq $101,367
+   listings: coinbase failed (1x, retry in 30s): TimeoutError: The read operation timed out
+   listings: coinbase failed (1x, retry in 30s): TimeoutError: The read operation timed out
+   dex screen: REJECT AMZNC@base liq $1,532,761 - goplus partial data: is_honeypot/cannot_buy unknown; goplus partial data: is_mintable/hidden_owner/can_take_back_ownership/owner_change_balance/transfer_pausable/is_blacklisted/is_proxy/selfdestruct unknown; top-10 holders 81%; lp locked 0% < 95%
+   listings: coinbase failed (1x, retry in 30s): TimeoutError: The read operation timed out
+   listings: coinbase failed (1x, retry in 30s): TimeoutError: The read operation timed out
+   listings: coinbase failed (1x, retry in 30s): TimeoutError: The read operation timed out
+   dex scanner: 2,107 pools (solana 1,355 / base 450 / ethereum 302), refresh cycle 90s (hot 86s), 2998 calls (110 feed, 429s 0, failed 0), 86,635 refreshed (13326 no pair), +37 added / -143 dropped (dead 134, stale 9, cap 0), movers 0 + warming 0 -> queued 0, screened 0 (passed 0), bought 0
+   dex screen: REJECT HYPE@solana liq $35,025 - liquidity $35,025 < $100,000; 24h volume $93,724 < $100,000
+[2026-12-07 10:05 UTC] crypto/early_mover equity $0.00 (-100.0%) 0 open  market DOWN
+[2026-12-07 10:05 UTC] crypto/mover     equity $72.20 (-85.6%) 2 open  market DOWN
+[2026-12-07 10:05 UTC] crypto/announce  equity $480.79 (-3.8%) 0 open  market DOWN
+[2026-12-07 10:05 UTC] crypto/chaser    equity $500.00 (+0.0%) 0 open  market DOWN
+[2026-12-07 10:05 UTC] crypto/social_heat equity $279.89 (-44.0%) 1 open  market DOWN
+[2026-12-07 10:05 UTC] crypto/breakout10 equity $385.19 (-23.0%) 0 open  market DOWN
+[2026-12-07 10:05 UTC] crypto/momentum  equity $418.69 (-16.3%) 0 open  market DOWN
+[2026-12-07 10:05 UTC] crypto/breakout  equity $477.30 (-4.5%) 0 open  market DOWN
+[2026-12-07 10:05 UTC] crypto/hold_btc  equity $307.58 (-38.5%) 1 open  market DOWN
+   social heat top: BTC 45 (40/0/5), PENGU 37 (37/0/0), STRK 32 (32/0/0), ALGO 29 (29/0/0), HYPE 26 (24/0/2)
