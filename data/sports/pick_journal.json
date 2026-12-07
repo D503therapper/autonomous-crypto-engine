@@ -11005,5 +11005,78 @@
   "score": "73-98",
   "margin": -25.0,
   "pnl_units": -0.5
+ },
+ {
+  "date": "2026-12-07",
+  "kind": "play",
+  "lean": false,
+  "tier": "value",
+  "league": "nhl",
+  "game_id": "nhl:401892877",
+  "team": "Avalanche",
+  "opp": "Islanders",
+  "home": false,
+  "market": "ml",
+  "line": null,
+  "odds": -148,
+  "posted": "2026-12-07T16:58Z",
+  "price_says": 0.597,
+  "win_p": 0.584399898297655,
+  "own_read": 0.623,
+  "weighed": 0.6226,
+  "dog_p": null,
+  "edge_own": -0.022772135421409323,
+  "near_lock": false,
+  "units": 0.5,
+  "reasons": [
+   "the stronger team",
+   "sharp money moving this way"
+  ],
+  "angles": [
+   "hot:5",
+   "better:2",
+   "latest:4",
+   "w_better:2",
+   "sell_shots:0",
+   "m_thin:1",
+   "m_rout:0",
+   "m_common:0",
+   "f_site:0",
+   "f_site:2",
+   "f_pts:2",
+   "f_gpg:1",
+   "bottom_so:4",
+   "fill_star:1",
+   "fill_year:1",
+   "fill_l10:0",
+   "deep_role:2",
+   "deep_role_t:0",
+   "deep_late:2",
+   "deep_win_t:1",
+   "deep_box_sh:1",
+   "deep_big:1",
+   "deep_start:1"
+  ],
+  "injuries_seen": {
+   "Mackenzie Blackwood (Avalanche G)": "Out"
+  },
+  "ours_out": [
+   "Mackenzie Blackwood (G)"
+  ],
+  "theirs_out": [
+   "Anthony Duclair",
+   "Ryan Pulock (D)"
+  ],
+  "goalie_roles": {
+   "ours_is_1": null,
+   "theirs_is_1": true
+  },
+  "public": "ride",
+  "close": -148,
+  "beat_close_pts": 0.0,
+  "result": "won",
+  "score": "2-1",
+  "margin": 1.0,
+  "pnl_units": 0.34
  }
 ]

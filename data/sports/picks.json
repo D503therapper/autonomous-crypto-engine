@@ -40501,6 +40501,11 @@
     ],
     "day_game_me": false,
     "dec": 1.6756756756756757,
+    "decider": {
+     "s": "2-1",
+     "type": "so",
+     "win": "away"
+    },
     "dog_ctx": {
      "cw5": 0,
      "hits_top": false,
@@ -40538,6 +40543,10 @@
     "fbs_game": null,
     "fired_on": null,
     "first_timer": false,
+    "flow": {
+     "a": "0,1,0,0,1",
+     "h": "0,1,0,0,0"
+    },
     "form_state": [
      1.0,
      7,
@@ -40650,10 +40659,12 @@
      "Ryan Pulock": "out"
     },
     "rested_vs_b2b": false,
-    "result": null,
+    "result": "won",
     "revenge": false,
     "road_opener": false,
+    "score": "Avalanche 2 @ Islanders 1",
     "season_games": null,
+    "settled": "2026-12-07T21:18Z",
     "shelled": false,
     "side": "away",
     "sold": [],
@@ -40691,11 +40702,13 @@
   ],
   "midday": true,
   "p_hit": 0.5844,
-  "pnl": 0.0,
+  "pnl": 67.57,
   "posted": "2026-12-07T16:58Z",
   "round": 1,
+  "settled": "2026-12-07T21:18Z",
   "stake": 100.0,
-  "status": "open",
-  "tier": "value"
+  "status": "won",
+  "tier": "value",
+  "units": 0.5
  }
 ]
