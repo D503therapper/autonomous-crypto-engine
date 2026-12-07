@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-07T00:10Z",
+ "updated": "2026-12-07T00:17Z",
  "games": [
   {
    "id": "ncaab:401921881",
@@ -714,8 +714,8 @@
    "away": "Eagles",
    "home": "Cardinals",
    "h1": null,
-   "why": "started",
-   "done": false,
+   "why": "final",
+   "done": true,
    "board": null,
    "lean": null
   },
@@ -868,6 +868,51 @@
    "lean": null
   },
   {
+   "id": "nba:401937100",
+   "league": "nba",
+   "emoji": "\ud83c\udfc0",
+   "sport": "NBA",
+   "season": "regular season",
+   "start": "2026-12-07T00:00Z",
+   "away": "Clippers",
+   "home": "Timberwolves",
+   "h1": null,
+   "why": "started",
+   "done": false,
+   "board": null,
+   "lean": null
+  },
+  {
+   "id": "nba:401937101",
+   "league": "nba",
+   "emoji": "\ud83c\udfc0",
+   "sport": "NBA",
+   "season": "regular season",
+   "start": "2026-12-07T00:00Z",
+   "away": "Lakers",
+   "home": "Thunder",
+   "h1": null,
+   "why": "started",
+   "done": false,
+   "board": null,
+   "lean": null
+  },
+  {
+   "id": "ncaab:401906855",
+   "league": "ncaab",
+   "emoji": "\ud83c\udfc0",
+   "sport": "College Basketball",
+   "season": "regular season",
+   "start": "2026-12-07T00:00Z",
+   "away": "NC State",
+   "home": "Tennessee",
+   "h1": null,
+   "why": "started",
+   "done": false,
+   "board": null,
+   "lean": null
+  },
+  {
    "id": "nhl:401892874",
    "league": "nhl",
    "emoji": "\ud83c\udfd2",
@@ -876,6 +921,21 @@
    "start": "2026-12-07T00:00Z",
    "away": "Oilers",
    "home": "Blackhawks",
+   "h1": null,
+   "why": "started",
+   "done": false,
+   "board": null,
+   "lean": null
+  },
+  {
+   "id": "nhl:401892873",
+   "league": "nhl",
+   "emoji": "\ud83c\udfd2",
+   "sport": "NHL",
+   "season": "regular season",
+   "start": "2026-12-07T00:00Z",
+   "away": "Senators",
+   "home": "Canadiens",
    "h1": null,
    "why": "started",
    "done": false,
@@ -1027,7 +1087,7 @@
     "opp": "Texans",
     "market": "spread",
     "line": 2.5,
-    "odds": -115,
+    "odds": -116,
     "p": 0.52,
     "win_p": 0.485,
     "reasons": [
@@ -1042,8 +1102,8 @@
    "emoji": "\ud83c\udfc0",
    "h1": {
     "team": "Nuggets",
-    "p": 0.73,
-    "tie": 0.03,
+    "p": 0.731,
+    "tie": 0.029,
     "name": "1st half"
    },
    "sport": "NBA",
@@ -1060,7 +1120,7 @@
     "line": -14.5,
     "odds": -112,
     "p": 0.502,
-    "win_p": 0.84,
+    "win_p": 0.841,
     "reasons": [
      "the stronger team",
      "altitude edge",
@@ -1179,8 +1239,8 @@
     "market": "ml",
     "line": null,
     "odds": -155,
-    "p": 0.595,
-    "win_p": 0.595,
+    "p": 0.594,
+    "win_p": 0.594,
     "reasons": [
      "opponent's body clock is off"
     ]
@@ -1192,8 +1252,8 @@
    "emoji": "\ud83c\udfc8",
    "h1": {
     "team": "Seahawks",
-    "p": 0.621,
-    "tie": 0.037,
+    "p": 0.626,
+    "tie": 0.036,
     "name": "1st half"
    },
    "sport": "NFL",
@@ -1210,7 +1270,7 @@
     "line": 7.0,
     "odds": -112,
     "p": 0.508,
-    "win_p": 0.283,
+    "win_p": 0.282,
     "reasons": [
      "better QB play lately"
     ]
