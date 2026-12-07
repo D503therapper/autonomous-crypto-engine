@@ -38015,3 +38015,32 @@ error: failed to push some refs to 'https://githu
 [2026-12-07 07:06 UTC] crypto/breakout  equity $477.30 (-4.5%) 0 open  market DOWN
 [2026-12-07 07:06 UTC] crypto/hold_btc  equity $307.92 (-38.4%) 1 open  market DOWN
    social heat top: BTC 45 (40/0/5), PENGU 37 (37/0/0), XRP 35 (35/0/0), STRK 32 (32/0/0), HYPE 29 (29/0/0)
+   footprint: DOGE: footprint 3/4 (drift+hikes+rising_lows) 48h +8.4%, 6 volume hikes, 40% quiet hours @ 0.050127
+   footprint: ADA: footprint 3/4 (drift+hikes+rising_lows) 48h +6.4%, 4 volume hikes, 40% quiet hours @ 0.13015
+   dex screen: REJECT $WIF@solana liq $91,013 - top-10 holders 45%; lp locked 0% < 95%
+   dex screen: REJECT ARC@solana liq $2,372,494 - top-10 holders 83%
+   dex screen: REJECT WBTC@solana liq $959,177 - mint authority; top-10 holders 63%; lp holders unknown
+   dex screen: UNREACHABLE BLEP@ethereum liq $203,844 - goplus partial data: cannot_sell_all unknown; honeypot.is unreachable
+   listings: coinbase failed (1x, retry in 30s): TimeoutError: The read operation timed out
+   dex screen: REJECT LAURA@solana liq $139,294 - spike-and-fade (6h +36%, 1h -19%)
+   dex screen: REJECT TBTC@ethereum liq $4,469,030 - is_mintable; honeypot_with_same_creator; top-10 holders 72%
+   listing: upbit_markets #STRK 'New Upbit listing (STRK)' -> ['STRK']
+   listing: STRK: upbit_markets notice "New Upbit listing (STRK)" -> spread 5.67%
+   dex screen: UNREACHABLE BLEP@ethereum liq $191,868 - goplus partial data: cannot_sell_all unknown; honeypot.is unreachable
+   dex screen: REJECT SAPIEN@base liq $652,895 - pool age unknown
+   dex screen: UNREACHABLE BLEP@ethereum liq $204,773 - goplus partial data: cannot_sell_all unknown; honeypot.is unreachable
+   listings: coinbase failed (1x, retry in 30s): TimeoutError: The read operation timed out
+   dex screen: REJECT EURC@ethereum liq $312,023 - goplus partial data: is_honeypot unknown; goplus partial data: is_mintable/hidden_owner/can_take_back_ownership/owner_change_balance/transfer_pausable/is_blacklisted/selfdestruct unknown; is_proxy; top-10 holders 47%; lp locked 0% < 95%
+   dex screen: REJECT SPCXC@base liq $968,832 - pool age unknown
+   dex screen: UNREACHABLE BLEP@ethereum liq $201,735 - goplus partial data: cannot_sell_all unknown; honeypot.is unreachable
+   dex scanner: 2,283 pools (solana 1,463 / base 501 / ethereum 319), refresh cycle 100s (hot 95s), 2818 calls (108 feed, 429s 0, failed 1), 81,269 refreshed (11147 no pair), +72 added / -32 dropped (dead 32, stale 0, cap 0), movers 0 + warming 0 -> queued 0, screened 0 (passed 0), bought 0
+[2026-12-07 08:06 UTC] crypto/early_mover equity $0.00 (-100.0%) 0 open  market DOWN
+[2026-12-07 08:06 UTC] crypto/mover     equity $73.12 (-85.4%) 2 open  market DOWN
+[2026-12-07 08:06 UTC] crypto/announce  equity $480.79 (-3.8%) 0 open  market DOWN
+[2026-12-07 08:06 UTC] crypto/chaser    equity $500.00 (+0.0%) 0 open  market DOWN
+[2026-12-07 08:06 UTC] crypto/social_heat equity $279.81 (-44.0%) 1 open  market DOWN
+[2026-12-07 08:06 UTC] crypto/breakout10 equity $385.19 (-23.0%) 0 open  market DOWN
+[2026-12-07 08:06 UTC] crypto/momentum  equity $418.69 (-16.3%) 0 open  market DOWN
+[2026-12-07 08:06 UTC] crypto/breakout  equity $477.30 (-4.5%) 0 open  market DOWN
+[2026-12-07 08:06 UTC] crypto/hold_btc  equity $307.22 (-38.6%) 1 open  market DOWN
+   social heat top: BTC 42 (37/0/5), STRK 40 (40/0/0), PENGU 32 (32/0/0), HYPE 30 (27/0/4), XRP 24 (24/0/0)
