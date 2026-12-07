@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-07T11:22Z",
+ "updated": "2026-12-07T12:27Z",
  "games": [
   {
    "id": "nhl:401892877",
@@ -123,8 +123,8 @@
    "emoji": "\ud83c\udfc0",
    "h1": {
     "team": "Lamar",
-    "p": 0.815,
-    "tie": 0.028,
+    "p": 0.782,
+    "tie": 0.031,
     "name": "1st half"
    },
    "sport": "College Basketball",
@@ -141,8 +141,10 @@
     "line": 11.5,
     "odds": -116,
     "p": 0.505,
-    "win_p": 0.106,
-    "reasons": []
+    "win_p": 0.137,
+    "reasons": [
+     "sharp money moving this way"
+    ]
    }
   },
   {
@@ -151,7 +153,7 @@
    "emoji": "\ud83c\udfc0",
    "h1": {
     "team": "Fordham",
-    "p": 0.872,
+    "p": 0.868,
     "tie": 0.022,
     "name": "1st half"
    },
@@ -169,7 +171,7 @@
     "line": 15.5,
     "odds": -107,
     "p": 0.509,
-    "win_p": 0.059,
+    "win_p": 0.063,
     "reasons": []
    }
   },
@@ -207,8 +209,8 @@
    "emoji": "\ud83c\udfc0",
    "h1": {
     "team": "Hou Christian",
-    "p": 0.503,
-    "tie": 0.044,
+    "p": 0.512,
+    "tie": 0.043,
     "name": "1st half"
    },
    "sport": "College Basketball",
@@ -223,9 +225,9 @@
     "opp": "SE Louisiana",
     "market": "ml",
     "line": null,
-    "odds": -135,
-    "p": 0.533,
-    "win_p": 0.533,
+    "odds": -142,
+    "p": 0.547,
+    "win_p": 0.547,
     "reasons": [
      "sharp money moving this way",
      "out-rebounding people by +5.0 a game to their -6.2 - the books don't price the glass (5 of 5 seasons)",
@@ -295,6 +297,34 @@
    }
   },
   {
+   "id": "ncaab:401920204",
+   "league": "ncaab",
+   "emoji": "\ud83c\udfc0",
+   "h1": {
+    "team": "VCU",
+    "p": 0.937,
+    "tie": 0.012,
+    "name": "1st half"
+   },
+   "sport": "College Basketball",
+   "season": "regular season",
+   "start": "2026-12-08T00:00Z",
+   "away": "NC Central",
+   "home": "VCU",
+   "why": "coin_flip",
+   "board": null,
+   "lean": {
+    "team": "NC Central",
+    "opp": "VCU",
+    "market": "spread",
+    "line": 31.5,
+    "odds": -112,
+    "p": 0.527,
+    "win_p": 0.02,
+    "reasons": []
+   }
+  },
+  {
    "id": "ncaab:401920871",
    "league": "ncaab",
    "emoji": "\ud83c\udfc0",
@@ -328,7 +358,7 @@
    "emoji": "\ud83c\udfc0",
    "h1": {
     "team": "Penn",
-    "p": 0.575,
+    "p": 0.587,
     "tie": 0.042,
     "name": "1st half"
    },
@@ -344,9 +374,9 @@
     "opp": "Lafayette",
     "market": "ml",
     "line": null,
-    "odds": -180,
-    "p": 0.629,
-    "win_p": 0.629,
+    "odds": -192,
+    "p": 0.644,
+    "win_p": 0.644,
     "reasons": [
      "the stronger team",
      "sharp money moving this way"
@@ -421,7 +451,7 @@
    "emoji": "\ud83c\udfc0",
    "h1": {
     "team": "McNeese",
-    "p": 0.886,
+    "p": 0.881,
     "tie": 0.02,
     "name": "1st half"
    },
@@ -436,11 +466,13 @@
     "team": "Incarnate Word",
     "opp": "McNeese",
     "market": "spread",
-    "line": 18.5,
-    "odds": -109,
-    "p": 0.513,
-    "win_p": 0.049,
-    "reasons": []
+    "line": 17.5,
+    "odds": -110,
+    "p": 0.511,
+    "win_p": 0.053,
+    "reasons": [
+     "sharp money moving this way"
+    ]
    }
   },
   {
@@ -542,7 +574,7 @@
    "emoji": "\ud83c\udfc0",
    "h1": {
     "team": "Ole Miss",
-    "p": 0.909,
+    "p": 0.905,
     "tie": 0.017,
     "name": "1st half"
    },
@@ -558,9 +590,9 @@
     "opp": "Ole Miss",
     "market": "spread",
     "line": 21.5,
-    "odds": -105,
+    "odds": -110,
     "p": 0.516,
-    "win_p": 0.035,
+    "win_p": 0.037,
     "reasons": [
      "sharp money moving this way",
      "off a tune-up against a school that isn't Division I while Ole Miss just played a real game - teams in that spot beat the spread in 8 of 9 seasons"
@@ -589,9 +621,9 @@
     "opp": "Cowboys",
     "market": "ml",
     "line": null,
-    "odds": -298,
-    "p": 0.684,
-    "win_p": 0.684,
+    "odds": -297,
+    "p": 0.683,
+    "win_p": 0.683,
     "reasons": [
      "the stronger team",
      "sharp money moving this way"
