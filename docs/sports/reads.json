@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-07T00:17Z",
+ "updated": "2026-12-07T00:27Z",
  "games": [
   {
    "id": "ncaab:401921881",
@@ -772,8 +772,8 @@
    "away": "Bucks",
    "home": "Jazz",
    "h1": null,
-   "why": "started",
-   "done": false,
+   "why": "final",
+   "done": true,
    "board": null,
    "lean": null
   },
@@ -975,94 +975,27 @@
    "id": "nhl:401892875",
    "league": "nhl",
    "emoji": "\ud83c\udfd2",
-   "h1": {
-    "team": "Ducks",
-    "p": 0.407,
-    "tie": 0.296,
-    "name": "1st period"
-   },
    "sport": "NHL",
    "season": "regular season",
    "start": "2026-12-07T01:00Z",
    "away": "Jets",
    "home": "Ducks",
+   "h1": null,
    "why": "on_board",
+   "done": false,
    "board": "play",
    "lean": {
     "team": "Ducks",
     "opp": "Jets",
     "market": "ml",
     "line": null,
-    "odds": -155,
-    "p": 0.617,
-    "win_p": 0.617,
+    "odds": -148,
+    "p": 0.606,
+    "win_p": 0.606,
     "reasons": [
-     "opponent on a back-to-back",
-     "sharp money moving this way"
-    ]
-   }
-  },
-  {
-   "id": "nhl:401892876",
-   "league": "nhl",
-   "emoji": "\ud83c\udfd2",
-   "h1": {
-    "team": "Sabres",
-    "p": 0.404,
-    "tie": 0.297,
-    "name": "1st period"
-   },
-   "sport": "NHL",
-   "season": "regular season",
-   "start": "2026-12-07T01:00Z",
-   "away": "Sabres",
-   "home": "Kraken",
-   "why": "no_value",
-   "board": null,
-   "lean": {
-    "team": "Sabres",
-    "opp": "Kraken",
-    "market": "ml",
-    "line": null,
-    "odds": -166,
-    "p": 0.62,
-    "win_p": 0.62,
-    "reasons": [
-     "the stronger team",
-     "sharp money moving this way"
-    ]
-   }
-  },
-  {
-   "id": "ncaab:401918059",
-   "league": "ncaab",
-   "emoji": "\ud83c\udfc0",
-   "h1": {
-    "team": "Vanderbilt",
-    "p": 0.738,
-    "tie": 0.034,
-    "name": "1st half"
-   },
-   "sport": "College Basketball",
-   "season": "regular season",
-   "start": "2026-12-07T01:00Z",
-   "away": "Vanderbilt",
-   "home": "California",
-   "why": "coin_flip",
-   "board": null,
-   "lean": {
-    "team": "California",
-    "opp": "Vanderbilt",
-    "market": "spread",
-    "line": 9.5,
-    "odds": -108,
-    "p": 0.503,
-    "win_p": 0.18,
-    "reasons": [
-     "opponent's body clock is off",
-     "Vanderbilt is a top-25 team on the road in Nov-Dec - those lost to the number 7 of 8 seasons (-19%)",
-     "Vanderbilt are laying 9.5 on the road outside their league - road favorites in a non-league game covered 45% in Nov-Dec, down 9 seasons of 9"
-    ]
+     "opponent on a back-to-back"
+    ],
+    "result": null
    }
   },
   {
