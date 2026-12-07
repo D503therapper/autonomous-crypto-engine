@@ -38181,3 +38181,29 @@ error: failed to push some refs to 'https://githu
 [2026-12-07 12:05 UTC] crypto/breakout  equity $477.30 (-4.5%) 0 open  market DOWN
 [2026-12-07 12:05 UTC] crypto/hold_btc  equity $304.77 (-39.0%) 1 open  market DOWN
    social heat top: BTC 42 (37/0/5), SOL 41 (29/0/11), PENGU 40 (40/0/0), TRUMP 35 (35/0/0), ALGO 27 (27/0/0)
+   footprint: QNT: footprint 3/4 (drift+hikes+rising_lows) 48h +9.7%, 6 volume hikes, 46% quiet hours @ 119.111
+   footprint: XRP: footprint 3/4 (drift+hikes+rising_lows) 48h +11.9%, 5 volume hikes, 29% quiet hours @ 0.7963
+   footprint: DOGE: footprint 3/4 (drift+hikes+rising_lows) 48h +17.4%, 4 volume hikes, 48% quiet hours @ 0.049756
+   social: reddit/CryptoMoonShots HTTP 403  (retry in 240 min)
+   social: reddit/SatoshiStreetBets HTTP 403  (retry in 240 min)
+   social: reddit/CryptoCurrency HTTP 403  (retry in 240 min)
+   social: reddit/memecoins HTTP 403  (retry in 240 min)
+   listings: coinbase failed (1x, retry in 30s): TimeoutError: The read operation timed out
+   listings: coinbase failed (1x, retry in 30s): TimeoutError: The read operation timed out
+   listings: coinbase failed (1x, retry in 30s): TimeoutError: The read operation timed out
+   listings: coinbase failed (1x, retry in 30s): TimeoutError: The read operation timed out
+   dex screen: REJECT HUSS@solana liq $12,576,802 - holders unknown; lp holders unknown; rugcheck danger: Large Amount of LP Unlocked; rugcheck lp locked 0% < 95%; rugcheck score 52
+   dex screen: REJECT TSLAON@ethereum liq $4,970,810 - goplus partial data: is_honeypot unknown; goplus partial data: is_mintable/hidden_owner/can_take_back_ownership/owner_change_balance/transfer_pausable/is_blacklisted/selfdestruct unknown; is_proxy; top-10 holders 71%
+   >> crypto/mover: SELL $27.93 of ALGO @ 0.111868, P/L $-6.84 (stop hit (live check))
+   dex screen: REJECT METAC@base liq $1,092,341 - goplus partial data: is_honeypot/cannot_buy unknown; goplus partial data: is_mintable/hidden_owner/can_take_back_ownership/owner_change_balance/transfer_pausable/is_blacklisted/is_proxy/selfdestruct unknown; top-10 holders 90%; lp locked 0% < 95%
+   dex scanner: 2,080 pools (solana 1,359 / base 424 / ethereum 297), refresh cycle 102s (hot 97s), 2542 calls (110 feed, 429s 0, failed 4), 72,840 refreshed (9850 no pair), +114 added / -91 dropped (dead 85, stale 6, cap 0), movers 0 + warming 0 -> queued 0, screened 0 (passed 0), bought 0
+[2026-12-07 13:05 UTC] crypto/early_mover equity $0.00 (-100.0%) 0 open  market DOWN
+[2026-12-07 13:05 UTC] crypto/mover     equity $70.41 (-85.9%) 1 open  market DOWN
+[2026-12-07 13:05 UTC] crypto/announce  equity $480.79 (-3.8%) 0 open  market DOWN
+[2026-12-07 13:05 UTC] crypto/chaser    equity $500.00 (+0.0%) 0 open  market DOWN
+[2026-12-07 13:05 UTC] crypto/social_heat equity $278.35 (-44.3%) 1 open  market DOWN
+[2026-12-07 13:05 UTC] crypto/breakout10 equity $385.19 (-23.0%) 0 open  market DOWN
+[2026-12-07 13:05 UTC] crypto/momentum  equity $418.69 (-16.3%) 0 open  market DOWN
+[2026-12-07 13:05 UTC] crypto/breakout  equity $477.30 (-4.5%) 0 open  market DOWN
+[2026-12-07 13:05 UTC] crypto/hold_btc  equity $300.51 (-39.9%) 1 open  market DOWN
+   social heat top: PENGU 40 (40/0/0), BTC 40 (40/0/0), STRK 37 (37/0/0), TRUMP 35 (35/0/0), ALGO 32 (32/0/0)
