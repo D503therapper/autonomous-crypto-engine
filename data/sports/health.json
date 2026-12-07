@@ -1,9 +1,9 @@
 {
- "at": "2026-12-07T00:42Z",
+ "at": "2026-12-07T00:56Z",
  "fixes": [],
  "problems": [],
  "ok": [
-  "live watcher fresh (298s)",
+  "live watcher fresh (128s)",
   "every finished pick graded",
   "scores route up (200)",
   "question box answers",
@@ -14,17 +14,22 @@
   "no failed workflows",
   "alerts: engine key works",
   "tennis live prices: 0 live lines, 0 fresh",
-  "all 6 backup sources answering",
+  "all 4 backup sources answering",
   "every live bet today saved",
   "every upcoming game has its real teams",
   "studies ran 1h ago",
   "simulator ran 0h ago",
-  "engine ran 54 min ago",
+  "engine ran 3 min ago",
   "pacer running",
   "tennis slate on time",
   "main board up"
  ],
  "history": [
+  {
+   "at": "2026-12-07T00:56Z",
+   "fixes": [],
+   "problems": []
+  },
   {
    "at": "2026-12-07T00:42Z",
    "fixes": [],
@@ -535,11 +540,6 @@
    "problems": [
     "workflow failed: layout-check 2026-12-05T11:48 https://github.com/D503therapper/autonomous-crypto-engine/actions/runs/47516377873"
    ]
-  },
-  {
-   "at": "2026-12-05T11:20Z",
-   "fixes": [],
-   "problems": []
   }
  ]
 }
