@@ -34648,6 +34648,41 @@ def test_daily_1206_the_side_the_threes_edge_would_sell_is_a_tracker_lead_and_mo
         assert "case_threes" not in inspect.getsource(fn)
 
 
+
+def test_board_1207_a_chart_confirmed_qb_beats_the_fill_in_who_holds_the_most_starts():
+    """12/7 pre-board check, the Cowboys +236 card: "We on Cowboys: the Seahawks are without QB Drew Lock." Lock was the
+    FILL-IN - he started three games while Sam Darnold was hurt, so he held the most starts and read as "the regular";
+    Darnold started the last game and ESPN's depth chart has him first (the call 'chart + last start'). Lock on the out
+    list read as the STARTING QB and the Cowboys carried a QB-out reason they never had. CLAUDE.md: the chart's word
+    stands over the fill-in rule. From 12/7 a chart-confirmed starter keeps the regular off the starters; no chart = the
+    11/16 reading."""
+    import sports_players as sp_, sports_qb as sq_
+    rows = [{"gid": f"s{i}", "team": "26", "player": n, "start": f"2026-{d}T21:00Z", "role": "QB"} for i, (n, d) in enumerate([
+        ("Drew Lock", "11-08"), ("Drew Lock", "11-15"), ("Drew Lock", "11-22"), ("Sam Darnold", "11-29")])]
+    keep = (sp_.CACHE, sp_.REGULAR_NOW, sq_.chart, dict(sq_.INJ), sp_.CHART_OVER_REG_FROM)
+    try:
+        sp_.CACHE, sp_.REGULAR_NOW = {"nfl": rows}, "2026-12-07T13:00Z"
+        sq_.INJ.clear(); sq_.INJ["nfl"] = {"26": [("Drew Lock", "QB", "Out")]}
+        assert sp_._regular_now("nfl", "26") == "Drew Lock"                    # the fill-in holds the most starts
+        sq_.chart = lambda lg, tid, now=None: ["Sam Darnold", "Jalen Milroe", "Drew Lock"]
+        assert sp_._starter_of("nfl", "26", "Drew Lock") is False               # the chart confirmed Darnold: Lock is a backup
+        assert sp_._starter_of("nfl", "26", "Sam Darnold") is True
+        sq_.chart = lambda lg, tid, now=None: ["Drew Lock", "Sam Darnold"]      # the chart says Lock first: no change
+        sq_.INJ["nfl"] = {"26": []}
+        assert sp_._starter_of("nfl", "26", "Drew Lock") is True
+        sq_.chart = lambda lg, tid, now=None: None                              # no chart: the 11/16 regular rule stands
+        sq_.INJ["nfl"] = {"26": [("Drew Lock", "QB", "Out")]}
+        assert sp_._starter_of("nfl", "26", "Drew Lock") is True
+        sq_.chart = lambda lg, tid, now=None: ["Sam Darnold", "Jalen Milroe", "Drew Lock"]
+        sp_.CHART_OVER_REG_FROM = None                                          # off = the old reading
+        assert sp_._starter_of("nfl", "26", "Drew Lock") is True
+        sp_.CHART_OVER_REG_FROM = "2026-12-07"
+        sp_.REGULAR_NOW = "2026-12-06T13:00Z"                                   # before the date: the old reading
+        assert sp_._starter_of("nfl", "26", "Drew Lock") is True
+    finally:
+        sp_.CACHE, sp_.REGULAR_NOW, sq_.chart, sp_.CHART_OVER_REG_FROM = keep[0], keep[1], keep[2], keep[4]
+        sq_.INJ.clear(); sq_.INJ.update(keep[3])
+
 if __name__ == "__main__":
     os.environ.pop("ODDS_API_KEY", None)                 # (11/2: tests never spend the owner's Odds API credits)
     import sports_http as _sh
