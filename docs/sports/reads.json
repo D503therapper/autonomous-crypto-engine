@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-07T03:55Z",
+ "updated": "2026-12-07T04:59Z",
  "games": [
   {
    "id": "ncaab:401921881",
@@ -1038,8 +1038,8 @@
    "away": "Texans",
    "home": "Steelers",
    "h1": null,
-   "why": "started",
-   "done": false,
+   "why": "final",
+   "done": true,
    "board": null,
    "lean": null
   },
@@ -1053,8 +1053,8 @@
    "away": "Kings",
    "home": "Nuggets",
    "h1": null,
-   "why": "started",
-   "done": false,
+   "why": "final",
+   "done": true,
    "board": null,
    "lean": null
   },
@@ -1107,9 +1107,9 @@
     "team": "Alabama A&M",
     "opp": "Mississippi St",
     "market": "spread",
-    "line": 26.5,
-    "odds": -114,
-    "p": 0.521,
+    "line": 25.5,
+    "odds": -109,
+    "p": 0.52,
     "win_p": 0.021,
     "reasons": [
      "sharp money moving this way"
@@ -1122,8 +1122,8 @@
    "emoji": "\ud83c\udfd2",
    "h1": {
     "team": "Lightning",
-    "p": 0.397,
-    "tie": 0.297,
+    "p": 0.392,
+    "tie": 0.298,
     "name": "1st period"
    },
    "sport": "NHL",
@@ -1139,8 +1139,8 @@
     "market": "spread",
     "line": 1.5,
     "odds": -192,
-    "p": 0.628,
-    "win_p": 0.411,
+    "p": 0.638,
+    "win_p": 0.422,
     "reasons": [
      "sharp money moving this way"
     ]
@@ -1199,6 +1199,34 @@
     "odds": -114,
     "p": 0.506,
     "win_p": 0.106,
+    "reasons": []
+   }
+  },
+  {
+   "id": "ncaab:401911205",
+   "league": "ncaab",
+   "emoji": "\ud83c\udfc0",
+   "h1": {
+    "team": "Fordham",
+    "p": 0.863,
+    "tie": 0.023,
+    "name": "1st half"
+   },
+   "sport": "College Basketball",
+   "season": "regular season",
+   "start": "2026-12-08T00:00Z",
+   "away": "FDU",
+   "home": "Fordham",
+   "why": "coin_flip",
+   "board": null,
+   "lean": {
+    "team": "FDU",
+    "opp": "Fordham",
+    "market": "spread",
+    "line": 14.5,
+    "odds": -106,
+    "p": 0.508,
+    "win_p": 0.066,
     "reasons": []
    }
   },
@@ -1266,7 +1294,7 @@
    "emoji": "\ud83c\udfc0",
    "h1": {
     "team": "Iowa",
-    "p": 0.55,
+    "p": 0.565,
     "tie": 0.043,
     "name": "1st half"
    },
@@ -1282,9 +1310,9 @@
     "opp": "Indiana",
     "market": "ml",
     "line": null,
-    "odds": -155,
-    "p": 0.594,
-    "win_p": 0.594,
+    "odds": -162,
+    "p": 0.614,
+    "win_p": 0.614,
     "reasons": [
      "opponent's body clock is off"
     ]
@@ -1296,7 +1324,7 @@
    "emoji": "\ud83c\udfc0",
    "h1": {
     "team": "Mercyhurst",
-    "p": 0.56,
+    "p": 0.557,
     "tie": 0.043,
     "name": "1st half"
    },
@@ -1312,9 +1340,9 @@
     "opp": "Coppin St",
     "market": "ml",
     "line": null,
-    "odds": -170,
-    "p": 0.61,
-    "win_p": 0.61,
+    "odds": -166,
+    "p": 0.606,
+    "win_p": 0.606,
     "reasons": []
    }
   },
@@ -1413,8 +1441,8 @@
    "emoji": "\ud83c\udfc0",
    "h1": {
     "team": "Raptors",
-    "p": 0.579,
-    "tie": 0.036,
+    "p": 0.592,
+    "tie": 0.035,
     "name": "1st half"
    },
    "sport": "NBA",
@@ -1429,13 +1457,13 @@
     "opp": "Hornets",
     "market": "ml",
     "line": null,
-    "odds": -215,
-    "p": 0.644,
-    "win_p": 0.644,
+    "odds": -237,
+    "p": 0.663,
+    "win_p": 0.663,
     "reasons": [
      "the stronger team",
-     "opponent drama: coach fired",
-     "wins inside - the glass / few 3s (beat its price 3 of 3 seasons)"
+     "sharp money moving this way",
+     "opponent drama: coach fired"
     ]
    }
   },
@@ -1505,7 +1533,7 @@
    "emoji": "\ud83c\udfc0",
    "h1": {
     "team": "Bulls",
-    "p": 0.526,
+    "p": 0.537,
     "tie": 0.036,
     "name": "1st half"
    },
@@ -1521,9 +1549,9 @@
     "opp": "Nets",
     "market": "ml",
     "line": null,
-    "odds": -144,
-    "p": 0.567,
-    "win_p": 0.567,
+    "odds": -155,
+    "p": 0.583,
+    "win_p": 0.583,
     "reasons": [
      "the stronger team"
     ]
@@ -1535,7 +1563,7 @@
    "emoji": "\ud83c\udfc0",
    "h1": {
     "team": "Warriors",
-    "p": 0.534,
+    "p": 0.547,
     "tie": 0.036,
     "name": "1st half"
    },
@@ -1551,11 +1579,12 @@
     "opp": "Pelicans",
     "market": "ml",
     "line": null,
-    "odds": -149,
-    "p": 0.584,
-    "win_p": 0.584,
+    "odds": -161,
+    "p": 0.603,
+    "win_p": 0.603,
     "reasons": [
      "the stronger team",
+     "sharp money moving this way",
      "wins inside - the glass / few 3s (beat its price 3 of 3 seasons)"
     ]
    }
@@ -1615,7 +1644,7 @@
     "line": 6.5,
     "odds": -104,
     "p": 0.506,
-    "win_p": 0.294,
+    "win_p": 0.293,
     "reasons": [
      "better QB play lately"
     ]
