@@ -1,17 +1,17 @@
 {
  "all": {
-  "n": 179,
-  "beat": 64,
+  "n": 180,
+  "beat": 65,
   "same": 71,
   "worse": 44,
-  "avg_pts": 0.35
+  "avg_pts": 0.36
  },
  "unit_plays": {
-  "n": 179,
-  "beat": 64,
+  "n": 180,
+  "beat": 65,
   "same": 71,
   "worse": 44,
-  "avg_pts": 0.35
+  "avg_pts": 0.36
  },
  "by_kind": {
   "dog": {
@@ -29,8 +29,8 @@
    "avg_pts": 1.16
   },
   "play": {
-   "n": 122,
-   "beat": 45,
+   "n": 123,
+   "beat": 46,
    "same": 46,
    "worse": 31,
    "avg_pts": 0.38
@@ -80,11 +80,11 @@
    "avg_pts": 0.69
   },
   "nhl": {
-   "n": 59,
-   "beat": 18,
+   "n": 60,
+   "beat": 19,
    "same": 26,
    "worse": 15,
-   "avg_pts": 0.19
+   "avg_pts": 0.2
   }
  },
  "lock_by_size": {
@@ -2706,6 +2706,20 @@
    "pts": 2.0,
    "units": 0.5,
    "result": "lost"
+  },
+  {
+   "date": "2026-12-06",
+   "kind": "play",
+   "lean": false,
+   "league": "nhl",
+   "team": "Ducks",
+   "market": "ml",
+   "line": null,
+   "odds": -148,
+   "close": -155,
+   "pts": 1.1,
+   "units": 0.5,
+   "result": "won"
   },
   {
    "date": "2026-12-06",
