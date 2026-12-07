@@ -1,4 +1,3 @@
-   no units on Green Bay: missing J. Overway, J. Edwards
    no units on New Mexico St: missing S. Payne, G. Warren
    no units on Northwestern: missing J. Hodge, R. Soulis, L. McEldon
    no units on Oregon: missing T. Bol Bowen, T. Riley IV, J. Johnson
@@ -2862,18 +2861,18 @@ tennis first-set lines: 0 first-set winner markets seen (0 matches with any set 
 tennis odds: no new prices this run - the last prices stay (odds api: odds api sports list: HTTP Error 401: Unauthorized)
 1H line log: 0 rows (0 with a 1st-half line) from 63 AN games
 source check (2.2s): plain requests answered by 206 of 209 sources - quiet: espn_depth_ncaaf, rotowire_ncaab, rotowire_ncaaf
-sync: 134528 games stored, 58 calls, 0 failed, 16s
-odds history: 1 games got odds, 59 calls, 0 failed, 8s
+sync: 134528 games stored, 58 calls, 0 failed, 10s
+odds history: 1 games got odds, 59 calls, 0 failed, 5s
 player stats: 5 box scores added, 5 to fetch, 0 failed, 1s
-weather: 21 games got weather, 0 new stadiums located, 4s
+weather: 21 games got weather, 0 new stadiums located, 3s
 4th-down rates: 32 NFL teams
 news: 0 new drama tags
 goalies: 6 games on the page, 4 matched, 8 confirmed
-qb depth charts: {'nfl': 1} read, 0s
+qb depth charts: {'nfl': 3} read, 0s
 nfl starters (snap counts): 0 teams read
 nba rosters: 30 teams as of 2026-12-06, 0 failed, 0 moves
 beat the close: unit plays 63 of 178 better than the close, avg +0.3 pts
-tuned in 143s: mlb trust 4% acc 58.6%, nba trust 2% acc 70.6%, ncaab trust 4% acc 68.7%, ncaaf trust 13% acc 66.7%, nfl trust 31% acc 67.3%, nhl trust 2% acc 57.3%
+tuned in 85s: mlb trust 4% acc 58.6%, nba trust 2% acc 70.6%, ncaab trust 4% acc 68.7%, ncaaf trust 13% acc 66.7%, nfl trust 31% acc 67.3%, nhl trust 2% acc 57.3%
 cover study: nba big favorites covered 50% of 3731 (adjust +0.01); ncaab big favorites covered 49% of 13319 (adjust -0.03); ncaaf big favorites covered 50% of 3860 (adjust +0.05); nfl big favorites covered 48% of 538 (adjust +0.01)
 comeback study: nfl 2392 games s=1.3 w=1.50 m=+0.0 loss 0.478->0.470; ncaaf 6798 games s=1.2 w=1.25 m=+0.0 loss 0.377->0.374; nba 10558 games s=1.7 w=1.75 m=+0.0 loss 0.508->0.473; mlb 19858 games s=0.9 w=0.75 m=+0.0 loss 0.455->0.455; nhl 10523 games s=1.2 w=1.50 m=+0.0 loss 0.510->0.507; ncaab 31409 games s=1.3 w=1.50 m=-0.1 loss 0.429->0.413
 halves study: nfl 2401 games: 1st half gets 52% of the edge (sd 10.24), 2nd 40%; 1st half leader wins 78%, tied 7%; ncaaf 6799 games: 1st half gets 60% of the edge (sd 11.79), 2nd 43%; 1st half leader wins 81%, tied 7%; nba 10558 games: 1st half gets 60% of the edge (sd 10.87), 2nd 43%; 1st half leader wins 74%, tied 3%; ncaab 31409 games: 1st half gets 63% of the edge (sd 9.14), 2nd 52%; 1st half leader wins 77%, tied 4%; mlb 20092 games: first 5 innings gets 67% of the edge (sd 3.34), 2nd 23%; first 5 innings leader wins 83%, tied 15%; nhl 10524 games: 1st period gets 28% of the edge (sd 1.3), 2nd 77%; 1st period leader wins 74%, tied 34%
@@ -2913,7 +2912,7 @@ ACTIVE ncaab wednesday: favorites win 177-55 (prices said 174.2) (9 straight) ->
 ACTIVE mlb monday: over 146-116 (6 straight) -> coin flip
 ACTIVE ncaaf saturday: home team wins 655-445 (prices said 647.2) (8 straight) -> coin flip · next: Prairie View @ SC State, Youngstown St @ S Dakota St, Navy @ Army
 totals study: {'nfl': (0.521, False), 'ncaaf': (0.5008, False), 'nba': (0.5187, False), 'ncaab': (0.5202, False), 'mlb': (0.4862, False), 'nhl': (0.4833, False)}
-public splits: 25 upcoming games
+public splits: 22 upcoming games
 self-check: 248 graded picks - we said 48%, they hit 54% (hitting at or above what we said)
   market:ml: 227 graded, said 47%, hit 54% - hitting at or above what we said
   drama:none: 223 graded, said 48%, hit 56% - hitting at or above what we said
@@ -2982,12 +2981,13 @@ extra edge now needed: none
    ncaaf web injuries: only 5 rows - not used
    ncaaf injury page: 222 stale rows dropped (a note dated before a game the player played since)
    ncaaf injury page: 138 schools (588 players), 138 matched, 0 unmatched
+   early play held by the pick check: Colts 184: qb unsettled - the quarterback changed in the last 2 games (Daniel Jones -> Daniel Jones -> Anthony Richardson Sr.)
    ncaaf web injuries: only 5 rows - not used
    ncaaf injury page: 222 stale rows dropped (a note dated before a game the player played since)
    ncaaf injury page: 138 schools (588 players), 138 matched, 0 unmatched
    ncaab web injuries: only 5 rows - not used
-   ncaab injury page: 16 stale rows dropped (a note dated before a game the player played since)
-   ncaab injury page: 365 schools (128 players), 365 matched, 0 unmatched
+   ncaab injury page: 17 stale rows dropped (a note dated before a game the player played since)
+   ncaab injury page: 365 schools (129 players), 365 matched, 0 unmatched
 tennis sync: 74174 matches stored, 18 calls, 0 failed
 tennis study ATP: 26336 rated matches, acc 0.6455 (surface ratings alone 0.644), loss 0.6283 vs 0.6294, own weights [-0.004, 0.826, 0.073, 0.159, 0.421, 0.05, 0.05]
 tennis study ATP life factors vs current loss 0.6283: experience 0.6277 (+0.64 mnats, z 0.74), age 0.6269 (+1.38 mnats, z 0.97), young_vs_aging 0.6281 (+0.24 mnats, z 0.58), last_match 0.6256 (+2.73 mnats, z 1.93), streaks 0.6287 (-0.42 mnats, z -0.41), first_set 0.6276 (+0.74 mnats, z 1.12), injury 0.6293 (-0.94 mnats, z -1.45), travel 0.6283 (+0.02 mnats, z 0.43) -> none kept (weights 0) · 2000/2000 graded matches have both ages
@@ -2997,4 +2997,4 @@ tennis odds: THE ODDS API FAILED (odds api sports list: HTTP Error 401: Unauthor
 tennis first-set lines: 0 first-set winner markets seen (0 matches with any set market)
 tennis odds: no new prices this run - the last prices stay (odds api: odds api sports list: HTTP Error 401: Unauthorized)
 1H line log: 3 rows (1 with a 1st-half line) from 63 AN games
-source check (0.4s): plain requests answered by 206 of 209 sources - quiet: espn_depth_ncaaf, rotowire_ncaab, rotowire_ncaaf
+source check (1.5s): plain requests answered by 206 of 209 sources - quiet: espn_depth_ncaaf, rotowire_ncaab, rotowire_ncaaf
