@@ -37884,3 +37884,23 @@ DEX: $950.63 (-49.37) · Scammed: 1 (-$25.00)
 [2026-12-06 23:04 UTC] crypto/breakout  equity $477.30 (-4.5%) 0 open  market DOWN
 [2026-12-06 23:04 UTC] crypto/hold_btc  equity $295.20 (-41.0%) 1 open  market DOWN
    social heat top: STRK 40 (40/0/0), BTC 37 (37/0/0), TRUMP 35 (35/0/0), PENGU 32 (32/0/0), ALGO 29 (29/0/0)
+   dex screen: REJECT ANTS@base liq $2,825,229 - top-10 holders 73%; lp locked 0% < 95%
+   dex screen: REJECT SI@solana liq $16,944,050 - top-10 holders 100%
+   dex screen: REJECT SI@solana liq $489,852 - transfer_fee_upgradable; lp holders unknown
+   dex screen: REJECT DRV@solana liq $382,405,475 - top-10 holders 100%
+   dex screen: REJECT DRV@ethereum liq $972,140 - goplus partial data: is_honeypot/cannot_sell_all unknown; goplus partial data: is_mintable/hidden_owner/can_take_back_ownership/owner_change_balance/transfer_pausable/is_blacklisted/selfdestruct unknown; is_proxy; top-10 holders 81%; lp locked 0% < 95%
+   dex screen: REJECT DRV@base liq $2,911,048 - goplus partial data: is_honeypot unknown; goplus partial data: is_mintable/hidden_owner/can_take_back_ownership/owner_change_balance/transfer_pausable/is_blacklisted/selfdestruct unknown; honeypot_with_same_creator; is_proxy; top-10 holders 54%
+   dex screen: UNREACHABLE BLEP@ethereum liq $107,836 - goplus partial data: cannot_sell_all unknown; honeypot.is unreachable
+   dex scanner: 2,678 pools (solana 1,750 / base 574 / ethereum 354), refresh cycle 110s (hot 106s), 3023 calls (128 feed, 429s 1, failed 2), 86,819 refreshed (11289 no pair), +207 added / -79 dropped (dead 65, stale 14, cap 0), movers 0 + warming 0 -> queued 0, screened 0 (passed 0), bought 0
+   dex weekly: screened 1470, passed 138, trades 0, closed 1 (P/L $-24.37; by tier A $-24.37/1 B $+0.00/0 C $+0.00/0), scammed 0 (cost $+0.00), rejected-that-rugged 71/301, rejected-that-ran-up 26/301
+   dex screen: REJECT TTWO@solana liq $254,883 - freeze authority; mint authority; balance_mutable_authority; transfer hook; lp holders unknown
+[2026-12-07 00:04 UTC] crypto/early_mover equity $0.00 (-100.0%) 0 open  market DOWN
+[2026-12-07 00:04 UTC] crypto/mover     equity $73.16 (-85.4%) 1 open  market DOWN
+[2026-12-07 00:04 UTC] crypto/announce  equity $480.79 (-3.8%) 0 open  market DOWN
+[2026-12-07 00:04 UTC] crypto/chaser    equity $500.00 (+0.0%) 0 open  market DOWN
+[2026-12-07 00:04 UTC] crypto/social_heat equity $281.61 (-43.7%) 2 open  market DOWN
+[2026-12-07 00:04 UTC] crypto/breakout10 equity $385.19 (-23.0%) 0 open  market DOWN
+[2026-12-07 00:04 UTC] crypto/momentum  equity $418.69 (-16.3%) 0 open  market DOWN
+[2026-12-07 00:04 UTC] crypto/breakout  equity $477.30 (-4.5%) 0 open  market DOWN
+[2026-12-07 00:04 UTC] crypto/hold_btc  equity $298.11 (-40.4%) 1 open  market DOWN
+   social heat top: TRUMP 43 (35/0/8), BTC 40 (40/0/0), STRK 37 (37/0/0), PENGU 32 (32/0/0), NEAR 29 (29/0/0)
