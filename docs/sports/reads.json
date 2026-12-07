@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-07T17:57Z",
+ "updated": "2026-12-07T18:09Z",
  "games": [
   {
    "id": "ncaab:401926209",
@@ -636,9 +636,9 @@
     "opp": "Cowboys",
     "market": "ml",
     "line": null,
-    "odds": -273,
-    "p": 0.661,
-    "win_p": 0.661,
+    "odds": -276,
+    "p": 0.66,
+    "win_p": 0.66,
     "reasons": [
      "the stronger team",
      "sharp money moving this way"
@@ -713,8 +713,8 @@
    "emoji": "\ud83c\udfd2",
    "h1": {
     "team": "Panthers",
-    "p": 0.371,
-    "tie": 0.299,
+    "p": 0.392,
+    "tie": 0.298,
     "name": "1st period"
    },
    "sport": "NHL",
@@ -729,9 +729,9 @@
     "opp": "Panthers",
     "market": "spread",
     "line": 1.5,
-    "odds": -250,
-    "p": 0.678,
-    "win_p": 0.46,
+    "odds": -192,
+    "p": 0.638,
+    "win_p": 0.422,
     "reasons": []
    }
   },
@@ -772,8 +772,8 @@
    "emoji": "\ud83c\udfd2",
    "h1": {
     "team": "Senators",
-    "p": 0.388,
-    "tie": 0.298,
+    "p": 0.424,
+    "tie": 0.294,
     "name": "1st period"
    },
    "sport": "NHL",
@@ -784,14 +784,17 @@
    "why": "no_value",
    "board": null,
    "lean": {
-    "team": "Ducks",
-    "opp": "Senators",
-    "market": "spread",
-    "line": 1.5,
-    "odds": -200,
-    "p": 0.645,
-    "win_p": 0.429,
-    "reasons": []
+    "team": "Senators",
+    "opp": "Ducks",
+    "market": "ml",
+    "line": null,
+    "odds": -205,
+    "p": 0.65,
+    "win_p": 0.65,
+    "reasons": [
+     "the stronger team",
+     "sharp money moving this way"
+    ]
    }
   },
   {
@@ -800,8 +803,8 @@
    "emoji": "\ud83c\udfd2",
    "h1": {
     "team": "Jets",
-    "p": 0.388,
-    "tie": 0.298,
+    "p": 0.375,
+    "tie": 0.299,
     "name": "1st period"
    },
    "sport": "NHL",
@@ -809,17 +812,19 @@
    "start": "2026-12-09T00:00Z",
    "away": "Flyers",
    "home": "Jets",
-   "why": "no_value",
+   "why": "tight",
    "board": null,
    "lean": {
     "team": "Flyers",
     "opp": "Jets",
     "market": "spread",
     "line": 1.5,
-    "odds": -222,
-    "p": 0.645,
-    "win_p": 0.429,
-    "reasons": []
+    "odds": -218,
+    "p": 0.671,
+    "win_p": 0.454,
+    "reasons": [
+     "sharp money moving this way"
+    ]
    }
   },
   {
@@ -828,7 +833,7 @@
    "emoji": "\ud83c\udfd2",
    "h1": {
     "team": "Golden Knights",
-    "p": 0.371,
+    "p": 0.351,
     "tie": 0.299,
     "name": "1st period"
    },
@@ -840,14 +845,16 @@
    "why": "no_value",
    "board": null,
    "lean": {
-    "team": "Canadiens",
-    "opp": "Golden Knights",
+    "team": "Golden Knights",
+    "opp": "Canadiens",
     "market": "spread",
     "line": 1.5,
     "odds": -250,
-    "p": 0.673,
-    "win_p": 0.456,
-    "reasons": []
+    "p": 0.718,
+    "win_p": 0.501,
+    "reasons": [
+     "the stronger team"
+    ]
    }
   },
   {
@@ -856,8 +863,8 @@
    "emoji": "\ud83c\udfd2",
    "h1": {
     "team": "Hurricanes",
-    "p": 0.431,
-    "tie": 0.293,
+    "p": 0.495,
+    "tie": 0.28,
     "name": "1st period"
    },
    "sport": "NHL",
@@ -865,18 +872,19 @@
    "start": "2026-12-09T00:00Z",
    "away": "Rangers",
    "home": "Hurricanes",
-   "why": "no_value",
+   "why": "tight",
    "board": null,
    "lean": {
     "team": "Hurricanes",
     "opp": "Rangers",
-    "market": "ml",
-    "line": null,
-    "odds": -222,
-    "p": 0.664,
-    "win_p": 0.664,
+    "market": "spread",
+    "line": -1.5,
+    "odds": -125,
+    "p": 0.582,
+    "win_p": 0.773,
     "reasons": [
-     "the stronger team"
+     "the stronger team",
+     "sharp money moving this way"
     ]
    }
   },
@@ -886,8 +894,8 @@
    "emoji": "\ud83c\udfd2",
    "h1": {
     "team": "Penguins",
-    "p": 0.381,
-    "tie": 0.299,
+    "p": 0.43,
+    "tie": 0.293,
     "name": "1st period"
    },
    "sport": "NHL",
@@ -898,14 +906,17 @@
    "why": "no_value",
    "board": null,
    "lean": {
-    "team": "Blackhawks",
-    "opp": "Penguins",
-    "market": "spread",
-    "line": 1.5,
-    "odds": -222,
-    "p": 0.659,
-    "win_p": 0.442,
-    "reasons": []
+    "team": "Penguins",
+    "opp": "Blackhawks",
+    "market": "ml",
+    "line": null,
+    "odds": -218,
+    "p": 0.663,
+    "win_p": 0.663,
+    "reasons": [
+     "sharp money moving this way",
+     "the stronger team"
+    ]
    }
   },
   {
@@ -913,8 +924,8 @@
    "league": "nhl",
    "emoji": "\ud83c\udfd2",
    "h1": {
-    "team": "Avalanche",
-    "p": 0.366,
+    "team": "Blues",
+    "p": 0.353,
     "tie": 0.299,
     "name": "1st period"
    },
@@ -926,13 +937,13 @@
    "why": "no_value",
    "board": null,
    "lean": {
-    "team": "Blues",
-    "opp": "Avalanche",
+    "team": "Avalanche",
+    "opp": "Blues",
     "market": "spread",
     "line": 1.5,
-    "odds": -278,
-    "p": 0.682,
-    "win_p": 0.467,
+    "odds": -245,
+    "p": 0.712,
+    "win_p": 0.494,
     "reasons": []
    }
   },
@@ -942,8 +953,8 @@
    "emoji": "\ud83c\udfd2",
    "h1": {
     "team": "Wild",
-    "p": 0.365,
-    "tie": 0.299,
+    "p": 0.397,
+    "tie": 0.297,
     "name": "1st period"
    },
    "sport": "NHL",
@@ -958,9 +969,9 @@
     "opp": "Wild",
     "market": "spread",
     "line": 1.5,
-    "odds": -250,
-    "p": 0.69,
-    "win_p": 0.472,
+    "odds": -180,
+    "p": 0.627,
+    "win_p": 0.411,
     "reasons": []
    }
   },
@@ -970,8 +981,8 @@
    "emoji": "\ud83c\udfd2",
    "h1": {
     "team": "Predators",
-    "p": 0.391,
-    "tie": 0.298,
+    "p": 0.38,
+    "tie": 0.299,
     "name": "1st period"
    },
    "sport": "NHL",
@@ -986,10 +997,12 @@
     "opp": "Predators",
     "market": "spread",
     "line": 1.5,
-    "odds": -222,
-    "p": 0.633,
-    "win_p": 0.414,
-    "reasons": []
+    "odds": -218,
+    "p": 0.656,
+    "win_p": 0.438,
+    "reasons": [
+     "sharp money moving this way"
+    ]
    }
   },
   {
@@ -1028,7 +1041,7 @@
    "emoji": "\ud83c\udfd2",
    "h1": {
     "team": "Sharks",
-    "p": 0.354,
+    "p": 0.375,
     "tie": 0.299,
     "name": "1st period"
    },
@@ -1044,9 +1057,9 @@
     "opp": "Sharks",
     "market": "spread",
     "line": 1.5,
-    "odds": -278,
-    "p": 0.71,
-    "win_p": 0.493,
+    "odds": -218,
+    "p": 0.671,
+    "win_p": 0.453,
     "reasons": []
    }
   }
