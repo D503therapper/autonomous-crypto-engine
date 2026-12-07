@@ -38511,3 +38511,16 @@ $BITF: possibly delisted; no price data found  (period=407d)
 [2026-12-07 19:06 UTC] stocks/trend     equity $414.54 (-17.1%) 4 open  market DOWN
 [2026-12-07 19:06 UTC] stocks/hold_spy  equity $471.60 (-5.7%) 1 open  market DOWN
    social heat top: STRK 43 (37/0/6), BTC 40 (40/0/0), TAO 35 (35/0/0), TRUMP 32 (32/0/0), HYPE 27 (27/0/0)
+   footprint: CRO: footprint 3/4 (drift+hikes+rising_lows) 48h +9.9%, 6 volume hikes, 21% quiet hours @ 0.03454
+   footprint: LTC: footprint 3/4 (drift+hikes+rising_lows) 48h +8.1%, 5 volume hikes, 10% quiet hours @ 34.811
+   footprint: SUI: footprint 3/4 (drift+quiet+hikes) 48h +6.2%, 3 volume hikes, 77% quiet hours @ 0.58531
+   dex screen: REJECT SPYX@solana liq $204,374 - freeze authority; mint authority; balance_mutable_authority; transfer hook; top-10 holders 64%; lp holders unknown
+   dex screen: PASS SPX@ethereum liq $7,178,791
+   dex screen: REJECT ZCAT@solana liq $484,223 - lp holders unknown; rugcheck lp locked 65% < 95%
+   dex screen: PASS NEET@solana liq $1,119,329
+   dex screen: REJECT AMC@ethereum liq $102,065 - goplus partial data: cannot_sell_all unknown; lp locked 0% < 95%
+   dex screen: REJECT VELVET@base liq $1,118,468 - goplus partial data: is_honeypot/cannot_sell_all unknown; goplus partial data: is_mintable/hidden_owner/can_take_back_ownership/owner_change_balance/transfer_pausable/is_blacklisted/selfdestruct unknown; is_proxy; top-10 holders 70%; lp locked 0% < 95%
+   dex screen: REJECT BITCOINER@ethereum liq $127,482 - goplus partial data: cannot_sell_all unknown; lp locked 0% < 95%
+   dex screen: REJECT TTWO@solana liq $245,087 - freeze authority; mint authority; balance_mutable_authority; transfer hook; lp holders unknown
+   dex screen: REJECT SOGNI@base liq $584,681 - goplus partial data: cannot_sell_all unknown; is_mintable; top-10 holders 106%; lp locked 0% < 95%
+   dex screen: REJECT ZRO@ethereum liq $226,665 - lp locked 0% < 95%
