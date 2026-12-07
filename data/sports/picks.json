@@ -39254,6 +39254,12 @@
     ],
     "day_game_me": false,
     "dec": 1.9523809523809523,
+    "decider": {
+     "h": "23-15",
+     "s": "75-50",
+     "type": "blowout",
+     "win": "away"
+    },
     "def_first": false,
     "dog_ctx": {
      "cw5": 0,
@@ -39279,6 +39285,10 @@
     "fbs_game": null,
     "fired_on": null,
     "first_timer": false,
+    "flow": {
+     "a": "23,52",
+     "h": "15,35"
+    },
     "form_state": [
      94.0,
      2,
@@ -39360,7 +39370,7 @@
     "rep_off_wait": {},
     "rep_status": {},
     "rested_vs_b2b": false,
-    "result": null,
+    "result": "won",
     "revenge": false,
     "road_opener": false,
     "roster_cut": [
@@ -39369,7 +39379,9 @@
     ],
     "roster_new": 0.147,
     "roster_tin": 0.554,
+    "score": "Tulsa 75 @ Missouri St 50",
     "season_games": null,
+    "settled": "2026-12-07T02:15Z",
     "side": "away",
     "sold": [
      "\ud83e\ude91|18.3",
@@ -39412,17 +39424,19 @@
    }
   ],
   "p_hit": 0.495,
-  "pnl": 0.0,
+  "pnl": 95.24,
   "posted": "2026-12-06T16:00Z",
   "round": 1,
+  "settled": "2026-12-07T02:15Z",
   "stack_play": {
    "line": -11.5,
    "n": 4,
    "stack": 0.09
   },
   "stake": 100.0,
-  "status": "open",
-  "tier": "value"
+  "status": "won",
+  "tier": "value",
+  "units": 0.5
  },
  {
   "american": -108,
