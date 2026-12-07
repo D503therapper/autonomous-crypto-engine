@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-07T10:15Z",
+ "updated": "2026-12-07T11:22Z",
  "games": [
   {
    "id": "nhl:401892877",
@@ -111,7 +111,7 @@
     "opp": "Devils",
     "market": "spread",
     "line": 1.5,
-    "odds": -205,
+    "odds": -198,
     "p": 0.625,
     "win_p": 0.406,
     "reasons": []
@@ -511,7 +511,7 @@
    "emoji": "\ud83c\udfc0",
    "h1": {
     "team": "Warriors",
-    "p": 0.533,
+    "p": 0.54,
     "tie": 0.036,
     "name": "1st half"
    },
@@ -527,9 +527,9 @@
     "opp": "Pelicans",
     "market": "ml",
     "line": null,
-    "odds": -148,
-    "p": 0.582,
-    "win_p": 0.582,
+    "odds": -155,
+    "p": 0.593,
+    "win_p": 0.593,
     "reasons": [
      "the stronger team",
      "wins inside - the glass / few 3s (beat its price 3 of 3 seasons)"
@@ -573,7 +573,7 @@
    "emoji": "\ud83c\udfc8",
    "h1": {
     "team": "Seahawks",
-    "p": 0.611,
+    "p": 0.609,
     "tie": 0.037,
     "name": "1st half"
    },
@@ -582,18 +582,19 @@
    "start": "2026-12-08T01:15Z",
    "away": "Cowboys",
    "home": "Seahawks",
-   "why": "coin_flip",
+   "why": "no_value",
    "board": null,
    "lean": {
-    "team": "Cowboys",
-    "opp": "Seahawks",
-    "market": "spread",
-    "line": 6.5,
-    "odds": -108,
-    "p": 0.506,
-    "win_p": 0.296,
+    "team": "Seahawks",
+    "opp": "Cowboys",
+    "market": "ml",
+    "line": null,
+    "odds": -298,
+    "p": 0.684,
+    "win_p": 0.684,
     "reasons": [
-     "better QB play lately"
+     "the stronger team",
+     "sharp money moving this way"
     ]
    }
   },
