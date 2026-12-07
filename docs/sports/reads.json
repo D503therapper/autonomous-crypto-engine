@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-07T02:31Z",
+ "updated": "2026-12-07T03:24Z",
  "games": [
   {
    "id": "ncaab:401921881",
@@ -877,8 +877,8 @@
    "away": "Clippers",
    "home": "Timberwolves",
    "h1": null,
-   "why": "started",
-   "done": false,
+   "why": "final",
+   "done": true,
    "board": null,
    "lean": null
   },
@@ -922,8 +922,8 @@
    "away": "Oilers",
    "home": "Blackhawks",
    "h1": null,
-   "why": "started",
-   "done": false,
+   "why": "final",
+   "done": true,
    "board": null,
    "lean": null
   },
@@ -937,8 +937,8 @@
    "away": "Senators",
    "home": "Canadiens",
    "h1": null,
-   "why": "started",
-   "done": false,
+   "why": "final",
+   "done": true,
    "board": null,
    "lean": null
   },
@@ -1023,8 +1023,8 @@
    "away": "Vanderbilt",
    "home": "California",
    "h1": null,
-   "why": "started",
-   "done": false,
+   "why": "final",
+   "done": true,
    "board": null,
    "lean": null
   },
@@ -1092,8 +1092,8 @@
    "emoji": "\ud83c\udfc0",
    "h1": {
     "team": "Mississippi St",
-    "p": 0.924,
-    "tie": 0.014,
+    "p": 0.935,
+    "tie": 0.013,
     "name": "1st half"
    },
    "sport": "College Basketball",
@@ -1107,10 +1107,10 @@
     "team": "Alabama A&M",
     "opp": "Mississippi St",
     "market": "spread",
-    "line": 25.5,
-    "odds": -105,
-    "p": 0.52,
-    "win_p": 0.026,
+    "line": 26.5,
+    "odds": -114,
+    "p": 0.521,
+    "win_p": 0.021,
     "reasons": [
      "sharp money moving this way"
     ]
@@ -1180,8 +1180,8 @@
    "emoji": "\ud83c\udfc0",
    "h1": {
     "team": "Lamar",
-    "p": 0.799,
-    "tie": 0.029,
+    "p": 0.815,
+    "tie": 0.028,
     "name": "1st half"
    },
    "sport": "College Basketball",
@@ -1198,10 +1198,8 @@
     "line": 12.5,
     "odds": -114,
     "p": 0.506,
-    "win_p": 0.12,
-    "reasons": [
-     "sharp money moving this way"
-    ]
+    "win_p": 0.106,
+    "reasons": []
    }
   },
   {
@@ -1226,9 +1224,9 @@
     "opp": "Heat",
     "market": "ml",
     "line": null,
-    "odds": -115,
-    "p": 0.507,
-    "win_p": 0.507,
+    "odds": -114,
+    "p": 0.506,
+    "win_p": 0.506,
     "reasons": []
    }
   },
@@ -1238,7 +1236,7 @@
    "emoji": "\ud83c\udfc0",
    "h1": {
     "team": "SE Louisiana",
-    "p": 0.489,
+    "p": 0.487,
     "tie": 0.044,
     "name": "1st half"
    },
@@ -1254,9 +1252,9 @@
     "opp": "Hou Christian",
     "market": "ml",
     "line": null,
-    "odds": -110,
-    "p": 0.514,
-    "win_p": 0.514,
+    "odds": -105,
+    "p": 0.511,
+    "win_p": 0.511,
     "reasons": [
      "wins inside - the glass / few 3s (beat its price 3 of 3 seasons)"
     ]
@@ -1298,8 +1296,8 @@
    "emoji": "\ud83c\udfc0",
    "h1": {
     "team": "Mercyhurst",
-    "p": 0.577,
-    "tie": 0.042,
+    "p": 0.56,
+    "tie": 0.043,
     "name": "1st half"
    },
    "sport": "College Basketball",
@@ -1314,9 +1312,9 @@
     "opp": "Coppin St",
     "market": "ml",
     "line": null,
-    "odds": -190,
-    "p": 0.632,
-    "win_p": 0.632,
+    "odds": -170,
+    "p": 0.61,
+    "win_p": 0.61,
     "reasons": []
    }
   },
@@ -1326,8 +1324,8 @@
    "emoji": "\ud83c\udfc0",
    "h1": {
     "team": "Seton Hall",
-    "p": 0.925,
-    "tie": 0.014,
+    "p": 0.939,
+    "tie": 0.012,
     "name": "1st half"
    },
    "sport": "College Basketball",
@@ -1341,10 +1339,10 @@
     "team": "NJIT",
     "opp": "Seton Hall",
     "market": "spread",
-    "line": 25.5,
-    "odds": -105,
-    "p": 0.52,
-    "win_p": 0.026,
+    "line": 24.5,
+    "odds": -104,
+    "p": 0.519,
+    "win_p": 0.019,
     "reasons": []
    }
   },
@@ -1354,8 +1352,8 @@
    "emoji": "\ud83c\udfc0",
    "h1": {
     "team": "Penn",
-    "p": 0.539,
-    "tie": 0.043,
+    "p": 0.575,
+    "tie": 0.042,
     "name": "1st half"
    },
    "sport": "College Basketball",
@@ -1370,11 +1368,12 @@
     "opp": "Lafayette",
     "market": "ml",
     "line": null,
-    "odds": -155,
-    "p": 0.582,
-    "win_p": 0.582,
+    "odds": -180,
+    "p": 0.629,
+    "win_p": 0.629,
     "reasons": [
-     "the stronger team"
+     "the stronger team",
+     "sharp money moving this way"
     ]
    }
   },
@@ -1384,8 +1383,8 @@
    "emoji": "\ud83c\udfc0",
    "h1": {
     "team": "LMU",
-    "p": 0.753,
-    "tie": 0.033,
+    "p": 0.727,
+    "tie": 0.035,
     "name": "1st half"
    },
    "sport": "College Basketball",
@@ -1399,11 +1398,13 @@
     "team": "FGCU",
     "opp": "LMU",
     "market": "spread",
-    "line": 9.5,
-    "odds": -111,
-    "p": 0.503,
-    "win_p": 0.166,
-    "reasons": []
+    "line": 8.5,
+    "odds": -110,
+    "p": 0.502,
+    "win_p": 0.194,
+    "reasons": [
+     "sharp money moving this way"
+    ]
    }
   },
   {
@@ -1472,8 +1473,8 @@
    "emoji": "\ud83c\udfc0",
    "h1": {
     "team": "Texas A&M-CC",
-    "p": 0.518,
-    "tie": 0.043,
+    "p": 0.592,
+    "tie": 0.042,
     "name": "1st half"
    },
    "sport": "College Basketball",
@@ -1488,13 +1489,13 @@
     "opp": "LSU N Orleans",
     "market": "ml",
     "line": null,
-    "odds": -145,
-    "p": 0.564,
-    "win_p": 0.564,
+    "odds": -205,
+    "p": 0.661,
+    "win_p": 0.661,
     "reasons": [
+     "sharp money moving this way",
      "the stronger team",
-     "rolling off a blowout win",
-     "wins inside - the glass / few 3s (beat its price 3 of 3 seasons)"
+     "rolling off a blowout win"
     ]
    }
   },
@@ -1504,7 +1505,7 @@
    "emoji": "\ud83c\udfc0",
    "h1": {
     "team": "Bulls",
-    "p": 0.527,
+    "p": 0.526,
     "tie": 0.036,
     "name": "1st half"
    },
@@ -1520,9 +1521,9 @@
     "opp": "Nets",
     "market": "ml",
     "line": null,
-    "odds": -145,
-    "p": 0.568,
-    "win_p": 0.568,
+    "odds": -144,
+    "p": 0.567,
+    "win_p": 0.567,
     "reasons": [
      "the stronger team"
     ]
@@ -1617,6 +1618,36 @@
     "win_p": 0.283,
     "reasons": [
      "better QB play lately"
+    ]
+   }
+  },
+  {
+   "id": "ncaab:401906810",
+   "league": "ncaab",
+   "emoji": "\ud83c\udfc0",
+   "h1": {
+    "team": "Oklahoma",
+    "p": 0.943,
+    "tie": 0.011,
+    "name": "1st half"
+   },
+   "sport": "College Basketball",
+   "season": "regular season",
+   "start": "2026-12-08T02:00Z",
+   "away": "Alabama St",
+   "home": "Oklahoma",
+   "why": "coin_flip",
+   "board": null,
+   "lean": {
+    "team": "Alabama St",
+    "opp": "Oklahoma",
+    "market": "spread",
+    "line": 26.5,
+    "odds": -110,
+    "p": 0.521,
+    "win_p": 0.017,
+    "reasons": [
+     "off a tune-up against a school that isn't Division I while Oklahoma just played a real game - teams in that spot beat the spread in 8 of 9 seasons"
     ]
    }
   },
