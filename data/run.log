@@ -37962,3 +37962,25 @@ error: failed to push some refs to 'https://githu
 [2026-12-07 05:06 UTC] crypto/breakout  equity $477.30 (-4.5%) 0 open  market DOWN
 [2026-12-07 05:06 UTC] crypto/hold_btc  equity $303.56 (-39.3%) 1 open  market DOWN
    social heat top: PENGU 40 (40/0/0), BTC 40 (35/0/5), STRK 37 (37/0/0), SOL 33 (24/0/9), NEAR 29 (29/0/0)
+   footprint: DOGE: footprint 3/4 (drift+hikes+rising_lows) 48h +7.5%, 6 volume hikes, 38% quiet hours @ 0.049617
+   footprint: ADA: footprint 3/4 (drift+hikes+rising_lows) 48h +7.3%, 4 volume hikes, 40% quiet hours @ 0.12992
+   dex screen: PASS FARTCOIN @solana liq $3,811,337
+   dex screen: REJECT SOL@ethereum liq $1,274,275 - goplus partial data: is_honeypot unknown; goplus partial data: is_mintable/hidden_owner/can_take_back_ownership/owner_change_balance/transfer_pausable/is_blacklisted/selfdestruct unknown; is_proxy
+   dex screen: REJECT JELLYJELLY@solana liq $3,277,810 - top-10 holders 74%
+   dex screen: REJECT NVDAC@base liq $2,261,974 - goplus partial data: is_honeypot/cannot_buy unknown; goplus partial data: is_mintable/hidden_owner/can_take_back_ownership/owner_change_balance/transfer_pausable/is_blacklisted/is_proxy/selfdestruct unknown; top-10 holders 79%; lp locked 0% < 95%
+   dex screen: REJECT SNDKC@base liq $1,001,659 - goplus partial data: is_honeypot/cannot_buy unknown; goplus partial data: is_mintable/hidden_owner/can_take_back_ownership/owner_change_balance/transfer_pausable/is_blacklisted/is_proxy/selfdestruct unknown; top-10 holders 81%; lp locked 0% < 95%
+   dex screen: REJECT MORPHO@base liq $497,331 - goplus partial data: is_honeypot unknown; goplus partial data: is_mintable/hidden_owner/can_take_back_ownership/owner_change_balance/transfer_pausable/is_blacklisted/selfdestruct unknown; is_proxy; top-10 holders 76%; lp locked 0% < 95%
+   dex screen: UNREACHABLE JESUS@ethereum liq $304,787 - goplus partial data: cannot_sell_all unknown; honeypot.is unreachable
+   dex screen: REJECT CELL@ethereum liq $120,370 - lp locked 0% < 95%
+   dex screen: REJECT CBBTC@ethereum liq $2,514,612 - goplus partial data: is_honeypot/cannot_sell_all unknown; goplus partial data: is_mintable/hidden_owner/can_take_back_ownership/owner_change_balance/transfer_pausable/is_blacklisted/selfdestruct unknown; is_proxy; top-10 holders 85%
+   dex scanner: 2,238 pools (solana 1,425 / base 491 / ethereum 322), refresh cycle 93s (hot 89s), 2982 calls (108 feed, 429s 0, failed 0), 86,216 refreshed (11929 no pair), +54 added / -61 dropped (dead 61, stale 0, cap 0), movers 0 + warming 0 -> queued 0, screened 0 (passed 0), bought 0
+[2026-12-07 06:06 UTC] crypto/early_mover equity $0.00 (-100.0%) 0 open  market DOWN
+[2026-12-07 06:06 UTC] crypto/mover     equity $73.69 (-85.3%) 2 open  market DOWN
+[2026-12-07 06:06 UTC] crypto/announce  equity $480.79 (-3.8%) 0 open  market DOWN
+[2026-12-07 06:06 UTC] crypto/chaser    equity $500.00 (+0.0%) 0 open  market DOWN
+[2026-12-07 06:06 UTC] crypto/social_heat equity $279.65 (-44.1%) 1 open  market DOWN
+[2026-12-07 06:06 UTC] crypto/breakout10 equity $385.19 (-23.0%) 0 open  market DOWN
+[2026-12-07 06:06 UTC] crypto/momentum  equity $418.69 (-16.3%) 0 open  market DOWN
+[2026-12-07 06:06 UTC] crypto/breakout  equity $477.30 (-4.5%) 0 open  market DOWN
+[2026-12-07 06:06 UTC] crypto/hold_btc  equity $306.48 (-38.7%) 1 open  market DOWN
+   social heat top: BTC 45 (40/0/5), PENGU 37 (37/0/0), STRK 32 (32/0/0), ALGO 29 (29/0/0), PONS 27 (19/0/8)
