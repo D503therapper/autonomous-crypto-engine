@@ -1,19 +1,15 @@
 {
- "at": "2026-12-07T16:54Z",
- "fixes": [
-  "studies overdue (9h) - started sports_studies.yml"
- ],
- "problems": [
-  "studies last ran 9h ago - restarted"
- ],
+ "at": "2026-12-07T17:38Z",
+ "fixes": [],
+ "problems": [],
  "ok": [
-  "live watcher fresh (50s)",
+  "live watcher fresh (78s)",
   "every finished pick graded",
   "scores route up (200)",
   "question box answers",
-  "card audit: 3 live cards, 27 lines - nothing false, outdated or senseless",
-  "double check: 16 injury / starter / price claims on 3 live cards - 3 confirmed by a second source, 13 single-sourced, 0 waiting on a game-day word \u00b7 single: Cowboys card (2026-12-07): T.J. Bass out - only ESPN says so; Cowboys card (2026-12-07): LT Overton out - only ESPN says so; Cowboys card (2026-12-07): Jonathan Mingo out - only ESPN says so; Cowboys card (2026-12-07): Jake Ferguson out - only ESPN says so",
-  "card quality: 100/100 on 3 live cards (bad lines the write-up put on them: 0, thin cards: 0, fact lines a card: 7.0, unit cards under the floor: 0)",
+  "card audit: 4 live cards, 36 lines - nothing false, outdated or senseless",
+  "double check: 20 injury / starter / price claims on 4 live cards - 4 confirmed by a second source, 16 single-sourced, 0 waiting on a game-day word \u00b7 single: Cowboys card (2026-12-07): T.J. Bass out - only ESPN says so; Cowboys card (2026-12-07): LT Overton out - only ESPN says so; Cowboys card (2026-12-07): Jonathan Mingo out - only ESPN says so; Cowboys card (2026-12-07): Jake Ferguson out - only ESPN says so",
+  "card quality: 100/100 on 4 live cards (bad lines the write-up put on them: 0, thin cards: 0, fact lines a card: 7.0, unit cards under the floor: 0)",
   "slate check: all 29 of today's games named, priced and looked at",
   "no failed workflows",
   "alerts: engine key works",
@@ -21,13 +17,19 @@
   "all 1 backup sources answering",
   "every live bet today saved",
   "every upcoming game has its real teams",
-  "simulator ran 8h ago",
-  "engine ran 2 min ago",
+  "studies ran 1h ago",
+  "simulator ran 9h ago",
+  "engine ran 45 min ago",
   "pacer running",
   "tennis slate on time",
   "main board up"
  ],
  "history": [
+  {
+   "at": "2026-12-07T17:38Z",
+   "fixes": [],
+   "problems": []
+  },
   {
    "at": "2026-12-07T16:54Z",
    "fixes": [
@@ -450,13 +452,6 @@
   {
    "at": "2026-12-06T09:20Z",
    "fixes": [],
-   "problems": []
-  },
-  {
-   "at": "2026-12-06T07:48Z",
-   "fixes": [
-    "live board 9 min stale with games on - sports-live.yml already running"
-   ],
    "problems": []
   }
  ]
