@@ -160,6 +160,35 @@ def _regular_now(lg, tid, now=None):
     return reg if reg and qb_starts(rows, team, now)[0].get(reg, 0) >= QB_REGULAR_MIN else None
 
 
+CHART_OVER_REG_FROM = "2026-12-07"   # 🏈 12/7 pre-board check (the Cowboys +236 card: "We on Cowboys: the Seahawks
+#   are without QB Drew Lock" - Lock was the FILL-IN: he started the Seahawks' games while Sam Darnold was hurt, so he
+#   held the most starts and read as "the regular"; Darnold started the last game and ESPN's depth chart has him first -
+#   the QB call 'chart + last start'). CLAUDE.md: when the depth chart confirms the man, the chart's word stands over the
+#   fill-in rule - the regular rule is for the no-chart path. From this date the regular is never added to the starters
+#   when the chart has CONFIRMED a different man (how 'chart + box' / 'chart + last start'); no chart, a chart that
+#   disagrees or an unknown call = the 11/16 reading. None = off.
+
+
+def _chart_names_other(lg, tid, reg, now=None):
+    """True when the team's depth chart has confirmed a starting QB other than `reg` (sports_qb.call 'chart ...')."""
+    from datetime import datetime, timezone
+    if CHART_OVER_REG_FROM is None:
+        return False
+    now = now or REGULAR_NOW or datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%MZ")
+    if now[:10] < CHART_OVER_REG_FROM:
+        return False
+    try:
+        import sports_qb
+        rows = [r for r in CACHE.get(lg) or [] if str(r.get("team")) == str(tid)]
+        if not rows:
+            return False
+        got = sports_qb.call(rows, lg, rows[0]["team"], now)
+    except Exception:                                        # noqa: BLE001 - the chart never breaks a board
+        return False
+    name = got.get("name")
+    return bool(name) and str(got.get("how") or "").startswith("chart") and not sports_qb.same(name, reg)
+
+
 def _starter_of(lg, tid, name):
     st = nba_starters(tid) if lg == "nba" else recent_starters(lg, tid, n=1 if lg in ("nfl", "ncaaf") else 3)
     #   (10/5, the owner: "⚠️ Cooper Rush (Falcons QB) is now out" - Rush started 2 of the Falcons' last 3, but Penix
@@ -169,7 +198,7 @@ def _starter_of(lg, tid, name):
         return None
     if lg in ("nfl", "ncaaf"):                          # 🏈 11/16: ...and the season's REGULAR starter is the starting
         reg = _regular_now(lg, tid)                     # QB too, whoever threw last (Kyler Murray on the out list read
-        if reg:                                         # 'backup' after one Wentz fill-in game - QB_REGULAR_FROM)
+        if reg and not _chart_names_other(lg, tid, reg):   # 'backup' after one Wentz fill-in game - QB_REGULAR_FROM)
             st = set(st) | {_nm(reg)}
     if _nm(name) in st:
         return True

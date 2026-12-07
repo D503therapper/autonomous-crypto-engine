@@ -1,5 +1,5 @@
 {
- "checked": "2026-12-06T17:56Z",
+ "checked": "2026-12-07T13:28Z",
  "leans": {
   "2026-10-01|Pittsburgh Steelers|Cleveland Browns|home": {
    "away": "Pittsburgh Steelers",
@@ -666,6 +666,17 @@
    "seen": "2026-11-28T21:56Z",
    "side": "away"
   },
+  "2026-12-06|Houston Texans|Pittsburgh Steelers|home": {
+   "away": "Houston Texans",
+   "date": "2026-12-06",
+   "home": "Pittsburgh Steelers",
+   "line": 2.5,
+   "price": null,
+   "rating": null,
+   "result": "won",
+   "seen": "2026-12-07T03:18Z",
+   "side": "home"
+  },
   "2026-12-06|Miami Dolphins|Denver Broncos|home": {
    "away": "Miami Dolphins",
    "date": "2026-12-06",
@@ -676,8 +687,19 @@
     "home",
     19.5
    ],
-   "result": null,
+   "result": "won",
    "seen": "2026-12-05T04:07Z",
+   "side": "home"
+  },
+  "2026-12-06|Philadelphia Eagles|Arizona Cardinals|home": {
+   "away": "Philadelphia Eagles",
+   "date": "2026-12-06",
+   "home": "Arizona Cardinals",
+   "line": 4.0,
+   "price": null,
+   "rating": null,
+   "result": "won",
+   "seen": "2026-12-06T23:28Z",
    "side": "home"
   },
   "2026-12-06|San Francisco 49ers|New York Giants|over": {
@@ -690,12 +712,40 @@
     "away",
     8.3
    ],
-   "result": null,
+   "result": "won",
    "seen": "2026-12-05T00:54Z",
    "side": "over"
+  },
+  "2026-12-07|Dallas Cowboys|Seattle Seahawks|away": {
+   "away": "Dallas Cowboys",
+   "date": "2026-12-07",
+   "home": "Seattle Seahawks",
+   "line": 7.0,
+   "price": null,
+   "rating": [
+    "home",
+    6.3
+   ],
+   "result": null,
+   "seen": "2026-12-06T20:07Z",
+   "side": "away"
+  },
+  "2026-12-07|Dallas Cowboys|Seattle Seahawks|under": {
+   "away": "Dallas Cowboys",
+   "date": "2026-12-07",
+   "home": "Seattle Seahawks",
+   "line": 51.5,
+   "price": null,
+   "rating": [
+    "home",
+    6.3
+   ],
+   "result": null,
+   "seen": "2026-12-06T20:07Z",
+   "side": "under"
   }
  },
- "read": "2026-12-06T16:52Z",
+ "read": "2026-12-07T13:28Z",
  "record": {
   "against_us": {
    "lost": 2,
@@ -705,17 +755,17 @@
   "all": {
    "lost": 23,
    "push": 0,
-   "won": 23
+   "won": 27
   },
   "sides": {
    "lost": 14,
    "push": 0,
-   "won": 17
+   "won": 20
   },
   "totals": {
    "lost": 9,
    "push": 0,
-   "won": 6
+   "won": 7
   },
   "with_us": {
    "lost": 4,

@@ -38427,6 +38427,7 @@
     ],
     "day_game_me": false,
     "dec": 3.63,
+    "decider": {},
     "depth_gap": -1,
     "dog_ctx": {
      "cw5": 0,
@@ -38476,6 +38477,10 @@
     "fbs_game": null,
     "fired_on": null,
     "first_timer": false,
+    "flow": {
+     "a": "0,0,3,14",
+     "h": "10,10,7,3"
+    },
     "form_state": [
      18.0,
      3,
@@ -38486,6 +38491,10 @@
     "g_role_me": null,
     "g_role_opp": null,
     "game_id": "nfl:401873106",
+    "gameday": {
+     "Blake Cashman": "inactive",
+     "Isaiah Rodgers": "inactive"
+    },
     "games_in": null,
     "home": false,
     "hot_key": false,
@@ -38559,7 +38568,10 @@
      "better QB play lately",
      "opponent the more banged-up side: 1 regulars out to 0 for us"
     ],
-    "rep_off_wait": {},
+    "rep_off_wait": {
+     "Monroe Freeling": 1,
+     "Rasheed Walker": 1
+    },
     "rep_status": {
      "Blake Cashman": "out",
      "Isaiah Rodgers": "out",
@@ -38567,10 +38579,12 @@
      "Rasheed Walker": "q"
     },
     "rested_vs_b2b": false,
-    "result": null,
+    "result": "lost",
     "revenge": false,
     "road_opener": false,
+    "score": "Panthers 17 @ Vikings 30",
     "season_games": null,
+    "settled": "2026-12-07T00:32Z",
     "side": "away",
     "sold": [],
     "spare": [
@@ -38598,12 +38612,14 @@
    }
   ],
   "p_hit": 0.2993,
-  "pnl": 0.0,
+  "pnl": -100.0,
   "posted": "2026-12-06T16:00Z",
   "round": 1,
+  "settled": "2026-12-07T00:32Z",
   "stake": 100.0,
-  "status": "open",
-  "tier": "value"
+  "status": "lost",
+  "tier": "value",
+  "units": 0.5
  },
  {
   "american": -148,
@@ -38673,6 +38689,7 @@
     ],
     "day_game_me": false,
     "dec": 1.6756756756756757,
+    "decider": {},
     "dog_ctx": {
      "cw5": 0,
      "hits_top": false,
@@ -38710,6 +38727,10 @@
     "fbs_game": null,
     "fired_on": null,
     "first_timer": false,
+    "flow": {
+     "a": "2,1,0",
+     "h": "1,0,3"
+    },
     "form_state": [
      3.0,
      1,
@@ -38784,10 +38805,12 @@
     "rep_off_wait": {},
     "rep_status": {},
     "rested_vs_b2b": true,
-    "result": null,
+    "result": "won",
     "revenge": false,
     "road_opener": false,
+    "score": "Jets 3 @ Ducks 4",
     "season_games": null,
+    "settled": "2026-12-07T03:34Z",
     "shelled": false,
     "side": "home",
     "sold": [],
@@ -38823,12 +38846,14 @@
    }
   ],
   "p_hit": 0.6062,
-  "pnl": 0.0,
+  "pnl": 67.57,
   "posted": "2026-12-06T16:00Z",
   "round": 1,
+  "settled": "2026-12-07T03:34Z",
   "stake": 100.0,
-  "status": "open",
-  "tier": "value"
+  "status": "won",
+  "tier": "value",
+  "units": 0.5
  },
  {
   "american": 230,
@@ -38881,6 +38906,7 @@
     ],
     "day_game_me": false,
     "dec": 3.3,
+    "decider": {},
     "def_first": true,
     "dog_bad": [],
     "dog_ctx": {
@@ -38931,6 +38957,10 @@
     "fbs_game": null,
     "fired_on": null,
     "first_timer": false,
+    "flow": {
+     "a": "22,38",
+     "h": "36,31"
+    },
     "form_state": [
      11.0,
      6,
@@ -39036,7 +39066,7 @@
      "J. Brown": "out"
     },
     "rested_vs_b2b": false,
-    "result": null,
+    "result": "lost",
     "resume_dog": false,
     "revenge": false,
     "road_cm": -2.5,
@@ -39048,8 +39078,10 @@
     ],
     "roster_new": 0.306,
     "roster_tin": 0.085,
+    "score": "Fairfield 60 @ Merrimack 67",
     "season_games": null,
     "second_half_road": true,
+    "settled": "2026-12-06T20:07Z",
     "side": "away",
     "sold": [
      "\ud83d\udee1|41,1"
@@ -39108,12 +39140,14 @@
    "two_at": 5
   },
   "p_hit": 0.263,
-  "pnl": 0.0,
+  "pnl": -100.0,
   "posted": "2026-12-06T16:00Z",
   "round": 1,
+  "settled": "2026-12-06T20:07Z",
   "stake": 100.0,
-  "status": "open",
-  "tier": "value"
+  "status": "lost",
+  "tier": "value",
+  "units": 2.0
  },
  {
   "american": -105,
@@ -39171,6 +39205,12 @@
     ],
     "day_game_me": false,
     "dec": 1.9523809523809523,
+    "decider": {
+     "h": "23-15",
+     "s": "75-50",
+     "type": "blowout",
+     "win": "away"
+    },
     "def_first": false,
     "dog_ctx": {
      "cw5": 0,
@@ -39196,6 +39236,10 @@
     "fbs_game": null,
     "fired_on": null,
     "first_timer": false,
+    "flow": {
+     "a": "23,52",
+     "h": "15,35"
+    },
     "form_state": [
      94.0,
      2,
@@ -39277,7 +39321,7 @@
     "rep_off_wait": {},
     "rep_status": {},
     "rested_vs_b2b": false,
-    "result": null,
+    "result": "won",
     "revenge": false,
     "road_opener": false,
     "roster_cut": [
@@ -39286,7 +39330,9 @@
     ],
     "roster_new": 0.147,
     "roster_tin": 0.554,
+    "score": "Tulsa 75 @ Missouri St 50",
     "season_games": null,
+    "settled": "2026-12-07T02:15Z",
     "side": "away",
     "sold": [
      "\ud83e\ude91|18.3",
@@ -39329,17 +39375,19 @@
    }
   ],
   "p_hit": 0.495,
-  "pnl": 0.0,
+  "pnl": 95.24,
   "posted": "2026-12-06T16:00Z",
   "round": 1,
+  "settled": "2026-12-07T02:15Z",
   "stack_play": {
    "line": -11.5,
    "n": 4,
    "stack": 0.09
   },
   "stake": 100.0,
-  "status": "open",
-  "tier": "value"
+  "status": "won",
+  "tier": "value",
+  "units": 0.5
  },
  {
   "american": -108,
@@ -39382,6 +39430,12 @@
     ],
     "day_game_me": false,
     "dec": 1.925925925925926,
+    "decider": {
+     "h": "48-41",
+     "s": "98-73",
+     "type": "blowout",
+     "win": "home"
+    },
     "def_first": false,
     "dog_ctx": {
      "cw5": 0,
@@ -39400,6 +39454,10 @@
     "fbs_game": null,
     "fired_on": null,
     "first_timer": false,
+    "flow": {
+     "a": "41,32",
+     "h": "48,50"
+    },
     "form_state": [
      27.0,
      1,
@@ -39475,7 +39533,7 @@
     "rep_off_wait": {},
     "rep_status": {},
     "rested_vs_b2b": false,
-    "result": null,
+    "result": "lost",
     "revenge": false,
     "road_cm": -7.9,
     "road_games": 5,
@@ -39486,8 +39544,10 @@
     ],
     "roster_new": 0.578,
     "roster_tin": 0.122,
+    "score": "SE Missouri 73 @ Saint Louis 98",
     "season_games": null,
     "second_half_road": true,
+    "settled": "2026-12-06T21:12Z",
     "side": "away",
     "sold": [
      "\ud83d\udc4c|1,60,220,27"
@@ -39523,16 +39583,18 @@
    }
   ],
   "p_hit": 0.5172,
-  "pnl": 0.0,
+  "pnl": -100.0,
   "posted": "2026-12-06T16:00Z",
   "round": 1,
+  "settled": "2026-12-06T21:12Z",
   "stack_play": {
    "line": 22.5,
    "n": 3,
    "stack": 0.06
   },
   "stake": 100.0,
-  "status": "open",
-  "tier": "value"
+  "status": "lost",
+  "tier": "value",
+  "units": 0.5
  }
 ]
