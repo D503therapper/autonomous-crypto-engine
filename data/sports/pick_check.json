@@ -1,11 +1,11 @@
 {
- "day": "2026-12-06",
+ "day": "2026-12-07",
  "picks": {
-  "dog|nfl:401873106|away|ml": {
-   "key": "dog|nfl:401873106|away|ml",
+  "dog|nfl:401873108|away|ml": {
+   "key": "dog|nfl:401873108|away|ml",
    "kind": "dog",
-   "team": "Panthers",
-   "odds": 263,
+   "team": "Cowboys",
+   "odds": 225,
    "league": "nfl",
    "units": 0.5,
    "lean": false,
@@ -20,11 +20,11 @@
     "card": "pass"
    }
   },
-  "play|nhl:401892875|home|ml": {
-   "key": "play|nhl:401892875|home|ml",
-   "kind": "play",
-   "team": "Ducks",
-   "odds": -148,
+  "play|nhl:401892878|away|ml": {
+   "key": "play|nhl:401892878|away|ml",
+   "kind": "floor",
+   "team": "Blue Jackets",
+   "odds": 124,
    "league": "nhl",
    "units": 0.5,
    "lean": false,
@@ -38,74 +38,8 @@
     "price_2nd": "pass",
     "card": "pass"
    }
-  },
-  "play|ncaab:401924766|away|ml": {
-   "key": "play|ncaab:401924766|away|ml",
-   "kind": "ncaabplay",
-   "team": "Fairfield",
-   "odds": 230,
-   "league": "ncaab",
-   "units": 2.0,
-   "lean": false,
-   "held": false,
-   "why": "",
-   "checks": {
-    "game": "pass",
-    "read": "pass",
-    "price_fresh": "pass",
-    "injuries": "pass",
-    "college_games": "pass",
-    "d1": "pass",
-    "price_2nd": "pass",
-    "card": "pass"
-   }
-  },
-  "play|ncaab:401925868|away|spread": {
-   "key": "play|ncaab:401925868|away|spread",
-   "kind": "stackplay",
-   "team": "Tulsa",
-   "odds": -105,
-   "league": "ncaab",
-   "units": 0.5,
-   "lean": false,
-   "held": false,
-   "why": "",
-   "checks": {
-    "game": "pass",
-    "read": "pass",
-    "price_fresh": "pass",
-    "injuries": "pass",
-    "college_games": "pass",
-    "d1": "pass",
-    "stack": "pass",
-    "reasons": "pass: 'the stronger team' with the read at 50%, rated +219.9 raw (taken off)",
-    "price_2nd": "pass",
-    "card": "fixed: 1 line(s) rewritten or dropped"
-   }
-  },
-  "play|ncaab:401911257|away|spread": {
-   "key": "play|ncaab:401911257|away|spread",
-   "kind": "stackplay",
-   "team": "SE Missouri",
-   "odds": -108,
-   "league": "ncaab",
-   "units": 0.5,
-   "lean": false,
-   "held": false,
-   "why": "",
-   "checks": {
-    "game": "pass",
-    "read": "pass",
-    "price_fresh": "pass",
-    "injuries": "pass",
-    "college_games": "pass",
-    "d1": "pass",
-    "stack": "pass",
-    "price_2nd": "warn: no second source lists this game",
-    "card": "pass"
-   }
   }
  },
- "updated": "2026-12-06T16:00Z",
+ "updated": "2026-12-07T16:00Z",
  "held": []
 }
