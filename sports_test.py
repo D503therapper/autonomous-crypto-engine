@@ -34683,6 +34683,35 @@ def test_board_1207_a_chart_confirmed_qb_beats_the_fill_in_who_holds_the_most_st
         sp_.CACHE, sp_.REGULAR_NOW, sq_.chart, sp_.CHART_OVER_REG_FROM = keep[0], keep[1], keep[2], keep[4]
         sq_.INJ.clear(); sq_.INJ.update(keep[3])
 
+
+def test_board_1207_the_absence_weight_reads_the_chart_confirmed_qb_not_the_fill_in():
+    """12/7 pre-board check, the Cowboys +236 Dog: "opponent missing key players: QB Drew Lock (their read -3)" - the
+    absence weight took the man with the most passes over the last few box scores (Lock, the Seahawks' fill-in for two
+    of the last three) while Sam Darnold started the last game and the depth chart had him first. From the 12/7 games
+    the QB in the weight is the engine's own chart-confirmed call for THIS game (qb_calls.json); no chart call = as before."""
+    import sports_absences as sa_
+    g = {"id": "nfl:t", "league": "nfl", "home": "26", "away": "6", "home_name": "Seahawks", "away_name": "Cowboys",
+         "start": "2026-12-08T01:15Z"}
+    keep = (sa_.key_players, dict(sa_._CALLS), sa_.QB_CALL_KEY_FROM)
+    try:
+        sa_.key_players = lambda games, lg, team, before: {"qb": "Drew Lock", "rb": "Zach Charbonnet", "wr": ["A", "B"]}
+        inj = {"nfl": {"26": [("Drew Lock", "QB", "Out")]}}
+        sa_._CALLS["log"] = {"nfl:t": {"home": {"called": "Sam Darnold", "how": "chart + last start"}}}
+        assert sa_.called_qb(g, "home") == "Sam Darnold"
+        assert sa_.penalty({}, g, "home", inj) == (0.0, [])                    # Darnold plays: no QB out
+        sa_._CALLS["log"] = {"nfl:t": {"home": {"called": None, "how": "chart disagrees"}}}
+        pts, who = sa_.penalty({}, g, "home", inj)
+        assert pts > 0 and who == ["QB Drew Lock"]                              # no confirmed call: the box scores as before
+        sa_._CALLS["log"] = {"nfl:t": {"home": {"called": "Sam Darnold", "how": "box"}}}
+        assert sa_.called_qb(g, "home") is None                                 # only a chart-confirmed call overrides
+        sa_._CALLS["log"] = {"nfl:t": {"home": {"called": "Sam Darnold", "how": "chart + box"}}}
+        assert sa_.called_qb({**g, "start": "2026-12-06T18:00Z"}, "home") is None   # before the date: as before
+        sa_.QB_CALL_KEY_FROM = None
+        assert sa_.called_qb(g, "home") is None                                 # off
+    finally:
+        sa_.key_players, sa_.QB_CALL_KEY_FROM = keep[0], keep[2]
+        sa_._CALLS.clear(); sa_._CALLS.update(keep[1])
+
 if __name__ == "__main__":
     os.environ.pop("ODDS_API_KEY", None)                 # (11/2: tests never spend the owner's Odds API credits)
     import sports_http as _sh
