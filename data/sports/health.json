@@ -1,7 +1,7 @@
 {
- "at": "2026-12-07T06:42Z",
+ "at": "2026-12-07T06:45Z",
  "fixes": [
-  "live board 12 min stale with games on - sports-live.yml already running"
+  "live board 15 min stale with games on - sports-live.yml already running"
  ],
  "problems": [],
  "ok": [
@@ -19,12 +19,19 @@
   "every upcoming game has its real teams",
   "studies ran 7h ago",
   "simulator ran 6h ago",
-  "engine ran 56 min ago",
+  "engine ran 59 min ago",
   "pacer running",
   "tennis slate on time",
   "main board up"
  ],
  "history": [
+  {
+   "at": "2026-12-07T06:45Z",
+   "fixes": [
+    "live board 15 min stale with games on - sports-live.yml already running"
+   ],
+   "problems": []
+  },
   {
    "at": "2026-12-07T06:42Z",
    "fixes": [
@@ -486,19 +493,6 @@
    "problems": [
     "live tennis scores: tennis Kostovic vs Burel: no points for 571s",
     "live tennis scores: tennis Zolotareva vs Semenistaja: no points for 571s",
-    "live tennis points: none of 2 live matches has points + server on the 1-second route",
-    "card audit: SHORT CARD - C Michigan (2026-12-05): a short card: 5 fact lines on a unit play, the floor is 6 - the engine holds no more facts for this side (a new season, a team we don't fully see, or a side with little going for it but the price)",
-    "card audit: SHORT CARD - Southern Miss (2026-12-05): a short card: 3 fact lines on a unit play, the floor is 6 - the engine holds no more facts for this side (a new season, a team we don't fully see, or a side with little going for it but the price)",
-    "card audit: SHORT CARD - Lindenwood (2026-12-05): a short card: 5 fact lines on a unit play, the floor is 6 - the engine holds no more facts for this side (a new season, a team we don't fully see, or a side with little going for it but the price)",
-    "double check: PRICE NOT CONFIRMED - Southern Miss card (2026-12-05): the price -103 - posted +16.5 (-103), Action Network's consensus line has +17.5 (-108)"
-   ]
-  },
-  {
-   "at": "2026-12-05T18:22Z",
-   "fixes": [],
-   "problems": [
-    "live tennis scores: tennis Kostovic vs Burel: no points for 2614s",
-    "live tennis scores: tennis Zolotareva vs Semenistaja: no points for 1877s",
     "live tennis points: none of 2 live matches has points + server on the 1-second route",
     "card audit: SHORT CARD - C Michigan (2026-12-05): a short card: 5 fact lines on a unit play, the floor is 6 - the engine holds no more facts for this side (a new season, a team we don't fully see, or a side with little going for it but the price)",
     "card audit: SHORT CARD - Southern Miss (2026-12-05): a short card: 3 fact lines on a unit play, the floor is 6 - the engine holds no more facts for this side (a new season, a team we don't fully see, or a side with little going for it but the price)",
