@@ -1,25 +1,25 @@
 {
  "all": {
-  "n": 177,
-  "beat": 62,
+  "n": 178,
+  "beat": 63,
   "same": 71,
   "worse": 44,
-  "avg_pts": 0.34
+  "avg_pts": 0.35
  },
  "unit_plays": {
-  "n": 177,
-  "beat": 62,
+  "n": 178,
+  "beat": 63,
   "same": 71,
   "worse": 44,
-  "avg_pts": 0.34
+  "avg_pts": 0.35
  },
  "by_kind": {
   "dog": {
-   "n": 38,
-   "beat": 8,
+   "n": 39,
+   "beat": 9,
    "same": 20,
    "worse": 10,
-   "avg_pts": -0.11
+   "avg_pts": -0.05
   },
   "lock": {
    "n": 17,
@@ -73,11 +73,11 @@
    "avg_pts": 0.06
   },
   "nfl": {
-   "n": 14,
-   "beat": 6,
+   "n": 15,
+   "beat": 7,
    "same": 5,
    "worse": 3,
-   "avg_pts": 0.6
+   "avg_pts": 0.69
   },
   "nhl": {
    "n": 59,
@@ -2691,6 +2691,20 @@
    "close": -108,
    "pts": 1.9,
    "units": 1.0,
+   "result": "lost"
+  },
+  {
+   "date": "2026-12-06",
+   "kind": "dog",
+   "lean": false,
+   "league": "nfl",
+   "team": "Panthers",
+   "market": "ml",
+   "line": null,
+   "odds": 263,
+   "close": 239,
+   "pts": 2.0,
+   "units": 0.5,
    "result": "lost"
   },
   {

@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-07T00:54Z",
+ "updated": "2026-12-07T01:09Z",
  "games": [
   {
    "id": "ncaab:401921881",
@@ -1094,8 +1094,8 @@
    "emoji": "\ud83c\udfd2",
    "h1": {
     "team": "Devils",
-    "p": 0.39,
-    "tie": 0.298,
+    "p": 0.395,
+    "tie": 0.297,
     "name": "1st period"
    },
    "sport": "NHL",
@@ -1111,11 +1111,9 @@
     "market": "spread",
     "line": 1.5,
     "odds": -205,
-    "p": 0.635,
-    "win_p": 0.417,
-    "reasons": [
-     "opponent drama: suspension"
-    ]
+    "p": 0.625,
+    "win_p": 0.406,
+    "reasons": []
    }
   },
   {
@@ -1145,6 +1143,36 @@
     "win_p": 0.594,
     "reasons": [
      "opponent's body clock is off"
+    ]
+   }
+  },
+  {
+   "id": "ncaab:401918458",
+   "league": "ncaab",
+   "emoji": "\ud83c\udfc0",
+   "h1": {
+    "team": "Ole Miss",
+    "p": 0.916,
+    "tie": 0.016,
+    "name": "1st half"
+   },
+   "sport": "College Basketball",
+   "season": "regular season",
+   "start": "2026-12-08T01:00Z",
+   "away": "William & Mary",
+   "home": "Ole Miss",
+   "why": "coin_flip",
+   "board": null,
+   "lean": {
+    "team": "William & Mary",
+    "opp": "Ole Miss",
+    "market": "spread",
+    "line": 22.5,
+    "odds": -105,
+    "p": 0.517,
+    "win_p": 0.031,
+    "reasons": [
+     "off a tune-up against a school that isn't Division I while Ole Miss just played a real game - teams in that spot beat the spread in 8 of 9 seasons"
     ]
    }
   },
