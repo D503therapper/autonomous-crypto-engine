@@ -1,16 +1,16 @@
 {
- "at": "2026-12-07T01:00Z",
+ "at": "2026-12-07T01:12Z",
  "fixes": [
-  "live board 5 min stale with games on - sports-live.yml already running"
+  "live board 6 min stale with games on - sports-live.yml already running"
  ],
  "problems": [],
  "ok": [
   "every finished pick graded",
   "scores route up (200)",
   "question box answers",
-  "card audit: 2 live cards, 20 lines - nothing false, outdated or senseless",
-  "double check: 7 injury / starter / price claims on 3 live cards - 5 confirmed by a second source, 0 single-sourced, 2 waiting on a game-day word \u00b7 waiting: Panthers card (2026-12-06): Monroe Freeling questionable - no game-day word on him yet - the card says game-time, never out; Panthers card (2026-12-06): Rasheed Walker questionable - no game-day word on him yet - the card says game-time, never out",
-  "card quality: 100/100 on 2 live cards (bad lines the write-up put on them: 0, thin cards: 0, fact lines a card: 8.0, unit cards under the floor: 0)",
+  "card audit: 1 live cards, 11 lines - nothing false, outdated or senseless",
+  "double check: 2 injury / starter / price claims on 2 live cards - 2 confirmed by a second source, 0 single-sourced, 0 waiting on a game-day word",
+  "card quality: 100/100 on 1 live cards (bad lines the write-up put on them: 0, thin cards: 0, fact lines a card: 9.0, unit cards under the floor: 0)",
   "slate check: all 66 of today's games named, priced and looked at",
   "no failed workflows",
   "alerts: engine key works",
@@ -19,13 +19,20 @@
   "every live bet today saved",
   "every upcoming game has its real teams",
   "studies ran 1h ago",
-  "simulator ran 0h ago",
-  "engine ran 7 min ago",
+  "simulator ran 1h ago",
+  "engine ran 9 min ago",
   "pacer running",
   "tennis slate on time",
   "main board up"
  ],
  "history": [
+  {
+   "at": "2026-12-07T01:12Z",
+   "fixes": [
+    "live board 6 min stale with games on - sports-live.yml already running"
+   ],
+   "problems": []
+  },
   {
    "at": "2026-12-07T01:00Z",
    "fixes": [
@@ -532,13 +539,6 @@
    "at": "2026-12-05T13:41Z",
    "fixes": [],
    "problems": []
-  },
-  {
-   "at": "2026-12-05T12:06Z",
-   "fixes": [],
-   "problems": [
-    "workflow failed: layout-check 2026-12-05T11:48 https://github.com/D503therapper/autonomous-crypto-engine/actions/runs/47516377873"
-   ]
   }
  ]
 }
