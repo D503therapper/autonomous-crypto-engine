@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-08T06:25Z",
+ "updated": "2026-12-08T06:48Z",
  "games": [
   {
    "id": "ncaab:401926209",
@@ -539,7 +539,7 @@
     "opp": "Houston",
     "market": "spread",
     "line": 10.5,
-    "odds": -102,
+    "odds": -110,
     "p": 0.504,
     "win_p": 0.131,
     "reasons": []
@@ -551,7 +551,7 @@
    "emoji": "\ud83c\udfc0",
    "h1": {
     "team": "Kansas City",
-    "p": 0.525,
+    "p": 0.535,
     "tie": 0.043,
     "name": "1st half"
    },
@@ -567,10 +567,11 @@
     "opp": "Denver",
     "market": "ml",
     "line": null,
-    "odds": -135,
-    "p": 0.562,
-    "win_p": 0.562,
+    "odds": -142,
+    "p": 0.575,
+    "win_p": 0.575,
     "reasons": [
+     "sharp money moving this way",
      "opponent's body clock is off",
      "our efficiency ratings have this one a lot closer than the price - favorites like that lost to their price 8 of 8 seasons"
     ]
@@ -630,7 +631,7 @@
     "opp": "Saint Joseph's",
     "market": "spread",
     "line": 9.5,
-    "odds": -106,
+    "odds": -111,
     "p": 0.503,
     "win_p": 0.196,
     "reasons": [
@@ -766,7 +767,7 @@
    "emoji": "\ud83c\udfc0",
    "h1": {
     "team": "Ball State",
-    "p": 0.566,
+    "p": 0.549,
     "tie": 0.043,
     "name": "1st half"
    },
@@ -782,9 +783,9 @@
     "opp": "Evansville",
     "market": "ml",
     "line": null,
-    "odds": -162,
-    "p": 0.615,
-    "win_p": 0.615,
+    "odds": -155,
+    "p": 0.593,
+    "win_p": 0.593,
     "reasons": [
      "sharp money moving this way",
      "opponent's body clock is off",
@@ -826,7 +827,7 @@
    "emoji": "\ud83c\udfd2",
    "h1": {
     "team": "Jets",
-    "p": 0.381,
+    "p": 0.375,
     "tie": 0.299,
     "name": "1st period"
    },
@@ -835,7 +836,7 @@
    "start": "2026-12-09T00:00Z",
    "away": "Flyers",
    "home": "Jets",
-   "why": "no_value",
+   "why": "tight",
    "board": null,
    "lean": {
     "team": "Flyers",
@@ -843,9 +844,11 @@
     "market": "spread",
     "line": 1.5,
     "odds": -225,
-    "p": 0.659,
-    "win_p": 0.442,
-    "reasons": []
+    "p": 0.671,
+    "win_p": 0.454,
+    "reasons": [
+     "sharp money moving this way"
+    ]
    }
   },
   {
@@ -870,9 +873,9 @@
     "opp": "Golden Knights",
     "market": "spread",
     "line": 1.5,
-    "odds": -290,
-    "p": 0.697,
-    "win_p": 0.484,
+    "odds": -278,
+    "p": 0.731,
+    "win_p": 0.519,
     "reasons": [
      "sharp money moving this way"
     ]
@@ -914,7 +917,7 @@
    "emoji": "\ud83c\udfc0",
    "h1": {
     "team": "Columbia",
-    "p": 0.635,
+    "p": 0.647,
     "tie": 0.04,
     "name": "1st half"
    },
@@ -946,8 +949,8 @@
    "emoji": "\ud83c\udfc0",
    "h1": {
     "team": "Illinois",
-    "p": 0.785,
-    "tie": 0.031,
+    "p": 0.791,
+    "tie": 0.03,
     "name": "1st half"
    },
    "sport": "College Basketball",
@@ -961,10 +964,10 @@
     "team": "Minnesota",
     "opp": "Illinois",
     "market": "spread",
-    "line": 10.5,
-    "odds": -103,
-    "p": 0.504,
-    "win_p": 0.131,
+    "line": 11.5,
+    "odds": -108,
+    "p": 0.505,
+    "win_p": 0.125,
     "reasons": [
      "Illinois is a top-25 team on the road in Nov-Dec - those lost to the number 7 of 8 seasons (-19%)"
     ]
@@ -992,7 +995,7 @@
     "opp": "La Salle",
     "market": "ml",
     "line": null,
-    "odds": -108,
+    "odds": -112,
     "p": 0.508,
     "win_p": 0.508,
     "reasons": []
@@ -1130,8 +1133,8 @@
    "emoji": "\ud83c\udfc0",
    "h1": {
     "team": "Cornell",
-    "p": 0.794,
-    "tie": 0.03,
+    "p": 0.786,
+    "tie": 0.031,
     "name": "1st half"
    },
    "sport": "College Basketball",
@@ -1145,10 +1148,10 @@
     "team": "UAlbany",
     "opp": "Cornell",
     "market": "spread",
-    "line": 11.5,
-    "odds": -117,
-    "p": 0.505,
-    "win_p": 0.125,
+    "line": 10.5,
+    "odds": -107,
+    "p": 0.504,
+    "win_p": 0.133,
     "reasons": []
    }
   },
@@ -1158,7 +1161,7 @@
    "emoji": "\ud83c\udfc0",
    "h1": {
     "team": "Delaware St",
-    "p": 0.484,
+    "p": 0.489,
     "tie": 0.044,
     "name": "1st half"
    },
@@ -1170,17 +1173,15 @@
    "why": "coin_flip",
    "board": null,
    "lean": {
-    "team": "Binghamton",
-    "opp": "Delaware St",
+    "team": "Delaware St",
+    "opp": "Binghamton",
     "market": "ml",
     "line": null,
-    "odds": -118,
-    "p": 0.513,
-    "win_p": 0.513,
+    "odds": -105,
+    "p": 0.515,
+    "win_p": 0.515,
     "reasons": [
-     "wins inside - the glass / few 3s (beat its price 3 of 3 seasons)",
-     "their top scorer Nehemiah Reedus (16.2 a game) missed their last game - the books under-price that (4 of 4 seasons)",
-     "a small favorite away from home in Nov-Dec - those lose to their price (8 of 8 seasons)"
+     "wins inside - the glass / few 3s (beat its price 3 of 3 seasons)"
     ]
    }
   },
@@ -1771,12 +1772,12 @@
     "team": "San Diego",
     "opp": "USC",
     "market": "spread",
-    "line": 11.5,
-    "odds": -118,
-    "p": 0.505,
+    "line": 10.5,
+    "odds": -110,
+    "p": 0.504,
     "win_p": 0.15,
     "reasons": [
-     "USC are laying 11.5 on the road outside their league - road favorites in a non-league game covered 45% in Nov-Dec, down 9 seasons of 9",
+     "USC are laying 10.5 on the road outside their league - road favorites in a non-league game covered 45% in Nov-Dec, down 9 seasons of 9",
      "they're shooting 5 points under their season clip over the last five (50% effective) - a cold-shooting dog lost -15% in Jan-Mar"
     ]
    }
@@ -1815,8 +1816,8 @@
    "emoji": "\ud83c\udfc0",
    "h1": {
     "team": "San Jos\u00e9 St",
-    "p": 0.774,
-    "tie": 0.032,
+    "p": 0.759,
+    "tie": 0.033,
     "name": "1st half"
    },
    "sport": "College Basketball",
@@ -1831,9 +1832,9 @@
     "opp": "San Jos\u00e9 St",
     "market": "spread",
     "line": 10.5,
-    "odds": -115,
+    "odds": -111,
     "p": 0.504,
-    "win_p": 0.144,
+    "win_p": 0.159,
     "reasons": []
    }
   },
