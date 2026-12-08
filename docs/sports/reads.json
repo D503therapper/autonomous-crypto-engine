@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-08T00:36Z",
+ "updated": "2026-12-08T01:22Z",
  "games": [
   {
    "id": "ncaab:401926209",
@@ -54,8 +54,8 @@
    "away": "Christendom",
    "home": "VMI",
    "h1": null,
-   "why": "started",
-   "done": false,
+   "why": "final",
+   "done": true,
    "board": null,
    "lean": null
   },
@@ -68,6 +68,21 @@
    "start": "2026-12-07T23:00Z",
    "away": "York (NY)",
    "home": "Army",
+   "h1": null,
+   "why": "final",
+   "done": true,
+   "board": null,
+   "lean": null
+  },
+  {
+   "id": "ncaab:401906796",
+   "league": "ncaab",
+   "emoji": "\ud83c\udfc0",
+   "sport": "College Basketball",
+   "season": "regular season",
+   "start": "2026-12-08T00:00Z",
+   "away": "Alabama A&M",
+   "home": "Mississippi St",
    "h1": null,
    "why": "started",
    "done": false,
@@ -297,6 +312,21 @@
    "lean": null
   },
   {
+   "id": "nba:401937104",
+   "league": "nba",
+   "emoji": "\ud83c\udfc0",
+   "sport": "NBA",
+   "season": "regular season",
+   "start": "2026-12-08T00:30Z",
+   "away": "Hornets",
+   "home": "Raptors",
+   "h1": null,
+   "why": "started",
+   "done": false,
+   "board": null,
+   "lean": null
+  },
+  {
    "id": "ncaab:401924994",
    "league": "ncaab",
    "emoji": "\ud83c\udfc0",
@@ -342,6 +372,21 @@
    "lean": null
   },
   {
+   "id": "ncaab:401926220",
+   "league": "ncaab",
+   "emoji": "\ud83c\udfc0",
+   "sport": "NBA",
+   "season": "regular season",
+   "start": "2026-12-08T01:00Z",
+   "away": "Nets",
+   "home": "Bulls",
+   "h1": null,
+   "why": "started",
+   "done": false,
+   "board": null,
+   "lean": null
+  },
+  {
    "id": "nba:401937106",
    "league": "nba",
    "emoji": "\ud83c\udfc0",
@@ -369,34 +414,46 @@
    }
   },
   {
+   "id": "ncaab:401918458",
+   "league": "ncaab",
+   "emoji": "\ud83c\udfc0",
+   "sport": "College Basketball",
+   "season": "regular season",
+   "start": "2026-12-08T01:00Z",
+   "away": "William & Mary",
+   "home": "Ole Miss",
+   "h1": null,
+   "why": "started",
+   "done": false,
+   "board": null,
+   "lean": null
+  },
+  {
    "id": "nfl:401873108",
    "league": "nfl",
    "emoji": "\ud83c\udfc8",
-   "h1": {
-    "team": "Seahawks",
-    "p": 0.589,
-    "tie": 0.038,
-    "name": "1st half"
-   },
    "sport": "NFL",
    "season": "regular season",
    "start": "2026-12-08T01:15Z",
    "away": "Cowboys",
    "home": "Seahawks",
+   "h1": null,
    "why": "on_board",
+   "done": false,
    "board": "dog",
    "lean": {
-    "team": "Seahawks",
-    "opp": "Cowboys",
+    "team": "Cowboys",
+    "opp": "Seahawks",
     "market": "ml",
     "line": null,
-    "odds": -264,
-    "p": 0.656,
-    "win_p": 0.656,
+    "odds": 225,
+    "p": 0.324,
+    "win_p": 0.324,
     "reasons": [
-     "the stronger team",
-     "sharp money moving this way"
-    ]
+     "better QB play lately",
+     "opponent the more banged-up side: 4 regulars out to 1 for us"
+    ],
+    "result": null
    }
   },
   {
@@ -420,9 +477,9 @@
     "team": "Alabama St",
     "opp": "Oklahoma",
     "market": "spread",
-    "line": 24.5,
-    "odds": -112,
-    "p": 0.519,
+    "line": 23.5,
+    "odds": -106,
+    "p": 0.518,
     "win_p": 0.024,
     "reasons": [
      "sharp money moving this way",
