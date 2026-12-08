@@ -1,31 +1,38 @@
 {
- "at": "2026-12-07T23:23Z",
- "fixes": [],
- "problems": [
-  "simulator last ran 15h ago - restarted"
+ "at": "2026-12-08T08:39Z",
+ "fixes": [
+  "live watch 48013391212 froze (5 min) - cancelled",
+  "live board 5 min stale with games on - sports-live.yml already running"
  ],
+ "problems": [],
  "ok": [
-  "live watcher fresh (64s)",
   "every finished pick graded",
   "scores route up (200)",
   "question box answers",
-  "card audit: 3 live cards, 31 lines - nothing false, outdated or senseless",
-  "double check: 14 injury / starter / price claims on 3 live cards - 3 confirmed by a second source, 11 single-sourced, 0 waiting on a game-day word \u00b7 single: Cowboys card (2026-12-07): Jonathan Mingo out - only ESPN says so; Cowboys card (2026-12-07): Jake Ferguson out - only ESPN says so; Cowboys card (2026-12-07): Anthony Bradford out - only ESPN says so; Cowboys card (2026-12-07): Abraham Lucas out - only ESPN says so",
-  "card quality: 100/100 on 3 live cards (bad lines the write-up put on them: 0, thin cards: 0, fact lines a card: 7.3, unit cards under the floor: 0)",
-  "slate check: all 29 of today's games named, priced and looked at",
+  "card audit: 1 live cards, 3 lines - nothing false, outdated or senseless",
+  "double check: 0 injury / starter / price claims on 0 live cards - 0 confirmed by a second source, 0 single-sourced, 0 waiting on a game-day word",
+  "card quality: 100/100 on 1 live cards (bad lines the write-up put on them: 0, thin cards: 0, fact lines a card: 0.0, unit cards under the floor: 0)",
   "no failed workflows",
   "alerts: engine key works",
   "tennis live prices: 0 live lines, 0 fresh",
   "all 1 backup sources answering",
   "every live bet today saved",
   "every upcoming game has its real teams",
-  "studies ran 6h ago",
-  "engine ran 2 min ago",
+  "studies ran 3h ago",
+  "simulator ran 2h ago",
+  "engine ran 12 min ago",
   "pacer running",
-  "tennis slate on time",
-  "main board up"
+  "tennis slate on time"
  ],
  "history": [
+  {
+   "at": "2026-12-08T08:39Z",
+   "fixes": [
+    "live watch 48013391212 froze (5 min) - cancelled",
+    "live board 5 min stale with games on - sports-live.yml already running"
+   ],
+   "problems": []
+  },
   {
    "at": "2026-12-07T23:23Z",
    "fixes": [],
@@ -454,11 +461,6 @@
    "fixes": [
     "live board 7 min stale with games on - sports-live.yml already running"
    ],
-   "problems": []
-  },
-  {
-   "at": "2026-12-06T09:52Z",
-   "fixes": [],
    "problems": []
   }
  ]
