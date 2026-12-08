@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-08T17:17Z",
+ "updated": "2026-12-08T17:26Z",
  "games": [
   {
    "id": "ncaab:401921090",
@@ -97,7 +97,7 @@
    "emoji": "\ud83c\udfc0",
    "h1": {
     "team": "UAB",
-    "p": 0.683,
+    "p": 0.69,
     "tie": 0.038,
     "name": "1st half"
    },
@@ -113,9 +113,9 @@
     "opp": "UAB",
     "market": "spread",
     "line": 7.5,
-    "odds": -113,
+    "odds": -108,
     "p": 0.501,
-    "win_p": 0.243,
+    "win_p": 0.235,
     "reasons": []
    }
   },
@@ -324,7 +324,7 @@
     "opp": "Providence",
     "market": "spread",
     "line": 23.5,
-    "odds": -111,
+    "odds": -106,
     "p": 0.518,
     "win_p": 0.03,
     "reasons": []
@@ -375,18 +375,18 @@
    "start": "2026-12-09T00:00Z",
    "away": "Golden Knights",
    "home": "Canadiens",
-   "why": "tight",
+   "why": "no_value",
    "board": null,
    "lean": {
-    "team": "Golden Knights",
-    "opp": "Canadiens",
+    "team": "Canadiens",
+    "opp": "Golden Knights",
     "market": "spread",
     "line": 1.5,
     "odds": -285,
-    "p": 0.731,
-    "win_p": 0.519,
+    "p": 0.697,
+    "win_p": 0.484,
     "reasons": [
-     "the stronger team"
+     "sharp money moving this way"
     ]
    }
   },
@@ -715,10 +715,11 @@
     "opp": "Binghamton",
     "market": "ml",
     "line": null,
-    "odds": -110,
-    "p": 0.516,
-    "win_p": 0.516,
+    "odds": -115,
+    "p": 0.517,
+    "win_p": 0.517,
     "reasons": [
+     "sharp money moving this way",
      "wins inside - the glass / few 3s (beat its price 3 of 3 seasons)"
     ]
    }
@@ -1166,7 +1167,7 @@
    "emoji": "\ud83c\udfc0",
    "h1": {
     "team": "Idaho",
-    "p": 0.498,
+    "p": 0.505,
     "tie": 0.044,
     "name": "1st half"
    },
@@ -1182,9 +1183,9 @@
     "opp": "N Dakota St",
     "market": "ml",
     "line": null,
-    "odds": -118,
-    "p": 0.526,
-    "win_p": 0.526,
+    "odds": -122,
+    "p": 0.536,
+    "win_p": 0.536,
     "reasons": [
      "opponent's body clock is off"
     ]
@@ -1212,7 +1213,7 @@
     "opp": "Grand Canyon",
     "market": "spread",
     "line": 24.5,
-    "odds": -114,
+    "odds": -115,
     "p": 0.519,
     "win_p": 0.023,
     "reasons": [
@@ -1289,7 +1290,7 @@
    "emoji": "\ud83c\udfc0",
    "h1": {
     "team": "Colorado St",
-    "p": 0.786,
+    "p": 0.79,
     "tie": 0.03,
     "name": "1st half"
    },
@@ -1305,9 +1306,9 @@
     "opp": "Colorado St",
     "market": "spread",
     "line": 10.5,
-    "odds": -109,
+    "odds": -102,
     "p": 0.504,
-    "win_p": 0.132,
+    "win_p": 0.128,
     "reasons": []
    }
   },
@@ -1411,8 +1412,8 @@
    "emoji": "\ud83c\udfd2",
    "h1": {
     "team": "Sharks",
-    "p": 0.375,
-    "tie": 0.299,
+    "p": 0.382,
+    "tie": 0.298,
     "name": "1st period"
    },
    "sport": "NHL",
@@ -1420,16 +1421,16 @@
    "start": "2026-12-09T03:00Z",
    "away": "Kraken",
    "home": "Sharks",
-   "why": "no_value",
-   "board": null,
+   "why": "on_board",
+   "board": "play",
    "lean": {
     "team": "Kraken",
     "opp": "Sharks",
     "market": "spread",
     "line": 1.5,
     "odds": -218,
-    "p": 0.671,
-    "win_p": 0.453,
+    "p": 0.658,
+    "win_p": 0.441,
     "reasons": []
    }
   },
