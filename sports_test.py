@@ -34801,6 +34801,55 @@ def test_daily_1207_board_check_a_losing_record_never_rides_on_the_heater_line()
         if "🔥" in ln and "rec_u" in ln:
             assert "hot_rec(rec_u)" in ln or "hot_lines(" in ln, ln
 
+
+def test_board_1207_a_hockey_game_never_pushes_a_tied_final_waits_and_a_tie_grade_is_redone():
+    """12/7, the owner: "It says one of our hockey games pushed, which is impossible and fucking stupid, and this needs
+    to be fixed immediately and never happen again." The Blue Jackets +124 ½u graded a PUSH off "final 2-2" - a feed
+    called the game final at the end of regulation; the 3-2 overtime winner landed minutes later. A tied final in a
+    league that can't end tied is no final (every grader waits), and a pick graded on such a tie is graded again."""
+    from datetime import datetime, timezone
+    import sports_early as se_, sports_live as sl_
+    now = datetime(2026, 12, 8, 3, 0, tzinfo=timezone.utc)
+    g = {"id": "nhl:t", "league": "nhl", "status": "final", "home": "14", "away": "29", "home_name": "Lightning",
+         "away_name": "Blue Jackets", "home_score": "2", "away_score": "2", "ls_home": "", "ls_away": "", "stype": "2"}
+    leg = {"league": "nhl", "game_id": "nhl:t", "side": "away", "team": "Blue Jackets", "market": "ml", "odds": 124,
+           "dec": 2.24, "start": "2026-12-08T00:00Z", "result": None}
+    pk = {"date": "2026-12-07", "kind": "play", "status": "open", "stake": 100.0, "dec": 2.24, "legs": [leg], "units": 0.5}
+    assert sd.tie_not_final(g) and sports.grade_leg(leg, g, now) is None          # tied "final": wait, never a push
+    sports.grade([pk], {"nhl:t": g}, now)
+    assert pk["status"] == "open" and leg["result"] is None
+    nfl = {**g, "id": "nfl:t", "league": "nfl"}
+    assert not sd.tie_not_final(nfl) and sports.grade_leg({**leg, "game_id": "nfl:t", "league": "nfl"}, nfl, now) == "push"
+    tot = {**leg, "market": "total", "side": "under", "line": 5.5}
+    assert sports.grade_leg(tot, g, now) is None                                   # a total waits too (OT adds a goal)
+    # an old grade made on the tie (before the guard) is reopened and graded again on the real final
+    pk2 = {"date": "2026-12-07", "kind": "play", "status": "push", "stake": 100.0, "dec": 2.24, "pnl": 0.0, "units": 0.5,
+           "settled": "2026-12-08T02:59Z",
+           "legs": [{**leg, "result": "push", "score": "Blue Jackets 2 @ Lightning 2", "settled": "2026-12-08T02:59Z"}]}
+    fin = {**g, "home_score": "2", "away_score": "3", "ls_away": "1,1,0,0,1", "ls_home": "0,0,2,0,0"}
+    assert sports.reopen_ties([dict(pk2, legs=[dict(pk2["legs"][0])])], {"nhl:t": g}) == 0   # still tied: leave it
+    sports.grade([pk2], {"nhl:t": fin}, now)
+    assert pk2["status"] == "won" and pk2["legs"][0]["result"] == "won" and pk2["pnl"] == 124.0
+    assert pk2["legs"][0]["score"] == "Blue Jackets 3 @ Lightning 2" and pk2["units"] == 0.5   # its units never move
+    old = {**pk2, "date": "2026-12-06", "status": "push", "pnl": 0.0,
+           "legs": [{**leg, "result": "push", "score": "Blue Jackets 2 @ Lightning 2"}]}
+    assert sports.reopen_ties([old], {"nhl:t": fin}) == 0                           # before the date: left alone
+    keep = sports.TIE_WAIT_FROM
+    try:
+        sports.TIE_WAIT_FROM = None
+        assert sports.grade_leg(leg, g, now) == "push"                              # off = the old reading
+    finally:
+        sports.TIE_WAIT_FROM = keep
+    # the early box and the live bets wait on a tied hockey final too
+    st = {"picks": [{"game_id": "nhl:t", "market": "ml", "side": "away", "team": "Blue Jackets", "start": "2026-12-08T00:00Z",
+                     "units": 0.5, "odds": 124}]}
+    assert se_.grade(st, {"nhl:t": g}, now) == 0 and st["picks"][0].get("result") is None
+    log = {"plays": {"nhl:t:away": {"result": None, "league": "nhl"}}}
+    sl_.grade_from_games(log, {"nhl:t": g})
+    assert log["plays"]["nhl:t:away"]["result"] is None                            # never "void" on a tie that isn't final
+    sl_.grade_from_games(log, {"nhl:t": fin})
+    assert log["plays"]["nhl:t:away"]["result"] == "won"
+
 if __name__ == "__main__":
     os.environ.pop("ODDS_API_KEY", None)                 # (11/2: tests never spend the owner's Odds API credits)
     import sports_http as _sh

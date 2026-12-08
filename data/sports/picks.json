@@ -39653,6 +39653,12 @@
     ],
     "day_game_me": false,
     "dec": 3.25,
+    "decider": {
+     "h": "30-10",
+     "s": "36-10",
+     "type": "blowout",
+     "win": "home"
+    },
     "depth_gap": -3,
     "dog_ctx": {
      "cw5": 0,
@@ -39695,6 +39701,10 @@
     "fbs_game": null,
     "fired_on": null,
     "first_timer": false,
+    "flow": {
+     "a": "10,0,0,0",
+     "h": "14,16,0,6"
+    },
     "form_state": [
      -1.0,
      -1,
@@ -39702,15 +39712,33 @@
      false,
      0
     ],
+    "fresh": [
+     "\ud83d\udd04 Update: LT Overton is off the injury report now.",
+     "\ud83d\udd04 Update: T.J. Bass is off the injury report now.",
+     "\ud83d\udd04 Update: Anthony Bradford is active for the Seahawks - he's not out.",
+     "\ud83d\udd04 Update: Jadarian Price is active for the Seahawks - he's not out."
+    ],
     "g_role_me": null,
     "g_role_opp": null,
     "game_id": "nfl:401873108",
+    "gameday": {
+     "Abraham Lucas": "inactive",
+     "Anthony Bradford": "active",
+     "Jadarian Price": "active",
+     "Jake Ferguson": "inactive",
+     "Jarran Reed": "inactive",
+     "Jonathan Mingo": "inactive"
+    },
     "games_in": null,
     "home": false,
     "hot_key": false,
     "hrs_me": null,
     "hrs_opp": null,
     "hurt": [],
+    "inj_now": {
+     "away": "",
+     "home": "\ud83d\ude91 Seahawks out: G Anthony Bradford (starting guard), OT Abraham Lucas (starting tackle), RB Jadarian Price (starter)."
+    },
     "inj_ok": true,
     "inj_src": {
      "Abraham Lucas": [
@@ -39817,8 +39845,8 @@
     "rep_off_wait": {},
     "rep_status": {
      "Abraham Lucas": "out",
-     "Anthony Bradford": "out",
-     "Jadarian Price": "out",
+     "Anthony Bradford": "in",
+     "Jadarian Price": "in",
      "Jake Ferguson": "out",
      "Jarran Reed": "out",
      "Jonathan Mingo": "out",
@@ -39826,10 +39854,12 @@
      "T.J. Bass": "out"
     },
     "rested_vs_b2b": false,
-    "result": null,
+    "result": "lost",
     "revenge": false,
     "road_opener": false,
+    "score": "Cowboys 10 @ Seahawks 36",
     "season_games": null,
+    "settled": "2026-12-08T04:16Z",
     "side": "away",
     "sold": [],
     "spare": [
@@ -39838,6 +39868,12 @@
      "\ud83c\udfac In games decided by 7 or less this year Seahawks lost 4 of 6.",
      "\ud83c\udfc1 Cowboys outscored teams 102 to 46 in the first half over their last 5 games. They come out ready.",
      "\ud83d\udcaf Javonte Williams has run for 231 yards over Cowboys' last 3 games."
+    ],
+    "stale": [
+     "LT Overton",
+     "T.J. Bass",
+     "Anthony Bradford",
+     "Jadarian Price"
     ],
     "start": "2026-12-08T01:15Z",
     "stype": "2",
@@ -39858,12 +39894,14 @@
    }
   ],
   "p_hit": 0.3243,
-  "pnl": 0.0,
+  "pnl": -100.0,
   "posted": "2026-12-07T16:00Z",
   "round": 1,
+  "settled": "2026-12-08T04:16Z",
   "stake": 100.0,
-  "status": "open",
-  "tier": "value"
+  "status": "lost",
+  "tier": "value",
+  "units": 0.5
  },
  {
   "american": 124,
@@ -39960,6 +39998,10 @@
     "fired_on": null,
     "first_timer": false,
     "floor_score": 0.47,
+    "flow": {
+     "a": "1,1,0,0,1",
+     "h": "0,0,2,0,0"
+    },
     "form_state": [
      1.0,
      3,
@@ -40054,10 +40096,12 @@
      "Emil Lilleberg": "out"
     },
     "rested_vs_b2b": false,
-    "result": null,
+    "result": "push",
     "revenge": false,
     "road_opener": false,
+    "score": "Blue Jackets 2 @ Lightning 2",
     "season_games": null,
+    "settled": "2026-12-08T03:00Z",
     "shelled": false,
     "side": "away",
     "sold": [],
@@ -40090,9 +40134,11 @@
   "pnl": 0.0,
   "posted": "2026-12-07T16:00Z",
   "round": 1,
+  "settled": "2026-12-08T03:00Z",
   "stake": 100.0,
-  "status": "open",
-  "tier": "value"
+  "status": "push",
+  "tier": "value",
+  "units": 0.5
  },
  {
   "american": 130,
@@ -40167,6 +40213,7 @@
     ],
     "day_game_me": false,
     "dec": 2.3,
+    "decider": {},
     "depth_gap": -1,
     "dog_ctx": {
      "cw5": 1,
@@ -40226,6 +40273,10 @@
     "fired_on": null,
     "first_timer": false,
     "floor_score": 1.55,
+    "flow": {
+     "a": "23,33,35,29",
+     "h": "20,34,33,32"
+    },
     "form_state": [
      -6.0,
      -1,
@@ -40236,7 +40287,8 @@
     "fresh": [
      "\ud83d\udd04 Update: Jimmy Butler III is out for the Warriors too.",
      "\ud83d\udd04 Update: Karlo Matkovic is out for the Pelicans too.",
-     "\ud83d\udd04 Update: Bennedict Mathurin is out for the Pelicans too."
+     "\ud83d\udd04 Update: Bennedict Mathurin is out for the Pelicans too.",
+     "\ud83d\udd04 Update: Stephen Curry is off the injury report now."
     ],
     "g_role_me": null,
     "g_role_opp": null,
@@ -40325,19 +40377,22 @@
     "reasons": [
      "the NBA dog score backs it: +1.6 (our read -0.4 points on the price, every NBA dog study weighed)"
     ],
-    "rep_off_wait": {},
+    "rep_off_wait": {
+     "Stephen Curry": 1
+    },
     "rep_status": {
      "Gary Payton II": "out",
      "Kristaps Porzingis": "out",
-     "Moses Moody": "out",
-     "Stephen Curry": "out"
+     "Moses Moody": "out"
     },
     "rested_vs_b2b": false,
-    "result": null,
+    "result": "lost",
     "revenge": false,
     "road_opener": false,
+    "score": "Warriors 120 @ Pelicans 119",
     "season_games": 23,
     "second_night": false,
+    "settled": "2026-12-08T03:47Z",
     "short_night": false,
     "side": "home",
     "sold": [],
@@ -40351,7 +40406,9 @@
      "\ud83c\udf9f\ufe0f Warriors failed to cover in 8 of their last 10 games.",
      "\ud83d\udcaf Zion Williamson is giving Pelicans 24 a night over the last 8 games he's played."
     ],
-    "stale": [],
+    "stale": [
+     "Stephen Curry"
+    ],
     "start": "2026-12-08T01:00Z",
     "stype": "2",
     "talk_ours": [],
@@ -40373,12 +40430,14 @@
   ],
   "midday": true,
   "p_hit": 0.4121,
-  "pnl": 0.0,
+  "pnl": -100.0,
   "posted": "2026-12-07T16:07Z",
   "round": 1,
+  "settled": "2026-12-08T03:47Z",
   "stake": 100.0,
-  "status": "open",
-  "tier": "value"
+  "status": "lost",
+  "tier": "value",
+  "units": 0.5
  },
  {
   "american": -148,
@@ -40443,6 +40502,11 @@
     ],
     "day_game_me": false,
     "dec": 1.6756756756756757,
+    "decider": {
+     "s": "2-1",
+     "type": "so",
+     "win": "away"
+    },
     "dog_ctx": {
      "cw5": 0,
      "hits_top": false,
@@ -40480,6 +40544,10 @@
     "fbs_game": null,
     "fired_on": null,
     "first_timer": false,
+    "flow": {
+     "a": "0,1,0,0,1",
+     "h": "0,1,0,0,0"
+    },
     "form_state": [
      1.0,
      7,
@@ -40592,10 +40660,12 @@
      "Ryan Pulock": "out"
     },
     "rested_vs_b2b": false,
-    "result": null,
+    "result": "won",
     "revenge": false,
     "road_opener": false,
+    "score": "Avalanche 2 @ Islanders 1",
     "season_games": null,
+    "settled": "2026-12-07T21:18Z",
     "shelled": false,
     "side": "away",
     "sold": [],
@@ -40633,11 +40703,13 @@
   ],
   "midday": true,
   "p_hit": 0.5844,
-  "pnl": 0.0,
+  "pnl": 67.57,
   "posted": "2026-12-07T16:58Z",
   "round": 1,
+  "settled": "2026-12-07T21:18Z",
   "stake": 100.0,
-  "status": "open",
-  "tier": "value"
+  "status": "won",
+  "tier": "value",
+  "units": 0.5
  }
 ]

@@ -1187,6 +1187,32 @@ def _is_key(r, league, team_name):
     return keys is None or r[1] in (keys or set())
 
 
+NO_TIE = ("nhl", "nba", "ncaab", "mlb", "ncaaf", "wnba")   # 🏒 12/7 (the owner: "one of our hockey games pushed, which
+#   is impossible ... never happen again"): leagues where a game never ENDS tied - overtime, a shootout, extra innings.
+#   The Blue Jackets +124 graded a PUSH off "final, 2-2" - a feed called the game final at the end of regulation and
+#   the 3-2 overtime winner landed minutes later. A tied "final" in these leagues is no final: every grader waits.
+#   (The NFL can end tied - it is not on the list.)
+
+
+def tie_not_final(g):
+    """True when a stored game reads final but tied in a league that can't end tied - the score isn't final yet."""
+    try:
+        return (str((g or {}).get("league") or str((g or {}).get("id") or "").split(":")[0]) in NO_TIE
+                and str(g.get("status")) == "final" and str(g.get("home_score")) != ""
+                and int(float(g["home_score"])) == int(float(g["away_score"])))
+    except (KeyError, TypeError, ValueError):
+        return False
+
+
+_TIED = re.compile(r" (\d+) @ .+ (\d+)$")
+
+
+def tied_score(score):
+    """True when a graded leg's score line ("Blue Jackets 2 @ Lightning 2") reads tied."""
+    m = _TIED.search(str(score or ""))
+    return bool(m) and m.group(1) == m.group(2)
+
+
 STARTER_OF = None      # (league, team id, name) -> True / False / None (unknown) - set by sports_players: is he the
 #                        team's real starter at QB / in goal lately? (10/2: two backup QBs read as "starting QB out")
 

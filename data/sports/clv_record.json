@@ -1,25 +1,25 @@
 {
  "all": {
-  "n": 180,
-  "beat": 65,
-  "same": 71,
+  "n": 184,
+  "beat": 68,
+  "same": 72,
   "worse": 44,
-  "avg_pts": 0.36
+  "avg_pts": 0.38
  },
  "unit_plays": {
-  "n": 180,
-  "beat": 65,
-  "same": 71,
+  "n": 184,
+  "beat": 68,
+  "same": 72,
   "worse": 44,
-  "avg_pts": 0.36
+  "avg_pts": 0.38
  },
  "by_kind": {
   "dog": {
-   "n": 39,
-   "beat": 9,
+   "n": 40,
+   "beat": 10,
    "same": 20,
    "worse": 10,
-   "avg_pts": -0.05
+   "avg_pts": -0.03
   },
   "lock": {
    "n": 17,
@@ -29,11 +29,11 @@
    "avg_pts": 1.16
   },
   "play": {
-   "n": 123,
-   "beat": 46,
-   "same": 46,
+   "n": 126,
+   "beat": 48,
+   "same": 47,
    "worse": 31,
-   "avg_pts": 0.38
+   "avg_pts": 0.4
   },
   "solo": {
    "n": 1,
@@ -52,11 +52,11 @@
    "avg_pts": 0.55
   },
   "nba": {
-   "n": 23,
-   "beat": 13,
+   "n": 24,
+   "beat": 14,
    "same": 6,
    "worse": 4,
-   "avg_pts": 0.96
+   "avg_pts": 0.99
   },
   "ncaab": {
    "n": 36,
@@ -73,18 +73,18 @@
    "avg_pts": 0.06
   },
   "nfl": {
-   "n": 15,
-   "beat": 7,
+   "n": 16,
+   "beat": 8,
    "same": 5,
    "worse": 3,
-   "avg_pts": 0.69
+   "avg_pts": 0.7
   },
   "nhl": {
-   "n": 60,
-   "beat": 19,
-   "same": 26,
+   "n": 62,
+   "beat": 20,
+   "same": 27,
    "worse": 15,
-   "avg_pts": 0.2
+   "avg_pts": 0.23
   }
  },
  "lock_by_size": {
@@ -2762,6 +2762,62 @@
    "pts": 0.0,
    "units": 0.5,
    "result": "lost"
+  },
+  {
+   "date": "2026-12-07",
+   "kind": "dog",
+   "lean": false,
+   "league": "nfl",
+   "team": "Cowboys",
+   "market": "ml",
+   "line": null,
+   "odds": 225,
+   "close": 217,
+   "pts": 0.8,
+   "units": 0.5,
+   "result": "lost"
+  },
+  {
+   "date": "2026-12-07",
+   "kind": "play",
+   "lean": false,
+   "league": "nhl",
+   "team": "Blue Jackets",
+   "market": "ml",
+   "line": null,
+   "odds": 124,
+   "close": 114,
+   "pts": 2.1,
+   "units": 0.5,
+   "result": "push"
+  },
+  {
+   "date": "2026-12-07",
+   "kind": "play",
+   "lean": false,
+   "league": "nba",
+   "team": "Pelicans",
+   "market": "ml",
+   "line": null,
+   "odds": 130,
+   "close": 121,
+   "pts": 1.8,
+   "units": 0.5,
+   "result": "lost"
+  },
+  {
+   "date": "2026-12-07",
+   "kind": "play",
+   "lean": false,
+   "league": "nhl",
+   "team": "Avalanche",
+   "market": "ml",
+   "line": null,
+   "odds": -148,
+   "close": -148,
+   "pts": 0.0,
+   "units": 0.5,
+   "result": "won"
   }
  ]
 }
