@@ -1212,9 +1212,16 @@ def grade(st, games, now=None):
     except Exception as ex:                                  # noqa: BLE001 - never blocks a grade
         print(f"early side check failed: {str(ex)[:60]}")
     for p in st["picks"]:
+        g = games.get(p["game_id"])
+        if p.get("result") in ("won", "lost", "push") and sd.tied_score(p.get("score")) and g \
+                and str(g.get("league") or "") in sd.NO_TIE and g.get("status") == "final" and not sd.tie_not_final(g) \
+                and (p.get("graded_at") or "") >= "2026-12-07":
+            print(f"🏒 REGRADE (early): {p.get('team')} was graded {p['result']} on a tied score that was never final")
+            p["result"] = None                               # 🏒 12/7: graded on a tie that was never final - again
         if p.get("result"):
             continue
-        g = games.get(p["game_id"])
+        if g and sd.tie_not_final(g):                        # 🏒 12/7: a tied "final" where no game ends tied: wait
+            continue
         if not g or g.get("status") != "final":
             stale = bool(p.get("start")) and now - _t(p["start"]) > timedelta(days=4)
             if (g and g.get("status") in ("void", "postponed", "canceled", "cancelled")) or stale:

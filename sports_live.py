@@ -401,7 +401,7 @@ def grade_from_games(log, games):
         if g and g.get("status") == "void":
             e["result"] = "void"                             # (10/2 audit: a called-off game never graded - stuck
             continue                                         #  on STILL GOING)
-        if not g or g.get("status") != "final":
+        if not g or g.get("status") != "final" or sd.tie_not_final(g):   # 🏒 12/7: a tied "final" in hockey is no final
             continue
         try:
             hs, as_ = int(g["home_score"]), int(g["away_score"])

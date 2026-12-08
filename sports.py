@@ -9651,6 +9651,40 @@ def sync_sides(legs, games, where="board"):
     return moved
 
 
+TIE_WAIT_FROM = "2026-12-07"   # 🏒 12/7 (the owner: "It says one of our hockey games pushed, which is impossible and
+#   fucking stupid, and this needs to be fixed immediately and never happen again"): the Blue Jackets +124 ½u graded a
+#   PUSH at 2-2 - a feed marked the game final at the end of regulation and the 3-2 overtime winner came in minutes
+#   later. A tied final in a league that can't end tied (sports_data.NO_TIE) is no final - the grader waits for the real
+#   one; a leg already graded on such a tie (from this date's picks) is reopened and graded again on the true final
+#   (reopen_ties) - a grading correction: the pick, its price and its units never change. None = off.
+
+
+def reopen_ties(picks, games):
+    """Reopen every graded leg (and its pick) that was graded on a tied score in a league that can't end tied, once the
+    game file holds a final that isn't tied - the next lines of grade() grade it again. Returns how many reopened."""
+    if TIE_WAIT_FROM is None:
+        return 0
+    n = 0
+    for pk in picks:
+        if (pk.get("date") or "") < TIE_WAIT_FROM or pk.get("status") not in ("won", "lost", "push"):
+            continue
+        bad = [l for l in pk["legs"] if l.get("result") in ("won", "lost", "push") and sd.tied_score(l.get("score"))
+               and str(l.get("league") or str(l.get("game_id") or "").split(":")[0]) in sd.NO_TIE]
+        bad = [l for l in bad if (games.get(l.get("game_id")) or {}).get("status") == "final"
+               and not sd.tie_not_final(games.get(l.get("game_id")))]
+        if not bad:
+            continue
+        for l in bad:
+            print(f"🏒 REGRADE: {l.get('team')} was graded {l['result']} on a tied score ({l.get('score')}) that was "
+                  f"never final - grading it again on the real final")
+            for k in ("result", "score", "settled"):
+                l.pop(k, None) if k != "result" else l.__setitem__("result", None)
+        pk["status"], pk["pnl"] = "open", 0.0
+        pk.pop("settled", None)
+        n += 1
+    return n
+
+
 def grade_leg(leg, g, now):
     """won / lost / push / void, or None while the game isn't over."""
     def stale():                                             # 4 days past the start and still no final: void
@@ -9664,6 +9698,8 @@ def grade_leg(leg, g, now):
     if g["status"] == "void":
         return "void"
     if g["status"] != "final" or g["home_score"] == "":
+        return stale()
+    if TIE_WAIT_FROM is not None and sd.tie_not_final(g):     # 🏒 12/7: a tied "final" where no game ends tied - wait
         return stale()
     hs, as_ = int(g["home_score"]), int(g["away_score"])
     if leg["market"] == "total":                              # over/under: total points vs the line
@@ -9699,6 +9735,7 @@ def grade(picks, games, now=None):
     settled = []
     stamp = now.strftime("%Y-%m-%dT%H:%MZ")
     ended = _final_at()
+    reopen_ties(picks, games)                                # 🏒 12/7: a grade made on a tie that was never final
 
     def leg_done(leg):                                       # a graded leg: when its game ended (the grader can lag)
         leg["settled"] = min(ended.get(leg.get("game_id")) or stamp, stamp)
