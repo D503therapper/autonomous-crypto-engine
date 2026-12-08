@@ -1,8 +1,8 @@
 # Scoreboard (pretend money)
 
-**Stocks: $446.72**  (-53.28)  
+**Stocks: $454.69**  (-45.31)  
 **DEX: $950.63 (-49.37)** · Scammed: 1 (-$25.00)  
 
-**Total: $1,397.35** of $1,500  (-102.65)
+**Total: $1,405.32** of $1,500  (-94.68)
 
-Updated 2026-12-08 04:07 UTC
+Updated 2026-12-08 18:06 UTC

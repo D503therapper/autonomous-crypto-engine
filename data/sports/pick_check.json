@@ -1,32 +1,13 @@
 {
- "day": "2026-12-07",
+ "day": "2026-12-08",
  "picks": {
-  "dog|nfl:401873108|away|ml": {
-   "key": "dog|nfl:401873108|away|ml",
+  "dog|nhl:401892887|away|ml": {
+   "key": "dog|nhl:401892887|away|ml",
    "kind": "dog",
-   "team": "Cowboys",
-   "odds": 225,
-   "league": "nfl",
-   "units": 0.5,
-   "lean": false,
-   "held": false,
-   "why": "",
-   "checks": {
-    "game": "pass",
-    "read": "pass",
-    "price_fresh": "pass",
-    "injuries": "pass",
-    "price_2nd": "pass",
-    "card": "pass"
-   }
-  },
-  "play|nhl:401892878|away|ml": {
-   "key": "play|nhl:401892878|away|ml",
-   "kind": "floor",
-   "team": "Blue Jackets",
-   "odds": 124,
+   "team": "Flyers",
+   "odds": 114,
    "league": "nhl",
-   "units": 0.5,
+   "units": 2.0,
    "lean": false,
    "held": false,
    "why": "",
@@ -39,13 +20,13 @@
     "card": "pass"
    }
   },
-  "play|nba:401937106|home|ml": {
-   "key": "play|nba:401937106|home|ml",
-   "kind": "nbafloor",
-   "team": "Pelicans",
-   "odds": 130,
-   "league": "nba",
-   "units": 0.5,
+  "play|ncaab:401922034|away|ml": {
+   "key": "play|ncaab:401922034|away|ml",
+   "kind": "ncaabplay",
+   "team": "South Dakota",
+   "odds": 160,
+   "league": "ncaab",
+   "units": 1.0,
    "lean": false,
    "held": false,
    "why": "",
@@ -54,15 +35,17 @@
     "read": "pass",
     "price_fresh": "pass",
     "injuries": "pass",
+    "college_games": "pass",
+    "d1": "pass",
     "price_2nd": "pass",
     "card": "pass"
    }
   },
-  "play|nhl:401892877|away|ml": {
-   "key": "play|nhl:401892877|away|ml",
+  "play|nhl:401892890|home|ml": {
+   "key": "play|nhl:401892890|home|ml",
    "kind": "play",
-   "team": "Avalanche",
-   "odds": -148,
+   "team": "Sharks",
+   "odds": -142,
    "league": "nhl",
    "units": 0.5,
    "lean": false,
@@ -73,12 +56,11 @@
     "read": "pass",
     "price_fresh": "pass",
     "injuries": "pass",
-    "goalies": "pass",
     "price_2nd": "pass",
-    "card": "fixed: 1 line(s) rewritten or dropped"
+    "card": "pass"
    }
   }
  },
- "updated": "2026-12-07T16:58Z",
+ "updated": "2026-12-08T17:24Z",
  "held": []
 }

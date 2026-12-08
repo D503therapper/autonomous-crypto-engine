@@ -12078,10 +12078,14 @@ def quick(now=None):
     games = sd.load_games()
     stamp = now.strftime("%Y-%m-%dT%H:%MZ")
     day = now.astimezone(PT).date()
+    del sd.TIED_FINALS[:]
     for lg in sd.LEAGUES:
         for d in (day - timedelta(days=1), day):
             for r in sd.fetch_day(lg, d) or []:
                 games[r["id"]] = sd.merge(games.get(r["id"]), r, stamp)
+    for gid_, how_, words_ in sd.TIED_FINALS[:8]:            # 🏒 12/8: a completed game the feed still had tied (sd.untie)
+        print(f"🏒 TIED FINAL AT THE FEED: {gid_} - " + (f"read off the line scores: {words_}" if how_ == "line scores"
+                                                        else "the score is not in yet - kept live, no final written"), flush=True)
     graded = grade(picks, games, now)
     for pk in graded:
         print(f"settled {pk['date']} {pk['kind']}: {pk['status']}")

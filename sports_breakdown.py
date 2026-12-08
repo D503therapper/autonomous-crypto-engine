@@ -10,7 +10,10 @@ import sports_model as sm
 import sports_players as sp
 
 PT = ZoneInfo("America/Los_Angeles")
-VERSION = 93          # bump when the wording changes: posted plays get their breakdown rewritten (never the pick)
+VERSION = 94          # bump when the wording changes: posted plays get their breakdown rewritten (never the pick)
+#   (94 - 12/8 board check, the South Dakota +160 card: "won by 10 or more points in 3 of their last 5 games" - one of
+#    the three a 99-47 win over Clarke, a non-D1 school; against D1 teams it is 2 of 5. The 🧹 comfortable-wins /
+#    bad-losses count and OUR "won N of their last 10" read Division I games only in college hoops - _form)
 #   (91 - 12/4 board check, the FDU +100 card: in college THEIR bad home / road record with a loss to a team rated
 #    above us in it is no line - "0-4 on the road for Lafayette" was Butler, Saint Joseph's, St Bonaventure, Syracuse)
 #   (90 - 12/3 board check, the UC Davis +170 card: in college THEIR last loss, their last 3 / last 10 and their season

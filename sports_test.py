@@ -31374,7 +31374,11 @@ def test_cards_1123_the_washington_card_says_the_reason_the_engine_is_on_it():
         assert not re.search(r"BYU (?:can shoot|shoots? it well|are? great)", three), three
         assert cc.sell_numbers(three, leg, fx.G) == "" and cc.Q_BOX in cc.sell_numbers(three.replace("151", "141"), leg, fx.G)
         assert cc.sell_numbers(why, leg, fx.G) == "" and cc.Q_BOX in cc.sell_numbers(why.replace("Robert Wright III", "Somebody Else"), leg, fx.G)
-        assert len(facts) >= 6 and sum(1 for x in facts if x.startswith(("⏱", "🏁"))) <= 1, txt
+        # (12/8 board check: the sixth line was "🧹 Washington ain't squeaking by: 4 straight wins by 10+." - one of the
+        #  four a win over a non-D1 school. A tune-up is never a comfortable win: three D1 games can't say it, so the
+        #  card holds five lines - fewer, never padding)
+        assert len(facts) >= 5 and sum(1 for x in facts if x.startswith(("⏱", "🏁"))) <= 1, txt
+        assert not any(x.startswith("🧹") for x in facts), txt
         assert sum(1 for x in facts if re.search(r"\b4-0\b", x)) <= 1, txt                  # the record once
         assert cs.dedupe(facts[1:], "Washington", "BYU", why)[1] == [], txt
         assert not any(x.startswith("🧲") for x in facts), txt    # Washington played nobody: no box comparison can be made fair
@@ -34849,6 +34853,98 @@ def test_board_1207_a_hockey_game_never_pushes_a_tied_final_waits_and_a_tie_grad
     assert log["plays"]["nhl:t:away"]["result"] is None                            # never "void" on a tie that isn't final
     sl_.grade_from_games(log, {"nhl:t": fin})
     assert log["plays"]["nhl:t:away"]["result"] == "won"
+
+
+def test_daily_1208_a_completed_game_the_feed_still_has_tied_is_read_off_its_line_scores_or_is_not_final():
+    """12/8 daily studies - THE ROOT of the 12/7 hockey "push". The live watcher's 02:59 UTC read of ESPN's scoreboard
+    had Blue Jackets @ Lightning COMPLETED with the score still 2-2 while the same payload's line scores already held
+    the shootout ("0,0,2,0,0" / "1,1,0,0,1" = 3-2); sports_data.parse_scoreboard wrote "final, 2-2" into the game file.
+    From the 12/8 games a completed game tied in a league that can't end tied is read off the feed's own line scores
+    when they name a winner, and is NOT final (status live, no score) when they don't. Never a preseason game, never
+    the NFL (a real tie), never a game before the date; None = off. The graders' wait (12/7) stays behind it."""
+    def ev(hs, as_, lh, la, date="2026-12-08T00:00Z", stype=2, completed=True):
+        return {"events": [{"id": "9", "date": date, "season": {"type": stype}, "competitions": [{
+            "status": {"type": {"completed": completed, "state": "post" if completed else "in"}},
+            "competitors": [{"homeAway": "home", "team": {"id": "20", "shortDisplayName": "Lightning"}, "score": str(hs),
+                             "linescores": [{"value": x} for x in lh]},
+                            {"homeAway": "away", "team": {"id": "29", "shortDisplayName": "Blue Jackets"}, "score": str(as_),
+                             "linescores": [{"value": x} for x in la]}]}]}]}
+    assert sd.TIE_SRC_FROM == "2026-12-08" and "nhl" in sd.NO_TIE and "nfl" not in sd.NO_TIE
+    del sd.TIED_FINALS[:]
+    g = sd.parse_scoreboard("nhl", ev(2, 2, [0, 0, 2, 0, 0], [1, 1, 0, 0, 1]))[0]      # the 02:59 read, as it came
+    assert (g["status"], g["home_score"], g["away_score"]) == ("final", 2, 3), g
+    assert g["ls_home"] == "0,0,2,0,0" and g["ls_away"] == "1,1,0,0,1" and not sd.tie_not_final(g)
+    assert sd.TIED_FINALS and sd.TIED_FINALS[0][:2] == ("nhl:9", "line scores")
+    g = sd.parse_scoreboard("nhl", ev(2, 2, [0, 0, 2], [1, 1, 0]))[0]                  # completed, nothing past regulation
+    assert (g["status"], g["home_score"], g["away_score"], g["ls_home"]) == ("live", "", "", ""), g
+    assert sd.TIED_FINALS[-1][1] == "not final yet"
+    g = sd.parse_scoreboard("nhl", ev(2, 2, [], []))[0]                                # no line scores at all: not final
+    assert g["status"] == "live" and g["home_score"] == ""
+    g = sd.parse_scoreboard("nba", ev(100, 100, [25, 25, 25, 25, 12], [25, 25, 25, 25, 8]))[0]   # overtime in the lines
+    assert (g["status"], g["home_score"], g["away_score"]) == ("final", 112, 108)
+    g = sd.parse_scoreboard("nhl", ev(3, 3, [1, 1, 0, 0, 0], [1, 1, 0, 0, 1]))[0]      # lines that don't reach the score
+    assert g["status"] == "live"                                                        # (2 and 3 against a 3-3): wait
+    # left alone: a real final, the NFL's tie, a preseason game, a game before the date, a game still going
+    n = len(sd.TIED_FINALS)
+    g = sd.parse_scoreboard("nhl", ev(2, 3, [0, 0, 2, 0, 0], [1, 1, 0, 0, 1]))[0]
+    assert (g["status"], g["home_score"], g["away_score"]) == ("final", 2, 3)
+    g = sd.parse_scoreboard("nfl", ev(20, 20, [10, 10, 0, 0, 0], [10, 10, 0, 0, 0]))[0]
+    assert (g["status"], g["home_score"], g["away_score"]) == ("final", 20, 20)
+    g = sd.parse_scoreboard("mlb", ev(4, 4, [1, 1, 1, 1], [2, 2, 0, 0], stype=1))[0]     # spring training does end tied
+    assert (g["status"], g["home_score"]) == ("final", 4)
+    g = sd.parse_scoreboard("nhl", ev(2, 2, [0, 0, 2, 0, 0], [1, 1, 0, 0, 1], date="2026-12-07T00:00Z"))[0]
+    assert (g["status"], g["home_score"], g["away_score"]) == ("final", 2, 2)          # before the date: as it was
+    g = sd.parse_scoreboard("nhl", ev(2, 2, [0, 0, 2], [1, 1, 0], completed=False))[0]
+    assert g["status"] == "live" and len(sd.TIED_FINALS) == n
+    keep = sd.TIE_SRC_FROM
+    try:
+        sd.TIE_SRC_FROM = None                                                          # off = the 12/7 reading
+        g = sd.parse_scoreboard("nhl", ev(2, 2, [0, 0, 2, 0, 0], [1, 1, 0, 0, 1]))[0]
+        assert (g["status"], g["home_score"], g["away_score"]) == ("final", 2, 2) and sd.tie_not_final(g)
+    finally:
+        sd.TIE_SRC_FROM = keep
+    del sd.TIED_FINALS[:]
+    # a "live" re-read never un-finals the game for the grader: the pick just waits (the 12/7 lock behind this one)
+    from datetime import datetime, timezone
+    now = datetime(2026, 12, 9, 3, 0, tzinfo=timezone.utc)
+    live = sd.parse_scoreboard("nhl", ev(2, 2, [0, 0, 2], [1, 1, 0]))[0]
+    leg = {"league": "nhl", "game_id": live["id"], "side": "away", "team": "Blue Jackets", "market": "ml", "odds": 124,
+           "dec": 2.24, "start": "2026-12-08T00:00Z", "result": None}
+    assert sports.grade_leg(leg, live, now) is None
+    import inspect
+    assert "sd.TIED_FINALS" in inspect.getsource(sports.quick) and "TIED_FINALS" in inspect.getsource(sd.sync)
+
+
+def test_daily_1208_board_check_a_tune_up_is_never_a_comfortable_win_or_one_of_our_last_ten():
+    """12/8 daily board check, the South Dakota +160 card: "🧹 South Dakota won by 10 or more points in 3 of their last
+    5 games." - one of the three a 99-47 win over Clarke, a non-D1 school; against Division I teams it is 2 of 5 (no
+    line). The 11/22 / 11/24 rule (a tune-up is never form) had not reached the 🧹 comfortable-wins / bad-losses count
+    or OUR "won N of their last 10": both read D1 games only in college hoops (sports_breakdown_v24._form). Words
+    only - breakdown VERSION 94 writes the open cards again; no pick, price or size."""
+    import inspect
+    import sports_breakdown as sb
+    import sports_breakdown_v24 as v24
+    assert sb.VERSION >= 94 and v24.FORM_D1 is True
+
+    def g(i, day, home, away, hs, as_):
+        return {"id": f"ncaab:{i}", "league": "ncaab", "status": "final", "stype": "2", "start": day + "T20:00Z", "home": home,
+                "away": away, "home_name": home, "away_name": away, "home_score": hs, "away_score": as_, "neutral": "0"}
+    rows = [g(1, "2026-11-22", "SD", "UT", 74, 73), g(2, "2026-11-25", "SD", "PB", 86, 50), g(3, "2026-11-27", "SD", "CL", 99, 47),
+            g(4, "2026-12-01", "SD", "MS", 72, 84), g(5, "2026-12-04", "NF", "SD", 67, 78), g(6, "2026-12-06", "SF", "SD", 79, 58)]
+    keep_d1 = v24._D1.get("set")
+    try:
+        v24._D1["set"] = {"SD", "UT", "PB", "MS", "NF", "SF"}                           # Clarke ("CL") is not Division I
+        assert v24.romps(rows, "SD", "ncaab") == (3, 5)                                 # every game: the card as posted
+        real = v24._form(rows, "SD", "ncaab")
+        assert [x["id"] for x in real] == ["ncaab:1", "ncaab:2", "ncaab:4", "ncaab:5", "ncaab:6"]
+        assert v24.romps(real, "SD", "ncaab") == (2, 5)                                 # D1 games: under the 3 the line needs
+        assert v24.romps(v24._form(rows, "SD", "nba"), "SD", "nba") == v24.romps(rows, "SD", "nba")   # the pros: every game
+    finally:
+        v24._D1["set"] = keep_d1
+    src = inspect.getsource(v24)
+    assert "romps(_form(s_ours, tid, lg), tid, lg), romps(_form(s_theirs, oid, lg), oid, lg, lost=True)" in src
+    assert "romps(s_ours, tid, lg)" not in src
+    assert "_last_n(_form(gs, t_id, lg) if ours_ else gs, t_id, 10)" in src
 
 if __name__ == "__main__":
     os.environ.pop("ODDS_API_KEY", None)                 # (11/2: tests never spend the owner's Odds API credits)
