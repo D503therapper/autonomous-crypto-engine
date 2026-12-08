@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-08T02:47Z",
+ "updated": "2026-12-08T03:01Z",
  "games": [
   {
    "id": "ncaab:401926209",
@@ -100,7 +100,7 @@
    "home": "Lightning",
    "h1": null,
    "why": "on_board",
-   "done": false,
+   "done": true,
    "board": "play",
    "lean": {
     "team": "Blue Jackets",
@@ -113,7 +113,7 @@
     "reasons": [
      "sharp money moving this way"
     ],
-    "result": null
+    "result": "push"
    }
   },
   {
@@ -126,8 +126,8 @@
    "away": "Devils",
    "home": "Rangers",
    "h1": null,
-   "why": "started",
-   "done": false,
+   "why": "final",
+   "done": true,
    "board": null,
    "lean": null
   },
@@ -485,37 +485,6 @@
    "done": false,
    "board": null,
    "lean": null
-  },
-  {
-   "id": "ncaab:401921090",
-   "league": "ncaab",
-   "emoji": "\ud83c\udfc0",
-   "h1": {
-    "team": "UMBC",
-    "p": 0.615,
-    "tie": 0.041,
-    "name": "1st half"
-   },
-   "sport": "College Basketball",
-   "season": "regular season",
-   "start": "2026-12-08T23:00Z",
-   "away": "Bucknell",
-   "home": "UMBC",
-   "why": "tight",
-   "board": null,
-   "lean": {
-    "team": "UMBC",
-    "opp": "Bucknell",
-    "market": "ml",
-    "line": null,
-    "odds": -200,
-    "p": 0.678,
-    "win_p": 0.678,
-    "reasons": [
-     "the stronger team",
-     "out-rebounding people by -4.2 a game to their -11.3 - the books don't price the glass (5 of 5 seasons)"
-    ]
-   }
   },
   {
    "id": "ncaab:401906764",
@@ -1035,8 +1004,8 @@
    "emoji": "\ud83c\udfd2",
    "h1": {
     "team": "Hurricanes",
-    "p": 0.491,
-    "tie": 0.281,
+    "p": 0.506,
+    "tie": 0.278,
     "name": "1st period"
    },
    "sport": "NHL",
@@ -1052,11 +1021,12 @@
     "market": "spread",
     "line": -1.5,
     "odds": -125,
-    "p": 0.571,
-    "win_p": 0.766,
+    "p": 0.603,
+    "win_p": 0.788,
     "reasons": [
      "the stronger team",
-     "sharp money moving this way"
+     "sharp money moving this way",
+     "opponent on a back-to-back"
     ]
    }
   },
