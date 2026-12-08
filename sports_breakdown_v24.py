@@ -2930,7 +2930,7 @@ def deep_facts(leg, v, g, us, them, tid, oid, lg, s_ours, s_theirs, r_ours, r_th
         by = ROMP_BY.get(lg)
         unit = "goals" if nhl else "points"
         if by and f"by {by}" not in low:
-            ru, rt = romps(s_ours, tid, lg), romps(s_theirs, oid, lg, lost=True)
+            ru, rt = romps(_form(s_ours, tid, lg), tid, lg), romps(_form(s_theirs, oid, lg), oid, lg, lost=True)   # (🏀 12/8: no tune-ups)
             if ru and ru[0] >= 3:
                 say("romp", [f"🧹 {us} won every one of their last {ru[1]} games by {by} or more {unit}.",
                              f"🧹 {us} ain't squeaking by: {ru[1]} straight wins by {by}+."] if ru[0] == ru[1] else
@@ -3396,7 +3396,7 @@ def fill_facts(leg, v, g, us, them, tid, oid, lg, s_ours, s_theirs, r_ours, r_th
             out.append(say("fill_o", [f"📊 {us} {vb(us, 'score', 'scores')} {fmt(pu_[0])} {unit} a game {_ty}; {them} {vb(them, 'score', 'scores')} {fmt(pt_[0])}.",
                                         f"📊 {_oy} {us} put up {fmt(pu_[0])} a game, {them} {fmt(pt_[0])}."], fact=True))
     for gs, t_id, nm_, ours_ in ((s_ours, tid, us, True), (s_theirs, oid, them, False)):   # 6. the last 10
-        l10 = _last_n(gs, t_id, 10)
+        l10 = _last_n(_form(gs, t_id, lg) if ours_ else gs, t_id, 10)   # (🏀 12/8: OUR last 10 never counts a tune-up win)
         if any(nm_ in seg for seg in re.findall(r"🗓[^🗓⚠✅📋📅💯📊🏟🧳🥊]*", str(said))):
             continue                                      # (11/19, the Nuggets card: "won 6 of their last 10" next to
             #                                               "3-2 over their last 5" - one form line a team on a card)

@@ -234,6 +234,33 @@ def _international(league, country, neutral):
     return True
 
 
+TIE_SRC_FROM = "2026-12-08"   # 🏒 12/8 daily studies - THE ROOT OF THE 12/7 "PUSH" (the owner: "one of our hockey games
+#   pushed, which is impossible ... never happen again"). The live watcher's 02:59 UTC read of ESPN's scoreboard had the
+#   Blue Jackets @ Lightning game COMPLETED with the score still 2-2 while the same payload's period-by-period line
+#   already carried the shootout (Lightning "0,0,2,0,0", Blue Jackets "1,1,0,0,1" = 3-2): ESPN closes a shootout game
+#   a beat before it adds the winner's goal to the score, and this parser wrote "final, 2-2" into the game file. From
+#   a game starting on / after this date, in a league that can't end tied (NO_TIE, never a preseason game), a
+#   completed game whose score is tied is read off the feed's OWN line scores when they name a winner (in 14,677 of
+#   14,686 stored hockey finals the line scores add up to the final score; 1,055 of 1,057 shootouts) - and when they
+#   don't, it is NOT final yet: status "live", no score, the next read settles it. No tied final is ever written.
+#   The graders' own wait (sports.TIE_WAIT_FROM, 12/7) stays as the second lock. None = off.
+TIED_FINALS = []              # this run: (game id, "line scores" / "not final yet", words) - said in the run log
+
+
+def untie(league, stype, start, hs, as_, lh, la):
+    """(status, home score, away score, how) for a game the feed calls completed. how is None when nothing was done."""
+    try:
+        if (TIE_SRC_FROM is None or league not in NO_TIE or str(stype) == "1" or str(start)[:10] < TIE_SRC_FROM
+                or hs == "" or as_ == "" or int(hs) != int(as_)):
+            return "final", hs, as_, None
+        a, b = [int(x) for x in str(lh).split(",") if x != ""], [int(x) for x in str(la).split(",") if x != ""]
+        if a and len(a) == len(b) and sum(a) != sum(b) and min(sum(a), sum(b)) >= int(hs):
+            return "final", sum(a), sum(b), "line scores"
+        return "live", "", "", "not final yet"
+    except (TypeError, ValueError):
+        return "final", hs, as_, None
+
+
 def parse_scoreboard(league, payload):
     """ESPN scoreboard JSON -> list of game dicts (FIELDS)."""
     out = []
@@ -279,6 +306,12 @@ def parse_scoreboard(league, payload):
                     return ""
             return ",".join(out)
         (hid, hname), (aid, aname) = team("home"), team("away")
+        stype_ = str((ev.get("season") or {}).get("type") or "?")
+        hs_, as__, lh_, la_ = score("home"), score("away"), lines("home"), lines("away")
+        if status == "final":                            # 🏒 12/8: a tied "final" where no game ends tied - fixed at the feed
+            status, hs_, as__, how = untie(league, stype_, ev.get("date") or comp.get("date", ""), hs_, as__, lh_, la_)
+            if how:
+                TIED_FINALS.append((f"{league}:{ev.get('id')}", how, f"{aname} {as__} @ {hname} {hs_}"))
         od = _odds(comp)
         venue = comp.get("venue") or {}
         addr = venue.get("address") or {}
@@ -293,14 +326,14 @@ def parse_scoreboard(league, payload):
         out.append({
             "id": f"{league}:{ev.get('id')}", "league": league, "start": ev.get("date") or comp.get("date", ""),
             "status": status, "home": hid, "away": aid, "home_name": hname, "away_name": aname,
-            "home_score": score("home") if status == "final" else "", "away_score": score("away") if status == "final" else "",
+            "home_score": hs_ if status == "final" else "", "away_score": as__ if status == "final" else "",
             "odds_time": "", "neutral": 1 if comp.get("neutralSite") else 0, "inj_home": "", "inj_away": "",
             "country": country, "intl": 1 if _international(league, country, comp.get("neutralSite")) else 0,
             "city": addr.get("city") or "", "state": addr.get("state") or "",
             "indoor": 1 if venue.get("indoor") or league in ("nba", "nhl", "ncaab") else 0,
             "sp_home": probable("home"), "sp_away": probable("away"),
-            "stype": str((ev.get("season") or {}).get("type") or "?"),     # 1 preseason, 2 regular, 3 playoffs
-            "ls_home": lines("home") if status == "final" else "", "ls_away": lines("away") if status == "final" else "",
+            "stype": stype_,                             # 1 preseason, 2 regular, 3 playoffs
+            "ls_home": lh_ if status == "final" else "", "ls_away": la_ if status == "final" else "",
             "tbd": "1" if comp.get("timeValid") is False or ev.get("timeValid") is False else "",
             "odds_says": _odds_says(comp),               # (🔀 11/30: for the re-listing log line only - not a stored field)
             **{k: ("" if v is None else v) for k, v in od.items()},
@@ -647,8 +680,12 @@ def sync(state, backfill_days=550, ahead_days=3, max_days=600, workers=8, budget
         print("   ESPN unreachable - keeping stored games", flush=True)
         return games, 2, 2
     del ODDS_TURNED[:], RELISTED[:]                      # 🔀 11/30: this run's re-listed games / odds blocks read by team
+    del TIED_FINALS[:]
     with ThreadPoolExecutor(workers) as ex:
         results = list(ex.map(run, jobs))
+    for gid_, how_, words_ in TIED_FINALS[:8]:            # 🏒 12/8: a completed game the feed still had tied
+        print(f"🏒 TIED FINAL AT THE FEED: {gid_} - " + (f"read off the line scores: {words_}" if how_ == "line scores"
+                                                        else "the score is not in yet - kept live, no final written"), flush=True)
     if ODDS_TURNED:
         print(f"🔀 ODDS BY TEAM: {len(ODDS_TURNED)} odds block(s) named their teams the other way round from the game's "
               f"listing - the prices were read by team (home / away ids: {', '.join(f'{h} / {a}' for h, a in ODDS_TURNED[:6])})", flush=True)
