@@ -1,25 +1,25 @@
 {
  "all": {
-  "n": 183,
-  "beat": 67,
+  "n": 184,
+  "beat": 68,
   "same": 72,
   "worse": 44,
-  "avg_pts": 0.37
+  "avg_pts": 0.38
  },
  "unit_plays": {
-  "n": 183,
-  "beat": 67,
+  "n": 184,
+  "beat": 68,
   "same": 72,
   "worse": 44,
-  "avg_pts": 0.37
+  "avg_pts": 0.38
  },
  "by_kind": {
   "dog": {
-   "n": 39,
-   "beat": 9,
+   "n": 40,
+   "beat": 10,
    "same": 20,
    "worse": 10,
-   "avg_pts": -0.05
+   "avg_pts": -0.03
   },
   "lock": {
    "n": 17,
@@ -73,11 +73,11 @@
    "avg_pts": 0.06
   },
   "nfl": {
-   "n": 15,
-   "beat": 7,
+   "n": 16,
+   "beat": 8,
    "same": 5,
    "worse": 3,
-   "avg_pts": 0.69
+   "avg_pts": 0.7
   },
   "nhl": {
    "n": 62,
@@ -2760,6 +2760,20 @@
    "odds": -108,
    "close": -108,
    "pts": 0.0,
+   "units": 0.5,
+   "result": "lost"
+  },
+  {
+   "date": "2026-12-07",
+   "kind": "dog",
+   "lean": false,
+   "league": "nfl",
+   "team": "Cowboys",
+   "market": "ml",
+   "line": null,
+   "odds": 225,
+   "close": 217,
+   "pts": 0.8,
    "units": 0.5,
    "result": "lost"
   },

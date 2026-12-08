@@ -39711,6 +39711,12 @@
     ],
     "day_game_me": false,
     "dec": 3.25,
+    "decider": {
+     "h": "30-10",
+     "s": "36-10",
+     "type": "blowout",
+     "win": "home"
+    },
     "depth_gap": -3,
     "dog_ctx": {
      "cw5": 0,
@@ -39753,6 +39759,10 @@
     "fbs_game": null,
     "fired_on": null,
     "first_timer": false,
+    "flow": {
+     "a": "10,0,0,0",
+     "h": "14,16,0,6"
+    },
     "form_state": [
      -1.0,
      -1,
@@ -39902,10 +39912,12 @@
      "T.J. Bass": "out"
     },
     "rested_vs_b2b": false,
-    "result": null,
+    "result": "lost",
     "revenge": false,
     "road_opener": false,
+    "score": "Cowboys 10 @ Seahawks 36",
     "season_games": null,
+    "settled": "2026-12-08T04:16Z",
     "side": "away",
     "sold": [],
     "spare": [
@@ -39940,12 +39952,14 @@
    }
   ],
   "p_hit": 0.3243,
-  "pnl": 0.0,
+  "pnl": -100.0,
   "posted": "2026-12-07T16:00Z",
   "round": 1,
+  "settled": "2026-12-08T04:16Z",
   "stake": 100.0,
-  "status": "open",
-  "tier": "value"
+  "status": "lost",
+  "tier": "value",
+  "units": 0.5
  },
  {
   "american": 124,
