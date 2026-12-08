@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-08T19:44Z",
+ "updated": "2026-12-08T19:54Z",
  "games": [
   {
    "id": "ncaab:401921090",
@@ -7,7 +7,7 @@
    "emoji": "\ud83c\udfc0",
    "h1": {
     "team": "UMBC",
-    "p": 0.592,
+    "p": 0.584,
     "tie": 0.042,
     "name": "1st half"
    },
@@ -23,9 +23,9 @@
     "opp": "Bucknell",
     "market": "ml",
     "line": null,
-    "odds": -175,
-    "p": 0.648,
-    "win_p": 0.648,
+    "odds": -166,
+    "p": 0.638,
+    "win_p": 0.638,
     "reasons": [
      "the stronger team",
      "out-rebounding people by -4.2 a game to their -11.3 - the books don't price the glass (5 of 5 seasons)"
@@ -1430,7 +1430,7 @@
     "opp": "Sharks",
     "market": "spread",
     "line": 1.5,
-    "odds": -218,
+    "odds": -205,
     "p": 0.671,
     "win_p": 0.453,
     "reasons": []
@@ -1523,6 +1523,192 @@
    }
   },
   {
+   "id": "ncaab:401925951",
+   "league": "ncaab",
+   "emoji": "\ud83c\udfc0",
+   "h1": {
+    "team": "Washington St",
+    "p": 0.683,
+    "tie": 0.038,
+    "name": "1st half"
+   },
+   "sport": "College Basketball",
+   "season": "regular season",
+   "start": "2026-12-09T19:00Z",
+   "away": "Washington St",
+   "home": "Weber St",
+   "why": "coin_flip",
+   "board": null,
+   "lean": {
+    "team": "Weber St",
+    "opp": "Washington St",
+    "market": "spread",
+    "line": 7.5,
+    "odds": -109,
+    "p": 0.501,
+    "win_p": 0.241,
+    "reasons": [
+     "altitude edge",
+     "opponent's body clock is off",
+     "Washington St are laying 7.5 on the road outside their league - road favorites in a non-league game covered 45% in Nov-Dec, down 9 seasons of 9"
+    ]
+   }
+  },
+  {
+   "id": "ncaab:401921034",
+   "league": "ncaab",
+   "emoji": "\ud83c\udfc0",
+   "h1": {
+    "team": "Wofford",
+    "p": 0.636,
+    "tie": 0.04,
+    "name": "1st half"
+   },
+   "sport": "College Basketball",
+   "season": "regular season",
+   "start": "2026-12-09T23:00Z",
+   "away": "GA Southern",
+   "home": "Wofford",
+   "why": "tight",
+   "board": null,
+   "lean": {
+    "team": "Wofford",
+    "opp": "GA Southern",
+    "market": "ml",
+    "line": null,
+    "odds": -235,
+    "p": 0.703,
+    "win_p": 0.703,
+    "reasons": [
+     "the stronger team"
+    ]
+   }
+  },
+  {
+   "id": "ncaab:401909712",
+   "league": "ncaab",
+   "emoji": "\ud83c\udfc0",
+   "h1": {
+    "team": "Pitt",
+    "p": 0.48,
+    "tie": 0.044,
+    "name": "1st half"
+   },
+   "sport": "College Basketball",
+   "season": "regular season",
+   "start": "2026-12-09T23:00Z",
+   "away": "West Virginia",
+   "home": "Pitt",
+   "why": "coin_flip",
+   "board": null,
+   "lean": {
+    "team": "West Virginia",
+    "opp": "Pitt",
+    "market": "ml",
+    "line": null,
+    "odds": -115,
+    "p": 0.508,
+    "win_p": 0.508,
+    "reasons": [
+     "wins inside - the glass / few 3s (beat its price 3 of 3 seasons)",
+     "a small favorite away from home in Nov-Dec - those lose to their price (8 of 8 seasons)"
+    ]
+   }
+  },
+  {
+   "id": "ncaab:401921887",
+   "league": "ncaab",
+   "emoji": "\ud83c\udfc0",
+   "h1": {
+    "team": "Michigan",
+    "p": 0.564,
+    "tie": 0.043,
+    "name": "1st half"
+   },
+   "sport": "College Basketball",
+   "season": "regular season",
+   "start": "2026-12-09T23:30Z",
+   "away": "Michigan",
+   "home": "Rutgers",
+   "why": "tight",
+   "board": null,
+   "lean": {
+    "team": "Michigan",
+    "opp": "Rutgers",
+    "market": "ml",
+    "line": null,
+    "odds": -170,
+    "p": 0.625,
+    "win_p": 0.625,
+    "reasons": [
+     "the stronger team",
+     "rolling off a blowout win",
+     "wins inside - the glass / few 3s (beat its price 3 of 3 seasons)"
+    ]
+   }
+  },
+  {
+   "id": "ncaab:401909519",
+   "league": "ncaab",
+   "emoji": "\ud83c\udfc0",
+   "h1": {
+    "team": "Georgetown",
+    "p": 0.946,
+    "tie": 0.011,
+    "name": "1st half"
+   },
+   "sport": "College Basketball",
+   "season": "regular season",
+   "start": "2026-12-09T23:30Z",
+   "away": "Rider",
+   "home": "Georgetown",
+   "why": "coin_flip",
+   "board": null,
+   "lean": {
+    "team": "Rider",
+    "opp": "Georgetown",
+    "market": "spread",
+    "line": 27.5,
+    "odds": -109,
+    "p": 0.522,
+    "win_p": 0.016,
+    "reasons": [
+     "Georgetown haven't played in 7 days, we played 3 days ago - a home team off a week-plus hosting a team in rhythm lost -14% against the number (8 of 8 seasons)"
+    ]
+   }
+  },
+  {
+   "id": "ncaab:401920872",
+   "league": "ncaab",
+   "emoji": "\ud83c\udfc0",
+   "h1": {
+    "team": "New Haven",
+    "p": 0.566,
+    "tie": 0.043,
+    "name": "1st half"
+   },
+   "sport": "College Basketball",
+   "season": "regular season",
+   "start": "2026-12-10T00:00Z",
+   "away": "NJIT",
+   "home": "New Haven",
+   "why": "tight",
+   "board": null,
+   "lean": {
+    "team": "New Haven",
+    "opp": "NJIT",
+    "market": "ml",
+    "line": null,
+    "odds": -160,
+    "p": 0.616,
+    "win_p": 0.616,
+    "reasons": [
+     "the stronger team",
+     "out-rebounding people by +3.5 a game to their -9.0 - the books don't price the glass (5 of 5 seasons)"
+    ]
+   }
+  },
+  {
    "id": "nhl:401892891",
    "league": "nhl",
    "emoji": "\ud83c\udfd2",
@@ -1550,6 +1736,62 @@
     "reasons": [
      "the stronger team"
     ]
+   }
+  },
+  {
+   "id": "ncaab:401920312",
+   "league": "ncaab",
+   "emoji": "\ud83c\udfc0",
+   "h1": {
+    "team": "Georgia Tech",
+    "p": 0.853,
+    "tie": 0.024,
+    "name": "1st half"
+   },
+   "sport": "College Basketball",
+   "season": "regular season",
+   "start": "2026-12-10T00:00Z",
+   "away": "The Citadel",
+   "home": "Georgia Tech",
+   "why": "coin_flip",
+   "board": null,
+   "lean": {
+    "team": "The Citadel",
+    "opp": "Georgia Tech",
+    "market": "spread",
+    "line": 14.5,
+    "odds": -110,
+    "p": 0.508,
+    "win_p": 0.074,
+    "reasons": []
+   }
+  },
+  {
+   "id": "ncaab:401920745",
+   "league": "ncaab",
+   "emoji": "\ud83c\udfc0",
+   "h1": {
+    "team": "Davidson",
+    "p": 0.823,
+    "tie": 0.027,
+    "name": "1st half"
+   },
+   "sport": "College Basketball",
+   "season": "regular season",
+   "start": "2026-12-10T00:30Z",
+   "away": "Campbell",
+   "home": "Davidson",
+   "why": "coin_flip",
+   "board": null,
+   "lean": {
+    "team": "Campbell",
+    "opp": "Davidson",
+    "market": "spread",
+    "line": 12.5,
+    "odds": -111,
+    "p": 0.506,
+    "win_p": 0.099,
+    "reasons": []
    }
   },
   {
@@ -1583,6 +1825,93 @@
    }
   },
   {
+   "id": "ncaab:401920346",
+   "league": "ncaab",
+   "emoji": "\ud83c\udfc0",
+   "h1": {
+    "team": "Utah",
+    "p": 0.85,
+    "tie": 0.024,
+    "name": "1st half"
+   },
+   "sport": "College Basketball",
+   "season": "regular season",
+   "start": "2026-12-10T02:00Z",
+   "away": "CA Baptist",
+   "home": "Utah",
+   "why": "coin_flip",
+   "board": null,
+   "lean": {
+    "team": "CA Baptist",
+    "opp": "Utah",
+    "market": "spread",
+    "line": 14.5,
+    "odds": -110,
+    "p": 0.508,
+    "win_p": 0.076,
+    "reasons": []
+   }
+  },
+  {
+   "id": "ncaab:401920300",
+   "league": "ncaab",
+   "emoji": "\ud83c\udfc0",
+   "h1": {
+    "team": "Fresno St",
+    "p": 0.521,
+    "tie": 0.043,
+    "name": "1st half"
+   },
+   "sport": "College Basketball",
+   "season": "regular season",
+   "start": "2026-12-10T02:00Z",
+   "away": "CSU Northridge",
+   "home": "Fresno St",
+   "why": "tight",
+   "board": null,
+   "lean": {
+    "team": "Fresno St",
+    "opp": "CSU Northridge",
+    "market": "ml",
+    "line": null,
+    "odds": -132,
+    "p": 0.556,
+    "win_p": 0.556,
+    "reasons": [
+     "the stronger team",
+     "rolling off a blowout win"
+    ]
+   }
+  },
+  {
+   "id": "ncaab:401909558",
+   "league": "ncaab",
+   "emoji": "\ud83c\udfc0",
+   "h1": {
+    "team": "Boston College",
+    "p": 0.866,
+    "tie": 0.022,
+    "name": "1st half"
+   },
+   "sport": "College Basketball",
+   "season": "regular season",
+   "start": "2026-12-10T02:00Z",
+   "away": "Northeastern",
+   "home": "Boston College",
+   "why": "coin_flip",
+   "board": null,
+   "lean": {
+    "team": "Northeastern",
+    "opp": "Boston College",
+    "market": "spread",
+    "line": 15.0,
+    "odds": -109,
+    "p": 0.509,
+    "win_p": 0.064,
+    "reasons": []
+   }
+  },
+  {
    "id": "nhl:401892893",
    "league": "nhl",
    "emoji": "\ud83c\udfd2",
@@ -1610,6 +1939,94 @@
     "reasons": [
      "the stronger team",
      "sharp money moving this way"
+    ]
+   }
+  },
+  {
+   "id": "ncaab:401911461",
+   "league": "ncaab",
+   "emoji": "\ud83c\udfc0",
+   "h1": {
+    "team": "Nevada",
+    "p": 0.842,
+    "tie": 0.025,
+    "name": "1st half"
+   },
+   "sport": "College Basketball",
+   "season": "regular season",
+   "start": "2026-12-10T03:00Z",
+   "away": "LMU",
+   "home": "Nevada",
+   "why": "coin_flip",
+   "board": null,
+   "lean": {
+    "team": "LMU",
+    "opp": "Nevada",
+    "market": "spread",
+    "line": 13.5,
+    "odds": -110,
+    "p": 0.507,
+    "win_p": 0.083,
+    "reasons": [
+     "Nevada haven't played in 7 days, we played 2 days ago - a home team off a week-plus hosting a team in rhythm lost -14% against the number (8 of 8 seasons)"
+    ]
+   }
+  },
+  {
+   "id": "ncaab:401917564",
+   "league": "ncaab",
+   "emoji": "\ud83c\udfc0",
+   "h1": {
+    "team": "Saint Mary's",
+    "p": 0.898,
+    "tie": 0.018,
+    "name": "1st half"
+   },
+   "sport": "College Basketball",
+   "season": "regular season",
+   "start": "2026-12-10T03:00Z",
+   "away": "New Mexico St",
+   "home": "Saint Mary's",
+   "why": "coin_flip",
+   "board": null,
+   "lean": {
+    "team": "New Mexico St",
+    "opp": "Saint Mary's",
+    "market": "spread",
+    "line": 19.5,
+    "odds": -110,
+    "p": 0.514,
+    "win_p": 0.042,
+    "reasons": []
+   }
+  },
+  {
+   "id": "ncaab:401921743",
+   "league": "ncaab",
+   "emoji": "\ud83c\udfc0",
+   "h1": {
+    "team": "BYU",
+    "p": 0.581,
+    "tie": 0.042,
+    "name": "1st half"
+   },
+   "sport": "College Basketball",
+   "season": "regular season",
+   "start": "2026-12-10T03:00Z",
+   "away": "Utah State",
+   "home": "BYU",
+   "why": "tight",
+   "board": null,
+   "lean": {
+    "team": "BYU",
+    "opp": "Utah State",
+    "market": "ml",
+    "line": null,
+    "odds": -176,
+    "p": 0.634,
+    "win_p": 0.634,
+    "reasons": [
+     "Utah State is a top-25 team on the road in Nov-Dec - those lost to the number 7 of 8 seasons (-19%)"
     ]
    }
   }
