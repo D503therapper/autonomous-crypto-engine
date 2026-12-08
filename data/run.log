@@ -39114,3 +39114,48 @@ $SAVA: No data found, symbol may be delisted
 [2026-12-08 15:07 UTC] stocks/trend     equity $420.55 (-15.9%) 3 open  market DOWN
 [2026-12-08 15:07 UTC] stocks/hold_spy  equity $473.03 (-5.4%) 1 open  market DOWN
    social heat top: ENA 40 (40/0/0), ZETA 37 (37/0/0), BTC 35 (35/0/0), STRK 32 (32/0/0), SOL 29 (29/0/0)
+   listings: coinbase failed (1x, retry in 30s): TimeoutError: The read operation timed out
+   dex screen: REJECT ZEC@solana liq $2,737,505 - mint authority
+   dex screen: REJECT CRVUSD@ethereum liq $5,280,185 - goplus partial data: cannot_sell_all unknown; is_mintable; top-10 holders 81%
+   listings: coinbase failed (1x, retry in 30s): TimeoutError: The read operation timed out
+   social: reddit/CryptoMoonShots HTTP 403  (retry in 120 min)
+   social: reddit/SatoshiStreetBets HTTP 403  (retry in 120 min)
+   social: reddit/CryptoCurrency HTTP 403  (retry in 120 min)
+   social: reddit/memecoins HTTP 403  (retry in 120 min)
+   social heat: BUY TRUMP: heat 53: coingecko#1 geckoterminal_5m#4
+   >> crypto/social_heat: BUY $49.07 of TRUMP @ 0.742742 (entry)
+   listings: coinbase failed (1x, retry in 30s): TimeoutError: The read operation timed out
+   dex screen: REJECT FRONTIER@solana liq $115,541 - mint authority; top-10 holders 73%; lp holders unknown
+   dex screen: REJECT METAC@base liq $1,115,237 - goplus partial data: is_honeypot/cannot_buy unknown; goplus partial data: is_mintable/hidden_owner/can_take_back_ownership/owner_change_balance/transfer_pausable/is_blacklisted/is_proxy/selfdestruct unknown; top-10 holders 90%; lp locked 0% < 95%
+   listings: coinbase failed (1x, retry in 30s): TimeoutError: The read operation timed out
+   dex scanner: 2,948 pools (solana 1,959 / base 601 / ethereum 388), refresh cycle 188s (hot 183s), 1938 calls (106 feed, 429s 0, failed 10), 54,659 refreshed (6927 no pair), +70 added / -80 dropped (dead 64, stale 16, cap 0), movers 0 + warming 0 -> queued 0, screened 0 (passed 0), bought 0
+   listings: coinbase failed (1x, retry in 30s): TimeoutError: The read operation timed out
+[2026-12-08 16:06 UTC] crypto/early_mover equity $0.00 (-100.0%) 0 open  market DOWN
+[2026-12-08 16:06 UTC] crypto/mover     equity $68.99 (-86.2%) 1 open  market DOWN
+[2026-12-08 16:06 UTC] crypto/announce  equity $480.79 (-3.8%) 0 open  market DOWN
+[2026-12-08 16:06 UTC] crypto/chaser    equity $500.00 (+0.0%) 0 open  market DOWN
+[2026-12-08 16:06 UTC] crypto/social_heat equity $273.81 (-45.2%) 3 open  market DOWN
+[2026-12-08 16:06 UTC] crypto/breakout10 equity $385.19 (-23.0%) 0 open  market DOWN
+[2026-12-08 16:06 UTC] crypto/momentum  equity $418.69 (-16.3%) 0 open  market DOWN
+[2026-12-08 16:06 UTC] crypto/breakout  equity $477.30 (-4.5%) 0 open  market DOWN
+[2026-12-08 16:06 UTC] crypto/hold_btc  equity $297.95 (-40.4%) 1 open  market DOWN
+$NKLA: No data found, symbol may be delisted
+$BITF: possibly delisted; no price data found  (period=407d)
+$SAVA: No data found, symbol may be delisted
+
+3 Failed downloads:
+['NKLA', 'SAVA']: No data found, symbol may be delisted
+['BITF']: possibly delisted; no price data found  (period=407d)
+[2026-12-08 16:06 UTC] stocks/rsi2      equity $461.72 (-7.7%) 3 open  market DOWN
+   rsi2 closest to a buy (needs RSI2 < 25 and above its 200-day avg): NVDA 3, TSLA 3, UBER 4, XLY 4 BUY
+[2026-12-08 16:06 UTC] stocks/breakout52 equity $443.74 (-11.3%) 3 open  market DOWN
+   breakout52: SPY above its 200-day average: NO (no buys); 81 names with data; at a 52-week high: none
+[2026-12-08 16:06 UTC] stocks/tqqq200   equity $500.00 (+0.0%) 0 open  market UP
+   tqqq200: TQQQ last close 46.98 vs its 200-day average 65.62: BELOW (cash)
+[2026-12-08 16:06 UTC] stocks/dual_momentum equity $444.79 (-11.0%) 2 open  market DOWN
+[2026-12-08 16:06 UTC] stocks/trend_ensemble equity $490.72 (-1.9%) 0 open  market DOWN
+[2026-12-08 16:06 UTC] stocks/rotation10 equity $443.59 (-11.3%) 0 open  market DOWN
+[2026-12-08 16:06 UTC] stocks/momentum  equity $478.81 (-4.2%) 0 open  market DOWN
+[2026-12-08 16:06 UTC] stocks/trend     equity $418.88 (-16.2%) 3 open  market DOWN
+[2026-12-08 16:06 UTC] stocks/hold_spy  equity $471.04 (-5.8%) 1 open  market DOWN
+   social heat top: TRUMP 53 (40/0/13), BTC 37 (37/0/0), SOL 36 (27/0/9), ZETA 35 (35/0/0), ENA 32 (32/0/0)
