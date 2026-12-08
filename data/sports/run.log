@@ -1,147 +1,3 @@
-1H line log: 41 rows (31 with a 1st-half line) from 63 AN games
-source check (2.3s): plain requests answered by 206 of 209 sources - quiet: espn_depth_ncaaf, rotowire_ncaab, rotowire_ncaaf
-sync: 134483 games stored, 52 calls, 0 failed, 7s
-odds history: 0 games got odds, 55 calls, 0 failed, 4s
-player stats: 0 box scores added, 0 to fetch, 0 failed, 1s
-weather: 27 games got weather, 0 new stadiums located, 2s
-4th-down rates: 32 NFL teams
-news: 0 new drama tags
-goalies: 6 games on the page, 6 matched, 0 confirmed
-qb depth charts: {'nfl': 1} read, 0s
-nfl starters (snap counts): 0 teams read
-nba rosters: 30 teams as of 2026-12-06, 0 failed, 0 moves
-beat the close: unit plays 61 of 175 better than the close, avg +0.3 pts
-public splits: 51 upcoming games
-   ncaaf web injuries: only 5 rows - not used
-   ncaaf injury page: 222 stale rows dropped (a note dated before a game the player played since)
-   ncaaf injury page: 138 schools (588 players), 138 matched, 0 unmatched
-tennis sync: 74174 matches stored, 18 calls, 0 failed
-tennis study ATP: 26336 rated matches, acc 0.6455 (surface ratings alone 0.644), loss 0.6283 vs 0.6294, own weights [-0.004, 0.826, 0.073, 0.159, 0.421, 0.05, 0.05]
-tennis study ATP life factors vs current loss 0.6283: experience 0.6277 (+0.64 mnats, z 0.74), age 0.6269 (+1.38 mnats, z 0.97), young_vs_aging 0.6281 (+0.24 mnats, z 0.58), last_match 0.6256 (+2.73 mnats, z 1.93), streaks 0.6287 (-0.42 mnats, z -0.41), first_set 0.6276 (+0.74 mnats, z 1.12), injury 0.6293 (-0.94 mnats, z -1.45), travel 0.6283 (+0.02 mnats, z 0.43) -> none kept (weights 0) · 2000/2000 graded matches have both ages
-tennis study WTA: 30975 rated matches, acc 0.6425 (surface ratings alone 0.6435), loss 0.6233 vs 0.6236, own weights [0.005, 0.904, 0.001, -0.071, 0.296, 0.024, -0.197]
-tennis study WTA life factors vs current loss 0.6233: experience 0.6206 (+2.72 mnats, z 1.58), age 0.6225 (+0.80 mnats, z 1.01), young_vs_aging 0.623 (+0.35 mnats, z 2.21), last_match 0.6234 (-0.09 mnats, z -0.09), streaks 0.6233 (+0.06 mnats, z 0.13), first_set 0.6231 (+0.21 mnats, z 0.44), injury 0.6228 (+0.59 mnats, z 1.01), travel 0.6235 (-0.11 mnats, z -0.63) -> KEPT young_vs_aging · 2000/2000 graded matches have both ages
-tennis odds: THE ODDS API FAILED (odds api sports list: HTTP Error 401: Unauthorized)
-tennis first-set lines: 0 first-set winner markets seen (0 matches with any set market)
-tennis odds: no new prices this run - the last prices stay (odds api: odds api sports list: HTTP Error 401: Unauthorized)
-1H line log: 41 rows (36 with a 1st-half line) from 63 AN games
-source check (2.5s): plain requests answered by 206 of 209 sources - quiet: espn_depth_ncaaf, rotowire_ncaab, rotowire_ncaaf
-sync: 134483 games stored, 52 calls, 0 failed, 11s
-odds history: 0 games got odds, 55 calls, 0 failed, 7s
-player stats: 0 box scores added, 0 to fetch, 0 failed, 1s
-weather: 27 games got weather, 0 new stadiums located, 2s
-4th-down rates: 32 NFL teams
-news: 0 new drama tags
-goalies: 6 games on the page, 6 matched, 0 confirmed
-qb depth charts: {'nfl': 2} read, 0s
-nfl starters (snap counts): 0 teams read
-nba rosters: 30 teams as of 2026-12-06, 0 failed, 0 moves
-beat the close: unit plays 61 of 175 better than the close, avg +0.3 pts
-futures logged: nba 9, nhl 7, nfl 12, ncaaf 1
-public splits: 51 upcoming games
-   ncaaf web injuries: only 5 rows - not used
-   ncaaf injury page: 222 stale rows dropped (a note dated before a game the player played since)
-   ncaaf injury page: 138 schools (588 players), 138 matched, 0 unmatched
-tennis sync: 74174 matches stored, 18 calls, 0 failed
-tennis study ATP: 26336 rated matches, acc 0.6455 (surface ratings alone 0.644), loss 0.6283 vs 0.6294, own weights [-0.004, 0.826, 0.073, 0.159, 0.421, 0.05, 0.05]
-tennis study ATP life factors vs current loss 0.6283: experience 0.6277 (+0.64 mnats, z 0.74), age 0.6269 (+1.38 mnats, z 0.97), young_vs_aging 0.6281 (+0.24 mnats, z 0.58), last_match 0.6256 (+2.73 mnats, z 1.93), streaks 0.6287 (-0.42 mnats, z -0.41), first_set 0.6276 (+0.74 mnats, z 1.12), injury 0.6293 (-0.94 mnats, z -1.45), travel 0.6283 (+0.02 mnats, z 0.43) -> none kept (weights 0) · 2000/2000 graded matches have both ages
-tennis study WTA: 30975 rated matches, acc 0.6425 (surface ratings alone 0.6435), loss 0.6233 vs 0.6236, own weights [0.005, 0.904, 0.001, -0.071, 0.296, 0.024, -0.197]
-tennis study WTA life factors vs current loss 0.6233: experience 0.6206 (+2.72 mnats, z 1.58), age 0.6225 (+0.80 mnats, z 1.01), young_vs_aging 0.623 (+0.35 mnats, z 2.21), last_match 0.6234 (-0.09 mnats, z -0.09), streaks 0.6233 (+0.06 mnats, z 0.13), first_set 0.6231 (+0.21 mnats, z 0.44), injury 0.6228 (+0.59 mnats, z 1.01), travel 0.6235 (-0.11 mnats, z -0.63) -> KEPT young_vs_aging · 2000/2000 graded matches have both ages
-tennis odds: THE ODDS API FAILED (odds api sports list: HTTP Error 401: Unauthorized)
-tennis first-set lines: 0 first-set winner markets seen (0 matches with any set market)
-tennis odds: no new prices this run - the last prices stay (odds api: odds api sports list: HTTP Error 401: Unauthorized)
-1H line log: 41 rows (40 with a 1st-half line) from 63 AN games
-source check (6.2s): plain requests answered by 206 of 209 sources - quiet: espn_depth_ncaaf, rotowire_ncaab, rotowire_ncaaf
-sync: 134483 games stored, 52 calls, 0 failed, 8s
-odds history: 0 games got odds, 55 calls, 0 failed, 5s
-player stats: 0 box scores added, 0 to fetch, 0 failed, 1s
-weather: 27 games got weather, 0 new stadiums located, 3s
-4th-down rates: 32 NFL teams
-news: 0 new drama tags
-goalies: 6 games on the page, 6 matched, 0 confirmed
-qb depth charts: {} read, 0s
-nfl starters (snap counts): 0 teams read
-nba rosters: 30 teams as of 2026-12-06, 0 failed, 0 moves
-beat the close: unit plays 61 of 175 better than the close, avg +0.3 pts
-SLATE CHECK (not held): Maine Maritime @ Dartmouth (NCAAB): no price - a small-school game the books skip
-SLATE CHECK (not held): Will Peace @ High Point (NCAAB): no price - a small-school game the books skip
-SLATE CHECK (not held): NC Wesleyan @ Elon (NCAAB): no price - a small-school game the books skip
-SLATE CHECK (not held): Alice Lloyd @ UNC Asheville (NCAAB): no price - a small-school game the books skip
-SLATE CHECK (not held): Calumet @ UIC (NCAAB): no price - a small-school game the books skip
-SLATE CHECK (not held): AR-Pine Bluff @ Texas A&M (NCAAB): no price - a small-school game the books skip
-SLATE CHECK (not held): Medgar Evers @ New Haven (NCAAB): no price - a small-school game the books skip
-SLATE CHECK (not held): Life Univ @ West Georgia (NCAAB): no price - a small-school game the books skip
-public splits: 51 upcoming games
-   ncaaf web injuries: only 5 rows - not used
-   ncaaf injury page: 222 stale rows dropped (a note dated before a game the player played since)
-   ncaaf injury page: 138 schools (588 players), 138 matched, 0 unmatched
-tennis sync: 74174 matches stored, 18 calls, 0 failed
-tennis study ATP: 26336 rated matches, acc 0.6455 (surface ratings alone 0.644), loss 0.6283 vs 0.6294, own weights [-0.004, 0.826, 0.073, 0.159, 0.421, 0.05, 0.05]
-tennis study ATP life factors vs current loss 0.6283: experience 0.6277 (+0.64 mnats, z 0.74), age 0.6269 (+1.38 mnats, z 0.97), young_vs_aging 0.6281 (+0.24 mnats, z 0.58), last_match 0.6256 (+2.73 mnats, z 1.93), streaks 0.6287 (-0.42 mnats, z -0.41), first_set 0.6276 (+0.74 mnats, z 1.12), injury 0.6293 (-0.94 mnats, z -1.45), travel 0.6283 (+0.02 mnats, z 0.43) -> none kept (weights 0) · 2000/2000 graded matches have both ages
-tennis study WTA: 30975 rated matches, acc 0.6425 (surface ratings alone 0.6435), loss 0.6233 vs 0.6236, own weights [0.005, 0.904, 0.001, -0.071, 0.296, 0.024, -0.197]
-tennis study WTA life factors vs current loss 0.6233: experience 0.6206 (+2.72 mnats, z 1.58), age 0.6225 (+0.80 mnats, z 1.01), young_vs_aging 0.623 (+0.35 mnats, z 2.21), last_match 0.6234 (-0.09 mnats, z -0.09), streaks 0.6233 (+0.06 mnats, z 0.13), first_set 0.6231 (+0.21 mnats, z 0.44), injury 0.6228 (+0.59 mnats, z 1.01), travel 0.6235 (-0.11 mnats, z -0.63) -> KEPT young_vs_aging · 2000/2000 graded matches have both ages
-tennis odds: THE ODDS API FAILED (odds api sports list: HTTP Error 401: Unauthorized)
-tennis first-set lines: 0 first-set winner markets seen (0 matches with any set market)
-tennis odds: no new prices this run - the last prices stay (odds api: odds api sports list: HTTP Error 401: Unauthorized)
-1H line log: 41 rows (41 with a 1st-half line) from 63 AN games
-source check (5.6s): plain requests answered by 206 of 209 sources - quiet: espn_depth_ncaaf, rotowire_ncaab, rotowire_ncaaf
-sync: 134483 games stored, 52 calls, 0 failed, 11s
-odds history: 0 games got odds, 55 calls, 0 failed, 6s
-player stats: 0 box scores added, 0 to fetch, 0 failed, 1s
-weather: 27 games got weather, 0 new stadiums located, 2s
-4th-down rates: 32 NFL teams
-news: 0 new drama tags
-goalies: 6 games on the page, 6 matched, 0 confirmed
-qb depth charts: {'nfl': 29} read, 1s
-nfl starters (snap counts): 0 teams read
-nba rosters: 30 teams as of 2026-12-06, 0 failed, 0 moves
-beat the close: unit plays 61 of 175 better than the close, avg +0.3 pts
-SLATE CHECK (not held): Maine Maritime @ Dartmouth (NCAAB): no price - a small-school game the books skip
-SLATE CHECK (not held): Will Peace @ High Point (NCAAB): no price - a small-school game the books skip
-SLATE CHECK (not held): NC Wesleyan @ Elon (NCAAB): no price - a small-school game the books skip
-SLATE CHECK (not held): Alice Lloyd @ UNC Asheville (NCAAB): no price - a small-school game the books skip
-SLATE CHECK (not held): Calumet @ UIC (NCAAB): no price - a small-school game the books skip
-SLATE CHECK (not held): AR-Pine Bluff @ Texas A&M (NCAAB): no price - a small-school game the books skip
-SLATE CHECK (not held): Medgar Evers @ New Haven (NCAAB): no price - a small-school game the books skip
-SLATE CHECK (not held): Life Univ @ West Georgia (NCAAB): no price - a small-school game the books skip
-everything's pulled and checked - the board goes up at 8:00 sharp (waiting 687s)
-public splits: 51 upcoming games
-   ncaaf web injuries: only 5 rows - not used
-   ncaaf injury page: 222 stale rows dropped (a note dated before a game the player played since)
-   ncaaf injury page: 138 schools (588 players), 138 matched, 0 unmatched
-   ncaaf web injuries: only 5 rows - not used
-   ncaaf injury page: 222 stale rows dropped (a note dated before a game the player played since)
-   ncaaf injury page: 138 schools (588 players), 138 matched, 0 unmatched
-   ncaab web injuries: only 5 rows - not used
-   ncaab injury page: 16 stale rows dropped (a note dated before a game the player played since)
-   ncaab injury page: 365 schools (128 players), 365 matched, 0 unmatched
-   no units on Clemson: missing H. Reynolds, Z. Foster, C. Welling
-   no units on North Carolina: missing N. Avdalas, M. Smith
-   no units on Missouri: missing J. Carey, A. Chronister, A. Boateng
-   no units on Kansas: missing D. Parker Jr., M. Council Jr., G. Mordini
-   no units on Blackhawks: missing Kevin Korchinski, Patrick Kane
-   no units on Oilers: missing Zach Hyman, Filip Hallander
-   no units on Kraken: missing Berkly Catton, Bobby McMann
-   no units on Sabres: missing Mattias Samuelsson, Noah Ostlund, Tyson Kozak
-SLATE CHECK (not held): Maine Maritime @ Dartmouth (NCAAB): no price - a small-school game the books skip
-SLATE CHECK (not held): Will Peace @ High Point (NCAAB): no price - a small-school game the books skip
-SLATE CHECK (not held): NC Wesleyan @ Elon (NCAAB): no price - a small-school game the books skip
-SLATE CHECK (not held): Alice Lloyd @ UNC Asheville (NCAAB): no price - a small-school game the books skip
-SLATE CHECK (not held): Calumet @ UIC (NCAAB): no price - a small-school game the books skip
-SLATE CHECK (not held): AR-Pine Bluff @ Texas A&M (NCAAB): no price - a small-school game the books skip
-SLATE CHECK (not held): Medgar Evers @ New Haven (NCAAB): no price - a small-school game the books skip
-SLATE CHECK (not held): Life Univ @ West Georgia (NCAAB): no price - a small-school game the books skip
-FACTOR NOTE: 1 game(s) priced 12h+ ago: Florida
-FACTOR NOTE: 20 stale opening line(s) replaced by the first price we saw that week: Commanders @ Titans: open 105 -> 192; 49ers @ Giants: open 140 -> 243; Chargers @ Buccaneers: open 114 -> -254
-CHECKER SELF-TEST: all 12 checks caught their problem
-   no thin-edge Lock: Ducks -148 - a thin edge is never a Lock (the owner, 10/28)
-   injuries seen for Panthers vs Vikings: no key players listed · ours out: - · theirs out: ['Blake Cashman (LB)', 'Isaiah Rodgers (CB)']
-CARD GUARD (head-to-head history) dropped for Ducks: 🆚 Ducks own this matchup — won 3 of the last 3.
-   injuries seen for Ducks vs Jets: no key players listed · ours out: - · theirs out: -
-   injuries seen for Fairfield vs Merrimack: no key players listed · ours out: ['J. Brown (G)'] · theirs out: -
-CARD GUARD (head-to-head history) dropped for Tulsa: 🆚 Last meeting went Tulsa's way (W 98-74 vs Missouri St).
-   injuries seen for Tulsa vs Missouri St: no key players listed · ours out: - · theirs out: -
-   🏀 college hoops spread stack: Tulsa -11.5 (-105) - stack +0.09, ½u; its record 10-5 (judge at 100)
-BREAKDOWN SHORT: SE Missouri vs Saint Louis (ncaab) has 4 fact lines, floor 6 - games on file: ours 10, theirs 9
    injuries seen for SE Missouri vs Saint Louis: no key players listed · ours out: - · theirs out: -
    🏀 college hoops spread stack: SE Missouri +22.5 (-108) - stack +0.06, ½u; its record 10-5 (judge at 100)
    ⭐ no best pick today - the board's biggest play (Fairfield 230, 2u) can't carry the ⭐ and the ⭐ is never the smaller bet
@@ -2992,6 +2848,150 @@ tennis odds: 4 singles matches priced (bovada)
 tennis reads: 0 matches
 1H line log: 45 rows (2 with a 1st-half line) from 65 AN games
 source check (1.9s): plain requests answered by 238 of 241 sources - quiet: espn_depth_ncaaf, rotowire_ncaab, rotowire_ncaaf
+CARD CHECK (render) 2026-12-07: Blue Jackets 124: our own men out inside the write-up (the 🚑 header says it once): 🔄 Update: Anthony Cirelli is out for the Lightning too.
+CARD CHECK (render) 2026-12-07: Blue Jackets 124: our own men out inside the write-up (the 🚑 header says it once): 🔄 Update: Sam O'Reilly is out for the Lightning too.
+CARD CHECK (render) 2026-12-07: Blue Jackets 124: our own men out inside the write-up (the 🚑 header says it once): 🔄 Update: Nikita Kucherov is out for the Lightning too.
+CARD CHECK (render) 2026-12-07: Pelicans 130: our own men out inside the write-up (the 🚑 header says it once): 🔄 Update: Jimmy Butler III is out for the Warriors too.
+CARD CHECK (render) 2026-12-07: Pelicans 130: our own men out inside the write-up (the 🚑 header says it once): 🔄 Update: Karlo Matkovic is out for the Pelicans too.
+CARD CHECK (render) 2026-12-07: Pelicans 130: our own men out inside the write-up (the 🚑 header says it once): 🔄 Update: Bennedict Mathurin is out for the Pelicans too.
+sync: 134551 games stored, 52 calls, 0 failed, 10s
+odds history: 0 games got odds, 55 calls, 0 failed, 5s
+player stats: 1 box scores added, 1 to fetch, 0 failed, 1s
+weather: 20 games got weather, 0 new stadiums located, 2s
+4th-down rates: 32 NFL teams
+news: 0 new drama tags
+goalies: 4 games on the page, 0 matched, 0 confirmed
+qb depth charts: {'nfl': 3} read, 0s
+nfl starters (snap counts): 0 teams read
+nba rosters: 30 teams as of 2026-12-07, 0 failed, 0 moves
+🏒 REGRADE: Blue Jackets was graded push on a tied score (Blue Jackets 2 @ Lightning 2) that was never final - grading it again on the real final
+settled 2026-12-07 play: won +124.00
+beat the close: unit plays 68 of 184 better than the close, avg +0.4 pts
+tuned in 109s: mlb trust 4% acc 58.6%, nba trust 2% acc 70.7%, ncaab trust 4% acc 69.2%, ncaaf trust 13% acc 66.7%, nfl trust 32% acc 67.2%, nhl trust 2% acc 57.2%
+cover study: nba big favorites covered 50% of 3733 (adjust +0.00); ncaab big favorites covered 49% of 13330 (adjust -0.03); ncaaf big favorites covered 50% of 3860 (adjust +0.05); nfl big favorites covered 48% of 538 (adjust +0.01)
+comeback study: nfl 2394 games s=1.3 w=1.50 m=+0.0 loss 0.478->0.469; ncaaf 6798 games s=1.2 w=1.25 m=+0.0 loss 0.377->0.374; nba 10567 games s=1.7 w=1.75 m=+0.0 loss 0.508->0.473; mlb 19858 games s=0.9 w=0.75 m=+0.0 loss 0.455->0.455; nhl 10531 games s=1.2 w=1.50 m=+0.0 loss 0.510->0.507; ncaab 31426 games s=1.3 w=1.50 m=-0.1 loss 0.429->0.413
+halves study: nfl 2403 games: 1st half gets 52% of the edge (sd 10.24), 2nd 40%; 1st half leader wins 78%, tied 7%; ncaaf 6799 games: 1st half gets 60% of the edge (sd 11.79), 2nd 43%; 1st half leader wins 81%, tied 7%; nba 10567 games: 1st half gets 60% of the edge (sd 10.86), 2nd 43%; 1st half leader wins 74%, tied 3%; ncaab 31426 games: 1st half gets 63% of the edge (sd 9.14), 2nd 52%; 1st half leader wins 77%, tied 4%; mlb 20092 games: first 5 innings gets 67% of the edge (sd 3.34), 2nd 23%; first 5 innings leader wins 83%, tied 15%; nhl 10532 games: 1st period gets 28% of the edge (sd 1.3), 2nd 77%; 1st period leader wins 74%, tied 34%
+lines study: nhl 21064 team-games, loss 0.607->0.584; mlb 40186 team-games, loss 0.654->0.636
+spread/moneyline study: {'nfl': (0.5139, False), 'ncaaf': (0.4878, False), 'nba': (0.5302, False), 'ncaab': (0.4903, False)}
+hockey study: ['backup', 'b2b', 'rest', 'travel'] 0.6659 vs line 0.66631
+all: following hit 69.0% vs 68.2% the price said over 244932 (edge +0.8% older, +0.9% newer, z 9.86) -> watch only
+streak: following hit 64.2% vs 63.6% the price said over 73325 (edge +0.7% older, +0.6% newer, z 3.72) -> watch only
+rate: following hit 71.1% vs 70.1% the price said over 171607 (edge +0.9% older, +1.0% newer, z 9.43) -> watch only
+streak|total: following hit 50.2% vs 50.0% the price said over 12700 (edge +0.4% older, -0.1% newer, z 0.41) -> watch only
+streak|fav_ml: following hit 72.7% vs 71.7% the price said over 38451 (edge +0.9% older, +0.9% newer, z 4.33) -> watch only
+streak|fav_cover: following hit 49.6% vs 50.0% the price said over 8185 (edge -1.2% older, +0.5% newer, z -0.67) -> watch only
+streak|home: following hit 62.3% vs 61.6% the price said over 13989 (edge +1.0% older, +0.4% newer, z 1.92) -> watch only
+rate|total: following hit 50.9% vs 50.0% the price said over 4018 (edge +1.3% older, +0.6% newer, z 1.2) -> watch only
+rate|fav_ml: following hit 73.8% vs 72.9% the price said over 120351 (edge +0.9% older, +1.1% newer, z 7.88) -> watch only
+rate|fav_cover: following hit 48.8% vs 50.0% the price said over 1927 (edge +0.2% older, -2.5% newer, z -1.03) -> watch only
+rate|home: following hit 66.5% vs 65.5% the price said over 45311 (edge +1.1% older, +1.0% newer, z 5.49) -> watch only
+nfl|streak: following hit 59.1% vs 59.9% the price said over 1625 (edge -2.7% older, +1.2% newer, z -0.66) -> watch only
+nfl|rate: following hit 65.5% vs 65.2% the price said over 4323 (edge +0.1% older, +0.5% newer, z 0.43) -> watch only
+ncaaf|streak: following hit 70.0% vs 69.5% the price said over 7731 (edge -0.3% older, +1.3% newer, z 1.14) -> watch only
+ncaaf|rate: following hit 72.2% vs 71.5% the price said over 24246 (edge +0.8% older, +0.6% newer, z 2.73) -> watch only
+nba|streak: following hit 61.3% vs 61.3% the price said over 10108 (edge -0.1% older, +0.1% newer, z -0.05) -> watch only
+nba|rate: following hit 68.3% vs 68.6% the price said over 24643 (edge -0.3% older, -0.3% newer, z -1.05) -> watch only
+ncaab|streak: following hit 68.1% vs 67.2% the price said over 37793 (edge +1.1% older, +0.7% newer, z 4.08) -> watch only
+ncaab|rate: following hit 72.7% vs 71.4% the price said over 107385 (edge +1.4% older, +1.3% newer, z 10.46) -> watch only
+mlb|streak: following hit 53.7% vs 53.6% the price said over 10773 (edge +0.6% older, -0.4% newer, z 0.16) -> watch only
+mlb|rate: following hit 60.7% vs 59.5% the price said over 5362 (edge +0.0% older, +2.3% newer, z 1.73) -> watch only
+nhl|streak: following hit 56.8% vs 55.4% the price said over 5295 (edge +1.5% older, +1.3% newer, z 2.07) -> watch only
+nhl|rate: following hit 61.8% vs 60.8% the price said over 5648 (edge +0.2% older, +1.8% newer, z 1.57) -> watch only
+proven: ncaab|rate|fav_cover, ncaaf|rate|total
+ACTIVE nba thursday: favorites win 17-1 (prices said 12.1) (13 straight) -> coin flip · next: Knicks @ Hornets, Bulls @ Magic, Pacers @ Wizards
+ACTIVE nhl saturday: favorites win 95-33 (prices said 75.2) (9 straight) -> coin flip
+ACTIVE ncaaf big favorite: home team wins 482-251 (prices said 466.4) (9 straight) -> coin flip
+ACTIVE ncaab big favorite: favorites win 829-123 (prices said 825.8) (11 straight) -> coin flip · next: Alabama @ Houston, Fairfield @ Providence, Colgate @ Syracuse
+ACTIVE ncaab wednesday: favorites win 177-55 (prices said 174.2) (9 straight) -> coin flip · next: UMass Lowell @ Sacred Heart, Washington St @ Weber St, Sam Houston @ Denver
+ACTIVE mlb monday: over 146-116 (6 straight) -> coin flip
+ACTIVE ncaab big favorite: home team wins 782-170 (prices said 779.9) (9 straight) -> coin flip · next: Alabama @ Houston, Fairfield @ Providence, Colgate @ Syracuse
+ACTIVE ncaaf saturday: home team wins 655-445 (prices said 647.2) (8 straight) -> coin flip · next: Prairie View @ SC State, Youngstown St @ S Dakota St, Navy @ Army
+totals study: {'nfl': (0.5504, True), 'ncaaf': (0.5008, False), 'nba': (0.5172, False), 'ncaab': (0.5215, False), 'mlb': (0.4862, False), 'nhl': (0.4858, False)}
+public splits: 26 upcoming games
+self-check: 253 graded picks - we said 48%, they hit 54% (hitting at or above what we said)
+  market:ml: 231 graded, said 47%, hit 54% - hitting at or above what we said
+  drama:none: 228 graded, said 48%, hit 56% - hitting at or above what we said
+  source:pregame: 227 graded, said 47%, hit 55% - hitting at or above what we said
+  label:parlay leg: 165 graded, said 47%, hit 57% - hitting at or above what we said
+  price:+101..+179: 145 graded, said 46%, hit 47% - hitting at or above what we said
+  ctx:game:conf: 92 graded, said 45%, hit 45% - a little below what we said - within noise (report only: forward-only tag)
+  ctx:game:nonconf: 77 graded, said 46%, hit 65% - hitting at or above what we said (report only: forward-only tag)
+  price:-149..-101: 77 graded, said 55%, hit 71% - hitting at or above what we said
+  league:nhl: 70 graded, said 48%, hit 56% - hitting at or above what we said
+  league:ncaaf: 51 graded, said 46%, hit 39% - a little below what we said - within noise
+  league:ncaab: 46 graded, said 46%, hit 61% - hitting at or above what we said
+  ctx:game:div: 42 graded, said 49%, hit 48% - a little below what we said - within noise (report only: forward-only tag)
+  label:dog: 42 graded, said 41%, hit 43% - hitting at or above what we said
+  ctx:us:trip1000: 34 graded, said 46%, hit 50% - only 34 graded - report only (report only: forward-only tag)
+  league:nfl: 31 graded, said 54%, hit 61% - only 31 graded - report only
+  ctx:them:trip1000: 30 graded, said 45%, hit 73% - only 30 graded - report only (report only: forward-only tag)
+  label:live: 26 graded, said 57%, hit 50% - only 26 graded - report only
+  source:live: 26 graded, said 57%, hit 50% - only 26 graded - report only
+  ctx:them:week3000: 25 graded, said 46%, hit 52% - only 25 graded - report only (report only: forward-only tag)
+  ctx:us:road3in6: 25 graded, said 46%, hit 76% - only 25 graded - report only (report only: forward-only tag)
+  league:nba: 24 graded, said 40%, hit 38% - only 24 graded - report only
+  price:+180+: 24 graded, said 32%, hit 33% - only 24 graded - report only
+  ctx:game:rival: 23 graded, said 52%, hit 44% - only 23 graded - report only (report only: forward-only tag)
+  market:spread: 22 graded, said 51%, hit 55% - only 22 graded - report only
+  league:mlb: 21 graded, said 54%, hit 86% - only 21 graded - report only
+  ctx:us:week3000: 20 graded, said 45%, hit 60% - only 20 graded - report only (report only: forward-only tag)
+  ctx:us:west1000: 19 graded, said 47%, hit 53% - only 19 graded - report only (report only: forward-only tag)
+  label:lock: 19 graded, said 57%, hit 58% - only 19 graded - report only
+  ctx:them:east1000: 17 graded, said 46%, hit 65% - only 17 graded - report only (report only: forward-only tag)
+  drama:theirs: 17 graded, said 48%, hit 41% - only 17 graded - report only
+  ctx:them:road3in6: 15 graded, said 43%, hit 40% - only 15 graded - report only (report only: forward-only tag)
+  ctx:us:east1000: 15 graded, said 46%, hit 47% - only 15 graded - report only (report only: forward-only tag)
+  ctx:them:west1000: 13 graded, said 44%, hit 85% - only 13 graded - report only (report only: forward-only tag)
+  league:tennis: 10 graded, said 52%, hit 40% - only 10 graded - report only
+  drama:ours: 9 graded, said 50%, hit 22% - only 9 graded - report only
+  ctx:them:trip2000: 8 graded, said 50%, hit 75% - only 8 graded - report only (report only: forward-only tag)
+  ctx:them:hotseat: 7 graded, said 49%, hit 43% - only 7 graded - report only (report only: forward-only tag)
+  ctx:us:trip2000: 7 graded, said 53%, hit 43% - only 7 graded - report only (report only: forward-only tag)
+  price:pick'em: 7 graded, said 51%, hit 86% - only 7 graded - report only
+  talk:ours:rivalry week: 5 graded, said 41%, hit 20% - only 5 graded - report only (report only: forward-only tag)
+  talk:theirs:rivalry week: 4 graded, said 37%, hit 25% - only 4 graded - report only (report only: forward-only tag)
+  ctx:them:bowl5: 3 graded, said 39%, hit 33% - only 3 graded - report only (report only: forward-only tag)
+  ctx:them:out_dome: 3 graded, said 51%, hit 67% - only 3 graded - report only (report only: forward-only tag)
+  ctx:us:out_dome: 3 graded, said 45%, hit 0% - only 3 graded - report only (report only: forward-only tag)
+  ctx:them:dome_out: 2 graded, said 55%, hit 50% - only 2 graded - report only (report only: forward-only tag)
+  ctx:us:dome_out: 2 graded, said 45%, hit 0% - only 2 graded - report only (report only: forward-only tag)
+  ctx:us:hotseat: 2 graded, said 43%, hit 0% - only 2 graded - report only (report only: forward-only tag)
+  talk:theirs:unhappy: 2 graded, said 43%, hit 50% - only 2 graded - report only (report only: forward-only tag)
+  ctx:them:dome_cold: 1 graded, said 59%, hit 0% - only 1 graded - report only (report only: forward-only tag)
+  ctx:us:bowl5: 1 graded, said 43%, hit 100% - only 1 graded - report only (report only: forward-only tag)
+  ctx:us:dome_cold: 1 graded, said 32%, hit 0% - only 1 graded - report only (report only: forward-only tag)
+  label:value: 1 graded, said 52%, hit 100% - only 1 graded - report only
+  talk:ours:contract year: 1 graded, said 41%, hit 0% - only 1 graded - report only (report only: forward-only tag)
+  talk:ours:hot seat: 1 graded, said 56%, hit 0% - only 1 graded - report only (report only: forward-only tag)
+  talk:ours:must-win: 1 graded, said 44%, hit 100% - only 1 graded - report only (report only: forward-only tag)
+  talk:ours:trash talk: 1 graded, said 57%, hit 100% - only 1 graded - report only (report only: forward-only tag)
+  talk:theirs:contract year: 1 graded, said 41%, hit 0% - only 1 graded - report only (report only: forward-only tag)
+  talk:theirs:hot seat: 1 graded, said 56%, hit 0% - only 1 graded - report only (report only: forward-only tag)
+  talk:theirs:must-win: 1 graded, said 44%, hit 100% - only 1 graded - report only (report only: forward-only tag)
+  talk:theirs:trash talk: 1 graded, said 57%, hit 100% - only 1 graded - report only (report only: forward-only tag)
+  (13 graded live bets were logged without a said chance - left out)
+extra edge now needed: none
+   ncaaf web injuries: only 5 rows - not used
+   ncaaf injury page: 222 stale rows dropped (a note dated before a game the player played since)
+   ncaaf injury page: 138 schools (588 players), 138 matched, 0 unmatched
+   early play held by the pick check: Colts 133: qb unsettled - the quarterback changed in the last 2 games (Daniel Jones -> Daniel Jones -> Anthony Richardson Sr.)
+   ncaaf web injuries: only 5 rows - not used
+   ncaaf injury page: 222 stale rows dropped (a note dated before a game the player played since)
+   ncaaf injury page: 138 schools (588 players), 138 matched, 0 unmatched
+   ncaab web injuries: only 5 rows - not used
+   ncaab injury page: 14 stale rows dropped (a note dated before a game the player played since)
+   ncaab injury page: 365 schools (125 players), 365 matched, 0 unmatched
+tennis sync: 74186 matches stored, 18 calls, 0 failed
+tennis study ATP: 26336 rated matches, acc 0.6455 (surface ratings alone 0.644), loss 0.6283 vs 0.6294, own weights [-0.004, 0.826, 0.073, 0.159, 0.421, 0.05, 0.05]
+tennis study ATP life factors vs current loss 0.6283: experience 0.6277 (+0.64 mnats, z 0.74), age 0.6269 (+1.38 mnats, z 0.97), young_vs_aging 0.6281 (+0.24 mnats, z 0.58), last_match 0.6256 (+2.73 mnats, z 1.93), streaks 0.6287 (-0.42 mnats, z -0.41), first_set 0.6276 (+0.74 mnats, z 1.12), injury 0.6293 (-0.94 mnats, z -1.45), travel 0.6283 (+0.02 mnats, z 0.43) -> none kept (weights 0) · 2000/2000 graded matches have both ages
+tennis study WTA: 30977 rated matches, acc 0.643 (surface ratings alone 0.644), loss 0.623 vs 0.6232, own weights [0.005, 0.904, 0.001, -0.071, 0.296, 0.024, -0.197]
+tennis study WTA life factors vs current loss 0.623: experience 0.6203 (+2.65 mnats, z 1.53), age 0.6221 (+0.84 mnats, z 1.07), young_vs_aging 0.6226 (+0.35 mnats, z 2.23), last_match 0.623 (-0.04 mnats, z -0.05), streaks 0.6229 (+0.11 mnats, z 0.25), first_set 0.6228 (+0.20 mnats, z 0.41), injury 0.6224 (+0.56 mnats, z 0.96), travel 0.6231 (-0.11 mnats, z -0.63) -> KEPT young_vs_aging · 2000/2000 graded matches have both ages
+tennis odds: THE ODDS API FAILED (odds api sports list: HTTP Error 401: Unauthorized)
+tennis first-set lines: 0 first-set winner markets seen (0 matches with any set market)
+tennis odds: 4 singles matches priced (bovada)
+tennis reads: 0 matches
+1H line log: 0 rows (0 with a 1st-half line) from 65 AN games
+source check (1.8s): plain requests answered by 238 of 241 sources - quiet: espn_depth_ncaaf, rotowire_ncaab, rotowire_ncaaf
 CARD CHECK (render) 2026-12-07: Blue Jackets 124: our own men out inside the write-up (the 🚑 header says it once): 🔄 Update: Anthony Cirelli is out for the Lightning too.
 CARD CHECK (render) 2026-12-07: Blue Jackets 124: our own men out inside the write-up (the 🚑 header says it once): 🔄 Update: Sam O'Reilly is out for the Lightning too.
 CARD CHECK (render) 2026-12-07: Blue Jackets 124: our own men out inside the write-up (the 🚑 header says it once): 🔄 Update: Nikita Kucherov is out for the Lightning too.
