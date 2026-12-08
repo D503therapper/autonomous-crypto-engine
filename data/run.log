@@ -38825,3 +38825,25 @@ DEX: $950.63 (-49.37) · Scammed: 1 (-$25.00)
 [2026-12-08 06:06 UTC] crypto/breakout  equity $477.30 (-4.5%) 0 open  market DOWN
 [2026-12-08 06:06 UTC] crypto/hold_btc  equity $304.25 (-39.2%) 1 open  market DOWN
    social heat top: STRK 40 (40/0/0), ZETA 37 (37/0/0), BTC 35 (35/0/0), ETH 32 (32/0/0), TAO 24 (24/0/0)
+   footprint: CRO: footprint 3/4 (drift+hikes+rising_lows) 48h +7.8%, 5 volume hikes, 27% quiet hours @ 0.03513
+   footprint: LTC: footprint 3/4 (drift+hikes+rising_lows) 48h +9.0%, 4 volume hikes, 10% quiet hours @ 35.797
+   footprint: XRP: footprint 3/4 (drift+hikes+rising_lows) 48h +7.5%, 2 volume hikes, 40% quiet hours @ 0.7953
+   dex screen: REJECT PUMP@solana liq $17,427,445 - transfer hook; top-10 holders 60%
+   dex screen: REJECT CBBTC@ethereum liq $2,569,060 - goplus partial data: is_honeypot unknown; goplus partial data: is_mintable/hidden_owner/can_take_back_ownership/owner_change_balance/transfer_pausable/is_blacklisted/selfdestruct unknown; is_proxy; top-10 holders 85%
+   dex screen: REJECT NEAR@ethereum liq $832,785 - goplus partial data: is_honeypot unknown; goplus partial data: is_mintable/hidden_owner/can_take_back_ownership/owner_change_balance/transfer_pausable/is_blacklisted/selfdestruct unknown; is_proxy; lp locked 0% < 95%
+   listings: coinbase failed (1x, retry in 30s): TimeoutError: The read operation timed out
+   dex screen: REJECT ADI@ethereum liq $2,768,299 - goplus partial data: is_honeypot unknown; goplus partial data: is_mintable/hidden_owner/can_take_back_ownership/owner_change_balance/transfer_pausable/is_blacklisted/selfdestruct unknown; is_proxy; top-10 holders 98%
+   dex screen: REJECT FLOAT@solana liq $180,787 - lp locked 0% < 95%
+   dex screen: REJECT LBTC@ethereum liq $867,088 - goplus partial data: is_honeypot/cannot_sell_all unknown; goplus partial data: is_mintable/hidden_owner/can_take_back_ownership/owner_change_balance/transfer_pausable/is_blacklisted/selfdestruct unknown; is_proxy; top-10 holders 82%; lp locked 0% < 95%
+   dex screen: REJECT AZTEC@ethereum liq $8,106,155 - is_mintable; top-10 holders 100%
+   dex scanner: 2,624 pools (solana 1,743 / base 520 / ethereum 361), refresh cycle 124s (hot 119s), 2661 calls (125 feed, 429s 1, failed 4), 75,986 refreshed (9785 no pair), +154 added / -70 dropped (dead 61, stale 9, cap 0), movers 0 + warming 0 -> queued 0, screened 0 (passed 0), bought 0
+[2026-12-08 07:06 UTC] crypto/early_mover equity $0.00 (-100.0%) 0 open  market DOWN
+[2026-12-08 07:06 UTC] crypto/mover     equity $69.70 (-86.1%) 2 open  market DOWN
+[2026-12-08 07:06 UTC] crypto/announce  equity $480.79 (-3.8%) 0 open  market DOWN
+[2026-12-08 07:06 UTC] crypto/chaser    equity $500.00 (+0.0%) 0 open  market DOWN
+[2026-12-08 07:06 UTC] crypto/social_heat equity $278.94 (-44.2%) 2 open  market DOWN
+[2026-12-08 07:06 UTC] crypto/breakout10 equity $385.19 (-23.0%) 0 open  market DOWN
+[2026-12-08 07:06 UTC] crypto/momentum  equity $418.69 (-16.3%) 0 open  market DOWN
+[2026-12-08 07:06 UTC] crypto/breakout  equity $477.30 (-4.5%) 0 open  market DOWN
+[2026-12-08 07:06 UTC] crypto/hold_btc  equity $304.37 (-39.1%) 1 open  market DOWN
+   social heat top: ZETA 42 (40/0/2), STRK 37 (37/0/0), BTC 29 (29/0/0), ALGO 27 (27/0/0), PENGU 24 (24/0/0)
