@@ -39204,3 +39204,60 @@ $BITF: possibly delisted; no price data found  (period=407d)
 [2026-12-08 17:06 UTC] stocks/trend     equity $421.21 (-15.8%) 3 open  market DOWN
 [2026-12-08 17:06 UTC] stocks/hold_spy  equity $472.73 (-5.5%) 1 open  market DOWN
    social heat top: BTC 40 (40/0/0), ENA 37 (37/0/0), STRK 35 (35/0/0), TRUMP 32 (32/0/0), ZETA 29 (29/0/0)
+   dex screen: REJECT ICNT@base liq $115,361 - is_mintable; hidden_owner; owner_change_balance; top-10 holders 48%; lp locked 0% < 95%
+   dex screen: REJECT QBTC@base liq $152,096 - goplus partial data: is_honeypot unknown; goplus partial data: is_mintable/hidden_owner/can_take_back_ownership/owner_change_balance/transfer_pausable/is_blacklisted/is_proxy/selfdestruct unknown; not open source; lp locked 0% < 95%
+   dex screen: REJECT LC@solana liq $106,089 - top-10 holders 43%; lp holders unknown
+   dex screen: REJECT CVX@ethereum liq $2,906,751 - is_mintable; top-10 holders 70%
+   dex screen: REJECT ZEC@solana liq $1,650,344,936 - top-10 holders 100%
+   dex screen: REJECT ZEC@solana liq $1,382,791,992 - top-10 holders 100%
+   dex screen: REJECT ZEC@solana liq $973,234,169 - top-10 holders 100%
+   dex screen: UNREACHABLE ZEC@solana liq $3,084,039 - goplus unreachable
+   dex screen: REJECT KNTQ@base liq $509,514 - pool age unknown
+   social: reddit/CryptoMoonShots HTTP 403  (retry in 240 min)
+   social: reddit/SatoshiStreetBets HTTP 403  (retry in 240 min)
+   social: reddit/CryptoCurrency HTTP 403  (retry in 240 min)
+   social: reddit/memecoins HTTP 403  (retry in 240 min)
+   dex screen: UNREACHABLE KMNO@solana liq $1,203,358 - goplus unreachable
+   dex screen: UNREACHABLE MIGGLES@base liq $260,688 - goplus unreachable
+   listings: coinbase failed (1x, retry in 30s): TimeoutError: The read operation timed out
+   scanner: ZETA: +7.5% in 15 min on 11.2x volume @ 0.087505 spread 0.00%
+   take-off: ZETA vetoed by pump guard: already +88% in 24h
+   scanner: ZETA: +7.5% in 15 min on 11.2x volume @ 0.087505 spread 0.00%
+   take-off: ZETA vetoed by pump guard: blocked 28 more min
+   listings: coinbase failed (1x, retry in 30s): TimeoutError: The read operation timed out
+   dex screen: REJECT ETCHY@solana liq $176,942 - top-10 holders 46%; lp holders unknown
+   dex screen: REJECT KMNO@solana liq $1,206,842 - top-10 holders 52%
+   dex screen: PASS MIGGLES@base liq $230,209
+   dex screen: REJECT SAPIEN@base liq $682,725 - pool age unknown
+   dex screen: REJECT GDLR@ethereum liq $434,660 - transfer_pausable; is_blacklisted; top-10 holders 66%; lp locked 0% < 95%
+   dex scanner: 2,963 pools (solana 1,961 / base 607 / ethereum 395), refresh cycle 276s (hot 267s), 1360 calls (108 feed, 429s 0, failed 15), 37,107 refreshed (5139 no pair), +130 added / -76 dropped (dead 60, stale 16, cap 0), movers 0 + warming 0 -> queued 0, screened 0 (passed 0), bought 0
+[2026-12-08 18:06 UTC] crypto/early_mover equity $0.00 (-100.0%) 0 open  market DOWN
+[2026-12-08 18:06 UTC] crypto/mover     equity $69.19 (-86.2%) 1 open  market DOWN
+[2026-12-08 18:06 UTC] crypto/announce  equity $480.79 (-3.8%) 0 open  market DOWN
+[2026-12-08 18:06 UTC] crypto/chaser    equity $500.00 (+0.0%) 0 open  market DOWN
+   >> crypto/social_heat: SELL $46.06 of CASHCAT @ 0.046274, P/L $-4.27 (heat collapsed (<20 for 12h))
+[2026-12-08 18:06 UTC] crypto/social_heat equity $275.85 (-44.8%) 2 open  market DOWN
+[2026-12-08 18:06 UTC] crypto/breakout10 equity $385.19 (-23.0%) 0 open  market DOWN
+[2026-12-08 18:06 UTC] crypto/momentum  equity $418.69 (-16.3%) 0 open  market DOWN
+[2026-12-08 18:06 UTC] crypto/breakout  equity $477.30 (-4.5%) 0 open  market DOWN
+[2026-12-08 18:06 UTC] crypto/hold_btc  equity $300.98 (-39.8%) 1 open  market DOWN
+$NKLA: No data found, symbol may be delisted
+$SAVA: No data found, symbol may be delisted
+$BITF: possibly delisted; no price data found  (period=407d)
+
+3 Failed downloads:
+['NKLA', 'SAVA']: No data found, symbol may be delisted
+['BITF']: possibly delisted; no price data found  (period=407d)
+[2026-12-08 18:06 UTC] stocks/rsi2      equity $464.35 (-7.1%) 3 open  market DOWN
+   rsi2 closest to a buy (needs RSI2 < 25 and above its 200-day avg): NVDA 3, TSLA 3, UBER 4, XLY 4 BUY
+[2026-12-08 18:06 UTC] stocks/breakout52 equity $445.02 (-11.0%) 3 open  market DOWN
+   breakout52: SPY above its 200-day average: NO (no buys); 81 names with data; at a 52-week high: none
+[2026-12-08 18:06 UTC] stocks/tqqq200   equity $500.00 (+0.0%) 0 open  market UP
+   tqqq200: TQQQ last close 46.98 vs its 200-day average 65.62: BELOW (cash)
+[2026-12-08 18:06 UTC] stocks/dual_momentum equity $447.11 (-10.6%) 2 open  market DOWN
+[2026-12-08 18:06 UTC] stocks/trend_ensemble equity $490.72 (-1.9%) 0 open  market DOWN
+[2026-12-08 18:06 UTC] stocks/rotation10 equity $443.59 (-11.3%) 0 open  market DOWN
+[2026-12-08 18:06 UTC] stocks/momentum  equity $478.81 (-4.2%) 0 open  market DOWN
+[2026-12-08 18:06 UTC] stocks/trend     equity $421.47 (-15.7%) 3 open  market DOWN
+[2026-12-08 18:06 UTC] stocks/hold_spy  equity $473.43 (-5.3%) 1 open  market DOWN
+   social heat top: TRUMP 40 (40/0/0), ZETA 37 (37/0/0), BTC 35 (35/0/0), ENA 32 (32/0/0), STRK 29 (29/0/0)
