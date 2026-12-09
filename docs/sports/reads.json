@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-09T17:59Z",
+ "updated": "2026-12-09T18:18Z",
  "games": [
   {
    "id": "ncaab:401923326",
@@ -11,8 +11,8 @@
    "away": "UMass Lowell",
    "home": "Sacred Heart",
    "h1": null,
-   "why": "started",
-   "done": false,
+   "why": "final",
+   "done": true,
    "board": null,
    "lean": null
   },
@@ -23,7 +23,7 @@
    "h1": {
     "team": "Washington St",
     "p": 0.69,
-    "tie": 0.038,
+    "tie": 0.037,
     "name": "1st half"
    },
    "sport": "College Basketball",
@@ -40,7 +40,7 @@
     "line": 7.5,
     "odds": -103,
     "p": 0.501,
-    "win_p": 0.233,
+    "win_p": 0.232,
     "reasons": [
      "altitude edge",
      "opponent's body clock is off",
@@ -510,7 +510,7 @@
    "emoji": "\ud83c\udfc0",
    "h1": {
     "team": "Xavier",
-    "p": 0.946,
+    "p": 0.947,
     "tie": 0.011,
     "name": "1st half"
    },
@@ -585,8 +585,8 @@
     "market": "ml",
     "line": null,
     "odds": -148,
-    "p": 0.563,
-    "win_p": 0.563,
+    "p": 0.564,
+    "win_p": 0.564,
     "reasons": [
      "sharp money moving this way",
      "wins inside - the glass / few 3s (beat its price 3 of 3 seasons)",
@@ -956,7 +956,7 @@
    "emoji": "\ud83c\udfc0",
    "h1": {
     "team": "Fresno St",
-    "p": 0.52,
+    "p": 0.519,
     "tie": 0.043,
     "name": "1st half"
    },
@@ -1248,7 +1248,7 @@
     "opp": "Lightning",
     "market": "spread",
     "line": 1.5,
-    "odds": -185,
+    "odds": -198,
     "p": 0.67,
     "win_p": 0.453,
     "reasons": []
@@ -1553,6 +1553,66 @@
    }
   },
   {
+   "id": "ncaab:401911341",
+   "league": "ncaab",
+   "emoji": "\ud83c\udfc0",
+   "h1": {
+    "team": "Austin Peay",
+    "p": 0.653,
+    "tie": 0.039,
+    "name": "1st half"
+   },
+   "sport": "College Basketball",
+   "season": "regular season",
+   "start": "2026-12-11T01:00Z",
+   "away": "Air Force",
+   "home": "Austin Peay",
+   "why": "tight",
+   "board": null,
+   "lean": {
+    "team": "Austin Peay",
+    "opp": "Air Force",
+    "market": "ml",
+    "line": null,
+    "odds": -255,
+    "p": 0.724,
+    "win_p": 0.724,
+    "reasons": [
+     "the stronger team",
+     "opponent's body clock is off",
+     "Air Force have come up 15.8 points a game short of their number on the road this year (3 road games) - that road dog lost 8 of 8 seasons"
+    ]
+   }
+  },
+  {
+   "id": "ncaab:401921100",
+   "league": "ncaab",
+   "emoji": "\ud83c\udfc0",
+   "h1": {
+    "team": "Rice",
+    "p": 0.805,
+    "tie": 0.029,
+    "name": "1st half"
+   },
+   "sport": "College Basketball",
+   "season": "regular season",
+   "start": "2026-12-11T01:00Z",
+   "away": "Nicholls",
+   "home": "Rice",
+   "why": "coin_flip",
+   "board": null,
+   "lean": {
+    "team": "Nicholls",
+    "opp": "Rice",
+    "market": "spread",
+    "line": 11.5,
+    "odds": -110,
+    "p": 0.505,
+    "win_p": 0.115,
+    "reasons": []
+   }
+  },
+  {
    "id": "nfl:401873109",
    "league": "nfl",
    "emoji": "\ud83c\udfc8",
@@ -1586,7 +1646,7 @@
    "emoji": "\ud83c\udfd2",
    "h1": {
     "team": "Mammoth",
-    "p": 0.376,
+    "p": 0.371,
     "tie": 0.299,
     "name": "1st period"
    },
@@ -1602,9 +1662,9 @@
     "opp": "Mammoth",
     "market": "spread",
     "line": 1.5,
-    "odds": -192,
-    "p": 0.669,
-    "win_p": 0.452,
+    "odds": -205,
+    "p": 0.678,
+    "win_p": 0.461,
     "reasons": []
    }
   },
@@ -1614,7 +1674,7 @@
    "emoji": "\ud83c\udfc0",
    "h1": {
     "team": "Fullerton",
-    "p": 0.511,
+    "p": 0.512,
     "tie": 0.043,
     "name": "1st half"
    },
