@@ -92,8 +92,8 @@
  },
  "tennis_from": "2016-09-29",
  "tennis_study": {
-  "acc": 0.6442,
-  "acc_elo": 0.644,
+  "acc": 0.644,
+  "acc_elo": 0.6438,
   "games": {
    "atp": {
     "3": [
@@ -112,15 +112,15 @@
     ]
    }
   },
-  "logloss": 0.6256,
-  "logloss_elo": 0.6263,
-  "matches": 73248,
-  "rated": 57313,
+  "logloss": 0.6259,
+  "logloss_elo": 0.6265,
+  "matches": 73249,
+  "rated": 57314,
   "tours": {
    "atp": {
-    "acc": 0.6455,
-    "acc_elo": 0.644,
-    "fit": 24336,
+    "acc": 0.645,
+    "acc_elo": 0.6435,
+    "fit": 24337,
     "games": {
      "3": [
       2.193,
@@ -134,8 +134,8 @@
     "graded": 2000,
     "life": {
      "base": {
-      "acc": 0.6455,
-      "logloss": 0.6283
+      "acc": 0.645,
+      "logloss": 0.6288
      },
      "curve": {
       "16-17": -0.05437,
@@ -143,11 +143,11 @@
       "20-21": -0.02344,
       "22-23": -0.02293,
       "24-25": -0.03787,
-      "26-27": -0.04844,
+      "26-27": -0.04841,
       "28-29": -0.05488,
       "30-31": -0.06531,
       "32-33": -0.06047,
-      "34-35": -0.06977,
+      "34-35": -0.06986,
       "36-37": -0.08677,
       "38+": -0.10572
      },
@@ -157,23 +157,23 @@
       "20-21": 4257,
       "22-23": 6718,
       "24-25": 7953,
-      "26-27": 8078,
+      "26-27": 8079,
       "28-29": 7269,
       "30-31": 5000,
       "32-33": 3688,
-      "34-35": 2443,
+      "34-35": 2444,
       "36-37": 1271,
       "38+": 531
      },
      "factors": {
       "age": {
-       "acc": 0.6455,
+       "acc": 0.645,
        "active": 2000,
-       "gain_mnats": 1.377,
-       "logloss": 0.6269,
+       "gain_mnats": 1.375,
+       "logloss": 0.6274,
        "n": 2000,
        "weights": {
-        "age_curve": 0.0792,
+        "age_curve": 0.079,
         "age_gap": -0.1081,
         "bio_miss": 0.0,
         "teen_rise": -0.0295,
@@ -182,72 +182,72 @@
        "z": 0.97
       },
       "experience": {
-       "acc": 0.639,
+       "acc": 0.6385,
        "active": 1999,
-       "gain_mnats": 0.642,
-       "logloss": 0.6277,
+       "gain_mnats": 0.649,
+       "logloss": 0.6281,
        "n": 2000,
        "weights": {
         "big": 0.0996,
         "exp": -0.0639
        },
-       "z": 0.74
+       "z": 0.75
       },
       "first_set": {
-       "acc": 0.641,
+       "acc": 0.6405,
        "active": 1956,
-       "gain_mnats": 0.743,
-       "logloss": 0.6276,
+       "gain_mnats": 0.742,
+       "logloss": 0.628,
        "n": 2000,
        "weights": {
-        "f2_rate": 0.3758,
+        "f2_rate": 0.3762,
         "fs_rate": 0.209
        },
        "z": 1.12
       },
       "injury": {
-       "acc": 0.6445,
+       "acc": 0.644,
        "active": 1799,
-       "gain_mnats": -0.935,
-       "logloss": 0.6293,
+       "gain_mnats": -0.939,
+       "logloss": 0.6297,
        "n": 2000,
        "weights": {
-        "inj_12m": 0.1696,
-        "inj_recent": -0.2386
+        "inj_12m": 0.1698,
+        "inj_recent": -0.2392
        },
-       "z": -1.45
+       "z": -1.46
       },
       "last_match": {
-       "acc": 0.653,
-       "active": 1905,
-       "gain_mnats": 2.735,
-       "logloss": 0.6256,
+       "acc": 0.6525,
+       "active": 1904,
+       "gain_mnats": 2.726,
+       "logloss": 0.626,
        "n": 2000,
        "weights": {
         "last_dist": 0.16,
         "last_long": -0.1092,
-        "last_sets": -0.2543,
-        "rest": -0.2592
+        "last_sets": -0.2546,
+        "rest": -0.2593
        },
-       "z": 1.93
+       "z": 1.92
       },
       "streaks": {
-       "acc": 0.649,
-       "active": 713,
-       "gain_mnats": -0.42,
-       "logloss": 0.6287,
+       "acc": 0.6485,
+       "active": 714,
+       "gain_mnats": -0.479,
+       "logloss": 0.6292,
        "n": 2000,
        "weights": {
         "lost2": -0.1838,
         "won3": 0.1084
        },
-       "z": -0.41
+       "z": -0.47
       },
       "travel": {
        "acc": 0.646,
        "active": 12,
        "gain_mnats": 0.02,
-       "logloss": 0.6283,
+       "logloss": 0.6287,
        "n": 2000,
        "weights": {
         "travel": 0.0592
@@ -255,13 +255,13 @@
        "z": 0.43
       },
       "young_vs_aging": {
-       "acc": 0.6475,
+       "acc": 0.647,
        "active": 127,
        "gain_mnats": 0.238,
-       "logloss": 0.6281,
+       "logloss": 0.6285,
        "n": 2000,
        "weights": {
-        "teen_vs_vet": 0.25,
+        "teen_vs_vet": 0.2501,
         "young_hot": 0.1096
        },
        "z": 0.58
@@ -274,10 +274,10 @@
      "used_in_picks": false,
      "z_keep": 2.0
     },
-    "logloss": 0.6283,
-    "logloss_elo": 0.6294,
+    "logloss": 0.6288,
+    "logloss_elo": 0.6298,
     "own_weights": true,
-    "rated": 26336,
+    "rated": 26337,
     "weights": [
      -0.004,
      0.826,
