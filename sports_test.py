@@ -34974,6 +34974,220 @@ def test_board_1208_the_grades_go_out_before_the_slow_pass():
     ls = inspect.getsource(sl_.publish_results)
     assert "QUICK_HOOK[0] = lambda" in ls and "_ship(" in ls and "QUICK_HOOK[0] = None" in ls
 
+
+def test_daily_1209_a_re_check_pass_that_grades_nothing_frees_the_grader():
+    """12/9 board review: the Sharks -142 went final at 05:50 UTC and reached the page at 05:57 - the watcher's "a pick's
+    game should be over" look had started a pass at 05:46 (the game was in overtime); it graded nothing and still ran the
+    whole slow pass for 9 minutes, and the real grade waited behind it. A re-check pass that grades nothing stops there;
+    one that grades something, and the pass a final starts, run the whole way."""
+    import inspect, sports_early as se_
+
+    class Stop(Exception):
+        pass
+
+    def slow():
+        raise Stop()
+    seen = []
+    keep = (sports._load, sd.load_games, sd.fetch_day, sports.grade, sports.deciders, sports.grades_first, sports.sp.load,
+            se_.load, se_.grade, se_.save)
+    try:
+        sports._load = lambda name, default=None: default
+        sd.load_games = lambda *a, **k: {}
+        sd.fetch_day = lambda lg, d: []
+        sports.deciders = lambda *a, **k: None
+        sports.grades_first = lambda graded, early_done, *a: seen.append(("first", len(graded), early_done))
+        sports.sp.load = slow                                # the first step of the slow pass
+        se_.load = lambda: {"picks": []}
+        se_.grade = lambda *a, **k: None
+        se_.save = lambda *a, **k: None
+        now = datetime(2026, 12, 9, 5, 46, tzinfo=timezone.utc)
+        sports.grade = lambda picks, games, now: []
+        assert sports.quick(now, recheck=True) == ([], [])   # nothing graded on a re-check: it ends, nothing rebuilt
+        try:
+            sports.quick(now)                                # the pass a final starts: the whole way, as before
+            raise AssertionError("the full pass must run when it is not a re-check")
+        except Stop:
+            pass
+        sports.grade = lambda picks, games, now: [{"date": "2026-12-08", "kind": "play", "status": "won"}]
+        seen.clear()
+        try:
+            sports.quick(now, recheck=True)                  # a re-check that DID grade: grades first, then the full pass
+            raise AssertionError("a re-check that graded something must go on to the full pass")
+        except Stop:
+            pass
+        assert seen == [("first", 1, False)]
+        sports.grade = lambda picks, games, now: []
+        sports.RECHECK_GRADE_ONLY = False                    # the off switch: every pass the whole way
+        try:
+            sports.quick(now, recheck=True)
+            raise AssertionError("with the switch off a re-check runs the whole way")
+        except Stop:
+            pass
+    finally:
+        sports.RECHECK_GRADE_ONLY = True
+        (sports._load, sd.load_games, sd.fetch_day, sports.grade, sports.deciders, sports.grades_first, sports.sp.load,
+         se_.load, se_.grade, se_.save) = keep
+    import sports_live as sl_
+    lp = inspect.getsource(sl_.loop)
+    assert lp.count("recheck=True") == 2                     # the 2-minute look after a final + the overdue-pick look
+    ended = lp[lp.index("games ended: grading"):]
+    assert "recheck" not in ended[:ended.index("\n", ended.index("grade_in_background("))]   # a final's own pass is the full one
+    assert "recheck=recheck" in inspect.getsource(sl_.publish_results)
+    assert "recheck={bool(recheck)!r}" in inspect.getsource(sl_.grade_in_background)
+
+
+def test_daily_1209_board_check_the_cold_shooting_reason_is_said_only_inside_its_study():
+    """12/9 board check: the Maryland +4.5 stack play carried "they're shooting 4 points under their season clip ... a
+    cold-shooting dog lost -15% in Jan-Mar" about Michigan St - the FAVORITE, in December. The 11/4 study's cell is a dog
+    in January-March; from the 12/10 games the reason is written only there (any reason counts as a named reason)."""
+    ok = sports.cold_reason_ok
+    jan, dec, old = "2027-01-20T00:00Z", "2026-12-11T00:00Z", "2026-12-09T03:00Z"
+    assert ok({"league": "ncaab", "market": "ml", "odds": -140, "start": jan}, jan)            # we lay the price: they are the dog
+    assert not ok({"league": "ncaab", "market": "ml", "odds": 130, "start": jan}, jan)         # the cold team is the favorite
+    assert ok({"league": "ncaab", "market": "spread", "odds": -110, "line": -5.5, "start": jan}, jan)
+    assert not ok({"league": "ncaab", "market": "spread", "odds": -110, "line": 4.5, "start": jan}, jan)   # the Maryland shape
+    assert not ok({"league": "ncaab", "market": "ml", "odds": -140, "start": dec}, dec)        # December is not Jan-Mar
+    assert not ok({"league": "ncaab", "market": "spread", "odds": -110, "line": -5.5, "start": dec}, dec)
+    assert ok({"league": "ncaab", "market": "spread", "odds": -110, "line": 4.5, "start": old}, old)   # before the day: as it was
+    keep = sports.NCAAB_COLD_REASON_FROM
+    try:
+        sports.NCAAB_COLD_REASON_FROM = None                 # the off switch
+        assert ok({"league": "ncaab", "market": "ml", "odds": 130, "start": dec}, dec)
+    finally:
+        sports.NCAAB_COLD_REASON_FROM = keep
+    import inspect
+    assert "cold_reason_ok(c, start)" in inspect.getsource(sports.mark_ncaab_shooting)
+    assert sports.NCAAB_COLD_REASON_FROM == "2026-12-10"
+
+
+def test_daily_1209_a_pull_that_cannot_put_a_dirty_file_back_never_freezes_the_watchers_checkout():
+    """12/9 board review: the watcher settled the Flyers at 02:38 UTC and South Dakota at 04:00 UTC and neither grade
+    reached main from that watch - 36 graders started 02:23-04:50, 2 commits landed. The grader leaves files dirty that
+    it never commits; the hourly run commits its own copies; the watcher's next "pull --rebase --autostash" exits 0,
+    leaves the file UNMERGED with conflict markers, and git then refuses every commit and every pull until the job ends.
+    Two throwaway repos: with the fix the file is main's copy, the next grade commits and reaches main, and a refused
+    commit is said out loud."""
+    import subprocess
+    tmp = tempfile.mkdtemp()
+    env = dict(os.environ, GIT_CONFIG_GLOBAL=os.devnull, GIT_CONFIG_NOSYSTEM="1", GIT_AUTHOR_NAME="t", GIT_AUTHOR_EMAIL="t@t",
+               GIT_COMMITTER_NAME="t", GIT_COMMITTER_EMAIL="t@t")
+    for k in ("GIT_DIR", "GIT_WORK_TREE", "GIT_INDEX_FILE"):
+        env.pop(k, None)
+
+    def git(cwd, *a):
+        return subprocess.run(["git", *a], cwd=cwd, env=env, capture_output=True, text=True)
+
+    def put(path, text):
+        with open(path, "w") as f:
+            f.write(text)
+    origin, hourly, watcher = (os.path.join(tmp, n) for n in ("origin.git", "hourly", "watcher"))
+    git(tmp, "init", "-q", "--bare", origin)
+    git(tmp, "clone", "-q", origin, hourly)
+    put(os.path.join(hourly, "side.json"), '{\n "a": 1\n}\n')
+    put(os.path.join(hourly, "picks.json"), '{\n "p": 1\n}\n')
+    git(hourly, "add", ".")
+    git(hourly, "commit", "-qm", "base")
+    assert git(hourly, "push", "-q", "origin", "HEAD:main").returncode == 0
+    git(tmp, "clone", "-q", "-b", "main", origin, watcher)
+    count = [1]
+
+    def frozen_setup():
+        """The grader ships picks.json, leaves side.json dirty; the hourly run then changes side.json on main."""
+        count[0] += 1
+        n = count[0]
+        put(os.path.join(watcher, "picks.json"), '{\n "p": %d\n}\n' % n)
+        put(os.path.join(watcher, "side.json"), '{\n "a": %d\n}\n' % (n * 10))
+        git(watcher, "add", "picks.json")
+        assert git(watcher, "commit", "-qm", "results: 1 graded").returncode == 0
+        git(hourly, "pull", "-q", "--rebase", "origin", "main")
+        put(os.path.join(hourly, "side.json"), '{\n "a": %d\n}\n' % (n * 100))
+        git(hourly, "commit", "-qam", "sports hourly")
+        assert git(hourly, "push", "-q", "origin", "HEAD:main").returncode == 0
+    keep = (os.getcwd(), sports_live.sync_log, sports_live._git, sports_live.UNMERGED_FIX, list(sd.ERRORS))
+    try:
+        os.chdir(watcher)
+        sports_live.sync_log = lambda: None
+        sports_live._git = lambda *a, timeout=60: subprocess.run(["git", *a], env=env, capture_output=True, text=True, timeout=timeout)
+        # 1. the old behaviour (the switch off): the pull "succeeds" and the checkout is frozen
+        sports_live.UNMERGED_FIX = False
+        frozen_setup()
+        assert sports_live.pull().returncode == 0
+        assert git(watcher, "diff", "--name-only", "--diff-filter=U").stdout.split() == ["side.json"]
+        assert "<<<<<<<" in open("side.json").read()                       # a data file full of conflict markers
+        put("picks.json", '{\n "p": 77\n}\n')
+        git(watcher, "add", "picks.json")
+        assert git(watcher, "commit", "-qm", "results: next").returncode != 0   # every later grade is refused ...
+        assert sports_live.pull().returncode != 0                          # ... and so is every later pull
+        # 2. the fix heals that same frozen checkout on the next pull and says so
+        sports_live.UNMERGED_FIX = True
+        n = len(sd.ERRORS)
+        assert sports_live.pull().returncode == 0
+        assert git(watcher, "diff", "--name-only", "--diff-filter=U").stdout.split() == []
+        assert json.load(open("side.json")) == json.loads(git(watcher, "show", "origin/main:side.json").stdout)   # main's copy
+        assert any("unmerged file" in e for e in sd.ERRORS[n:])
+        assert git(watcher, "stash", "list").stdout.strip() == ""           # the leftover autostash is gone
+        # 3. a fresh conflict with the fix on: never frozen, and the next grade reaches main
+        frozen_setup()
+        assert sports_live.pull().returncode == 0
+        assert git(watcher, "diff", "--name-only", "--diff-filter=U").stdout.split() == []
+        assert "<<<<<<<" not in open("side.json").read()
+        put("picks.json", '{\n "p": 99\n}\n')
+        git(watcher, "add", "picks.json")
+        assert git(watcher, "commit", "-qm", "results: next").returncode == 0
+        assert sports_live.pull().returncode == 0 and git(watcher, "push", "-q", "origin", "HEAD:main").returncode == 0
+        assert json.loads(git(tmp, "--git-dir", origin, "show", "main:picks.json").stdout) == {"p": 99}
+        assert sports_live.clear_unmerged() == []                           # a healthy checkout: nothing touched
+
+        class R:                                                            # 4. a grade that does not reach main is said
+            returncode, stderr, stdout = 128, "error: Committing is not possible because you have unmerged files.", ""
+        n = len(sd.ERRORS)
+        assert sports_live._ship_failed("results 02:38", "the commit was refused", R()) is False
+        assert sd.ERRORS[n:] and "SHIP FAILED (results 02:38): the commit was refused" in sd.ERRORS[-1]
+    finally:
+        os.chdir(keep[0])
+        sports_live.sync_log, sports_live._git, sports_live.UNMERGED_FIX = keep[1], keep[2], keep[3]
+        sd.ERRORS[:] = keep[4]
+    import inspect
+    src = inspect.getsource(sports_live._ship)
+    assert src.index("clear_unmerged()") < src.index('_git("add"') and "_ship_failed(" in src
+    assert inspect.getsource(sports_live.pull).count("clear_unmerged()") == 2   # before the pull and right after it
+
+
+def test_daily_1209_a_grader_left_by_the_watch_before_is_killed_at_the_limit_never_ignored():
+    """12/9: a grader the watch before this one started, alive past GRADER_MAX_S, was only IGNORED - the new watch
+    started a second grader beside it on the same checkout (12/8, 02:37 / 02:38 UTC). Past the limit it is killed - and
+    only when the pid is still a grader (a reused pid is never touched)."""
+    import subprocess
+    keep = (sports_live.GRADER_PID, sports_live.GRADER[0], list(sd.ERRORS))
+    old = time.time() - sports_live.GRADER_MAX_S - 60
+    grader = subprocess.Popen([sys.executable, "-c", "import time; time.sleep(120)  # sports_live.publish_results('results')"])
+    other = subprocess.Popen([sys.executable, "-c", "import time; time.sleep(120)"])
+    try:
+        sports_live.GRADER_PID = os.path.join(tempfile.mkdtemp(), "grader.pid")
+        sports_live.GRADER[0] = None
+        with open(sports_live.GRADER_PID, "w") as f:
+            f.write(f"{other.pid} {old:.0f}")
+        assert sports_live.orphan_grading() is False and other.poll() is None      # not a grader any more: left alone
+        with open(sports_live.GRADER_PID, "w") as f:
+            f.write(f"{grader.pid} {time.time():.0f}")
+        assert sports_live.orphan_grading() is True and grader.poll() is None       # inside the limit: it is grading
+        with open(sports_live.GRADER_PID, "w") as f:
+            f.write(f"{grader.pid} {old:.0f}")
+        sports_live.ORPHAN_KILL = False
+        assert sports_live.orphan_grading() is False and grader.poll() is None      # the switch off: ignored, as before
+        sports_live.ORPHAN_KILL = True
+        assert sports_live.orphan_grading() is False
+        grader.wait(timeout=10)
+        assert grader.returncode == -9                                              # past the limit: killed
+        assert any("left by the watch before" in e for e in sd.ERRORS)
+    finally:
+        for pr in (grader, other):
+            if pr.poll() is None:
+                pr.kill()
+        sports_live.GRADER_PID, sports_live.GRADER[0] = keep[0], keep[1]
+        sports_live.ORPHAN_KILL = True
+        sd.ERRORS[:] = keep[2]
+
 if __name__ == "__main__":
     os.environ.pop("ODDS_API_KEY", None)                 # (11/2: tests never spend the owner's Odds API credits)
     import sports_http as _sh

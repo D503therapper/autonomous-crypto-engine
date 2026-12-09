@@ -7033,6 +7033,37 @@ def _days_back(start, days):
         return "0000-00-00"
 
 
+NCAAB_COLD_REASON_FROM = "2026-12-10"   # 🥶 12/9 board check (the Maryland +4.5 stack play's second named reason: "they're
+#   shooting 4 points under their season clip over the last five - a cold-shooting dog lost -15% in Jan-Mar" - about
+#   Michigan St, the FAVORITE, on December 9th): the 11/4 study's cell is a DOG in January-March (a tracker lead), and
+#   the reason was written on the side across ANY cold-shooting team in any month. Any reason counts as a side's "named
+#   reason" (the floor, the value plays), so a claim outside its own study could stand a play up. For a game on / after
+#   this Pacific day the reason is written only inside the cell - the cold team is the dog (we are the minus-money
+#   moneyline side / the side laying points) and the game is in January-March. The opp_cold_shoot stamp, the tracker
+#   lead and every weight are untouched; no posted pick stood on it alone (2 posted legs ever carried it, neither as
+#   its only reason). None = the reason on every cold team again.
+
+
+def cold_reason_ok(c, start=None):
+    """May the 'cold-shooting dog lost -15% in Jan-Mar' reason be written on this side (the side ACROSS the cold
+    team)? From NCAAB_COLD_REASON_FROM only inside the study's cell: the cold team is the dog, January-March."""
+    if not NCAAB_COLD_REASON_FROM or (pt_day(c) or "") < NCAAB_COLD_REASON_FROM:
+        return True
+    try:
+        month = (datetime.fromisoformat(str(start or c.get("start") or "").replace("Z", "+00:00"))
+                 - timedelta(hours=5)).strftime("%m")
+    except ValueError:
+        return False
+    if c.get("market") == "ml":
+        opp_dog = (c.get("odds") or 0) < 0
+    else:
+        try:
+            opp_dog = float(c.get("line") or 0) < 0
+        except (TypeError, ValueError):
+            opp_dog = False
+    return opp_dog and month in ("01", "02", "03")
+
+
 def mark_ncaab_shooting(games, cands):
     """Shooting form from the team box (sports_ncaab_box.shooting): efg_gap / tp_gap / cold_shoot / hot_deep on every
     college hoops side (5+ box games), the opponent's under opp_*. The 11/4 EXPERT study found HOT shooting priced;
@@ -7082,7 +7113,7 @@ def mark_ncaab_shooting(games, cands):
                 c["hot_deep_road"] = True
         if op:
             c["opp_efg_gap"], c["opp_cold_shoot"], c["opp_hot_deep"] = op["efg_gap"], op["cold"], op["hot_deep"]
-            if op["cold"]:
+            if op["cold"] and cold_reason_ok(c, start):
                 c["reasons"] = c["reasons"] + [f"they're shooting {-op['efg_gap'] * 100:.0f} points under their season "
                                                f"clip over the last five ({op['efg5'] * 100:.0f}% effective) - a cold-"
                                                "shooting dog lost -15% in Jan-Mar"]
@@ -12095,9 +12126,19 @@ def grades_first(graded, early_done, picks, model, games):
         return False
 
 
-def quick(now=None):
+RECHECK_GRADE_ONLY = True   # 🏁 12/9 (the board review - the Sharks -142 went final at 05:50 UTC and reached the page at
+#   05:57): the watcher's "a pick's game should be over" re-check had started a pass at 05:46, while the game was in
+#   overtime - it graded nothing and still ran the whole slow pass (every card, the board, the reads: 9 minutes on the
+#   runner), and the grade of the game that ended at 05:50 waited behind it until 05:55. A RE-CHECK PASS (the watcher's
+#   every-2-minutes look after a final, its overdue-pick look) exists only to grade: when it grades nothing it stops
+#   right there - nothing saved, nothing shipped, the grader free for the next final. A pass that grades something, the
+#   pass a final starts and the hourly run are unchanged. False = every pass runs the whole way, as before.
+
+
+def quick(now=None, recheck=False):
     """Fast pass right when games end (the live watcher calls it): today's + yesterday's final scores from ESPN,
-    grade the picks, post any replacement picks, rebuild the dashboard. No history, no retraining (that's hourly)."""
+    grade the picks, post any replacement picks, rebuild the dashboard. No history, no retraining (that's hourly).
+    recheck = the watcher is only looking again for a grade (RECHECK_GRADE_ONLY): nothing graded = it ends there."""
     now = now or datetime.now(timezone.utc)
     model = _load("model.json", {"params": {}, "log": []})
     picks = _load("picks.json", [])
@@ -12128,6 +12169,8 @@ def quick(now=None):
         print(f"early grade failed: {str(e)[:80]}")
     deciders(picks, budget_s=12)                             # (the live watcher calls this: keep it quick)
     grades_first(graded, early_done, picks, model, games)    # 🏁 12/8: the grades go out NOW, the full pass after
+    if recheck and RECHECK_GRADE_ONLY and not graded and not early_done:
+        return graded, []                                    # 🏁 12/9: a re-check that graded nothing frees the grader
     sp.CACHE = sp.load()
     sm.KEY_EDGE = sp.key_edges(games, sp.CACHE)
     load_states(games)                                       # 🔥 every input the engine weighs, each on its own
