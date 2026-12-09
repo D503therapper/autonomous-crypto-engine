@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-09T01:18Z",
+ "updated": "2026-12-09T01:33Z",
  "games": [
   {
    "id": "ncaab:401921090",
@@ -41,8 +41,8 @@
    "away": "Bob Jones",
    "home": "Winthrop",
    "h1": null,
-   "why": "started",
-   "done": false,
+   "why": "final",
+   "done": true,
    "board": null,
    "lean": null
   },
@@ -764,272 +764,32 @@
    "lean": null
   },
   {
-   "id": "ncaab:401906786",
-   "league": "ncaab",
-   "emoji": "\ud83c\udfc0",
-   "h1": {
-    "team": "Duke",
-    "p": 0.816,
-    "tie": 0.028,
-    "name": "1st half"
-   },
-   "sport": "College Basketball",
-   "season": "regular season",
-   "start": "2026-12-09T02:00Z",
-   "away": "Georgia",
-   "home": "Duke",
-   "why": "coin_flip",
-   "board": null,
-   "lean": {
-    "team": "Georgia",
-    "opp": "Duke",
-    "market": "spread",
-    "line": 12.5,
-    "odds": -113,
-    "p": 0.506,
-    "win_p": 0.105,
-    "reasons": []
-   }
-  },
-  {
-   "id": "ncaab:401909802",
-   "league": "ncaab",
-   "emoji": "\ud83c\udfc0",
-   "h1": {
-    "team": "Kansas St",
-    "p": 0.864,
-    "tie": 0.022,
-    "name": "1st half"
-   },
-   "sport": "College Basketball",
-   "season": "regular season",
-   "start": "2026-12-09T02:00Z",
-   "away": "IU Indy",
-   "home": "Kansas St",
-   "why": "coin_flip",
-   "board": null,
-   "lean": {
-    "team": "IU Indy",
-    "opp": "Kansas St",
-    "market": "spread",
-    "line": 15.5,
-    "odds": -111,
-    "p": 0.509,
-    "win_p": 0.065,
-    "reasons": [
-     "they're shooting 8 points under their season clip over the last five (42% effective) - a cold-shooting dog lost -15% in Jan-Mar"
-    ]
-   }
-  },
-  {
-   "id": "ncaab:401909509",
-   "league": "ncaab",
-   "emoji": "\ud83c\udfc0",
-   "h1": {
-    "team": "DePaul",
-    "p": 0.938,
-    "tie": 0.012,
-    "name": "1st half"
-   },
-   "sport": "College Basketball",
-   "season": "regular season",
-   "start": "2026-12-09T02:00Z",
-   "away": "Maine",
-   "home": "DePaul",
-   "why": "coin_flip",
-   "board": null,
-   "lean": {
-    "team": "Maine",
-    "opp": "DePaul",
-    "market": "spread",
-    "line": 29.5,
-    "odds": -110,
-    "p": 0.524,
-    "win_p": 0.02,
-    "reasons": []
-   }
-  },
-  {
-   "id": "ncaab:401922265",
-   "league": "ncaab",
-   "emoji": "\ud83c\udfc0",
-   "h1": {
-    "team": "Idaho",
-    "p": 0.505,
-    "tie": 0.044,
-    "name": "1st half"
-   },
-   "sport": "College Basketball",
-   "season": "regular season",
-   "start": "2026-12-09T02:00Z",
-   "away": "N Dakota St",
-   "home": "Idaho",
-   "why": "coin_flip",
-   "board": null,
-   "lean": {
-    "team": "Idaho",
-    "opp": "N Dakota St",
-    "market": "ml",
-    "line": null,
-    "odds": -122,
-    "p": 0.536,
-    "win_p": 0.536,
-    "reasons": [
-     "opponent's body clock is off"
-    ]
-   }
-  },
-  {
-   "id": "ncaab:401911351",
-   "league": "ncaab",
-   "emoji": "\ud83c\udfc0",
-   "h1": {
-    "team": "Grand Canyon",
-    "p": 0.931,
-    "tie": 0.013,
-    "name": "1st half"
-   },
-   "sport": "College Basketball",
-   "season": "regular season",
-   "start": "2026-12-09T02:00Z",
-   "away": "N'Western St",
-   "home": "Grand Canyon",
-   "why": "coin_flip",
-   "board": null,
-   "lean": {
-    "team": "N'Western St",
-    "opp": "Grand Canyon",
-    "market": "spread",
-    "line": 23.5,
-    "odds": -108,
-    "p": 0.518,
-    "win_p": 0.023,
-    "reasons": [
-     "sharp money moving this way",
-     "they're shooting 4 points under their season clip over the last five (50% effective) - a cold-shooting dog lost -15% in Jan-Mar"
-    ]
-   }
-  },
-  {
-   "id": "ncaab:401928815",
-   "league": "ncaab",
-   "emoji": "\ud83c\udfc0",
-   "h1": {
-    "team": "Arkansas",
-    "p": 0.925,
-    "tie": 0.014,
-    "name": "1st half"
-   },
-   "sport": "College Basketball",
-   "season": "regular season",
-   "start": "2026-12-09T02:00Z",
-   "away": "Oakland",
-   "home": "Arkansas",
-   "why": "coin_flip",
-   "board": null,
-   "lean": {
-    "team": "Oakland",
-    "opp": "Arkansas",
-    "market": "spread",
-    "line": 24.5,
-    "odds": -114,
-    "p": 0.519,
-    "win_p": 0.026,
-    "reasons": [
-     "sharp money moving this way"
-    ]
-   }
-  },
-  {
-   "id": "ncaab:401921885",
-   "league": "ncaab",
-   "emoji": "\ud83c\udfc0",
-   "h1": {
-    "team": "Wisconsin",
-    "p": 0.576,
-    "tie": 0.042,
-    "name": "1st half"
-   },
-   "sport": "College Basketball",
-   "season": "regular season",
-   "start": "2026-12-09T02:00Z",
-   "away": "Purdue",
-   "home": "Wisconsin",
-   "why": "tight",
-   "board": null,
-   "lean": {
-    "team": "Wisconsin",
-    "opp": "Purdue",
-    "market": "ml",
-    "line": null,
-    "odds": -162,
-    "p": 0.628,
-    "win_p": 0.628,
-    "reasons": [
-     "sharp money moving this way",
-     "opponent's body clock is off",
-     "wins inside - the glass / few 3s (beat its price 3 of 3 seasons)"
-    ]
-   }
-  },
-  {
-   "id": "ncaab:401922234",
-   "league": "ncaab",
-   "emoji": "\ud83c\udfc0",
-   "h1": {
-    "team": "Colorado St",
-    "p": 0.802,
-    "tie": 0.029,
-    "name": "1st half"
-   },
-   "sport": "College Basketball",
-   "season": "regular season",
-   "start": "2026-12-09T02:00Z",
-   "away": "Queens",
-   "home": "Colorado St",
-   "why": "coin_flip",
-   "board": null,
-   "lean": {
-    "team": "Queens",
-    "opp": "Colorado St",
-    "market": "spread",
-    "line": 11.5,
-    "odds": -107,
-    "p": 0.505,
-    "win_p": 0.118,
-    "reasons": []
-   }
-  },
-  {
    "id": "ncaab:401922034",
    "league": "ncaab",
    "emoji": "\ud83c\udfc0",
-   "h1": {
-    "team": "Montana",
-    "p": 0.624,
-    "tie": 0.041,
-    "name": "1st half"
-   },
    "sport": "College Basketball",
    "season": "regular season",
    "start": "2026-12-09T02:00Z",
    "away": "South Dakota",
    "home": "Montana",
+   "h1": null,
    "why": "on_board",
+   "done": false,
    "board": "play",
    "lean": {
-    "team": "Montana",
-    "opp": "South Dakota",
+    "team": "South Dakota",
+    "opp": "Montana",
     "market": "ml",
     "line": null,
-    "odds": -218,
-    "p": 0.689,
-    "win_p": 0.689,
+    "odds": 160,
+    "p": 0.34,
+    "win_p": 0.34,
     "reasons": [
-     "the stronger team",
-     "opponent's body clock is off",
-     "sharp money moving this way"
-    ]
+     "out-rebounding people by +6.5 a game to their -4.1 - the books don't price the glass (5 of 5 seasons)",
+     "1 thing the studies like on this dog and nothing against it - that kind of dog paid +14.5% on 337",
+     "the dog read is 4 (the study angles add 4 points) - dogs reading 4+ beat their price every season 2018-25"
+    ],
+    "result": null
    }
   },
   {
