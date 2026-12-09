@@ -12069,6 +12069,32 @@ def engine_reads(games, model, picks, now=None):
     return out
 
 
+GRADES_FIRST = True   # 🏁 12/8 (the owner: "Not grading properly" - "Says down two units and the over not graded"):
+#   South Dakota and the Queens @ Colorado St over ended about 3:55 UTC and the watcher graded them at 4:05, but the page
+#   said "-2 units", the over ungraded, until 4:20 - quick() went on to rebuild every card, re-run the board and the reads
+#   before it wrote the page, 15 minutes on the runner. From now the moment anything grades, the picks, the early plays,
+#   the games and the page are saved and handed to QUICK_HOOK (the live watcher commits + pushes them) BEFORE the slow
+#   pass; the full pass writes again after. False = the old single write.
+QUICK_HOOK = [None]   # (set by sports_live.publish_results: a callable that ships what grades_first saved)
+
+
+def grades_first(graded, early_done, picks, model, games):
+    """Save the grades and rebuild the page right away, then hand off to QUICK_HOOK - only when something graded."""
+    if not GRADES_FIRST or not (graded or early_done):
+        return False
+    try:
+        sd.save_games(games)
+        _save("picks.json", picks)
+        import sports_dashboard
+        sports_dashboard.write(picks, model, games, bankroll_series(picks), START_BANKROLL)
+        if QUICK_HOOK[0]:
+            QUICK_HOOK[0]()
+        return True
+    except Exception as e:                                   # noqa: BLE001 - the full pass still writes everything
+        print(f"grades-first publish failed: {str(e)[:80]}", flush=True)
+        return False
+
+
 def quick(now=None):
     """Fast pass right when games end (the live watcher calls it): today's + yesterday's final scores from ESPN,
     grade the picks, post any replacement picks, rebuild the dashboard. No history, no retraining (that's hourly)."""
@@ -12089,6 +12115,7 @@ def quick(now=None):
     graded = grade(picks, games, now)
     for pk in graded:
         print(f"settled {pk['date']} {pk['kind']}: {pk['status']}")
+    early_done = False
     try:                                                     # ⏰ the early plays graded here too (10/7, the owner: NMSU
         import sports_early                                  # lost 22-3 and sat ungraded - only the hourly run did it)
         est = sports_early.load()
@@ -12096,9 +12123,11 @@ def quick(now=None):
         sports_early.grade(est, games, now)
         if sum(1 for p in est["picks"] if p.get("result")) != before:
             sports_early.save(est)
+            early_done = True
     except Exception as e:                                   # noqa: BLE001 - never blocks the board
         print(f"early grade failed: {str(e)[:80]}")
     deciders(picks, budget_s=12)                             # (the live watcher calls this: keep it quick)
+    grades_first(graded, early_done, picks, model, games)    # 🏁 12/8: the grades go out NOW, the full pass after
     sp.CACHE = sp.load()
     sm.KEY_EDGE = sp.key_edges(games, sp.CACHE)
     load_states(games)                                       # 🔥 every input the engine weighs, each on its own

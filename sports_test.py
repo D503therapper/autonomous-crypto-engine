@@ -5131,7 +5131,7 @@ def test_early_play_live_score_and_quick_grade():
         assert got["result"] == "lost" and got["score"] == "New Mexico St 3 @ FIU 22", got
         import inspect
         import sports_live
-        assert '"early.json"' in inspect.getsource(sports_live.publish_results)   # ...and the results job commits it
+        assert '"early.json"' in inspect.getsource(sports_live._ship)   # ...and the results job commits it
     finally:
         se.ON, se.passed = saved
 
@@ -21016,7 +21016,7 @@ def test_owner_1112_the_brain_ships_with_every_grade_and_says_what_the_page_says
     import inspect
     import sports_live as sl
     import sports_dashboard as dash
-    assert "docs/sports/brain.json" in inspect.getsource(sl.publish_results)
+    assert "docs/sports/brain.json" in inspect.getsource(sl._ship)
     leg = {"league": "nhl", "team": "Blackhawks", "opp": "Sabres", "market": "ml", "odds": 130,
            "stale": ["Colten Ellis"], "fresh": ["🔄 Update: Alex Lyon is in net for the Sabres, not Colten Ellis."],
            "opp_outs": ["Konsta Helenius (C)"],
@@ -34944,6 +34944,35 @@ def test_daily_1208_board_check_a_tune_up_is_never_a_comfortable_win_or_one_of_o
     assert "romps(_form(s_ours, tid, lg), tid, lg), romps(_form(s_theirs, oid, lg), oid, lg, lost=True)" in src
     assert "romps(s_ours, tid, lg)" not in src
     assert "_last_n(_form(gs, t_id, lg) if ours_ else gs, t_id, 10)" in src
+
+
+def test_board_1208_the_grades_go_out_before_the_slow_pass():
+    """12/8, the owner: "Not grading properly" / "Says down two units and the over not graded" - South Dakota and the
+    Colorado St over ended ~3:55 UTC, graded at 4:05, and the page showed them at 4:20: quick() rebuilt every card, the
+    board and the reads before it wrote the page. Now anything graded is saved, the page written and shipped first."""
+    import inspect, sports_dashboard as sdb_
+    src = inspect.getsource(sports.quick)
+    assert src.index("grades_first(") < src.index("add_breakdowns(") < src.index("post_board(")   # first, before the slow pass
+    calls, keep = [], (sports_dashboard_write := sdb_.write, sports._save, sd.save_games, sports.QUICK_HOOK[0])
+    try:
+        sdb_.write = lambda *a, **k: calls.append("page")
+        sports._save = lambda name, obj: calls.append("save " + name)
+        sd.save_games = lambda g: calls.append("games")
+        sports.QUICK_HOOK[0] = lambda: calls.append("ship")
+        assert sports.grades_first([], False, [], {}, {}) is False and calls == []      # nothing graded: nothing early
+        assert sports.grades_first([{"status": "won"}], False, [], {}, {}) is True
+        assert calls == ["games", "save picks.json", "page", "ship"]                    # saved, page written, then shipped
+        calls.clear()
+        assert sports.grades_first([], True, [], {}, {}) is True and calls[-1] == "ship"   # an early play graded counts
+        calls.clear()
+        sports.GRADES_FIRST = False
+        assert sports.grades_first([{"status": "won"}], False, [], {}, {}) is False and calls == []
+    finally:
+        sports.GRADES_FIRST = True
+        sdb_.write, sports._save, sd.save_games, sports.QUICK_HOOK[0] = keep
+    import sports_live as sl_
+    ls = inspect.getsource(sl_.publish_results)
+    assert "QUICK_HOOK[0] = lambda" in ls and "_ship(" in ls and "QUICK_HOOK[0] = None" in ls
 
 if __name__ == "__main__":
     os.environ.pop("ODDS_API_KEY", None)                 # (11/2: tests never spend the owner's Odds API credits)
