@@ -40727,6 +40727,10 @@
   "lean": false,
   "legs": [
    {
+    "added_outs": [
+     "Porter Martone",
+     "Alex Iafallo"
+    ],
     "ats_run": 0,
     "b2b_me": false,
     "bd_tags": [
@@ -40738,7 +40742,6 @@
      "m_common:0",
      "f_site:3",
      "f_theirrec:2",
-     "bottom_so:0",
      "fill_star:2",
      "fill_l10_t:0",
      "deep_role_t:0",
@@ -40755,7 +40758,7 @@
      "\ud83d\udccb Jets sit 14-18. Losing record.",
      "\u2705 Bottom line: Flyers (+114). Jets can't buy a win right now. Tap in."
     ],
-    "bv": 93,
+    "bv": 94,
     "coach": [
      null,
      false
@@ -40780,6 +40783,7 @@
     ],
     "day_game_me": false,
     "dec": 2.1399999999999997,
+    "decider": {},
     "dog_ctx": {
      "cw5": 0,
      "hits_top": false,
@@ -40807,12 +40811,20 @@
     "fbs_game": null,
     "fired_on": null,
     "first_timer": false,
+    "flow": {
+     "a": "2,0,1",
+     "h": "2,1,1"
+    },
     "form_state": [
      -1.0,
      -4,
      164,
      false,
      1
+    ],
+    "fresh": [
+     "\ud83d\udd04 Update: Porter Martone is out for the Flyers too.",
+     "\ud83d\udd04 Update: Alex Iafallo is out for the Jets too."
     ],
     "g_role_me": null,
     "g_role_opp": false,
@@ -40823,6 +40835,10 @@
     "hrs_me": 71.0,
     "hrs_opp": 47.0,
     "hurt": [],
+    "inj_now": {
+     "away": "",
+     "home": ""
+    },
     "inj_ok": true,
     "inj_src": {},
     "intl": false,
@@ -40881,10 +40897,12 @@
     "rep_off_wait": {},
     "rep_status": {},
     "rested_vs_b2b": false,
-    "result": null,
+    "result": "lost",
     "revenge": false,
     "road_opener": false,
+    "score": "Flyers 3 @ Jets 4",
     "season_games": null,
+    "settled": "2026-12-09T02:45Z",
     "shelled": false,
     "side": "away",
     "sold": [],
@@ -40895,6 +40913,7 @@
      "\ud83d\udcaf Travis Konecny been producing for Flyers: 11 points over the last 10."
     ],
     "special_top": false,
+    "stale": [],
     "start": "2026-12-09T00:00Z",
     "stype": "2",
     "talk_ours": [],
@@ -40914,12 +40933,14 @@
    }
   ],
   "p_hit": 0.4542,
-  "pnl": 0.0,
+  "pnl": -100.0,
   "posted": "2026-12-08T16:00Z",
   "round": 1,
+  "settled": "2026-12-09T02:45Z",
   "stake": 100.0,
-  "status": "open",
-  "tier": "value"
+  "status": "lost",
+  "tier": "value",
+  "units": 2.0
  },
  {
   "american": 160,
@@ -40932,29 +40953,27 @@
     "ats_run": -1,
     "b2b_me": false,
     "bd_tags": [
-     "w_their_loss:6",
-     "sell_paint:1",
+     "w_their_loss:7",
+     "sell_paint:0",
      "sell_glass:1",
      "sell_shooting:1",
      "sell_line:1",
-     "bottom_unit_fair:0",
      "fill_star:2",
      "deep_start:1",
-     "deep_romp:0",
-     "deep_cover:1"
+     "deep_cover:2"
     ],
     "big_cover": false,
     "breakdown": [
      "\ud83e\uddf2 The glass is ours: South Dakota plus 2 rebounds a game against D1 teams, Montana minus 6. (not counting the Utah State and Arizona St games)",
      "\ud83e\udea3 Montana let teams hit 47% of their shots against D1 teams. South Dakota shoot 46%. Buckets. (not counting the Utah State and Arizona St games)",
-     "\ud83c\udfa8 Montana gives up 34 a game in the paint against D1 teams and South Dakota gets 37 in the paint every night. (not counting the Utah State and Arizona St games)",
+     "\ud83c\udfa8 South Dakota score 37 a game in the paint against D1 teams and Montana gives up 34 in the paint. (not counting the Utah State and Arizona St games)",
      "\ud83c\udf81 Free throws a game against D1 teams: 22 for South Dakota, 16 for Montana. Free points. (not counting the Utah State and Arizona St games)",
-     "\ud83e\uddf9 South Dakota won by 10 or more points in 3 of their last 5 games.",
+     "\ud83c\udf9f\ufe0f South Dakota beat the spread 5 times in their last 8.",
+     "\ud83d\udcaf Jahni Summers been cooking for South Dakota - 18 a night over his last 5.",
      "\ud83c\udfc1 The first half, last 5 games: 177 points for South Dakota, 154 against.",
-     "\ud83c\udf9f\ufe0f 5 covers in the last 8 for South Dakota. They been better than the book thinks.",
-     "\u2705 Bottom line: South Dakota (+160). South Dakota the side tonight."
+     "\u2705 Bottom line: South Dakota (+160). Get in."
     ],
-    "bv": 93,
+    "bv": 94,
     "case_threes": false,
     "coach": [
      null,
@@ -40972,6 +40991,7 @@
     ],
     "day_game_me": false,
     "dec": 2.6,
+    "decider": {},
     "def_first": false,
     "dog_bad": [],
     "dog_ctx": {
@@ -41011,6 +41031,10 @@
     "fbs_game": null,
     "fired_on": null,
     "first_timer": false,
+    "flow": {
+     "a": "27,38",
+     "h": "28,30"
+    },
     "form_state": [
      -21.0,
      -1,
@@ -41096,7 +41120,7 @@
     "rep_off_wait": {},
     "rep_status": {},
     "rested_vs_b2b": false,
-    "result": null,
+    "result": "won",
     "resume_dog": false,
     "revenge": false,
     "road_cm": 2.25,
@@ -41108,12 +41132,12 @@
     ],
     "roster_new": 0.12,
     "roster_tin": 0.531,
+    "score": "South Dakota 65 @ Montana 58",
     "season_games": null,
+    "settled": "2026-12-09T04:06Z",
     "side": "away",
     "sold": [],
-    "spare": [
-     "\ud83d\udcaf Jahni Summers been cooking for South Dakota - 18 a night over his last 5."
-    ],
+    "spare": [],
     "spread_stack": 0.02,
     "spread_stack_n": 1,
     "start": "2026-12-09T02:00Z",
@@ -41140,7 +41164,7 @@
     "waiting": [],
     "weak_building": false,
     "why_key": "w_their_loss",
-    "why_line": "\ud83d\udcc5 Give me South Dakota: Montana dropped their last game 97-47 to Utah State."
+    "why_line": "\ud83d\udcc5 We got South Dakota: Montana dropped their last game 97-47 to Utah State."
    }
   ],
   "ncaab_play": {
@@ -41156,12 +41180,14 @@
    "two_at": 5
   },
   "p_hit": 0.34,
-  "pnl": 0.0,
+  "pnl": 160.0,
   "posted": "2026-12-08T16:00Z",
   "round": 1,
+  "settled": "2026-12-09T04:06Z",
   "stake": 100.0,
-  "status": "open",
-  "tier": "value"
+  "status": "won",
+  "tier": "value",
+  "units": 1.0
  },
  {
   "american": -142,
@@ -41171,33 +41197,35 @@
   "lean": false,
   "legs": [
    {
+    "added_outs": [
+     "Mason Marchment"
+    ],
     "ats_run": 0,
     "b2b_me": false,
     "bd_tags": [
      "sell_pp:2",
-     "sell_shots:0",
-     "m_h2h:1",
-     "m_site:1",
-     "m_rout:0",
+     "sell_shots:1",
+     "m_h2h:2",
+     "m_site:0",
+     "m_rout:1",
      "f_site:0",
      "f_pdo:2",
-     "bottom_so:6",
-     "fill_star:1",
+     "fill_star:0",
      "deep_win_t:2",
      "deep_close:1"
     ],
     "big_cover": false,
     "breakdown": [
-     "\ud83e\udd4a The Kraken got run on the road 3 times already this year - the last two 6-2 by the Flames and 7-4 by the Ducks.",
-     "\ud83c\udff9 Kraken gets outshot by 5 a night this year (30 against, 24 for).",
+     "\ud83e\udd4a 3 times this year the Kraken got blown out on the road, the last two 6-2 by the Flames and 7-4 by the Ducks.",
+     "\ud83c\udff9 Teams put 30 shots a night on Kraken this year and they only get 24 back.",
      "\u26a1 Man up, Sharks are 25 for 116 this year. Kraken been leaking on the kill: 26 against in 83.",
      "\ud83c\udf40 Sharks been putting the puck on net - 270 shots their last 10. A team shooting that much is due.",
      "\ud83e\uddf3 Kraken is 5-6 on the road this year.",
-     "\ud83c\udfdf\ufe0f Last 3 at home for Sharks: 2 wins, a 4-3 win over the Kraken and a 4-1 win over the Golden Knights.",
+     "\ud83c\udfdf\ufe0f Sharks won 2 of their last 3 at home - a 4-3 win over the Kraken and a 4-1 win over the Golden Knights.",
      "\ud83e\uddfe Kraken only got 3 wins in 12 games against winning teams this year.",
-     "\u2705 Bottom line: Sharks (-142). Already beat 'em once this year. The whole hood eating with this one."
+     "\u2705 Bottom line: Sharks (-142). Already beat 'em once this year. Smart side."
     ],
-    "bv": 93,
+    "bv": 94,
     "coach": [
      null,
      false
@@ -41242,6 +41270,9 @@
      false,
      2
     ],
+    "fresh": [
+     "\ud83d\udd04 Update: Mason Marchment is out for the Sharks too."
+    ],
     "g_role_me": null,
     "g_role_opp": null,
     "game_id": "nhl:401892890",
@@ -41251,6 +41282,10 @@
     "hrs_me": 55.0,
     "hrs_opp": 50.0,
     "hurt": [],
+    "inj_now": {
+     "away": "",
+     "home": ""
+    },
     "inj_ok": true,
     "inj_src": {},
     "intl": false,
@@ -41318,9 +41353,10 @@
     "sold": [],
     "spare": [
      "\ud83c\udfac In one-goal games this year Sharks won 10 of 15.",
-     "\ud83d\udcaf Sharks' top scorer lately is Macklin Celebrini - 14 points in the last 10 games."
+     "\ud83d\udcaf Macklin Celebrini has 14 points in Sharks' last 10 games."
     ],
     "special_top": false,
+    "stale": [],
     "start": "2026-12-09T03:00Z",
     "stype": "2",
     "talk_ours": [],
@@ -41338,7 +41374,7 @@
     "waiting": [],
     "was_fav_last": true,
     "why_key": "w_up",
-    "why_line": "\ud83c\udd9a Give me Sharks: These two met this year and Sharks got a 4-3 win at home on 11/21.",
+    "why_line": "\ud83c\udd9a Give me Sharks: The Kraken already saw Sharks this year and took the L - a 4-3 win for Sharks at home on 11/21.",
     "won_last_meeting": true
    }
   ],

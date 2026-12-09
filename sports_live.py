@@ -2283,10 +2283,19 @@ def publish_results(msg):
             tn = sports_tennis.quick_grade()
         except Exception as e:                               # noqa: BLE001
             print(f"tennis quick grade failed: {e}", flush=True)
-        graded, posted = sports.quick()                      # grades the board + rebuilds the page
+        sports.QUICK_HOOK[0] = lambda: _ship(f"{msg}: grades first")   # 🏁 12/8: the grades go out before the slow pass
+        try:
+            graded, posted = sports.quick()                  # grades the board + rebuilds the page
+        finally:
+            sports.QUICK_HOOK[0] = None
     except Exception as e:                                   # noqa: BLE001 - never stop watching over this
         print(f"quick grade failed: {e}", flush=True)
         return
+    _ship(f"{msg}: {len(graded)} graded, {len(posted)} new, {tn} tennis")
+
+
+def _ship(msg):
+    """Commit + push the grader's files (picks, early plays, games, the page) to main."""
     paths = [LOG, TUNE, os.path.join(sd.DATA, "picks.json"), "docs/sports/index.html", "docs/sports/reads.json",
              "docs/sports/brain.json",   # (11/12, the owner: "Brain not updated" - the grader rebuilt it and never shipped it)
              os.path.join(sd.DATA, "games"), os.path.join(sd.DATA, "tennis", "picks.json"), FINAL_AT_PATH,
@@ -2294,7 +2303,7 @@ def publish_results(msg):
     _git("add", *[p for p in paths if os.path.exists(p)])
     if _git("diff", "--cached", "--quiet").returncode == 0:
         return
-    _git("commit", "-qm", f"{msg}: {len(graded)} graded, {len(posted)} new, {tn} tennis")
+    _git("commit", "-qm", msg)
     for _ in range(4):
         pull()
         if _git("push", "-q").returncode == 0:
