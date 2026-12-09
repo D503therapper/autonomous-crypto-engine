@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-09T02:20Z",
+ "updated": "2026-12-09T02:35Z",
  "games": [
   {
    "id": "ncaab:401921090",
@@ -473,8 +473,8 @@
    "away": "Presbyterian",
    "home": "ETSU",
    "h1": null,
-   "why": "started",
-   "done": false,
+   "why": "final",
+   "done": true,
    "board": null,
    "lean": null
   },
@@ -563,8 +563,8 @@
    "away": "Bryant",
    "home": "Kentucky",
    "h1": null,
-   "why": "started",
-   "done": false,
+   "why": "final",
+   "done": true,
    "board": null,
    "lean": null
   },
@@ -764,6 +764,21 @@
    "lean": null
   },
   {
+   "id": "ncaab:401906786",
+   "league": "ncaab",
+   "emoji": "\ud83c\udfc0",
+   "sport": "College Basketball",
+   "season": "regular season",
+   "start": "2026-12-09T02:00Z",
+   "away": "Georgia",
+   "home": "Duke",
+   "h1": null,
+   "why": "started",
+   "done": false,
+   "board": null,
+   "lean": null
+  },
+  {
    "id": "ncaab:401909802",
    "league": "ncaab",
    "emoji": "\ud83c\udfc0",
@@ -916,114 +931,27 @@
    "id": "nhl:401892890",
    "league": "nhl",
    "emoji": "\ud83c\udfd2",
-   "h1": {
-    "team": "Sharks",
-    "p": 0.382,
-    "tie": 0.298,
-    "name": "1st period"
-   },
    "sport": "NHL",
    "season": "regular season",
    "start": "2026-12-09T03:00Z",
    "away": "Kraken",
    "home": "Sharks",
+   "h1": null,
    "why": "on_board",
+   "done": false,
    "board": "play",
    "lean": {
-    "team": "Kraken",
-    "opp": "Sharks",
-    "market": "spread",
-    "line": 1.5,
-    "odds": -205,
-    "p": 0.658,
-    "win_p": 0.441,
-    "reasons": []
-   }
-  },
-  {
-   "id": "ncaab:401911475",
-   "league": "ncaab",
-   "emoji": "\ud83c\udfc0",
-   "h1": {
-    "team": "San Jos\u00e9 St",
-    "p": 0.718,
-    "tie": 0.036,
-    "name": "1st half"
-   },
-   "sport": "College Basketball",
-   "season": "regular season",
-   "start": "2026-12-09T03:00Z",
-   "away": "Long Beach St",
-   "home": "San Jos\u00e9 St",
-   "why": "coin_flip",
-   "board": null,
-   "lean": {
-    "team": "Long Beach St",
-    "opp": "San Jos\u00e9 St",
-    "market": "spread",
-    "line": 7.5,
-    "odds": -106,
-    "p": 0.501,
-    "win_p": 0.204,
-    "reasons": []
-   }
-  },
-  {
-   "id": "ncaab:401921736",
-   "league": "ncaab",
-   "emoji": "\ud83c\udfc0",
-   "h1": {
-    "team": "Arizona St",
-    "p": 0.9,
-    "tie": 0.018,
-    "name": "1st half"
-   },
-   "sport": "College Basketball",
-   "season": "regular season",
-   "start": "2026-12-09T03:00Z",
-   "away": "Mercer",
-   "home": "Arizona St",
-   "why": "coin_flip",
-   "board": null,
-   "lean": {
-    "team": "Mercer",
-    "opp": "Arizona St",
-    "market": "spread",
-    "line": 19.5,
-    "odds": -110,
-    "p": 0.513,
-    "win_p": 0.04,
+    "team": "Sharks",
+    "opp": "Kraken",
+    "market": "ml",
+    "line": null,
+    "odds": -142,
+    "p": 0.566,
+    "win_p": 0.566,
     "reasons": [
-     "they're shooting 4 points under their season clip over the last five (48% effective) - a cold-shooting dog lost -15% in Jan-Mar"
-    ]
-   }
-  },
-  {
-   "id": "ncaab:401925924",
-   "league": "ncaab",
-   "emoji": "\ud83c\udfc0",
-   "h1": {
-    "team": "Washington",
-    "p": 0.894,
-    "tie": 0.019,
-    "name": "1st half"
-   },
-   "sport": "College Basketball",
-   "season": "regular season",
-   "start": "2026-12-09T03:00Z",
-   "away": "Southern Utah",
-   "home": "Washington",
-   "why": "coin_flip",
-   "board": null,
-   "lean": {
-    "team": "Southern Utah",
-    "opp": "Washington",
-    "market": "spread",
-    "line": 18.5,
-    "odds": -111,
-    "p": 0.512,
-    "win_p": 0.044,
-    "reasons": []
+     "sharp money moving this way"
+    ],
+    "result": null
    }
   },
   {
