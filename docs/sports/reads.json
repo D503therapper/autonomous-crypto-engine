@@ -1,6 +1,21 @@
 {
- "updated": "2026-12-09T16:01Z",
+ "updated": "2026-12-09T16:16Z",
  "games": [
+  {
+   "id": "ncaab:401923326",
+   "league": "ncaab",
+   "emoji": "\ud83c\udfc0",
+   "sport": "College Basketball",
+   "season": "regular season",
+   "start": "2026-12-09T16:00Z",
+   "away": "UMass Lowell",
+   "home": "Sacred Heart",
+   "h1": null,
+   "why": "started",
+   "done": false,
+   "board": null,
+   "lean": null
+  },
   {
    "id": "ncaab:401925951",
    "league": "ncaab",
@@ -129,8 +144,8 @@
    "emoji": "\ud83c\udfc0",
    "h1": {
     "team": "Kansas City",
-    "p": 0.783,
-    "tie": 0.031,
+    "p": 0.788,
+    "tie": 0.03,
     "name": "1st half"
    },
    "sport": "College Basketball",
@@ -144,10 +159,10 @@
     "team": "E Illinois",
     "opp": "Kansas City",
     "market": "spread",
-    "line": 11.5,
-    "odds": -117,
-    "p": 0.505,
-    "win_p": 0.135,
+    "line": 10.5,
+    "odds": -106,
+    "p": 0.504,
+    "win_p": 0.131,
     "reasons": [
      "opponent on a back-to-back"
     ]
@@ -369,7 +384,7 @@
    "emoji": "\ud83c\udfc0",
    "h1": {
     "team": "Kennesaw St",
-    "p": 0.487,
+    "p": 0.479,
     "tie": 0.044,
     "name": "1st half"
    },
@@ -385,9 +400,9 @@
     "opp": "Georgia St",
     "market": "ml",
     "line": null,
-    "odds": -120,
-    "p": 0.522,
-    "win_p": 0.522,
+    "odds": -115,
+    "p": 0.51,
+    "win_p": 0.51,
     "reasons": [
      "the stronger team",
      "rolling off a blowout win",
@@ -433,7 +448,7 @@
    "emoji": "\ud83c\udfc0",
    "h1": {
     "team": "New Haven",
-    "p": 0.528,
+    "p": 0.512,
     "tie": 0.043,
     "name": "1st half"
    },
@@ -442,16 +457,16 @@
    "start": "2026-12-10T00:00Z",
    "away": "NJIT",
    "home": "New Haven",
-   "why": "no_value",
+   "why": "coin_flip",
    "board": null,
    "lean": {
     "team": "New Haven",
     "opp": "NJIT",
     "market": "ml",
     "line": null,
-    "odds": -135,
-    "p": 0.566,
-    "win_p": 0.566,
+    "odds": -125,
+    "p": 0.545,
+    "win_p": 0.545,
     "reasons": [
      "the stronger team",
      "out-rebounding people by +3.5 a game to their -9.0 - the books don't price the glass (5 of 5 seasons)"
@@ -839,7 +854,7 @@
     "opp": "S Illinois",
     "market": "spread",
     "line": 10.5,
-    "odds": -104,
+    "odds": -108,
     "p": 0.504,
     "win_p": 0.127,
     "reasons": []
@@ -927,9 +942,9 @@
     "team": "CA Baptist",
     "opp": "Utah",
     "market": "spread",
-    "line": 12.5,
-    "odds": -110,
-    "p": 0.506,
+    "line": 11.5,
+    "odds": -106,
+    "p": 0.505,
     "win_p": 0.102,
     "reasons": [
      "sharp money moving this way"
@@ -1156,8 +1171,8 @@
    "emoji": "\ud83c\udfd2",
    "h1": {
     "team": "Jets",
-    "p": 0.417,
-    "tie": 0.295,
+    "p": 0.444,
+    "tie": 0.291,
     "name": "1st period"
    },
    "sport": "NHL",
@@ -1172,11 +1187,12 @@
     "opp": "Blackhawks",
     "market": "ml",
     "line": null,
-    "odds": -192,
-    "p": 0.636,
-    "win_p": 0.636,
+    "odds": -245,
+    "p": 0.686,
+    "win_p": 0.686,
     "reasons": [
-     "the stronger team"
+     "the stronger team",
+     "sharp money moving this way"
     ]
    }
   },
@@ -1214,8 +1230,8 @@
    "emoji": "\ud83c\udfd2",
    "h1": {
     "team": "Canadiens",
-    "p": 0.382,
-    "tie": 0.298,
+    "p": 0.397,
+    "tie": 0.297,
     "name": "1st period"
    },
    "sport": "NHL",
@@ -1230,9 +1246,9 @@
     "opp": "Canadiens",
     "market": "spread",
     "line": 1.5,
-    "odds": -213,
-    "p": 0.658,
-    "win_p": 0.442,
+    "odds": -180,
+    "p": 0.627,
+    "win_p": 0.411,
     "reasons": []
    }
   },
@@ -1242,8 +1258,8 @@
    "emoji": "\ud83c\udfd2",
    "h1": {
     "team": "Islanders",
-    "p": 0.401,
-    "tie": 0.297,
+    "p": 0.41,
+    "tie": 0.296,
     "name": "1st period"
    },
    "sport": "NHL",
@@ -1254,14 +1270,16 @@
    "why": "no_value",
    "board": null,
    "lean": {
-    "team": "Flames",
-    "opp": "Islanders",
-    "market": "spread",
-    "line": 1.5,
-    "odds": -192,
-    "p": 0.619,
-    "win_p": 0.403,
-    "reasons": []
+    "team": "Islanders",
+    "opp": "Flames",
+    "market": "ml",
+    "line": null,
+    "odds": -180,
+    "p": 0.622,
+    "win_p": 0.622,
+    "reasons": [
+     "the stronger team"
+    ]
    }
   },
   {
@@ -1269,8 +1287,8 @@
    "league": "nhl",
    "emoji": "\ud83c\udfd2",
    "h1": {
-    "team": "Golden Knights",
-    "p": 0.352,
+    "team": "Senators",
+    "p": 0.359,
     "tie": 0.299,
     "name": "1st period"
    },
@@ -1282,13 +1300,13 @@
    "why": "no_value",
    "board": null,
    "lean": {
-    "team": "Senators",
-    "opp": "Golden Knights",
+    "team": "Golden Knights",
+    "opp": "Senators",
     "market": "spread",
     "line": 1.5,
-    "odds": -286,
-    "p": 0.708,
-    "win_p": 0.495,
+    "odds": -238,
+    "p": 0.701,
+    "win_p": 0.483,
     "reasons": []
    }
   },
@@ -1329,7 +1347,7 @@
    "emoji": "\ud83c\udfd2",
    "h1": {
     "team": "Oilers",
-    "p": 0.361,
+    "p": 0.36,
     "tie": 0.299,
     "name": "1st period"
    },
@@ -1345,9 +1363,9 @@
     "opp": "Oilers",
     "market": "spread",
     "line": 1.5,
-    "odds": -263,
-    "p": 0.692,
-    "win_p": 0.477,
+    "odds": -245,
+    "p": 0.693,
+    "win_p": 0.478,
     "reasons": []
    }
   },
@@ -1357,7 +1375,7 @@
    "emoji": "\ud83c\udfc0",
    "h1": {
     "team": "Pacers",
-    "p": 0.563,
+    "p": 0.569,
     "tie": 0.036,
     "name": "1st half"
    },
@@ -1373,9 +1391,9 @@
     "opp": "Wizards",
     "market": "ml",
     "line": null,
-    "odds": -180,
-    "p": 0.617,
-    "win_p": 0.617,
+    "odds": -187,
+    "p": 0.625,
+    "win_p": 0.625,
     "reasons": [
      "the stronger team",
      "rolling off a blowout win",
@@ -1389,7 +1407,7 @@
    "emoji": "\ud83c\udfd2",
    "h1": {
     "team": "Panthers",
-    "p": 0.413,
+    "p": 0.412,
     "tie": 0.296,
     "name": "1st period"
    },
@@ -1406,8 +1424,8 @@
     "market": "ml",
     "line": null,
     "odds": -185,
-    "p": 0.629,
-    "win_p": 0.629,
+    "p": 0.628,
+    "win_p": 0.628,
     "reasons": [
      "the stronger team"
     ]
@@ -1419,8 +1437,8 @@
    "emoji": "\ud83c\udfd2",
    "h1": {
     "team": "Wild",
-    "p": 0.385,
-    "tie": 0.298,
+    "p": 0.4,
+    "tie": 0.297,
     "name": "1st period"
    },
    "sport": "NHL",
@@ -1435,9 +1453,9 @@
     "opp": "Wild",
     "market": "spread",
     "line": 1.5,
-    "odds": -227,
-    "p": 0.645,
-    "win_p": 0.426,
+    "odds": -198,
+    "p": 0.615,
+    "win_p": 0.396,
     "reasons": []
    }
   },
@@ -1447,7 +1465,7 @@
    "emoji": "\ud83c\udfc0",
    "h1": {
     "team": "Pelicans",
-    "p": 0.492,
+    "p": 0.499,
     "tie": 0.037,
     "name": "1st half"
    },
@@ -1463,9 +1481,9 @@
     "opp": "Nets",
     "market": "ml",
     "line": null,
-    "odds": -114,
-    "p": 0.511,
-    "win_p": 0.511,
+    "odds": -119,
+    "p": 0.522,
+    "win_p": 0.522,
     "reasons": [
      "sharp money moving this way"
     ]
@@ -1477,7 +1495,7 @@
    "emoji": "\ud83c\udfc8",
    "h1": {
     "team": "Vikings",
-    "p": 0.56,
+    "p": 0.558,
     "tie": 0.038,
     "name": "1st half"
    },
@@ -1493,9 +1511,9 @@
     "opp": "Patriots",
     "market": "ml",
     "line": null,
-    "odds": -227,
-    "p": 0.6,
-    "win_p": 0.6,
+    "odds": -225,
+    "p": 0.598,
+    "win_p": 0.598,
     "reasons": []
    }
   },
@@ -1505,8 +1523,8 @@
    "emoji": "\ud83c\udfd2",
    "h1": {
     "team": "Mammoth",
-    "p": 0.366,
-    "tie": 0.299,
+    "p": 0.387,
+    "tie": 0.298,
     "name": "1st period"
    },
    "sport": "NHL",
@@ -1521,9 +1539,9 @@
     "opp": "Mammoth",
     "market": "spread",
     "line": 1.5,
-    "odds": -250,
-    "p": 0.689,
-    "win_p": 0.471,
+    "odds": -198,
+    "p": 0.647,
+    "win_p": 0.431,
     "reasons": []
    }
   },
@@ -1609,7 +1627,7 @@
     "opp": "Kraken",
     "market": "ml",
     "line": null,
-    "odds": -167,
+    "odds": -166,
     "p": 0.62,
     "win_p": 0.62,
     "reasons": [
