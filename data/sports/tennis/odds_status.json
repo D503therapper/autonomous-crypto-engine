@@ -1,14 +1,15 @@
 {
- "at": "2026-12-09T17:19Z",
- "src": null,
+ "at": "2026-12-09T17:31Z",
+ "src": "bovada",
  "oddsapi": {
   "pulled": true,
   "error": "odds api sports list: HTTP Error 401: Unauthorized"
  },
  "bovada": {
-  "error": "v2 tennis/atp: HTTP Error 404: Not Found / coupon HTTP Error 404: Not Found"
+  "lines": 2,
+  "url": "coupon",
+  "raw": "list 28"
  },
- "lines": 0,
- "error": "odds api: odds api sports list: HTTP Error 401: Unauthorized; bovada: v2 tennis/atp: HTTP Error 404: Not Found / coupon HTTP Error 404: Not Found",
+ "lines": 2,
  "cached": 4
 }
