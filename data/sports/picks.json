@@ -41303,6 +41303,15 @@
     ],
     "day_game_me": false,
     "dec": 1.704225352112676,
+    "decider": {
+     "k": "",
+     "n": 1,
+     "p": "Will Smith",
+     "s": "5-4",
+     "type": "ot",
+     "win": "home",
+     "y": null
+    },
     "dog_ctx": {
      "cw5": 0,
      "hits_top": true,
@@ -41321,6 +41330,10 @@
     "fbs_game": null,
     "fired_on": null,
     "first_timer": false,
+    "flow": {
+     "a": "3,0,1,0",
+     "h": "1,0,3,1"
+    },
     "form_state": [
      -1.0,
      -1,
@@ -41402,10 +41415,12 @@
     "rep_off_wait": {},
     "rep_status": {},
     "rested_vs_b2b": false,
-    "result": null,
+    "result": "won",
     "revenge": false,
     "road_opener": false,
+    "score": "Kraken 4 @ Sharks 5",
     "season_games": null,
+    "settled": "2026-12-09T05:50Z",
     "shelled": false,
     "side": "home",
     "sold": [],
@@ -41438,11 +41453,13 @@
   ],
   "midday": true,
   "p_hit": 0.5663,
-  "pnl": 0.0,
+  "pnl": 70.42,
   "posted": "2026-12-08T17:24Z",
   "round": 1,
+  "settled": "2026-12-09T05:50Z",
   "stake": 100.0,
-  "status": "open",
-  "tier": "value"
+  "status": "won",
+  "tier": "value",
+  "units": 0.5
  }
 ]
