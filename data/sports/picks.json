@@ -41049,6 +41049,7 @@
     ],
     "day_game_me": false,
     "dec": 2.6,
+    "decider": {},
     "def_first": false,
     "dog_bad": [],
     "dog_ctx": {
@@ -41088,6 +41089,10 @@
     "fbs_game": null,
     "fired_on": null,
     "first_timer": false,
+    "flow": {
+     "a": "27,38",
+     "h": "28,30"
+    },
     "form_state": [
      -21.0,
      -1,
@@ -41173,7 +41178,7 @@
     "rep_off_wait": {},
     "rep_status": {},
     "rested_vs_b2b": false,
-    "result": null,
+    "result": "won",
     "resume_dog": false,
     "revenge": false,
     "road_cm": 2.25,
@@ -41185,7 +41190,9 @@
     ],
     "roster_new": 0.12,
     "roster_tin": 0.531,
+    "score": "South Dakota 65 @ Montana 58",
     "season_games": null,
+    "settled": "2026-12-09T04:06Z",
     "side": "away",
     "sold": [],
     "spare": [],
@@ -41231,12 +41238,14 @@
    "two_at": 5
   },
   "p_hit": 0.34,
-  "pnl": 0.0,
+  "pnl": 160.0,
   "posted": "2026-12-08T16:00Z",
   "round": 1,
+  "settled": "2026-12-09T04:06Z",
   "stake": 100.0,
-  "status": "open",
-  "tier": "value"
+  "status": "won",
+  "tier": "value",
+  "units": 1.0
  },
  {
   "american": -142,
