@@ -39879,3 +39879,59 @@ $NET: possibly delisted; no price data found  (period=1y)
 [2026-12-09 13:15 UTC] crypto/breakout  equity $477.30 (-4.5%) 0 open  market DOWN
 [2026-12-09 13:15 UTC] crypto/hold_btc  equity $315.58 (-36.9%) 1 open  market DOWN
    social heat top: IOTX 37 (37/0/0), BTC 35 (35/0/0), TRUMP 32 (32/0/0), ENA 27 (27/0/0), SOL 24 (24/0/0)
+   scanner: 954 tickers, sample: {'i': 'BTC_USD', 'h': '49873.57', 'l': '46158.85', 'a': '49532.99', 'v': '6149.7825', 'vv': '291003890.02', 'c': '0.0432', 'b': '49510.52', 'k': '49510.53', 'oi': '0', 't': 1796822148478}
+   listings: cryptocom failed (1x, retry in 30s): TimeoutError: The read operation timed out
+   dex screen: REJECT STRK@solana liq $112,620 - mint authority; top-10 holders 57%; lp holders unknown
+   dex screen: REJECT RLB@ethereum liq $2,508,703 - goplus partial data: is_honeypot unknown; goplus partial data: is_mintable/hidden_owner/can_take_back_ownership/owner_change_balance/transfer_pausable/is_blacklisted/selfdestruct unknown; is_proxy; top-10 holders 79%
+   dex screen: UNREACHABLE ALM@ethereum liq $109,452 - goplus partial data: cannot_sell_all unknown; honeypot.is unreachable
+   dex screen: REJECT ENA@ethereum liq $1,479,081 - is_mintable; top-10 holders 59%
+   dex screen: REJECT BAN@solana liq $2,000,444 - top-10 holders 61%
+   dex screen: REJECT METAC@base liq $1,155,033 - goplus partial data: is_honeypot/cannot_buy unknown; goplus partial data: is_mintable/hidden_owner/can_take_back_ownership/owner_change_balance/transfer_pausable/is_blacklisted/is_proxy/selfdestruct unknown; top-10 holders 90%; lp locked 0% < 95%
+   social: reddit/CryptoMoonShots HTTP 403  (retry in 30 min)
+   social: reddit/SatoshiStreetBets HTTP 403  (retry in 30 min)
+   social: reddit/CryptoCurrency HTTP 403  (retry in 30 min)
+   social: reddit/memecoins HTTP 403  (retry in 30 min)
+   dex screen: REJECT AERO@base liq $2,387,548 - is_mintable; top-10 holders 92%
+   dex screen: UNREACHABLE ALM@ethereum liq $108,972 - goplus partial data: cannot_sell_all unknown; honeypot.is unreachable
+   dex screen: REJECT GOOGLC@base liq $1,759,775 - goplus partial data: is_honeypot/cannot_buy unknown; goplus partial data: is_mintable/hidden_owner/can_take_back_ownership/owner_change_balance/transfer_pausable/is_blacklisted/is_proxy/selfdestruct unknown; top-10 holders 82%; lp locked 0% < 95%
+   scanner: IOTX: +14.1% in 38 min on 93.6x volume @ 0.005209 spread 1.36%
+   take-off: IOTX vetoed by pump guard: already +166% in 24h
+   scanner: IOTX: +14.1% in 39 min on 93.6x volume @ 0.005209 spread 1.07%
+   take-off: IOTX vetoed by pump guard: blocked 29 more min
+   scanner: IOTX: +13.5% in 40 min on 93.6x volume @ 0.005178 spread 1.13%
+   take-off: IOTX vetoed by pump guard: blocked 28 more min
+   scanner: IOTX: +13.3% in 42 min on 93.6x volume @ 0.005173 spread 0.79%
+   take-off: IOTX vetoed by pump guard: blocked 25 more min
+   scanner: IOTX: +13.3% in 43 min on 93.6x volume @ 0.005173 spread 1.11%
+   take-off: IOTX vetoed by pump guard: blocked 24 more min
+   scanner: IOTX: +13.1% in 46 min on 93.6x volume @ 0.005161 spread 1.07%
+   take-off: IOTX vetoed by pump guard: blocked 21 more min
+   dex screen: UNREACHABLE ALM@ethereum liq $102,241 - goplus partial data: cannot_sell_all unknown; honeypot.is unreachable
+   scanner: IOTX: +14.0% in 48 min on 93.6x volume @ 0.005205 spread 1.03%
+   take-off: IOTX vetoed by pump guard: blocked 19 more min
+   scanner: IOTX: +13.5% in 49 min on 93.6x volume @ 0.005181 spread 0.95%
+   take-off: IOTX vetoed by pump guard: blocked 18 more min
+   scanner: IOTX: +12.9% in 51 min on 93.6x volume @ 0.005151 spread 1.06%
+   take-off: IOTX vetoed by pump guard: blocked 16 more min
+   scanner: IOTX: +12.6% in 54 min on 93.6x volume @ 0.00514 spread 1.02%
+   take-off: IOTX vetoed by pump guard: blocked 13 more min
+   scanner: IOTX: +13.9% in 56 min on 93.6x volume @ 0.005196 spread 0.92%
+   take-off: IOTX vetoed by pump guard: blocked 11 more min
+   scanner: IOTX: +13.9% in 57 min on 93.6x volume @ 0.005196 spread 0.96%
+   take-off: IOTX vetoed by pump guard: blocked 10 more min
+   social: reddit/CryptoMoonShots HTTP 403  (retry in 60 min)
+   social: reddit/SatoshiStreetBets HTTP 403  (retry in 60 min)
+   social: reddit/CryptoCurrency HTTP 403  (retry in 60 min)
+   social: reddit/memecoins HTTP 403  (retry in 60 min)
+   dex scanner: 3,000 pools (solana 1,962 / base 695 / ethereum 343), refresh cycle 114s (hot 112s), 2413 calls (104 feed, 429s 1, failed 1), 69,237 refreshed (4587 no pair), +208 added / -207 dropped (dead 12, stale 0, cap 195), movers 0 + warming 0 -> queued 0, screened 0 (passed 0), bought 0
+   listings: coinbase failed (1x, retry in 30s): TimeoutError: The read operation timed out
+[2026-12-09 14:06 UTC] crypto/early_mover equity $0.00 (-100.0%) 0 open  market DOWN
+[2026-12-09 14:06 UTC] crypto/mover     equity $68.32 (-86.3%) 0 open  market DOWN
+[2026-12-09 14:06 UTC] crypto/announce  equity $480.79 (-3.8%) 0 open  market DOWN
+[2026-12-09 14:06 UTC] crypto/chaser    equity $500.00 (+0.0%) 0 open  market DOWN
+[2026-12-09 14:06 UTC] crypto/social_heat equity $277.64 (-44.5%) 2 open  market DOWN
+[2026-12-09 14:06 UTC] crypto/breakout10 equity $385.19 (-23.0%) 0 open  market DOWN
+[2026-12-09 14:06 UTC] crypto/momentum  equity $418.69 (-16.3%) 0 open  market DOWN
+[2026-12-09 14:06 UTC] crypto/breakout  equity $477.30 (-4.5%) 0 open  market DOWN
+[2026-12-09 14:06 UTC] crypto/hold_btc  equity $315.64 (-36.9%) 1 open  market DOWN
+   social heat top: IOTX 37 (37/0/0), BTC 35 (35/0/0), TRUMP 32 (32/0/0), ENA 27 (27/0/0), SOL 26 (21/0/4)
