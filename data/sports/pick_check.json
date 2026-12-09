@@ -1,32 +1,13 @@
 {
- "day": "2026-12-08",
+ "day": "2026-12-09",
  "picks": {
-  "dog|nhl:401892887|away|ml": {
-   "key": "dog|nhl:401892887|away|ml",
-   "kind": "dog",
-   "team": "Flyers",
-   "odds": 114,
-   "league": "nhl",
-   "units": 2.0,
-   "lean": false,
-   "held": false,
-   "why": "",
-   "checks": {
-    "game": "pass",
-    "read": "pass",
-    "price_fresh": "pass",
-    "injuries": "pass",
-    "price_2nd": "pass",
-    "card": "pass"
-   }
-  },
-  "play|ncaab:401922034|away|ml": {
-   "key": "play|ncaab:401922034|away|ml",
+  "play|ncaab:401911045|away|ml": {
+   "key": "play|ncaab:401911045|away|ml",
    "kind": "ncaabplay",
-   "team": "South Dakota",
-   "odds": 160,
+   "team": "E Michigan",
+   "odds": 130,
    "league": "ncaab",
-   "units": 1.0,
+   "units": 0.5,
    "lean": false,
    "held": false,
    "why": "",
@@ -37,16 +18,16 @@
     "injuries": "pass",
     "college_games": "pass",
     "d1": "pass",
-    "price_2nd": "pass",
+    "price_2nd": "warn: no second source lists this game",
     "card": "pass"
    }
   },
-  "play|nhl:401892890|home|ml": {
-   "key": "play|nhl:401892890|home|ml",
-   "kind": "play",
-   "team": "Sharks",
-   "odds": -142,
-   "league": "nhl",
+  "play|ncaab:401921886|home|spread": {
+   "key": "play|ncaab:401921886|home|spread",
+   "kind": "stackplay",
+   "team": "Maryland",
+   "odds": -110,
+   "league": "ncaab",
    "units": 0.5,
    "lean": false,
    "held": false,
@@ -56,11 +37,36 @@
     "read": "pass",
     "price_fresh": "pass",
     "injuries": "pass",
+    "college_games": "pass",
+    "d1": "pass",
+    "stack": "pass",
+    "price_2nd": "pass",
+    "card": "pass"
+   }
+  },
+  "play|ncaab:401921743|home|spread": {
+   "key": "play|ncaab:401921743|home|spread",
+   "kind": "stackplay",
+   "team": "BYU",
+   "odds": -108,
+   "league": "ncaab",
+   "units": 0.5,
+   "lean": false,
+   "held": false,
+   "why": "",
+   "checks": {
+    "game": "pass",
+    "read": "pass",
+    "price_fresh": "pass",
+    "injuries": "pass",
+    "college_games": "pass",
+    "d1": "pass",
+    "stack": "pass",
     "price_2nd": "pass",
     "card": "pass"
    }
   }
  },
- "updated": "2026-12-08T17:24Z",
+ "updated": "2026-12-09T16:00Z",
  "held": []
 }

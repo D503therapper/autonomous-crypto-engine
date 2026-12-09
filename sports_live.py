@@ -2079,10 +2079,51 @@ def unstick():
         _git("merge", "--abort")
 
 
+UNMERGED_FIX = True   # 🧊 12/9 (the board review - what the 12/8 grading fixes did not reach): the watcher's grader
+#   settled the Flyers at 02:38 UTC and South Dakota at 04:00 UTC, minutes after each final, and NEITHER grade reached
+#   main from that watch - the hourly run shipped the first at 02:56, the next job's fresh checkout the second at 04:20.
+#   From 02:23 to 04:50 the watch started 36 graders and landed 2 commits. WHY: the grader writes files it never commits
+#   (the card audit, the pick / slate checks, the goalie page, the source status ...); the hourly run commits its own
+#   copies of the same files; the watcher's next "pull --rebase --autostash" rebases fine, then cannot put its dirty
+#   copy back - git exits 0 ("Applying autostash resulted in conflicts"), leaves the file full of conflict markers and
+#   UNMERGED in the index, and from then on refuses EVERY commit and EVERY pull ("you have unmerged files") until the
+#   job ends, 45 minutes later. Nothing said so: unstick() looks for a stopped rebase / merge, and _ship never printed
+#   a refused commit or push (results/studies/daily_1209/stall_repro.sh shows it on two throwaway repos; watch_log_out.txt
+#   is the night). NOW: any unmerged file is put back to main's copy the moment a pull leaves one (main's is the newer
+#   hourly copy - the watcher's was a side file it never ships), the leftover autostash is dropped, the log says so,
+#   and a refused commit / push is printed ("SHIP FAILED"). False = as before.
+
+
+def clear_unmerged():
+    """Files a pull left unmerged (its autostash would not go back on) -> main's copy, the index clean again, the
+    leftover autostash dropped. [the files] - empty when the checkout is fine."""
+    if not UNMERGED_FIX:
+        return []
+    r = _git("diff", "--name-only", "--diff-filter=U")
+    files = [f.strip() for f in (r.stdout or "").splitlines() if f.strip()] if r.returncode == 0 else []
+    if not files:
+        return []
+    _git("reset", "-q")                                      # the index back to HEAD (nothing in the worktree moves)
+    for i in range(0, len(files), 50):
+        _git("checkout", "HEAD", "--", *files[i:i + 50])     # main's copy of each file - never one with conflict markers
+    top = (_git("stash", "list", "--format=%gs").stdout or "").splitlines()[:1]
+    if top and "autostash" in top[0].lower():                # (git kept the copy it could not put back "safe" - it is
+        _git("stash", "drop", "-q")                          #  the stale side file; one would pile up every pull)
+    msg = (f"the checkout was stuck on {len(files)} unmerged file{'s' if len(files) != 1 else ''} after a pull "
+           f"({', '.join(os.path.basename(f) for f in files[:4])}{' ...' if len(files) > 4 else ''}) - main's copy taken, "
+           "commits and pulls work again")
+    sd.ERRORS.append(msg)
+    print(f"{datetime.now(timezone.utc):%H:%M:%S} {msg}", flush=True)
+    return files
+
+
 def pull():
-    """Pull main safely: clear a stuck rebase first, and put back any live bet a conflicting pull dropped from the log."""
+    """Pull main safely: clear a stuck rebase / an unmerged file first, never leave one behind (clear_unmerged), and
+    put back any live bet a conflicting pull dropped from the log."""
     unstick()
+    clear_unmerged()                                         # (a checkout frozen by an earlier pull refuses this one)
     r = _git("pull", "-q", "--rebase", "--autostash", "-X", "theirs")
+    clear_unmerged()                                         # (🧊 12/9: the autostash that would not go back on)
     sync_log()
     return r
 
@@ -2111,13 +2152,15 @@ GRADER_MAX_S = 8 * 60        # 11/12 (the owner: "Not updating, it should be"): 
 #                              board's heartbeat kept the health check happy (03:35-04:04 UTC, nothing graded)
 
 
-def grade_in_background(msg):
+def grade_in_background(msg, recheck=False):
     """Grade + rebuild the page in a separate process - it can take minutes on the runner, and the live board must keep
-    updating every few seconds meanwhile. One at a time."""
+    updating every few seconds meanwhile. One at a time. recheck = the watch is only looking again for a grade (the
+    2-minute look after a final, the overdue-pick look): a pass that grades nothing ends there (sports.quick)."""
     import subprocess
     if grading():
         return False
-    GRADER[0] = subprocess.Popen([sys.executable, "-u", "-c", f"import sports_live; sports_live.publish_results({msg!r})"])
+    GRADER[0] = subprocess.Popen([sys.executable, "-u", "-c",
+                                  f"import sports_live; sports_live.publish_results({msg!r}, recheck={bool(recheck)!r})"])
     GRADER_AT[0] = time.time()
     _grader_pid(GRADER[0].pid)
     print(f"{datetime.now(timezone.utc):%H:%M:%S} grading in the background", flush=True)
@@ -2143,6 +2186,36 @@ def _grader_pid(pid=None):
         return None
 
 
+ORPHAN_KILL = True    # 🧊 12/9: a grader the watch BEFORE this one started, still alive past GRADER_MAX_S, was only
+#   IGNORED - the new watch started a second grader on the same checkout beside it (two processes committing and
+#   pulling at once; the night of 12/8 the watchdog restarted the watch at 02:37 UTC, 12 minutes after it had started
+#   a grader - full passes ran 9-15 minutes that night - and a second one started at 02:38 whether the first was done
+#   or not). The watch's own stuck grader is killed at the limit (11/12);
+#   now the orphan is too - only when the pid is still a grader (its command line says so; a reused pid is never
+#   touched). False = ignored, as before.
+
+
+def _kill_old_grader(pid, age_s):
+    """Kill an orphan grader past GRADER_MAX_S (never a pid that is something else now). True = killed."""
+    if not ORPHAN_KILL:
+        return False
+    try:
+        with open(f"/proc/{pid}/cmdline", "rb") as f:
+            cmd = f.read().replace(b"\0", b" ").decode("utf-8", "replace")
+    except OSError:
+        return False
+    if "sports_live.publish_results" not in cmd:
+        return False
+    try:
+        os.kill(pid, 9)
+    except (OSError, ProcessLookupError):
+        return False
+    msg = f"a grader left by the watch before ran {age_s / 60:.0f} min - killed, the next one starts fresh"
+    sd.ERRORS.append(msg)
+    print(f"{datetime.now(timezone.utc):%H:%M:%S} {msg}", flush=True)
+    return True
+
+
 def orphan_grading(now=None):
     """Is a grader a watch BEFORE this one started still running (alive, younger than GRADER_MAX_S)?"""
     got = _grader_pid()
@@ -2150,6 +2223,7 @@ def orphan_grading(now=None):
         return False
     pid, at = got
     if (now or time.time()) - at > GRADER_MAX_S:
+        _kill_old_grader(pid, (now or time.time()) - at)     # 🧊 12/9: past the limit it is killed, never just ignored
         return False
     try:
         os.kill(pid, 0)                                      # (signal 0: is it there?)
@@ -2267,8 +2341,9 @@ def grading():
     return True
 
 
-def publish_results(msg):
-    """Grade the picks the moment games end and rebuild the dashboard (sports.quick), then push picks + page to main."""
+def publish_results(msg, recheck=False):
+    """Grade the picks the moment games end and rebuild the dashboard (sports.quick), then push picks + page to main.
+    recheck (🏁 12/9) = only looking again for a grade: nothing graded = nothing rebuilt, the grader is free again."""
     import importlib
     import sports
     import sports_dashboard
@@ -2285,7 +2360,7 @@ def publish_results(msg):
             print(f"tennis quick grade failed: {e}", flush=True)
         sports.QUICK_HOOK[0] = lambda: _ship(f"{msg}: grades first")   # 🏁 12/8: the grades go out before the slow pass
         try:
-            graded, posted = sports.quick()                  # grades the board + rebuilds the page
+            graded, posted = sports.quick(recheck=recheck)   # grades the board + rebuilds the page
         finally:
             sports.QUICK_HOOK[0] = None
     except Exception as e:                                   # noqa: BLE001 - never stop watching over this
@@ -2300,20 +2375,36 @@ def _ship(msg):
              "docs/sports/brain.json",   # (11/12, the owner: "Brain not updated" - the grader rebuilt it and never shipped it)
              os.path.join(sd.DATA, "games"), os.path.join(sd.DATA, "tennis", "picks.json"), FINAL_AT_PATH,
              os.path.join(sd.DATA, "early.json"), os.path.join(sd.DATA, "compound.json")]
+    clear_unmerged()                                         # 🧊 12/9: a frozen checkout refuses every commit
     _git("add", *[p for p in paths if os.path.exists(p)])
     if _git("diff", "--cached", "--quiet").returncode == 0:
-        return
-    _git("commit", "-qm", msg)
+        return None
+    c = _git("commit", "-qm", msg)
+    if c.returncode != 0:                                    # (never silent again - 12/9: 34 of 36 graders shipped nothing)
+        return _ship_failed(msg, "the commit was refused", c)
+    r = None
     for _ in range(4):
         pull()
-        if _git("push", "-q").returncode == 0:
-            return
+        r = _git("push", "-q")
+        if r.returncode == 0:
+            return True
         time.sleep(3)
+    return _ship_failed(msg, "4 pushes were refused", r)
+
+
+def _ship_failed(msg, what, r):
+    """Say a grade that did not reach main (the job log + the health list) - False."""
+    err = " ".join(str(getattr(r, "stderr", "") or getattr(r, "stdout", "") or "").split())[:200]
+    line = f"SHIP FAILED ({msg}): {what}{' - ' + err if err else ''}"
+    sd.ERRORS.append(line)
+    print(f"{datetime.now(timezone.utc):%H:%M:%S} {line}", flush=True)
+    return False
 
 
 def publish(msg):
     """Commit + push the live log to main - only when a play is first logged or graded. (live.json itself only
     goes out on the live-data branch; phones read it there.)"""
+    clear_unmerged()                                         # 🧊 12/9: a frozen checkout refuses every commit
     _git("add", *[p for p in (LOG, TUNE) if os.path.exists(p)])
     if _git("diff", "--cached", "--quiet").returncode == 0:
         return
@@ -2587,14 +2678,14 @@ def loop(minutes, every_s=1):
         elif time.time() < regrade_until and time.time() - last_grade > 120 and not grading():
             # the results feed can lag the live feed: keep grading every 2 min for an hour after a
             # game ends, so a pick never sits ungraded (the owner, 9/28: graded right away)
-            if grade_in_background(f"results {datetime.now(timezone.utc):%H:%M}"):
+            if grade_in_background(f"results {datetime.now(timezone.utc):%H:%M}", recheck=True):
                 last_grade = time.time()
         elif time.time() - last_grade > OVERDUE_EVERY_S and not grading() and overdue_picks():
             # 🏁 11/21 (the owner, on UT Rio Grande +160 2u: "The Rio game finished over 15 mins ago" / "Fix this bug
             # permanently"): a small-school game the live feeds don't carry never reaches FINALS, so its pick waited for
             # the hourly run. Any open pick whose game should be over is graded every few minutes until it is.
             print(f"{datetime.now(timezone.utc):%H:%M:%S} a pick's game should be over: grading", flush=True)
-            if grade_in_background(f"results {datetime.now(timezone.utc):%H:%M}"):
+            if grade_in_background(f"results {datetime.now(timezone.utc):%H:%M}", recheck=True):
                 last_grade = time.time()
         time.sleep(max(0.2, every_s - (time.time() - t0)))    # as tight as the feeds allow: a fresh look every second
     BEAT[0] = 0.0                                                 # (the wind-down isn't a hung check)

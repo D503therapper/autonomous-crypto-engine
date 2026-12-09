@@ -1,0 +1,35 @@
+--- the watcher's pull (rebase + autostash, -X theirs)
+Created autostash: db6e5f9
+Applying autostash resulted in conflicts.
+Your changes are safe in the stash.
+You can run "git stash pop" or "git stash drop" at any time.
+pull exit: 0
+--- status after the pull
+UU side.json
+--- unmerged files: side.json 
+--- side.json now:
+{
+<<<<<<< Updated upstream
+ "a": 3
+=======
+ "a": 2
+>>>>>>> Stashed changes
+}
+--- push the graded commit
+push exit: 0
+--- the NEXT grade: commit + pull + push
+error: Committing is not possible because you have unmerged files.
+hint: Fix them up in the work tree, and then use 'git add/rm <file>'
+hint: as appropriate to mark resolution and make a commit.
+fatal: Exiting because of an unresolved conflict.
+U	side.json
+commit exit: 128
+error: Pulling is not possible because you have unmerged files.
+hint: Fix them up in the work tree, and then use 'git add/rm <file>'
+hint: as appropriate to mark resolution and make a commit.
+fatal: Exiting because of an unresolved conflict.
+pull exit: 128
+push exit: 0
+--- main's picks.json:
+{ "p": 2}
+--- stash list: 1 entries
