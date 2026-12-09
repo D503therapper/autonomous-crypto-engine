@@ -41461,5 +41461,733 @@
   "status": "won",
   "tier": "value",
   "units": 0.5
+ },
+ {
+  "american": 130,
+  "date": "2026-12-09",
+  "dec": 2.3,
+  "kind": "play",
+  "lean": false,
+  "legs": [
+   {
+    "ats_run": -1,
+    "b2b_me": false,
+    "bd_tags": [
+     "rec:0",
+     "w_their_loss:8",
+     "sell_glass:0",
+     "sell_sched_w:0",
+     "sell_line:2",
+     "sell_best_win:0",
+     "f_last:3",
+     "bottom_unit_fair:1",
+     "fill_star:0",
+     "deep_role:2",
+     "deep_late:1",
+     "deep_close:0",
+     "deep_cover:2",
+     "deep_cover_t:0"
+    ],
+    "big_cover": false,
+    "breakdown": [
+     "\ud83c\udfc6 E Michigan already beat Kennesaw St this year, 60-56.",
+     "\ud83e\udded The D1 teams Toledo beat this year (Marshall, Detroit Mercy, Robert Morris and Ohio) won 12 of 36 against D1 teams between them.",
+     "\ud83c\udf81 Toledo put teams on the line 19 times a game against D1 teams and E Michigan live there (26 a night). (not counting the Michigan St game)",
+     "\ud83d\udc36 2 wins in 4 games as the underdog for E Michigan this season.",
+     "\u23f1\ufe0f The second half, last 5 games: 198 points for E Michigan, 182 against.",
+     "\ud83d\udccb E Michigan is 6-3 on the year.",
+     "\ud83d\udcc5 Toledo off a 72-56 loss to Kent State last time out.",
+     "\u2705 Bottom line: E Michigan (+130). We on E Michigan."
+    ],
+    "bv": 94,
+    "case_threes": false,
+    "coach": [
+     null,
+     false
+    ],
+    "coach_name": "Billy Donlon",
+    "coach_tenure": 1,
+    "cold_shoot": false,
+    "country": "",
+    "ctx": [],
+    "ctx_tags": [
+     "game:conf"
+    ],
+    "day_game_me": false,
+    "dec": 2.3,
+    "def_first": true,
+    "dog_bad": [],
+    "dog_ctx": {
+     "cw5": 1,
+     "hits_top": false,
+     "opp_won": false,
+     "won": false
+    },
+    "dog_good": [
+     "glass",
+     "def_first_vs_bad_offense"
+    ],
+    "dog_more": {},
+    "dog_p": 0.447,
+    "dog_read": 3.0,
+    "dog_read_parts": {
+     "facts": [
+      "def_first_vs_bad_off"
+     ],
+     "games_ok": true,
+     "knowledge": 2,
+     "ratings": -2,
+     "weights": 3.0
+    },
+    "dog_score": 3.0,
+    "drift": 0.0109,
+    "edge": -0.10068996880025827,
+    "edge_own": -0.10133353772710119,
+    "eff_p": 0.3535,
+    "efg_gap": -0.001,
+    "elo_edge": -150.4,
+    "elo_raw": -90.4,
+    "fact": "Toledo lost their last one, 72-56 to Kent State.",
+    "facts": [
+     [
+      "Toledo lost their last one, 72-56 to Kent State.",
+      "Toledo dropped their last game 72-56 to Kent State."
+     ]
+    ],
+    "fbs_game": null,
+    "fired_on": null,
+    "first_timer": false,
+    "form_state": [
+     -4.0,
+     -1,
+     -155,
+     false,
+     0
+    ],
+    "g_role_me": null,
+    "g_role_opp": null,
+    "game_id": "ncaab:401911045",
+    "games_in": 9,
+    "home": false,
+    "hot_deep": false,
+    "hot_key": false,
+    "hrs_me": null,
+    "hrs_opp": null,
+    "hurt": [],
+    "inj_ok": true,
+    "inj_src": {},
+    "intl": false,
+    "is_lean": false,
+    "key_edge": null,
+    "key_out_me": false,
+    "key_seen": {},
+    "league": "ncaab",
+    "league_early": true,
+    "line": null,
+    "lost_last": false,
+    "market": "ml",
+    "men_side": {},
+    "mkt_trend": null,
+    "n1_sat": null,
+    "ncaab_edge": 0.0281,
+    "ncaab_fired": [
+     "the glass",
+     "the favorite lost its last"
+    ],
+    "ncaab_new_coach": true,
+    "ncaab_read": 0.447,
+    "ncaab_score": 3.0,
+    "ncaab_skid": 1,
+    "ncaab_slot": "dog",
+    "neutral": false,
+    "neutral_back": null,
+    "odds": 130,
+    "off_first": false,
+    "on_report": [],
+    "opp": "Toledo",
+    "opp_cold_shoot": false,
+    "opp_efg_gap": 0.029,
+    "opp_games_in": 9,
+    "opp_hot_deep": false,
+    "opp_lost_last": false,
+    "opp_low_night": {
+     "n": 8,
+     "won": false
+    },
+    "opp_off_low": true,
+    "opp_ot_last": null,
+    "opp_outs": [],
+    "opp_roster_new": 0.068,
+    "opp_tp_net": -0.062,
+    "ot_last": null,
+    "our_drama": [],
+    "outs": [],
+    "outshot_me": false,
+    "outshot_opp": false,
+    "p": 0.3910043613911921,
+    "p_market": 0.41700735895339336,
+    "pdo": null,
+    "pdo_parts": null,
+    "price_2nd": {
+     "at": "2026-12-09T16:00Z",
+     "ok": null,
+     "why": "no second source lists this game"
+    },
+    "public": "fade",
+    "pyth_luck": null,
+    "raw_own": 0.271,
+    "reasons": [
+     "out-rebounding people by +3.2 a game to their -8.7 - the books don't price the glass (5 of 5 seasons)",
+     "2 things the studies like on this dog and nothing against it - that kind of dog paid +14.5% on 337",
+     "the dog read is 3 (the study angles add 3 points, a defense-first team against a bottom-third offense) - road dogs reading 3 beat their price in 6 of 8 seasons 2018-25"
+    ],
+    "reb_gap": 11.89,
+    "rep_status": {},
+    "rested_vs_b2b": false,
+    "resume_dog": false,
+    "revenge": false,
+    "road_cm": -1.17,
+    "road_games": 3,
+    "road_opener": false,
+    "roster_cut": [
+     0.498,
+     0.313
+    ],
+    "roster_new": 0.33,
+    "roster_tin": 0.326,
+    "season_games": null,
+    "second_half_road": true,
+    "side": "away",
+    "sold": [
+     "\ud83e\uddf2|6,1"
+    ],
+    "spare": [
+     "\ud83c\udfac E Michigan won 4 of their 5 games decided by 5 or less this year. They finish.",
+     "\ud83c\udf9f\ufe0f E Michigan beat the spread 5 times in their last 8.",
+     "\ud83c\udf9f\ufe0f Toledo failed to cover in 5 of their last 8 games.",
+     "\ud83d\udcaf Mohammad Habhab is giving E Michigan 17 a night over the last 5 games he's played."
+    ],
+    "spread_stack": 0.0,
+    "spread_stack_n": 2,
+    "start": "2026-12-10T00:00Z",
+    "stype": "2",
+    "talk_ours": [],
+    "talk_theirs": [],
+    "team": "E Michigan",
+    "team_id": "2199",
+    "their_drama": [],
+    "tier": "value",
+    "tired_vs_rested": false,
+    "to_margin": 1.33,
+    "to_net": -0.0238,
+    "tp_gap": -0.065,
+    "tp_net": 0.073,
+    "tp_net_line": [
+     0.339,
+     0.266
+    ],
+    "tp_share": 0.3469,
+    "trap": false,
+    "turmoil": 0,
+    "turmoil_who": [],
+    "waiting": [],
+    "weak_building": true,
+    "why_key": "w_sell",
+    "why_line": "\ud83e\uddf2 Give me E Michigan: Toledo gets beat on the glass by 6 a game against D1 teams. (not counting the Michigan St game)"
+   }
+  ],
+  "ncaab_play": {
+   "dog_read": 3.0,
+   "edge": 0.0281,
+   "fired": [
+    "the glass",
+    "the favorite lost its last"
+   ],
+   "read": 0.447,
+   "road3": true,
+   "score": 3.0,
+   "slot": "dog",
+   "two_at": 5
+  },
+  "p_hit": 0.391,
+  "pnl": 0.0,
+  "posted": "2026-12-09T16:00Z",
+  "round": 1,
+  "stake": 100.0,
+  "status": "open",
+  "tier": "value"
+ },
+ {
+  "american": -110,
+  "date": "2026-12-09",
+  "dec": 1.9091,
+  "kind": "play",
+  "lean": false,
+  "legs": [
+   {
+    "ats_run": 1,
+    "b2b_me": false,
+    "bd_tags": [
+     "f_last:2",
+     "home:3",
+     "w_home:74",
+     "sell_road_first:1",
+     "sell_three_luck:1",
+     "sell_line:2",
+     "bottom_unit_fair:0",
+     "fill_star:0",
+     "fill_year:2"
+    ],
+    "big_cover": false,
+    "breakdown": [
+     "\ud83d\udc4c Michigan St been living on the three: 78 for 199 against D1 teams, 39%.",
+     "\ud83c\udf81 21 free throws a game is what Michigan St hand out against D1 teams, and Maryland gets to the line 27 times a night.",
+     "\ud83c\udfdf\ufe0f Home cooking for Maryland - 4-1 in their own building this season.",
+     "\ud83d\udcca 80 a game for Maryland this year, 72 against. They outscore people.",
+     "\ud83d\udcc5 Fresh off a 66-65 win over Ohio State for Maryland.",
+     "\ud83d\udcaf Mike McNair Jr. is giving Maryland 14 a night over the last 5 games he's played.",
+     "\u2705 Bottom line: Maryland +4.5 (-110). Maryland the side tonight."
+    ],
+    "bv": 94,
+    "case_threes": false,
+    "coach": [
+     null,
+     false
+    ],
+    "coach_name": "Buzz Williams",
+    "coach_tenure": 2,
+    "cold_shoot": false,
+    "country": "",
+    "ctx": [],
+    "ctx_tags": [
+     "game:conf"
+    ],
+    "day_game_me": false,
+    "dec": 1.9090909090909092,
+    "def_first": false,
+    "dog_ctx": {
+     "cw5": 1,
+     "hits_top": false,
+     "opp_won": true,
+     "won": true
+    },
+    "dog_more": {},
+    "drift": 0.0262,
+    "edge": -0.045454545454545414,
+    "efg_gap": -0.026,
+    "elo_edge": -288.8,
+    "elo_raw": -348.8,
+    "fact": "Maryland are 4-1 at home this year.",
+    "facts": [
+     [
+      "Maryland are 4-1 at home this year.",
+      "4-1 at home for Maryland this season.",
+      "Maryland are 4-1 at home.",
+      "Maryland at home this year: 4-1."
+     ]
+    ],
+    "fbs_game": null,
+    "fired_on": null,
+    "first_timer": false,
+    "form_state": [
+     1.0,
+     2,
+     260,
+     true,
+     0
+    ],
+    "g_role_me": null,
+    "g_role_opp": null,
+    "game_id": "ncaab:401921886",
+    "games_in": 10,
+    "home": true,
+    "hot_deep": false,
+    "hot_key": false,
+    "hrs_me": null,
+    "hrs_opp": null,
+    "hurt": [],
+    "inj_ok": true,
+    "inj_src": {
+     "J. McCulloch": [
+      "covers"
+     ],
+     "L. Sotell": [
+      "covers"
+     ]
+    },
+    "intl": false,
+    "is_lean": false,
+    "key_edge": null,
+    "key_out_me": false,
+    "key_seen": {},
+    "league": "ncaab",
+    "league_early": true,
+    "line": 4.5,
+    "lost_last": false,
+    "market": "spread",
+    "men_side": {
+     "J. McCulloch": "away",
+     "L. Sotell": "home"
+    },
+    "mkt_trend": null,
+    "n1_sat": null,
+    "neutral": false,
+    "neutral_back": null,
+    "odds": -110,
+    "off_first": true,
+    "on_report": [
+     "J. McCulloch",
+     "L. Sotell"
+    ],
+    "opp": "Michigan St",
+    "opp_cold_shoot": true,
+    "opp_efg_gap": -0.044,
+    "opp_games_in": 9,
+    "opp_hot_deep": false,
+    "opp_lost_last": false,
+    "opp_off_low": false,
+    "opp_ot_last": null,
+    "opp_outs": [
+     "J. McCulloch (F)"
+    ],
+    "opp_roster_new": 0.259,
+    "opp_tp_net": 0.067,
+    "ot_last": null,
+    "our_drama": [],
+    "outs": [
+     "L. Sotell (G)"
+    ],
+    "outshot_me": false,
+    "outshot_opp": false,
+    "p": 0.5,
+    "p_market": 0.5238095238095238,
+    "pdo": null,
+    "pdo_parts": null,
+    "price_2nd": {
+     "at": "2026-12-09T16:00Z",
+     "line": 4.5,
+     "odds": -110,
+     "ok": true,
+     "src": "actionnetwork"
+    },
+    "public": "fade",
+    "pyth_luck": null,
+    "raw_own": 0.2161,
+    "reasons": [
+     "Michigan St is a top-25 team on the road in Nov-Dec - those lost to the number 7 of 8 seasons (-19%)",
+     "they're shooting 4 points under their season clip over the last five (51% effective) - a cold-shooting dog lost -15% in Jan-Mar"
+    ],
+    "reb_gap": -3.73,
+    "rep_status": {
+     "J. McCulloch": "out",
+     "L. Sotell": "out"
+    },
+    "rested_vs_b2b": false,
+    "revenge": false,
+    "road_opener": false,
+    "roster_cut": [
+     0.498,
+     0.313
+    ],
+    "roster_new": 0.236,
+    "roster_tin": 0.518,
+    "season_games": null,
+    "side": "home",
+    "sold": [
+     "\ud83d\udc4c|78,199,1,39",
+     "\ud83e\udded|1"
+    ],
+    "spare": [],
+    "spread_stack": 0.05,
+    "spread_stack_n": 2,
+    "start": "2026-12-10T01:30Z",
+    "stype": "2",
+    "talk_ours": [],
+    "talk_theirs": [],
+    "team": "Maryland",
+    "team_id": "120",
+    "their_drama": [],
+    "tier": "value",
+    "tired_vs_rested": false,
+    "to_margin": 1.7,
+    "to_net": 0.0117,
+    "tp_gap": 0.016,
+    "tp_net": -0.065,
+    "tp_net_line": [
+     0.306,
+     0.371
+    ],
+    "tp_share": 0.3875,
+    "turmoil": 0,
+    "turmoil_who": [],
+    "vs_ranked_road": true,
+    "waiting": [],
+    "weak_building": false,
+    "why_key": "w_sell",
+    "why_line": "\ud83e\udded We on Maryland: Michigan St hasn't won a true road game yet this year (1 played)."
+   }
+  ],
+  "p_hit": 0.5,
+  "pnl": 0.0,
+  "posted": "2026-12-09T16:00Z",
+  "round": 1,
+  "stack_play": {
+   "line": 4.5,
+   "n": 2,
+   "stack": 0.05
+  },
+  "stake": 100.0,
+  "status": "open",
+  "tier": "value"
+ },
+ {
+  "american": -108,
+  "date": "2026-12-09",
+  "dec": 1.9259,
+  "kind": "play",
+  "lean": false,
+  "legs": [
+   {
+    "ats_run": 2,
+    "b2b_me": false,
+    "bd_tags": [
+     "rec:1",
+     "home:4",
+     "w_rolling:88",
+     "sell_road_first:0",
+     "sell_three_luck:2",
+     "bottom_unit_fair:2",
+     "fill_star:1",
+     "fill_pts:0",
+     "fill_year:0",
+     "fill_cov:1",
+     "deep_role:1",
+     "deep_late:1",
+     "deep_big:2"
+    ],
+    "big_cover": false,
+    "breakdown": [
+     "\ud83d\udc4c 28% from deep is all D1 teams hit on Utah State (68 for 241). That's cold shooting, not defense - it evens out.",
+     "\ud83c\udfdf\ufe0f BYU protects the crib: 4-0 at home.",
+     "\ud83d\udca3 4 of the last 5 times out, BYU put up 80 or more.",
+     "\ud83d\udccb BYU 8-1 on the year - last time out, a 91-57 win over Northwestern.",
+     "\ud83c\udf9f\ufe0f 2 straight covers for BYU. Last time out, laying 15.5 against Northwestern, they won by 34.",
+     "\ud83c\udfe6 When the book makes BYU the favorite they won all 8 this year.",
+     "\u23f1\ufe0f The second half, last 5 games: 214 points for BYU, 175 against.",
+     "\u2705 Bottom line: BYU -5.5 at -108. That's the bet."
+    ],
+    "bv": 94,
+    "case_threes": false,
+    "coach": [
+     null,
+     false
+    ],
+    "coach_name": "Kevin Young",
+    "coach_tenure": 3,
+    "cold_shoot": true,
+    "country": "",
+    "ctx": [],
+    "ctx_tags": [
+     "game:nonconf"
+    ],
+    "day_game_me": false,
+    "dec": 1.925925925925926,
+    "def_first": false,
+    "dog_ctx": {
+     "cw5": 1,
+     "hits_top": false,
+     "opp_won": true,
+     "won": true
+    },
+    "dog_more": {},
+    "drift": -0.053,
+    "edge": -0.03703703703703698,
+    "efg_gap": -0.05,
+    "elo_edge": 20.1,
+    "elo_raw": -39.9,
+    "fact": "BYU have won 2 straight.",
+    "facts": [
+     [
+      "BYU have won 2 straight.",
+      "2 straight wins for BYU.",
+      "BYU are on a 2-game winning streak.",
+      "BYU haven't lost in 2."
+     ],
+     [
+      "BYU just rolled to a 91-57 win over Northwestern.",
+      "BYU blew out Northwestern 91-57 last time out.",
+      "91-57 over Northwestern last time out for BYU.",
+      "BYU beat the brakes off Northwestern, 91-57.",
+      "BYU smacked Northwestern 91-57 last time out.",
+      "Northwestern got their cheeks clapped 91-57 by BYU last time out."
+     ],
+     [
+      "BYU are 4-0 at home this year.",
+      "4-0 at home for BYU this season.",
+      "BYU haven't lost at home this year (4-0).",
+      "BYU at home this year: 4-0."
+     ]
+    ],
+    "fbs_game": null,
+    "fired_on": null,
+    "first_timer": false,
+    "form_state": [
+     34.0,
+     2,
+     -1450,
+     true,
+     0
+    ],
+    "g_role_me": null,
+    "g_role_opp": null,
+    "game_id": "ncaab:401921743",
+    "games_in": 9,
+    "home": true,
+    "hot_deep": false,
+    "hot_key": false,
+    "hrs_me": null,
+    "hrs_opp": null,
+    "hurt": [],
+    "inj_ok": true,
+    "inj_src": {
+     "J. Allen": [
+      "covers"
+     ]
+    },
+    "intl": false,
+    "is_lean": false,
+    "key_edge": null,
+    "key_out_me": false,
+    "key_seen": {},
+    "league": "ncaab",
+    "league_early": false,
+    "line": -5.5,
+    "lost_last": false,
+    "market": "spread",
+    "men_side": {
+     "J. Allen": "away"
+    },
+    "mkt_trend": null,
+    "n1_sat": null,
+    "neutral": false,
+    "neutral_back": 4.25,
+    "odds": -108,
+    "off_first": false,
+    "on_report": [
+     "J. Allen"
+    ],
+    "opp": "Utah State",
+    "opp_coach_name": "Ben Jacobson",
+    "opp_cold_shoot": false,
+    "opp_efg_gap": -0.027,
+    "opp_games_in": 9,
+    "opp_hot_deep": false,
+    "opp_lost_last": false,
+    "opp_new_coach": true,
+    "opp_off_low": false,
+    "opp_ot_last": null,
+    "opp_outs": [
+     "J. Allen (G)"
+    ],
+    "opp_roster_new": 0.223,
+    "opp_tp_net": 0.137,
+    "ot_last": null,
+    "our_drama": [],
+    "outs": [],
+    "outshot_me": false,
+    "outshot_opp": false,
+    "p": 0.5,
+    "p_market": 0.5192307692307692,
+    "pdo": null,
+    "pdo_parts": null,
+    "price_2nd": {
+     "at": "2026-12-09T16:00Z",
+     "line": -5.5,
+     "odds": -107,
+     "ok": true,
+     "src": "actionnetwork"
+    },
+    "public": null,
+    "pyth_luck": null,
+    "raw_own": 0.5576,
+    "reasons": [
+     "sharp money moving this way",
+     "Utah State is a top-25 team on the road in Nov-Dec - those lost to the number 7 of 8 seasons (-19%)"
+    ],
+    "reb_gap": 1.44,
+    "rep_status": {
+     "J. Allen": "out"
+    },
+    "rested_vs_b2b": false,
+    "revenge": false,
+    "road_opener": false,
+    "roster_cut": [
+     0.498,
+     0.313
+    ],
+    "roster_new": 0.232,
+    "roster_tin": 0.489,
+    "season_games": null,
+    "side": "home",
+    "sold": [
+     "\ud83d\udc4c|28,1,68,241",
+     "\ud83e\udded|1"
+    ],
+    "spare": [
+     "\ud83d\udcca On the year BYU scores 90 points a game and gives up 72.",
+     "\ud83d\udcaf BYU's top scorer Collin Chandler is putting up 25 a night lately (5 games)."
+    ],
+    "spread_stack": 0.05,
+    "spread_stack_n": 2,
+    "star_back": true,
+    "star_back_who": [
+     "Robert Wright III",
+     21.8,
+     4
+    ],
+    "start": "2026-12-10T03:00Z",
+    "stype": "2",
+    "talk_ours": [
+     {
+      "headline": "No. 21 BYU blasts Northwestern 91-57 for third victory over Big Ten opponent",
+      "kind": "unhappy"
+     }
+    ],
+    "talk_theirs": [],
+    "team": "BYU",
+    "team_id": "252",
+    "their_drama": [],
+    "tier": "value",
+    "tired_vs_rested": false,
+    "to_margin": 1.11,
+    "to_net": -0.0513,
+    "tp_gap": -0.053,
+    "tp_net": 0.024,
+    "tp_net_line": [
+     0.376,
+     0.353
+    ],
+    "tp_share": 0.5018,
+    "turmoil": 0,
+    "turmoil_who": [],
+    "vs_ranked_road": true,
+    "waiting": [],
+    "weak_building": false,
+    "why_key": "w_sell",
+    "why_line": "\ud83e\udded We on BYU: Utah State hasn't won a true road game yet this year (1 played)."
+   }
+  ],
+  "p_hit": 0.5,
+  "pnl": 0.0,
+  "posted": "2026-12-09T16:00Z",
+  "round": 1,
+  "stack_play": {
+   "line": -5.5,
+   "n": 2,
+   "stack": 0.05
+  },
+  "stake": 100.0,
+  "status": "open",
+  "tier": "value"
  }
 ]
