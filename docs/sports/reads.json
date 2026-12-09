@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-09T05:50Z",
+ "updated": "2026-12-09T06:00Z",
  "games": [
   {
    "id": "ncaab:401921090",
@@ -998,7 +998,7 @@
    "home": "Sharks",
    "h1": null,
    "why": "on_board",
-   "done": false,
+   "done": true,
    "board": "play",
    "lean": {
     "team": "Sharks",
@@ -1011,7 +1011,7 @@
     "reasons": [
      "sharp money moving this way"
     ],
-    "result": null
+    "result": "won"
    }
   },
   {
@@ -1522,7 +1522,7 @@
    "emoji": "\ud83c\udfc0",
    "h1": {
     "team": "New Haven",
-    "p": 0.579,
+    "p": 0.571,
     "tie": 0.042,
     "name": "1st half"
    },
@@ -1538,9 +1538,9 @@
     "opp": "NJIT",
     "market": "ml",
     "line": null,
-    "odds": -170,
-    "p": 0.632,
-    "win_p": 0.632,
+    "odds": -162,
+    "p": 0.621,
+    "win_p": 0.621,
     "reasons": [
      "the stronger team",
      "out-rebounding people by +3.5 a game to their -9.0 - the books don't price the glass (5 of 5 seasons)"
@@ -1982,7 +1982,7 @@
     "opp": "Utah",
     "market": "spread",
     "line": 13.5,
-    "odds": -111,
+    "odds": -104,
     "p": 0.507,
     "win_p": 0.086,
     "reasons": [
@@ -2085,8 +2085,8 @@
    "emoji": "\ud83c\udfd2",
    "h1": {
     "team": "Kings",
-    "p": 0.431,
-    "tie": 0.293,
+    "p": 0.446,
+    "tie": 0.291,
     "name": "1st period"
    },
    "sport": "NHL",
@@ -2102,10 +2102,11 @@
     "market": "ml",
     "line": null,
     "odds": -218,
-    "p": 0.663,
-    "win_p": 0.663,
+    "p": 0.691,
+    "win_p": 0.691,
     "reasons": [
      "the stronger team",
+     "opponent on a back-to-back",
      "sharp money moving this way"
     ]
    }
