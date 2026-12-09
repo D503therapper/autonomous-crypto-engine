@@ -11271,5 +11271,61 @@
   "score": "2-1",
   "margin": 1.0,
   "pnl_units": 0.34
+ },
+ {
+  "date": "2026-12-08",
+  "kind": "dog",
+  "lean": false,
+  "tier": "value",
+  "league": "nhl",
+  "game_id": "nhl:401892887",
+  "team": "Flyers",
+  "opp": "Jets",
+  "home": false,
+  "market": "ml",
+  "line": null,
+  "odds": 114,
+  "posted": "2026-12-08T16:00Z",
+  "price_says": 0.467,
+  "win_p": 0.45420291462518203,
+  "own_read": 0.513,
+  "weighed": null,
+  "dog_p": 0.5135,
+  "edge_own": -0.029698838894856583,
+  "near_lock": false,
+  "units": 2.0,
+  "reasons": [
+   "sharp money moving this way"
+  ],
+  "angles": [
+   "cx_trip_home:1",
+   "w_cold:33",
+   "sell_pp:0",
+   "m_thin:0",
+   "m_rout:1",
+   "m_common:0",
+   "f_site:3",
+   "f_theirrec:2",
+   "fill_star:2",
+   "fill_l10_t:0",
+   "deep_role_t:0",
+   "deep_late_t:0"
+  ],
+  "injuries_seen": {
+   "Dan Vladar (Flyers G)": "Injured Reserve"
+  },
+  "ours_out": [],
+  "theirs_out": [],
+  "goalie_roles": {
+   "ours_is_1": null,
+   "theirs_is_1": false
+  },
+  "public": "fade",
+  "close": 105,
+  "beat_close_pts": 2.1,
+  "result": "lost",
+  "score": "3-4",
+  "margin": -1.0,
+  "pnl_units": -2.0
  }
 ]

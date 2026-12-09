@@ -1,25 +1,25 @@
 {
  "all": {
-  "n": 184,
-  "beat": 68,
+  "n": 185,
+  "beat": 69,
   "same": 72,
   "worse": 44,
-  "avg_pts": 0.38
+  "avg_pts": 0.39
  },
  "unit_plays": {
-  "n": 184,
-  "beat": 68,
+  "n": 185,
+  "beat": 69,
   "same": 72,
   "worse": 44,
-  "avg_pts": 0.38
+  "avg_pts": 0.39
  },
  "by_kind": {
   "dog": {
-   "n": 40,
-   "beat": 10,
+   "n": 41,
+   "beat": 11,
    "same": 20,
    "worse": 10,
-   "avg_pts": -0.03
+   "avg_pts": 0.02
   },
   "lock": {
    "n": 17,
@@ -80,11 +80,11 @@
    "avg_pts": 0.7
   },
   "nhl": {
-   "n": 62,
-   "beat": 20,
+   "n": 63,
+   "beat": 21,
    "same": 27,
    "worse": 15,
-   "avg_pts": 0.23
+   "avg_pts": 0.26
   }
  },
  "lock_by_size": {
@@ -2818,6 +2818,20 @@
    "pts": 0.0,
    "units": 0.5,
    "result": "won"
+  },
+  {
+   "date": "2026-12-08",
+   "kind": "dog",
+   "lean": false,
+   "league": "nhl",
+   "team": "Flyers",
+   "market": "ml",
+   "line": null,
+   "odds": 114,
+   "close": 105,
+   "pts": 2.1,
+   "units": 2.0,
+   "result": "lost"
   }
  ]
 }

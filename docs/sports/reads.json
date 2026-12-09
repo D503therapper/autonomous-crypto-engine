@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-09T02:35Z",
+ "updated": "2026-12-09T02:55Z",
  "games": [
   {
    "id": "ncaab:401921090",
@@ -176,8 +176,8 @@
    "away": "Celtics",
    "home": "Hawks",
    "h1": null,
-   "why": "started",
-   "done": false,
+   "why": "final",
+   "done": true,
    "board": null,
    "lean": null
   },
@@ -221,8 +221,8 @@
    "away": "Ducks",
    "home": "Senators",
    "h1": null,
-   "why": "started",
-   "done": false,
+   "why": "final",
+   "done": true,
    "board": null,
    "lean": null
   },
@@ -267,7 +267,7 @@
    "home": "Jets",
    "h1": null,
    "why": "on_board",
-   "done": false,
+   "done": true,
    "board": "dog",
    "lean": {
     "team": "Flyers",
@@ -280,7 +280,7 @@
     "reasons": [
      "sharp money moving this way"
     ],
-    "result": null
+    "result": "lost"
    }
   },
   {
@@ -533,8 +533,8 @@
    "away": "Binghamton",
    "home": "Delaware St",
    "h1": null,
-   "why": "started",
-   "done": false,
+   "why": "final",
+   "done": true,
    "board": null,
    "lean": null
   },
@@ -578,8 +578,8 @@
    "away": "Omaha",
    "home": "Texas Tech",
    "h1": null,
-   "why": "started",
-   "done": false,
+   "why": "final",
+   "done": true,
    "board": null,
    "lean": null
   },
@@ -928,6 +928,21 @@
    }
   },
   {
+   "id": "ncaab:401917563",
+   "league": "ncaab",
+   "emoji": "\ud83c\udfc0",
+   "sport": "College Basketball",
+   "season": "regular season",
+   "start": "2026-12-09T02:30Z",
+   "away": "USC",
+   "home": "San Diego",
+   "h1": null,
+   "why": "started",
+   "done": false,
+   "board": null,
+   "lean": null
+  },
+  {
    "id": "nhl:401892890",
    "league": "nhl",
    "emoji": "\ud83c\udfd2",
@@ -952,6 +967,37 @@
      "sharp money moving this way"
     ],
     "result": null
+   }
+  },
+  {
+   "id": "ncaab:401923326",
+   "league": "ncaab",
+   "emoji": "\ud83c\udfc0",
+   "h1": {
+    "team": "UMass Lowell",
+    "p": 0.493,
+    "tie": 0.044,
+    "name": "1st half"
+   },
+   "sport": "College Basketball",
+   "season": "regular season",
+   "start": "2026-12-09T16:00Z",
+   "away": "UMass Lowell",
+   "home": "Sacred Heart",
+   "why": "coin_flip",
+   "board": null,
+   "lean": {
+    "team": "UMass Lowell",
+    "opp": "Sacred Heart",
+    "market": "ml",
+    "line": null,
+    "odds": -130,
+    "p": 0.52,
+    "win_p": 0.52,
+    "reasons": [
+     "their top scorer Jojo Wallace (16.4 a game) missed their last game - the books under-price that (4 of 4 seasons)",
+     "a small favorite away from home in Nov-Dec - those lose to their price (8 of 8 seasons)"
+    ]
    }
   },
   {
@@ -1053,7 +1099,7 @@
    "emoji": "\ud83c\udfc0",
    "h1": {
     "team": "Michigan",
-    "p": 0.579,
+    "p": 0.597,
     "tie": 0.042,
     "name": "1st half"
    },
@@ -1069,13 +1115,13 @@
     "opp": "Rutgers",
     "market": "ml",
     "line": null,
-    "odds": -185,
-    "p": 0.644,
-    "win_p": 0.644,
+    "odds": -205,
+    "p": 0.667,
+    "win_p": 0.667,
     "reasons": [
      "the stronger team",
-     "rolling off a blowout win",
-     "wins inside - the glass / few 3s (beat its price 3 of 3 seasons)"
+     "sharp money moving this way",
+     "rolling off a blowout win"
     ]
    }
   },
