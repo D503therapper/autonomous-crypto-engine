@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-10T21:31Z",
+ "updated": "2026-12-10T21:44Z",
  "games": [
   {
    "id": "ncaab:401917565",
@@ -828,7 +828,7 @@
    "emoji": "\ud83c\udfc8",
    "h1": {
     "team": "Vikings",
-    "p": 0.57,
+    "p": 0.569,
     "tie": 0.038,
     "name": "1st half"
    },
@@ -844,9 +844,9 @@
     "opp": "Patriots",
     "market": "ml",
     "line": null,
-    "odds": -246,
-    "p": 0.615,
-    "win_p": 0.615,
+    "odds": -243,
+    "p": 0.613,
+    "win_p": 0.613,
     "reasons": []
    }
   },
@@ -1154,6 +1154,38 @@
    }
   },
   {
+   "id": "ncaab:401926231",
+   "league": "ncaab",
+   "emoji": "\ud83c\udfc0",
+   "h1": {
+    "team": "UTSA",
+    "p": 0.516,
+    "tie": 0.043,
+    "name": "1st half"
+   },
+   "sport": "College Basketball",
+   "season": "regular season",
+   "start": "2026-12-11T17:00Z",
+   "away": "Denver",
+   "home": "UTSA",
+   "why": "tight",
+   "board": null,
+   "lean": {
+    "team": "UTSA",
+    "opp": "Denver",
+    "market": "ml",
+    "line": null,
+    "odds": -132,
+    "p": 0.55,
+    "win_p": 0.55,
+    "reasons": [
+     "opponent's body clock is off",
+     "the other side has beaten its spreads by 9.6 more a game this season - the market chases that too far (8 of 8 seasons)",
+     "the turnover matchup is ours by 7.0 a 100 possessions (what each team forces against what it gives away) - the dog on the wrong end of that lost -17% to its price (5 of 5 seasons)"
+    ]
+   }
+  },
+  {
    "id": "nhl:401892906",
    "league": "nhl",
    "emoji": "\ud83c\udfd2",
@@ -1244,6 +1276,65 @@
    }
   },
   {
+   "id": "ncaab:401911710",
+   "league": "ncaab",
+   "emoji": "\ud83c\udfc0",
+   "h1": {
+    "team": "Tennessee St",
+    "p": 0.76,
+    "tie": 0.033,
+    "name": "1st half"
+   },
+   "sport": "College Basketball",
+   "season": "regular season",
+   "start": "2026-12-12T00:00Z",
+   "away": "Tennessee St",
+   "home": "W Illinois",
+   "why": "coin_flip",
+   "board": null,
+   "lean": {
+    "team": "W Illinois",
+    "opp": "Tennessee St",
+    "market": "spread",
+    "line": 11.5,
+    "odds": -117,
+    "p": 0.505,
+    "win_p": 0.156,
+    "reasons": []
+   }
+  },
+  {
+   "id": "ncaab:401911402",
+   "league": "ncaab",
+   "emoji": "\ud83c\udfc0",
+   "h1": {
+    "team": "Memphis",
+    "p": 0.551,
+    "tie": 0.043,
+    "name": "1st half"
+   },
+   "sport": "College Basketball",
+   "season": "regular season",
+   "start": "2026-12-12T01:00Z",
+   "away": "Grand Canyon",
+   "home": "Memphis",
+   "why": "tight",
+   "board": null,
+   "lean": {
+    "team": "Memphis",
+    "opp": "Grand Canyon",
+    "market": "ml",
+    "line": null,
+    "odds": -155,
+    "p": 0.596,
+    "win_p": 0.596,
+    "reasons": [
+     "opponent's body clock is off",
+     "wins inside - the glass / few 3s (beat its price 3 of 3 seasons)"
+    ]
+   }
+  },
+  {
    "id": "nba:401909456",
    "league": "nba",
    "emoji": "\ud83c\udfc0",
@@ -1303,6 +1394,67 @@
      "the stronger team",
      "wins inside - the glass / few 3s (beat its price 3 of 3 seasons)",
      "a small favorite away from home in Nov-Dec - those lose to their price (8 of 8 seasons)"
+    ]
+   }
+  },
+  {
+   "id": "ncaab:401924923",
+   "league": "ncaab",
+   "emoji": "\ud83c\udfc0",
+   "h1": {
+    "team": "Colorado St",
+    "p": 0.497,
+    "tie": 0.044,
+    "name": "1st half"
+   },
+   "sport": "College Basketball",
+   "season": "regular season",
+   "start": "2026-12-12T01:00Z",
+   "away": "Wyoming",
+   "home": "Colorado St",
+   "why": "coin_flip",
+   "board": null,
+   "lean": {
+    "team": "Colorado St",
+    "opp": "Wyoming",
+    "market": "ml",
+    "line": null,
+    "odds": -120,
+    "p": 0.525,
+    "win_p": 0.525,
+    "reasons": [
+     "our efficiency ratings have this one a lot closer than the price - favorites like that lost to their price 8 of 8 seasons"
+    ]
+   }
+  },
+  {
+   "id": "ncaab:401909803",
+   "league": "ncaab",
+   "emoji": "\ud83c\udfc0",
+   "h1": {
+    "team": "Wichita St",
+    "p": 0.702,
+    "tie": 0.037,
+    "name": "1st half"
+   },
+   "sport": "College Basketball",
+   "season": "regular season",
+   "start": "2026-12-12T01:30Z",
+   "away": "Wichita St",
+   "home": "Kansas St",
+   "why": "coin_flip",
+   "board": null,
+   "lean": {
+    "team": "Wichita St",
+    "opp": "Kansas St",
+    "market": "spread",
+    "line": -7.5,
+    "odds": -105,
+    "p": 0.505,
+    "win_p": 0.783,
+    "reasons": [
+     "the stronger team",
+     "out-rebounding people by +10.5 a game to their -0.4 - the books don't price the glass (5 of 5 seasons)"
     ]
    }
   },
