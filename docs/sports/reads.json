@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-10T01:13Z",
+ "updated": "2026-12-10T01:39Z",
  "games": [
   {
    "id": "ncaab:401923326",
@@ -116,8 +116,8 @@
    "away": "Cheyney (PA)",
    "home": "Temple",
    "h1": null,
-   "why": "started",
-   "done": false,
+   "why": "final",
+   "done": true,
    "board": null,
    "lean": null
   },
@@ -131,8 +131,8 @@
    "away": "E Illinois",
    "home": "Kansas City",
    "h1": null,
-   "why": "started",
-   "done": false,
+   "why": "final",
+   "done": true,
    "board": null,
    "lean": null
   },
@@ -161,8 +161,8 @@
    "away": "Rider",
    "home": "Georgetown",
    "h1": null,
-   "why": "started",
-   "done": false,
+   "why": "final",
+   "done": true,
    "board": null,
    "lean": null
   },
@@ -689,95 +689,6 @@
    }
   },
   {
-   "id": "ncaab:401920346",
-   "league": "ncaab",
-   "emoji": "\ud83c\udfc0",
-   "h1": {
-    "team": "Utah",
-    "p": 0.83,
-    "tie": 0.026,
-    "name": "1st half"
-   },
-   "sport": "College Basketball",
-   "season": "regular season",
-   "start": "2026-12-10T02:00Z",
-   "away": "CA Baptist",
-   "home": "Utah",
-   "why": "coin_flip",
-   "board": null,
-   "lean": {
-    "team": "CA Baptist",
-    "opp": "Utah",
-    "market": "spread",
-    "line": 13.5,
-    "odds": -116,
-    "p": 0.507,
-    "win_p": 0.093,
-    "reasons": [
-     "sharp money moving this way"
-    ]
-   }
-  },
-  {
-   "id": "ncaab:401920300",
-   "league": "ncaab",
-   "emoji": "\ud83c\udfc0",
-   "h1": {
-    "team": "Fresno St",
-    "p": 0.528,
-    "tie": 0.043,
-    "name": "1st half"
-   },
-   "sport": "College Basketball",
-   "season": "regular season",
-   "start": "2026-12-10T02:00Z",
-   "away": "CSU Northridge",
-   "home": "Fresno St",
-   "why": "tight",
-   "board": null,
-   "lean": {
-    "team": "Fresno St",
-    "opp": "CSU Northridge",
-    "market": "ml",
-    "line": null,
-    "odds": -138,
-    "p": 0.566,
-    "win_p": 0.566,
-    "reasons": [
-     "the stronger team",
-     "rolling off a blowout win"
-    ]
-   }
-  },
-  {
-   "id": "ncaab:401909558",
-   "league": "ncaab",
-   "emoji": "\ud83c\udfc0",
-   "h1": {
-    "team": "Boston College",
-    "p": 0.866,
-    "tie": 0.022,
-    "name": "1st half"
-   },
-   "sport": "College Basketball",
-   "season": "regular season",
-   "start": "2026-12-10T02:00Z",
-   "away": "Northeastern",
-   "home": "Boston College",
-   "why": "coin_flip",
-   "board": null,
-   "lean": {
-    "team": "Northeastern",
-    "opp": "Boston College",
-    "market": "spread",
-    "line": 14.5,
-    "odds": -103,
-    "p": 0.508,
-    "win_p": 0.063,
-    "reasons": []
-   }
-  },
-  {
    "id": "ncaab:401926120",
    "league": "ncaab",
    "emoji": "\ud83c\udfc0",
@@ -1100,7 +1011,7 @@
     "opp": "Canadiens",
     "market": "spread",
     "line": 1.5,
-    "odds": -170,
+    "odds": -162,
     "p": 0.627,
     "win_p": 0.411,
     "reasons": []
@@ -1459,7 +1370,7 @@
     "opp": "Wild",
     "market": "spread",
     "line": 1.5,
-    "odds": -205,
+    "odds": -175,
     "p": 0.615,
     "win_p": 0.396,
     "reasons": []
@@ -1621,8 +1532,8 @@
    "league": "ncaab",
    "emoji": "\ud83c\udfc0",
    "h1": {
-    "team": "Loyola Chicago",
-    "p": 0.484,
+    "team": "Howard",
+    "p": 0.49,
     "tie": 0.044,
     "name": "1st half"
    },
@@ -1634,16 +1545,17 @@
    "why": "coin_flip",
    "board": null,
    "lean": {
-    "team": "Loyola Chicago",
-    "opp": "Howard",
+    "team": "Howard",
+    "opp": "Loyola Chicago",
     "market": "ml",
     "line": null,
-    "odds": -126,
-    "p": 0.508,
-    "win_p": 0.508,
+    "odds": -101,
+    "p": 0.516,
+    "win_p": 0.516,
     "reasons": [
-     "sharp money moving this way",
-     "a small favorite away from home in Nov-Dec - those lose to their price (8 of 8 seasons)"
+     "opponent's body clock is off",
+     "wins inside - the glass / few 3s (beat its price 3 of 3 seasons)",
+     "our efficiency ratings have this one a lot closer than the price - favorites like that lost to their price 8 of 8 seasons"
     ]
    }
   },
@@ -1814,7 +1726,7 @@
     "opp": "Mammoth",
     "market": "spread",
     "line": 1.5,
-    "odds": -230,
+    "odds": -205,
     "p": 0.678,
     "win_p": 0.461,
     "reasons": []
@@ -1826,8 +1738,8 @@
    "emoji": "\ud83c\udfc0",
    "h1": {
     "team": "Fullerton",
-    "p": 0.511,
-    "tie": 0.043,
+    "p": 0.501,
+    "tie": 0.044,
     "name": "1st half"
    },
    "sport": "College Basketball",
@@ -1842,9 +1754,9 @@
     "opp": "Idaho St",
     "market": "ml",
     "line": null,
-    "odds": -139,
-    "p": 0.545,
-    "win_p": 0.545,
+    "odds": -132,
+    "p": 0.531,
+    "win_p": 0.531,
     "reasons": [
      "the turnover matchup is ours by 9.5 a 100 possessions (what each team forces against what it gives away) - the dog on the wrong end of that lost -17% to its price (5 of 5 seasons)",
      "a small favorite away from home in Nov-Dec - those lose to their price (8 of 8 seasons)",
@@ -1858,8 +1770,8 @@
    "emoji": "\ud83c\udfd2",
    "h1": {
     "team": "Predators",
-    "p": 0.436,
-    "tie": 0.292,
+    "p": 0.433,
+    "tie": 0.293,
     "name": "1st period"
    },
    "sport": "NHL",
@@ -1874,9 +1786,9 @@
     "opp": "Canucks",
     "market": "ml",
     "line": null,
-    "odds": -225,
-    "p": 0.682,
-    "win_p": 0.682,
+    "odds": -218,
+    "p": 0.676,
+    "win_p": 0.676,
     "reasons": [
      "the stronger team"
     ]
