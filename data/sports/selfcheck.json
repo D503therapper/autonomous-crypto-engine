@@ -3,8 +3,8 @@
  "groups": {
   "all": {
    "extra_edge": 0.0,
-   "hit": 0.541,
-   "n": 259,
+   "hit": 0.538,
+   "n": 260,
    "said": 0.476,
    "verdict": "hitting at or above what we said"
   },
@@ -24,9 +24,9 @@
   },
   "ctx:game:nonconf": {
    "extra_edge": 0.0,
-   "hit": 0.641,
-   "n": 78,
-   "said": 0.465,
+   "hit": 0.633,
+   "n": 79,
+   "said": 0.466,
    "verdict": "hitting at or above what we said (report only: forward-only tag)"
   },
   "ctx:game:rival": {
@@ -192,8 +192,8 @@
   },
   "drama:none": {
    "extra_edge": 0.0,
-   "hit": 0.56,
-   "n": 234,
+   "hit": 0.557,
+   "n": 235,
    "said": 0.476,
    "verdict": "hitting at or above what we said"
   },
@@ -234,8 +234,8 @@
   },
   "label:parlay leg": {
    "extra_edge": 0.0,
-   "hit": 0.571,
-   "n": 170,
+   "hit": 0.567,
+   "n": 171,
    "said": 0.467,
    "verdict": "hitting at or above what we said"
   },
@@ -262,9 +262,9 @@
   },
   "league:ncaab": {
    "extra_edge": 0.0,
-   "hit": 0.592,
-   "n": 49,
-   "said": 0.452,
+   "hit": 0.58,
+   "n": 50,
+   "said": 0.453,
    "verdict": "hitting at or above what we said"
   },
   "league:ncaaf": {
@@ -304,10 +304,10 @@
   },
   "market:spread": {
    "extra_edge": 0.0,
-   "hit": 0.522,
-   "n": 23,
-   "said": 0.51,
-   "verdict": "only 23 graded - report only"
+   "hit": 0.5,
+   "n": 24,
+   "said": 0.509,
+   "verdict": "only 24 graded - report only"
   },
   "price:+101..+179": {
    "extra_edge": 0.0,
@@ -325,9 +325,9 @@
   },
   "price:-149..-101": {
    "extra_edge": 0.0,
-   "hit": 0.709,
-   "n": 79,
-   "said": 0.553,
+   "hit": 0.7,
+   "n": 80,
+   "said": 0.552,
    "verdict": "hitting at or above what we said"
   },
   "price:pick'em": {
@@ -346,8 +346,8 @@
   },
   "source:pregame": {
    "extra_edge": 0.0,
-   "hit": 0.545,
-   "n": 233,
+   "hit": 0.543,
+   "n": 234,
    "said": 0.466,
    "verdict": "hitting at or above what we said"
   },
@@ -384,6 +384,13 @@
    "hit": 1.0,
    "n": 1,
    "said": 0.572,
+   "verdict": "only 1 graded - report only (report only: forward-only tag)"
+  },
+  "talk:ours:unhappy": {
+   "extra_edge": 0.0,
+   "hit": 0.0,
+   "n": 1,
+   "said": 0.5,
    "verdict": "only 1 graded - report only (report only: forward-only tag)"
   },
   "talk:theirs:contract year": {
@@ -430,5 +437,5 @@
   }
  },
  "live_without_p": 13,
- "updated": "2026-12-10T05:25Z"
+ "updated": "2026-12-10T07:36Z"
 }
