@@ -41515,6 +41515,7 @@
     ],
     "day_game_me": false,
     "dec": 2.3,
+    "decider": {},
     "def_first": true,
     "dog_bad": [],
     "dog_ctx": {
@@ -41557,6 +41558,10 @@
     "fbs_game": null,
     "fired_on": null,
     "first_timer": false,
+    "flow": {
+     "a": "32,35",
+     "h": "44,36"
+    },
     "form_state": [
      -4.0,
      -1,
@@ -41646,7 +41651,7 @@
     "rep_off_wait": {},
     "rep_status": {},
     "rested_vs_b2b": false,
-    "result": null,
+    "result": "lost",
     "resume_dog": false,
     "revenge": false,
     "road_cm": -1.17,
@@ -41658,8 +41663,10 @@
     ],
     "roster_new": 0.33,
     "roster_tin": 0.326,
+    "score": "E Michigan 67 @ Toledo 80",
     "season_games": null,
     "second_half_road": true,
+    "settled": "2026-12-10T01:48Z",
     "side": "away",
     "sold": [
      "\ud83e\uddf2|6,1"
@@ -41713,12 +41720,14 @@
    "two_at": 5
   },
   "p_hit": 0.391,
-  "pnl": 0.0,
+  "pnl": -100.0,
   "posted": "2026-12-09T16:00Z",
   "round": 1,
+  "settled": "2026-12-10T01:48Z",
   "stake": 100.0,
-  "status": "open",
-  "tier": "value"
+  "status": "lost",
+  "tier": "value",
+  "units": 0.5
  },
  {
   "american": -110,
