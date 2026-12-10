@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-10T22:56Z",
+ "updated": "2026-12-10T23:07Z",
  "games": [
   {
    "id": "ncaab:401917565",
@@ -10,6 +10,21 @@
    "start": "2026-12-10T21:00Z",
    "away": "Lamar",
    "home": "Portland",
+   "h1": null,
+   "why": "started",
+   "done": false,
+   "board": null,
+   "lean": null
+  },
+  {
+   "id": "ncaab:401926205",
+   "league": "ncaab",
+   "emoji": "\ud83c\udfc0",
+   "sport": "College Basketball",
+   "season": "regular season",
+   "start": "2026-12-10T23:00Z",
+   "away": "Bluefield",
+   "home": "VMI",
    "h1": null,
    "why": "started",
    "done": false,
@@ -556,7 +571,7 @@
    "emoji": "\ud83c\udfc0",
    "h1": {
     "team": "Heat",
-    "p": 0.487,
+    "p": 0.495,
     "tie": 0.037,
     "name": "1st half"
    },
@@ -572,11 +587,12 @@
     "opp": "Cavaliers",
     "market": "ml",
     "line": null,
-    "odds": -113,
-    "p": 0.509,
-    "win_p": 0.509,
+    "odds": -119,
+    "p": 0.521,
+    "win_p": 0.521,
     "reasons": [
-     "the stronger team"
+     "the stronger team",
+     "sharp money moving this way"
     ]
    }
   },
@@ -827,7 +843,7 @@
    "emoji": "\ud83c\udfc8",
    "h1": {
     "team": "Vikings",
-    "p": 0.574,
+    "p": 0.573,
     "tie": 0.038,
     "name": "1st half"
    },
@@ -844,8 +860,8 @@
     "market": "ml",
     "line": null,
     "odds": -251,
-    "p": 0.62,
-    "win_p": 0.62,
+    "p": 0.619,
+    "win_p": 0.619,
     "reasons": []
    }
   },
