@@ -40387,3 +40387,30 @@ DEX: $950.63 (-49.37) · Scammed: 1 (-$25.00)
 [2026-12-10 02:05 UTC] crypto/breakout  equity $477.30 (-4.5%) 0 open  market DOWN
 [2026-12-10 02:05 UTC] crypto/hold_btc  equity $312.12 (-37.6%) 1 open  market DOWN
    social heat top: BTC 40 (40/0/0), PENGU 37 (37/0/0), ETH 35 (35/0/0), ENA 29 (29/0/0), CASHCAT 27 (13/0/14)
+   listings: coinbase failed (1x, retry in 30s): TimeoutError: The read operation timed out
+   dex screen: REJECT AMDC@base liq $22,368 - liquidity $22,368 < $100,000; 24h volume $18,238 < $100,000
+   dex screen: REJECT DREAM@solana liq $66,810,371 - top-10 holders 100%
+   social: reddit/CryptoMoonShots HTTP 403  (retry in 120 min)
+   social: reddit/SatoshiStreetBets HTTP 403  (retry in 120 min)
+   social: reddit/CryptoCurrency HTTP 403  (retry in 120 min)
+   social: reddit/memecoins HTTP 403  (retry in 120 min)
+   dex screen: REJECT CLAUDIA@solana liq $538,266 - lp holders unknown; rugcheck lp locked 64% < 95%
+   dex screen: REJECT AERO@base liq $156,462 - goplus partial data: cannot_sell_all unknown; buy tax unknown; sell tax unknown; top-10 holders 79%; lp holders unknown
+   dex screen: REJECT SPCX@solana liq $2,560,958 - freeze authority; mint authority; balance_mutable_authority; transfer hook
+   dex screen: REJECT MSTRC@base liq $85,776 - liquidity $85,776 < $100,000; 24h volume $22,684 < $100,000
+   dex screen: REJECT XDP@base liq $682,939 - top-10 holders 94%; lp locked 0% < 95%
+   dex screen: REJECT ANTC@base liq $111,499 - goplus partial data: is_honeypot/cannot_buy unknown; goplus partial data: is_mintable/hidden_owner/can_take_back_ownership/owner_change_balance/transfer_pausable/is_blacklisted/is_proxy/selfdestruct unknown; top-10 holders 69%; lp locked 0% < 95%
+   dex screen: REJECT XDP@base liq $682,958 - top-10 holders 94%; lp locked 0% < 95%
+   dex scanner: 2,835 pools (solana 1,946 / base 533 / ethereum 356), refresh cycle 121s (hot 118s), 2933 calls (125 feed, 429s 1, failed 2), 84,165 refreshed (11685 no pair), +200 added / -135 dropped (dead 129, stale 6, cap 0), movers 0 + warming 0 -> queued 0, screened 0 (passed 0), bought 0
+   dex screen: PASS FARTCOIN @solana liq $3,662,616
+[2026-12-10 03:05 UTC] crypto/early_mover equity $0.00 (-100.0%) 0 open  market DOWN
+[2026-12-10 03:05 UTC] crypto/mover     equity $68.11 (-86.4%) 1 open  market DOWN
+[2026-12-10 03:05 UTC] crypto/announce  equity $480.79 (-3.8%) 0 open  market DOWN
+[2026-12-10 03:05 UTC] crypto/chaser    equity $500.00 (+0.0%) 0 open  market DOWN
+   >> crypto/social_heat: SELL $50.43 of TRUMP @ 0.763236, P/L $+0.96 (heat collapsed (<20 for 12h))
+[2026-12-10 03:05 UTC] crypto/social_heat equity $279.57 (-44.1%) 2 open  market DOWN
+[2026-12-10 03:05 UTC] crypto/breakout10 equity $385.19 (-23.0%) 0 open  market DOWN
+[2026-12-10 03:05 UTC] crypto/momentum  equity $418.69 (-16.3%) 0 open  market DOWN
+[2026-12-10 03:05 UTC] crypto/breakout  equity $477.30 (-4.5%) 0 open  market DOWN
+[2026-12-10 03:05 UTC] crypto/hold_btc  equity $312.13 (-37.6%) 1 open  market DOWN
+   social heat top: BTC 40 (40/0/0), PENGU 35 (35/0/0), HYPE 32 (32/0/0), VVV 29 (29/0/0), PONS 28 (19/0/10)
