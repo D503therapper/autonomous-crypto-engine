@@ -40985,3 +40985,44 @@ $SAVA: No data found, symbol may be delisted
 [2026-12-10 19:05 UTC] stocks/trend     equity $411.07 (-17.8%) 2 open  market DOWN
 [2026-12-10 19:05 UTC] stocks/hold_spy  equity $462.87 (-7.4%) 1 open  market DOWN
    social heat top: PONS 40 (32/0/8), BTC 37 (37/0/0), PENGU 35 (35/0/0), STRK 29 (29/0/0), NEAR 24 (24/0/0)
+   listings: coinbase failed (1x, retry in 30s): TimeoutError: The read operation timed out
+   dex screen: UNREACHABLE VEPE@ethereum liq $180,986 - goplus partial data: cannot_sell_all unknown; honeypot.is unreachable
+   social: reddit/CryptoMoonShots HTTP 403  (retry in 60 min)
+   social: reddit/SatoshiStreetBets HTTP 403  (retry in 60 min)
+   social: reddit/CryptoCurrency HTTP 403  (retry in 60 min)
+   social: reddit/memecoins HTTP 403  (retry in 60 min)
+   dex screen: UNREACHABLE VEPE@ethereum liq $200,144 - goplus partial data: cannot_sell_all unknown; honeypot.is unreachable
+   dex screen: REJECT DOG@solana liq $126,403,262 - top-10 holders 100%
+   dex screen: REJECT OPENAI@solana liq $337,189 - freeze authority; mint authority; balance_mutable_authority; transfer_fee_upgradable; transfer hook; top-10 holders 62%; lp holders unknown
+   dex screen: UNREACHABLE VEPE@ethereum liq $196,931 - goplus partial data: cannot_sell_all unknown; honeypot.is unreachable
+   dex screen: REJECT EURC@ethereum liq $494,335 - goplus partial data: is_honeypot unknown; goplus partial data: is_mintable/hidden_owner/can_take_back_ownership/owner_change_balance/transfer_pausable/is_blacklisted/selfdestruct unknown; is_proxy; top-10 holders 44%; lp locked 0% < 95%
+   dex scanner: 2,744 pools (solana 1,894 / base 507 / ethereum 343), refresh cycle 115s (hot 111s), 2990 calls (131 feed, 429s 1, failed 1), 85,769 refreshed (11746 no pair), +160 added / -108 dropped (dead 98, stale 10, cap 0), movers 0 + warming 0 -> queued 0, screened 0 (passed 0), bought 0
+[2026-12-10 20:05 UTC] crypto/early_mover equity $0.00 (-100.0%) 0 open  market DOWN
+[2026-12-10 20:05 UTC] crypto/mover     equity $65.04 (-87.0%) 0 open  market DOWN
+[2026-12-10 20:05 UTC] crypto/announce  equity $480.79 (-3.8%) 0 open  market DOWN
+[2026-12-10 20:05 UTC] crypto/chaser    equity $500.00 (+0.0%) 0 open  market DOWN
+[2026-12-10 20:05 UTC] crypto/social_heat equity $275.22 (-45.0%) 1 open  market DOWN
+[2026-12-10 20:05 UTC] crypto/breakout10 equity $385.19 (-23.0%) 0 open  market DOWN
+[2026-12-10 20:05 UTC] crypto/momentum  equity $418.69 (-16.3%) 0 open  market DOWN
+[2026-12-10 20:05 UTC] crypto/breakout  equity $477.30 (-4.5%) 0 open  market DOWN
+[2026-12-10 20:05 UTC] crypto/hold_btc  equity $304.32 (-39.1%) 1 open  market DOWN
+$BITF: possibly delisted; no price data found  (period=407d)
+$NKLA: No data found, symbol may be delisted
+$SAVA: No data found, symbol may be delisted
+
+3 Failed downloads:
+['BITF']: possibly delisted; no price data found  (period=407d)
+['NKLA', 'SAVA']: No data found, symbol may be delisted
+[2026-12-10 20:05 UTC] stocks/rsi2      equity $453.89 (-9.2%) 3 open  market DOWN
+   rsi2 closest to a buy (needs RSI2 < 25 and above its 200-day avg): UBER 1, TSLA 1, XLY 2 BUY, XLU 12
+[2026-12-10 20:05 UTC] stocks/breakout52 equity $427.17 (-14.6%) 3 open  market DOWN
+   breakout52: SPY above its 200-day average: NO (no buys); 81 names with data; at a 52-week high: none
+[2026-12-10 20:05 UTC] stocks/tqqq200   equity $500.00 (+0.0%) 0 open  market UP
+   tqqq200: TQQQ last close 49.11 vs its 200-day average 65.36: BELOW (cash)
+[2026-12-10 20:05 UTC] stocks/dual_momentum equity $436.95 (-12.6%) 2 open  market DOWN
+[2026-12-10 20:05 UTC] stocks/trend_ensemble equity $490.72 (-1.9%) 0 open  market DOWN
+[2026-12-10 20:05 UTC] stocks/rotation10 equity $443.59 (-11.3%) 0 open  market DOWN
+[2026-12-10 20:05 UTC] stocks/momentum  equity $478.81 (-4.2%) 0 open  market DOWN
+[2026-12-10 20:05 UTC] stocks/trend     equity $411.32 (-17.7%) 2 open  market DOWN
+[2026-12-10 20:05 UTC] stocks/hold_spy  equity $462.72 (-7.5%) 1 open  market DOWN
+   social heat top: PENGU 37 (37/0/0), BTC 35 (35/0/0), PONS 33 (27/0/6), TAO 32 (32/0/0), NEAR 29 (29/0/0)
