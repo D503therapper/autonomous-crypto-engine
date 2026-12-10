@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-10T23:26Z",
+ "updated": "2026-12-10T23:38Z",
  "games": [
   {
    "id": "ncaab:401917565",
@@ -148,7 +148,7 @@
    "emoji": "\ud83c\udfc0",
    "h1": {
     "team": "Heat",
-    "p": 0.503,
+    "p": 0.516,
     "tie": 0.037,
     "name": "1st half"
    },
@@ -157,16 +157,16 @@
    "start": "2026-12-11T00:30Z",
    "away": "Cavaliers",
    "home": "Heat",
-   "why": "coin_flip",
+   "why": "tight",
    "board": null,
    "lean": {
     "team": "Heat",
     "opp": "Cavaliers",
     "market": "ml",
     "line": null,
-    "odds": -124,
-    "p": 0.532,
-    "win_p": 0.532,
+    "odds": -135,
+    "p": 0.551,
+    "win_p": 0.551,
     "reasons": [
      "the stronger team",
      "sharp money moving this way"
@@ -179,7 +179,7 @@
    "emoji": "\ud83c\udfc0",
    "h1": {
     "team": "Pelicans",
-    "p": 0.494,
+    "p": 0.493,
     "tie": 0.037,
     "name": "1st half"
    },
@@ -420,7 +420,7 @@
    "emoji": "\ud83c\udfc8",
    "h1": {
     "team": "Vikings",
-    "p": 0.575,
+    "p": 0.574,
     "tie": 0.038,
     "name": "1st half"
    },
@@ -436,9 +436,9 @@
     "opp": "Patriots",
     "market": "ml",
     "line": null,
-    "odds": -254,
-    "p": 0.621,
-    "win_p": 0.621,
+    "odds": -252,
+    "p": 0.62,
+    "win_p": 0.62,
     "reasons": []
    }
   },
@@ -778,6 +778,36 @@
    }
   },
   {
+   "id": "ncaab:401912236",
+   "league": "ncaab",
+   "emoji": "\ud83c\udfc0",
+   "h1": {
+    "team": "Columbia",
+    "p": 0.82,
+    "tie": 0.027,
+    "name": "1st half"
+   },
+   "sport": "College Basketball",
+   "season": "regular season",
+   "start": "2026-12-12T00:00Z",
+   "away": "Army",
+   "home": "Columbia",
+   "why": "coin_flip",
+   "board": null,
+   "lean": {
+    "team": "Army",
+    "opp": "Columbia",
+    "market": "spread",
+    "line": 12.5,
+    "odds": -105,
+    "p": 0.504,
+    "win_p": 0.102,
+    "reasons": [
+     "off a tune-up against a school that isn't Division I while Columbia just played a real game - teams in that spot beat the spread in 8 of 9 seasons"
+    ]
+   }
+  },
+  {
    "id": "nhl:401892906",
    "league": "nhl",
    "emoji": "\ud83c\udfd2",
@@ -1075,6 +1105,34 @@
     "odds": -113,
     "p": 0.516,
     "win_p": 0.174,
+    "reasons": []
+   }
+  },
+  {
+   "id": "ncaab:401917566",
+   "league": "ncaab",
+   "emoji": "\ud83c\udfc0",
+   "h1": {
+    "team": "San Diego",
+    "p": 0.897,
+    "tie": 0.018,
+    "name": "1st half"
+   },
+   "sport": "College Basketball",
+   "season": "regular season",
+   "start": "2026-12-12T02:30Z",
+   "away": "Prairie View",
+   "home": "San Diego",
+   "why": "coin_flip",
+   "board": null,
+   "lean": {
+    "team": "Prairie View",
+    "opp": "San Diego",
+    "market": "spread",
+    "line": 16.5,
+    "odds": -105,
+    "p": 0.514,
+    "win_p": 0.042,
     "reasons": []
    }
   },
