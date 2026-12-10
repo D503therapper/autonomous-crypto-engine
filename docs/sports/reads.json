@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-10T03:49Z",
+ "updated": "2026-12-10T04:03Z",
  "games": [
   {
    "id": "ncaab:401923326",
@@ -713,8 +713,8 @@
    "away": "CA Baptist",
    "home": "Utah",
    "h1": null,
-   "why": "started",
-   "done": false,
+   "why": "final",
+   "done": true,
    "board": null,
    "lean": null
   },
@@ -758,8 +758,8 @@
    "away": "Northeastern",
    "home": "Boston College",
    "h1": null,
-   "why": "started",
-   "done": false,
+   "why": "final",
+   "done": true,
    "board": null,
    "lean": null
   },
@@ -773,8 +773,8 @@
    "away": "West Oregon",
    "home": "Oregon",
    "h1": null,
-   "why": "started",
-   "done": false,
+   "why": "final",
+   "done": true,
    "board": null,
    "lean": null
   },
@@ -887,7 +887,7 @@
    "emoji": "\ud83c\udfc0",
    "h1": {
     "team": "Portland",
-    "p": 0.487,
+    "p": 0.48,
     "tie": 0.044,
     "name": "1st half"
    },
@@ -899,16 +899,17 @@
    "why": "coin_flip",
    "board": null,
    "lean": {
-    "team": "Portland",
-    "opp": "Lamar",
+    "team": "Lamar",
+    "opp": "Portland",
     "market": "ml",
     "line": null,
-    "odds": -114,
-    "p": 0.512,
-    "win_p": 0.512,
+    "odds": -109,
+    "p": 0.507,
+    "win_p": 0.507,
     "reasons": [
-     "opponent's body clock is off",
-     "our efficiency ratings have this one a lot closer than the price - favorites like that lost to their price 8 of 8 seasons"
+     "rolling off a blowout win",
+     "wins inside - the glass / few 3s (beat its price 3 of 3 seasons)",
+     "their top scorer James O'Donnell (18.0 a game) missed their last game - the books under-price that (4 of 4 seasons)"
     ]
    }
   },
@@ -1544,8 +1545,8 @@
    "emoji": "\ud83c\udfc0",
    "h1": {
     "team": "Austin Peay",
-    "p": 0.656,
-    "tie": 0.039,
+    "p": 0.674,
+    "tie": 0.038,
     "name": "1st half"
    },
    "sport": "College Basketball",
@@ -1560,13 +1561,13 @@
     "opp": "Air Force",
     "market": "ml",
     "line": null,
-    "odds": -262,
-    "p": 0.727,
-    "win_p": 0.727,
+    "odds": -294,
+    "p": 0.749,
+    "win_p": 0.749,
     "reasons": [
      "the stronger team",
-     "opponent's body clock is off",
-     "Air Force have come up 15.8 points a game short of their number on the road this year (3 road games) - that road dog lost 8 of 8 seasons"
+     "sharp money moving this way",
+     "opponent's body clock is off"
     ]
    }
   },
@@ -1780,7 +1781,7 @@
    "emoji": "\ud83c\udfc0",
    "h1": {
     "team": "Fullerton",
-    "p": 0.493,
+    "p": 0.5,
     "tie": 0.044,
     "name": "1st half"
    },
@@ -1796,9 +1797,9 @@
     "opp": "Idaho St",
     "market": "ml",
     "line": null,
-    "odds": -126,
-    "p": 0.521,
-    "win_p": 0.521,
+    "odds": -131,
+    "p": 0.53,
+    "win_p": 0.53,
     "reasons": [
      "the turnover matchup is ours by 9.5 a 100 possessions (what each team forces against what it gives away) - the dog on the wrong end of that lost -17% to its price (5 of 5 seasons)",
      "a small favorite away from home in Nov-Dec - those lose to their price (8 of 8 seasons)",
