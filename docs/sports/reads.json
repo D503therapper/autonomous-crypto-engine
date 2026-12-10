@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-10T16:09Z",
+ "updated": "2026-12-10T16:12Z",
  "games": [
   {
    "id": "ncaab:401917565",
@@ -965,7 +965,7 @@
    "emoji": "\ud83c\udfc0",
    "h1": {
     "team": "Thunder",
-    "p": 0.546,
+    "p": 0.558,
     "tie": 0.036,
     "name": "1st half"
    },
@@ -981,10 +981,11 @@
     "opp": "Suns",
     "market": "ml",
     "line": null,
-    "odds": -161,
-    "p": 0.593,
-    "win_p": 0.593,
+    "odds": -173,
+    "p": 0.609,
+    "win_p": 0.609,
     "reasons": [
+     "sharp money moving this way",
      "they just lost Jalen Green (26.9 minutes a night) to another team - a team short a rotation man falls short of its number for about 10 games"
     ]
    }
@@ -1176,8 +1177,8 @@
    "emoji": "\ud83c\udfd2",
    "h1": {
     "team": "Flyers",
-    "p": 0.376,
-    "tie": 0.299,
+    "p": 0.413,
+    "tie": 0.296,
     "name": "1st period"
    },
    "sport": "NHL",
@@ -1188,14 +1189,17 @@
    "why": "no_value",
    "board": null,
    "lean": {
-    "team": "Flames",
-    "opp": "Flyers",
-    "market": "spread",
-    "line": 1.5,
-    "odds": -244,
-    "p": 0.669,
-    "win_p": 0.452,
-    "reasons": []
+    "team": "Flyers",
+    "opp": "Flames",
+    "market": "ml",
+    "line": null,
+    "odds": -185,
+    "p": 0.628,
+    "win_p": 0.628,
+    "reasons": [
+     "sharp money moving this way",
+     "the stronger team"
+    ]
    }
   },
   {
@@ -1204,8 +1208,8 @@
    "emoji": "\ud83c\udfd2",
    "h1": {
     "team": "Hurricanes",
-    "p": 0.499,
-    "tie": 0.279,
+    "p": 0.517,
+    "tie": 0.275,
     "name": "1st period"
    },
    "sport": "NHL",
@@ -1220,11 +1224,12 @@
     "opp": "Islanders",
     "market": "spread",
     "line": -1.5,
-    "odds": -125,
-    "p": 0.587,
-    "win_p": 0.776,
+    "odds": -162,
+    "p": 0.626,
+    "win_p": 0.802,
     "reasons": [
-     "the stronger team"
+     "the stronger team",
+     "sharp money moving this way"
     ]
    }
   },
@@ -1233,8 +1238,8 @@
    "league": "nhl",
    "emoji": "\ud83c\udfd2",
    "h1": {
-    "team": "Rangers",
-    "p": 0.371,
+    "team": "Red Wings",
+    "p": 0.357,
     "tie": 0.299,
     "name": "1st period"
    },
@@ -1246,13 +1251,13 @@
    "why": "no_value",
    "board": null,
    "lean": {
-    "team": "Red Wings",
-    "opp": "Rangers",
+    "team": "Rangers",
+    "opp": "Red Wings",
     "market": "spread",
     "line": 1.5,
-    "odds": -263,
-    "p": 0.672,
-    "win_p": 0.456,
+    "odds": -238,
+    "p": 0.705,
+    "win_p": 0.488,
     "reasons": []
    }
   },
@@ -1293,8 +1298,8 @@
    "emoji": "\ud83c\udfc8",
    "h1": {
     "team": "Montana St",
-    "p": 0.722,
-    "tie": 0.028,
+    "p": 0.734,
+    "tie": 0.027,
     "name": "1st half"
    },
    "sport": "College Football",
@@ -1308,10 +1313,10 @@
     "team": "Mercer",
     "opp": "Montana St",
     "market": "spread",
-    "line": 15.5,
+    "line": 16.5,
     "odds": -113,
-    "p": 0.514,
-    "win_p": 0.187,
+    "p": 0.516,
+    "win_p": 0.174,
     "reasons": []
    }
   },
@@ -1321,7 +1326,7 @@
    "emoji": "\ud83c\udfd2",
    "h1": {
     "team": "Kings",
-    "p": 0.361,
+    "p": 0.371,
     "tie": 0.299,
     "name": "1st period"
    },
@@ -1337,9 +1342,9 @@
     "opp": "Kings",
     "market": "spread",
     "line": 1.5,
-    "odds": -286,
-    "p": 0.691,
-    "win_p": 0.477,
+    "odds": -225,
+    "p": 0.673,
+    "win_p": 0.456,
     "reasons": []
    }
   }
