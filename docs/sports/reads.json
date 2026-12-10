@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-10T01:54Z",
+ "updated": "2026-12-10T01:56Z",
  "games": [
   {
    "id": "ncaab:401923326",
@@ -176,8 +176,8 @@
    "away": "American",
    "home": "G Washington",
    "h1": null,
-   "why": "started",
-   "done": false,
+   "why": "final",
+   "done": true,
    "board": null,
    "lean": null
   },
@@ -340,8 +340,8 @@
    "away": "Kent State",
    "home": "C Michigan",
    "h1": null,
-   "why": "started",
-   "done": false,
+   "why": "final",
+   "done": true,
    "board": null,
    "lean": null
   },
@@ -355,8 +355,8 @@
    "away": "NJIT",
    "home": "New Haven",
    "h1": null,
-   "why": "started",
-   "done": false,
+   "why": "final",
+   "done": true,
    "board": null,
    "lean": null
   },
@@ -400,8 +400,8 @@
    "away": "RI College",
    "home": "Yale",
    "h1": null,
-   "why": "started",
-   "done": false,
+   "why": "final",
+   "done": true,
    "board": null,
    "lean": null
   },
@@ -460,8 +460,8 @@
    "away": "Voorhees",
    "home": "Charleston",
    "h1": null,
-   "why": "started",
-   "done": false,
+   "why": "final",
+   "done": true,
    "board": null,
    "lean": null
   },
@@ -701,67 +701,6 @@
      "they're shooting 4 points under their season clip over the last five (51% effective) - a cold-shooting dog lost -15% in Jan-Mar"
     ],
     "result": null
-   }
-  },
-  {
-   "id": "ncaab:401926120",
-   "league": "ncaab",
-   "emoji": "\ud83c\udfc0",
-   "h1": {
-    "team": "Pepperdine",
-    "p": 0.885,
-    "tie": 0.02,
-    "name": "1st half"
-   },
-   "sport": "College Basketball",
-   "season": "regular season",
-   "start": "2026-12-10T02:30Z",
-   "away": "Prairie View",
-   "home": "Pepperdine",
-   "why": "coin_flip",
-   "board": null,
-   "lean": {
-    "team": "Prairie View",
-    "opp": "Pepperdine",
-    "market": "spread",
-    "line": 19.5,
-    "odds": -112,
-    "p": 0.513,
-    "win_p": 0.05,
-    "reasons": [
-     "off a tune-up against a school that isn't Division I while Pepperdine just played a real game - teams in that spot beat the spread in 8 of 9 seasons"
-    ]
-   }
-  },
-  {
-   "id": "nhl:401892893",
-   "league": "nhl",
-   "emoji": "\ud83c\udfd2",
-   "h1": {
-    "team": "Kings",
-    "p": 0.432,
-    "tie": 0.293,
-    "name": "1st period"
-   },
-   "sport": "NHL",
-   "season": "regular season",
-   "start": "2026-12-10T02:30Z",
-   "away": "Sharks",
-   "home": "Kings",
-   "why": "no_value",
-   "board": null,
-   "lean": {
-    "team": "Kings",
-    "opp": "Sharks",
-    "market": "ml",
-    "line": null,
-    "odds": -192,
-    "p": 0.665,
-    "win_p": 0.665,
-    "reasons": [
-     "the stronger team",
-     "opponent on a back-to-back"
-    ]
    }
   },
   {
