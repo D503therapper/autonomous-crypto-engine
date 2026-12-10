@@ -1,34 +1,32 @@
 {
- "at": "2026-12-09T21:48Z",
- "fixes": [
-  "studies overdue (11h) - started sports_studies.yml"
- ],
- "problems": [
-  "studies last ran 11h ago - restarted",
-  "simulator last ran 10h ago - restarted"
- ],
+ "at": "2026-12-10T10:52Z",
+ "fixes": [],
+ "problems": [],
  "ok": [
-  "live watcher fresh (4s)",
+  "live watcher fresh (42s)",
   "every finished pick graded",
   "scores route up (200)",
   "question box answers",
-  "live tennis points + server: 1 of 1 live matches",
-  "card audit: 3 live cards, 26 lines - nothing false, outdated or senseless",
-  "double check: 6 injury / starter / price claims on 3 live cards - 2 confirmed by a second source, 4 single-sourced, 0 waiting on a game-day word \u00b7 single: E Michigan card (2026-12-09): the price 130 - no second source lists this game; Maryland card (2026-12-09): L. Sotell out - only Covers says so; Maryland card (2026-12-09): J. McCulloch out - only Covers says so; BYU card (2026-12-09): J. Allen out - only Covers says so",
-  "card quality: 100/100 on 3 live cards (bad lines the write-up put on them: 0, thin cards: 0, fact lines a card: 6.7, unit cards under the floor: 0)",
-  "slate check: all 57 of today's games named, priced and looked at",
+  "card audit: 0 live cards, 0 lines - nothing false, outdated or senseless",
+  "double check: 0 injury / starter / price claims on 0 live cards - 0 confirmed by a second source, 0 single-sourced, 0 waiting on a game-day word",
   "no failed workflows",
   "alerts: engine key works",
-  "tennis live prices: 1 live lines, 1 fresh (betrivers 1)",
-  "all 2 backup sources answering",
+  "tennis live prices: 0 live lines, 0 fresh",
+  "all 1 backup sources answering",
   "every live bet today saved",
   "every upcoming game has its real teams",
-  "engine ran 9 min ago",
+  "studies ran 3h ago",
+  "simulator ran 3h ago",
+  "engine ran 49 min ago",
   "pacer running",
-  "tennis slate on time",
-  "main board up"
+  "tennis slate on time"
  ],
  "history": [
+  {
+   "at": "2026-12-10T10:52Z",
+   "fixes": [],
+   "problems": []
+  },
   {
    "at": "2026-12-09T21:48Z",
    "fixes": [
@@ -465,13 +463,6 @@
   {
    "at": "2026-12-06T13:19Z",
    "fixes": [],
-   "problems": []
-  },
-  {
-   "at": "2026-12-06T11:45Z",
-   "fixes": [
-    "live board 15 min stale with games on - sports-live.yml already running"
-   ],
    "problems": []
   }
  ]
