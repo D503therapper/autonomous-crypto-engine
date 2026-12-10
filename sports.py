@@ -7699,6 +7699,53 @@ def nba_floor_plays(cands, avoid):
             if c.get("league") == "nba" and (c.get("floor_score") or -99) >= NBA_FLOOR_SCORE][:1]
 
 
+NBA_FLOOR_SAYS = True          # 🏀 12/10 daily studies (the board check - a 13-game NBA night with five dogs inside the
+#   floor's +100..+199 band and no NBA play; the run log said nothing about any of them, and the board cannot be built
+#   again after the fact because the morning's injury report is not kept): when the NBA floor has room and posts
+#   nothing, the run log names every NBA dog on the slate and the FIRST rule that kept it off. A log line only - no
+#   pick, price, size or rule moves. False = quiet, as before.
+
+
+def nba_floor_why(cands, avoid=()):
+    """🏀 Why the NBA floor took none of tonight's NBA dogs: [(team, odds, why)] for every NBA moneyline dog among the
+    candidates, in nba_floor_plays' own checks (floor_plays' rules, then the score of 0+). A dog the floor WOULD take
+    reads "clears the floor". Reads only - copies of the rows, nothing stamped."""
+    out, avoid = [], set(avoid or ())
+    for c0 in cands or []:
+        if c0.get("league") != "nba" or c0.get("market") != "ml" or (c0.get("odds") or 0) < DOG_MIN:
+            continue
+        c = dict(c0)
+        c["reasons"] = list(c0.get("reasons") or [])
+        score_reason(c)
+        if c.get("odds", 0) > DAILY_DOG_MAX:
+            why = f"past +{DAILY_DOG_MAX}"
+        elif c.get("game_id") in avoid:
+            why = "a game we already have a play on"
+        elif c.get("trap"):
+            why = "a trap price"
+        elif c.get("waiting"):
+            why = "waiting on " + ", ".join(str(x) for x in list(c.get("waiting") or [])[:3])
+        elif nba_half_dog_capped(c):
+            why = f"past +{NBA_HALF_DOG_MAX} (a ½u NBA dog stops there)"
+        else:
+            try:
+                sc = round(dog_score(c), 2)
+            except Exception:                                # noqa: BLE001 - no score = not a floor play
+                sc = None
+            if sc is None:
+                why = "no dog score"
+            elif sc < NBA_FLOOR_SCORE:
+                why = f"dog score {sc:+g} (the floor needs {NBA_FLOOR_SCORE:g} or better)"
+            elif not c.get("reasons"):
+                why = f"dog score {sc:+g} but no named reason"
+            elif fighting(c):
+                why = f"dog score {sc:+g} but the own read is fighting it or the money is running away"
+            else:
+                why = f"clears the floor (dog score {sc:+g})"
+        out.append((c.get("team"), c.get("odds"), why))
+    return out
+
+
 def unit_plays_today(picks, iso, league=None):
     """How many straight UNIT plays (not leans) the board carries today - what the daily floor counts (one sport's with
     `league`)."""
@@ -8334,6 +8381,14 @@ NCAAB_NONLEAGUE_MONTHS = ("11", "12")   # the ROAD outside its league in Nov-Dec
 #   -11.3% on 637; the CONTROL - the same road favorite INSIDE its league - is the base (-3.7% Nov-Dec, -4.6% Jan-Mar).
 #   The HOME DOG across covered 54.7%: +4.4% on 1,374 (train +4.5% 3 of 4, held +3.7% 3 of 4, z 1.7) - a nudge, not a
 #   bet. Not in ncaab_spread_stack (the stack keeps the weights it was tested on - re-test with this in at 50 rows).
+NCAAB_NONLEAGUE_OFF_FROM = "2026-12-11"   # ⚖️ 12/10 - THE TRACKER'S JUDGE (the weight's own rule, written 11/12 beside its
+#   tag: "Judge at 50: covering 50%+ = the weight comes off"). The tag "college hoops road favorite outside its league,
+#   Nov-Dec (fade)" passed 50 unread: the first 50 graded road favorites COVERED 29-21 (58.0%), all 150 to 12/9 77-73
+#   (51.3% - November 48-44, December 29-29); the home dog across 22-28 at its 50 and 75-74 on 149 (its own line asked
+#   for 54%+). The faded side is not failing its number live. For a game on / after this Pacific day the -0.03 / +0.02
+#   and the home dog's reason line are off; the stamps and both tags keep logging so the record runs on. It was a
+#   spread-RANK weight only (never in the ½u stack, never on a unit play), so no play changes. Back on = the five
+#   checks on new games. None = the weight as it was built.
 NFL_FAV_7_9_W = 0.02                # (2) 🏈 THE NFL FAVORITE LAYING 7.5-9.5 (11/1 WATCH -> 11/11 S5 on 27 seasons: ATS -9.8% on
 NFL_FAV_7_9 = (7.5, 9.5)            # 775, z -2.9, train -8.7% / blind -11.5%, 2 of 12 blind seasons up; b5 on our closes
 #   2018-26: -11.0% on 361, 0 of 9 seasons up; the dog getting them 53.7%). With the cover read's big-favorite dial pulled
@@ -8382,9 +8437,14 @@ def mark_deep_1112(games, cands):
             c["nl_road_fav"] = True
         else:
             c["vs_nl_road_fav"] = True
-            if c.get("market") == "spread":
+            if c.get("market") == "spread" and not nonleague_off(c):   # (⚖️ 12/10 judge: off = no reason line)
                 c["reasons"] = c["reasons"] + [f"{f[0]} are laying {f[1]:g} on the road outside their league - road favorites "
                                                "in a non-league game covered 45% in Nov-Dec, down 9 seasons of 9"]
+
+
+def nonleague_off(c):
+    """⚖️ 12/10: is the non-league road favorite's rank weight off for this side's Pacific game day (its judge)?"""
+    return bool(NCAAB_NONLEAGUE_OFF_FROM) and (pt_day(c) or "") >= NCAAB_NONLEAGUE_OFF_FROM
 
 
 def deep_1112_spread_w(c):
@@ -8394,7 +8454,9 @@ def deep_1112_spread_w(c):
         return 0.0
     w = 0.0
     if c.get("league") == "ncaab":
-        if c.get("nl_road_fav"):
+        if nonleague_off(c):
+            pass                                             # ⚖️ 12/10 judge: the weight is off - the tags keep logging
+        elif c.get("nl_road_fav"):
             w -= NCAAB_NONLEAGUE_ROAD_FAV_W
         elif c.get("vs_nl_road_fav"):
             w += NCAAB_NONLEAGUE_HOME_DOG_W
@@ -11113,6 +11175,13 @@ def post_board(games, model, picks, now, day, force=False):
             used |= early_gids                                #  units on Marshall in an early play - this can't be": a
             #                                                   game we're already in early never gets a no-units lean;
             #                                                   10/27: nor a floor play - the early play is the bet there)
+        if kind == "nbafloor" and NBA_FLOOR_SAYS and room > 0:   # 🏀 12/10: an NBA night with no NBA play says why
+            try:
+                why_ = nba_floor_why(cands, used)
+                if why_ and not any(w.startswith("clears the floor") for _, _, w in why_):
+                    print("   🏀 NBA floor: no play - " + "; ".join(f"{t} {o:+g}: {w}" for t, o, w in why_))
+            except Exception:                                # noqa: BLE001 - a log line never stops the board
+                pass
         for c in pool(all_cands if kind == "lean" else cands, used):
             if room <= 0:
                 break

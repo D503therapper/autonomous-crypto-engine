@@ -1,5 +1,5 @@
 {
- "at": "2026-12-10T07:54Z",
+ "at": "2026-12-10T14:53Z",
  "by_cfg": {
   "nba|disp=1.12|form=0.5|gain=0.5|hfa=team|pace=1.0|park=1|regress=0.4|rest=1": {
    "nba:401909456": {
@@ -55,20 +55,20 @@
     "line": 4.5,
     "ml": 0.3476,
     "spread": 0.455,
-    "tline": 207.5,
-    "total": 0.5106
+    "tline": 208.5,
+    "total": 0.4916
    },
    "nba:401937108": {
-    "line": -7.5,
+    "line": -8.5,
     "ml": 0.6333,
-    "spread": 0.4515,
+    "spread": 0.4273,
     "tline": 220.5,
     "total": 0.5905
    },
    "nba:401937109": {
-    "line": 5.5,
+    "line": 4.5,
     "ml": 0.3785,
-    "spread": 0.512,
+    "spread": 0.4875,
     "tline": 232.5,
     "total": 0.5115
    },
@@ -122,16 +122,16 @@
     "total": 0.6159
    },
    "nba:401937117": {
-    "line": 8.5,
+    "line": 9.5,
     "ml": 0.3423,
-    "spread": 0.547,
+    "spread": 0.5712,
     "tline": 221.5,
     "total": 0.5163
    },
    "nba:401938680": {
-    "line": -5.5,
+    "line": -4.5,
     "ml": 0.4481,
-    "spread": 0.3203,
+    "spread": 0.3425,
     "tline": 213.5,
     "total": 0.5524
    },
@@ -227,9 +227,9 @@
     "ml": 0.5387
    },
    "ncaab:401911206": {
-    "line": -12.5,
+    "line": -13.5,
     "ml": 0.8717,
-    "spread": 0.6234,
+    "spread": 0.5985,
     "tline": 138.5,
     "total": 0.4368
    },
@@ -240,8 +240,8 @@
     "line": -7.5,
     "ml": 0.834,
     "spread": 0.6828,
-    "tline": 165.5,
-    "total": 0.2982
+    "tline": 166.5,
+    "total": 0.2812
    },
    "ncaab:401911398": {
     "ml": 0.2894
@@ -274,9 +274,9 @@
     "ml": 0.5249
    },
    "ncaab:401917565": {
-    "line": -1.5,
+    "line": 1.5,
     "ml": 0.5255,
-    "spread": 0.4996,
+    "spread": 0.5512,
     "tline": 161.5,
     "total": 0.3644
    },
@@ -558,9 +558,9 @@
     "ml": 0.2938
    },
    "ncaab:401924269": {
-    "line": -14.5,
+    "line": -13.5,
     "ml": 0.8676,
-    "spread": 0.5656,
+    "spread": 0.591,
     "tline": 140.5,
     "total": 0.6326
    },
@@ -592,9 +592,9 @@
     "ml": 0.7436
    },
    "ncaab:401925034": {
-    "line": -14.5,
+    "line": -11.5,
     "ml": 0.8019,
-    "spread": 0.4604,
+    "spread": 0.538,
     "tline": 152.5,
     "total": 0.5447
    },
@@ -863,9 +863,9 @@
     "total": 0.4645
    },
    "nfl:401873118": {
-    "line": -3.0,
+    "line": -2.5,
     "ml": 0.6172,
-    "spread": 0.5307,
+    "spread": 0.567,
     "tline": 43.5,
     "total": 0.5531
    },
@@ -1090,7 +1090,7 @@
     "fair_away": -117,
     "fair_home": 117,
     "home": 0.4612,
-    "market_home": 0.4279
+    "market_home": 0.417
    },
    "proj": {
     "away": 107.01,
@@ -1104,7 +1104,7 @@
     "fair_home": -104,
     "home": 0.5106,
     "line": 2.5,
-    "market_home": 0.5108
+    "market_home": 0.4892
    },
    "spreads": [
     [
@@ -1497,8 +1497,8 @@
     "line": 4.5,
     "ml": 0.3476,
     "spread": 0.455,
-    "tline": 207.5,
-    "total": 0.5106
+    "tline": 208.5,
+    "total": 0.4916
    },
    "home": "Hornets",
    "known": true,
@@ -1552,18 +1552,14 @@
    ],
    "start": "2026-12-11T00:00Z",
    "total": {
-    "fair_over": -108,
-    "fair_under": 108,
-    "line": 207.5,
-    "market_over": 0.5042,
-    "over": 0.5186,
-    "under": 0.4814
+    "fair_over": -100,
+    "fair_under": 100,
+    "line": 208.5,
+    "market_over": 0.5062,
+    "over": 0.5008,
+    "under": 0.4992
    },
    "totals": [
-    [
-     204.5,
-     0.5674
-    ],
     [
      205.5,
      0.5486
@@ -1573,8 +1569,8 @@
      0.5296
     ],
     [
-     208.5,
-     0.4916
+     207.5,
+     0.5106
     ],
     [
      209.5,
@@ -1583,6 +1579,10 @@
     [
      210.5,
      0.4536
+    ],
+    [
+     211.5,
+     0.4347
     ]
    ]
   },
@@ -1590,9 +1590,9 @@
    "away": "Bulls",
    "cfg": "nba|disp=1.12|form=0.5|gain=0.5|hfa=team|pace=1.0|park=1|regress=0.4|rest=1",
    "exact": {
-    "line": -7.5,
+    "line": -8.5,
     "ml": 0.6333,
-    "spread": 0.4515,
+    "spread": 0.4273,
     "tline": 220.5,
     "total": 0.5905
    },
@@ -1604,7 +1604,7 @@
     "fair_away": 169,
     "fair_home": -169,
     "home": 0.6289,
-    "market_home": 0.7445
+    "market_home": 0.7339
    },
    "proj": {
     "away": 109.74,
@@ -1613,14 +1613,18 @@
     "total": 225.3
    },
    "spread": {
-    "away": 0.5516,
-    "fair_away": -123,
-    "fair_home": 123,
-    "home": 0.4484,
-    "line": -7.5,
-    "market_home": 0.513
+    "away": 0.5747,
+    "fair_away": -135,
+    "fair_home": 135,
+    "home": 0.4253,
+    "line": -8.5,
+    "market_home": 0.4817
    },
    "spreads": [
+    [
+     -11.5,
+     0.3567
+    ],
     [
      -10.5,
      0.3798
@@ -1630,8 +1634,8 @@
      0.4034
     ],
     [
-     -8.5,
-     0.4273
+     -7.5,
+     0.4515
     ],
     [
      -6.5,
@@ -1640,10 +1644,6 @@
     [
      -5.5,
      0.5003
-    ],
-    [
-     -4.5,
-     0.5248
     ]
    ],
    "start": "2026-12-11T00:00Z",
@@ -1686,9 +1686,9 @@
    "away": "Pacers",
    "cfg": "nba|disp=1.12|form=0.5|gain=0.5|hfa=team|pace=1.0|park=1|regress=0.4|rest=1",
    "exact": {
-    "line": 5.5,
+    "line": 4.5,
     "ml": 0.3785,
-    "spread": 0.512,
+    "spread": 0.4875,
     "tline": 232.5,
     "total": 0.5115
    },
@@ -1709,14 +1709,18 @@
     "total": 233.11
    },
    "spread": {
-    "away": 0.4877,
-    "fair_away": 105,
-    "fair_home": -105,
-    "home": 0.5123,
-    "line": 5.5,
-    "market_home": 0.5108
+    "away": 0.5097,
+    "fair_away": -104,
+    "fair_home": 104,
+    "home": 0.4903,
+    "line": 4.5,
+    "market_home": 0.4892
    },
    "spreads": [
+    [
+     1.5,
+     0.4022
+    ],
     [
      2.5,
      0.4263
@@ -1726,8 +1730,8 @@
      0.4631
     ],
     [
-     4.5,
-     0.4875
+     5.5,
+     0.512
     ],
     [
      6.5,
@@ -1736,10 +1740,6 @@
     [
      7.5,
      0.5607
-    ],
-    [
-     8.5,
-     0.5848
     ]
    ],
    "start": "2026-12-11T00:00Z",
@@ -1796,7 +1796,7 @@
     "fair_away": -111,
     "fair_home": 111,
     "home": 0.4746,
-    "market_home": 0.5154
+    "market_home": 0.5044
    },
    "proj": {
     "away": 114.87,
@@ -1810,7 +1810,7 @@
     "fair_home": 122,
     "home": 0.4509,
     "line": -1.5,
-    "market_home": 0.4892
+    "market_home": 0.4805
    },
    "spreads": [
     [
@@ -1843,7 +1843,7 @@
     "fair_over": 122,
     "fair_under": -122,
     "line": 231.5,
-    "market_over": 0.4978,
+    "market_over": 0.4944,
     "over": 0.4497,
     "under": 0.5503
    },
@@ -1939,7 +1939,7 @@
     "fair_over": -149,
     "fair_under": 149,
     "line": 235.5,
-    "market_over": 0.5021,
+    "market_over": 0.5032,
     "over": 0.5976,
     "under": 0.4024
    },
@@ -1988,7 +1988,7 @@
     "fair_away": -180,
     "fair_home": 180,
     "home": 0.3568,
-    "market_home": 0.2939
+    "market_home": 0.3011
    },
    "proj": {
     "away": 117.47,
@@ -2002,7 +2002,7 @@
     "fair_home": -106,
     "home": 0.515,
     "line": 6.5,
-    "market_home": 0.5043
+    "market_home": 0.4957
    },
    "spreads": [
     [
@@ -2084,7 +2084,7 @@
     "fair_away": -110,
     "fair_home": 110,
     "home": 0.4767,
-    "market_home": 0.3978
+    "market_home": 0.4072
    },
    "proj": {
     "away": 110.39,
@@ -2131,7 +2131,7 @@
     "fair_over": 105,
     "fair_under": -105,
     "line": 220.5,
-    "market_over": 0.5043,
+    "market_over": 0.498,
     "over": 0.487,
     "under": 0.513
    },
@@ -2276,7 +2276,7 @@
     "fair_away": 238,
     "fair_home": -238,
     "home": 0.7043,
-    "market_home": 0.6775
+    "market_home": 0.6849
    },
    "proj": {
     "away": 108.06,
@@ -2323,7 +2323,7 @@
     "fair_over": -119,
     "fair_under": 119,
     "line": 222.5,
-    "market_over": 0.4989,
+    "market_over": 0.5011,
     "over": 0.5444,
     "under": 0.4556
    },
@@ -2372,7 +2372,7 @@
     "fair_away": -423,
     "fair_home": 423,
     "home": 0.1912,
-    "market_home": 0.2228
+    "market_home": 0.2287
    },
    "proj": {
     "away": 119.21,
@@ -2419,7 +2419,7 @@
     "fair_over": -166,
     "fair_under": 166,
     "line": 217.5,
-    "market_over": 0.4955,
+    "market_over": 0.4944,
     "over": 0.6238,
     "under": 0.3762
    },
@@ -2454,9 +2454,9 @@
    "away": "Rockets",
    "cfg": "nba|disp=1.12|form=0.5|gain=0.5|hfa=team|pace=1.0|park=1|regress=0.4|rest=1",
    "exact": {
-    "line": 8.5,
+    "line": 9.5,
     "ml": 0.3423,
-    "spread": 0.547,
+    "spread": 0.5712,
     "tline": 221.5,
     "total": 0.5163
    },
@@ -2468,7 +2468,7 @@
     "fair_away": -188,
     "fair_home": 188,
     "home": 0.3468,
-    "market_home": 0.2277
+    "market_home": 0.2293
    },
    "proj": {
     "away": 114.44,
@@ -2477,18 +2477,14 @@
     "total": 222.36
    },
    "spread": {
-    "away": 0.4506,
-    "fair_away": 122,
-    "fair_home": -122,
-    "home": 0.5494,
-    "line": 8.5,
-    "market_home": 0.4882
+    "away": 0.4267,
+    "fair_away": 134,
+    "fair_home": -134,
+    "home": 0.5733,
+    "line": 9.5,
+    "market_home": 0.5087
    },
    "spreads": [
-    [
-     5.5,
-     0.4737
-    ],
     [
      6.5,
      0.4982
@@ -2498,8 +2494,8 @@
      0.5226
     ],
     [
-     9.5,
-     0.5712
+     8.5,
+     0.547
     ],
     [
      10.5,
@@ -2508,6 +2504,10 @@
     [
      11.5,
      0.6187
+    ],
+    [
+     12.5,
+     0.6419
     ]
    ],
    "start": "2026-12-11T03:30Z",
@@ -2550,9 +2550,9 @@
    "away": "Pistons",
    "cfg": "nba|disp=1.12|form=0.5|gain=0.5|hfa=team|pace=1.0|park=1|regress=0.4|rest=1",
    "exact": {
-    "line": -5.5,
+    "line": -4.5,
     "ml": 0.4481,
-    "spread": 0.3203,
+    "spread": 0.3425,
     "tline": 213.5,
     "total": 0.5524
    },
@@ -2564,7 +2564,7 @@
     "fair_away": -128,
     "fair_home": 128,
     "home": 0.4389,
-    "market_home": 0.6456
+    "market_home": 0.6292
    },
    "proj": {
     "away": 109.22,
@@ -2573,18 +2573,14 @@
     "total": 216.26
    },
    "spread": {
-    "away": 0.6865,
-    "fair_away": -219,
-    "fair_home": 219,
-    "home": 0.3135,
-    "line": -5.5,
-    "market_home": 0.4957
+    "away": 0.6646,
+    "fair_away": -198,
+    "fair_home": 198,
+    "home": 0.3354,
+    "line": -4.5,
+    "market_home": 0.5
    },
    "spreads": [
-    [
-     -8.5,
-     0.2575
-    ],
     [
      -7.5,
      0.2777
@@ -2594,8 +2590,8 @@
      0.2987
     ],
     [
-     -4.5,
-     0.3425
+     -5.5,
+     0.3203
     ],
     [
      -3.5,
@@ -2604,6 +2600,10 @@
     [
      -2.5,
      0.4004
+    ],
+    [
+     -1.5,
+     0.4241
     ]
    ],
    "start": "2026-12-11T00:00Z",
@@ -2707,7 +2707,7 @@
     "fair_over": 136,
     "fair_under": -136,
     "line": 226.5,
-    "market_over": 0.5,
+    "market_over": 0.4978,
     "over": 0.4232,
     "under": 0.5768
    },
@@ -3413,9 +3413,9 @@
    "away": "Bryant",
    "cfg": "ncaab|disp=1.12|form=0.25|gain=0.75|hfa=learned|pace=0.5|park=0|regress=0.1|rest=1",
    "exact": {
-    "line": -12.5,
+    "line": -13.5,
     "ml": 0.8717,
-    "spread": 0.6234,
+    "spread": 0.5985,
     "tline": 138.5,
     "total": 0.4368
    },
@@ -3436,14 +3436,18 @@
     "total": 135.3
    },
    "spread": {
-    "away": 0.3824,
-    "fair_away": 162,
-    "fair_home": -162,
-    "home": 0.6176,
-    "line": -12.5,
-    "market_home": 0.5055
+    "away": 0.4069,
+    "fair_away": 146,
+    "fair_home": -146,
+    "home": 0.5931,
+    "line": -13.5,
+    "market_home": 0.4817
    },
    "spreads": [
+    [
+     -16.5,
+     0.5217
+    ],
     [
      -15.5,
      0.5476
@@ -3453,8 +3457,8 @@
      0.5732
     ],
     [
-     -13.5,
-     0.5985
+     -12.5,
+     0.6234
     ],
     [
      -11.5,
@@ -3463,10 +3467,6 @@
     [
      -10.5,
      0.6716
-    ],
-    [
-     -9.5,
-     0.6947
     ]
    ],
    "start": "2026-12-11T00:00Z",
@@ -3535,8 +3535,8 @@
     "line": -7.5,
     "ml": 0.834,
     "spread": 0.6828,
-    "tline": 165.5,
-    "total": 0.2982
+    "tline": 166.5,
+    "total": 0.2812
    },
    "home": "Austin Peay",
    "known": true,
@@ -3546,7 +3546,7 @@
     "fair_away": 506,
     "fair_home": -506,
     "home": 0.8351,
-    "market_home": 0.7243
+    "market_home": 0.725
    },
    "proj": {
     "away": 69.89,
@@ -3590,18 +3590,14 @@
    ],
    "start": "2026-12-11T01:00Z",
    "total": {
-    "fair_over": 244,
-    "fair_under": -244,
-    "line": 165.5,
-    "market_over": 0.4989,
-    "over": 0.2907,
-    "under": 0.7093
+    "fair_over": 265,
+    "fair_under": -265,
+    "line": 166.5,
+    "market_over": 0.5,
+    "over": 0.2741,
+    "under": 0.7259
    },
    "totals": [
-    [
-     162.5,
-     0.3519
-    ],
     [
      163.5,
      0.3336
@@ -3611,8 +3607,8 @@
      0.3157
     ],
     [
-     166.5,
-     0.2812
+     165.5,
+     0.2982
     ],
     [
      167.5,
@@ -3621,6 +3617,10 @@
     [
      168.5,
      0.2486
+    ],
+    [
+     169.5,
+     0.2331
     ]
    ]
   },
@@ -3858,9 +3858,9 @@
    "away": "Lamar",
    "cfg": "ncaab|disp=1.12|form=0.25|gain=0.75|hfa=learned|pace=0.5|park=0|regress=0.1|rest=1",
    "exact": {
-    "line": -1.5,
+    "line": 1.5,
     "ml": 0.5255,
-    "spread": 0.4996,
+    "spread": 0.5512,
     "tline": 161.5,
     "total": 0.3644
    },
@@ -3872,7 +3872,7 @@
     "fair_away": 114,
     "fair_home": -114,
     "home": 0.5324,
-    "market_home": 0.5011
+    "market_home": 0.4913
    },
    "proj": {
     "away": 76.79,
@@ -3881,25 +3881,17 @@
     "total": 154.54
    },
    "spread": {
-    "away": 0.4937,
-    "fair_away": 103,
-    "fair_home": -103,
-    "home": 0.5063,
-    "line": -1.5,
-    "market_home": 0.4978
+    "away": 0.4438,
+    "fair_away": 125,
+    "fair_home": -125,
+    "home": 0.5562,
+    "line": 1.5,
+    "market_home": 0.5363
    },
    "spreads": [
     [
-     -4.5,
-     0.4095
-    ],
-    [
-     -3.5,
-     0.4349
-    ],
-    [
-     -2.5,
-     0.4738
+     -1.5,
+     0.4996
     ],
     [
      -0.5,
@@ -3910,8 +3902,16 @@
      0.5255
     ],
     [
-     1.5,
-     0.5512
+     2.5,
+     0.5766
+    ],
+    [
+     3.5,
+     0.6144
+    ],
+    [
+     4.5,
+     0.639
     ]
    ],
    "start": "2026-12-10T21:00Z",
@@ -3919,7 +3919,7 @@
     "fair_over": 173,
     "fair_under": -173,
     "line": 161.5,
-    "market_over": 0.5,
+    "market_over": 0.5052,
     "over": 0.3658,
     "under": 0.6342
    },
@@ -4198,7 +4198,7 @@
     "fair_away": 896,
     "fair_home": -896,
     "home": 0.8996,
-    "market_home": 0.9446
+    "market_home": 0.9535
    },
    "proj": {
     "away": 63.03,
@@ -4212,7 +4212,7 @@
     "fair_home": 109,
     "home": 0.4796,
     "line": -20.5,
-    "market_home": 0.5087
+    "market_home": 0.5043
    },
    "spreads": [
     [
@@ -4340,7 +4340,7 @@
     "fair_away": 187,
     "fair_home": -187,
     "home": 0.6517,
-    "market_home": 0.4509
+    "market_home": 0.4301
    },
    "proj": {
     "away": 74.45,
@@ -4354,7 +4354,7 @@
     "fair_home": -233,
     "home": 0.7,
     "line": 2.5,
-    "market_home": 0.5227
+    "market_home": 0.4826
    },
    "spreads": [
     [
@@ -5098,7 +5098,7 @@
     "fair_home": -212,
     "home": 0.6794,
     "line": -4.5,
-    "market_home": 0.4913
+    "market_home": 0.5087
    },
    "spreads": [
     [
@@ -5318,7 +5318,7 @@
     "fair_away": 516,
     "fair_home": -516,
     "home": 0.8377,
-    "market_home": 0.8525
+    "market_home": 0.8392
    },
    "proj": {
     "away": 69.76,
@@ -5332,7 +5332,7 @@
     "fair_home": -146,
     "home": 0.5932,
     "line": -11.5,
-    "market_home": 0.5195
+    "market_home": 0.5022
    },
    "spreads": [
     [
@@ -5575,7 +5575,7 @@
     "fair_away": 213,
     "fair_home": -213,
     "home": 0.68,
-    "market_home": 0.4826
+    "market_home": 0.4935
    },
    "proj": {
     "away": 63.8,
@@ -5589,7 +5589,7 @@
     "fair_home": -237,
     "home": 0.7037,
     "line": 1.5,
-    "market_home": 0.513
+    "market_home": 0.527
    },
    "spreads": [
     [
@@ -5786,7 +5786,7 @@
     "fair_away": 468,
     "fair_home": -468,
     "home": 0.8239,
-    "market_home": 0.8398
+    "market_home": 0.8422
    },
    "proj": {
     "away": 68.28,
@@ -5800,7 +5800,7 @@
     "fair_home": -133,
     "home": 0.5717,
     "line": -11.5,
-    "market_home": 0.5
+    "market_home": 0.4957
    },
    "spreads": [
     [
@@ -6374,9 +6374,9 @@
    "away": "Long Beach St",
    "cfg": "ncaab|disp=1.12|form=0.25|gain=0.75|hfa=learned|pace=0.5|park=0|regress=0.1|rest=1",
    "exact": {
-    "line": -14.5,
+    "line": -13.5,
     "ml": 0.8676,
-    "spread": 0.5656,
+    "spread": 0.591,
     "tline": 140.5,
     "total": 0.6326
    },
@@ -6388,7 +6388,7 @@
     "fair_away": 681,
     "fair_home": -681,
     "home": 0.872,
-    "market_home": 0.8981
+    "market_home": 0.8924
    },
    "proj": {
     "away": 65.32,
@@ -6397,18 +6397,14 @@
     "total": 147.3
    },
    "spread": {
-    "away": 0.429,
-    "fair_away": 133,
-    "fair_home": -133,
-    "home": 0.571,
-    "line": -14.5,
-    "market_home": 0.5033
+    "away": 0.4014,
+    "fair_away": 149,
+    "fair_home": -149,
+    "home": 0.5986,
+    "line": -13.5,
+    "market_home": 0.5152
    },
    "spreads": [
-    [
-     -17.5,
-     0.4882
-    ],
     [
      -16.5,
      0.5141
@@ -6418,8 +6414,8 @@
      0.54
     ],
     [
-     -13.5,
-     0.591
+     -14.5,
+     0.5656
     ],
     [
      -12.5,
@@ -6428,6 +6424,10 @@
     [
      -11.5,
      0.6406
+    ],
+    [
+     -10.5,
+     0.6646
     ]
    ],
    "start": "2026-12-11T00:00Z",
@@ -6435,7 +6435,7 @@
     "fair_over": -180,
     "fair_under": 180,
     "line": 140.5,
-    "market_over": 0.502,
+    "market_over": 0.501,
     "over": 0.6424,
     "under": 0.3576
    },
@@ -6677,9 +6677,9 @@
    "away": "Southern Miss",
    "cfg": "ncaab|disp=1.12|form=0.25|gain=0.75|hfa=learned|pace=0.5|park=0|regress=0.1|rest=1",
    "exact": {
-    "line": -14.5,
+    "line": -11.5,
     "ml": 0.8019,
-    "spread": 0.4604,
+    "spread": 0.538,
     "tline": 152.5,
     "total": 0.5447
    },
@@ -6691,7 +6691,7 @@
     "fair_away": 390,
     "fair_home": -390,
     "home": 0.7959,
-    "market_home": 0.8947
+    "market_home": 0.8441
    },
    "proj": {
     "away": 70.96,
@@ -6700,25 +6700,17 @@
     "total": 154.76
    },
    "spread": {
-    "away": 0.5462,
-    "fair_away": -120,
-    "fair_home": 120,
-    "home": 0.4538,
-    "line": -14.5,
-    "market_home": 0.4892
+    "away": 0.4685,
+    "fair_away": 113,
+    "fair_home": -113,
+    "home": 0.5315,
+    "line": -11.5,
+    "market_home": 0.5033
    },
    "spreads": [
     [
-     -17.5,
-     0.3842
-    ],
-    [
-     -16.5,
-     0.4093
-    ],
-    [
-     -15.5,
-     0.4347
+     -14.5,
+     0.4604
     ],
     [
      -13.5,
@@ -6729,8 +6721,16 @@
      0.5121
     ],
     [
-     -11.5,
-     0.538
+     -10.5,
+     0.5637
+    ],
+    [
+     -9.5,
+     0.5891
+    ],
+    [
+     -8.5,
+     0.6141
     ]
    ],
    "start": "2026-12-11T00:30Z",
@@ -6738,7 +6738,7 @@
     "fair_over": -120,
     "fair_under": 120,
     "line": 152.5,
-    "market_over": 0.5052,
+    "market_over": 0.5,
     "over": 0.545,
     "under": 0.455
    },
@@ -7429,7 +7429,7 @@
     "fair_away": 180,
     "fair_home": -180,
     "home": 0.6425,
-    "market_home": 0.4576
+    "market_home": 0.4752
    },
    "proj": {
     "away": 69.19,
@@ -7443,7 +7443,7 @@
     "fair_home": -199,
     "home": 0.6651,
     "line": 1.5,
-    "market_home": 0.4967
+    "market_home": 0.5033
    },
    "spreads": [
     [
@@ -7767,7 +7767,7 @@
     "fair_away": 116,
     "fair_home": -116,
     "home": 0.5366,
-    "market_home": 0.4486
+    "market_home": 0.4365
    },
    "proj": {
     "away": 24.25,
@@ -7814,7 +7814,7 @@
     "fair_over": -310,
     "fair_under": 310,
     "line": 37.5,
-    "market_over": 0.4805,
+    "market_over": 0.4783,
     "over": 0.7558,
     "under": 0.2442
    },
@@ -8006,7 +8006,7 @@
     "fair_over": -126,
     "fair_under": 126,
     "line": 53.5,
-    "market_over": 0.4978,
+    "market_over": 0.5,
     "over": 0.5569,
     "under": 0.4431
    },
@@ -8703,7 +8703,7 @@
     "fair_away": 113,
     "fair_home": -113,
     "home": 0.5295,
-    "market_home": 0.3316
+    "market_home": 0.3279
    },
    "proj": {
     "away": 19.84,
@@ -9038,7 +9038,7 @@
     "fair_over": -118,
     "fair_under": 118,
     "line": 42.5,
-    "market_over": 0.5157,
+    "market_over": 0.5138,
     "over": 0.5413,
     "under": 0.4587
    },
@@ -9553,9 +9553,9 @@
    "away": "Chargers",
    "cfg": "nfl|disp=1.12|form=0.0|gain=1.0|hfa=learned|keys=1|pace=1.0|park=1|regress=0.4|rest=1",
    "exact": {
-    "line": -3.0,
+    "line": -2.5,
     "ml": 0.6172,
-    "spread": 0.5307,
+    "spread": 0.567,
     "tline": 43.5,
     "total": 0.5531
    },
@@ -9567,7 +9567,7 @@
     "fair_away": 161,
     "fair_home": -161,
     "home": 0.6167,
-    "market_home": 0.5906
+    "market_home": 0.5824
    },
    "proj": {
     "away": 20.8,
@@ -9576,37 +9576,37 @@
     "total": 45.54
    },
    "spread": {
-    "away": 0.4686,
-    "fair_away": 113,
-    "fair_home": -113,
-    "home": 0.5314,
-    "line": -3.0,
-    "market_home": 0.4836
+    "away": 0.4341,
+    "fair_away": 130,
+    "fair_home": -130,
+    "home": 0.5659,
+    "line": -2.5,
+    "market_home": 0.5174
    },
    "spreads": [
     [
-     -6.0,
-     0.4177
+     -5.5,
+     0.4394
     ],
     [
-     -5.0,
-     0.4504
+     -4.5,
+     0.4639
     ],
     [
-     -4.0,
-     0.4761
+     -3.5,
+     0.4895
     ],
     [
-     -2.0,
-     0.5813
+     -1.5,
+     0.5916
     ],
     [
-     -1.0,
-     0.605
+     -0.5,
+     0.6137
     ],
     [
-     0.0,
-     0.6172
+     0.5,
+     0.6194
     ]
    ],
    "start": "2026-12-13T21:05Z",
@@ -10286,7 +10286,7 @@
     "fair_over": -103,
     "fair_under": 103,
     "line": 6.5,
-    "market_over": 0.4826,
+    "market_over": 0.4856,
     "over": 0.5076,
     "under": 0.4924
    },
@@ -10815,7 +10815,7 @@
     "fair_away": -138,
     "fair_home": 138,
     "home": 0.4195,
-    "market_home": 0.4066
+    "market_home": 0.4279
    },
    "proj": {
     "away": 3.44,
@@ -11007,7 +11007,7 @@
     "fair_away": -104,
     "fair_home": 104,
     "home": 0.4901,
-    "market_home": 0.5427
+    "market_home": 0.5635
    },
    "proj": {
     "away": 3.18,
@@ -11021,7 +11021,7 @@
     "fair_home": 261,
     "home": 0.2767,
     "line": -1.5,
-    "market_home": 0.331
+    "market_home": 0.3364
    },
    "spreads": [
     [
@@ -11103,7 +11103,7 @@
     "fair_away": -185,
     "fair_home": 185,
     "home": 0.3512,
-    "market_home": 0.3364
+    "market_home": 0.2905
    },
    "proj": {
     "away": 3.66,
@@ -11117,7 +11117,7 @@
     "fair_home": -141,
     "home": 0.5852,
     "line": 1.5,
-    "market_home": 0.5514
+    "market_home": 0.5108
    },
    "spreads": [
     [
@@ -12053,6 +12053,6 @@
    "start": "2026-12-14T01:00Z"
   }
  },
- "secs": 7.3,
+ "secs": 10.4,
  "sims": 10000
 }

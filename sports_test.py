@@ -35218,6 +35218,246 @@ def test_board_1210_a_grade_keeps_trying_to_ship_while_main_is_busy():
         sl_._git, sl_.pull, sl_.time.sleep, sl_.clear_unmerged = keep[0], keep[1], keep[2], keep[3]
         sd.ERRORS[:] = keep[4]
 
+
+def test_daily_1210_a_grade_a_refused_push_left_behind_is_pushed_by_the_next_pass_and_the_ship_stops_inside_the_graders_limit():
+    """12/10 daily studies, the night of 12/9 in the watcher's own job logs: five grades printed SHIP FAILED, and the
+    four tries were about 90 seconds each (BYU settled 05:13:18, the fourth refusal 05:19:24) while main took a commit
+    every minute. (1) The refused grade's commit stays on the checkout; the next pass had nothing new staged and
+    returned without a push - now it pushes what was left (two throwaway repos). (2) The ship stops after SHIP_MAX_S
+    seconds - 8 tries at 90 seconds is past the grader's 8-minute limit - and says how long the tries took."""
+    import subprocess
+    import sports_live as sl_
+    tmp = tempfile.mkdtemp()
+    env = dict(os.environ, GIT_CONFIG_GLOBAL=os.devnull, GIT_CONFIG_NOSYSTEM="1", GIT_AUTHOR_NAME="t", GIT_AUTHOR_EMAIL="t@t",
+               GIT_COMMITTER_NAME="t", GIT_COMMITTER_EMAIL="t@t")
+    for k in ("GIT_DIR", "GIT_WORK_TREE", "GIT_INDEX_FILE"):
+        env.pop(k, None)
+
+    def git(cwd, *a):
+        return subprocess.run(["git", *a], cwd=cwd, env=env, capture_output=True, text=True)
+
+    def put(path, text):
+        with open(path, "w") as f:
+            f.write(text)
+    origin, other, watcher = (os.path.join(tmp, n) for n in ("origin.git", "other", "watcher"))
+    git(tmp, "init", "-q", "--bare", origin)
+    git(tmp, "clone", "-q", origin, other)
+    put(os.path.join(other, "picks.json"), '{\n "p": 1\n}\n')
+    put(os.path.join(other, "page.html"), "a\n")
+    git(other, "add", ".")
+    git(other, "commit", "-qm", "base")
+    assert git(other, "push", "-q", "origin", "HEAD:main").returncode == 0
+    git(tmp, "clone", "-q", "-b", "main", origin, watcher)
+    keep = (os.getcwd(), sl_.sync_log, sl_._git, sl_.SHIP_LEFT, sl_.SHIP_MAX_S, sl_.time.sleep, sl_.time.time, list(sd.ERRORS))
+    real_time = sl_.time.time
+    try:
+        os.chdir(watcher)
+        sl_.sync_log = lambda: None
+        sl_._git = lambda *a, timeout=60: subprocess.run(["git", *a], env=env, capture_output=True, text=True, timeout=timeout)
+        # the grade is committed here and its push was refused: main moved (the every-minute commit) and nothing pulled
+        put("picks.json", '{\n "p": 2\n}\n')
+        git(watcher, "commit", "-qam", "results 05:11: grades first")
+        put(os.path.join(other, "page.html"), "b\n")
+        git(other, "commit", "-qam", "dashboard refresh")
+        assert git(other, "push", "-q", "origin", "HEAD:main").returncode == 0
+        assert git(watcher, "push", "-q").returncode != 0                         # refused: fetch first
+        assert sl_._unpushed() == 1
+        sl_.SHIP_LEFT = False                                                     # the old behaviour: nothing staged = no push
+        assert sl_._ship("results 05:21: 0 graded, 0 new, 0 tennis") is None
+        assert json.loads(git(tmp, "--git-dir", origin, "show", "main:picks.json").stdout) == {"p": 1}
+        sl_.SHIP_LEFT = True                                                      # now the next pass pushes what was left
+        assert sl_._ship("results 05:21: 0 graded, 0 new, 0 tennis") is True
+        assert json.loads(git(tmp, "--git-dir", origin, "show", "main:picks.json").stdout) == {"p": 2}
+        assert git(tmp, "--git-dir", origin, "show", "main:page.html").stdout == "b\n"   # main's commit kept
+        assert sl_._unpushed() == 0 and sl_._ship("results 05:23: 0 graded, 0 new, 0 tennis") is None   # nothing left: quiet
+        # (2) the ship stops inside the grader's limit: every try takes 90 seconds and is refused
+        clock = [1000.0]
+
+        def slow_push(*a, timeout=60):
+            if a[0] == "diff":
+                return subprocess.CompletedProcess(a, 1, "", "")                  # something staged
+            if a[0] == "push":
+                clock[0] += 90.0
+                return subprocess.CompletedProcess(a, 1, "", "! [rejected] main -> main (fetch first)")
+            return subprocess.CompletedProcess(a, 0, "", "")
+        sl_._git = slow_push
+        sl_.time.time = lambda: clock[0]
+        sl_.time.sleep = lambda s: None
+        n = len(sd.ERRORS)
+        assert sl_.SHIP_MAX_S == 300 and sl_.SHIP_MAX_S + 2 * 90 <= sl_.GRADER_MAX_S   # the budget + a try fits the limit
+        assert sl_._ship("results 05:11: grades first") is False
+        said = [e for e in sd.ERRORS[n:] if "SHIP FAILED" in e]
+        assert said and "4 pushes were refused in 360s" in said[-1] and "the next pass pushes it" in said[-1], said
+        sl_.SHIP_MAX_S = 0                                                        # the switch off: all SHIP_TRIES
+        n = len(sd.ERRORS)
+        assert sl_._ship("results 05:11: grades first") is False
+        assert any(f"{sl_.SHIP_TRIES} pushes were refused" in e for e in sd.ERRORS[n:])
+    finally:
+        os.chdir(keep[0])
+        sl_.sync_log, sl_._git, sl_.SHIP_LEFT, sl_.SHIP_MAX_S, sl_.time.sleep, sl_.time.time = keep[1:7]
+        sd.ERRORS[:] = keep[7]
+    assert real_time is sl_.time.time
+
+
+def test_daily_1210_the_watchers_pull_names_its_branch_and_never_fetches_every_branch_of_the_repository():
+    """12/10 daily studies - why a grade waits at the start of every watch: the job's checkout is a depth-1 clone and
+    the watcher's pull named no branch, so git fetched every branch with its whole history (353-376 seconds measured,
+    the limit on a git call is 60) - the first pull of each job was killed, the watch graded the copy it was born with
+    and its pushes were refused. A throwaway origin with a second branch full of history: the old pull drags that
+    branch in; the pull that names its branch brings main alone and still rebases the watcher's own commit."""
+    import subprocess
+    import sports_live as sl_
+    tmp = tempfile.mkdtemp()
+    env = dict(os.environ, GIT_CONFIG_GLOBAL=os.devnull, GIT_CONFIG_NOSYSTEM="1", GIT_AUTHOR_NAME="t", GIT_AUTHOR_EMAIL="t@t",
+               GIT_COMMITTER_NAME="t", GIT_COMMITTER_EMAIL="t@t")
+    for k in ("GIT_DIR", "GIT_WORK_TREE", "GIT_INDEX_FILE"):
+        env.pop(k, None)
+
+    def git(cwd, *a):
+        return subprocess.run(["git", *a], cwd=cwd, env=env, capture_output=True, text=True)
+
+    def put(path, text):
+        with open(path, "w") as f:
+            f.write(text)
+    origin, other = os.path.join(tmp, "origin.git"), os.path.join(tmp, "other")
+    git(tmp, "init", "-q", "--bare", origin)
+    git(tmp, "clone", "-q", origin, other)
+    put(os.path.join(other, "picks.json"), '{\n "p": 1\n}\n')
+    put(os.path.join(other, "page.html"), "a\n")
+    git(other, "add", ".")
+    git(other, "commit", "-qm", "base")
+    assert git(other, "push", "-q", "origin", "HEAD:main").returncode == 0
+    base = git(other, "rev-parse", "HEAD").stdout.strip()
+    git(other, "checkout", "-q", "-b", "side-work")                           # a second branch with its own history
+    for i in range(3):
+        put(os.path.join(other, "big.txt"), "x" * 1000 + str(i))
+        git(other, "add", ".")
+        git(other, "commit", "-qm", f"side {i}")
+    assert git(other, "push", "-q", "origin", "HEAD:side-work").returncode == 0
+    git(other, "checkout", "-q", "-B", "main", base)
+
+    def job_checkout(name):
+        """What actions/checkout leaves: a depth-1 clone at one commit, the remote set to fetch every branch."""
+        d = os.path.join(tmp, name)
+        os.makedirs(d)
+        git(d, "init", "-q", ".")
+        git(d, "remote", "add", "origin", "file://" + origin)
+        assert git(d, "fetch", "-q", "--depth", "1", "origin", f"+{base}:refs/remotes/origin/main").returncode == 0
+        assert git(d, "checkout", "-q", "-B", "main", "refs/remotes/origin/main").returncode == 0
+        return d
+    keep = (os.getcwd(), sl_.sync_log, sl_._git, sl_.PULL_ONE_BRANCH, list(sd.ERRORS))
+    try:
+        sl_.sync_log = lambda: None
+        sl_._git = lambda *a, timeout=60: subprocess.run(["git", *a], env=env, capture_output=True, text=True, timeout=timeout)
+        put(os.path.join(other, "page.html"), "b\n")                           # main moves after the job's checkout
+        git(other, "commit", "-qam", "dashboard refresh")
+        assert git(other, "push", "-q", "origin", "HEAD:main").returncode == 0
+        old = job_checkout("old")
+        os.chdir(old)
+        sl_.PULL_ONE_BRANCH = False                                           # the pull as it was: every branch comes down
+        assert sl_.pull_args() == () and sl_.pull().returncode == 0
+        assert "origin/side-work" in git(old, "branch", "-r").stdout
+        new = job_checkout("new")
+        os.chdir(new)
+        sl_.PULL_ONE_BRANCH = True
+        assert sl_.pull_args() == ("origin", "main")
+        put("picks.json", '{\n "p": 2\n}\n')                                   # the watcher's own grade, committed here
+        git(new, "commit", "-qam", "results: grades first")
+        assert sl_.pull().returncode == 0
+        assert git(new, "branch", "-r").stdout.split() == ["origin/main"]      # main alone - no other branch fetched
+        assert open("page.html").read() == "b\n" and json.load(open("picks.json")) == {"p": 2}   # rebased onto main
+        assert sl_._unpushed() == 1 and git(new, "push", "-q").returncode == 0
+        assert json.loads(git(tmp, "--git-dir", origin, "show", "main:picks.json").stdout) == {"p": 2}
+        git(new, "checkout", "-q", "--detach")                                # on no branch: the pull as before, never a guess
+        assert sl_.pull_args() == ()
+    finally:
+        os.chdir(keep[0])
+        sl_.sync_log, sl_._git, sl_.PULL_ONE_BRANCH = keep[1], keep[2], keep[3]
+        sd.ERRORS[:] = keep[4]
+    import inspect
+    assert "*pull_args())" in inspect.getsource(sl_.pull) and sl_.PULL_ONE_BRANCH is True
+
+
+def test_daily_1210_board_check_an_nba_night_with_no_nba_play_says_why_in_the_run_log():
+    """12/10 board check: 13 NBA games, five dogs inside the NBA floor's +100..+199 band, no NBA play - and the run log
+    said nothing about any of them (the morning's injury report is not kept, so the board cannot be built again to
+    ask). nba_floor_why names every NBA dog and the first floor rule that kept it off; it stamps nothing on the rows."""
+    keep = sports.dog_score
+    try:
+        sports.dog_score = lambda c: c["sc"]
+        mk = lambda gid, sc, lg="nba", odds=160, **kw: {**_cand(gid, odds, 0.38, league=lg), "waiting": [], "sc": sc,   # noqa: E731
+                                                        "start": "2026-12-11T01:00Z", **kw}
+        rows = [mk("a", -1.5), mk("b", 1.5, odds=219), mk("c", 0.5, waiting=["Damian Lillard"]), mk("d", 7.0, lg="nhl"),
+                mk("e", 2.0, trap=True), mk("f", 3.0), mk("g", 1.0, odds=-120), mk("h", 2.5)]
+        before = json.dumps(rows, sort_keys=True, default=str)
+        why = {t: w for t, _, w in sports.nba_floor_why(rows, {"h"})}
+        teams = {r["game_id"]: r["team"] for r in rows}
+        assert set(why) == {teams[g] for g in "abcefh"}                           # NBA dogs only - no hockey, no favorite
+        assert "dog score -1.5" in why[teams["a"]] and "0 or better" in why[teams["a"]]
+        assert "past +199" in why[teams["b"]]                                     # (the 11/11 ½u NBA dog cap)
+        assert why[teams["c"]] == "waiting on Damian Lillard"
+        assert why[teams["e"]] == "a trap price"
+        assert why[teams["h"]] == "a game we already have a play on"
+        assert why[teams["f"]].startswith("clears the floor")                     # ... and it IS the one the floor takes
+        assert [c["game_id"] for c in sports.nba_floor_plays([dict(r) for r in rows], {"h"})] == ["f"]
+        assert json.dumps(rows, sort_keys=True, default=str) == before            # a read: nothing stamped on a row
+    finally:
+        sports.dog_score = keep
+    src = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "sports.py")).read()
+    assert 'if kind == "nbafloor" and NBA_FLOOR_SAYS and room > 0:' in src and "🏀 NBA floor: no play - " in src
+    assert sports.NBA_FLOOR_SAYS is True
+
+
+def test_daily_1210_the_non_league_road_favorites_rank_weight_comes_off_at_its_judge_from_the_12_11_games():
+    """12/10 lead tracker: the built 11/12 spread-rank weight on the college hoops road favorite outside its league in
+    Nov-Dec (-0.03, the home dog across +0.02) carried its own judge - "at 50: covering 50%+ = the weight comes off".
+    Its tag passed 50 unread: the first 50 graded covered 29-21, all 150 to 12/9 77-73. From the 12/11 Pacific games the
+    weight and the home dog's reason line are off (sports.NCAAB_NONLEAGUE_OFF_FROM); the stamps and both tracker tags
+    keep logging; a game before that day and the switch at None read as built. It was never in the ½u stack - no play
+    moves."""
+    import sports_leads as sl
+    assert sports.NCAAB_NONLEAGUE_OFF_FROM == "2026-12-11"
+    assert sports.NCAAB_NONLEAGUE_ROAD_FAV_W == 0.03 and sports.NCAAB_NONLEAGUE_HOME_DOG_W == 0.02
+    keep = sports.ncaab_conferences
+
+    def game(start):
+        return {"ncaab:1": {"id": "ncaab:1", "league": "ncaab", "start": start, "home": "1", "away": "2",
+                            "home_name": "Homers", "away_name": "Roadies", "neutral": "0", "spread_home": "4.5"}}
+
+    def sides(start):
+        return [{"game_id": "ncaab:1", "league": "ncaab", "market": "spread", "side": s, "home": s == "home", "line": ln,
+                 "start": start, "reasons": [], "odds": -110, "neutral": False} for s, ln in (("home", 4.5), ("away", -4.5))]
+    try:
+        sports.ncaab_conferences = lambda games, season: {"1": ("A", False), "2": ("B", True)}
+        b_home, b_road = sides("2026-12-11T03:00Z")                           # 7 PM Pacific on 12/10: as built
+        sports.mark_deep_1112(game("2026-12-11T03:00Z"), [b_home, b_road])
+        assert b_road["nl_road_fav"] and b_home["vs_nl_road_fav"]
+        assert sports.deep_1112_spread_w(b_road) == -0.03 and sports.deep_1112_spread_w(b_home) == 0.02
+        assert any("outside their league" in r for r in b_home["reasons"])
+        a_home, a_road = sides("2026-12-12T03:00Z")                           # 7 PM Pacific on 12/11: off
+        sports.mark_deep_1112(game("2026-12-12T03:00Z"), [a_home, a_road])
+        assert a_road["nl_road_fav"] and a_home["vs_nl_road_fav"]              # the stamps stay ...
+        assert sports.deep_1112_spread_w(a_road) == 0 and sports.deep_1112_spread_w(a_home) == 0   # ... the weight is off
+        assert a_home["reasons"] == []                                         # ... and so is its reason line
+        assert sl.DEEP_NL_ROAD_FAV_TAG in sl.deep_spread_tags(a_road, sports)  # the record runs on
+        assert sl.DEEP_NL_HOME_DOG_TAG in sl.deep_spread_tags(a_home, sports)
+        nfl = {"league": "nfl", "market": "spread", "side": "home", "line": -8.5, "start": "2026-12-14T18:00Z"}
+        assert sports.deep_1112_spread_w(nfl) == -sports.NFL_FAV_7_9_W          # the NFL half of the 11/12 weights: untouched
+        keep_from = sports.NCAAB_NONLEAGUE_OFF_FROM
+        try:
+            sports.NCAAB_NONLEAGUE_OFF_FROM = None                             # the switch: as built
+            n_home, n_road = sides("2026-12-12T03:00Z")
+            sports.mark_deep_1112(game("2026-12-12T03:00Z"), [n_home, n_road])
+            assert sports.deep_1112_spread_w(n_road) == -0.03 and sports.deep_1112_spread_w(n_home) == 0.02
+            assert any("outside their league" in r for r in n_home["reasons"])
+        finally:
+            sports.NCAAB_NONLEAGUE_OFF_FROM = keep_from
+    finally:
+        sports.ncaab_conferences = keep
+    src = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "sports.py")).read()
+    assert "deep_1112_spread_w" not in src[src.index("def ncaab_spread_stack"):src.index("def mark_ncaab_spread_stack")]
+
+
 if __name__ == "__main__":
     os.environ.pop("ODDS_API_KEY", None)                 # (11/2: tests never spend the owner's Odds API credits)
     import sports_http as _sh
