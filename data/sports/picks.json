@@ -42016,6 +42016,7 @@
     ],
     "day_game_me": false,
     "dec": 1.925925925925926,
+    "decider": {},
     "def_first": false,
     "dog_ctx": {
      "cw5": 1,
@@ -42055,6 +42056,10 @@
     "fbs_game": null,
     "fired_on": null,
     "first_timer": false,
+    "flow": {
+     "a": "40,55",
+     "h": "40,42"
+    },
     "form_state": [
      34.0,
      2,
@@ -42145,7 +42150,7 @@
      "J. Allen": "out"
     },
     "rested_vs_b2b": false,
-    "result": null,
+    "result": "lost",
     "revenge": false,
     "road_opener": false,
     "roster_cut": [
@@ -42154,7 +42159,9 @@
     ],
     "roster_new": 0.232,
     "roster_tin": 0.489,
+    "score": "Utah State 95 @ BYU 82",
     "season_games": null,
+    "settled": "2026-12-10T05:19Z",
     "side": "home",
     "sold": [
      "\ud83d\udc4c|28,1,68,241",
@@ -42205,16 +42212,18 @@
    }
   ],
   "p_hit": 0.5,
-  "pnl": 0.0,
+  "pnl": -100.0,
   "posted": "2026-12-09T16:00Z",
   "round": 1,
+  "settled": "2026-12-10T05:19Z",
   "stack_play": {
    "line": -5.5,
    "n": 2,
    "stack": 0.05
   },
   "stake": 100.0,
-  "status": "open",
-  "tier": "value"
+  "status": "lost",
+  "tier": "value",
+  "units": 0.5
  }
 ]

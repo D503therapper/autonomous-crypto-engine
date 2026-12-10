@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-10T05:12Z",
+ "updated": "2026-12-10T05:27Z",
  "games": [
   {
    "id": "ncaab:401923326",
@@ -864,7 +864,7 @@
    "home": "BYU",
    "h1": null,
    "why": "on_board",
-   "done": false,
+   "done": true,
    "board": "play",
    "lean": {
     "team": "BYU",
@@ -878,8 +878,23 @@
      "sharp money moving this way",
      "Utah State is a top-25 team on the road in Nov-Dec - those lost to the number 7 of 8 seasons (-19%)"
     ],
-    "result": null
+    "result": "lost"
    }
+  },
+  {
+   "id": "ncaab:401929006",
+   "league": "ncaab",
+   "emoji": "\ud83c\udfc0",
+   "sport": "College Basketball",
+   "season": "regular season",
+   "start": "2026-12-10T04:59Z",
+   "away": "Hawai\u02bbi Hilo",
+   "home": "Hawai'i",
+   "h1": null,
+   "why": "started",
+   "done": false,
+   "board": null,
+   "lean": null
   },
   {
    "id": "ncaab:401917565",
@@ -1549,7 +1564,7 @@
    "emoji": "\ud83c\udfc0",
    "h1": {
     "team": "Austin Peay",
-    "p": 0.674,
+    "p": 0.681,
     "tie": 0.038,
     "name": "1st half"
    },
@@ -1558,21 +1573,17 @@
    "start": "2026-12-11T01:00Z",
    "away": "Air Force",
    "home": "Austin Peay",
-   "why": "tight",
+   "why": "coin_flip",
    "board": null,
    "lean": {
-    "team": "Austin Peay",
-    "opp": "Air Force",
-    "market": "ml",
-    "line": null,
-    "odds": -294,
-    "p": 0.749,
-    "win_p": 0.749,
-    "reasons": [
-     "the stronger team",
-     "sharp money moving this way",
-     "opponent's body clock is off"
-    ]
+    "team": "Air Force",
+    "opp": "Austin Peay",
+    "market": "spread",
+    "line": 7.5,
+    "odds": -111,
+    "p": 0.503,
+    "win_p": 0.245,
+    "reasons": []
    }
   },
   {
@@ -1732,7 +1743,7 @@
    "emoji": "\ud83c\udfc8",
    "h1": {
     "team": "Vikings",
-    "p": 0.56,
+    "p": 0.561,
     "tie": 0.038,
     "name": "1st half"
    },
@@ -1748,9 +1759,9 @@
     "opp": "Patriots",
     "market": "ml",
     "line": null,
-    "odds": -228,
-    "p": 0.601,
-    "win_p": 0.601,
+    "odds": -229,
+    "p": 0.602,
+    "win_p": 0.602,
     "reasons": []
    }
   },
@@ -1973,7 +1984,7 @@
    "emoji": "\ud83c\udfc0",
    "h1": {
     "team": "California",
-    "p": 0.909,
+    "p": 0.908,
     "tie": 0.017,
     "name": "1st half"
    },

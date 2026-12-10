@@ -118,10 +118,10 @@
   }
  },
  "spreads_moved": {
-  "n": 10,
+  "n": 11,
   "beat": 9,
-  "worse": 1,
-  "avg_line_pts": 1.0,
+  "worse": 2,
+  "avg_line_pts": 0.82,
   "picks": [
    {
     "date": "2026-11-20",
@@ -250,6 +250,19 @@
     "close_line": 3.5,
     "close": -106,
     "line_pts": 1.0,
+    "units": 0.5,
+    "result": "lost"
+   },
+   {
+    "date": "2026-12-09",
+    "kind": "play",
+    "league": "ncaab",
+    "team": "BYU",
+    "line": -5.5,
+    "odds": -108,
+    "close_line": -4.5,
+    "close": -105,
+    "line_pts": -1.0,
     "units": 0.5,
     "result": "lost"
    }
