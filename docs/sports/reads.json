@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-10T04:14Z",
+ "updated": "2026-12-10T04:28Z",
  "games": [
   {
    "id": "ncaab:401923326",
@@ -728,8 +728,8 @@
    "away": "CSU Northridge",
    "home": "Fresno St",
    "h1": null,
-   "why": "started",
-   "done": false,
+   "why": "final",
+   "done": true,
    "board": null,
    "lean": null
   },
@@ -990,14 +990,18 @@
    "why": "coin_flip",
    "board": null,
    "lean": {
-    "team": "Bryant",
-    "opp": "Fordham",
+    "team": "Fordham",
+    "opp": "Bryant",
     "market": "spread",
-    "line": 12.5,
-    "odds": -107,
-    "p": 0.505,
-    "win_p": 0.086,
-    "reasons": []
+    "line": -12.5,
+    "odds": -112,
+    "p": 0.5,
+    "win_p": 0.917,
+    "reasons": [
+     "the stronger team",
+     "the other side has beaten its spreads by 3.7 more a game this season - the market chases that too far (8 of 8 seasons)",
+     "out-rebounding people by +7.8 a game to their -1.0 - the books don't price the glass (5 of 5 seasons)"
+    ]
    }
   },
   {
@@ -1202,7 +1206,7 @@
     "market": "spread",
     "line": 14.5,
     "odds": -112,
-    "p": 0.507,
+    "p": 0.512,
     "win_p": 0.071,
     "reasons": []
    }
@@ -1213,7 +1217,7 @@
    "emoji": "\ud83c\udfc0",
    "h1": {
     "team": "Mount St Marys",
-    "p": 0.495,
+    "p": 0.496,
     "tie": 0.044,
     "name": "1st half"
    },
@@ -1363,8 +1367,8 @@
    "emoji": "\ud83c\udfc0",
    "h1": {
     "team": "Merrimack",
-    "p": 0.593,
-    "tie": 0.042,
+    "p": 0.605,
+    "tie": 0.041,
     "name": "1st half"
    },
    "sport": "College Basketball",
@@ -1379,9 +1383,9 @@
     "opp": "Vermont",
     "market": "ml",
     "line": null,
-    "odds": -177,
-    "p": 0.649,
-    "win_p": 0.649,
+    "odds": -189,
+    "p": 0.664,
+    "win_p": 0.664,
     "reasons": [
      "the stronger team",
      "their Darrel Yepdo (25 minutes a game) has missed 4 straight - the books stop adjusting for a long absence (0 of 5 seasons at the base)",
@@ -1534,7 +1538,7 @@
     "market": "spread",
     "line": 14.5,
     "odds": -115,
-    "p": 0.507,
+    "p": 0.505,
     "win_p": 0.077,
     "reasons": []
    }
@@ -1577,7 +1581,7 @@
    "emoji": "\ud83c\udfc0",
    "h1": {
     "team": "Loyola Chicago",
-    "p": 0.498,
+    "p": 0.491,
     "tie": 0.044,
     "name": "1st half"
    },
@@ -1593,9 +1597,9 @@
     "opp": "Howard",
     "market": "ml",
     "line": null,
-    "odds": -136,
-    "p": 0.528,
-    "win_p": 0.528,
+    "odds": -131,
+    "p": 0.518,
+    "win_p": 0.518,
     "reasons": [
      "sharp money moving this way",
      "a small favorite away from home in Nov-Dec - those lose to their price (8 of 8 seasons)"
@@ -1620,14 +1624,17 @@
    "why": "coin_flip",
    "board": null,
    "lean": {
-    "team": "Nicholls",
-    "opp": "Rice",
+    "team": "Rice",
+    "opp": "Nicholls",
     "market": "spread",
-    "line": 11.5,
+    "line": -11.5,
     "odds": -110,
-    "p": 0.504,
-    "win_p": 0.115,
-    "reasons": []
+    "p": 0.503,
+    "win_p": 0.888,
+    "reasons": [
+     "the stronger team",
+     "out-rebounding people by +3.3 a game to their -9.7 - the books don't price the glass (5 of 5 seasons)"
+    ]
    }
   },
   {
@@ -1712,7 +1719,7 @@
     "market": "spread",
     "line": 11.5,
     "odds": -101,
-    "p": 0.504,
+    "p": 0.513,
     "win_p": 0.109,
     "reasons": [
      "off a tune-up against a school that isn't Division I while St Thomas just played a real game - teams in that spot beat the spread in 8 of 9 seasons"
@@ -1725,7 +1732,7 @@
    "emoji": "\ud83c\udfc8",
    "h1": {
     "team": "Vikings",
-    "p": 0.56,
+    "p": 0.561,
     "tie": 0.038,
     "name": "1st half"
    },
@@ -1966,7 +1973,7 @@
    "emoji": "\ud83c\udfc0",
    "h1": {
     "team": "California",
-    "p": 0.909,
+    "p": 0.908,
     "tie": 0.017,
     "name": "1st half"
    },
@@ -1983,7 +1990,7 @@
     "market": "spread",
     "line": 20.5,
     "odds": -106,
-    "p": 0.513,
+    "p": 0.52,
     "win_p": 0.035,
     "reasons": []
    }
