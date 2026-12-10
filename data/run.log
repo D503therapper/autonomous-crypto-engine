@@ -40414,3 +40414,23 @@ DEX: $950.63 (-49.37) · Scammed: 1 (-$25.00)
 [2026-12-10 03:05 UTC] crypto/breakout  equity $477.30 (-4.5%) 0 open  market DOWN
 [2026-12-10 03:05 UTC] crypto/hold_btc  equity $312.13 (-37.6%) 1 open  market DOWN
    social heat top: BTC 40 (40/0/0), PENGU 35 (35/0/0), HYPE 32 (32/0/0), VVV 29 (29/0/0), PONS 28 (19/0/10)
+   dex screen: REJECT WOO@base liq $188,932 - pool age unknown
+   listings: coinbase failed (1x, retry in 30s): TimeoutError: The read operation timed out
+   dex screen: REJECT $WIF@solana liq $84,129 - liquidity $84,129 < $100,000; 24h volume $82,282 < $100,000
+   dex screen: PASS REVBTC@solana liq $106,151
+   dex screen: REJECT RALLY@ethereum liq $4,213,202 - 24h volume $18,031 < $100,000
+   dex screen: REJECT NVDAC@base liq $4,340,843 - goplus partial data: is_honeypot/cannot_buy unknown; goplus partial data: is_mintable/hidden_owner/can_take_back_ownership/owner_change_balance/transfer_pausable/is_blacklisted/is_proxy/selfdestruct unknown; top-10 holders 80%; lp locked 0% < 95%
+   dex screen: REJECT AU79@solana liq $1,890,055 - holders unknown; lp holders unknown; rugcheck score 54
+   dex screen: REJECT REUSD@ethereum liq $427,431 - pool age 2.4h < 6h
+   dex scanner: 2,844 pools (solana 1,953 / base 536 / ethereum 355), refresh cycle 117s (hot 114s), 3022 calls (110 feed, 429s 0, failed 0), 87,360 refreshed (12430 no pair), +75 added / -66 dropped (dead 56, stale 10, cap 0), movers 0 + warming 0 -> queued 0, screened 0 (passed 0), bought 0
+   dex screen: REJECT HOLD@solana liq $112,251 - holders unknown; lp holders unknown; rugcheck lp locked 61% < 95%
+[2026-12-10 04:05 UTC] crypto/early_mover equity $0.00 (-100.0%) 0 open  market DOWN
+[2026-12-10 04:05 UTC] crypto/mover     equity $68.08 (-86.4%) 1 open  market DOWN
+[2026-12-10 04:05 UTC] crypto/announce  equity $480.79 (-3.8%) 0 open  market DOWN
+[2026-12-10 04:05 UTC] crypto/chaser    equity $500.00 (+0.0%) 0 open  market DOWN
+[2026-12-10 04:05 UTC] crypto/social_heat equity $279.37 (-44.1%) 2 open  market DOWN
+[2026-12-10 04:05 UTC] crypto/breakout10 equity $385.19 (-23.0%) 0 open  market DOWN
+[2026-12-10 04:05 UTC] crypto/momentum  equity $418.69 (-16.3%) 0 open  market DOWN
+[2026-12-10 04:05 UTC] crypto/breakout  equity $477.30 (-4.5%) 0 open  market DOWN
+[2026-12-10 04:05 UTC] crypto/hold_btc  equity $311.44 (-37.7%) 1 open  market DOWN
+   social heat top: BTC 40 (40/0/0), PENGU 35 (35/0/0), ENA 32 (32/0/0), SOL 29 (29/0/0), VVV 27 (27/0/0)
