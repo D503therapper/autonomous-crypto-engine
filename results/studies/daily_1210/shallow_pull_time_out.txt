@@ -1,0 +1,23 @@
+12/10 - the watcher's pull on the kind of checkout its job has (shallow_pull_time.sh, throwaway clones, nothing pushed)
+
+THE PULL AS IT WAS ("git pull -q --rebase --autostash -X theirs", no branch named):
+  a depth-41 clone took 33s; the commit 40 behind main is 2f2f4a468006c444cd0b345b7f7326e716118de4
+  the depth-1 checkout took 29s
+  the watcher's pull, 40 commits behind on a depth-1 checkout: 376s (the watcher's limit is 60s)
+  commits on the checkout after: 43        .git after: 2.6G
+
+  a depth-5 clone took 29s; the commit 4 behind main is dd2e0fda68d847e1ce4a8daaff23e1ff8f8fbadc
+  the depth-1 checkout took 30s
+  the watcher's pull, 4 commits behind on a depth-1 checkout: 353s (the watcher's limit is 60s)
+  commits on the checkout after: 5         .git after: 2.6G
+
+THE PULL THAT NAMES ITS BRANCH ("git pull -q --rebase --autostash -X theirs origin main"):
+  a depth-41 clone took 30s; the commit 40 behind main is a2074bb56b0156a0a2f852aab4e0cd2a62761d8a
+  the depth-1 checkout took 32s
+  the pull that names its branch (origin main), 40 commits behind on a depth-1 checkout: 8s
+  branches fetched: 1
+  commits on the checkout after: 42        .git after: 708M
+
+The repository has 30 branches (git ls-remote --heads origin). A pull that names no branch fetches all of them, and
+on a depth-1 checkout every one of them comes down with its whole history. It does not matter how far behind main the
+checkout is - 4 commits or 40, the same six minutes.

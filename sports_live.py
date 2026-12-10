@@ -2117,12 +2117,32 @@ def clear_unmerged():
     return files
 
 
+PULL_ONE_BRANCH = True   # 🏁 12/10 daily studies - WHY A GRADE WAITS AT THE START OF EVERY WATCH (results/studies/daily_1210/
+#   shallow_pull_time.sh, measured on throwaway clones): the job's checkout is a depth-1 clone (actions/checkout) and
+#   the watcher's pull named no branch, so git fetched EVERY branch of the repository (30 of them) with its whole
+#   history - 353 to 376 seconds and 2.6 GB, against the 60-second limit on every git call here. The first pull of every
+#   job was killed at the limit, so the new watch graded the copy it was born with (E Michigan and Maryland were each
+#   "settled" a second time by the next job) and its pushes were refused "fetch first" about 90 seconds apart (a pull
+#   to the limit, then a push): the night of 12/9 printed SHIP FAILED five times, every one in a job's first minutes,
+#   and BYU's grade - settled 05:13 UTC - reached main from the hourly run at 05:28. The same pull naming its branch
+#   ("git pull ... origin main"): 8 seconds, 40 commits behind. The hourly job always named its branch. False = as before.
+
+
+def pull_args():
+    """("origin", <this checkout's branch>) - the one branch the watcher needs; () when the switch is off or the
+    checkout sits on no branch (then git pulls as before)."""
+    if not PULL_ONE_BRANCH:
+        return ()
+    b = str(getattr(_git("rev-parse", "--abbrev-ref", "HEAD"), "stdout", "") or "").strip()
+    return ("origin", b) if b and b != "HEAD" else ()
+
+
 def pull():
     """Pull main safely: clear a stuck rebase / an unmerged file first, never leave one behind (clear_unmerged), and
     put back any live bet a conflicting pull dropped from the log."""
     unstick()
     clear_unmerged()                                         # (a checkout frozen by an earlier pull refuses this one)
-    r = _git("pull", "-q", "--rebase", "--autostash", "-X", "theirs")
+    r = _git("pull", "-q", "--rebase", "--autostash", "-X", "theirs", *pull_args())
     clear_unmerged()                                         # (🧊 12/9: the autostash that would not go back on)
     sync_log()
     return r
@@ -2375,6 +2395,29 @@ SHIP_TRIES = 8   # 🏁 12/10 (the live log's first "SHIP FAILED": BYU's grade w
 #   15 s ...), and a ship that still fails says what the last pull said.
 
 
+SHIP_MAX_S = 300   # 🏁 12/10 (daily studies - the night of 12/9 in the watcher's own job logs, results/studies/daily_1210/
+#   watch_log_out.txt): FIVE grades printed "SHIP FAILED ... 4 pushes were refused" (02:07, 03:38, 04:23, 05:19, 05:31
+#   UTC) and the four tries were NOT seconds apart - BYU settled at 05:13:18 and the fourth refusal printed at 05:19:24,
+#   about 90 seconds a try (a pull running to its 60-second limit, then a push refused "fetch first" - the cause of
+#   the slow pull is PULL_ONE_BRANCH above, fixed there). Main takes a commit every minute at night (the dashboard
+#   refresh), so a try that slow never wins; and 8 tries at that pace is 12 minutes - past GRADER_MAX_S, so the watch
+#   would kill the grader in the middle of a pull. Two things stay behind the fix, for the next slow night:
+#   (1) the ship stops trying after SHIP_MAX_S seconds and says how long the tries took (inside the grader's limit);
+#   (2) SHIP_LEFT: the grade's commit stays on the checkout, and the NEXT pass pushes it even when that pass has
+#   nothing new to commit - before, a pass with nothing staged returned without a push, so a refused grade waited for
+#   the next pass that happened to change a file (BYU: 05:19 -> 05:44, with "results 05:35"). False / 0 = as before.
+SHIP_LEFT = True
+
+
+def _unpushed():
+    """How many commits this checkout holds that main does not (a ship that was refused leaves its commit here)."""
+    r = _git("rev-list", "--count", "@{u}..HEAD")
+    try:
+        return int((r.stdout or "").strip() or 0) if r.returncode == 0 else 0
+    except ValueError:
+        return 0
+
+
 def _ship(msg):
     """Commit + push the grader's files (picks, early plays, games, the page) to main."""
     paths = [LOG, TUNE, os.path.join(sd.DATA, "picks.json"), "docs/sports/index.html", "docs/sports/reads.json",
@@ -2384,19 +2427,33 @@ def _ship(msg):
     clear_unmerged()                                         # 🧊 12/9: a frozen checkout refuses every commit
     _git("add", *[p for p in paths if os.path.exists(p)])
     if _git("diff", "--cached", "--quiet").returncode == 0:
-        return None
-    c = _git("commit", "-qm", msg)
-    if c.returncode != 0:                                    # (never silent again - 12/9: 34 of 36 graders shipped nothing)
-        return _ship_failed(msg, "the commit was refused", c)
+        left = _unpushed() if SHIP_LEFT else 0               # 🏁 12/10: a grade an earlier refused push left here
+        if not left:
+            return None
+        print(f"{datetime.now(timezone.utc):%H:%M:%S} {left} commit{'s' if left != 1 else ''} an earlier refused push "
+              "left on this checkout - pushing", flush=True)
+    else:
+        c = _git("commit", "-qm", msg)
+        if c.returncode != 0:                                # (never silent again - 12/9: 34 of 36 graders shipped nothing)
+            return _ship_failed(msg, "the commit was refused", c)
     r = p = None
+    t0, n = time.time(), 0
     for i in range(SHIP_TRIES):
         p = pull()
         r = _git("push", "-q")
+        n = i + 1
         if r.returncode == 0:
+            if i:
+                print(f"{datetime.now(timezone.utc):%H:%M:%S} shipped on try {n} ({time.time() - t0:.0f}s): {msg}", flush=True)
             return True
+        if SHIP_MAX_S and time.time() - t0 > SHIP_MAX_S:     # 🏁 12/10: never tried past the grader's own limit
+            break
         time.sleep(min(3 * (i + 1), 15))
     why = " ".join(str(getattr(p, "stderr", "") or "").split())[:160] if p is not None and p.returncode else ""
-    return _ship_failed(msg, f"{SHIP_TRIES} pushes were refused" + (f" (the pull said: {why})" if why else ""), r)
+    took = time.time() - t0
+    return _ship_failed(msg, f"{n} pushes were refused" + (f" in {took:.0f}s" if took >= 20 else "")
+                        + (f" (the pull said: {why})" if why else "")
+                        + (" - the commit stays on this checkout, the next pass pushes it" if SHIP_LEFT else ""), r)
 
 
 def _ship_failed(msg, what, r):
