@@ -41457,6 +41457,7 @@
     ],
     "day_game_me": false,
     "dec": 2.3,
+    "decider": {},
     "def_first": true,
     "dog_bad": [],
     "dog_ctx": {
@@ -41499,6 +41500,10 @@
     "fbs_game": null,
     "fired_on": null,
     "first_timer": false,
+    "flow": {
+     "a": "32,35",
+     "h": "44,36"
+    },
     "form_state": [
      -4.0,
      -1,
@@ -41588,7 +41593,7 @@
     "rep_off_wait": {},
     "rep_status": {},
     "rested_vs_b2b": false,
-    "result": null,
+    "result": "lost",
     "resume_dog": false,
     "revenge": false,
     "road_cm": -1.17,
@@ -41600,8 +41605,10 @@
     ],
     "roster_new": 0.33,
     "roster_tin": 0.326,
+    "score": "E Michigan 67 @ Toledo 80",
     "season_games": null,
     "second_half_road": true,
+    "settled": "2026-12-10T01:48Z",
     "side": "away",
     "sold": [
      "\ud83e\uddf2|6,1"
@@ -41655,12 +41662,14 @@
    "two_at": 5
   },
   "p_hit": 0.391,
-  "pnl": 0.0,
+  "pnl": -100.0,
   "posted": "2026-12-09T16:00Z",
   "round": 1,
+  "settled": "2026-12-10T01:48Z",
   "stake": 100.0,
-  "status": "open",
-  "tier": "value"
+  "status": "lost",
+  "tier": "value",
+  "units": 0.5
  },
  {
   "american": -110,
@@ -41709,6 +41718,7 @@
     ],
     "day_game_me": false,
     "dec": 1.9090909090909092,
+    "decider": {},
     "def_first": false,
     "dog_ctx": {
      "cw5": 1,
@@ -41734,6 +41744,10 @@
     "fbs_game": null,
     "fired_on": null,
     "first_timer": false,
+    "flow": {
+     "a": "34,42",
+     "h": "29,37"
+    },
     "form_state": [
      1.0,
      2,
@@ -41830,7 +41844,7 @@
      "L. Sotell": "out"
     },
     "rested_vs_b2b": false,
-    "result": null,
+    "result": "lost",
     "revenge": false,
     "road_opener": false,
     "roster_cut": [
@@ -41839,7 +41853,9 @@
     ],
     "roster_new": 0.236,
     "roster_tin": 0.518,
+    "score": "Michigan St 76 @ Maryland 66",
     "season_games": null,
+    "settled": "2026-12-10T04:09Z",
     "side": "home",
     "sold": [
      "\ud83d\udc4c|78,199,1,39",
@@ -41876,17 +41892,19 @@
    }
   ],
   "p_hit": 0.5,
-  "pnl": 0.0,
+  "pnl": -100.0,
   "posted": "2026-12-09T16:00Z",
   "round": 1,
+  "settled": "2026-12-10T04:09Z",
   "stack_play": {
    "line": 4.5,
    "n": 2,
    "stack": 0.05
   },
   "stake": 100.0,
-  "status": "open",
-  "tier": "value"
+  "status": "lost",
+  "tier": "value",
+  "units": 0.5
  },
  {
   "american": -108,
@@ -41940,6 +41958,7 @@
     ],
     "day_game_me": false,
     "dec": 1.925925925925926,
+    "decider": {},
     "def_first": false,
     "dog_ctx": {
      "cw5": 1,
@@ -41979,6 +41998,10 @@
     "fbs_game": null,
     "fired_on": null,
     "first_timer": false,
+    "flow": {
+     "a": "40,55",
+     "h": "40,42"
+    },
     "form_state": [
      34.0,
      2,
@@ -42069,7 +42092,7 @@
      "J. Allen": "out"
     },
     "rested_vs_b2b": false,
-    "result": null,
+    "result": "lost",
     "revenge": false,
     "road_opener": false,
     "roster_cut": [
@@ -42078,7 +42101,9 @@
     ],
     "roster_new": 0.232,
     "roster_tin": 0.489,
+    "score": "Utah State 95 @ BYU 82",
     "season_games": null,
+    "settled": "2026-12-10T05:19Z",
     "side": "home",
     "sold": [
      "\ud83d\udc4c|28,1,68,241",
@@ -42129,16 +42154,18 @@
    }
   ],
   "p_hit": 0.5,
-  "pnl": 0.0,
+  "pnl": -100.0,
   "posted": "2026-12-09T16:00Z",
   "round": 1,
+  "settled": "2026-12-10T05:19Z",
   "stack_play": {
    "line": -5.5,
    "n": 2,
    "stack": 0.05
   },
   "stake": 100.0,
-  "status": "open",
-  "tier": "value"
+  "status": "lost",
+  "tier": "value",
+  "units": 0.5
  }
 ]

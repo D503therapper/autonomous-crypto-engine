@@ -1,17 +1,17 @@
 {
  "all": {
-  "n": 187,
+  "n": 188,
   "beat": 69,
   "same": 73,
-  "worse": 45,
-  "avg_pts": 0.37
+  "worse": 46,
+  "avg_pts": 0.36
  },
  "unit_plays": {
-  "n": 187,
+  "n": 188,
   "beat": 69,
   "same": 73,
-  "worse": 45,
-  "avg_pts": 0.37
+  "worse": 46,
+  "avg_pts": 0.36
  },
  "by_kind": {
   "dog": {
@@ -29,11 +29,11 @@
    "avg_pts": 1.16
   },
   "play": {
-   "n": 128,
+   "n": 129,
    "beat": 48,
    "same": 48,
-   "worse": 32,
-   "avg_pts": 0.38
+   "worse": 33,
+   "avg_pts": 0.37
   },
   "solo": {
    "n": 1,
@@ -59,11 +59,11 @@
    "avg_pts": 0.99
   },
   "ncaab": {
-   "n": 37,
+   "n": 38,
    "beat": 16,
    "same": 10,
-   "worse": 11,
-   "avg_pts": 0.37
+   "worse": 12,
+   "avg_pts": 0.34
   },
   "ncaaf": {
    "n": 44,
@@ -118,10 +118,10 @@
   }
  },
  "spreads_moved": {
-  "n": 9,
-  "beat": 8,
-  "worse": 1,
-  "avg_line_pts": 1.0,
+  "n": 11,
+  "beat": 9,
+  "worse": 2,
+  "avg_line_pts": 0.82,
   "picks": [
    {
     "date": "2026-11-20",
@@ -239,6 +239,32 @@
     "line_pts": -1.0,
     "units": 0.5,
     "result": "won"
+   },
+   {
+    "date": "2026-12-09",
+    "kind": "play",
+    "league": "ncaab",
+    "team": "Maryland",
+    "line": 4.5,
+    "odds": -110,
+    "close_line": 3.5,
+    "close": -106,
+    "line_pts": 1.0,
+    "units": 0.5,
+    "result": "lost"
+   },
+   {
+    "date": "2026-12-09",
+    "kind": "play",
+    "league": "ncaab",
+    "team": "BYU",
+    "line": -5.5,
+    "odds": -108,
+    "close_line": -4.5,
+    "close": -105,
+    "line_pts": -1.0,
+    "units": 0.5,
+    "result": "lost"
    }
   ]
  },
@@ -2860,6 +2886,20 @@
    "pts": 0.0,
    "units": 0.5,
    "result": "won"
+  },
+  {
+   "date": "2026-12-09",
+   "kind": "play",
+   "lean": false,
+   "league": "ncaab",
+   "team": "E Michigan",
+   "market": "ml",
+   "line": null,
+   "odds": 130,
+   "close": 134,
+   "pts": -0.7,
+   "units": 0.5,
+   "result": "lost"
   }
  ]
 }

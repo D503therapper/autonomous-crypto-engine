@@ -2369,6 +2369,12 @@ def publish_results(msg, recheck=False):
     _ship(f"{msg}: {len(graded)} graded, {len(posted)} new, {tn} tennis")
 
 
+SHIP_TRIES = 8   # 🏁 12/10 (the live log's first "SHIP FAILED": BYU's grade was ready at 05:25 UTC and 4 pushes 3 seconds
+#   apart were all refused "fetch first" - the watchdog had restarted the watch at 05:30:55 and its own pull ran on the
+#   same checkout at the same moment; the grade reached main at 05:44). Now 8 tries with a growing wait (3, 6, 9, 12,
+#   15 s ...), and a ship that still fails says what the last pull said.
+
+
 def _ship(msg):
     """Commit + push the grader's files (picks, early plays, games, the page) to main."""
     paths = [LOG, TUNE, os.path.join(sd.DATA, "picks.json"), "docs/sports/index.html", "docs/sports/reads.json",
@@ -2382,14 +2388,15 @@ def _ship(msg):
     c = _git("commit", "-qm", msg)
     if c.returncode != 0:                                    # (never silent again - 12/9: 34 of 36 graders shipped nothing)
         return _ship_failed(msg, "the commit was refused", c)
-    r = None
-    for _ in range(4):
-        pull()
+    r = p = None
+    for i in range(SHIP_TRIES):
+        p = pull()
         r = _git("push", "-q")
         if r.returncode == 0:
             return True
-        time.sleep(3)
-    return _ship_failed(msg, "4 pushes were refused", r)
+        time.sleep(min(3 * (i + 1), 15))
+    why = " ".join(str(getattr(p, "stderr", "") or "").split())[:160] if p is not None and p.returncode else ""
+    return _ship_failed(msg, f"{SHIP_TRIES} pushes were refused" + (f" (the pull said: {why})" if why else ""), r)
 
 
 def _ship_failed(msg, what, r):
