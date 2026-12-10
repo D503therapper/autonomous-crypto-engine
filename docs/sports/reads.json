@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-10T01:02Z",
+ "updated": "2026-12-10T01:12Z",
  "games": [
   {
    "id": "ncaab:401923326",
@@ -571,6 +571,21 @@
    "lean": null
   },
   {
+   "id": "ncaab:401909755",
+   "league": "ncaab",
+   "emoji": "\ud83c\udfc0",
+   "sport": "College Basketball",
+   "season": "regular season",
+   "start": "2026-12-10T01:00Z",
+   "away": "Queens",
+   "home": "Baylor",
+   "h1": null,
+   "why": "started",
+   "done": false,
+   "board": null,
+   "lean": null
+  },
+  {
    "id": "ncaab:401921886",
    "league": "ncaab",
    "emoji": "\ud83c\udfc0",
@@ -723,8 +738,8 @@
    "emoji": "\ud83c\udfd2",
    "h1": {
     "team": "Kings",
-    "p": 0.428,
-    "tie": 0.294,
+    "p": 0.432,
+    "tie": 0.293,
     "name": "1st period"
    },
    "sport": "NHL",
@@ -739,9 +754,9 @@
     "opp": "Sharks",
     "market": "ml",
     "line": null,
-    "odds": -185,
-    "p": 0.657,
-    "win_p": 0.657,
+    "odds": -192,
+    "p": 0.665,
+    "win_p": 0.665,
     "reasons": [
      "the stronger team",
      "opponent on a back-to-back"
@@ -931,6 +946,34 @@
    }
   },
   {
+   "id": "ncaab:401911206",
+   "league": "ncaab",
+   "emoji": "\ud83c\udfc0",
+   "h1": {
+    "team": "Fordham",
+    "p": 0.834,
+    "tie": 0.026,
+    "name": "1st half"
+   },
+   "sport": "College Basketball",
+   "season": "regular season",
+   "start": "2026-12-11T00:00Z",
+   "away": "Bryant",
+   "home": "Fordham",
+   "why": "coin_flip",
+   "board": null,
+   "lean": {
+    "team": "Bryant",
+    "opp": "Fordham",
+    "market": "spread",
+    "line": 12.5,
+    "odds": -101,
+    "p": 0.506,
+    "win_p": 0.089,
+    "reasons": []
+   }
+  },
+  {
    "id": "nba:401937108",
    "league": "nba",
    "emoji": "\ud83c\udfc0",
@@ -951,8 +994,8 @@
     "team": "Magic",
     "opp": "Bulls",
     "market": "spread",
-    "line": -7.5,
-    "odds": -115,
+    "line": -8.5,
+    "odds": -105,
     "p": 0.5,
     "win_p": 0.722,
     "reasons": [
@@ -982,7 +1025,7 @@
     "opp": "Canadiens",
     "market": "spread",
     "line": 1.5,
-    "odds": -162,
+    "odds": -170,
     "p": 0.627,
     "win_p": 0.411,
     "reasons": []
@@ -1084,7 +1127,7 @@
    "emoji": "\ud83c\udfc0",
    "h1": {
     "team": "Knicks",
-    "p": 0.573,
+    "p": 0.577,
     "tie": 0.036,
     "name": "1st half"
    },
@@ -1100,9 +1143,9 @@
     "opp": "Hornets",
     "market": "ml",
     "line": null,
-    "odds": -192,
-    "p": 0.631,
-    "win_p": 0.631,
+    "odds": -197,
+    "p": 0.637,
+    "win_p": 0.637,
     "reasons": [
      "the stronger team",
      "opponent drama: coach fired"
@@ -1135,6 +1178,38 @@
     "p": 0.507,
     "win_p": 0.083,
     "reasons": []
+   }
+  },
+  {
+   "id": "ncaab:401920926",
+   "league": "ncaab",
+   "emoji": "\ud83c\udfc0",
+   "h1": {
+    "team": "Mount St Marys",
+    "p": 0.492,
+    "tie": 0.044,
+    "name": "1st half"
+   },
+   "sport": "College Basketball",
+   "season": "regular season",
+   "start": "2026-12-11T00:00Z",
+   "away": "Mount St Marys",
+   "home": "Coppin St",
+   "why": "coin_flip",
+   "board": null,
+   "lean": {
+    "team": "Mount St Marys",
+    "opp": "Coppin St",
+    "market": "ml",
+    "line": null,
+    "odds": -125,
+    "p": 0.529,
+    "win_p": 0.529,
+    "reasons": [
+     "wins inside - the glass / few 3s (beat its price 3 of 3 seasons)",
+     "a small favorite away from home in Nov-Dec - those lose to their price (8 of 8 seasons)",
+     "our efficiency ratings have this one a lot closer than the price - favorites like that lost to their price 8 of 8 seasons"
+    ]
    }
   },
   {
@@ -1171,7 +1246,7 @@
    "emoji": "\ud83c\udfc0",
    "h1": {
     "team": "Pacers",
-    "p": 0.577,
+    "p": 0.583,
     "tie": 0.036,
     "name": "1st half"
    },
@@ -1187,13 +1262,13 @@
     "opp": "Wizards",
     "market": "ml",
     "line": null,
-    "odds": -197,
-    "p": 0.637,
-    "win_p": 0.637,
+    "odds": -205,
+    "p": 0.646,
+    "win_p": 0.646,
     "reasons": [
      "the stronger team",
-     "rolling off a blowout win",
-     "sharp money moving this way"
+     "sharp money moving this way",
+     "rolling off a blowout win"
     ]
    }
   },
@@ -1233,7 +1308,7 @@
    "emoji": "\ud83c\udfc0",
    "h1": {
     "team": "76ers",
-    "p": 0.545,
+    "p": 0.549,
     "tie": 0.036,
     "name": "1st half"
    },
@@ -1249,10 +1324,42 @@
     "opp": "Pistons",
     "market": "ml",
     "line": null,
-    "odds": -180,
-    "p": 0.595,
-    "win_p": 0.595,
+    "odds": -185,
+    "p": 0.601,
+    "win_p": 0.601,
     "reasons": []
+   }
+  },
+  {
+   "id": "ncaab:401920697",
+   "league": "ncaab",
+   "emoji": "\ud83c\udfc0",
+   "h1": {
+    "team": "Merrimack",
+    "p": 0.614,
+    "tie": 0.041,
+    "name": "1st half"
+   },
+   "sport": "College Basketball",
+   "season": "regular season",
+   "start": "2026-12-11T00:00Z",
+   "away": "Vermont",
+   "home": "Merrimack",
+   "why": "tight",
+   "board": null,
+   "lean": {
+    "team": "Merrimack",
+    "opp": "Vermont",
+    "market": "ml",
+    "line": null,
+    "odds": -200,
+    "p": 0.677,
+    "win_p": 0.677,
+    "reasons": [
+     "the stronger team",
+     "their Darrel Yepdo (25 minutes a game) has missed 4 straight - the books stop adjusting for a long absence (0 of 5 seasons at the base)",
+     "the turnover matchup is ours by 8.4 a 100 possessions (what each team forces against what it gives away) - the dog on the wrong end of that lost -17% to its price (5 of 5 seasons)"
+    ]
    }
   },
   {
@@ -1277,7 +1384,7 @@
     "opp": "Wild",
     "market": "spread",
     "line": 1.5,
-    "odds": -175,
+    "odds": -205,
     "p": 0.615,
     "win_p": 0.396,
     "reasons": []
@@ -1319,7 +1426,7 @@
    "emoji": "\ud83c\udfc0",
    "h1": {
     "team": "Heat",
-    "p": 0.487,
+    "p": 0.489,
     "tie": 0.037,
     "name": "1st half"
    },
@@ -1335,9 +1442,9 @@
     "opp": "Cavaliers",
     "market": "ml",
     "line": null,
-    "odds": -113,
-    "p": 0.509,
-    "win_p": 0.509,
+    "odds": -114,
+    "p": 0.511,
+    "win_p": 0.511,
     "reasons": [
      "the stronger team"
     ]
@@ -1439,8 +1546,8 @@
    "league": "ncaab",
    "emoji": "\ud83c\udfc0",
    "h1": {
-    "team": "Howard",
-    "p": 0.492,
+    "team": "Loyola Chicago",
+    "p": 0.484,
     "tie": 0.044,
     "name": "1st half"
    },
@@ -1452,17 +1559,16 @@
    "why": "coin_flip",
    "board": null,
    "lean": {
-    "team": "Howard",
-    "opp": "Loyola Chicago",
+    "team": "Loyola Chicago",
+    "opp": "Howard",
     "market": "ml",
     "line": null,
-    "odds": -106,
-    "p": 0.519,
-    "win_p": 0.519,
+    "odds": -126,
+    "p": 0.508,
+    "win_p": 0.508,
     "reasons": [
-     "opponent's body clock is off",
-     "wins inside - the glass / few 3s (beat its price 3 of 3 seasons)",
-     "our efficiency ratings have this one a lot closer than the price - favorites like that lost to their price 8 of 8 seasons"
+     "sharp money moving this way",
+     "a small favorite away from home in Nov-Dec - those lose to their price (8 of 8 seasons)"
     ]
    }
   },
@@ -1500,8 +1606,8 @@
    "emoji": "\ud83c\udfc0",
    "h1": {
     "team": "Raptors",
-    "p": 0.618,
-    "tie": 0.035,
+    "p": 0.625,
+    "tie": 0.034,
     "name": "1st half"
    },
    "sport": "NBA",
@@ -1516,9 +1622,9 @@
     "opp": "Bucks",
     "market": "ml",
     "line": null,
-    "odds": -264,
-    "p": 0.707,
-    "win_p": 0.707,
+    "odds": -277,
+    "p": 0.716,
+    "win_p": 0.716,
     "reasons": [
      "the stronger team",
      "wins inside - the glass / few 3s (beat its price 3 of 3 seasons)"
@@ -1554,6 +1660,36 @@
    }
   },
   {
+   "id": "ncaab:401920852",
+   "league": "ncaab",
+   "emoji": "\ud83c\udfc0",
+   "h1": {
+    "team": "St Thomas",
+    "p": 0.811,
+    "tie": 0.028,
+    "name": "1st half"
+   },
+   "sport": "College Basketball",
+   "season": "regular season",
+   "start": "2026-12-11T01:00Z",
+   "away": "UNC Asheville",
+   "home": "St Thomas",
+   "why": "coin_flip",
+   "board": null,
+   "lean": {
+    "team": "UNC Asheville",
+    "opp": "St Thomas",
+    "market": "spread",
+    "line": 11.5,
+    "odds": -101,
+    "p": 0.505,
+    "win_p": 0.109,
+    "reasons": [
+     "off a tune-up against a school that isn't Division I while St Thomas just played a real game - teams in that spot beat the spread in 8 of 9 seasons"
+    ]
+   }
+  },
+  {
    "id": "nfl:401873109",
    "league": "nfl",
    "emoji": "\ud83c\udfc8",
@@ -1575,9 +1711,9 @@
     "opp": "Patriots",
     "market": "ml",
     "line": null,
-    "odds": -229,
-    "p": 0.602,
-    "win_p": 0.602,
+    "odds": -230,
+    "p": 0.603,
+    "win_p": 0.603,
     "reasons": []
    }
   },
@@ -1603,7 +1739,7 @@
     "opp": "Mammoth",
     "market": "spread",
     "line": 1.5,
-    "odds": -205,
+    "odds": -230,
     "p": 0.678,
     "win_p": 0.461,
     "reasons": []
@@ -1647,8 +1783,8 @@
    "emoji": "\ud83c\udfd2",
    "h1": {
     "team": "Predators",
-    "p": 0.433,
-    "tie": 0.293,
+    "p": 0.436,
+    "tie": 0.292,
     "name": "1st period"
    },
    "sport": "NHL",
@@ -1663,9 +1799,9 @@
     "opp": "Canucks",
     "market": "ml",
     "line": null,
-    "odds": -218,
-    "p": 0.676,
-    "win_p": 0.676,
+    "odds": -225,
+    "p": 0.682,
+    "win_p": 0.682,
     "reasons": [
      "the stronger team"
     ]
