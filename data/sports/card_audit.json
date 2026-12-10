@@ -1,31 +1,57 @@
 {
- "at": "2026-12-10T15:26Z",
- "bad_cards": 0,
- "by_class": {},
- "cards": 0,
+ "at": "2026-12-10T16:01Z",
+ "bad_cards": 1,
+ "by_class": {
+  "short": 1
+ },
+ "cards": 4,
  "double_check": {
-  "cards": 0,
-  "claims": 0,
-  "confirmed": 0,
+  "cards": 4,
+  "claims": 6,
+  "confirmed": 3,
   "disagree": [],
-  "single": [],
-  "unconfirmed": [],
+  "single": [
+   "Penguins card (2026-12-10): Lars Eller out - only ESPN says so",
+   "Penguins card (2026-12-10): Garnet Hathaway out - only ESPN says so"
+  ],
+  "unconfirmed": [
+   "Fordham card (2026-12-10): the price -102 - posted -13.5 (-102), Action Network's consensus line has -12.5 (-118)"
+  ],
   "waiting": []
  },
- "lines": 0,
- "problems": [],
+ "lines": 29,
+ "problems": [
+  {
+   "class": "short",
+   "date": "2026-12-10",
+   "kind": "play",
+   "league": "ncaab",
+   "line": "",
+   "team": "Vermont",
+   "why": "a short card: 2 fact lines on a unit play, the floor is 6 - the engine holds no more facts for this side (a new season, a team we don't fully see, or a side with little going for it but the price)"
+  }
+ ],
  "quality": {
-  "avg_facts": 0,
-  "cards": 0,
-  "cards_that_say_why": 0,
-  "matchup_lines": 0,
+  "avg_facts": 5.2,
+  "cards": 4,
+  "cards_that_say_why": 4,
+  "matchup_lines": 6,
   "no_why": [],
-  "reason_lines": 0,
+  "reason_lines": 8,
   "score": 100,
-  "short": [],
+  "short": [
+   {
+    "date": "2026-12-10",
+    "facts": 2,
+    "floor": 6,
+    "league": "ncaab",
+    "team": "Vermont",
+    "why": "the engine holds no more facts for this side (a new season, a team we don't fully see, or a side with little going for it but the price)"
+   }
+  ],
   "shown": {},
   "thin": 0,
-  "under_floor": 0,
+  "under_floor": 1,
   "worst": [],
   "written": {}
  },
