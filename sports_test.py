@@ -35188,6 +35188,35 @@ def test_daily_1209_a_grader_left_by_the_watch_before_is_killed_at_the_limit_nev
         sports_live.ORPHAN_KILL = True
         sd.ERRORS[:] = keep[2]
 
+
+def test_board_1210_a_grade_keeps_trying_to_ship_while_main_is_busy():
+    """12/10, the live log's first SHIP FAILED: BYU's grade was ready at 05:25 UTC and 4 pushes 3 seconds apart were all
+    refused ("fetch first") while the restarted watch pulled on the same checkout; it reached main at 05:44. The ship
+    now tries SHIP_TRIES times with a growing wait, and a ship that still fails says what the pull said."""
+    import subprocess, sports_live as sl_
+    keep = (sl_._git, sl_.pull, sl_.time.sleep, sl_.clear_unmerged, list(sd.ERRORS))
+    calls = {"push": 0, "sleep": []}
+    def fake_git(*a, timeout=60):
+        if a[0] == "diff":
+            return subprocess.CompletedProcess(a, 1, "", "")                    # something staged
+        if a[0] == "push":
+            calls["push"] += 1
+            ok = calls["push"] >= 6                                            # main is busy for 5 tries
+            return subprocess.CompletedProcess(a, 0 if ok else 1, "", "" if ok else "! [rejected] main -> main (fetch first)")
+        return subprocess.CompletedProcess(a, 0, "", "")
+    try:
+        sl_._git, sl_.clear_unmerged = fake_git, lambda: []
+        sl_.pull = lambda: subprocess.CompletedProcess(["git"], 1, "", "fatal: Unable to create index.lock: File exists")
+        sl_.time.sleep = lambda s: calls["sleep"].append(s)
+        assert sl_._ship("results 05:25: grades first") is True and calls["push"] == 6   # the 6th try lands
+        assert calls["sleep"] == [3, 6, 9, 12, 15]                                       # a growing wait, capped
+        calls["push"], calls["sleep"] = -100, []                                         # never lands
+        assert sl_._ship("results 05:25: grades first") is False and len(calls["sleep"]) == sl_.SHIP_TRIES == 8
+        assert any("8 pushes were refused" in e and "index.lock" in e for e in sd.ERRORS)  # says what the pull said
+    finally:
+        sl_._git, sl_.pull, sl_.time.sleep, sl_.clear_unmerged = keep[0], keep[1], keep[2], keep[3]
+        sd.ERRORS[:] = keep[4]
+
 if __name__ == "__main__":
     os.environ.pop("ODDS_API_KEY", None)                 # (11/2: tests never spend the owner's Odds API credits)
     import sports_http as _sh
