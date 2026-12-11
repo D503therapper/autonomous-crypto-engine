@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-11T17:18Z",
+ "updated": "2026-12-11T17:27Z",
  "games": [
   {
    "id": "ncaab:401927372",
@@ -370,8 +370,8 @@
    "league": "ncaab",
    "emoji": "\ud83c\udfc0",
    "h1": {
-    "team": "Colorado St",
-    "p": 0.481,
+    "team": "Wyoming",
+    "p": 0.48,
     "tie": 0.044,
     "name": "1st half"
    },
@@ -383,14 +383,18 @@
    "why": "coin_flip",
    "board": null,
    "lean": {
-    "team": "Colorado St",
-    "opp": "Wyoming",
-    "market": "spread",
-    "line": 1.5,
-    "odds": -129,
-    "p": 0.508,
-    "win_p": 0.504,
-    "reasons": []
+    "team": "Wyoming",
+    "opp": "Colorado St",
+    "market": "ml",
+    "line": null,
+    "odds": -121,
+    "p": 0.512,
+    "win_p": 0.512,
+    "reasons": [
+     "sharp money moving this way",
+     "wins inside - the glass / few 3s (beat its price 3 of 3 seasons)",
+     "out-rebounding people by +11.4 a game to their -1.6 - the books don't price the glass (5 of 5 seasons)"
+    ]
    }
   },
   {
