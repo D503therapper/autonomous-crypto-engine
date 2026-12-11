@@ -41409,3 +41409,22 @@ error: failed to push some refs to 'https://githu
 [2026-12-11 11:06 UTC] crypto/breakout  equity $477.30 (-4.5%) 0 open  market DOWN
 [2026-12-11 11:06 UTC] crypto/hold_btc  equity $300.54 (-39.9%) 1 open  market DOWN
    social heat top: BTC 29 (29/0/0), PENGU 27 (27/0/0), SUI 24 (24/0/0), SOL 21 (21/0/0), VVV 20 (16/0/4)
+   dex screen: REJECT ANTS@base liq $2,798,505 - top-10 holders 70%; lp locked 0% < 95%
+   dex screen: REJECT TEMO@ethereum liq $125,917 - goplus partial data: cannot_sell_all unknown; sell tax unknown; top-10 holders 49%; lp locked 0% < 95%
+   listings: coinbase failed (1x, retry in 30s): TimeoutError: The read operation timed out
+   dex screen: UNREACHABLE FINE@ethereum liq $102,657 - goplus partial data: cannot_sell_all unknown; honeypot.is unreachable
+   listings: coinbase failed (1x, retry in 30s): TimeoutError: The read operation timed out
+   dex screen: REJECT VVV@base liq $6,097,062 - is_mintable; owner_percent 29%; top-10 holders 60%
+   dex screen: REJECT REI@base liq $705,686 - pool age unknown
+   dex screen: REJECT TRUMP@solana liq $95,083 - liquidity $95,083 < $100,000
+   dex scanner: 2,249 pools (solana 1,513 / base 452 / ethereum 284), refresh cycle 96s (hot 93s), 2928 calls (108 feed, 429s 0, failed 0), 84,598 refreshed (15071 no pair), +82 added / -103 dropped (dead 100, stale 3, cap 0), movers 0 + warming 0 -> queued 0, screened 0 (passed 0), bought 0
+[2026-12-11 12:06 UTC] crypto/early_mover equity $0.00 (-100.0%) 0 open  market DOWN
+[2026-12-11 12:06 UTC] crypto/mover     equity $64.94 (-87.0%) 1 open  market DOWN
+[2026-12-11 12:06 UTC] crypto/announce  equity $480.79 (-3.8%) 0 open  market DOWN
+[2026-12-11 12:06 UTC] crypto/chaser    equity $500.00 (+0.0%) 0 open  market DOWN
+[2026-12-11 12:06 UTC] crypto/social_heat equity $274.49 (-45.1%) 1 open  market DOWN
+[2026-12-11 12:06 UTC] crypto/breakout10 equity $385.19 (-23.0%) 0 open  market DOWN
+[2026-12-11 12:06 UTC] crypto/momentum  equity $418.69 (-16.3%) 0 open  market DOWN
+[2026-12-11 12:06 UTC] crypto/breakout  equity $477.30 (-4.5%) 0 open  market DOWN
+[2026-12-11 12:06 UTC] crypto/hold_btc  equity $300.93 (-39.8%) 1 open  market DOWN
+   social heat top: XTZ 35 (35/0/0), BTC 27 (27/0/0), PENGU 21 (21/0/0), SUI 21 (21/0/0), MON 19 (19/0/0)
