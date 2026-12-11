@@ -11597,6 +11597,61 @@
   "pnl_units": -0.5
  },
  {
+  "date": "2026-12-10",
+  "kind": "dog",
+  "lean": false,
+  "tier": "value",
+  "league": "nhl",
+  "game_id": "nhl:401892898",
+  "team": "Penguins",
+  "opp": "Panthers",
+  "home": false,
+  "market": "ml",
+  "line": null,
+  "odds": 154,
+  "posted": "2026-12-10T16:00Z",
+  "price_says": 0.394,
+  "win_p": 0.38105717695235786,
+  "own_read": 0.441,
+  "weighed": null,
+  "dog_p": 0.441,
+  "edge_own": -0.032114770541011084,
+  "near_lock": false,
+  "units": 0.5,
+  "reasons": [
+   "sharp money moving this way"
+  ],
+  "angles": [
+   "f_last:1",
+   "h2h:4",
+   "w_num:6",
+   "m_h2h:2",
+   "m_site:1",
+   "m_rout:0",
+   "f_pdo:0",
+   "bottom_so:2",
+   "fill_star:0",
+   "deep_start:1"
+  ],
+  "injuries_seen": {},
+  "ours_out": [],
+  "theirs_out": [
+   "Lars Eller (C)",
+   "Garnet Hathaway (RW)"
+  ],
+  "goalie_roles": {
+   "ours_is_1": null,
+   "theirs_is_1": true
+  },
+  "public": "fade",
+  "close": 164,
+  "beat_close_pts": -1.5,
+  "result": "lost",
+  "score": "0-2",
+  "margin": -2.0,
+  "pnl_units": -0.5
+ },
+ {
   "close_line": 4.5,
   "beat_close_line_pts": 0.0,
   "date": "2026-12-10",
@@ -11700,5 +11755,69 @@
   "score": "77-60",
   "margin": 17.0,
   "pnl_units": 0.49
+ },
+ {
+  "date": "2026-12-10",
+  "kind": "play",
+  "lean": false,
+  "tier": "value",
+  "league": "nhl",
+  "game_id": "nhl:401892894",
+  "team": "Oilers",
+  "opp": "Sabres",
+  "home": false,
+  "market": "ml",
+  "line": null,
+  "odds": -130,
+  "posted": "2026-12-10T20:34Z",
+  "price_says": 0.565,
+  "win_p": 0.5604626175983073,
+  "own_read": 0.578,
+  "weighed": 0.5781,
+  "dog_p": null,
+  "edge_own": -0.020718842426067696,
+  "near_lock": false,
+  "units": 0.5,
+  "reasons": [
+   "the stronger team",
+   "sharp money moving this way"
+  ],
+  "angles": [
+   "hot:8",
+   "better:2",
+   "latest:5",
+   "G_cold:0",
+   "road:4",
+   "w_better:4",
+   "sell_pp:2",
+   "m_h2h:2",
+   "m_rout:0",
+   "m_common:0",
+   "f_site:2",
+   "f_pts:0",
+   "f_wall:0",
+   "bottom_so:5",
+   "fill_star:1",
+   "deep_role:2",
+   "deep_role_t:0",
+   "deep_big_t:1",
+   "deep_big:0"
+  ],
+  "injuries_seen": {},
+  "ours_out": [],
+  "theirs_out": [
+   "Josh Norris (C)"
+  ],
+  "goalie_roles": {
+   "ours_is_1": false,
+   "theirs_is_1": false
+  },
+  "public": "ride",
+  "close": -135,
+  "beat_close_pts": 0.9,
+  "result": "won",
+  "score": "3-1",
+  "margin": 2.0,
+  "pnl_units": 0.38
  }
 ]

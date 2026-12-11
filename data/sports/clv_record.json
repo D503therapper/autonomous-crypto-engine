@@ -1,25 +1,25 @@
 {
  "all": {
-  "n": 190,
-  "beat": 71,
+  "n": 192,
+  "beat": 72,
   "same": 73,
-  "worse": 46,
+  "worse": 47,
   "avg_pts": 0.37
  },
  "unit_plays": {
-  "n": 190,
-  "beat": 71,
+  "n": 192,
+  "beat": 72,
   "same": 73,
-  "worse": 46,
+  "worse": 47,
   "avg_pts": 0.37
  },
  "by_kind": {
   "dog": {
-   "n": 41,
+   "n": 42,
    "beat": 11,
    "same": 20,
-   "worse": 10,
-   "avg_pts": 0.02
+   "worse": 11,
+   "avg_pts": -0.02
   },
   "lock": {
    "n": 17,
@@ -29,11 +29,11 @@
    "avg_pts": 1.16
   },
   "play": {
-   "n": 131,
-   "beat": 50,
+   "n": 132,
+   "beat": 51,
    "same": 48,
    "worse": 33,
-   "avg_pts": 0.38
+   "avg_pts": 0.39
   },
   "solo": {
    "n": 1,
@@ -80,11 +80,11 @@
    "avg_pts": 0.7
   },
   "nhl": {
-   "n": 64,
-   "beat": 21,
+   "n": 66,
+   "beat": 22,
    "same": 28,
-   "worse": 15,
-   "avg_pts": 0.26
+   "worse": 16,
+   "avg_pts": 0.24
   }
  },
  "lock_by_size": {
@@ -2903,6 +2903,20 @@
   },
   {
    "date": "2026-12-10",
+   "kind": "dog",
+   "lean": false,
+   "league": "nhl",
+   "team": "Penguins",
+   "market": "ml",
+   "line": null,
+   "odds": 154,
+   "close": 164,
+   "pts": -1.5,
+   "units": 0.5,
+   "result": "lost"
+  },
+  {
+   "date": "2026-12-10",
    "kind": "play",
    "lean": false,
    "league": "ncaab",
@@ -2926,6 +2940,20 @@
    "odds": -102,
    "close": -113,
    "pts": 2.6,
+   "units": 0.5,
+   "result": "won"
+  },
+  {
+   "date": "2026-12-10",
+   "kind": "play",
+   "lean": false,
+   "league": "nhl",
+   "team": "Oilers",
+   "market": "ml",
+   "line": null,
+   "odds": -130,
+   "close": -135,
+   "pts": 0.9,
    "units": 0.5,
    "result": "won"
   }
