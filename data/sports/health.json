@@ -1,33 +1,35 @@
 {
- "at": "2026-12-11T04:48Z",
- "fixes": [
-  "studies overdue (15h) - started sports_studies.yml",
-  "tennis slate due (8am PT) and not up - sports.yml already running"
- ],
- "problems": [
-  "studies last ran 15h ago - restarted",
-  "simulator last ran 14h ago - restarted"
- ],
+ "at": "2026-12-11T22:28Z",
+ "fixes": [],
+ "problems": [],
  "ok": [
-  "live watcher fresh (8s)",
+  "live watcher fresh (30s)",
   "every finished pick graded",
   "scores route up (200)",
   "question box answers",
-  "card audit: 1 live cards, 4 lines - nothing false, outdated or senseless",
+  "card audit: 2 live cards, 13 lines - nothing false, outdated or senseless",
   "double check: 1 injury / starter / price claims on 1 live cards - 1 confirmed by a second source, 0 single-sourced, 0 waiting on a game-day word",
-  "card quality: 100/100 on 1 live cards (bad lines the write-up put on them: 0, thin cards: 0, fact lines a card: 0.0, unit cards under the floor: 0)",
-  "slate check: all 44 of today's games named, priced and looked at",
+  "card quality: 100/100 on 2 live cards (bad lines the write-up put on them: 0, thin cards: 0, fact lines a card: 3.5, unit cards under the floor: 0)",
+  "slate check: all 23 of today's games named, priced and looked at",
   "no failed workflows",
   "alerts: engine key works",
   "tennis live prices: 0 live lines, 0 fresh",
-  "all 6 backup sources answering",
+  "all 1 backup sources answering",
   "every live bet today saved",
   "every upcoming game has its real teams",
-  "engine ran 7 min ago",
+  "studies ran 8h ago",
+  "simulator ran 7h ago",
+  "engine ran 17 min ago",
   "pacer running",
+  "tennis slate on time",
   "main board up"
  ],
  "history": [
+  {
+   "at": "2026-12-11T22:28Z",
+   "fixes": [],
+   "problems": []
+  },
   {
    "at": "2026-12-11T04:48Z",
    "fixes": [
@@ -470,11 +472,6 @@
     "live watch 47651455653 froze (5 min) - cancelled",
     "live board 5 min stale with games on - sports-live.yml already running"
    ],
-   "problems": []
-  },
-  {
-   "at": "2026-12-06T13:30Z",
-   "fixes": [],
    "problems": []
   }
  ]

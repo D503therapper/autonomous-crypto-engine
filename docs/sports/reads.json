@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-11T21:57Z",
+ "updated": "2026-12-11T22:37Z",
  "games": [
   {
    "id": "ncaab:401927372",
@@ -117,7 +117,7 @@
     "opp": "Islanders",
     "market": "spread",
     "line": -1.5,
-    "odds": -155,
+    "odds": -162,
     "p": 0.658,
     "win_p": 0.823,
     "reasons": [
@@ -235,7 +235,7 @@
     "opp": "NC State",
     "market": "spread",
     "line": 23.5,
-    "odds": -108,
+    "odds": -112,
     "p": 0.517,
     "win_p": 0.022,
     "reasons": []
@@ -337,7 +337,7 @@
    "emoji": "\ud83c\udfc0",
    "h1": {
     "team": "Tennessee",
-    "p": 0.544,
+    "p": 0.538,
     "tie": 0.043,
     "name": "1st half"
    },
@@ -353,9 +353,9 @@
     "opp": "Purdue",
     "market": "ml",
     "line": null,
-    "odds": -166,
-    "p": 0.599,
-    "win_p": 0.599,
+    "odds": -161,
+    "p": 0.591,
+    "win_p": 0.591,
     "reasons": [
      "the stronger team",
      "sharp money moving this way",
@@ -573,7 +573,7 @@
    "emoji": "\ud83c\udfc0",
    "h1": {
     "team": "UC Irvine",
-    "p": 0.805,
+    "p": 0.802,
     "tie": 0.029,
     "name": "1st half"
    },
@@ -591,9 +591,39 @@
     "line": 11.5,
     "odds": -109,
     "p": 0.505,
-    "win_p": 0.115,
+    "win_p": 0.118,
     "reasons": [
      "off a tune-up against a school that isn't Division I while UC Irvine just played a real game - teams in that spot beat the spread in 8 of 9 seasons"
+    ]
+   }
+  },
+  {
+   "id": "ncaab:401909559",
+   "league": "ncaab",
+   "emoji": "\ud83c\udfc0",
+   "h1": {
+    "team": "Boston College",
+    "p": 0.543,
+    "tie": 0.043,
+    "name": "1st half"
+   },
+   "sport": "College Basketball",
+   "season": "regular season",
+   "start": "2026-12-12T17:00Z",
+   "away": "G Washington",
+   "home": "Boston College",
+   "why": "tight",
+   "board": null,
+   "lean": {
+    "team": "Boston College",
+    "opp": "G Washington",
+    "market": "ml",
+    "line": null,
+    "odds": -150,
+    "p": 0.586,
+    "win_p": 0.586,
+    "reasons": [
+     "the other side has beaten its spreads by 3.9 more a game this season - the market chases that too far (8 of 8 seasons)"
     ]
    }
   },
@@ -744,6 +774,34 @@
     "reasons": [
      "better QB play lately"
     ]
+   }
+  },
+  {
+   "id": "ncaab:401920080",
+   "league": "ncaab",
+   "emoji": "\ud83c\udfc0",
+   "h1": {
+    "team": "George Mason",
+    "p": 0.79,
+    "tie": 0.03,
+    "name": "1st half"
+   },
+   "sport": "College Basketball",
+   "season": "regular season",
+   "start": "2026-12-12T17:30Z",
+   "away": "Old Dominion",
+   "home": "George Mason",
+   "why": "coin_flip",
+   "board": null,
+   "lean": {
+    "team": "Old Dominion",
+    "opp": "George Mason",
+    "market": "spread",
+    "line": 10.5,
+    "odds": -111,
+    "p": 0.505,
+    "win_p": 0.129,
+    "reasons": []
    }
   },
   {
@@ -1177,6 +1235,37 @@
    }
   },
   {
+   "id": "ncaab:401918079",
+   "league": "ncaab",
+   "emoji": "\ud83c\udfc0",
+   "h1": {
+    "team": "TCU",
+    "p": 0.801,
+    "tie": 0.029,
+    "name": "1st half"
+   },
+   "sport": "College Basketball",
+   "season": "regular season",
+   "start": "2026-12-12T21:30Z",
+   "away": "Clemson",
+   "home": "TCU",
+   "why": "coin_flip",
+   "board": null,
+   "lean": {
+    "team": "TCU",
+    "opp": "Clemson",
+    "market": "spread",
+    "line": -11.5,
+    "odds": -109,
+    "p": 0.502,
+    "win_p": 0.884,
+    "reasons": [
+     "the stronger team",
+     "opponent's body clock is off"
+    ]
+   }
+  },
+  {
    "id": "ncaab:401921889",
    "league": "ncaab",
    "emoji": "\ud83c\udfc0",
@@ -1202,6 +1291,36 @@
     "p": 0.51,
     "win_p": 0.063,
     "reasons": []
+   }
+  },
+  {
+   "id": "ncaab:401920891",
+   "league": "ncaab",
+   "emoji": "\ud83c\udfc0",
+   "h1": {
+    "team": "Rutgers",
+    "p": 0.55,
+    "tie": 0.043,
+    "name": "1st half"
+   },
+   "sport": "College Basketball",
+   "season": "regular season",
+   "start": "2026-12-12T21:30Z",
+   "away": "Seton Hall",
+   "home": "Rutgers",
+   "why": "tight",
+   "board": null,
+   "lean": {
+    "team": "Rutgers",
+    "opp": "Seton Hall",
+    "market": "ml",
+    "line": null,
+    "odds": -159,
+    "p": 0.595,
+    "win_p": 0.595,
+    "reasons": [
+     "wins inside - the glass / few 3s (beat its price 3 of 3 seasons)"
+    ]
    }
   },
   {
@@ -1241,7 +1360,7 @@
    "emoji": "\ud83c\udfc0",
    "h1": {
     "team": "Texas",
-    "p": 0.504,
+    "p": 0.487,
     "tie": 0.044,
     "name": "1st half"
    },
@@ -1257,9 +1376,9 @@
     "opp": "Miami",
     "market": "ml",
     "line": null,
-    "odds": -124,
-    "p": 0.534,
-    "win_p": 0.534,
+    "odds": -114,
+    "p": 0.511,
+    "win_p": 0.511,
     "reasons": [
      "sharp money moving this way",
      "opponent's body clock is off",
@@ -1514,7 +1633,7 @@
    "emoji": "\ud83c\udfc0",
    "h1": {
     "team": "76ers",
-    "p": 0.537,
+    "p": 0.536,
     "tie": 0.036,
     "name": "1st half"
    },
@@ -1530,9 +1649,9 @@
     "opp": "Magic",
     "market": "ml",
     "line": null,
-    "odds": -154,
-    "p": 0.582,
-    "win_p": 0.582,
+    "odds": -153,
+    "p": 0.581,
+    "win_p": 0.581,
     "reasons": [
      "the stronger team"
     ]
@@ -1669,8 +1788,8 @@
    "emoji": "\ud83c\udfc0",
    "h1": {
     "team": "Santa Barbara",
-    "p": 0.715,
-    "tie": 0.036,
+    "p": 0.704,
+    "tie": 0.037,
     "name": "1st half"
    },
    "sport": "College Basketball",
@@ -1687,7 +1806,7 @@
     "line": -7.5,
     "odds": -110,
     "p": 0.501,
-    "win_p": 0.796,
+    "win_p": 0.783,
     "reasons": [
      "the stronger team",
      "rolling off a blowout win",
