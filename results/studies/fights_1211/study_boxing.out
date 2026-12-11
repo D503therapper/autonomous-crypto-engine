@@ -1,0 +1,54 @@
+world title bouts finished to 12/10/2026: 7276 (1912-06-24 .. 2026-11-14); since 2000: 3159; heavyweight since 2000: 140
+results: [('BOXER A', 5942), ('BOXER B', 1081), ('DRAW', 212), ('NO CONTEST', 41)] 
+methods since 2000: [('KO', 1195), ('UD', 1107), ('SD', 278), ('MD', 165), ('RTD', 157), ('TKO', 143), ('TD', 72), ('NC', 25), ('DQ', 12), ('PTS', 5)]
+
+== B1. A RATING ON TITLE BOUTS ONLY (Elo, walk-forward) - how well does it call title fights? (decided bouts since 2000, both men 2+ title bouts before)
+   K 16: n 889  the rated favorite won 66.7%  log loss 0.6567 (a coin 0.6931)
+   K 24: n 889  the rated favorite won 66.6%  log loss 0.6454 (a coin 0.6931)
+   K 32: n 889  the rated favorite won 66.5%  log loss 0.6366 (a coin 0.6931)
+   K 48: n 889  the rated favorite won 67.2%  log loss 0.6237 (a coin 0.6931)
+   calibration (K 32) - the rating's favorite by its own number:
+     rated 50- 55%: n  312  rating said 52.5%  won 56.4%
+     rated 55- 60%: n  233  rating said 57.7%  won 67.4%
+     rated 60- 65%: n  163  rating said 62.4%  won 73.6%
+     rated 65- 70%: n   98  rating said 67.2%  won 75.5%
+     rated 70- 80%: n   78  rating said 73.6%  won 75.6%
+     rated 80-101%: n    5  rating said 81.6%  won 100.0%
+   NOTE: boxer A is the champion / the A-side in this file: boxer A won 87.4% of decided title bouts since 2000 - the belt-holder's edge a rating on title bouts alone under-reads
+
+== B2. HOW TITLE FIGHTS END (decided bouts)
+   all divisions since 2000                     n 3038  stoppage 49.2%  decision 50.4%  other  0.4%
+   all divisions since 2015                     n 1154  stoppage 49.9%  decision 49.9%  other  0.2%
+   Heavyweight since 2000                       n  135  stoppage 65.2%  decision 34.1%  other  0.7%
+   Cruiserweight since 2000                     n  145  stoppage 56.6%  decision 43.4%  other  0.0%
+   Light Heavyweight since 2000                 n  162  stoppage 47.5%  decision 52.5%  other  0.0%
+   Middleweight since 2000                      n  159  stoppage 54.7%  decision 45.3%  other  0.0%
+   Welterweight since 2000                      n  151  stoppage 47.7%  decision 52.3%  other  0.0%
+   Lightweight since 2000                       n  162  stoppage 42.0%  decision 58.0%  other  0.0%
+   Featherweight since 2000                     n  207  stoppage 47.3%  decision 51.7%  other  1.0%
+   Bantamweight since 2000                      n  196  stoppage 45.9%  decision 54.1%  other  0.0%
+   Flyweight since 2000                         n  207  stoppage 53.1%  decision 46.4%  other  0.5%
+   Heavyweight since 2015                       n   51  stoppage 70.6%  decision 29.4%  other  0.0%
+   heavyweight title stoppages since 2000 by round: r1 5  r2 8  r3 7  r4 4  r5 7  r6 11  r7 8  r8 7  r9 10  r10 9  r11 9  r12 3   (rounds 1-6: 48%)
+   draws: 3.0% of title bouts since 2000 (heavyweight 2.9%)
+
+== B3. SPOTS IN TITLE BOUTS (results only - a win rate, NOT against a price; the book may have all of it)
+   lost his last title bout (other man did not)                       n 1008  won 23.0%  (the rating expected 43.4%)
+   stopped in his last title bout (other man did not lose his)        n  374  won 20.1%  (the rating expected 43.6%)
+   both lost their last title bout - the higher-rated man             n   57  won 56.1%  (the rating expected 55.4%)
+   2+ years since his last title bout (other man under 1 year)        n  450  won 19.1%  (the rating expected 42.3%)
+   first title bout against a man with 5+                             n  642  won 19.0%  (the rating expected 36.5%)
+   10+ title bouts against a man with 10+ (the higher-rated)          n   65  won 61.5%  (the rating expected 57.1%)
+   title rematch: the man who won the last meeting                    n  204  won 67.2%
+   title 'vacant' flag in the file: 0 heavyweight rows carry the word - not usable
+
+== B4. TONIGHT: Tyson Fury vs Anthony Joshua on this rating (title bouts only, K 32)
+   Tyson Fury       rating 1568 after 8 title bouts: 2015-11-28 Wladimir Klitschko W UD r12; 2018-12-01 Deontay Wilder D SD r12; 2020-02-22 Deontay Wilder W KO r7; 2021-10-09 Deontay Wilder W KO r11; 2022-04-23 Dillian Whyte W TKO r6; 2022-12-03 Derek Chisora W TKO r10; 2024-05-18 Oleksandr Usyk L SD r12; 2024-12-21 Oleksandr Usyk L UD r12
+   Anthony Joshua   rating 1563 after 13 title bouts: 2018-03-31 Joseph Parker W UD r12; 2018-09-22 Alexander Povetkin W KO r7; 2019-06-01 Andy Ruiz Jr L KO r7; 2019-12-07 Andy Ruiz Jr W UD r12; 2020-12-12 Kubrat Pulev W KO r9; 2021-09-25 Oleksandr Usyk L UD r12; 2022-08-20 Oleksandr Usyk L SD r12; 2024-09-21 Daniel Dubois L KO r5
+   Oleksandr Usyk   rating 1693 after 14 title bouts: 2018-11-10 Tony Bellew W KO r8; 2021-09-25 Anthony Joshua W UD r12; 2022-08-20 Anthony Joshua W SD r12; 2023-08-26 Daniel Dubois W KO r9; 2024-05-18 Tyson Fury W SD r12; 2024-12-21 Tyson Fury W UD r12; 2025-07-19 Daniel Dubois W KO r5; 2026-05-23 Rico Verhoeven W TKO r11
+   Deontay Wilder   rating 1587 after 13 title bouts: 2017-02-25 Gerald Washington W KO r5; 2017-11-04 Bermane Stiverne W KO r1; 2018-03-03 Luis Ortiz W KO r10; 2018-12-01 Tyson Fury D SD r12; 2019-05-18 Dominic Breazeale W KO r1; 2019-11-23 Luis Ortiz W KO r7; 2020-02-22 Tyson Fury L KO r7; 2021-10-09 Tyson Fury L KO r11
+   Daniel Dubois    rating 1558 after 7 title bouts: 2022-06-11 Trevor Bryan W KO r4; 2022-12-03 Kevin Lerena W TKO r3; 2023-08-26 Oleksandr Usyk L KO r9; 2024-09-21 Anthony Joshua W KO r5; 2025-07-19 Oleksandr Usyk L KO r5; 2026-05-09 Fabio Wardley W TKO r11; 2026-10-17 Fabio Wardley W TKO r2
+   K 16: Fury 1531, Joshua 1536 -> Fury 49.3%
+   K 24: Fury 1549, Joshua 1550 -> Fury 49.8%
+   K 32: Fury 1568, Joshua 1563 -> Fury 50.7%
+   K 48: Fury 1605, Joshua 1583 -> Fury 53.2%
