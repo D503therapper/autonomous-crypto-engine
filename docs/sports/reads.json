@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-11T20:13Z",
+ "updated": "2026-12-11T20:53Z",
  "games": [
   {
    "id": "ncaab:401927372",
@@ -306,7 +306,7 @@
    "emoji": "\ud83c\udfc0",
    "h1": {
     "team": "Spurs",
-    "p": 0.508,
+    "p": 0.513,
     "tie": 0.037,
     "name": "1st half"
    },
@@ -322,9 +322,9 @@
     "opp": "Celtics",
     "market": "ml",
     "line": null,
-    "odds": -129,
-    "p": 0.527,
-    "win_p": 0.527,
+    "odds": -133,
+    "p": 0.532,
+    "win_p": 0.532,
     "reasons": [
      "the stronger team",
      "rolling off a blowout win"
@@ -603,7 +603,7 @@
    "emoji": "\ud83c\udfc0",
    "h1": {
     "team": "Florida",
-    "p": 0.924,
+    "p": 0.929,
     "tie": 0.014,
     "name": "1st half"
    },
@@ -619,12 +619,10 @@
     "opp": "Florida",
     "market": "spread",
     "line": 23.5,
-    "odds": -114,
+    "odds": -110,
     "p": 0.516,
-    "win_p": 0.026,
-    "reasons": [
-     "sharp money moving this way"
-    ]
+    "win_p": 0.024,
+    "reasons": []
    }
   },
   {
@@ -695,7 +693,7 @@
    "emoji": "\ud83c\udfc8",
    "h1": {
     "team": "S Dakota St",
-    "p": 0.688,
+    "p": 0.689,
     "tie": 0.029,
     "name": "1st half"
    },
@@ -1061,8 +1059,8 @@
    "emoji": "\ud83c\udfc0",
    "h1": {
     "team": "Colgate",
-    "p": 0.5,
-    "tie": 0.044,
+    "p": 0.51,
+    "tie": 0.043,
     "name": "1st half"
    },
    "sport": "College Basketball",
@@ -1077,9 +1075,9 @@
     "opp": "Iona",
     "market": "ml",
     "line": null,
-    "odds": -132,
-    "p": 0.53,
-    "win_p": 0.53,
+    "odds": -139,
+    "p": 0.544,
+    "win_p": 0.544,
     "reasons": [
      "the stronger team",
      "the turnover matchup is ours by 5.8 a 100 possessions (what each team forces against what it gives away) - the dog on the wrong end of that lost -17% to its price (5 of 5 seasons)",
@@ -1148,8 +1146,8 @@
    "league": "nba",
    "emoji": "\ud83c\udfc0",
    "h1": {
-    "team": "Wizards",
-    "p": 0.492,
+    "team": "Hornets",
+    "p": 0.482,
     "tie": 0.037,
     "name": "1st half"
    },
@@ -1161,15 +1159,16 @@
    "why": "coin_flip",
    "board": null,
    "lean": {
-    "team": "Wizards",
-    "opp": "Hornets",
+    "team": "Hornets",
+    "opp": "Wizards",
     "market": "ml",
     "line": null,
-    "odds": -120,
-    "p": 0.515,
-    "win_p": 0.515,
+    "odds": -109,
+    "p": 0.511,
+    "win_p": 0.511,
     "reasons": [
-     "opponent drama: coach fired"
+     "sharp money moving this way",
+     "wins inside - the glass / few 3s (beat its price 3 of 3 seasons)"
     ]
    }
   },
@@ -1301,7 +1300,7 @@
    "emoji": "\ud83c\udfc0",
    "h1": {
     "team": "76ers",
-    "p": 0.534,
+    "p": 0.537,
     "tie": 0.036,
     "name": "1st half"
    },
@@ -1317,9 +1316,9 @@
     "opp": "Magic",
     "market": "ml",
     "line": null,
-    "odds": -152,
-    "p": 0.579,
-    "win_p": 0.579,
+    "odds": -154,
+    "p": 0.582,
+    "win_p": 0.582,
     "reasons": [
      "the stronger team"
     ]
@@ -1484,7 +1483,7 @@
    "emoji": "\ud83c\udfc0",
    "h1": {
     "team": "Heat",
-    "p": 0.503,
+    "p": 0.506,
     "tie": 0.037,
     "name": "1st half"
    },
@@ -1500,9 +1499,9 @@
     "opp": "Knicks",
     "market": "ml",
     "line": null,
-    "odds": -133,
-    "p": 0.533,
-    "win_p": 0.533,
+    "odds": -136,
+    "p": 0.537,
+    "win_p": 0.537,
     "reasons": [
      "the stronger team",
      "rolling off a blowout win"
@@ -1576,7 +1575,7 @@
    "emoji": "\ud83c\udfc0",
    "h1": {
     "team": "Nuggets",
-    "p": 0.599,
+    "p": 0.587,
     "tie": 0.035,
     "name": "1st half"
    },
@@ -1592,9 +1591,9 @@
     "opp": "Jazz",
     "market": "ml",
     "line": null,
-    "odds": -232,
-    "p": 0.671,
-    "win_p": 0.671,
+    "odds": -212,
+    "p": 0.653,
+    "win_p": 0.653,
     "reasons": [
      "the stronger team"
     ]
@@ -1664,12 +1663,43 @@
    }
   },
   {
+   "id": "nba:401910097",
+   "league": "nba",
+   "emoji": "\ud83c\udfc0",
+   "h1": {
+    "team": "Trail Blazers",
+    "p": 0.514,
+    "tie": 0.037,
+    "name": "1st half"
+   },
+   "sport": "NBA",
+   "season": "regular season",
+   "start": "2026-12-13T03:00Z",
+   "away": "Hawks",
+   "home": "Trail Blazers",
+   "why": "coin_flip",
+   "board": null,
+   "lean": {
+    "team": "Trail Blazers",
+    "opp": "Hawks",
+    "market": "ml",
+    "line": null,
+    "odds": -128,
+    "p": 0.549,
+    "win_p": 0.549,
+    "reasons": [
+     "the stronger team",
+     "wins inside - the glass / few 3s (beat its price 3 of 3 seasons)"
+    ]
+   }
+  },
+  {
    "id": "nhl:401892921",
    "league": "nhl",
    "emoji": "\ud83c\udfd2",
    "h1": {
     "team": "Predators",
-    "p": 0.386,
+    "p": 0.39,
     "tie": 0.298,
     "name": "1st period"
    },
@@ -1686,8 +1716,8 @@
     "market": "spread",
     "line": 1.5,
     "odds": -205,
-    "p": 0.643,
-    "win_p": 0.425,
+    "p": 0.635,
+    "win_p": 0.417,
     "reasons": []
    }
   }
