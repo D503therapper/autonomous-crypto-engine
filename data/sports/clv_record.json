@@ -1,25 +1,25 @@
 {
  "all": {
-  "n": 188,
-  "beat": 69,
-  "same": 73,
-  "worse": 46,
-  "avg_pts": 0.36
+  "n": 194,
+  "beat": 73,
+  "same": 74,
+  "worse": 47,
+  "avg_pts": 0.38
  },
  "unit_plays": {
-  "n": 188,
-  "beat": 69,
-  "same": 73,
-  "worse": 46,
-  "avg_pts": 0.36
+  "n": 194,
+  "beat": 73,
+  "same": 74,
+  "worse": 47,
+  "avg_pts": 0.38
  },
  "by_kind": {
   "dog": {
-   "n": 41,
+   "n": 42,
    "beat": 11,
    "same": 20,
-   "worse": 10,
-   "avg_pts": 0.02
+   "worse": 11,
+   "avg_pts": -0.02
   },
   "lock": {
    "n": 17,
@@ -29,11 +29,11 @@
    "avg_pts": 1.16
   },
   "play": {
-   "n": 129,
-   "beat": 48,
-   "same": 48,
+   "n": 134,
+   "beat": 52,
+   "same": 49,
    "worse": 33,
-   "avg_pts": 0.37
+   "avg_pts": 0.41
   },
   "solo": {
    "n": 1,
@@ -52,18 +52,18 @@
    "avg_pts": 0.55
   },
   "nba": {
-   "n": 24,
+   "n": 25,
    "beat": 14,
-   "same": 6,
+   "same": 7,
    "worse": 4,
-   "avg_pts": 0.99
+   "avg_pts": 0.95
   },
   "ncaab": {
-   "n": 38,
-   "beat": 16,
+   "n": 40,
+   "beat": 18,
    "same": 10,
    "worse": 12,
-   "avg_pts": 0.34
+   "avg_pts": 0.39
   },
   "ncaaf": {
    "n": 44,
@@ -80,11 +80,11 @@
    "avg_pts": 0.7
   },
   "nhl": {
-   "n": 64,
-   "beat": 21,
+   "n": 67,
+   "beat": 23,
    "same": 28,
-   "worse": 15,
-   "avg_pts": 0.26
+   "worse": 16,
+   "avg_pts": 0.3
   }
  },
  "lock_by_size": {
@@ -2898,6 +2898,90 @@
    "odds": 130,
    "close": 134,
    "pts": -0.7,
+   "units": 0.5,
+   "result": "lost"
+  },
+  {
+   "date": "2026-12-10",
+   "kind": "dog",
+   "lean": false,
+   "league": "nhl",
+   "team": "Penguins",
+   "market": "ml",
+   "line": null,
+   "odds": 154,
+   "close": 164,
+   "pts": -1.5,
+   "units": 0.5,
+   "result": "lost"
+  },
+  {
+   "date": "2026-12-10",
+   "kind": "play",
+   "lean": false,
+   "league": "nhl",
+   "team": "Mammoth",
+   "market": "ml",
+   "line": null,
+   "odds": -142,
+   "close": -170,
+   "pts": 4.3,
+   "units": 0.5,
+   "result": "won"
+  },
+  {
+   "date": "2026-12-10",
+   "kind": "play",
+   "lean": false,
+   "league": "ncaab",
+   "team": "Vermont",
+   "market": "spread",
+   "line": 4.5,
+   "odds": -106,
+   "close": -107,
+   "pts": 0.2,
+   "units": 0.5,
+   "result": "won"
+  },
+  {
+   "date": "2026-12-10",
+   "kind": "play",
+   "lean": false,
+   "league": "ncaab",
+   "team": "Fordham",
+   "market": "spread",
+   "line": -13.5,
+   "odds": -102,
+   "close": -113,
+   "pts": 2.6,
+   "units": 0.5,
+   "result": "won"
+  },
+  {
+   "date": "2026-12-10",
+   "kind": "play",
+   "lean": false,
+   "league": "nhl",
+   "team": "Oilers",
+   "market": "ml",
+   "line": null,
+   "odds": -130,
+   "close": -135,
+   "pts": 0.9,
+   "units": 0.5,
+   "result": "won"
+  },
+  {
+   "date": "2026-12-10",
+   "kind": "play",
+   "lean": false,
+   "league": "nba",
+   "team": "Trail Blazers",
+   "market": "ml",
+   "line": null,
+   "odds": 106,
+   "close": 106,
+   "pts": 0.0,
    "units": 0.5,
    "result": "lost"
   }

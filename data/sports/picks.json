@@ -42213,6 +42213,7 @@
     ],
     "day_game_me": false,
     "dec": 2.54,
+    "decider": {},
     "dog_ctx": {
      "cw5": 0,
      "hits_top": false,
@@ -42240,6 +42241,10 @@
     "fbs_game": null,
     "fired_on": null,
     "first_timer": false,
+    "flow": {
+     "a": "0,0,0",
+     "h": "0,0,2"
+    },
     "form_state": [
      2.0,
      2,
@@ -42331,10 +42336,12 @@
      "Lars Eller": "out"
     },
     "rested_vs_b2b": false,
-    "result": null,
+    "result": "lost",
     "revenge": false,
     "road_opener": false,
+    "score": "Penguins 0 @ Panthers 2",
     "season_games": null,
+    "settled": "2026-12-11T02:48Z",
     "shelled": false,
     "side": "away",
     "sold": [],
@@ -42359,12 +42366,14 @@
    }
   ],
   "p_hit": 0.3811,
-  "pnl": 0.0,
+  "pnl": -100.0,
   "posted": "2026-12-10T16:00Z",
   "round": 1,
+  "settled": "2026-12-11T02:48Z",
   "stake": 100.0,
-  "status": "open",
-  "tier": "value"
+  "status": "lost",
+  "tier": "value",
+  "units": 0.5
  },
  {
   "american": -142,
@@ -42429,6 +42438,7 @@
     ],
     "day_game_me": false,
     "dec": 1.704225352112676,
+    "decider": {},
     "dog_ctx": {
      "cw5": 0,
      "hits_top": false,
@@ -42447,6 +42457,10 @@
     "fbs_game": null,
     "fired_on": null,
     "first_timer": false,
+    "flow": {
+     "a": "1,0,0",
+     "h": "2,0,1"
+    },
     "form_state": [
      -3.0,
      -2,
@@ -42521,10 +42535,12 @@
     "rep_off_wait": {},
     "rep_status": {},
     "rested_vs_b2b": false,
-    "result": null,
+    "result": "won",
     "revenge": false,
     "road_opener": false,
+    "score": "Blues 1 @ Mammoth 3",
     "season_games": null,
+    "settled": "2026-12-11T04:45Z",
     "shelled": false,
     "side": "home",
     "sold": [],
@@ -42557,12 +42573,14 @@
    }
   ],
   "p_hit": 0.5679,
-  "pnl": 0.0,
+  "pnl": 70.42,
   "posted": "2026-12-10T16:00Z",
   "round": 1,
+  "settled": "2026-12-11T04:45Z",
   "stake": 100.0,
-  "status": "open",
-  "tier": "value"
+  "status": "won",
+  "tier": "value",
+  "units": 0.5
  },
  {
   "american": -106,
@@ -42603,6 +42621,7 @@
     ],
     "day_game_me": false,
     "dec": 1.9433962264150944,
+    "decider": {},
     "def_first": false,
     "dog_ctx": {
      "cw5": 0,
@@ -42621,6 +42640,10 @@
     "fbs_game": null,
     "fired_on": null,
     "first_timer": false,
+    "flow": {
+     "a": "44,40",
+     "h": "35,39"
+    },
     "form_state": [
      -40.0,
      -6,
@@ -42705,7 +42728,7 @@
     "rep_off_wait": {},
     "rep_status": {},
     "rested_vs_b2b": false,
-    "result": null,
+    "result": "won",
     "revenge": false,
     "road_cm": -2.67,
     "road_games": 6,
@@ -42716,7 +42739,9 @@
     ],
     "roster_new": 0.35,
     "roster_tin": 0.366,
+    "score": "Vermont 84 @ Merrimack 74",
     "season_games": null,
+    "settled": "2026-12-11T01:52Z",
     "side": "away",
     "sold": [
      "\ud83e\udded|6,10"
@@ -42757,17 +42782,19 @@
    }
   ],
   "p_hit": 0.4893,
-  "pnl": 0.0,
+  "pnl": 94.34,
   "posted": "2026-12-10T16:00Z",
   "round": 1,
+  "settled": "2026-12-11T01:52Z",
   "stack_play": {
    "line": 4.5,
    "n": 2,
    "stack": 0.05
   },
   "stake": 100.0,
-  "status": "open",
-  "tier": "value"
+  "status": "won",
+  "tier": "value",
+  "units": 0.5
  },
  {
   "american": -102,
@@ -42826,6 +42853,7 @@
     ],
     "day_game_me": false,
     "dec": 1.9803921568627452,
+    "decider": {},
     "def_first": true,
     "dog_ctx": {
      "cw5": 2,
@@ -42863,6 +42891,10 @@
     "fbs_game": null,
     "fired_on": null,
     "first_timer": false,
+    "flow": {
+     "a": "25,35",
+     "h": "41,36"
+    },
     "form_state": [
      1.0,
      5,
@@ -42941,7 +42973,7 @@
     "rep_off_wait": {},
     "rep_status": {},
     "rested_vs_b2b": false,
-    "result": null,
+    "result": "won",
     "revenge": false,
     "road_opener": false,
     "roster_cut": [
@@ -42950,7 +42982,9 @@
     ],
     "roster_new": 0.17,
     "roster_tin": 0.351,
+    "score": "Bryant 60 @ Fordham 77",
     "season_games": null,
+    "settled": "2026-12-11T01:52Z",
     "side": "home",
     "sold": [
      "\ud83c\udfa8|1,33,34",
@@ -42994,17 +43028,19 @@
    }
   ],
   "p_hit": 0.4981,
-  "pnl": 0.0,
+  "pnl": 98.04,
   "posted": "2026-12-10T16:00Z",
   "round": 1,
+  "settled": "2026-12-11T01:52Z",
   "stack_play": {
    "line": -13.5,
    "n": 2,
    "stack": 0.05
   },
   "stake": 100.0,
-  "status": "open",
-  "tier": "value"
+  "status": "won",
+  "tier": "value",
+  "units": 0.5
  },
  {
   "american": -130,
@@ -43066,6 +43102,7 @@
     ],
     "day_game_me": false,
     "dec": 1.7692307692307692,
+    "decider": {},
     "dog_ctx": {
      "cw5": 0,
      "hits_top": true,
@@ -43103,6 +43140,10 @@
     "fbs_game": null,
     "fired_on": null,
     "first_timer": false,
+    "flow": {
+     "a": "1,1,1",
+     "h": "0,0,1"
+    },
     "form_state": [
      4.0,
      5,
@@ -43197,10 +43238,12 @@
      "Josh Norris": "out"
     },
     "rested_vs_b2b": false,
-    "result": null,
+    "result": "won",
     "revenge": false,
     "road_opener": false,
+    "score": "Oilers 3 @ Sabres 1",
     "season_games": null,
+    "settled": "2026-12-11T02:39Z",
     "shelled": false,
     "side": "away",
     "sold": [],
@@ -43237,9 +43280,537 @@
   ],
   "midday": true,
   "p_hit": 0.5605,
-  "pnl": 0.0,
+  "pnl": 76.92,
   "posted": "2026-12-10T20:34Z",
   "round": 1,
+  "settled": "2026-12-11T02:39Z",
+  "stake": 100.0,
+  "status": "won",
+  "tier": "value",
+  "units": 0.5
+ },
+ {
+  "american": 106,
+  "date": "2026-12-10",
+  "dec": 2.06,
+  "floor": {
+   "dog_score": 4.25,
+   "nba": true
+  },
+  "kind": "play",
+  "lean": false,
+  "legs": [
+   {
+    "absent": [
+     "Jrue Holiday"
+    ],
+    "ats_run": -4,
+    "b2b_me": false,
+    "bd_tags": [
+     "better:1",
+     "road:0",
+     "w_cold:5",
+     "sell_paint:2",
+     "sell_glass:0",
+     "sell_defense:0",
+     "sell_line:0",
+     "m_rout:1",
+     "m_common:0",
+     "f_pts:0",
+     "f_wall:1",
+     "bottom_floor:3",
+     "fill_star:0",
+     "fill_l10:0",
+     "deep_role:2",
+     "deep_late:2",
+     "deep_box_3:1",
+     "deep_start:0",
+     "deep_start_t:1"
+    ],
+    "big_cover": false,
+    "breakdown": [
+     "\ud83e\udd4a 3 times this year the Mavericks got blown out in their own building, the last two 115-100 by the Kings and 125-101 by the Celtics.",
+     "\ud83e\uddf2 Trail Blazers out-rebound teams by 3 a game this year and Mavericks get out-rebounded by 1.",
+     "\ud83d\udee1\ufe0f Trail Blazers hold teams to 43% shooting this year. Mavericks shoot 46%.",
+     "\ud83d\udee1\ufe0f On the year Trail Blazers allow 109 a game, Mavericks 113.",
+     "\ud83c\udf81 Trail Blazers get to the line 27 times a game this year; Mavericks 23.",
+     "\ud83d\udd01 They both saw the Spurs lately: Trail Blazers got a 116-111 win on 11/25, Mavericks took a 129-122 loss on 12/4.",
+     "\ud83d\udcaa 15-8 against 12-10: Trail Blazers been the better team.",
+     "\ud83e\uddf3 Trail Blazers are 8-4 on the road this year.",
+     "\ud83c\udfc0 Trail Blazers: Toumani Camara is cooking - with him on the floor lately the team's up 10.8 points a full game (last season: down 0.3) \u00b7 Deni Avdija is cooking - with him on the floor lately the team's up 7.7 points a full game (last season: down 0.4).",
+     "\u2705 Bottom line: Trail Blazers (+106). Small edge, small bet - half a unit."
+    ],
+    "bv": 94,
+    "coach": [
+     null,
+     true
+    ],
+    "country": "",
+    "ctx": [],
+    "ctx_tags": [
+     "game:conf",
+     "us:east1000",
+     "us:trip1000"
+    ],
+    "day_game_me": false,
+    "dec": 2.06,
+    "decider": {
+     "h": "69-55",
+     "s": "129-95",
+     "type": "blowout",
+     "win": "home"
+    },
+    "depth_gap": 2,
+    "dog_ctx": {
+     "cw5": 1,
+     "hits_top": false,
+     "opp_won": false,
+     "won": false
+    },
+    "dog_more": {
+     "blew_lead": false,
+     "comeback": false,
+     "games_in": 23,
+     "last_margin": -14.0,
+     "last_ot": false,
+     "last_pts": 88.0,
+     "last_upset": false,
+     "last_year_wp": 0.512,
+     "lose_streak": 1,
+     "opp_blew_lead": false,
+     "opp_comeback": false,
+     "opp_heavy_last": false,
+     "opp_last_margin": -7.0,
+     "opp_last_ot": false,
+     "opp_last_pts": 122.0,
+     "opp_last_upset": false,
+     "opp_pace": 99.48,
+     "opp_rest": 5,
+     "pace": 100.61,
+     "record": [
+      15,
+      8
+     ],
+     "rest": 4,
+     "slate": 13,
+     "spread_gap": -0.0176,
+     "total": 226.5,
+     "total_vs_league": 1.0,
+     "win_streak": 0
+    },
+    "dog_p": 0.5088,
+    "dog_score": 4.25,
+    "drift": 0.0009,
+    "edge": -0.034325918373887876,
+    "edge_own": -0.034278021735957065,
+    "elo_edge": 81.8,
+    "elo_raw": 121.8,
+    "fact": "The Trail Blazers are 15-8, the Mavericks 12-10.",
+    "facts": [
+     [
+      "The Trail Blazers are 15-8, the Mavericks 12-10.",
+      "The Trail Blazers 15-8 on the year, the Mavericks 12-10.",
+      "It's 15-8 (the Trail Blazers) against 12-10 (the Mavericks).",
+      "The Trail Blazers sit 15-8; the Mavericks sit 12-10."
+     ],
+     [
+      "The Mavericks have lost 3 straight.",
+      "3 straight losses for the Mavericks.",
+      "The Mavericks are on a 3-game skid.",
+      "The Mavericks haven't won in 3."
+     ],
+     [
+      "Last season the Trail Blazers' bench outscored teams by 7.4 a game; the Mavericks' outscored teams by 0.7.",
+      "The Trail Blazers' bench outscored teams by 7.4 a game last season, the Mavericks' outscored teams by 0.7.",
+      "The benches last season: the Trail Blazers' outscored teams by 7.4 a game, the Mavericks' outscored teams by 0.7."
+     ]
+    ],
+    "fbs_game": null,
+    "fired_on": null,
+    "first_timer": false,
+    "floor_score": 4.25,
+    "flow": {
+     "a": "39,16,22,18",
+     "h": "41,28,32,28"
+    },
+    "form_state": [
+     -14.0,
+     -1,
+     -170,
+     false,
+     0
+    ],
+    "g_role_me": null,
+    "g_role_opp": null,
+    "game_id": "nba:401938765",
+    "games_in": null,
+    "home": false,
+    "hot_key": false,
+    "hrs_me": 118.0,
+    "hrs_opp": 142.5,
+    "hurt": [],
+    "inj_ok": false,
+    "inj_src": {
+     "Damian Lillard": [
+      "espn"
+     ],
+     "Dereck Lively II": [
+      "espn"
+     ],
+     "Jrue Holiday": [
+      "espn"
+     ],
+     "Sergio de Larrea": [
+      "espn"
+     ],
+     "Shaedon Sharpe": [
+      "espn"
+     ],
+     "Tarik Biberovic": [
+      "espn"
+     ],
+     "Vit Krejci": [
+      "espn"
+     ]
+    },
+    "intl": false,
+    "is_lean": false,
+    "key_edge": null,
+    "key_out_me": false,
+    "key_seen": {},
+    "league": "nba",
+    "line": null,
+    "lost_last": false,
+    "market": "ml",
+    "men_side": {
+     "Damian Lillard": "away",
+     "Dereck Lively II": "home",
+     "Jrue Holiday": "away",
+     "Sergio de Larrea": "home",
+     "Shaedon Sharpe": "away",
+     "Tarik Biberovic": "home",
+     "Vit Krejci": "away"
+    },
+    "mkt_trend": -0.0253,
+    "n1_sat": null,
+    "neutral": false,
+    "neutral_back": null,
+    "odds": 106,
+    "off_wait": {},
+    "on_report": [
+     "Damian Lillard",
+     "Dereck Lively II",
+     "Jrue Holiday",
+     "Sergio de Larrea",
+     "Shaedon Sharpe",
+     "Tarik Biberovic",
+     "Vit Krejci"
+    ],
+    "opp": "Mavericks",
+    "opp_games_in": null,
+    "opp_lost_last": false,
+    "opp_ot_last": null,
+    "opp_outs": [
+     "Dereck Lively II (C)",
+     "Tarik Biberovic (F)",
+     "Sergio de Larrea (F)"
+    ],
+    "ot_last": null,
+    "our_drama": [],
+    "outs": [
+     "Jrue Holiday (G)",
+     "Damian Lillard (G)",
+     "Vit Krejci (G)",
+     "Shaedon Sharpe (G)"
+    ],
+    "outshot_me": false,
+    "outshot_opp": false,
+    "p": 0.4687738260320933,
+    "p_market": 0.46632124352331605,
+    "paint_shut": true,
+    "pdo": null,
+    "pdo_parts": null,
+    "price_2nd": {
+     "at": "2026-12-10T23:18Z",
+     "odds": 105,
+     "ok": true,
+     "src": "actionnetwork"
+    },
+    "public": null,
+    "pyth_luck": null,
+    "raw_own": 0.5899,
+    "reasons": [
+     "the NBA dog score backs it: +4.2 (our read +0.2 points on the price, every NBA dog study weighed on a 13-game slate)"
+    ],
+    "rep_off_wait": {},
+    "rep_status": {
+     "Damian Lillard": "out",
+     "Dereck Lively II": "out",
+     "Jrue Holiday": "out",
+     "Sergio de Larrea": "out",
+     "Shaedon Sharpe": "out",
+     "Tarik Biberovic": "out",
+     "Vit Krejci": "out"
+    },
+    "rested_vs_b2b": false,
+    "result": "lost",
+    "revenge": false,
+    "road_opener": false,
+    "score": "Trail Blazers 95 @ Mavericks 129",
+    "season_games": 23,
+    "second_night": false,
+    "settled": "2026-12-11T03:39Z",
+    "side": "away",
+    "sold": [
+     "\ud83c\udfa8|39"
+    ],
+    "spare": [
+     "\ud83d\udc36 4 wins in 8 games as the underdog for Trail Blazers this season.",
+     "\u23f1\ufe0f 6 of the last 10 times out, Trail Blazers won the 4th quarter.",
+     "\ud83d\udc4c Threes a night, last 5 games: Trail Blazers 13, Mavericks 10.",
+     "\ud83d\uddd3\ufe0f Trail Blazers won 6 of their last 10.",
+     "\ud83c\udfc1 Trail Blazers won the 1st quarter in 6 of their last 10 games. They come out ready.",
+     "\ud83c\udfc1 6 of the last 10 times out, Mavericks were behind after the 1st quarter.",
+     "\ud83d\udcaf Deni Avdija is giving Trail Blazers 23 a night over the last 8 games he's played."
+    ],
+    "start": "2026-12-11T01:00Z",
+    "stype": "2",
+    "talk_ours": [],
+    "talk_theirs": [],
+    "team": "Trail Blazers",
+    "team_id": "22",
+    "their_drama": [],
+    "tier": "value",
+    "tired_vs_rested": false,
+    "top_sat_last": 1,
+    "trap": false,
+    "upset_victim": false,
+    "vs_home_l3": true,
+    "vs_paint_shut": false,
+    "vs_short_night": false,
+    "vs_upset_victim": false,
+    "waiting": [],
+    "why_key": "w_sell",
+    "why_line": "\ud83c\udfa8 Trail Blazers the side: Only 39% of what teams score on Trail Blazers comes in the paint this year - one of the lowest shares in the league."
+   }
+  ],
+  "midday": true,
+  "p_hit": 0.4688,
+  "pnl": -100.0,
+  "posted": "2026-12-10T23:18Z",
+  "round": 1,
+  "settled": "2026-12-11T03:39Z",
+  "stake": 100.0,
+  "status": "lost",
+  "tier": "value",
+  "units": 0.5
+ },
+ {
+  "american": -115,
+  "date": "2026-12-11",
+  "dec": 1.8696,
+  "kind": "play",
+  "lean": false,
+  "legs": [
+   {
+    "ats_gap": -3.88,
+    "ats_run": 1,
+    "b2b_me": false,
+    "bd_tags": [
+     "f_last:1",
+     "latest:2",
+     "home:5",
+     "sell_road_first:1",
+     "sell_ats_hot:1",
+     "sell_three_luck:0",
+     "sell_glass:1",
+     "bottom_unit_fair:2",
+     "fill_year:1"
+    ],
+    "big_cover": false,
+    "breakdown": [
+     "\ud83d\udc4c D1 teams are 76 for 275 from three against Tennessee - 28%. Nobody guards the arc that good. Those start falling.",
+     "\ud83e\udded 6 of 10 against the spread this year for Tennessee. Runs like that cool off.",
+     "\ud83e\uddf2 Purdue own the glass - plus 7 rebounds a game against D1 teams.",
+     "\ud83c\udfdf\ufe0f 4-2 in their own building - Purdue wins more than it loses there.",
+     "\ud83d\udcca Purdue this season: 72 points a game scored, 67 allowed.",
+     "\ud83d\udcc5 Tennessee took a 79-78 loss to NC State last time out.",
+     "\ud83d\udcc5 Last time out, Purdue got a 65-62 win over Wisconsin.",
+     "\u2705 Bottom line: Purdue +2.5 at -115. That's the bet."
+    ],
+    "bv": 94,
+    "case_threes": false,
+    "coach": [
+     8,
+     false
+    ],
+    "coach_name": "Matt Painter",
+    "coach_tenure": null,
+    "cold_shoot": true,
+    "country": "",
+    "ctx": [],
+    "ctx_tags": [
+     "game:nonconf"
+    ],
+    "day_game_me": false,
+    "dec": 1.8695652173913042,
+    "def_first": false,
+    "dog_ctx": {
+     "cw5": 1,
+     "hits_top": false,
+     "opp_won": false,
+     "won": true
+    },
+    "dog_more": {},
+    "drift": 0.0157,
+    "edge": -0.06519214000586082,
+    "efg_gap": -0.052,
+    "elo_edge": -93.8,
+    "elo_raw": -153.8,
+    "fact": "Purdue are fresh off a 65-62 win over Wisconsin.",
+    "facts": [
+     [
+      "Purdue are fresh off a 65-62 win over Wisconsin.",
+      "Purdue just beat Wisconsin 65-62.",
+      "Last time out Purdue took Wisconsin 65-62.",
+      "Purdue handled Wisconsin 65-62 last time out."
+     ]
+    ],
+    "fbs_game": null,
+    "fired_on": null,
+    "first_timer": false,
+    "form_state": [
+     3.0,
+     1,
+     136,
+     true,
+     0
+    ],
+    "g_role_me": null,
+    "g_role_opp": null,
+    "game_id": "ncaab:401906856",
+    "games_in": 11,
+    "home": true,
+    "hot_deep": false,
+    "hot_key": false,
+    "hrs_me": null,
+    "hrs_opp": null,
+    "hurt": [],
+    "inj_ok": true,
+    "inj_src": {},
+    "intl": false,
+    "is_lean": false,
+    "key_edge": null,
+    "key_out_me": false,
+    "key_seen": {},
+    "league": "ncaab",
+    "league_early": false,
+    "line": 2.5,
+    "lost_last": false,
+    "market": "spread",
+    "men_side": {},
+    "mkt_trend": null,
+    "n1_sat": null,
+    "neutral": false,
+    "neutral_back": null,
+    "odds": -115,
+    "off_first": true,
+    "off_wait": {},
+    "on_report": [],
+    "opp": "Tennessee",
+    "opp_cold_shoot": false,
+    "opp_efg_gap": 0.02,
+    "opp_games_in": 10,
+    "opp_hot_deep": false,
+    "opp_lost_last": false,
+    "opp_off_low": false,
+    "opp_ot_last": null,
+    "opp_outs": [],
+    "opp_roster_new": 0.014,
+    "opp_tp_net": 0.059,
+    "ot_last": null,
+    "our_drama": [],
+    "outs": [],
+    "outshot_me": false,
+    "outshot_opp": false,
+    "p": 0.5000135065084931,
+    "p_market": 0.5348837209302326,
+    "pdo": null,
+    "pdo_parts": null,
+    "price_2nd": {
+     "at": "2026-12-11T16:00Z",
+     "line": 2.5,
+     "odds": -113,
+     "ok": true,
+     "src": "actionnetwork"
+    },
+    "public": "fade",
+    "pyth_luck": null,
+    "raw_own": 0.43,
+    "reasons": [
+     "Tennessee is a top-25 team on the road in Nov-Dec - those lost to the number 7 of 8 seasons (-19%)",
+     "the other side has beaten its spreads by 3.9 more a game this season - the market chases that too far (8 of 8 seasons)"
+    ],
+    "reb_gap": 3.55,
+    "rep_off_wait": {},
+    "rep_status": {},
+    "rested_vs_b2b": false,
+    "result": null,
+    "revenge": false,
+    "road_opener": false,
+    "roster_cut": [
+     0.498,
+     0.313
+    ],
+    "roster_new": 0.277,
+    "roster_tin": 0.0,
+    "season_games": null,
+    "side": "home",
+    "sold": [
+     "\ud83e\udded|6,10",
+     "\ud83d\udc4c|1,76,275,28",
+     "\ud83e\udded|"
+    ],
+    "spare": [],
+    "spread_stack": 0.08,
+    "spread_stack_n": 3,
+    "start": "2026-12-12T01:00Z",
+    "stype": "2",
+    "talk_ours": [],
+    "talk_theirs": [],
+    "team": "Purdue",
+    "team_id": "2509",
+    "their_drama": [],
+    "tier": "value",
+    "tired_vs_rested": false,
+    "to_margin": -2.55,
+    "to_net": 0.0069,
+    "tp_gap": -0.043,
+    "tp_net": 0.036,
+    "tp_net_line": [
+     0.337,
+     0.3
+    ],
+    "tp_share": 0.4887,
+    "turmoil": 0,
+    "turmoil_who": [],
+    "vs_nl_road_fav": true,
+    "vs_ranked_road": true,
+    "waiting": [],
+    "weak_building": false,
+    "why_key": "w_sell",
+    "why_line": "\ud83e\udded We on Purdue: Tennessee hasn't played a true road game yet this year. Tonight's the first, in Purdue's building."
+   }
+  ],
+  "p_hit": 0.5,
+  "pnl": 0.0,
+  "posted": "2026-12-11T16:00Z",
+  "round": 1,
+  "stack_play": {
+   "line": 2.5,
+   "n": 3,
+   "stack": 0.08
+  },
   "stake": 100.0,
   "status": "open",
   "tier": "value"

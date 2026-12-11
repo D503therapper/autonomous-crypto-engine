@@ -4518,7 +4518,8 @@ def rank_p(c):
     return (c["p"] - (HOT_W if c.get("hot_key") else 0) + (HOT_W if overreact(c) and not c.get("drought_w") else 0)
             + cover_run_w(c) + coach_w(c) + season_w(c)        # (10/1 audit: the MLB drought was in p AND here - twice)
             + early_spread_w(c)                                # (11/2: the NBA early-season spread favorite)
-            + ncaab_top_out_spread_w(c)                        # (11/3 DEEP: the college hoops top scorer missed the last game)
+            + ncaab_top_out_rank_w(c)                          # (11/3 DEEP: the college hoops top scorer missed the last game
+            #                                                     - ⚖️ off at its own judge from the 12/12 games)
             + nba_lost_man_spread_w(c)                         # (11/3 daily: the NBA side that lost a rotation man)
             - (NCAAB_BIG_HOME_FAV_W if ncaab_big_home_fav(c) else 0)   # (11/3: the 12+ college hoops home favorite
             #                                                     on the spread, -8% ATS - a WEIGHT on its rank, never a block:
@@ -5251,6 +5252,27 @@ def ncaab_top_out_spread_w(c):
     if c.get("league") == "ncaab" and c.get("market") == "spread" and c.get("top_out"):
         return -NCAAB_TOP_OUT_SPREAD_W
     return 0.0
+
+
+NCAAB_TOP_OUT_RANK_OFF_FROM = "2026-12-12"   # ⚖️ 12/11 - THE TRACKER'S JUDGE (the weight's own rule, written 11/3 in its
+#   SPORTS_FINDINGS entry: "judge at 50: the flagged dogs at or above -6% (or the spread side covering 50%+) = the
+#   weights come off" - the 12/6 read called it "built with no judge of its own"; the rule sat in the findings file, not
+#   in a code comment). The tag "college hoops spread side, top scorer missed its last game (fade)": the first 50
+#   graded flagged sides COVERED 26-24 (52.0%), all 58 to 12/10 31-27 (53.4% - November 15-17, December 16-10). The
+#   faded side is not failing its number live. For a game on / after this Pacific day the -0.03 on the flagged side's
+#   SPREAD RANK is off (ncaab_top_out_rank_w); the stamp and the tag keep logging. NOT TOUCHED: the ½u spread stack
+#   keeps reading the fact both ways (ncaab_spread_stack - the stack play was replayed as a whole and is judged on
+#   its own record at 100 graded; a term comes out of it on that replay, never on a rank weight's judge), and the
+#   dog's -2 / the favorite's -2 (their tags are at 18 and 16 graded of their 50). With leans gone the rank picks
+#   no play, so no play changes. Back on = the five checks on new games. None = the weight as it was built.
+
+
+def ncaab_top_out_rank_w(c):
+    """The flagged spread side's weight as rank_p reads it: ncaab_top_out_spread_w until NCAAB_TOP_OUT_RANK_OFF_FROM,
+    0 for a game on / after that Pacific day (⚖️ 12/11, the weight's own judge). The stack never asks this."""
+    if NCAAB_TOP_OUT_RANK_OFF_FROM and (pt_day(c) or "") >= NCAAB_TOP_OUT_RANK_OFF_FROM:
+        return 0.0
+    return ncaab_top_out_spread_w(c)
 
 
 # 🏀 11/3 DAILY STUDIES, study 7 / 7b (results/studies/daily_1103/s7_nba_after_trade.py, s7b_trade_robust.py;
