@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-11T16:48Z",
+ "updated": "2026-12-11T16:59Z",
  "games": [
   {
    "id": "ncaab:401912236",
@@ -119,7 +119,7 @@
     "opp": "Red Wings",
     "market": "spread",
     "line": 1.5,
-    "odds": -258,
+    "odds": -250,
     "p": 0.696,
     "win_p": 0.479,
     "reasons": []
@@ -663,8 +663,8 @@
    "emoji": "\ud83c\udfd2",
    "h1": {
     "team": "Devils",
-    "p": 0.38,
-    "tie": 0.299,
+    "p": 0.39,
+    "tie": 0.298,
     "name": "1st period"
    },
    "sport": "NHL",
@@ -679,10 +679,42 @@
     "opp": "Devils",
     "market": "spread",
     "line": 1.5,
-    "odds": -225,
-    "p": 0.655,
-    "win_p": 0.437,
+    "odds": -218,
+    "p": 0.635,
+    "win_p": 0.416,
     "reasons": []
+   }
+  },
+  {
+   "id": "ncaab:401906811",
+   "league": "ncaab",
+   "emoji": "\ud83c\udfc0",
+   "h1": {
+    "team": "Oklahoma St",
+    "p": 0.673,
+    "tie": 0.038,
+    "name": "1st half"
+   },
+   "sport": "College Basketball",
+   "season": "regular season",
+   "start": "2026-12-12T19:30Z",
+   "away": "Oklahoma St",
+   "home": "Oklahoma",
+   "why": "tight",
+   "board": null,
+   "lean": {
+    "team": "Oklahoma St",
+    "opp": "Oklahoma",
+    "market": "ml",
+    "line": null,
+    "odds": -282,
+    "p": 0.76,
+    "win_p": 0.76,
+    "reasons": [
+     "the stronger team",
+     "wins inside - the glass / few 3s (beat its price 3 of 3 seasons)",
+     "their top scorer Xzayvier Brown (15.2 a game) missed their last game - the books under-price that (4 of 4 seasons)"
+    ]
    }
   },
   {
@@ -783,8 +815,8 @@
    "emoji": "\ud83c\udfd2",
    "h1": {
     "team": "Lightning",
-    "p": 0.41,
-    "tie": 0.296,
+    "p": 0.417,
+    "tie": 0.295,
     "name": "1st period"
    },
    "sport": "NHL",
@@ -799,9 +831,9 @@
     "opp": "Penguins",
     "market": "ml",
     "line": null,
-    "odds": -182,
-    "p": 0.623,
-    "win_p": 0.623,
+    "odds": -192,
+    "p": 0.637,
+    "win_p": 0.637,
     "reasons": [
      "the stronger team"
     ]
