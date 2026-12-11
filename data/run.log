@@ -41723,3 +41723,46 @@ $NKLA: No data found, symbol may be delisted
 [2026-12-11 19:06 UTC] stocks/trend     equity $414.97 (-17.0%) 1 open  market DOWN
 [2026-12-11 19:06 UTC] stocks/hold_spy  equity $464.64 (-7.1%) 1 open  market DOWN
    social heat top: AVAX 32 (32/0/0), PEPE 32 (32/0/0), PENGU 29 (29/0/0), VVV 29 (24/0/5), ETH 27 (27/0/0)
+   footprint: LTC: footprint 3/4 (drift+hikes+rising_lows) 48h +13.3%, 4 volume hikes, 17% quiet hours @ 40.355
+   dex screen: REJECT DOGE@solana liq $134,681 - mint authority; top-10 holders 45%; lp holders unknown
+   dex screen: REJECT QBTC@base liq $208,458 - goplus partial data: is_honeypot unknown; goplus partial data: is_mintable/hidden_owner/can_take_back_ownership/owner_change_balance/transfer_pausable/is_blacklisted/is_proxy/selfdestruct unknown; not open source; lp locked 0% < 95%
+   dex screen: REJECT QBTC@solana liq $118,548,496 - holders unknown; lp holders unknown; rugcheck danger: Large Amount of LP Unlocked; rugcheck lp locked 0% < 95%; rugcheck score 61
+   dex screen: PASS CATE@solana liq $1,220,574
+   dex screen: REJECT OPENAI@solana liq $347,546 - freeze authority; mint authority; balance_mutable_authority; transfer_fee_upgradable; transfer hook; top-10 holders 60%; lp holders unknown
+   social: geckoterminal_5m HTTP 0 0 pools (retry in 2 min)
+   social: geckoterminal_1h HTTP 0 0 pools (retry in 2 min)
+   social: reddit/CryptoMoonShots HTTP 403  (retry in 120 min)
+   social: reddit/SatoshiStreetBets HTTP 403  (retry in 120 min)
+   social: reddit/CryptoCurrency HTTP 403  (retry in 120 min)
+   social: reddit/memecoins HTTP 403  (retry in 120 min)
+   dex screen: PASS SPX@ethereum liq $6,845,266
+   dex scanner: 2,030 pools (solana 1,383 / base 380 / ethereum 267), refresh cycle 87s (hot 83s), 2923 calls (108 feed, 429s 0, failed 0), 84,435 refreshed (16221 no pair), +83 added / -166 dropped (dead 145, stale 21, cap 0), movers 0 + warming 0 -> queued 0, screened 0 (passed 0), bought 0
+[2026-12-11 20:06 UTC] crypto/early_mover equity $0.00 (-100.0%) 0 open  market DOWN
+[2026-12-11 20:06 UTC] crypto/mover     equity $67.01 (-86.6%) 1 open  market DOWN
+[2026-12-11 20:06 UTC] crypto/announce  equity $480.79 (-3.8%) 0 open  market DOWN
+[2026-12-11 20:06 UTC] crypto/chaser    equity $500.00 (+0.0%) 0 open  market DOWN
+[2026-12-11 20:06 UTC] crypto/social_heat equity $274.20 (-45.2%) 1 open  market DOWN
+[2026-12-11 20:06 UTC] crypto/breakout10 equity $385.19 (-23.0%) 0 open  market DOWN
+[2026-12-11 20:06 UTC] crypto/momentum  equity $418.69 (-16.3%) 0 open  market DOWN
+[2026-12-11 20:06 UTC] crypto/breakout  equity $477.30 (-4.5%) 0 open  market DOWN
+[2026-12-11 20:06 UTC] crypto/hold_btc  equity $299.61 (-40.1%) 1 open  market DOWN
+$BITF: possibly delisted; no price data found  (period=407d)
+$SAVA: No data found, symbol may be delisted
+$NKLA: No data found, symbol may be delisted
+
+3 Failed downloads:
+['BITF']: possibly delisted; no price data found  (period=407d)
+['SAVA', 'NKLA']: No data found, symbol may be delisted
+[2026-12-11 20:06 UTC] stocks/rsi2      equity $452.59 (-9.5%) 3 open  market DOWN
+   rsi2 closest to a buy (needs RSI2 < 25 and above its 200-day avg): UBER 0, XLY 1, TSLA 1, XLF 2 BUY
+[2026-12-11 20:06 UTC] stocks/breakout52 equity $425.15 (-15.0%) 3 open  market DOWN
+   breakout52: SPY above its 200-day average: NO (no buys); 81 names with data; at a 52-week high: none
+[2026-12-11 20:06 UTC] stocks/tqqq200   equity $500.00 (+0.0%) 0 open  market UP
+   tqqq200: TQQQ last close 44.33 vs its 200-day average 65.58: BELOW (cash)
+[2026-12-11 20:06 UTC] stocks/dual_momentum equity $436.53 (-12.7%) 2 open  market DOWN
+[2026-12-11 20:06 UTC] stocks/trend_ensemble equity $490.72 (-1.9%) 0 open  market DOWN
+[2026-12-11 20:06 UTC] stocks/rotation10 equity $443.59 (-11.3%) 0 open  market DOWN
+[2026-12-11 20:06 UTC] stocks/momentum  equity $478.81 (-4.2%) 0 open  market DOWN
+[2026-12-11 20:06 UTC] stocks/trend     equity $414.77 (-17.0%) 1 open  market DOWN
+[2026-12-11 20:06 UTC] stocks/hold_spy  equity $463.33 (-7.3%) 1 open  market DOWN
+   social heat top: SOL 40 (40/0/0), BTC 37 (37/0/0), ETH 29 (29/0/0), ALGO 27 (27/0/0), LUNC 24 (24/0/0)
