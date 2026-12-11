@@ -43403,6 +43403,12 @@
     ],
     "day_game_me": false,
     "dec": 2.06,
+    "decider": {
+     "h": "69-55",
+     "s": "129-95",
+     "type": "blowout",
+     "win": "home"
+    },
     "depth_gap": 2,
     "dog_ctx": {
      "cw5": 1,
@@ -43472,6 +43478,10 @@
     "fired_on": null,
     "first_timer": false,
     "floor_score": 4.25,
+    "flow": {
+     "a": "39,16,22,18",
+     "h": "41,28,32,28"
+    },
     "form_state": [
      -14.0,
      -1,
@@ -43592,11 +43602,13 @@
      "Vit Krejci": "out"
     },
     "rested_vs_b2b": false,
-    "result": null,
+    "result": "lost",
     "revenge": false,
     "road_opener": false,
+    "score": "Trail Blazers 95 @ Mavericks 129",
     "season_games": 23,
     "second_night": false,
+    "settled": "2026-12-11T03:39Z",
     "side": "away",
     "sold": [
      "\ud83c\udfa8|39"
@@ -43633,11 +43645,13 @@
   ],
   "midday": true,
   "p_hit": 0.4688,
-  "pnl": 0.0,
+  "pnl": -100.0,
   "posted": "2026-12-10T23:18Z",
   "round": 1,
+  "settled": "2026-12-11T03:39Z",
   "stake": 100.0,
-  "status": "open",
-  "tier": "value"
+  "status": "lost",
+  "tier": "value",
+  "units": 0.5
  }
 ]
