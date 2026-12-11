@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-11T00:18Z",
+ "updated": "2026-12-11T00:27Z",
  "games": [
   {
    "id": "ncaab:401917565",
@@ -383,184 +383,30 @@
    "lean": null
   },
   {
-   "id": "ncaab:401911341",
-   "league": "ncaab",
-   "emoji": "\ud83c\udfc0",
-   "h1": {
-    "team": "Austin Peay",
-    "p": 0.695,
-    "tie": 0.037,
-    "name": "1st half"
-   },
-   "sport": "College Basketball",
-   "season": "regular season",
-   "start": "2026-12-11T01:00Z",
-   "away": "Air Force",
-   "home": "Austin Peay",
-   "why": "coin_flip",
-   "board": null,
-   "lean": {
-    "team": "Air Force",
-    "opp": "Austin Peay",
-    "market": "spread",
-    "line": 7.5,
-    "odds": -112,
-    "p": 0.503,
-    "win_p": 0.229,
-    "reasons": []
-   }
-  },
-  {
-   "id": "ncaab:401927394",
-   "league": "ncaab",
-   "emoji": "\ud83c\udfc0",
-   "h1": {
-    "team": "Loyola Chicago",
-    "p": 0.483,
-    "tie": 0.044,
-    "name": "1st half"
-   },
-   "sport": "College Basketball",
-   "season": "regular season",
-   "start": "2026-12-11T01:00Z",
-   "away": "Loyola Chicago",
-   "home": "Howard",
-   "why": "coin_flip",
-   "board": null,
-   "lean": {
-    "team": "Howard",
-    "opp": "Loyola Chicago",
-    "market": "spread",
-    "line": 1.5,
-    "odds": -108,
-    "p": 0.51,
-    "win_p": 0.494,
-    "reasons": [
-     "opponent's body clock is off",
-     "Loyola Chicago are laying 1.5 on the road outside their league - road favorites in a non-league game covered 45% in Nov-Dec, down 9 seasons of 9"
-    ]
-   }
-  },
-  {
-   "id": "ncaab:401921100",
-   "league": "ncaab",
-   "emoji": "\ud83c\udfc0",
-   "h1": {
-    "team": "Rice",
-    "p": 0.817,
-    "tie": 0.028,
-    "name": "1st half"
-   },
-   "sport": "College Basketball",
-   "season": "regular season",
-   "start": "2026-12-11T01:00Z",
-   "away": "Nicholls",
-   "home": "Rice",
-   "why": "coin_flip",
-   "board": null,
-   "lean": {
-    "team": "Rice",
-    "opp": "Nicholls",
-    "market": "spread",
-    "line": -12.5,
-    "odds": -107,
-    "p": 0.501,
-    "win_p": 0.898,
-    "reasons": [
-     "the stronger team",
-     "sharp money moving this way",
-     "out-rebounding people by +3.3 a game to their -9.7 - the books don't price the glass (5 of 5 seasons)"
-    ]
-   }
-  },
-  {
-   "id": "nba:401937112",
-   "league": "nba",
-   "emoji": "\ud83c\udfc0",
-   "h1": {
-    "team": "Raptors",
-    "p": 0.628,
-    "tie": 0.034,
-    "name": "1st half"
-   },
-   "sport": "NBA",
-   "season": "regular season",
-   "start": "2026-12-11T01:00Z",
-   "away": "Raptors",
-   "home": "Bucks",
-   "why": "tight",
-   "board": null,
-   "lean": {
-    "team": "Raptors",
-    "opp": "Bucks",
-    "market": "ml",
-    "line": null,
-    "odds": -285,
-    "p": 0.721,
-    "win_p": 0.721,
-    "reasons": [
-     "the stronger team",
-     "wins inside - the glass / few 3s (beat its price 3 of 3 seasons)"
-    ]
-   }
-  },
-  {
    "id": "nba:401938765",
    "league": "nba",
    "emoji": "\ud83c\udfc0",
-   "h1": {
-    "team": "Mavericks",
-    "p": 0.496,
-    "tie": 0.037,
-    "name": "1st half"
-   },
    "sport": "NBA",
    "season": "regular season",
    "start": "2026-12-11T01:00Z",
    "away": "Trail Blazers",
    "home": "Mavericks",
+   "h1": null,
    "why": "on_board",
+   "done": false,
    "board": "play",
    "lean": {
-    "team": "Mavericks",
-    "opp": "Trail Blazers",
+    "team": "Trail Blazers",
+    "opp": "Mavericks",
     "market": "ml",
     "line": null,
-    "odds": -125,
-    "p": 0.522,
-    "win_p": 0.522,
-    "reasons": []
-   }
-  },
-  {
-   "id": "ncaab:401920852",
-   "league": "ncaab",
-   "emoji": "\ud83c\udfc0",
-   "h1": {
-    "team": "St Thomas",
-    "p": 0.796,
-    "tie": 0.03,
-    "name": "1st half"
-   },
-   "sport": "College Basketball",
-   "season": "regular season",
-   "start": "2026-12-11T01:00Z",
-   "away": "UNC Asheville",
-   "home": "St Thomas",
-   "why": "coin_flip",
-   "board": null,
-   "lean": {
-    "team": "UNC Asheville",
-    "opp": "St Thomas",
-    "market": "spread",
-    "line": 10.5,
-    "odds": -108,
-    "p": 0.511,
-    "win_p": 0.123,
+    "odds": 106,
+    "p": 0.469,
+    "win_p": 0.469,
     "reasons": [
-     "sharp money moving this way",
-     "off a tune-up against a school that isn't Division I while St Thomas just played a real game - teams in that spot beat the spread in 8 of 9 seasons"
-    ]
+     "the NBA dog score backs it: +4.2 (our read +0.2 points on the price, every NBA dog study weighed on a 13-game slate)"
+    ],
+    "result": null
    }
   },
   {
@@ -1068,7 +914,7 @@
     "opp": "Tennessee St",
     "market": "spread",
     "line": 11.5,
-    "odds": -108,
+    "odds": -103,
     "p": 0.505,
     "win_p": 0.156,
     "reasons": []
@@ -1174,7 +1020,7 @@
    "emoji": "\ud83c\udfc0",
    "h1": {
     "team": "Colorado St",
-    "p": 0.497,
+    "p": 0.487,
     "tie": 0.044,
     "name": "1st half"
    },
@@ -1190,9 +1036,9 @@
     "opp": "Wyoming",
     "market": "ml",
     "line": null,
-    "odds": -120,
-    "p": 0.525,
-    "win_p": 0.525,
+    "odds": -114,
+    "p": 0.512,
+    "win_p": 0.512,
     "reasons": [
      "our efficiency ratings have this one a lot closer than the price - favorites like that lost to their price 8 of 8 seasons"
     ]
