@@ -1,50 +1,11 @@
 {
- "day": "2026-12-10",
+ "day": "2026-12-11",
  "picks": {
-  "dog|nhl:401892898|away|ml": {
-   "key": "dog|nhl:401892898|away|ml",
-   "kind": "dog",
-   "team": "Penguins",
-   "odds": 154,
-   "league": "nhl",
-   "units": 0.5,
-   "lean": false,
-   "held": false,
-   "why": "",
-   "checks": {
-    "game": "pass",
-    "read": "pass",
-    "price_fresh": "pass",
-    "injuries": "pass",
-    "goalies": "pass",
-    "price_2nd": "pass",
-    "card": "pass"
-   }
-  },
-  "play|nhl:401892902|home|ml": {
-   "key": "play|nhl:401892902|home|ml",
-   "kind": "play",
-   "team": "Mammoth",
-   "odds": -142,
-   "league": "nhl",
-   "units": 0.5,
-   "lean": false,
-   "held": false,
-   "why": "",
-   "checks": {
-    "game": "pass",
-    "read": "pass",
-    "price_fresh": "pass",
-    "injuries": "pass",
-    "price_2nd": "pass",
-    "card": "pass"
-   }
-  },
-  "play|ncaab:401920697|away|spread": {
-   "key": "play|ncaab:401920697|away|spread",
+  "play|ncaab:401906856|home|spread": {
+   "key": "play|ncaab:401906856|home|spread",
    "kind": "stackplay",
-   "team": "Vermont",
-   "odds": -106,
+   "team": "Purdue",
+   "odds": -115,
    "league": "ncaab",
    "units": 0.5,
    "lean": false,
@@ -58,53 +19,11 @@
     "college_games": "pass",
     "d1": "pass",
     "stack": "pass",
-    "price_2nd": "pass",
-    "card": "pass"
-   }
-  },
-  "play|ncaab:401911206|home|spread": {
-   "key": "play|ncaab:401911206|home|spread",
-   "kind": "stackplay",
-   "team": "Fordham",
-   "odds": -102,
-   "league": "ncaab",
-   "units": 0.5,
-   "lean": false,
-   "held": false,
-   "why": "",
-   "checks": {
-    "game": "pass",
-    "read": "pass",
-    "price_fresh": "pass",
-    "injuries": "pass",
-    "college_games": "pass",
-    "d1": "pass",
-    "stack": "pass",
-    "reasons": "pass: 'the stronger team' with the read at 50%, rated +284.3 raw (taken off)",
-    "price_2nd": "warn: posted -13.5 (-102), Action Network's consensus line has -12.5 (-118)",
-    "card": "pass"
-   }
-  },
-  "play|nba:401938765|away|ml": {
-   "key": "play|nba:401938765|away|ml",
-   "kind": "nbafloor",
-   "team": "Trail Blazers",
-   "odds": 106,
-   "league": "nba",
-   "units": 0.5,
-   "lean": false,
-   "held": false,
-   "why": "",
-   "checks": {
-    "game": "pass",
-    "read": "pass",
-    "price_fresh": "pass",
-    "injuries": "pass",
     "price_2nd": "pass",
     "card": "pass"
    }
   }
  },
- "updated": "2026-12-10T23:18Z",
+ "updated": "2026-12-11T16:00Z",
  "held": []
 }
