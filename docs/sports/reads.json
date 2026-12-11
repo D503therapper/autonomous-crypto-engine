@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-11T18:58Z",
+ "updated": "2026-12-11T19:22Z",
  "games": [
   {
    "id": "ncaab:401927372",
@@ -11,8 +11,8 @@
    "away": "Brescia",
    "home": "Evansville",
    "h1": null,
-   "why": "started",
-   "done": false,
+   "why": "final",
+   "done": true,
    "board": null,
    "lean": null
   },
@@ -264,9 +264,9 @@
     "team": "NC Central",
     "opp": "Drake",
     "market": "spread",
-    "line": 16.5,
-    "odds": -103,
-    "p": 0.505,
+    "line": 17.5,
+    "odds": -112,
+    "p": 0.507,
     "win_p": 0.045,
     "reasons": []
    }
@@ -640,8 +640,8 @@
    "emoji": "\ud83c\udfc8",
    "h1": {
     "team": "SC State",
-    "p": 0.639,
-    "tie": 0.031,
+    "p": 0.63,
+    "tie": 0.032,
     "name": "1st half"
    },
    "sport": "College Football",
@@ -649,18 +649,19 @@
    "start": "2026-12-12T17:00Z",
    "away": "Prairie View",
    "home": "SC State",
-   "why": "coin_flip",
+   "why": "no_value",
    "board": null,
    "lean": {
-    "team": "Prairie View",
-    "opp": "SC State",
-    "market": "spread",
-    "line": 7.5,
-    "odds": -111,
-    "p": 0.505,
-    "win_p": 0.28,
+    "team": "SC State",
+    "opp": "Prairie View",
+    "market": "ml",
+    "line": null,
+    "odds": -296,
+    "p": 0.676,
+    "win_p": 0.676,
     "reasons": [
-     "sharp money moving this way"
+     "the stronger team",
+     "opponent's body clock is off"
     ]
    }
   },
@@ -1087,6 +1088,36 @@
    }
   },
   {
+   "id": "nba:401910091",
+   "league": "nba",
+   "emoji": "\ud83c\udfc0",
+   "h1": {
+    "team": "Wizards",
+    "p": 0.492,
+    "tie": 0.037,
+    "name": "1st half"
+   },
+   "sport": "NBA",
+   "season": "regular season",
+   "start": "2026-12-13T00:00Z",
+   "away": "Hornets",
+   "home": "Wizards",
+   "why": "coin_flip",
+   "board": null,
+   "lean": {
+    "team": "Wizards",
+    "opp": "Hornets",
+    "market": "ml",
+    "line": null,
+    "odds": -120,
+    "p": 0.515,
+    "win_p": 0.515,
+    "reasons": [
+     "opponent drama: coach fired"
+    ]
+   }
+  },
+  {
    "id": "nhl:401892917",
    "league": "nhl",
    "emoji": "\ud83c\udfd2",
@@ -1173,6 +1204,36 @@
     "reasons": [
      "the stronger team",
      "sharp money moving this way"
+    ]
+   }
+  },
+  {
+   "id": "nba:401910092",
+   "league": "nba",
+   "emoji": "\ud83c\udfc0",
+   "h1": {
+    "team": "76ers",
+    "p": 0.534,
+    "tie": 0.036,
+    "name": "1st half"
+   },
+   "sport": "NBA",
+   "season": "regular season",
+   "start": "2026-12-13T00:30Z",
+   "away": "Magic",
+   "home": "76ers",
+   "why": "tight",
+   "board": null,
+   "lean": {
+    "team": "76ers",
+    "opp": "Magic",
+    "market": "ml",
+    "line": null,
+    "odds": -152,
+    "p": 0.579,
+    "win_p": 0.579,
+    "reasons": [
+     "the stronger team"
     ]
    }
   },
