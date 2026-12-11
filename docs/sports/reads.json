@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-11T18:41Z",
+ "updated": "2026-12-11T18:43Z",
  "games": [
   {
    "id": "ncaab:401927372",
@@ -969,6 +969,36 @@
    }
   },
   {
+   "id": "nba:401910090",
+   "league": "nba",
+   "emoji": "\ud83c\udfc0",
+   "h1": {
+    "team": "Grizzlies",
+    "p": 0.631,
+    "tie": 0.034,
+    "name": "1st half"
+   },
+   "sport": "NBA",
+   "season": "regular season",
+   "start": "2026-12-12T22:00Z",
+   "away": "Bucks",
+   "home": "Grizzlies",
+   "why": "coin_flip",
+   "board": null,
+   "lean": {
+    "team": "Grizzlies",
+    "opp": "Bucks",
+    "market": "spread",
+    "line": -8.5,
+    "odds": -110,
+    "p": 0.5,
+    "win_p": 0.717,
+    "reasons": [
+     "the stronger team"
+    ]
+   }
+  },
+  {
    "id": "ncaab:401906872",
    "league": "ncaab",
    "emoji": "\ud83c\udfc0",
@@ -1062,8 +1092,8 @@
    "emoji": "\ud83c\udfd2",
    "h1": {
     "team": "Mammoth",
-    "p": 0.42,
-    "tie": 0.295,
+    "p": 0.427,
+    "tie": 0.294,
     "name": "1st period"
    },
    "sport": "NHL",
@@ -1078,11 +1108,12 @@
     "opp": "Blackhawks",
     "market": "ml",
     "line": null,
-    "odds": -192,
-    "p": 0.651,
-    "win_p": 0.651,
+    "odds": -205,
+    "p": 0.664,
+    "win_p": 0.664,
     "reasons": [
-     "the stronger team"
+     "the stronger team",
+     "sharp money moving this way"
     ]
    }
   },
