@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-11T02:45Z",
+ "updated": "2026-12-11T02:47Z",
  "games": [
   {
    "id": "ncaab:401917565",
@@ -129,8 +129,8 @@
    "away": "Flames",
    "home": "Islanders",
    "h1": null,
-   "why": "started",
-   "done": false,
+   "why": "final",
+   "done": true,
    "board": null,
    "lean": null
   },
@@ -647,6 +647,21 @@
    "lean": null
   },
   {
+   "id": "nhl:401892904",
+   "league": "nhl",
+   "emoji": "\ud83c\udfd2",
+   "sport": "NHL",
+   "season": "regular season",
+   "start": "2026-12-11T02:50Z",
+   "away": "Capitals",
+   "home": "Kraken",
+   "h1": null,
+   "why": "started",
+   "done": false,
+   "board": null,
+   "lean": null
+  },
+  {
    "id": "nba:401937117",
    "league": "nba",
    "emoji": "\ud83c\udfc0",
@@ -744,8 +759,8 @@
    "emoji": "\ud83c\udfd2",
    "h1": {
     "team": "Flyers",
-    "p": 0.413,
-    "tie": 0.296,
+    "p": 0.428,
+    "tie": 0.294,
     "name": "1st period"
    },
    "sport": "NHL",
@@ -753,7 +768,7 @@
    "start": "2026-12-12T00:00Z",
    "away": "Flames",
    "home": "Flyers",
-   "why": "no_value",
+   "why": "tight",
    "board": null,
    "lean": {
     "team": "Flyers",
@@ -761,10 +776,11 @@
     "market": "ml",
     "line": null,
     "odds": -185,
-    "p": 0.628,
-    "win_p": 0.628,
+    "p": 0.657,
+    "win_p": 0.657,
     "reasons": [
      "sharp money moving this way",
+     "opponent on a back-to-back",
      "the stronger team"
     ]
    }
@@ -775,8 +791,8 @@
    "emoji": "\ud83c\udfd2",
    "h1": {
     "team": "Hurricanes",
-    "p": 0.513,
-    "tie": 0.276,
+    "p": 0.528,
+    "tie": 0.271,
     "name": "1st period"
    },
    "sport": "NHL",
@@ -792,10 +808,11 @@
     "market": "spread",
     "line": -1.5,
     "odds": -142,
-    "p": 0.618,
-    "win_p": 0.797,
+    "p": 0.65,
+    "win_p": 0.817,
     "reasons": [
      "the stronger team",
+     "opponent on a back-to-back",
      "sharp money moving this way"
     ]
    }
