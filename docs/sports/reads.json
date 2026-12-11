@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-11T19:27Z",
+ "updated": "2026-12-11T19:34Z",
  "games": [
   {
    "id": "ncaab:401927372",
@@ -463,8 +463,8 @@
    "emoji": "\ud83c\udfc0",
    "h1": {
     "team": "Oregon St",
-    "p": 0.859,
-    "tie": 0.023,
+    "p": 0.869,
+    "tie": 0.022,
     "name": "1st half"
    },
    "sport": "College Basketball",
@@ -478,10 +478,10 @@
     "team": "Lamar",
     "opp": "Oregon St",
     "market": "spread",
-    "line": 14.5,
-    "odds": -110,
-    "p": 0.501,
-    "win_p": 0.069,
+    "line": 15.5,
+    "odds": -114,
+    "p": 0.503,
+    "win_p": 0.062,
     "reasons": []
    }
   },
@@ -595,7 +595,7 @@
     "opp": "UC Irvine",
     "market": "spread",
     "line": 11.5,
-    "odds": -105,
+    "odds": -109,
     "p": 0.505,
     "win_p": 0.119,
     "reasons": [
@@ -882,8 +882,8 @@
    "emoji": "\ud83c\udfd2",
    "h1": {
     "team": "Lightning",
-    "p": 0.398,
-    "tie": 0.297,
+    "p": 0.392,
+    "tie": 0.298,
     "name": "1st period"
    },
    "sport": "NHL",
@@ -899,8 +899,8 @@
     "market": "spread",
     "line": 1.5,
     "odds": -185,
-    "p": 0.627,
-    "win_p": 0.411,
+    "p": 0.637,
+    "win_p": 0.422,
     "reasons": [
      "sharp money moving this way"
     ]
@@ -1081,7 +1081,7 @@
     "opp": "Golden Knights",
     "market": "spread",
     "line": 1.5,
-    "odds": -192,
+    "odds": -198,
     "p": 0.625,
     "win_p": 0.406,
     "reasons": []
@@ -1332,6 +1332,37 @@
    }
   },
   {
+   "id": "ncaab:401920957",
+   "league": "ncaab",
+   "emoji": "\ud83c\udfc0",
+   "h1": {
+    "team": "S Illinois",
+    "p": 0.56,
+    "tie": 0.043,
+    "name": "1st half"
+   },
+   "sport": "College Basketball",
+   "season": "regular season",
+   "start": "2026-12-13T01:00Z",
+   "away": "S Illinois",
+   "home": "Little Rock",
+   "why": "tight",
+   "board": null,
+   "lean": {
+    "team": "S Illinois",
+    "opp": "Little Rock",
+    "market": "ml",
+    "line": null,
+    "odds": -166,
+    "p": 0.61,
+    "win_p": 0.61,
+    "reasons": [
+     "the stronger team",
+     "rolling off a blowout win"
+    ]
+   }
+  },
+  {
    "id": "nba:401910094",
    "league": "nba",
    "emoji": "\ud83c\udfc0",
@@ -1389,6 +1420,37 @@
     "win_p": 0.41,
     "reasons": [
      "sharp money moving this way"
+    ]
+   }
+  },
+  {
+   "id": "nba:401910095",
+   "league": "nba",
+   "emoji": "\ud83c\udfc0",
+   "h1": {
+    "team": "Timberwolves",
+    "p": 0.519,
+    "tie": 0.037,
+    "name": "1st half"
+   },
+   "sport": "NBA",
+   "season": "regular season",
+   "start": "2026-12-13T02:00Z",
+   "away": "Timberwolves",
+   "home": "Suns",
+   "why": "coin_flip",
+   "board": null,
+   "lean": {
+    "team": "Timberwolves",
+    "opp": "Suns",
+    "market": "ml",
+    "line": null,
+    "odds": -134,
+    "p": 0.549,
+    "win_p": 0.549,
+    "reasons": [
+     "the stronger team",
+     "they just lost Jalen Green (26.9 minutes a night) to another team - a team short a rotation man falls short of its number for about 10 games"
     ]
    }
   },
