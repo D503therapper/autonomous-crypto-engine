@@ -41444,3 +41444,28 @@ error: failed to push some refs to 'https://githu
 [2026-12-11 12:17 UTC] crypto/breakout  equity $477.30 (-4.5%) 0 open  market DOWN
 [2026-12-11 12:17 UTC] crypto/hold_btc  equity $300.66 (-39.9%) 1 open  market DOWN
    social heat top: BTC 29 (29/0/0), PENGU 27 (27/0/0), MON 19 (19/0/0), ETH 19 (19/0/0), CKB 16 (16/0/0)
+   scanner: 948 tickers, sample: {'i': 'BTC_USD', 'h': '48802.41', 'l': '46167.46', 'a': '46889.78', 'v': '4629.5975', 'vv': '219608314.00', 'c': '-0.0272', 'b': '46887.76', 'k': '46887.77', 'oi': '0', 't': 1796991484195}
+   dex screen: PASS JOB@solana liq $176,812
+   dex screen: UNREACHABLE FINE@ethereum liq $124,026 - goplus partial data: cannot_sell_all unknown; honeypot.is unreachable
+   dex screen: REJECT TWO@solana liq $11,748,280 - holders unknown; lp holders unknown; rugcheck danger: Large Amount of LP Unlocked; rugcheck danger: Low Liquidity; rugcheck lp locked 0% < 95%; rugcheck score 62
+   dex screen: UNREACHABLE VEPE@ethereum liq $251,615 - goplus partial data: cannot_sell_all unknown; honeypot.is unreachable
+   dex screen: REJECT ICNT@base liq $119,794 - is_mintable; hidden_owner; owner_change_balance; top-10 holders 47%; lp locked 0% < 95%
+   social: reddit/CryptoMoonShots HTTP 403  (retry in 30 min)
+   social: reddit/SatoshiStreetBets HTTP 403  (retry in 30 min)
+   social: reddit/CryptoCurrency HTTP 403  (retry in 30 min)
+   social: reddit/memecoins HTTP 403  (retry in 30 min)
+   dex screen: UNREACHABLE FINE@ethereum liq $121,750 - goplus partial data: cannot_sell_all unknown; honeypot.is unreachable
+   dex screen: UNREACHABLE VEPE@ethereum liq $252,745 - goplus partial data: cannot_sell_all unknown; honeypot.is unreachable
+   listings: coinbase failed (1x, retry in 30s): TimeoutError: The read operation timed out
+   dex screen: UNREACHABLE FINE@ethereum liq $123,868 - goplus partial data: cannot_sell_all unknown; honeypot.is unreachable
+   dex scanner: 2,262 pools (solana 1,514 / base 458 / ethereum 290), refresh cycle 89s (hot 85s), 2242 calls (87 feed, 429s 1, failed 1), 64,552 refreshed (11050 no pair), +82 added / -63 dropped (dead 56, stale 7, cap 0), movers 0 + warming 0 -> queued 0, screened 0 (passed 0), bought 0
+[2026-12-11 13:05 UTC] crypto/early_mover equity $0.00 (-100.0%) 0 open  market DOWN
+[2026-12-11 13:05 UTC] crypto/mover     equity $65.39 (-86.9%) 1 open  market DOWN
+[2026-12-11 13:05 UTC] crypto/announce  equity $480.79 (-3.8%) 0 open  market DOWN
+[2026-12-11 13:05 UTC] crypto/chaser    equity $500.00 (+0.0%) 0 open  market DOWN
+[2026-12-11 13:05 UTC] crypto/social_heat equity $274.22 (-45.2%) 1 open  market DOWN
+[2026-12-11 13:05 UTC] crypto/breakout10 equity $385.19 (-23.0%) 0 open  market DOWN
+[2026-12-11 13:05 UTC] crypto/momentum  equity $418.69 (-16.3%) 0 open  market DOWN
+[2026-12-11 13:05 UTC] crypto/breakout  equity $477.30 (-4.5%) 0 open  market DOWN
+[2026-12-11 13:05 UTC] crypto/hold_btc  equity $299.67 (-40.1%) 1 open  market DOWN
+   social heat top: BTC 40 (40/0/0), PENGU 32 (32/0/0), STRK 24 (24/0/0), PONS 22 (16/0/6), ETH 21 (21/0/0)
