@@ -35457,6 +35457,43 @@ def test_daily_1210_the_non_league_road_favorites_rank_weight_comes_off_at_its_j
     assert "deep_1112_spread_w" not in src[src.index("def ncaab_spread_stack"):src.index("def mark_ncaab_spread_stack")]
 
 
+def test_daily_1211_the_top_scorer_sat_spread_rank_weight_comes_off_at_its_judge_from_the_12_12_games_and_the_stack_keeps_it():
+    """12/11 lead tracker: the built 11/3 spread-rank weight on a college hoops side whose top scorer missed its last
+    game (-0.03) carried its own judge in its SPORTS_FINDINGS entry - "judge at 50: ... the spread side covering 50%+ =
+    the weights come off" (the 12/6 read missed it: the rule was never in a code comment). Its tag's first 50 graded
+    covered 26-24, all 58 to 12/10 31-27. From the 12/12 Pacific games the rank weight is off
+    (sports.NCAAB_TOP_OUT_RANK_OFF_FROM); a game before that day and the switch at None read as built; the stamp and
+    the tracker tag keep logging; THE ½u SPREAD STACK IS NOT TOUCHED - it still reads the fact both ways (the stack
+    play is judged on its own record), and the dog's -2 / the favorite's -2 are not at their size."""
+    import sports_leads as sl
+    assert sports.NCAAB_TOP_OUT_RANK_OFF_FROM == "2026-12-12"
+    assert sports.NCAAB_TOP_OUT_SPREAD_W == 0.03 and sports.NCAAB_TOP_OUT_PTS == 2 and sports.NCAAB_TOP_OUT_FAV_W == -0.02
+
+    def side(start, top=True, **kw):
+        return dict({"game_id": "ncaab:1", "league": "ncaab", "market": "spread", "side": "home", "home": True,
+                     "line": -4.5, "start": start, "reasons": [], "odds": -110, "neutral": False, "p": 0.5,
+                     "top_out": top}, **kw)
+    before, after = "2026-12-12T03:00Z", "2026-12-13T03:00Z"          # 7 PM Pacific on 12/11 / on 12/12
+    assert abs(sports.rank_p(side(before)) - sports.rank_p(side(before, False)) + 0.03) < 1e-9     # as built
+    assert sports.ncaab_top_out_rank_w(side(before)) == -0.03
+    assert sports.rank_p(side(after)) == sports.rank_p(side(after, False))                         # off at its judge
+    assert sports.ncaab_top_out_rank_w(side(after)) == 0
+    for st in (before, after):                                         # the stack keeps the fact, both benches
+        assert sports.ncaab_top_out_spread_w(side(st)) == -0.03
+        assert sports.ncaab_spread_stack(side(st)) == (-0.03, 1)
+        assert sports.ncaab_spread_stack(side(st, False, opp_top_out=True)) == (0.03, 1)
+        assert "college hoops spread side, top scorer missed its last game (fade)" in sl.spread_tags(side(st), sports)
+    assert sports.ncaab_top_out_rank_w(side(after, market="ml")) == 0 and sports.ncaab_top_out_rank_w(side(after, False)) == 0
+    assert sports.ncaab_top_out_rank_w({"league": "ncaab", "market": "spread", "top_out": True}) == -0.03   # no start = the old rule
+    keep = sports.NCAAB_TOP_OUT_RANK_OFF_FROM
+    try:
+        sports.NCAAB_TOP_OUT_RANK_OFF_FROM = None                      # the switch: as built
+        assert sports.ncaab_top_out_rank_w(side(after)) == -0.03
+        assert abs(sports.rank_p(side(after)) - sports.rank_p(side(after, False)) + 0.03) < 1e-9
+    finally:
+        sports.NCAAB_TOP_OUT_RANK_OFF_FROM = keep
+
+
 if __name__ == "__main__":
     os.environ.pop("ODDS_API_KEY", None)                 # (11/2: tests never spend the owner's Odds API credits)
     import sports_http as _sh
