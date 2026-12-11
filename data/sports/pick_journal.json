@@ -11819,5 +11819,82 @@
   "score": "3-1",
   "margin": 2.0,
   "pnl_units": 0.38
+ },
+ {
+  "date": "2026-12-10",
+  "kind": "play",
+  "lean": false,
+  "tier": "value",
+  "league": "nba",
+  "game_id": "nba:401938765",
+  "team": "Trail Blazers",
+  "opp": "Mavericks",
+  "home": false,
+  "market": "ml",
+  "line": null,
+  "odds": 106,
+  "posted": "2026-12-10T23:18Z",
+  "price_says": 0.485,
+  "win_p": 0.4687738260320933,
+  "own_read": 0.509,
+  "weighed": null,
+  "dog_p": 0.5088,
+  "edge_own": -0.034278021735957065,
+  "near_lock": false,
+  "units": 0.5,
+  "reasons": [
+   "the NBA dog score backs it: +4.2 (our read +0.2 points on the price, every NBA dog study weighed on a 13-game slate)"
+  ],
+  "angles": {
+   "blew_lead": false,
+   "comeback": false,
+   "games_in": 23,
+   "last_margin": -14.0,
+   "last_ot": false,
+   "last_pts": 88.0,
+   "last_upset": false,
+   "last_year_wp": 0.512,
+   "lose_streak": 1,
+   "opp_blew_lead": false,
+   "opp_comeback": false,
+   "opp_heavy_last": false,
+   "opp_last_margin": -7.0,
+   "opp_last_ot": false,
+   "opp_last_pts": 122.0,
+   "opp_last_upset": false,
+   "opp_pace": 99.48,
+   "opp_rest": 5,
+   "pace": 100.61,
+   "record": [
+    15,
+    8
+   ],
+   "rest": 4,
+   "slate": 13,
+   "spread_gap": -0.0176,
+   "total": 226.5,
+   "total_vs_league": 1.0,
+   "win_streak": 0
+  },
+  "injuries_seen": {},
+  "ours_out": [
+   "Jrue Holiday (G)",
+   "Damian Lillard (G)",
+   "Vit Krejci (G)",
+   "Shaedon Sharpe (G)"
+  ],
+  "theirs_out": [
+   "Dereck Lively II (C)",
+   "Tarik Biberovic (F)",
+   "Sergio de Larrea (F)"
+  ],
+  "goalie_roles": null,
+  "public": null,
+  "close": 106,
+  "beat_close_pts": 0.0,
+  "result": "lost",
+  "score": "95-129",
+  "margin": -34.0,
+  "pnl_units": -0.5
  }
 ]

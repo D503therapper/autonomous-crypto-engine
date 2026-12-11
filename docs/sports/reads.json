@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-11T03:40Z",
+ "updated": "2026-12-11T03:52Z",
  "games": [
   {
    "id": "ncaab:401917565",
@@ -722,6 +722,21 @@
    "lean": null
   },
   {
+   "id": "nba:401937117",
+   "league": "nba",
+   "emoji": "\ud83c\udfc0",
+   "sport": "NBA",
+   "season": "regular season",
+   "start": "2026-12-11T03:30Z",
+   "away": "Rockets",
+   "home": "Clippers",
+   "h1": null,
+   "why": "started",
+   "done": false,
+   "board": null,
+   "lean": null
+  },
+  {
    "id": "ncaab:401926231",
    "league": "ncaab",
    "emoji": "\ud83c\udfc0",
@@ -837,7 +852,7 @@
     "opp": "Islanders",
     "market": "spread",
     "line": -1.5,
-    "odds": -142,
+    "odds": -130,
     "p": 0.65,
     "win_p": 0.817,
     "reasons": [
@@ -881,8 +896,8 @@
    "emoji": "\ud83c\udfc0",
    "h1": {
     "team": "Tennessee St",
-    "p": 0.76,
-    "tie": 0.033,
+    "p": 0.799,
+    "tie": 0.029,
     "name": "1st half"
    },
    "sport": "College Basketball",
@@ -899,7 +914,35 @@
     "line": 12.5,
     "odds": -115,
     "p": 0.507,
-    "win_p": 0.156,
+    "win_p": 0.118,
+    "reasons": []
+   }
+  },
+  {
+   "id": "ncaab:401918963",
+   "league": "ncaab",
+   "emoji": "\ud83c\udfc0",
+   "h1": {
+    "team": "NC State",
+    "p": 0.933,
+    "tie": 0.013,
+    "name": "1st half"
+   },
+   "sport": "College Basketball",
+   "season": "regular season",
+   "start": "2026-12-12T00:00Z",
+   "away": "UNC Greensboro",
+   "home": "NC State",
+   "why": "coin_flip",
+   "board": null,
+   "lean": {
+    "team": "UNC Greensboro",
+    "opp": "NC State",
+    "market": "spread",
+    "line": 24.5,
+    "odds": -105,
+    "p": 0.52,
+    "win_p": 0.022,
     "reasons": []
    }
   },
@@ -971,7 +1014,7 @@
    "emoji": "\ud83c\udfc0",
    "h1": {
     "team": "Tennessee",
-    "p": 0.501,
+    "p": 0.502,
     "tie": 0.044,
     "name": "1st half"
    },
@@ -1148,7 +1191,7 @@
    "emoji": "\ud83c\udfc0",
    "h1": {
     "team": "San Diego St",
-    "p": 0.852,
+    "p": 0.853,
     "tie": 0.024,
     "name": "1st half"
    },
@@ -1163,9 +1206,9 @@
     "team": "San Diego St",
     "opp": "Montana St",
     "market": "spread",
-    "line": -14.0,
-    "odds": -109,
-    "p": 0.501,
+    "line": -14.5,
+    "odds": -105,
+    "p": 0.5,
     "win_p": 0.928,
     "reasons": [
      "the stronger team",
@@ -1180,7 +1223,7 @@
    "emoji": "\ud83c\udfc0",
    "h1": {
     "team": "UC Irvine",
-    "p": 0.804,
+    "p": 0.801,
     "tie": 0.029,
     "name": "1st half"
    },
@@ -1196,9 +1239,9 @@
     "opp": "UC Irvine",
     "market": "spread",
     "line": 11.5,
-    "odds": -109,
+    "odds": -114,
     "p": 0.505,
-    "win_p": 0.116,
+    "win_p": 0.119,
     "reasons": [
      "off a tune-up against a school that isn't Division I while UC Irvine just played a real game - teams in that spot beat the spread in 8 of 9 seasons"
     ]

@@ -1,17 +1,17 @@
 {
  "all": {
-  "n": 192,
+  "n": 193,
   "beat": 72,
-  "same": 73,
+  "same": 74,
   "worse": 47,
-  "avg_pts": 0.37
+  "avg_pts": 0.36
  },
  "unit_plays": {
-  "n": 192,
+  "n": 193,
   "beat": 72,
-  "same": 73,
+  "same": 74,
   "worse": 47,
-  "avg_pts": 0.37
+  "avg_pts": 0.36
  },
  "by_kind": {
   "dog": {
@@ -29,11 +29,11 @@
    "avg_pts": 1.16
   },
   "play": {
-   "n": 132,
+   "n": 133,
    "beat": 51,
-   "same": 48,
+   "same": 49,
    "worse": 33,
-   "avg_pts": 0.39
+   "avg_pts": 0.38
   },
   "solo": {
    "n": 1,
@@ -52,11 +52,11 @@
    "avg_pts": 0.55
   },
   "nba": {
-   "n": 24,
+   "n": 25,
    "beat": 14,
-   "same": 6,
+   "same": 7,
    "worse": 4,
-   "avg_pts": 0.99
+   "avg_pts": 0.95
   },
   "ncaab": {
    "n": 40,
@@ -2956,6 +2956,20 @@
    "pts": 0.9,
    "units": 0.5,
    "result": "won"
+  },
+  {
+   "date": "2026-12-10",
+   "kind": "play",
+   "lean": false,
+   "league": "nba",
+   "team": "Trail Blazers",
+   "market": "ml",
+   "line": null,
+   "odds": 106,
+   "close": 106,
+   "pts": 0.0,
+   "units": 0.5,
+   "result": "lost"
   }
  ]
 }
