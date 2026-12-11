@@ -1,17 +1,17 @@
 {
  "all": {
-  "n": 188,
-  "beat": 69,
+  "n": 190,
+  "beat": 71,
   "same": 73,
   "worse": 46,
-  "avg_pts": 0.36
+  "avg_pts": 0.37
  },
  "unit_plays": {
-  "n": 188,
-  "beat": 69,
+  "n": 190,
+  "beat": 71,
   "same": 73,
   "worse": 46,
-  "avg_pts": 0.36
+  "avg_pts": 0.37
  },
  "by_kind": {
   "dog": {
@@ -29,11 +29,11 @@
    "avg_pts": 1.16
   },
   "play": {
-   "n": 129,
-   "beat": 48,
+   "n": 131,
+   "beat": 50,
    "same": 48,
    "worse": 33,
-   "avg_pts": 0.37
+   "avg_pts": 0.38
   },
   "solo": {
    "n": 1,
@@ -59,11 +59,11 @@
    "avg_pts": 0.99
   },
   "ncaab": {
-   "n": 38,
-   "beat": 16,
+   "n": 40,
+   "beat": 18,
    "same": 10,
    "worse": 12,
-   "avg_pts": 0.34
+   "avg_pts": 0.39
   },
   "ncaaf": {
    "n": 44,
@@ -2900,6 +2900,34 @@
    "pts": -0.7,
    "units": 0.5,
    "result": "lost"
+  },
+  {
+   "date": "2026-12-10",
+   "kind": "play",
+   "lean": false,
+   "league": "ncaab",
+   "team": "Vermont",
+   "market": "spread",
+   "line": 4.5,
+   "odds": -106,
+   "close": -107,
+   "pts": 0.2,
+   "units": 0.5,
+   "result": "won"
+  },
+  {
+   "date": "2026-12-10",
+   "kind": "play",
+   "lean": false,
+   "league": "ncaab",
+   "team": "Fordham",
+   "market": "spread",
+   "line": -13.5,
+   "odds": -102,
+   "close": -113,
+   "pts": 2.6,
+   "units": 0.5,
+   "result": "won"
   }
  ]
 }
