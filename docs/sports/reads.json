@@ -1,38 +1,6 @@
 {
- "updated": "2026-12-11T16:14Z",
+ "updated": "2026-12-11T16:27Z",
  "games": [
-  {
-   "id": "ncaab:401926231",
-   "league": "ncaab",
-   "emoji": "\ud83c\udfc0",
-   "h1": {
-    "team": "UTSA",
-    "p": 0.51,
-    "tie": 0.043,
-    "name": "1st half"
-   },
-   "sport": "College Basketball",
-   "season": "regular season",
-   "start": "2026-12-11T17:00Z",
-   "away": "Denver",
-   "home": "UTSA",
-   "why": "coin_flip",
-   "board": null,
-   "lean": {
-    "team": "UTSA",
-    "opp": "Denver",
-    "market": "ml",
-    "line": null,
-    "odds": -127,
-    "p": 0.542,
-    "win_p": 0.542,
-    "reasons": [
-     "opponent's body clock is off",
-     "the other side has beaten its spreads by 9.6 more a game this season - the market chases that too far (8 of 8 seasons)",
-     "the turnover matchup is ours by 7.0 a 100 possessions (what each team forces against what it gives away) - the dog on the wrong end of that lost -17% to its price (5 of 5 seasons)"
-    ]
-   }
-  },
   {
    "id": "ncaab:401912236",
    "league": "ncaab",
@@ -473,18 +441,14 @@
    "why": "coin_flip",
    "board": null,
    "lean": {
-    "team": "Oregon St",
-    "opp": "Lamar",
+    "team": "Lamar",
+    "opp": "Oregon St",
     "market": "spread",
-    "line": -13.5,
-    "odds": -112,
-    "p": 0.502,
-    "win_p": 0.933,
-    "reasons": [
-     "the stronger team",
-     "sharp money moving this way",
-     "opponent's body clock is off"
-    ]
+    "line": 14.5,
+    "odds": -115,
+    "p": 0.501,
+    "win_p": 0.069,
+    "reasons": []
    }
   },
   {
@@ -699,7 +663,7 @@
    "emoji": "\ud83c\udfd2",
    "h1": {
     "team": "Devils",
-    "p": 0.371,
+    "p": 0.38,
     "tie": 0.299,
     "name": "1st period"
    },
@@ -715,9 +679,9 @@
     "opp": "Devils",
     "market": "spread",
     "line": 1.5,
-    "odds": -244,
-    "p": 0.672,
-    "win_p": 0.456,
+    "odds": -225,
+    "p": 0.655,
+    "win_p": 0.437,
     "reasons": []
    }
   },
@@ -944,8 +908,8 @@
    "emoji": "\ud83c\udfd2",
    "h1": {
     "team": "Sabres",
-    "p": 0.365,
-    "tie": 0.299,
+    "p": 0.392,
+    "tie": 0.298,
     "name": "1st period"
    },
    "sport": "NHL",
@@ -960,9 +924,9 @@
     "opp": "Sabres",
     "market": "spread",
     "line": 1.5,
-    "odds": -244,
-    "p": 0.69,
-    "win_p": 0.472,
+    "odds": -192,
+    "p": 0.637,
+    "win_p": 0.422,
     "reasons": []
    }
   },
@@ -1000,8 +964,8 @@
    "emoji": "\ud83c\udfd2",
    "h1": {
     "team": "Mammoth",
-    "p": 0.408,
-    "tie": 0.296,
+    "p": 0.42,
+    "tie": 0.295,
     "name": "1st period"
    },
    "sport": "NHL",
@@ -1016,9 +980,9 @@
     "opp": "Blackhawks",
     "market": "ml",
     "line": null,
-    "odds": -172,
-    "p": 0.628,
-    "win_p": 0.628,
+    "odds": -192,
+    "p": 0.651,
+    "win_p": 0.651,
     "reasons": [
      "the stronger team"
     ]
@@ -1058,8 +1022,8 @@
    "emoji": "\ud83c\udfd2",
    "h1": {
     "team": "Panthers",
-    "p": 0.404,
-    "tie": 0.297,
+    "p": 0.415,
+    "tie": 0.295,
     "name": "1st period"
    },
    "sport": "NHL",
@@ -1074,11 +1038,12 @@
     "opp": "Red Wings",
     "market": "ml",
     "line": null,
-    "odds": -167,
-    "p": 0.62,
-    "win_p": 0.62,
+    "odds": -185,
+    "p": 0.642,
+    "win_p": 0.642,
     "reasons": [
-     "the stronger team"
+     "the stronger team",
+     "sharp money moving this way"
     ]
    }
   },
@@ -1209,8 +1174,8 @@
    "emoji": "\ud83c\udfd2",
    "h1": {
     "team": "Kings",
-    "p": 0.438,
-    "tie": 0.292,
+    "p": 0.453,
+    "tie": 0.29,
     "name": "1st period"
    },
    "sport": "NHL",
@@ -1225,11 +1190,12 @@
     "opp": "Canucks",
     "market": "ml",
     "line": null,
-    "odds": -233,
-    "p": 0.676,
-    "win_p": 0.676,
+    "odds": -265,
+    "p": 0.702,
+    "win_p": 0.702,
     "reasons": [
-     "the stronger team"
+     "the stronger team",
+     "sharp money moving this way"
     ]
    }
   },
@@ -1271,7 +1237,7 @@
    "emoji": "\ud83c\udfd2",
    "h1": {
     "team": "Predators",
-    "p": 0.361,
+    "p": 0.38,
     "tie": 0.299,
     "name": "1st period"
    },
@@ -1287,9 +1253,9 @@
     "opp": "Predators",
     "market": "spread",
     "line": 1.5,
-    "odds": -278,
-    "p": 0.691,
-    "win_p": 0.477,
+    "odds": -225,
+    "p": 0.655,
+    "win_p": 0.437,
     "reasons": []
    }
   }
