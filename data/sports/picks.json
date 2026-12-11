@@ -42496,6 +42496,7 @@
     ],
     "day_game_me": false,
     "dec": 1.704225352112676,
+    "decider": {},
     "dog_ctx": {
      "cw5": 0,
      "hits_top": false,
@@ -42514,6 +42515,10 @@
     "fbs_game": null,
     "fired_on": null,
     "first_timer": false,
+    "flow": {
+     "a": "1,0,0",
+     "h": "2,0,1"
+    },
     "form_state": [
      -3.0,
      -2,
@@ -42588,10 +42593,12 @@
     "rep_off_wait": {},
     "rep_status": {},
     "rested_vs_b2b": false,
-    "result": null,
+    "result": "won",
     "revenge": false,
     "road_opener": false,
+    "score": "Blues 1 @ Mammoth 3",
     "season_games": null,
+    "settled": "2026-12-11T04:45Z",
     "shelled": false,
     "side": "home",
     "sold": [],
@@ -42624,12 +42631,14 @@
    }
   ],
   "p_hit": 0.5679,
-  "pnl": 0.0,
+  "pnl": 70.42,
   "posted": "2026-12-10T16:00Z",
   "round": 1,
+  "settled": "2026-12-11T04:45Z",
   "stake": 100.0,
-  "status": "open",
-  "tier": "value"
+  "status": "won",
+  "tier": "value",
+  "units": 0.5
  },
  {
   "american": -106,
