@@ -1,64 +1,3 @@
-tennis reads: 0 matches
-1H line log: 0 rows (0 with a 1st-half line) from 119 AN games
-source check (4.3s): plain requests answered by 242 of 245 sources - quiet: espn_depth_ncaaf, rotowire_ncaab, rotowire_ncaaf
-sync: 134763 games stored, 52 calls, 0 failed, 10s
-odds history: 0 games got odds, 55 calls, 0 failed, 7s
-player stats: 0 box scores added, 0 to fetch, 0 failed, 1s
-weather: 28 games got weather, 0 new stadiums located, 4s
-4th-down rates: 32 NFL teams
-news: 0 new drama tags
-goalies: 4 games on the page, 4 matched, 4 confirmed
-qb depth charts: {} read, 0s
-nfl starters (snap counts): 0 teams read
-nba rosters: 30 teams as of 2026-12-11, 0 failed, 0 moves
-beat the close: unit plays 73 of 194 better than the close, avg +0.4 pts
-tuned in 178s: mlb trust 4% acc 58.6%, nba trust 2% acc 70.2%, ncaab trust 4% acc 70.0%, ncaaf trust 13% acc 66.7%, nfl trust 31% acc 67.2%, nhl trust 2% acc 57.9%
-cover study: nba big favorites covered 50% of 3738 (adjust +0.00); ncaab big favorites covered 49% of 13381 (adjust -0.02); ncaaf big favorites covered 50% of 3860 (adjust +0.05); nfl big favorites covered 48% of 538 (adjust +0.01)
-comeback study: nfl 2395 games s=1.3 w=1.50 m=+0.0 loss 0.478->0.469; ncaaf 6800 games s=1.2 w=1.25 m=+0.0 loss 0.377->0.374; nba 10582 games s=1.7 w=1.75 m=+0.0 loss 0.508->0.473; mlb 19858 games s=0.9 w=0.75 m=+0.0 loss 0.455->0.455; nhl 10555 games s=1.2 w=1.50 m=+0.0 loss 0.509->0.506; ncaab 31516 games s=1.3 w=1.50 m=-0.1 loss 0.429->0.412
-halves study: nfl 2404 games: 1st half gets 52% of the edge (sd 10.24), 2nd 40%; 1st half leader wins 78%, tied 7%; ncaaf 6801 games: 1st half gets 60% of the edge (sd 11.79), 2nd 43%; 1st half leader wins 81%, tied 7%; nba 10582 games: 1st half gets 60% of the edge (sd 10.87), 2nd 43%; 1st half leader wins 74%, tied 3%; ncaab 31516 games: 1st half gets 63% of the edge (sd 9.14), 2nd 52%; 1st half leader wins 77%, tied 4%; mlb 20092 games: first 5 innings gets 67% of the edge (sd 3.34), 2nd 23%; first 5 innings leader wins 83%, tied 15%; nhl 10556 games: 1st period gets 28% of the edge (sd 1.3), 2nd 78%; 1st period leader wins 74%, tied 34%
-lines study: nhl 21112 team-games, loss 0.607->0.584; mlb 40186 team-games, loss 0.654->0.636
-spread/moneyline study: {'nfl': (0.5148, False), 'ncaaf': (0.4878, False), 'nba': (0.5289, False), 'ncaab': (0.4905, False)}
-hockey study: ['backup', 'b2b', 'rest', 'travel'] 0.66549 vs line 0.66593
-all: following hit 69.0% vs 68.2% the price said over 245577 (edge +0.8% older, +0.9% newer, z 9.84) -> watch only
-streak: following hit 64.2% vs 63.6% the price said over 73554 (edge +0.7% older, +0.6% newer, z 3.7) -> watch only
-rate: following hit 71.1% vs 70.1% the price said over 172023 (edge +0.9% older, +1.0% newer, z 9.41) -> watch only
-streak|total: following hit 50.2% vs 50.0% the price said over 12722 (edge +0.5% older, -0.1% newer, z 0.43) -> watch only
-streak|fav_ml: following hit 72.7% vs 71.8% the price said over 38595 (edge +1.0% older, +0.9% newer, z 4.29) -> watch only
-streak|fav_cover: following hit 49.6% vs 50.0% the price said over 8219 (edge -1.3% older, +0.5% newer, z -0.69) -> watch only
-streak|home: following hit 62.3% vs 61.6% the price said over 14018 (edge +1.0% older, +0.4% newer, z 1.95) -> watch only
-rate|total: following hit 51.0% vs 50.0% the price said over 4019 (edge +1.3% older, +0.7% newer, z 1.21) -> watch only
-rate|fav_ml: following hit 73.8% vs 72.9% the price said over 120616 (edge +0.9% older, +1.1% newer, z 7.85) -> watch only
-rate|fav_cover: following hit 48.8% vs 50.0% the price said over 1928 (edge +0.1% older, -2.5% newer, z -1.05) -> watch only
-rate|home: following hit 66.6% vs 65.5% the price said over 45460 (edge +1.1% older, +1.0% newer, z 5.5) -> watch only
-nfl|streak: following hit 59.1% vs 59.9% the price said over 1625 (edge -2.7% older, +1.2% newer, z -0.66) -> watch only
-nfl|rate: following hit 65.5% vs 65.2% the price said over 4324 (edge +0.1% older, +0.5% newer, z 0.44) -> watch only
-ncaaf|streak: following hit 70.0% vs 69.5% the price said over 7734 (edge -0.2% older, +1.4% newer, z 1.17) -> watch only
-ncaaf|rate: following hit 72.2% vs 71.5% the price said over 24254 (edge +0.8% older, +0.6% newer, z 2.73) -> watch only
-nba|streak: following hit 61.2% vs 61.3% the price said over 10131 (edge -0.1% older, -0.0% newer, z -0.15) -> watch only
-nba|rate: following hit 68.3% vs 68.6% the price said over 24689 (edge -0.3% older, -0.3% newer, z -1.12) -> watch only
-ncaab|streak: following hit 68.1% vs 67.2% the price said over 37992 (edge +1.2% older, +0.6% newer, z 4.08) -> watch only
-ncaab|rate: following hit 72.7% vs 71.4% the price said over 107731 (edge +1.4% older, +1.3% newer, z 10.45) -> watch only
-mlb|streak: following hit 53.7% vs 53.6% the price said over 10773 (edge +0.6% older, -0.4% newer, z 0.16) -> watch only
-mlb|rate: following hit 60.7% vs 59.5% the price said over 5362 (edge +0.0% older, +2.3% newer, z 1.73) -> watch only
-nhl|streak: following hit 56.8% vs 55.4% the price said over 5299 (edge +1.5% older, +1.4% newer, z 2.09) -> watch only
-nhl|rate: following hit 61.9% vs 60.8% the price said over 5663 (edge +0.2% older, +1.9% newer, z 1.65) -> watch only
-proven: ncaab|rate|fav_cover, ncaaf|rate|total
-ACTIVE nhl saturday: favorites win 95-33 (prices said 75.2) (9 straight) -> coin flip · next: Devils @ Bruins, Canadiens @ Blue Jackets, Penguins @ Lightning
-ACTIVE ncaaf big favorite: home team wins 482-251 (prices said 466.4) (9 straight) -> coin flip · next: Mercer @ Montana St, Prairie View @ SC State, Youngstown St @ S Dakota St
-ACTIVE ncaab big favorite: home team wins 831-177 (prices said 824.7) (10 straight) -> coin flip · next: Tennessee St @ W Illinois, Army @ Columbia, UNC Greensboro @ NC State
-ACTIVE ncaab big favorite: favorites win 879-129 (prices said 874.4) (10 straight) -> coin flip · next: Tennessee St @ W Illinois, Army @ Columbia, UNC Greensboro @ NC State
-ACTIVE nhl tuesday: over 62-39 (6 straight) -> coin flip
-ACTIVE nhl big favorite: favorites win 37-8 (prices said 32.6) (7 straight) -> coin flip · next: Islanders @ Hurricanes, Canucks @ Kings
-ACTIVE mlb monday: over 146-116 (6 straight) -> coin flip
-ACTIVE ncaaf saturday: home team wins 655-445 (prices said 647.2) (8 straight) -> coin flip · next: Prairie View @ SC State, Youngstown St @ S Dakota St, Navy @ Army
-totals study: {'nfl': (0.5462, True), 'ncaaf': (0.4959, False), 'nba': (0.5186, False), 'ncaab': (0.5212, False), 'mlb': (0.4862, False), 'nhl': (0.4858, False)}
-public splits: 50 upcoming games
-   ncaab web injuries: only 5 rows - not used
-   ncaab injury page: 10 stale rows dropped (a note dated before a game the player played since)
-   ncaab injury page: 365 schools (129 players), 365 matched, 0 unmatched
-   ncaaf web injuries: only 5 rows - not used
-   ncaaf injury page: 222 stale rows dropped (a note dated before a game the player played since)
-   ncaaf injury page: 138 schools (588 players), 138 matched, 0 unmatched
    one voice: the main read fights Iowa 164 (37.9% vs the 37.9% the price needs) - no early play
    one voice: the main read fights Heat -133 (53.8% vs the 57.1% the price needs) - no early play
    ncaaf web injuries: only 5 rows - not used
@@ -2994,6 +2933,67 @@ tennis odds: 2 singles matches priced (bovada)
 tennis reads: 0 matches
 1H line log: 0 rows (0 with a 1st-half line) from 136 AN games
 source check (5.0s): plain requests answered by 242 of 245 sources - quiet: espn_depth_ncaaf, rotowire_ncaab, rotowire_ncaaf
+CARD CHECK (render) 2026-12-12: Penguins 124: Andrei Vasilevskiy's numbers on the card for the Lightning with nobody confirming him in net: 🥅 Andrei Vasilevskiy, in net last time out for the Lightning, can't keep the puck out lately: a 0.866 save % (
+CARD CHECK (render) 2026-12-12: Penguins 124: said twice on the card: 🥊 3 times this year the Lightning got blown out in their own building, the last two 6-2 by the Senators and 5-
+CARD AUDIT: SHORT on the San Francisco card (2026-12-12): a short card: 5 fact lines on a unit play, the floor is 6 - the engine holds no more facts for this side (a new season, a team we don't fully see, or a side with little going for it but the price) - ""
+CARD AUDIT: SHORT on the SC Upstate card (2026-12-12): a short card: 5 fact lines on a unit play, the floor is 6 - the engine holds no more facts for this side (a new season, a team we don't fully see, or a side with little going for it but the price) - ""
+sync: 134833 games stored, 52 calls, 0 failed, 8s
+odds history: 0 games got odds, 55 calls, 0 failed, 7s
+player stats: 0 box scores added, 0 to fetch, 0 failed, 1s
+weather: 34 games got weather, 0 new stadiums located, 4s
+4th-down rates: 32 NFL teams
+news: 0 new drama tags
+goalies: 13 games on the page, 13 matched, 11 confirmed
+qb depth charts: {} read, 0s
+nfl starters (snap counts): 0 teams read
+nba rosters: 30 teams as of 2026-12-12, 0 failed, 0 moves
+beat the close: unit plays 73 of 194 better than the close, avg +0.4 pts
+public splits: 120 upcoming games
+   ncaab web injuries: only 5 rows - not used
+   ncaab injury page: 9 stale rows dropped (a note dated before a game the player played since)
+   ncaab injury page: 365 schools (133 players), 365 matched, 0 unmatched
+   ncaaf web injuries: only 5 rows - not used
+   ncaaf injury page: 222 stale rows dropped (a note dated before a game the player played since)
+   ncaaf injury page: 138 schools (588 players), 138 matched, 0 unmatched
+   one voice: the main read fights Iowa 164 (37.8% vs the 37.9% the price needs) - no early play
+   one voice: the main read fights Texas Tech 215 (31.7% vs the 31.7% the price needs) - no early play
+   ncaaf web injuries: only 5 rows - not used
+   ncaaf injury page: 222 stale rows dropped (a note dated before a game the player played since)
+   ncaaf injury page: 138 schools (588 players), 138 matched, 0 unmatched
+   ncaab web injuries: only 5 rows - not used
+   ncaab injury page: 9 stale rows dropped (a note dated before a game the player played since)
+   ncaab injury page: 365 schools (134 players), 365 matched, 0 unmatched
+   no units on Florida St: missing A. Robinson II, S. Abaev, C. Paul, A. Swinton
+   no units on Alabama: missing J. Davis-Fleming, T. Bouie, K. Bristow
+   no units on St John's: missing Z. Maronka, D. Freeman
+   no units on Clemson: missing H. Reynolds, Z. Foster, C. Welling
+   no units on Seton Hall: missing D. Jones, S. Wilcher, E. Fisher, T. Parker
+   no units on Michigan: missing L. Cosby, B. McCoy Jr., O. Goodman, M. Thiam
+   no units on Northwestern: missing J. Hodge, R. Soulis, L. McEldon
+   no units on Texas: missing J. Clark, M. Lewis
+   no units on Miami: missing M. Allen, L. Cason
+   no units on DePaul: missing M. Lockett IV, A. Delalic
+   no units on Missouri: missing J. Carey, A. Boateng, A. Chronister
+   no units on Kansas: missing D. Parker Jr., M. Council Jr., G. Mordini
+   no units on Lightning: missing Nikita Kucherov, Anthony Cirelli, Sam O'Reilly, Emil Lilleberg
+   no units on Wild: missing Nick Foligno, Jonas Brodin, Yakov Trenin
+   no units on Sabres: missing Mattias Samuelsson, Noah Ostlund, Josh Norris
+   no units on Ducks: missing Troy Terry, Tim Washe
+   no units on Red Wings: missing Michael Rasmussen, Mason Appleton
+   no units on Canucks: missing Elias Pettersson, Zeev Buium, Filip Chytil, Jake DeBrusk
+   no units on Kraken: missing Mackie Samoskevich, Berkly Catton
+   no thin-edge Lock: Senators -142 - a thin edge is never a Lock (the owner, 10/28)
+tennis sync: 74223 matches stored, 18 calls, 0 failed
+tennis study ATP: 26343 rated matches, acc 0.646 (surface ratings alone 0.644), loss 0.6291 vs 0.6302, own weights [-0.004, 0.826, 0.073, 0.158, 0.42, 0.05, 0.05]
+tennis study ATP life factors vs current loss 0.6291: experience 0.6284 (+0.70 mnats, z 0.82), age 0.6278 (+1.30 mnats, z 0.92), young_vs_aging 0.6288 (+0.26 mnats, z 0.65), last_match 0.626 (+3.06 mnats, z 2.16), streaks 0.6294 (-0.34 mnats, z -0.34), first_set 0.6284 (+0.71 mnats, z 1.08), injury 0.6301 (-1.00 mnats, z -1.56), travel 0.6291 (+0.02 mnats, z 0.42) -> KEPT last_match · 2000/2000 graded matches have both ages
+tennis study WTA: 30977 rated matches, acc 0.643 (surface ratings alone 0.644), loss 0.623 vs 0.6232, own weights [0.005, 0.904, 0.001, -0.071, 0.296, 0.024, -0.197]
+tennis study WTA life factors vs current loss 0.623: experience 0.6203 (+2.65 mnats, z 1.53), age 0.6221 (+0.84 mnats, z 1.07), young_vs_aging 0.6226 (+0.35 mnats, z 2.23), last_match 0.623 (-0.04 mnats, z -0.05), streaks 0.6229 (+0.11 mnats, z 0.25), first_set 0.6228 (+0.20 mnats, z 0.41), injury 0.6224 (+0.56 mnats, z 0.96), travel 0.6231 (-0.11 mnats, z -0.63) -> KEPT young_vs_aging · 2000/2000 graded matches have both ages
+tennis odds: THE ODDS API FAILED (odds api sports list: HTTP Error 401: Unauthorized)
+tennis first-set lines: 0 first-set winner markets seen (0 matches with any set market)
+tennis odds: 2 singles matches priced (bovada)
+tennis reads: 0 matches
+1H line log: 86 rows (86 with a 1st-half line) from 136 AN games
+source check (6.1s): plain requests answered by 242 of 245 sources - quiet: espn_depth_ncaaf, rotowire_ncaab, rotowire_ncaaf
 CARD CHECK (render) 2026-12-12: Penguins 124: Andrei Vasilevskiy's numbers on the card for the Lightning with nobody confirming him in net: 🥅 Andrei Vasilevskiy, in net last time out for the Lightning, can't keep the puck out lately: a 0.866 save % (
 CARD CHECK (render) 2026-12-12: Penguins 124: said twice on the card: 🥊 3 times this year the Lightning got blown out in their own building, the last two 6-2 by the Senators and 5-
 CARD AUDIT: SHORT on the San Francisco card (2026-12-12): a short card: 5 fact lines on a unit play, the floor is 6 - the engine holds no more facts for this side (a new season, a team we don't fully see, or a side with little going for it but the price) - ""
