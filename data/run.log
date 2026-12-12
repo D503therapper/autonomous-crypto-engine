@@ -42278,3 +42278,24 @@ error: failed to push some refs to 'https://githu
 [2026-12-12 16:06 UTC] crypto/breakout  equity $477.30 (-4.5%) 0 open  market DOWN
 [2026-12-12 16:06 UTC] crypto/hold_btc  equity $307.36 (-38.5%) 1 open  market DOWN
    social heat top: PENGU 40 (40/0/0), BTC 37 (37/0/0), SOL 32 (32/0/0), ETH 21 (21/0/0), PONS 19 (11/0/8)
+   footprint: LTC: footprint 3/4 (drift+hikes+rising_lows) 48h +10.4%, 6 volume hikes, 17% quiet hours @ 39.515
+   dex screen: REJECT BAN@solana liq $1,987,839 - top-10 holders 61%
+   dex screen: REJECT LFI@base liq $256,104 - transfer_pausable; top-10 holders 52%; lp locked 0% < 95%
+   dex screen: REJECT METAC@base liq $1,272,946 - goplus partial data: is_honeypot/cannot_buy unknown; goplus partial data: is_mintable/hidden_owner/can_take_back_ownership/owner_change_balance/transfer_pausable/is_blacklisted/is_proxy/selfdestruct unknown; top-10 holders 91%; lp locked 0% < 95%
+   dex screen: REJECT PAXG@ethereum liq $1,994,761 - goplus partial data: is_mintable/hidden_owner/can_take_back_ownership/owner_change_balance/transfer_pausable/is_blacklisted/selfdestruct unknown; honeypot_with_same_creator; is_proxy
+   dex screen: UNREACHABLE FINE@ethereum liq $249,591 - goplus partial data: cannot_sell_all unknown; honeypot.is unreachable
+   dex screen: REJECT BEAT@solana liq $100,401 - holders unknown; lp holders unknown; rugcheck lp locked 38% < 95%
+   dex screen: REJECT NOAF@solana liq $867,461 - holders unknown; lp holders unknown; rugcheck score 54
+   dex screen: REJECT CIRBTC@ethereum liq $5,284,764 - goplus partial data: is_honeypot unknown; goplus partial data: is_mintable/hidden_owner/can_take_back_ownership/owner_change_balance/transfer_pausable/is_blacklisted/selfdestruct unknown; is_proxy; top-10 holders 77%
+   dex screen: REJECT TBTC@ethereum liq $4,406,420 - is_mintable; honeypot_with_same_creator; top-10 holders 71%
+   dex scanner: 2,423 pools (solana 1,599 / base 424 / ethereum 400), refresh cycle 99s (hot 95s), 3049 calls (108 feed, 429s 0, failed 0), 88,229 refreshed (11805 no pair), +41 added / -57 dropped (dead 55, stale 2, cap 0), movers 0 + warming 0 -> queued 0, screened 0 (passed 0), bought 0
+[2026-12-12 17:06 UTC] crypto/early_mover equity $0.00 (-100.0%) 0 open  market DOWN
+[2026-12-12 17:06 UTC] crypto/mover     equity $66.94 (-86.6%) 1 open  market DOWN
+[2026-12-12 17:06 UTC] crypto/announce  equity $480.79 (-3.8%) 0 open  market DOWN
+[2026-12-12 17:06 UTC] crypto/chaser    equity $500.00 (+0.0%) 0 open  market DOWN
+[2026-12-12 17:06 UTC] crypto/social_heat equity $275.73 (-44.9%) 1 open  market DOWN
+[2026-12-12 17:06 UTC] crypto/breakout10 equity $385.19 (-23.0%) 0 open  market DOWN
+[2026-12-12 17:06 UTC] crypto/momentum  equity $418.69 (-16.3%) 0 open  market DOWN
+[2026-12-12 17:06 UTC] crypto/breakout  equity $477.30 (-4.5%) 0 open  market DOWN
+[2026-12-12 17:06 UTC] crypto/hold_btc  equity $306.64 (-38.7%) 1 open  market DOWN
+   social heat top: PENGU 40 (40/0/0), TAO 37 (37/0/0), BTC 35 (35/0/0), SOL 32 (32/0/0), ETH 27 (27/0/0)
