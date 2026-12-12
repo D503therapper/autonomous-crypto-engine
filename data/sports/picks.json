@@ -44407,6 +44407,7 @@
     ],
     "day_game_me": false,
     "dec": 1.9615384615384617,
+    "decider": {},
     "def_first": true,
     "dog_ctx": {
      "cw5": 1,
@@ -44425,6 +44426,10 @@
     "fbs_game": null,
     "fired_on": null,
     "first_timer": false,
+    "flow": {
+     "a": "23,41",
+     "h": "17,35"
+    },
     "form_state": [
      61.0,
      2,
@@ -44523,7 +44528,7 @@
      "N. Zulemie": "out"
     },
     "rested_vs_b2b": false,
-    "result": null,
+    "result": "won",
     "revenge": false,
     "road_opener": false,
     "roster_cut": [
@@ -44532,7 +44537,9 @@
     ],
     "roster_new": 0.647,
     "roster_tin": 0.219,
+    "score": "San Francisco 64 @ Fresno St 52",
     "season_games": null,
+    "settled": "2026-12-12T23:41Z",
     "side": "away",
     "sold": [
      "\ud83d\udc4c|41,1,97,236",
@@ -44575,17 +44582,19 @@
    }
   ],
   "p_hit": 0.4872,
-  "pnl": 0.0,
+  "pnl": 96.15,
   "posted": "2026-12-12T16:00Z",
   "round": 1,
+  "settled": "2026-12-12T23:41Z",
   "stack_play": {
    "line": 1.5,
    "n": 3,
    "stack": 0.07
   },
   "stake": 100.0,
-  "status": "open",
-  "tier": "value"
+  "status": "won",
+  "tier": "value",
+  "units": 0.5
  },
  {
   "american": -110,
