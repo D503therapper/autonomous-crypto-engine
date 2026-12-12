@@ -1,33 +1,101 @@
 {
- "at": "2026-12-12T15:30Z",
- "bad_cards": 0,
- "by_class": {},
- "cards": 1,
+ "at": "2026-12-12T16:03Z",
+ "bad_cards": 2,
+ "by_class": {
+  "short": 2
+ },
+ "cards": 6,
  "double_check": {
-  "cards": 0,
-  "claims": 0,
-  "confirmed": 0,
+  "cards": 5,
+  "claims": 15,
+  "confirmed": 4,
   "disagree": [],
-  "single": [],
-  "unconfirmed": [],
+  "single": [
+   "Penguins card (2026-12-12): Nikita Kucherov out - only ESPN says so",
+   "Penguins card (2026-12-12): Anthony Cirelli out - only ESPN says so",
+   "San Francisco card (2026-12-12): N. Zulemie out - only Covers says so",
+   "Magic card (2026-12-12): Izaiyah Nelson out - only ESPN says so",
+   "Magic card (2026-12-12): Noah Penda out - only ESPN says so",
+   "Magic card (2026-12-12): Jonathan Isaac out - only ESPN says so",
+   "Magic card (2026-12-12): Paolo Banchero out - only ESPN says so",
+   "Magic card (2026-12-12): Dean Wade out - only ESPN says so",
+   "Magic card (2026-12-12): Jaylen Brown out - only ESPN says so",
+   "Magic card (2026-12-12): Ariel Hukporti out - only ESPN says so"
+  ],
+  "unconfirmed": [
+   "San Francisco card (2026-12-12): the price -104 - posted +1.5 (-104), Action Network's consensus line has +2 (-109)"
+  ],
   "waiting": []
  },
- "lines": 3,
- "problems": [],
+ "lines": 44,
+ "problems": [
+  {
+   "class": "short",
+   "date": "2026-12-12",
+   "kind": "play",
+   "league": "ncaab",
+   "line": "",
+   "team": "San Francisco",
+   "why": "a short card: 5 fact lines on a unit play, the floor is 6 - the engine holds no more facts for this side (a new season, a team we don't fully see, or a side with little going for it but the price)"
+  },
+  {
+   "class": "short",
+   "date": "2026-12-12",
+   "kind": "play",
+   "league": "ncaab",
+   "line": "",
+   "team": "SC Upstate",
+   "why": "a short card: 5 fact lines on a unit play, the floor is 6 - the engine holds no more facts for this side (a new season, a team we don't fully see, or a side with little going for it but the price)"
+  }
+ ],
  "quality": {
-  "avg_facts": 0.0,
-  "cards": 1,
-  "cards_that_say_why": 0,
-  "matchup_lines": 0,
+  "avg_facts": 5.2,
+  "cards": 6,
+  "cards_that_say_why": 5,
+  "matchup_lines": 6,
   "no_why": [],
-  "reason_lines": 0,
-  "score": 100,
-  "short": [],
+  "reason_lines": 9,
+  "score": 98,
+  "short": [
+   {
+    "date": "2026-12-12",
+    "facts": 5,
+    "floor": 6,
+    "league": "ncaab",
+    "team": "San Francisco",
+    "why": "the engine holds no more facts for this side (a new season, a team we don't fully see, or a side with little going for it but the price)"
+   },
+   {
+    "date": "2026-12-12",
+    "facts": 5,
+    "floor": 6,
+    "league": "ncaab",
+    "team": "SC Upstate",
+    "why": "the engine holds no more facts for this side (a new season, a team we don't fully see, or a side with little going for it but the price)"
+   }
+  ],
   "shown": {},
   "thin": 0,
-  "under_floor": 0,
-  "worst": [],
-  "written": {}
+  "under_floor": 2,
+  "worst": [
+   {
+    "date": "2026-12-12",
+    "facts": 6,
+    "league": "nhl",
+    "score": 85,
+    "shown": [],
+    "team": "Penguins",
+    "written": [
+     [
+      "repeats",
+      "🥊 3 times this year the Lightning got blown out in their own building, the last two 6-2 by the Senators and 5-1 by the Bruins."
+     ]
+    ]
+   }
+  ],
+  "written": {
+   "repeats": 1
+  }
  },
  "shown": true
 }

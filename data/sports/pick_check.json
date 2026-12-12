@@ -1,11 +1,75 @@
 {
- "day": "2026-12-11",
+ "day": "2026-12-12",
  "picks": {
-  "play|ncaab:401906856|home|spread": {
-   "key": "play|ncaab:401906856|home|spread",
+  "dog|nhl:401892911|away|ml": {
+   "key": "dog|nhl:401892911|away|ml",
+   "kind": "dog",
+   "team": "Penguins",
+   "odds": 124,
+   "league": "nhl",
+   "units": 2.0,
+   "lean": false,
+   "held": false,
+   "why": "",
+   "checks": {
+    "game": "pass",
+    "read": "pass",
+    "price_fresh": "pass",
+    "injuries": "pass",
+    "price_2nd": "pass",
+    "card": "pass"
+   }
+  },
+  "play|ncaab:401928627|home|spread": {
+   "key": "play|ncaab:401928627|home|spread",
    "kind": "stackplay",
-   "team": "Purdue",
-   "odds": -115,
+   "team": "Tarleton St",
+   "odds": -108,
+   "league": "ncaab",
+   "units": 0.5,
+   "lean": false,
+   "held": false,
+   "why": "",
+   "checks": {
+    "game": "pass",
+    "read": "pass",
+    "price_fresh": "pass",
+    "injuries": "pass",
+    "college_games": "pass",
+    "d1": "pass",
+    "stack": "pass",
+    "reasons": "pass: 'the stronger team' with the read at 50%, rated +61.5 raw (taken off)",
+    "price_2nd": "pass",
+    "card": "pass"
+   }
+  },
+  "play|ncaab:401921068|away|spread": {
+   "key": "play|ncaab:401921068|away|spread",
+   "kind": "stackplay",
+   "team": "San Francisco",
+   "odds": -104,
+   "league": "ncaab",
+   "units": 0.5,
+   "lean": false,
+   "held": false,
+   "why": "",
+   "checks": {
+    "game": "pass",
+    "read": "pass",
+    "price_fresh": "pass",
+    "injuries": "pass",
+    "college_games": "pass",
+    "d1": "pass",
+    "stack": "pass",
+    "price_2nd": "warn: posted +1.5 (-104), Action Network's consensus line has +2 (-109)",
+    "card": "pass"
+   }
+  },
+  "play|ncaab:401922287|away|spread": {
+   "key": "play|ncaab:401922287|away|spread",
+   "kind": "stackplay",
+   "team": "SC Upstate",
+   "odds": -110,
    "league": "ncaab",
    "units": 0.5,
    "lean": false,
@@ -22,8 +86,27 @@
     "price_2nd": "pass",
     "card": "pass"
    }
+  },
+  "play|nba:401910092|away|ml": {
+   "key": "play|nba:401910092|away|ml",
+   "kind": "nbafloor",
+   "team": "Magic",
+   "odds": 120,
+   "league": "nba",
+   "units": 0.5,
+   "lean": false,
+   "held": false,
+   "why": "",
+   "checks": {
+    "game": "pass",
+    "read": "pass",
+    "price_fresh": "pass",
+    "injuries": "pass",
+    "price_2nd": "pass",
+    "card": "pass"
+   }
   }
  },
- "updated": "2026-12-11T16:00Z",
+ "updated": "2026-12-12T16:00Z",
  "held": []
 }
