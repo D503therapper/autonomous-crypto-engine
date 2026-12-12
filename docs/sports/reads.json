@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-12T03:05Z",
+ "updated": "2026-12-12T03:18Z",
  "games": [
   {
    "id": "ncaab:401927372",
@@ -315,6 +315,21 @@
    "lean": null
   },
   {
+   "id": "nhl:401892908",
+   "league": "nhl",
+   "emoji": "\ud83c\udfd2",
+   "sport": "NHL",
+   "season": "regular season",
+   "start": "2026-12-12T03:00Z",
+   "away": "Kings",
+   "home": "Sharks",
+   "h1": null,
+   "why": "started",
+   "done": false,
+   "board": null,
+   "lean": null
+  },
+  {
    "id": "ncaab:401925883",
    "league": "ncaab",
    "emoji": "\ud83c\udfc0",
@@ -559,7 +574,7 @@
    "emoji": "\ud83c\udfc0",
    "h1": {
     "team": "George Mason",
-    "p": 0.8,
+    "p": 0.801,
     "tie": 0.029,
     "name": "1st half"
    },
@@ -578,6 +593,34 @@
     "odds": -118,
     "p": 0.507,
     "win_p": 0.119,
+    "reasons": []
+   }
+  },
+  {
+   "id": "ncaab:401911398",
+   "league": "ncaab",
+   "emoji": "\ud83c\udfc0",
+   "h1": {
+    "team": "Campbell",
+    "p": 0.733,
+    "tie": 0.035,
+    "name": "1st half"
+   },
+   "sport": "College Basketball",
+   "season": "regular season",
+   "start": "2026-12-12T18:00Z",
+   "away": "Campbell",
+   "home": "Gardner-Webb",
+   "why": "coin_flip",
+   "board": null,
+   "lean": {
+    "team": "Gardner-Webb",
+    "opp": "Campbell",
+    "market": "spread",
+    "line": 9.5,
+    "odds": -116,
+    "p": 0.502,
+    "win_p": 0.184,
     "reasons": []
    }
   },
@@ -1553,7 +1596,7 @@
    "emoji": "\ud83c\udfc0",
    "h1": {
     "team": "Louisville",
-    "p": 0.5,
+    "p": 0.494,
     "tie": 0.044,
     "name": "1st half"
    },
@@ -1569,9 +1612,9 @@
     "opp": "Kentucky",
     "market": "ml",
     "line": null,
-    "odds": -136,
-    "p": 0.54,
-    "win_p": 0.54,
+    "odds": -131,
+    "p": 0.532,
+    "win_p": 0.532,
     "reasons": [
      "wins inside - the glass / few 3s (beat its price 3 of 3 seasons)",
      "a small favorite away from home in Nov-Dec - those lose to their price (8 of 8 seasons)"
@@ -1658,7 +1701,7 @@
     "opp": "Clemson",
     "market": "spread",
     "line": -10.5,
-    "odds": -106,
+    "odds": -102,
     "p": 0.504,
     "win_p": 0.883,
     "reasons": [
@@ -1884,7 +1927,7 @@
    "emoji": "\ud83c\udfc0",
    "h1": {
     "team": "UNC Wilmington",
-    "p": 0.709,
+    "p": 0.708,
     "tie": 0.036,
     "name": "1st half"
    },
@@ -2190,8 +2233,8 @@
    "league": "ncaab",
    "emoji": "\ud83c\udfc0",
    "h1": {
-    "team": "Iona",
-    "p": 0.478,
+    "team": "Colgate",
+    "p": 0.486,
     "tie": 0.044,
     "name": "1st half"
    },
@@ -2205,12 +2248,16 @@
    "lean": {
     "team": "Colgate",
     "opp": "Iona",
-    "market": "spread",
-    "line": -1.5,
-    "odds": -102,
-    "p": 0.501,
-    "win_p": 0.5,
-    "reasons": []
+    "market": "ml",
+    "line": null,
+    "odds": -122,
+    "p": 0.51,
+    "win_p": 0.51,
+    "reasons": [
+     "the stronger team",
+     "the turnover matchup is ours by 5.8 a 100 possessions (what each team forces against what it gives away) - the dog on the wrong end of that lost -17% to its price (5 of 5 seasons)",
+     "a small favorite away from home in Nov-Dec - those lose to their price (8 of 8 seasons)"
+    ]
    }
   },
   {
@@ -2549,7 +2596,7 @@
    "emoji": "\ud83c\udfc0",
    "h1": {
     "team": "76ers",
-    "p": 0.534,
+    "p": 0.532,
     "tie": 0.036,
     "name": "1st half"
    },
@@ -2565,9 +2612,9 @@
     "opp": "Magic",
     "market": "ml",
     "line": null,
-    "odds": -152,
-    "p": 0.579,
-    "win_p": 0.579,
+    "odds": -149,
+    "p": 0.575,
+    "win_p": 0.575,
     "reasons": [
      "the stronger team"
     ]
@@ -2671,8 +2718,8 @@
    "emoji": "\ud83c\udfc0",
    "h1": {
     "team": "UConn",
-    "p": 0.547,
-    "tie": 0.043,
+    "p": 0.57,
+    "tie": 0.042,
     "name": "1st half"
    },
    "sport": "College Basketball",
@@ -2687,9 +2734,9 @@
     "opp": "Kansas",
     "market": "ml",
     "line": null,
-    "odds": -156,
-    "p": 0.591,
-    "win_p": 0.591,
+    "odds": -169,
+    "p": 0.62,
+    "win_p": 0.62,
     "reasons": [
      "sharp money moving this way",
      "opponent's body clock is off",
@@ -2720,8 +2767,8 @@
     "market": "ml",
     "line": null,
     "odds": -166,
-    "p": 0.611,
-    "win_p": 0.611,
+    "p": 0.61,
+    "win_p": 0.61,
     "reasons": [
      "the stronger team",
      "rolling off a blowout win"
@@ -2903,7 +2950,7 @@
     "line": 14.5,
     "odds": -107,
     "p": 0.502,
-    "win_p": 0.068,
+    "win_p": 0.069,
     "reasons": []
    }
   },
@@ -3140,7 +3187,7 @@
     "opp": "Nevada",
     "market": "spread",
     "line": 13.5,
-    "odds": -110,
+    "odds": -105,
     "p": 0.503,
     "win_p": 0.079,
     "reasons": []
