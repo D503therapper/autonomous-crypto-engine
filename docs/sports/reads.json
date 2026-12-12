@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-12T22:46Z",
+ "updated": "2026-12-12T23:02Z",
  "games": [
   {
    "id": "ncaab:401909559",
@@ -861,8 +861,8 @@
    "away": "St John's",
    "home": "Alabama",
    "h1": null,
-   "why": "started",
-   "done": false,
+   "why": "final",
+   "done": true,
    "board": null,
    "lean": null
   },
@@ -876,8 +876,8 @@
    "away": "Washington St",
    "home": "UNLV",
    "h1": null,
-   "why": "started",
-   "done": false,
+   "why": "final",
+   "done": true,
    "board": null,
    "lean": null
   },
@@ -891,8 +891,8 @@
    "away": "Indiana St",
    "home": "Oregon",
    "h1": null,
-   "why": "started",
-   "done": false,
+   "why": "final",
+   "done": true,
    "board": null,
    "lean": null
   },
@@ -921,8 +921,8 @@
    "away": "NC A&T",
    "home": "Furman",
    "h1": null,
-   "why": "started",
-   "done": false,
+   "why": "final",
+   "done": true,
    "board": null,
    "lean": null
   },
@@ -978,8 +978,8 @@
    "away": "SF Austin",
    "home": "Louisiana Tech",
    "h1": null,
-   "why": "started",
-   "done": false,
+   "why": "final",
+   "done": true,
    "board": null,
    "lean": null
   },
@@ -1238,97 +1238,19 @@
    "lean": null
   },
   {
-   "id": "ncaab:401909510",
+   "id": "ncaab:401906872",
    "league": "ncaab",
    "emoji": "\ud83c\udfc0",
-   "h1": {
-    "team": "Saint Louis",
-    "p": 0.551,
-    "tie": 0.043,
-    "name": "1st half"
-   },
    "sport": "College Basketball",
    "season": "regular season",
-   "start": "2026-12-12T23:30Z",
-   "away": "DePaul",
-   "home": "Saint Louis",
-   "why": "tight",
+   "start": "2026-12-12T22:50Z",
+   "away": "Miami",
+   "home": "Texas",
+   "h1": null,
+   "why": "started",
+   "done": false,
    "board": null,
-   "lean": {
-    "team": "Saint Louis",
-    "opp": "DePaul",
-    "market": "ml",
-    "line": null,
-    "odds": -157,
-    "p": 0.596,
-    "win_p": 0.596,
-    "reasons": [
-     "the stronger team",
-     "sharp money moving this way"
-    ]
-   }
-  },
-  {
-   "id": "ncaab:401906797",
-   "league": "ncaab",
-   "emoji": "\ud83c\udfc0",
-   "h1": {
-    "team": "Marquette",
-    "p": 0.728,
-    "tie": 0.035,
-    "name": "1st half"
-   },
-   "sport": "College Basketball",
-   "season": "regular season",
-   "start": "2026-12-12T23:30Z",
-   "away": "Mississippi St",
-   "home": "Marquette",
-   "why": "coin_flip",
-   "board": null,
-   "lean": {
-    "team": "Mississippi St",
-    "opp": "Marquette",
-    "market": "spread",
-    "line": 8.5,
-    "odds": -111,
-    "p": 0.501,
-    "win_p": 0.192,
-    "reasons": [
-     "the other side has beaten its spreads by 3.4 more a game this season - the market chases that too far (8 of 8 seasons)"
-    ]
-   }
-  },
-  {
-   "id": "ncaab:401917568",
-   "league": "ncaab",
-   "emoji": "\ud83c\udfc0",
-   "h1": {
-    "team": "New Mexico",
-    "p": 0.637,
-    "tie": 0.04,
-    "name": "1st half"
-   },
-   "sport": "College Basketball",
-   "season": "regular season",
-   "start": "2026-12-12T23:30Z",
-   "away": "Saint Mary's",
-   "home": "New Mexico",
-   "why": "tight",
-   "board": null,
-   "lean": {
-    "team": "New Mexico",
-    "opp": "Saint Mary's",
-    "market": "ml",
-    "line": null,
-    "odds": -247,
-    "p": 0.704,
-    "win_p": 0.704,
-    "reasons": [
-     "sharp money moving this way",
-     "altitude edge",
-     "opponent's body clock is off"
-    ]
-   }
+   "lean": null
   },
   {
    "id": "ncaab:401920778",
@@ -1336,7 +1258,7 @@
    "emoji": "\ud83c\udfc0",
    "h1": {
     "team": "Colgate",
-    "p": 0.492,
+    "p": 0.5,
     "tie": 0.044,
     "name": "1st half"
    },
@@ -1352,9 +1274,9 @@
     "opp": "Iona",
     "market": "ml",
     "line": null,
-    "odds": -126,
-    "p": 0.519,
-    "win_p": 0.519,
+    "odds": -132,
+    "p": 0.53,
+    "win_p": 0.53,
     "reasons": [
      "the stronger team",
      "the turnover matchup is ours by 5.8 a 100 possessions (what each team forces against what it gives away) - the dog on the wrong end of that lost -17% to its price (5 of 5 seasons)",
@@ -1412,7 +1334,7 @@
     "opp": "Golden Knights",
     "market": "spread",
     "line": 1.5,
-    "odds": -218,
+    "odds": -205,
     "p": 0.644,
     "win_p": 0.426,
     "reasons": [
@@ -1611,7 +1533,7 @@
    "emoji": "\ud83c\udfc0",
    "h1": {
     "team": "Siena",
-    "p": 0.778,
+    "p": 0.785,
     "tie": 0.031,
     "name": "1st half"
    },
@@ -1627,11 +1549,12 @@
     "opp": "UAlbany",
     "market": "spread",
     "line": -11.5,
-    "odds": -109,
+    "odds": -108,
     "p": 0.508,
-    "win_p": 0.864,
+    "win_p": 0.871,
     "reasons": [
      "the stronger team",
+     "sharp money moving this way",
      "their top scorer Tyler Jones (18.1 a game) missed their last game - the books under-price that (4 of 4 seasons)"
     ]
    }
