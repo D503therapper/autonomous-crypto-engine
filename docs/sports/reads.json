@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-12T22:21Z",
+ "updated": "2026-12-12T22:31Z",
  "games": [
   {
    "id": "ncaab:401909559",
@@ -729,8 +729,8 @@
    "away": "Florida St",
    "home": "Texas A&M",
    "h1": null,
-   "why": "started",
-   "done": false,
+   "why": "final",
+   "done": true,
    "board": null,
    "lean": null
   },
@@ -744,8 +744,8 @@
    "away": "Louisiana",
    "home": "Oral Roberts",
    "h1": null,
-   "why": "started",
-   "done": false,
+   "why": "final",
+   "done": true,
    "board": null,
    "lean": null
   },
@@ -1118,6 +1118,21 @@
    "lean": null
   },
   {
+   "id": "nba:401910090",
+   "league": "nba",
+   "emoji": "\ud83c\udfc0",
+   "sport": "NBA",
+   "season": "regular season",
+   "start": "2026-12-12T22:00Z",
+   "away": "Bucks",
+   "home": "Grizzlies",
+   "h1": null,
+   "why": "started",
+   "done": false,
+   "board": null,
+   "lean": null
+  },
+  {
    "id": "ncaab:401926109",
    "league": "ncaab",
    "emoji": "\ud83c\udfc0",
@@ -1191,64 +1206,6 @@
    "done": false,
    "board": null,
    "lean": null
-  },
-  {
-   "id": "ncaab:401911245",
-   "league": "ncaab",
-   "emoji": "\ud83c\udfc0",
-   "h1": {
-    "team": "Richmond",
-    "p": 0.707,
-    "tie": 0.036,
-    "name": "1st half"
-   },
-   "sport": "College Basketball",
-   "season": "regular season",
-   "start": "2026-12-12T23:00Z",
-   "away": "Elon",
-   "home": "Richmond",
-   "why": "coin_flip",
-   "board": null,
-   "lean": {
-    "team": "Elon",
-    "opp": "Richmond",
-    "market": "spread",
-    "line": 8.5,
-    "odds": -114,
-    "p": 0.5,
-    "win_p": 0.215,
-    "reasons": [
-     "off a tune-up against a school that isn't Division I while Richmond just played a real game - teams in that spot beat the spread in 8 of 9 seasons"
-    ]
-   }
-  },
-  {
-   "id": "ncaab:401909549",
-   "league": "ncaab",
-   "emoji": "\ud83c\udfc0",
-   "h1": {
-    "team": "Xavier",
-    "p": 0.919,
-    "tie": 0.015,
-    "name": "1st half"
-   },
-   "sport": "College Basketball",
-   "season": "regular season",
-   "start": "2026-12-12T23:00Z",
-   "away": "FIU",
-   "home": "Xavier",
-   "why": "coin_flip",
-   "board": null,
-   "lean": {
-    "team": "FIU",
-    "opp": "Xavier",
-    "market": "spread",
-    "line": 24.5,
-    "odds": -116,
-    "p": 0.529,
-    "win_p": 0.029,
-    "reasons": []
-   }
   },
   {
    "id": "ncaab:401909510",
@@ -1639,9 +1596,9 @@
     "team": "Siena",
     "opp": "UAlbany",
     "market": "spread",
-    "line": -10.5,
-    "odds": -115,
-    "p": 0.51,
+    "line": -11.5,
+    "odds": -109,
+    "p": 0.508,
     "win_p": 0.864,
     "reasons": [
      "the stronger team",
@@ -1806,8 +1763,8 @@
    "emoji": "\ud83c\udfc8",
    "h1": {
     "team": "Tarleton St",
-    "p": 0.628,
-    "tie": 0.032,
+    "p": 0.637,
+    "tie": 0.031,
     "name": "1st half"
    },
    "sport": "College Football",
@@ -1815,16 +1772,16 @@
    "start": "2026-12-13T00:45Z",
    "away": "South Dakota",
    "home": "Tarleton St",
-   "why": "tight",
+   "why": "no_value",
    "board": null,
    "lean": {
     "team": "Tarleton St",
     "opp": "South Dakota",
     "market": "ml",
     "line": null,
-    "odds": -244,
-    "p": 0.674,
-    "win_p": 0.674,
+    "odds": -259,
+    "p": 0.685,
+    "win_p": 0.685,
     "reasons": [
      "the stronger team",
      "rolling off a blowout win"
