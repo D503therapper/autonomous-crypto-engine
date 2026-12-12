@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-12T19:59Z",
+ "updated": "2026-12-12T20:02Z",
  "games": [
   {
    "id": "ncaab:401909559",
@@ -131,8 +131,8 @@
    "away": "Boston U",
    "home": "Maine",
    "h1": null,
-   "why": "started",
-   "done": false,
+   "why": "final",
+   "done": true,
    "board": null,
    "lean": null
   },
@@ -608,6 +608,21 @@
    "start": "2026-12-12T19:30Z",
    "away": "Texas A&M-CC",
    "home": "Boise St",
+   "h1": null,
+   "why": "started",
+   "done": false,
+   "board": null,
+   "lean": null
+  },
+  {
+   "id": "ncaab:401920205",
+   "league": "ncaab",
+   "emoji": "\ud83c\udfc0",
+   "sport": "College Basketball",
+   "season": "regular season",
+   "start": "2026-12-12T19:30Z",
+   "away": "VCU",
+   "home": "FAU",
    "h1": null,
    "why": "started",
    "done": false,
@@ -2384,7 +2399,7 @@
    "emoji": "\ud83c\udfc0",
    "h1": {
     "team": "Trail Blazers",
-    "p": 0.496,
+    "p": 0.5,
     "tie": 0.037,
     "name": "1st half"
    },
@@ -2400,9 +2415,9 @@
     "opp": "Hawks",
     "market": "ml",
     "line": null,
-    "odds": -117,
-    "p": 0.522,
-    "win_p": 0.522,
+    "odds": -121,
+    "p": 0.528,
+    "win_p": 0.528,
     "reasons": [
      "the stronger team",
      "wins inside - the glass / few 3s (beat its price 3 of 3 seasons)"
