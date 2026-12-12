@@ -9021,7 +9021,7 @@ def test_audit_batch_10_1():
     # possessives, records = regular season, streaks = this season
     assert v24._pos("UNLV") == "UNLV's" and v24._pos("Steelers") == "Steelers'"
     bsrc = open(v24.__file__).read()
-    assert "2 * w > len(last3)" in bsrc and "r_ours = [x for x in s_ours if" in bsrc and "heat = _streak(s_ours, tid)" in bsrc
+    assert "2 * w > len(last3)" in bsrc and "r_ours = [x for x in s_ours if" in bsrc and "heat = _streak_d1(s_ours, tid, lg)" in bsrc
     assert "it ain't close" not in bsrc and '"k_rival"' not in bsrc
     dsrc = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "sports_dashboard.py")).read()
     assert 'p["kind"] not in ("lock", "dog")' in dsrc or 'or p.get("kind") in ("lock", "dog"):' in dsrc   # (11/12: _lean_leg -
@@ -35517,6 +35517,143 @@ def test_board_1211_a_man_listed_for_personal_reasons_is_one_game_news():
     finally:
         sn.PERSONAL_ONE_GAME = True
         sports.LAST_STARTS.clear(); sports.LAST_STARTS.update(old)
+
+
+def test_daily_1212_board_check_a_college_hoops_streak_counts_division_i_games_and_the_page_check_takes_either_count():
+    """12/12 daily board check, the SC Upstate +21.5 card: "🔥 4 straight W's for SC Upstate." - one of the four a win
+    over S Wesleyan, a non-D1 school; against Division I teams it is 3. The 11/22 rule (a tune-up is never form) had not
+    reached the streak: from breakdown VERSION 95 a college hoops streak counts the D1 games of the team's current run
+    (sports_breakdown_v24.STREAK_D1 / _streak_d1) - the run itself is still read on every game, so "lost 3 straight"
+    is never said of a team that won its last game. The page's check takes either count, so a true line is never cut.
+    Words only - no pick, price or size."""
+    import inspect
+    import sports_breakdown as sb
+    import sports_breakdown_v24 as v24
+    import sports_card_check as cc
+    assert sb.VERSION >= 95 and v24.STREAK_D1 is True
+
+    def g(i, day, home, away, hs, as_):
+        return {"id": f"ncaab:{i}", "league": "ncaab", "status": "final", "stype": "2", "start": day + "T20:00Z", "home": home,
+                "away": away, "home_name": home, "away_name": away, "home_score": hs, "away_score": as_, "neutral": "0"}
+    rows = [g(1, "2026-11-25", "AA", "UP", 80, 60), g(2, "2026-11-29", "UP", "BB", 70, 66), g(3, "2026-12-02", "UP", "SW", 95, 50),
+            g(4, "2026-12-05", "CC", "UP", 60, 71), g(5, "2026-12-09", "UP", "NC", 56, 53)]
+    keep_d1, keep_sw = v24._D1.get("set"), v24.STREAK_D1
+    try:
+        v24._D1["set"] = {"UP", "AA", "BB", "CC", "NC", "DV", "XX"}                     # S Wesleyan ("SW") is not Division I
+        assert v24._streak(rows, "UP") == "won 4 straight"                              # every game: the card as posted
+        assert v24._streak_d1(rows, "UP", "ncaab") == "won 3 straight"                  # the run's D1 games
+        assert v24._streak_d1(rows, "UP", "nba") == "won 4 straight"                    # the pros: every game
+        # a tune-up win after two D1 losses: the run is ONE win over a non-D1 school - no streak, never "lost 2 straight"
+        skid = [g(1, "2026-11-25", "AA", "XX", 80, 60), g(2, "2026-11-29", "BB", "XX", 70, 66), g(3, "2026-12-02", "XX", "SW", 95, 50)]
+        assert v24._streak_d1(skid, "XX", "ncaab") == ""
+        # a heater that is a D1 win and a tune-up: one D1 game in the run - no streak line
+        assert v24._streak_d1(rows[2:4], "UP", "ncaab") == ""
+        assert [x["id"] for x in v24._cold_run(rows, "UP", "ncaab", 3)] == ["ncaab:2", "ncaab:4", "ncaab:5"]
+        v24.STREAK_D1 = False
+        assert v24._streak_d1(rows, "UP", "ncaab") == "won 4 straight"                  # off = as before
+        v24.STREAK_D1 = keep_sw
+        # the page's check: "4 straight" (the card as posted) and "3 straight" (VERSION 95) are both true; "5" is not
+        games = {x["id"]: x for x in rows}
+        games["ncaab:9"] = dict(g(9, "2026-12-12", "DV", "UP", 0, 0), status="pre", home_score=None, away_score=None)
+        leg = {"league": "ncaab", "game_id": "ncaab:9", "side": "away", "team": "SC Upstate", "opp": "Davidson"}
+        keep_seen = v24.seen_all
+        v24.seen_all = lambda *a, **k: True
+        try:
+            cc._TF.clear()
+            f = cc.team_facts(games, leg, "us")
+            assert f["streak"] == ("W", 4) and f["streak_d1"] == ("W", 3)
+            assert cc.facts("🔥 4 straight W's for SC Upstate.", leg, games) == ""
+            assert cc.facts("🔥 3 straight W's for SC Upstate.", leg, games) == ""
+            assert "the games say won 4" in cc.facts("🔥 5 straight W's for SC Upstate.", leg, games)
+        finally:
+            v24.seen_all = keep_seen
+            cc._TF.clear()
+    finally:
+        v24._D1["set"], v24.STREAK_D1 = keep_d1, keep_sw
+    src = inspect.getsource(v24.breakdown)
+    assert "heat = _streak_d1(s_ours, tid, lg)" in src and "heat_t = _streak_d1(s_theirs, oid, lg)" in src
+    assert "cold = _streak_d1(s_theirs, oid, lg)" in src and "_streak(s_" not in inspect.getsource(v24)
+
+
+def test_daily_1212_board_check_a_record_run_up_on_non_d1_schools_is_never_our_selling_point():
+    """12/12 daily board check, the Tarleton St -6.5 card: "🏟️ 5-0 in their own building - Tarleton St wins more than it
+    loses there." and "📋 Tarleton St sits 7-4 so far." - four of the five home wins and four of the seven wins were over
+    non-D1 schools (Cameron, UT Dallas, Randall, UNT Dallas); against D1 teams they are 1-0 at home and 3-4. From
+    breakdown VERSION 95 a college hoops team's own home / road record is a line only when its D1 games there are a
+    good record by themselves, and the record line only when the D1 record is a winning one
+    (sports_breakdown_v24.REC_D1 / site_puffed / _d1_share). A gate on whether the line is said - the record a line
+    says is still the whole one, so the page's check reads it as before. Words only - no pick, price or size."""
+    import inspect
+    import sports_breakdown as sb
+    import sports_breakdown_v24 as v24
+    assert sb.VERSION >= 95 and v24.REC_D1 is True
+
+    def g(i, day, home, away, hs, as_):
+        return {"id": f"ncaab:{i}", "league": "ncaab", "status": "final", "stype": "2", "start": day + "T20:00Z", "home": home,
+                "away": away, "home_name": home, "away_name": away, "home_score": hs, "away_score": as_, "neutral": "0"}
+    rows = [g(1, "2026-11-03", "TS", "N1", 86, 60), g(2, "2026-11-07", "SD", "TS", 96, 90), g(3, "2026-11-11", "TS", "N2", 76, 57),
+            g(4, "2026-11-14", "TS", "AL", 73, 69), g(5, "2026-11-17", "DR", "TS", 79, 83), g(6, "2026-11-20", "US", "TS", 96, 51),
+            g(7, "2026-11-25", "WS", "TS", 89, 87), g(8, "2026-11-29", "TX", "TS", 55, 76), g(9, "2026-12-03", "TS", "N3", 93, 49),
+            g(10, "2026-12-05", "PT", "TS", 70, 50), g(11, "2026-12-09", "TS", "N4", 81, 64)]
+    keep_d1, keep_sw = v24._D1.get("set"), v24.REC_D1
+    try:
+        v24._D1["set"] = {"TS", "SD", "AL", "DR", "US", "WS", "TX", "PT"}               # N1-N4 are not Division I
+        assert v24._site_rec(rows, "TS", "home")[1:] == (5, 5, "5-0")                   # every game: the card as posted
+        assert v24._site_rec(v24._real(rows, "TS", "ncaab"), "TS", "home")[1:] == (1, 1, "1-0")
+        assert v24.site_puffed(rows, "TS", "home", "ncaab") is True                     # 1-0 against D1 teams: no 🏟️ line
+        assert v24.site_puffed(rows, "TS", "away", "ncaab") is False                    # no tune-up on the road: as before
+        assert v24._d1_share(rows, "TS", "ncaab") == (3, 7)                             # 7-4 is 3-4 against D1 teams
+        assert v24.site_puffed(rows, "TS", "home", "nba") is False and v24._d1_share(rows, "TS", "nba") is None
+        # a home record that is good on its D1 games alone keeps its line (4-0 at home, three of them D1 teams)
+        ok = [g(1, "2026-11-03", "TS", "N1", 86, 60), g(2, "2026-11-07", "TS", "SD", 96, 90), g(3, "2026-11-11", "TS", "AL", 76, 57),
+              g(4, "2026-11-14", "TS", "DR", 73, 69)]
+        assert v24.site_puffed(ok, "TS", "home", "ncaab") is False and v24._d1_share(ok, "TS", "ncaab") == (3, 3)
+        assert v24._d1_share(ok[1:], "TS", "ncaab") is None                             # no tune-up in it: the record as is
+        v24.REC_D1 = False
+        assert v24.site_puffed(rows, "TS", "home", "ncaab") is False and v24._d1_share(rows, "TS", "ncaab") is None
+    finally:
+        v24._D1["set"], v24.REC_D1 = keep_d1, keep_sw
+    src = inspect.getsource(v24.breakdown)
+    assert 'site_rec_ok(_w, len(_hm)) and site_puffed(r_ours, tid, "home", lg)' in src
+    assert 'site_rec_ok(_w, len(_rd)) and site_puffed(r_ours, tid, "away", lg)' in src
+    assert "_winning = _rec_edge = False" in src and "rec_u=_rec_w" in src and "if _good_rec:" in src
+    assert "site_puffed(r_ours, tid, _site_side(g, side), lg)" in inspect.getsource(v24.more_facts)
+
+
+def test_daily_1212_board_check_the_across_three_point_luck_weight_says_its_net_on_the_card():
+    """12/12 daily board check, the SC Upstate +21.5 card (5 fact lines, the floor is 6): the stack stood on two weights -
+    the hot-ATS side across (0.03) and "across a team lucky from three" (0.02) - and the card said only the first.
+    Davidson's luck is the NET (96 for 254 from three, 37.8%, against 73 for 243, 30%): under the 38% the "their own
+    threes" line asks, over the 29% the "teams missing against them" line asks - the weight moved the pick and had no
+    line (11/23: every reason on the card). sports_card_sell.NET_LUCK: both halves as counts, said as it closing up.
+    Words only - no pick, price or size."""
+    import sports_card_sell as cs
+    assert cs.NET_LUCK is True
+    base = {k: 300.0 for k in ("reb", "o_reb", "to", "o_to", "stl", "o_stl", "fgm", "o_fgm", "fga", "o_fga", "fta", "o_fta",
+                               "ftm", "o_ftm", "paint", "o_paint", "fast", "o_fast", "ast", "o_ast", "pf", "pa", "oreb", "o_oreb")}
+    base.update(fga=600.0, o_fga=600.0)                                                 # an ordinary box: no other edge fires
+    pu = dict(base, n=10, tpm=70.0, tpa=220.0, o_tpm=80.0, o_tpa=225.0)
+    pt = dict(base, n=11, tpm=96.0, tpa=254.0, o_tpm=73.0, o_tpa=243.0)
+    leg = {"league": "ncaab", "market": "spread", "team": "SC Upstate", "opp": "Davidson", "opp_tp_net": 0.078, "reasons": []}
+
+    def luck(leg_, pt_):
+        return [x for x in cs.hoops_lines("ncaab", "SC Upstate", "Davidson", pu, pt_, None, leg_, d1="1") if x[0] == "three_luck"]
+    got = luck(leg, pt)
+    assert len(got) == 1 and got[0][2] is True                                          # a reason-backed line
+    for w in got[0][1]:
+        assert "96 for 254" in w and "73 for 243" in w and "(38%)" in w and "(30%)" in w and "against D1 teams" in w
+        assert cs.stat_of(w) == "three" and cs.is_sell(w)
+        assert not {round(float(x)) for x in __import__("re").findall(r"(?<![\w.])\d+(?![\w])", w.replace("D1", " "))} - cs.allowed(pu, pt, stat="three")
+    assert luck(dict(leg, opp_tp_net=0.03), pt) == []                                   # no weight on the leg: no line
+    assert luck(leg, dict(pt, o_tpm=85.0)) == []                                        # 37.8% against 35%: no 5-point gap
+    loud = luck(leg, dict(pt, o_tpm=68.0))                                              # 28% against them: the older line
+    assert len(loud) == 1 and "for 243 from three against Davidson" in loud[0][1][0]
+    keep = cs.NET_LUCK
+    try:
+        cs.NET_LUCK = False
+        assert luck(leg, pt) == []
+    finally:
+        cs.NET_LUCK = keep
 
 
 if __name__ == "__main__":

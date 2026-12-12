@@ -567,6 +567,70 @@ def _streak(gs, tid):
     return f"{'won' if last == 'W' else 'lost'} {n} straight"
 
 
+STREAK_D1 = True       # 🔥 12/12 board check - A TUNE-UP IS NEVER FORM, THE STREAK TOO (the SC Upstate +21.5 card: "🔥 4 straight
+#   W's for SC Upstate" - one of the four a win over S Wesleyan, a non-D1 school; against D1 teams it is 3 straight). From
+#   breakdown VERSION 95 a college hoops streak - ours, theirs, a heater, a skid - counts the Division I games in the
+#   team's current run and nothing else: a tune-up win never adds a game to a heater and never by itself ends a skid's
+#   count the other way (the run is still read on EVERY game, so "lost 3 straight" is never said of a team that won its
+#   last game - a streak the card says is always one the whole schedule holds). Under 2 D1 games in the run = no streak
+#   line. The page's check (sports_card_check.facts) takes either count for a college hoops team - the run on every
+#   game (the cards written before) or its D1 games - so a true line is never cut. False = every game, as before.
+
+
+def _streak_d1(gs, tid, lg):
+    """The streak a card may say: _streak, and in college hoops only the D1 games of the run count (STREAK_D1)."""
+    if lg != "ncaab" or not STREAK_D1 or not gs:
+        return _streak(gs, tid)
+    last = _line(gs[-1], tid)[0]
+    n = 0
+    for x in reversed(gs):
+        if _line(x, tid)[0] != last:
+            break
+        if not non_d1(lg, _opp_id(x, tid)):
+            n += 1
+    if n < 2 or last == "T":
+        return ""
+    return f"{'won' if last == 'W' else 'lost'} {n} straight"
+
+
+REC_D1 = True          # 📋 12/12 board check - THE SAME CLASS, OUR RECORD (the Tarleton St -6.5 card: "🏟️ 5-0 in their own
+#   building" and "📋 Tarleton St sits 7-4 so far" - four of the five home wins and four of the seven wins were over
+#   non-D1 schools: Cameron, UT Dallas, Randall, UNT Dallas; against D1 teams they are 1-0 at home and 3-4). From
+#   breakdown VERSION 95 a college hoops team's OWN record sells nothing its D1 games don't hold: the 🏟️ / 🧳 home /
+#   road record (body, refill and the line under the pick) is said only when the D1 games there are a good record by
+#   themselves (site_rec_ok), and the 📋 record line only when the D1 record is a winning one (the plain line: 60%+).
+#   A GATE ON WHETHER THE LINE IS SAID - the record a line does say is still the whole one, so the page's check reads
+#   it as before. A knock (our losing record) and THEIR records are untouched. False = as before.
+
+
+def site_puffed(gs, tid, side, lg):
+    """Is a college hoops team's winning record at this site (home / away) carried by non-D1 tune-ups - not a good
+    record on its D1 games alone (REC_D1)? No tune-up there, another league, the switch off = False."""
+    if lg != "ncaab" or not REC_D1 or side not in ("home", "away"):
+        return False
+    a, d = _site_rec(gs, tid, side), _site_rec(_real(gs, tid, lg), tid, side)
+    if not a or (d and d[1] == a[1]):
+        return False
+    return not (d and site_rec_ok(d[2], d[1]))
+
+
+def _d1_share(gs, tid, lg):
+    """(wins, games) of a team's D1 games when its record holds a non-D1 tune-up (college hoops, REC_D1) - else None."""
+    if lg != "ncaab" or not REC_D1:
+        return None
+    d = _real(gs, tid, lg)
+    if len(d) == len(gs or []):
+        return None
+    return sum(1 for x in d if _line(x, tid).startswith("W")), len(d)
+
+
+def _cold_run(gs, tid, lg, n):
+    """The n games a streak of n was counted on: the last n, in college hoops the last n D1 games (STREAK_D1)."""
+    if lg == "ncaab" and STREAK_D1:
+        return [x for x in gs or [] if not non_d1(lg, _opp_id(x, tid))][-n:]
+    return (gs or [])[-n:]
+
+
 def _names(rows, k=3):
     names = [n for n, _, _ in rows[:k]]
     more = len(rows) - len(names)
@@ -1017,9 +1081,9 @@ def breakdown(leg, games, elo, injuries, used=None):
 
     # form
     rec_u = _record(r_ours, tid) if r_ours else None
-    heat = _streak(s_ours, tid)
+    heat = _streak_d1(s_ours, tid, lg)             # (🔥 12/12 STREAK_D1: college hoops - the run's D1 games)
     n_hot = int(heat.split()[1]) if heat.startswith("won") else 0
-    heat_t = _streak(s_theirs, oid)                 # (10/2, the owner: "Virginia Tech, four straight W's, we don't go
+    heat_t = _streak_d1(s_theirs, oid, lg)               # (10/2, the owner: "Virginia Tech, four straight W's, we don't go
     their_hot = int(heat_t.split()[1]) if heat_t.startswith("won") else 0   # against a heater - well, the other team
     if n_hot >= HOT_MIN and their_hot >= n_hot:                              # has four straight W's"): both hot = say
         #                                           (10/29: "rolling" at 2 straight was false - 3+ is a heater)
@@ -1042,11 +1106,11 @@ def breakdown(leg, games, elo, injuries, used=None):
     #                                                  something: the other side's record, or the last game's score)
     if r_theirs:
         rec_t = _record(r_theirs, oid)
-        cold = _streak(s_theirs, oid)
+        cold = _streak_d1(s_theirs, oid, lg)
         n_cold = int(cold.split()[1]) if cold.startswith("lost") else 0
         _unfair = unfair_losses(r_theirs, oid, tid, elo.get(lg), lg)
         rec_t_cmp = None if _unfair else rec_t
-        if n_cold and unfair_losses((s_theirs or [])[-n_cold:], oid, tid, elo.get(lg), lg):
+        if n_cold and unfair_losses(_cold_run(s_theirs, oid, lg, n_cold), oid, tid, elo.get(lg), lg):
             n_cold = 0                                   # (11/16: a skid through teams rated above us says nothing)
         w_t = sum(1 for x in r_theirs if _line(x, oid).startswith("W"))
         rating_t = elo[lg].r.get(oid, 1500.0) if elo.get(lg) is not None else 1500.0
@@ -1168,6 +1232,12 @@ def breakdown(leg, games, elo, injuries, used=None):
                     f"📋 {us} sit {rec_u}; their last one was a {last_said}.",
                     f"📋 {rec_u} for {us}, fresh off a {last_said}."]
         _rec_edge = bool(rec_t) and len(r_theirs) >= MIN_REC_GAMES and _wsh(rec_u) > _wsh(rec_t)   # (ours beats theirs)
+        _good_rec = True
+        _d1r = _d1_share(r_ours, tid, lg)                # (📋 12/12 REC_D1: a record with tune-ups in it is a line only
+        if _d1r is not None:                             #  when the D1 games are a winning record - 60%+ for the plain one)
+            if 2 * _d1r[0] <= _d1r[1]:
+                _winning = _rec_edge = False
+            _good_rec = _good_rec and _d1r[1] > 0 and _d1r[0] / _d1r[1] >= GOOD_REC
         if not _winning and not _rec_edge and not last_said:
             pass                                         # (a losing / .500 record with no win behind it: no body line)
         elif not _winning and not _rec_edge:             # (not a winning record, but we won the last one: the win)
@@ -1192,7 +1262,8 @@ def breakdown(leg, games, elo, injuries, used=None):
         elif last_said:
             out.append(v.say("rec", _won_rec))
         elif _wsh(rec_u) >= GOOD_REC:                    # (a plain record line only for a GOOD record - or one that
-            out.append(v.say("rec", _plain_rec))         #  beats theirs, above)
+            if _good_rec:                                #  beats theirs, above; 📋 12/12 REC_D1: good on its D1 games too)
+                out.append(v.say("rec", _plain_rec))
 
     # talk our talk when the other side's been bad (only when the numbers back it up)
     r_theirs_all = r_theirs
@@ -1200,8 +1271,8 @@ def breakdown(leg, games, elo, injuries, used=None):
     if r_theirs:
         w = sum(1 for x in r_theirs if _line(x, oid).startswith("W"))
         rating_them = e.r.get(oid, 1500.0) if e is not None else 1500.0
-        n_cold = int(_streak(s_theirs, oid).split()[1]) if _streak(s_theirs, oid).startswith("lost") else 0
-        if n_cold and unfair_losses((s_theirs or [])[-n_cold:], oid, tid, e, lg):
+        n_cold = int(_streak_d1(s_theirs, oid, lg).split()[1]) if _streak_d1(s_theirs, oid, lg).startswith("lost") else 0
+        if n_cold and unfair_losses(_cold_run(s_theirs, oid, lg, n_cold), oid, tid, e, lg):
             n_cold = 0                                   # (11/16: a skid through teams rated above us says nothing)
         better = e is None or e.r.get(tid, 1500.0) > rating_them   # (10/1, the owner: a record doesn't show who they
         losing = len(r_theirs) >= 3 and w < len(r_theirs) - w       # (10/15: "Canucks ... a JV squad (1-1)", "Guardians are
@@ -1478,7 +1549,9 @@ def breakdown(leg, games, elo, injuries, used=None):
         if len(_hm) >= 2:                                # (10/1: never vague - the home record, or nothing)
             _hr = _record(_hm, tid)
             _w = sum(1 for x in _hm if _line(x, tid).startswith("W"))
-            if site_rec_ok(_w, len(_hm)):                # (10/27: a losing home record is a knock, not a reason;
+            if site_rec_ok(_w, len(_hm)) and site_puffed(r_ours, tid, "home", lg):
+                pass                                     # (📋 12/12 REC_D1: 5-0 at home, four of them non-D1 schools)
+            elif site_rec_ok(_w, len(_hm)):              # (10/27: a losing home record is a knock, not a reason;
                 #                                              11/29: and a winning one only at 60%+, up by 2+)
                 out.append(v.say("home", [f"🏟️ {us} are {_hr} at home this year. Tough out in their own house.",
                                            f"🏟️ {us} take care of home: {_hr} in their building so far.",
@@ -1496,7 +1569,9 @@ def breakdown(leg, games, elo, injuries, used=None):
         if len(_rd) >= 2:                                # (10/1: "they travel just fine" said nothing - the record does)
             _rr = _record(_rd, tid)
             _w = sum(1 for x in _rd if _line(x, tid).startswith("W"))
-            if site_rec_ok(_w, len(_rd)):                # (11/29: "6-5 on the road for Celtics" - up by one)
+            if site_rec_ok(_w, len(_rd)) and site_puffed(r_ours, tid, "away", lg):
+                pass                                     # (📋 12/12 REC_D1)
+            elif site_rec_ok(_w, len(_rd)):              # (11/29: "6-5 on the road for Celtics" - up by one)
                 out.append(v.say("road", [f"🧳 {us} are {_rr} on the road this year. They win in other people's houses.",
                                            f"🧳 Road game, no problem: {us} are {_rr} away from home this season.",
                                            f"🧳 {_rr} on the road for {us}.",
@@ -1613,13 +1688,17 @@ def breakdown(leg, games, elo, injuries, used=None):
             _bench = None
     _pub = public_split(leg)                              # (10/23: the real split is a fact the one-liner can open with)
     _site = _site_rec(r_ours, tid, _site_side(g, side))                  # our home / road record, theirs
+    if _site and 2 * _site[2] > _site[1] and site_puffed(r_ours, tid, _site_side(g, side), lg):
+        _site = None                                       # (📋 12/12 REC_D1: a home record run up on non-D1 schools)
     _tsite = _site_rec(r_theirs, oid, _site_side(g, other))
     if _tsite and site_unfair(r_theirs, oid, tid, _site_side(g, other), e, lg):
         _tsite = None                                      # (🧳 12/4: 0-4 on the road at four teams rated above us)
     _rt_w = rec_t if (lg not in SCHEDULE_FAIR or rec_t_cmp or not (rec_u and rec_t)) else (   # (11/16: the one-liner
         rec_t if (lambda a, b: a[0] * (b[0] + b[1]) <= b[0] * (a[0] + a[1]))(                    #  never sells our record
             [int(x) for x in rec_u.split("-")[:2]], [int(x) for x in rec_t.split("-")[:2]]) else None)   # over buy-game L's)
-    whyf = why_map(lg, us, them, the_us, the_them, pro, rec_u=rec_u, rec_t=_rt_w, n_hot=n_hot, their_hot=their_hot,
+    _d1w = _d1_share(r_ours, tid, lg) if rec_u else None   # (📋 12/12 REC_D1: the line under the pick never sells a
+    _rec_w = None if (_d1w is not None and 2 * _d1w[0] <= _d1w[1]) else rec_u   # record its D1 games don't hold)
+    whyf = why_map(lg, us, them, the_us, the_them, pro, rec_u=_rec_w, rec_t=_rt_w, n_hot=n_hot, their_hot=their_hot,
                    n_cold=n_cold, key_them=_kt, key_us=_ku, b2b=_b2b, us_yday=we_played_yday(start, ours),
                    gap_d=_gap_d if 2 <= _gap_d <= 10 else 0,
                    last_vs=[x for x in last_vs if (start - _t(x["start"])).days <= REVENGE_DAYS],   # (never a 2023 game)
@@ -1631,7 +1710,7 @@ def breakdown(leg, games, elo, injuries, used=None):
     leg["fact"] = leg["facts"][0][0] if leg["facts"] else ""
     # the line under the pick is written HERE, before the money / public lines pick their "because" - it gets first
     # call on the wording, and whatever reason it says is `said` (the 💸 / 🤡 lines name a different fact, never the same)
-    leg["why_line"] = why_line(leg, v, g, us, them, the_us, the_them, rec_u=rec_u, n_hot=n_hot, rec_t=_rt_w,
+    leg["why_line"] = why_line(leg, v, g, us, them, the_us, the_them, rec_u=_rec_w, n_hot=n_hot, rec_t=_rt_w,
                                n_cold=n_cold, gap=gap, form=FORM, key_them=_kt, key_us=_ku,
                                whyf=whyf, fact=leg["fact"], nba_f=nba_f, facts=leg["facts"][0] if leg["facts"] else ())
     # 🗣️ 11/22 THE CARD SELLS THE PICK (the owner: "The breakdowns are short and vague ... the breakdowns basically need
@@ -3608,6 +3687,8 @@ def more_facts(leg, v, g, us, them, the_us, the_them, pro, tid, oid, start, s_ou
         elif 2 * ts[2] > ts[1]:                            # their good record at this site: the knock
             v.knock(3, f"{them} are {ts[3]} {where} this year")
     us_site = _site_rec(r_ours, tid, _site_side(g, side))
+    if us_site and 2 * us_site[2] > us_site[1] and site_puffed(r_ours, tid, _site_side(g, side), lg):
+        us_site = None                                     # (📋 12/12 REC_D1)
     if us_site and us_site[1] >= 2 and not any(str(x)[:1] in "🏟🧳" and us in str(x) for x in out) \
             and not any(us in k for _, k in v.knocks if us_site[3] in k):
         where = "at home" if us_site[0] == "home" else "on the road"
