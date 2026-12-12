@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-12T18:39Z",
+ "updated": "2026-12-12T18:49Z",
  "games": [
   {
    "id": "ncaab:401909559",
@@ -278,6 +278,21 @@
    "start": "2026-12-12T18:00Z",
    "away": "VA Lynchburg",
    "home": "Wofford",
+   "h1": null,
+   "why": "started",
+   "done": false,
+   "board": null,
+   "lean": null
+  },
+  {
+   "id": "ncaab:401916309",
+   "league": "ncaab",
+   "emoji": "\ud83c\udfc0",
+   "sport": "College Basketball",
+   "season": "regular season",
+   "start": "2026-12-12T18:30Z",
+   "away": "Minnesota",
+   "home": "SMU",
    "h1": null,
    "why": "started",
    "done": false,
@@ -957,8 +972,8 @@
    "emoji": "\ud83c\udfc0",
    "h1": {
     "team": "Furman",
-    "p": 0.803,
-    "tie": 0.029,
+    "p": 0.796,
+    "tie": 0.03,
     "name": "1st half"
    },
    "sport": "College Basketball",
@@ -973,9 +988,9 @@
     "opp": "NC A&T",
     "market": "spread",
     "line": -10.5,
-    "odds": -114,
+    "odds": -109,
     "p": 0.502,
-    "win_p": 0.886,
+    "win_p": 0.879,
     "reasons": [
      "the stronger team",
      "sharp money moving this way"
@@ -2913,16 +2928,15 @@
    "why": "tight",
    "board": null,
    "lean": {
-    "team": "Chiefs",
-    "opp": "Bengals",
-    "market": "ml",
-    "line": null,
-    "odds": -142,
-    "p": 0.567,
-    "win_p": 0.567,
+    "team": "Under",
+    "opp": "Chiefs @ Bengals",
+    "market": "total",
+    "line": 48.5,
+    "odds": -110,
+    "p": 0.589,
+    "win_p": 0.589,
     "reasons": [
-     "sharp money moving this way",
-     "better rested"
+     "the engine's scoring read"
     ]
    }
   },
@@ -2979,9 +2993,9 @@
     "opp": "Falcons",
     "market": "ml",
     "line": null,
-    "odds": -173,
-    "p": 0.658,
-    "win_p": 0.658,
+    "odds": -172,
+    "p": 0.657,
+    "win_p": 0.657,
     "reasons": [
      "the stronger team",
      "sharp money moving this way",
@@ -3012,8 +3026,8 @@
     "market": "ml",
     "line": null,
     "odds": -246,
-    "p": 0.684,
-    "win_p": 0.684,
+    "p": 0.683,
+    "win_p": 0.683,
     "reasons": [
      "the stronger team",
      "better QB play lately",
