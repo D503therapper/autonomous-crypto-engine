@@ -44620,6 +44620,7 @@
     ],
     "day_game_me": false,
     "dec": 1.9090909090909092,
+    "decider": {},
     "def_first": false,
     "dog_ctx": {
      "cw5": 1,
@@ -44638,6 +44639,10 @@
     "fbs_game": null,
     "fired_on": null,
     "first_timer": false,
+    "flow": {
+     "a": "24,38",
+     "h": "30,39"
+    },
     "form_state": [
      3.0,
      4,
@@ -44713,7 +44718,7 @@
     "rep_off_wait": {},
     "rep_status": {},
     "rested_vs_b2b": false,
-    "result": null,
+    "result": "won",
     "revenge": false,
     "road_cm": -4.17,
     "road_games": 6,
@@ -44724,8 +44729,10 @@
     ],
     "roster_new": 0.387,
     "roster_tin": 0.399,
+    "score": "SC Upstate 62 @ Davidson 69",
     "season_games": null,
     "second_half_road": true,
+    "settled": "2026-12-12T23:10Z",
     "side": "away",
     "sold": [
      "\ud83d\udc4c|1,96,254,38,73,243,30",
@@ -44761,17 +44768,19 @@
    }
   ],
   "p_hit": 0.5097,
-  "pnl": 0.0,
+  "pnl": 90.91,
   "posted": "2026-12-12T16:00Z",
   "round": 1,
+  "settled": "2026-12-12T23:10Z",
   "stack_play": {
    "line": 21.5,
    "n": 2,
    "stack": 0.05
   },
   "stake": 100.0,
-  "status": "open",
-  "tier": "value"
+  "status": "won",
+  "tier": "value",
+  "units": 0.5
  },
  {
   "american": 120,
