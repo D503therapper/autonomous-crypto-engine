@@ -1,68 +1,3 @@
-source check (1.3s): plain requests answered by 241 of 245 sources - quiet: actionnetwork_h1, espn_depth_ncaaf, rotowire_ncaab, rotowire_ncaaf
-sync: 134763 games stored, 52 calls, 0 failed, 15s
-odds history: 0 games got odds, 55 calls, 0 failed, 6s
-player stats: 0 box scores added, 0 to fetch, 0 failed, 1s
-weather: 28 games got weather, 0 new stadiums located, 32s
-4th-down rates: 32 NFL teams
-news: 0 new drama tags
-goalies: 4 games on the page, 4 matched, 4 confirmed
-qb depth charts: {} read, 0s
-nfl starters (snap counts): 0 teams read
-nba rosters: 30 teams as of 2026-12-11, 0 failed, 0 moves
-beat the close: unit plays 73 of 194 better than the close, avg +0.4 pts
-public splits: 43 upcoming games
-   ncaab web injuries: only 5 rows - not used
-   ncaab injury page: 10 stale rows dropped (a note dated before a game the player played since)
-   ncaab injury page: 365 schools (129 players), 365 matched, 0 unmatched
-   ncaaf web injuries: only 5 rows - not used
-   ncaaf injury page: 222 stale rows dropped (a note dated before a game the player played since)
-   ncaaf injury page: 138 schools (588 players), 138 matched, 0 unmatched
-   one voice: the main read fights Iowa 164 (37.9% vs the 37.9% the price needs) - no early play
-   ncaaf web injuries: only 5 rows - not used
-   ncaaf injury page: 222 stale rows dropped (a note dated before a game the player played since)
-   ncaaf injury page: 138 schools (588 players), 138 matched, 0 unmatched
-   ncaab web injuries: only 5 rows - not used
-   ncaab injury page: 10 stale rows dropped (a note dated before a game the player played since)
-   ncaab injury page: 365 schools (129 players), 365 matched, 0 unmatched
-   no units on Red Wings: missing Michael Rasmussen, Mason Appleton
-   no units on Rangers: missing Eeli Tolvanen, Gabe Perreault
-   🏀 NBA floor: no play - Celtics +114: waiting on Victor Wembanyama (F) questionable, Dylan Harper (G) questionable
-tennis sync: 74188 matches stored, 18 calls, 0 failed
-tennis study ATP: 26341 rated matches, acc 0.645 (surface ratings alone 0.643), loss 0.6293 vs 0.6304, own weights [-0.004, 0.826, 0.074, 0.158, 0.421, 0.05, 0.05]
-tennis study ATP life factors vs current loss 0.6293: experience 0.6287 (+0.60 mnats, z 0.69), age 0.628 (+1.34 mnats, z 0.95), young_vs_aging 0.6291 (+0.26 mnats, z 0.64), last_match 0.6263 (+3.00 mnats, z 2.12), streaks 0.6298 (-0.43 mnats, z -0.42), first_set 0.6286 (+0.70 mnats, z 1.06), injury 0.6304 (-1.02 mnats, z -1.58), travel 0.6293 (+0.02 mnats, z 0.43) -> KEPT last_match · 2000/2000 graded matches have both ages
-tennis study WTA: 30977 rated matches, acc 0.643 (surface ratings alone 0.644), loss 0.623 vs 0.6232, own weights [0.005, 0.904, 0.001, -0.071, 0.296, 0.024, -0.197]
-tennis study WTA life factors vs current loss 0.623: experience 0.6203 (+2.65 mnats, z 1.53), age 0.6221 (+0.84 mnats, z 1.07), young_vs_aging 0.6226 (+0.35 mnats, z 2.23), last_match 0.623 (-0.04 mnats, z -0.05), streaks 0.6229 (+0.11 mnats, z 0.25), first_set 0.6228 (+0.20 mnats, z 0.41), injury 0.6224 (+0.56 mnats, z 0.96), travel 0.6231 (-0.11 mnats, z -0.63) -> KEPT young_vs_aging · 2000/2000 graded matches have both ages
-tennis odds: THE ODDS API FAILED (odds api sports list: HTTP Error 401: Unauthorized)
-tennis first-set lines: 0 first-set winner markets seen (0 matches with any set market)
-tennis odds: 3 singles matches priced (bovada)
-tennis reads: 1 matches
-1H line log: 0 rows (0 with a 1st-half line) from 119 AN games
-source check (5.1s): plain requests answered by 242 of 245 sources - quiet: espn_depth_ncaaf, rotowire_ncaab, rotowire_ncaaf
-sync: 134763 games stored, 52 calls, 0 failed, 8s
-odds history: 0 games got odds, 55 calls, 0 failed, 5s
-player stats: 0 box scores added, 0 to fetch, 0 failed, 1s
-weather: 28 games got weather, 0 new stadiums located, 2s
-4th-down rates: 32 NFL teams
-news: 0 new drama tags
-goalies: 4 games on the page, 4 matched, 4 confirmed
-qb depth charts: {} read, 0s
-nfl starters (snap counts): 0 teams read
-nba rosters: 30 teams as of 2026-12-11, 0 failed, 0 moves
-beat the close: unit plays 73 of 194 better than the close, avg +0.4 pts
-public splits: 43 upcoming games
-   ncaab web injuries: only 5 rows - not used
-   ncaab injury page: 10 stale rows dropped (a note dated before a game the player played since)
-   ncaab injury page: 365 schools (129 players), 365 matched, 0 unmatched
-   ncaaf web injuries: only 5 rows - not used
-   ncaaf injury page: 222 stale rows dropped (a note dated before a game the player played since)
-   ncaaf injury page: 138 schools (588 players), 138 matched, 0 unmatched
-   one voice: the main read fights Iowa 164 (37.9% vs the 37.9% the price needs) - no early play
-   ncaaf web injuries: only 5 rows - not used
-   ncaaf injury page: 222 stale rows dropped (a note dated before a game the player played since)
-   ncaaf injury page: 138 schools (588 players), 138 matched, 0 unmatched
-   ncaab web injuries: only 5 rows - not used
-   ncaab injury page: 10 stale rows dropped (a note dated before a game the player played since)
-   ncaab injury page: 365 schools (129 players), 365 matched, 0 unmatched
    no units on Red Wings: missing Michael Rasmussen, Mason Appleton
    no units on Rangers: missing Eeli Tolvanen, Gabe Perreault
    🏀 NBA floor: no play - Celtics +114: waiting on Victor Wembanyama (F) questionable, Dylan Harper (G) questionable
@@ -2994,6 +2929,71 @@ tennis odds: no new prices this run - the last prices stay (odds api: odds api s
 tennis reads: 1 matches
 1H line log: 0 rows (0 with a 1st-half line) from 136 AN games
 source check (8.7s): plain requests answered by 242 of 245 sources - quiet: espn_depth_ncaaf, rotowire_ncaab, rotowire_ncaaf
+CARD CHECK (render) 2026-12-12: Penguins 124: Andrei Vasilevskiy's numbers on the card for the Lightning with nobody confirming him in net: 🥅 Andrei Vasilevskiy, in net last time out for the Lightning, can't keep the puck out lately: a 0.866 save % (
+CARD CHECK (render) 2026-12-12: Penguins 124: said twice on the card: 🥊 3 times this year the Lightning got blown out in their own building, the last two 6-2 by the Senators and 5-
+CARD AUDIT: SHORT on the San Francisco card (2026-12-12): a short card: 5 fact lines on a unit play, the floor is 6 - the engine holds no more facts for this side (a new season, a team we don't fully see, or a side with little going for it but the price) - ""
+CARD AUDIT: SHORT on the SC Upstate card (2026-12-12): a short card: 5 fact lines on a unit play, the floor is 6 - the engine holds no more facts for this side (a new season, a team we don't fully see, or a side with little going for it but the price) - ""
+sync: 134833 games stored, 52 calls, 0 failed, 10s
+odds history: 0 games got odds, 55 calls, 0 failed, 5s
+player stats: 0 box scores added, 0 to fetch, 0 failed, 1s
+weather: 34 games got weather, 0 new stadiums located, 5s
+4th-down rates: 32 NFL teams
+news: 0 new drama tags
+goalies: 13 games on the page, 13 matched, 9 confirmed
+qb depth charts: {} read, 0s
+nfl starters (snap counts): 0 teams read
+nba rosters: 30 teams as of 2026-12-12, 0 failed, 0 moves
+beat the close: unit plays 73 of 194 better than the close, avg +0.4 pts
+public splits: 120 upcoming games
+   ncaab web injuries: only 5 rows - not used
+   ncaab injury page: 9 stale rows dropped (a note dated before a game the player played since)
+   ncaab injury page: 365 schools (135 players), 365 matched, 0 unmatched
+   ncaaf web injuries: only 5 rows - not used
+   ncaaf injury page: 222 stale rows dropped (a note dated before a game the player played since)
+   ncaaf injury page: 138 schools (588 players), 138 matched, 0 unmatched
+   one voice: the main read fights Iowa 164 (37.8% vs the 37.9% the price needs) - no early play
+   one voice: the main read fights Texas Tech 215 (31.7% vs the 31.7% the price needs) - no early play
+   ncaaf web injuries: only 5 rows - not used
+   ncaaf injury page: 222 stale rows dropped (a note dated before a game the player played since)
+   ncaaf injury page: 138 schools (588 players), 138 matched, 0 unmatched
+   ncaab web injuries: only 5 rows - not used
+   ncaab injury page: 9 stale rows dropped (a note dated before a game the player played since)
+   ncaab injury page: 365 schools (133 players), 365 matched, 0 unmatched
+   no units on Florida St: missing A. Robinson II, S. Abaev, C. Paul, A. Swinton
+   no units on Alabama: missing J. Davis-Fleming, T. Bouie, K. Bristow
+   no units on St John's: missing Z. Maronka, D. Freeman
+   no units on Oregon: missing T. Bol Bowen, T. Riley IV, J. Johnson (on the report last read, off it this one - a hold needs two clean reads in a row)
+   no units on Clemson: missing H. Reynolds, Z. Foster, C. Welling
+   no units on Seton Hall: missing D. Jones, S. Wilcher, E. Fisher, T. Parker
+   no units on Michigan: missing L. Cosby, B. McCoy Jr., O. Goodman, M. Thiam
+   no units on Northwestern: missing J. Hodge, R. Soulis, L. McEldon
+   no units on Texas: missing J. Clark, M. Lewis
+   no units on Miami: missing M. Allen, L. Cason
+   no units on DePaul: missing M. Lockett IV, A. Delalic
+   no units on Missouri: missing J. Carey, A. Boateng, A. Chronister
+   no units on Kansas: missing D. Parker Jr., M. Council Jr., G. Mordini
+   no units on Bruins: missing Nikita Zadorov, David Pastrnak, Elias Lindholm, Will Borgen
+   no units on Devils: missing Brett Pesce, Cody Glass, Evan Rodrigues, Jesper Bratt
+   no units on Canadiens: missing Kaiden Guhle, Ivan Demidov, Alexandre Texier, David Reinbacher
+   no units on Lightning: missing Nikita Kucherov, Anthony Cirelli, Sam O'Reilly, Emil Lilleberg
+   no units on Wild: missing Nick Foligno, Jonas Brodin, Yakov Trenin
+   no units on Sabres: missing Mattias Samuelsson, Noah Ostlund, Josh Norris
+   no units on Ducks: missing Troy Terry, Tim Washe
+   no units on Red Wings: missing Michael Rasmussen, Mason Appleton
+   no units on Canucks: missing Elias Pettersson, Zeev Buium, Filip Chytil, Jake DeBrusk
+   no units on Kraken: missing Mackie Samoskevich, Berkly Catton
+   no thin-edge Lock: Senators -142 - a thin edge is never a Lock (the owner, 10/28)
+tennis sync: 74223 matches stored, 18 calls, 0 failed
+tennis study ATP: 26343 rated matches, acc 0.646 (surface ratings alone 0.644), loss 0.6291 vs 0.6302, own weights [-0.004, 0.826, 0.073, 0.158, 0.42, 0.05, 0.05]
+tennis study ATP life factors vs current loss 0.6291: experience 0.6284 (+0.70 mnats, z 0.82), age 0.6278 (+1.30 mnats, z 0.92), young_vs_aging 0.6288 (+0.26 mnats, z 0.65), last_match 0.626 (+3.06 mnats, z 2.16), streaks 0.6294 (-0.34 mnats, z -0.34), first_set 0.6284 (+0.71 mnats, z 1.08), injury 0.6301 (-1.00 mnats, z -1.56), travel 0.6291 (+0.02 mnats, z 0.42) -> KEPT last_match · 2000/2000 graded matches have both ages
+tennis study WTA: 30977 rated matches, acc 0.643 (surface ratings alone 0.644), loss 0.623 vs 0.6232, own weights [0.005, 0.904, 0.001, -0.071, 0.296, 0.024, -0.197]
+tennis study WTA life factors vs current loss 0.623: experience 0.6203 (+2.65 mnats, z 1.53), age 0.6221 (+0.84 mnats, z 1.07), young_vs_aging 0.6226 (+0.35 mnats, z 2.23), last_match 0.623 (-0.04 mnats, z -0.05), streaks 0.6229 (+0.11 mnats, z 0.25), first_set 0.6228 (+0.20 mnats, z 0.41), injury 0.6224 (+0.56 mnats, z 0.96), travel 0.6231 (-0.11 mnats, z -0.63) -> KEPT young_vs_aging · 2000/2000 graded matches have both ages
+tennis odds: THE ODDS API FAILED (odds api sports list: HTTP Error 401: Unauthorized)
+tennis first-set lines: 0 first-set winner markets seen (0 matches with any set market)
+tennis odds: no new prices this run - the last prices stay (odds api: odds api sports list: HTTP Error 401: Unauthorized)
+tennis reads: 1 matches
+1H line log: 94 rows (93 with a 1st-half line) from 136 AN games
+source check (2.6s): plain requests answered by 242 of 245 sources - quiet: espn_depth_ncaaf, rotowire_ncaab, rotowire_ncaaf
 CARD CHECK (render) 2026-12-12: Penguins 124: Andrei Vasilevskiy's numbers on the card for the Lightning with nobody confirming him in net: 🥅 Andrei Vasilevskiy, in net last time out for the Lightning, can't keep the puck out lately: a 0.866 save % (
 CARD CHECK (render) 2026-12-12: Penguins 124: said twice on the card: 🥊 3 times this year the Lightning got blown out in their own building, the last two 6-2 by the Senators and 5-
 CARD AUDIT: SHORT on the San Francisco card (2026-12-12): a short card: 5 fact lines on a unit play, the floor is 6 - the engine holds no more facts for this side (a new season, a team we don't fully see, or a side with little going for it but the price) - ""
