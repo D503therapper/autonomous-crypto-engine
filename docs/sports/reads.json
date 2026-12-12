@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-12T09:49Z",
+ "updated": "2026-12-12T10:05Z",
  "games": [
   {
    "id": "ncaab:401909559",
@@ -1202,7 +1202,7 @@
     "line": -10.5,
     "odds": -116,
     "p": 0.509,
-    "win_p": 0.731,
+    "win_p": 0.73,
     "reasons": [
      "the stronger team",
      "rolling off a blowout win"
@@ -3451,6 +3451,37 @@
    }
   },
   {
+   "id": "nhl:401892922",
+   "league": "nhl",
+   "emoji": "\ud83c\udfd2",
+   "h1": {
+    "team": "Hurricanes",
+    "p": 0.455,
+    "tie": 0.289,
+    "name": "1st period"
+   },
+   "sport": "NHL",
+   "season": "regular season",
+   "start": "2026-12-13T18:00Z",
+   "away": "Bruins",
+   "home": "Hurricanes",
+   "why": "no_value",
+   "board": null,
+   "lean": {
+    "team": "Hurricanes",
+    "opp": "Bruins",
+    "market": "ml",
+    "line": null,
+    "odds": -270,
+    "p": 0.706,
+    "win_p": 0.706,
+    "reasons": [
+     "the stronger team",
+     "sharp money moving this way"
+    ]
+   }
+  },
+  {
    "id": "nfl:401873116",
    "league": "nfl",
    "emoji": "\ud83c\udfc8",
@@ -3519,7 +3550,7 @@
    "emoji": "\ud83c\udfc8",
    "h1": {
     "team": "Eagles",
-    "p": 0.519,
+    "p": 0.52,
     "tie": 0.039,
     "name": "1st half"
    },
@@ -3535,7 +3566,7 @@
     "opp": "Colts",
     "market": "ml",
     "line": null,
-    "odds": -151,
+    "odds": -152,
     "p": 0.557,
     "win_p": 0.557,
     "reasons": [
@@ -3550,7 +3581,7 @@
    "emoji": "\ud83c\udfc8",
    "h1": {
     "team": "Browns",
-    "p": 0.588,
+    "p": 0.587,
     "tie": 0.038,
     "name": "1st half"
    },
@@ -3567,8 +3598,8 @@
     "market": "ml",
     "line": null,
     "odds": -172,
-    "p": 0.655,
-    "win_p": 0.655,
+    "p": 0.654,
+    "win_p": 0.654,
     "reasons": [
      "the stronger team",
      "sharp money moving this way",
@@ -3674,7 +3705,7 @@
    "emoji": "\ud83c\udfc8",
    "h1": {
     "team": "Raiders",
-    "p": 0.563,
+    "p": 0.565,
     "tie": 0.038,
     "name": "1st half"
    },
@@ -3690,9 +3721,9 @@
     "opp": "Chargers",
     "market": "ml",
     "line": null,
-    "odds": -171,
-    "p": 0.62,
-    "win_p": 0.62,
+    "odds": -173,
+    "p": 0.623,
+    "win_p": 0.623,
     "reasons": [
      "the stronger team",
      "better rested",
@@ -3760,6 +3791,90 @@
      "the stronger team",
      "better QB play lately"
     ]
+   }
+  },
+  {
+   "id": "nhl:401892923",
+   "league": "nhl",
+   "emoji": "\ud83c\udfd2",
+   "h1": {
+    "team": "Rangers",
+    "p": 0.371,
+    "tie": 0.299,
+    "name": "1st period"
+   },
+   "sport": "NHL",
+   "season": "regular season",
+   "start": "2026-12-13T23:00Z",
+   "away": "Blue Jackets",
+   "home": "Rangers",
+   "why": "no_value",
+   "board": null,
+   "lean": {
+    "team": "Blue Jackets",
+    "opp": "Rangers",
+    "market": "spread",
+    "line": 1.5,
+    "odds": -250,
+    "p": 0.678,
+    "win_p": 0.461,
+    "reasons": []
+   }
+  },
+  {
+   "id": "nhl:401892924",
+   "league": "nhl",
+   "emoji": "\ud83c\udfd2",
+   "h1": {
+    "team": "Ducks",
+    "p": 0.352,
+    "tie": 0.299,
+    "name": "1st period"
+   },
+   "sport": "NHL",
+   "season": "regular season",
+   "start": "2026-12-14T00:00Z",
+   "away": "Ducks",
+   "home": "Maple Leafs",
+   "why": "no_value",
+   "board": null,
+   "lean": {
+    "team": "Maple Leafs",
+    "opp": "Ducks",
+    "market": "spread",
+    "line": 1.5,
+    "odds": -278,
+    "p": 0.708,
+    "win_p": 0.496,
+    "reasons": []
+   }
+  },
+  {
+   "id": "nhl:401892925",
+   "league": "nhl",
+   "emoji": "\ud83c\udfd2",
+   "h1": {
+    "team": "Lightning",
+    "p": 0.371,
+    "tie": 0.299,
+    "name": "1st period"
+   },
+   "sport": "NHL",
+   "season": "regular season",
+   "start": "2026-12-14T01:00Z",
+   "away": "Lightning",
+   "home": "Blues",
+   "why": "no_value",
+   "board": null,
+   "lean": {
+    "team": "Blues",
+    "opp": "Lightning",
+    "market": "spread",
+    "line": 1.5,
+    "odds": -263,
+    "p": 0.673,
+    "win_p": 0.456,
+    "reasons": []
    }
   },
   {
