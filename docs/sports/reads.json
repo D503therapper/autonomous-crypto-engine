@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-12T20:46Z",
+ "updated": "2026-12-12T21:00Z",
  "games": [
   {
    "id": "ncaab:401909559",
@@ -56,8 +56,8 @@
    "away": "Prairie View",
    "home": "SC State",
    "h1": null,
-   "why": "started",
-   "done": false,
+   "why": "final",
+   "done": true,
    "board": null,
    "lean": null
   },
@@ -324,8 +324,8 @@
    "away": "C Michigan",
    "home": "E Michigan",
    "h1": null,
-   "why": "started",
-   "done": false,
+   "why": "final",
+   "done": true,
    "board": null,
    "lean": null
   },
@@ -339,8 +339,8 @@
    "away": "City (NY)",
    "home": "Manhattan",
    "h1": null,
-   "why": "started",
-   "done": false,
+   "why": "final",
+   "done": true,
    "board": null,
    "lean": null
   },
@@ -369,8 +369,8 @@
    "away": "La Salle",
    "home": "Stony Brook",
    "h1": null,
-   "why": "started",
-   "done": false,
+   "why": "final",
+   "done": true,
    "board": null,
    "lean": null
   },
@@ -384,8 +384,8 @@
    "away": "Longwood",
    "home": "Delaware St",
    "h1": null,
-   "why": "started",
-   "done": false,
+   "why": "final",
+   "done": true,
    "board": null,
    "lean": null
   },
@@ -399,8 +399,8 @@
    "away": "Merrimack",
    "home": "Michigan St",
    "h1": null,
-   "why": "started",
-   "done": false,
+   "why": "final",
+   "done": true,
    "board": null,
    "lean": null
   },
@@ -459,8 +459,8 @@
    "away": "Purdue FW",
    "home": "Buffalo",
    "h1": null,
-   "why": "started",
-   "done": false,
+   "why": "final",
+   "done": true,
    "board": null,
    "lean": null
   },
@@ -504,8 +504,8 @@
    "away": "Stonehill",
    "home": "UMass Lowell",
    "h1": null,
-   "why": "started",
-   "done": false,
+   "why": "final",
+   "done": true,
    "board": null,
    "lean": null
   },
@@ -549,8 +549,8 @@
    "away": "West Georgia",
    "home": "Vanderbilt",
    "h1": null,
-   "why": "started",
-   "done": false,
+   "why": "final",
+   "done": true,
    "board": null,
    "lean": null
   },
@@ -810,6 +810,21 @@
    "lean": null
   },
   {
+   "id": "nhl:401892912",
+   "league": "nhl",
+   "emoji": "\ud83c\udfd2",
+   "sport": "NHL",
+   "season": "regular season",
+   "start": "2026-12-12T20:30Z",
+   "away": "Jets",
+   "home": "Wild",
+   "h1": null,
+   "why": "started",
+   "done": false,
+   "board": null,
+   "lean": null
+  },
+  {
    "id": "nhl:401892911",
    "league": "nhl",
    "emoji": "\ud83c\udfd2",
@@ -852,6 +867,21 @@
    "lean": null
   },
   {
+   "id": "ncaab:401924915",
+   "league": "ncaab",
+   "emoji": "\ud83c\udfc0",
+   "sport": "College Basketball",
+   "season": "regular season",
+   "start": "2026-12-12T20:45Z",
+   "away": "Washington St",
+   "home": "UNLV",
+   "h1": null,
+   "why": "started",
+   "done": false,
+   "board": null,
+   "lean": null
+  },
+  {
    "id": "ncaab:401922287",
    "league": "ncaab",
    "emoji": "\ud83c\udfc0",
@@ -879,183 +909,32 @@
    }
   },
   {
-   "id": "ncaab:401918079",
-   "league": "ncaab",
-   "emoji": "\ud83c\udfc0",
-   "h1": {
-    "team": "TCU",
-    "p": 0.761,
-    "tie": 0.033,
-    "name": "1st half"
-   },
-   "sport": "College Basketball",
-   "season": "regular season",
-   "start": "2026-12-12T21:30Z",
-   "away": "Clemson",
-   "home": "TCU",
-   "why": "coin_flip",
-   "board": null,
-   "lean": {
-    "team": "Clemson",
-    "opp": "TCU",
-    "market": "spread",
-    "line": 9.5,
-    "odds": -112,
-    "p": 0.502,
-    "win_p": 0.157,
-    "reasons": [
-     "sharp money moving this way"
-    ]
-   }
-  },
-  {
-   "id": "ncaab:401920162",
-   "league": "ncaab",
-   "emoji": "\ud83c\udfc0",
-   "h1": {
-    "team": "BYU",
-    "p": 0.914,
-    "tie": 0.016,
-    "name": "1st half"
-   },
-   "sport": "College Basketball",
-   "season": "regular season",
-   "start": "2026-12-12T21:30Z",
-   "away": "Fullerton",
-   "home": "BYU",
-   "why": "coin_flip",
-   "board": null,
-   "lean": {
-    "team": "Fullerton",
-    "opp": "BYU",
-    "market": "spread",
-    "line": 22.5,
-    "odds": -111,
-    "p": 0.524,
-    "win_p": 0.032,
-    "reasons": [
-     "rolling off a blowout win"
-    ]
-   }
-  },
-  {
-   "id": "ncaab:401921014",
-   "league": "ncaab",
-   "emoji": "\ud83c\udfc0",
-   "h1": {
-    "team": "SE Missouri",
-    "p": 0.518,
-    "tie": 0.043,
-    "name": "1st half"
-   },
-   "sport": "College Basketball",
-   "season": "regular season",
-   "start": "2026-12-12T21:30Z",
-   "away": "Kansas City",
-   "home": "SE Missouri",
-   "why": "tight",
-   "board": null,
-   "lean": {
-    "team": "SE Missouri",
-    "opp": "Kansas City",
-    "market": "ml",
-    "line": null,
-    "odds": -127,
-    "p": 0.553,
-    "win_p": 0.553,
-    "reasons": [
-     "wins inside - the glass / few 3s (beat its price 3 of 3 seasons)"
-    ]
-   }
-  },
-  {
-   "id": "ncaab:401921889",
-   "league": "ncaab",
-   "emoji": "\ud83c\udfc0",
-   "h1": {
-    "team": "Michigan",
-    "p": 0.886,
-    "tie": 0.02,
-    "name": "1st half"
-   },
-   "sport": "College Basketball",
-   "season": "regular season",
-   "start": "2026-12-12T21:30Z",
-   "away": "Northwestern",
-   "home": "Michigan",
-   "why": "coin_flip",
-   "board": null,
-   "lean": {
-    "team": "Northwestern",
-    "opp": "Michigan",
-    "market": "spread",
-    "line": 17.5,
-    "odds": -111,
-    "p": 0.516,
-    "win_p": 0.049,
-    "reasons": []
-   }
-  },
-  {
    "id": "ncaab:401921068",
    "league": "ncaab",
    "emoji": "\ud83c\udfc0",
-   "h1": {
-    "team": "Fresno St",
-    "p": 0.52,
-    "tie": 0.043,
-    "name": "1st half"
-   },
    "sport": "College Basketball",
    "season": "regular season",
    "start": "2026-12-12T21:30Z",
    "away": "San Francisco",
    "home": "Fresno St",
+   "h1": null,
    "why": "on_board",
+   "done": false,
    "board": "play",
    "lean": {
-    "team": "Fresno St",
-    "opp": "San Francisco",
-    "market": "ml",
-    "line": null,
-    "odds": -130,
-    "p": 0.555,
-    "win_p": 0.555,
+    "team": "San Francisco",
+    "opp": "Fresno St",
+    "market": "spread",
+    "line": 1.5,
+    "odds": -104,
+    "p": 0.487,
+    "win_p": 0.487,
     "reasons": [
-     "the stronger team",
-     "their Ben Oosterbaan (33 minutes a game) has missed 5 straight - the books stop adjusting for a long absence (0 of 5 seasons at the base)",
-     "they've lost 1 rotation man in the last three weeks - Ben Oosterbaan (33 minutes a game)"
-    ]
-   }
-  },
-  {
-   "id": "ncaab:401920891",
-   "league": "ncaab",
-   "emoji": "\ud83c\udfc0",
-   "h1": {
-    "team": "Rutgers",
-    "p": 0.549,
-    "tie": 0.043,
-    "name": "1st half"
-   },
-   "sport": "College Basketball",
-   "season": "regular season",
-   "start": "2026-12-12T21:30Z",
-   "away": "Seton Hall",
-   "home": "Rutgers",
-   "why": "tight",
-   "board": null,
-   "lean": {
-    "team": "Rutgers",
-    "opp": "Seton Hall",
-    "market": "ml",
-    "line": null,
-    "odds": -154,
-    "p": 0.593,
-    "win_p": 0.593,
-    "reasons": [
-     "wins inside - the glass / few 3s (beat its price 3 of 3 seasons)"
-    ]
+     "sharp money moving this way",
+     "off a tune-up against a school that isn't Division I while Fresno St just played a real game - teams in that spot beat the spread in 8 of 9 seasons",
+     "the other side has beaten its spreads by 6.5 more a game this season - the market chases that too far (8 of 8 seasons)"
+    ],
+    "result": null
    }
   },
   {
@@ -1358,7 +1237,7 @@
     "opp": "Xavier",
     "market": "spread",
     "line": 23.5,
-    "odds": -110,
+    "odds": -109,
     "p": 0.527,
     "win_p": 0.029,
     "reasons": []
@@ -1431,7 +1310,7 @@
    "emoji": "\ud83c\udfc0",
    "h1": {
     "team": "New Mexico",
-    "p": 0.637,
+    "p": 0.631,
     "tie": 0.04,
     "name": "1st half"
    },
@@ -1447,9 +1326,9 @@
     "opp": "Saint Mary's",
     "market": "ml",
     "line": null,
-    "odds": -247,
-    "p": 0.705,
-    "win_p": 0.705,
+    "odds": -238,
+    "p": 0.697,
+    "win_p": 0.697,
     "reasons": [
      "sharp money moving this way",
      "altitude edge",
