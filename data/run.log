@@ -41879,3 +41879,26 @@ error: failed to push some refs to 'https://githu
 [2026-12-12 01:06 UTC] crypto/breakout  equity $477.30 (-4.5%) 0 open  market DOWN
 [2026-12-12 01:06 UTC] crypto/hold_btc  equity $302.55 (-39.5%) 1 open  market DOWN
    social heat top: BTC 40 (40/0/0), PENGU 37 (37/0/0), ETH 29 (29/0/0), CAP 27 (27/0/0), MOG 21 (21/0/0)
+   footprint: LTC: footprint 3/4 (drift+hikes+rising_lows) 48h +8.2%, 5 volume hikes, 15% quiet hours @ 38.239
+   dex screen: REJECT DRV@base liq $1,287,754 - goplus partial data: is_honeypot unknown; goplus partial data: is_mintable/hidden_owner/can_take_back_ownership/owner_change_balance/transfer_pausable/is_blacklisted/selfdestruct unknown; honeypot_with_same_creator; is_proxy; top-10 holders 54%; lp locked 0% < 95%
+   dex screen: REJECT NEAR@ethereum liq $769,986 - goplus partial data: is_honeypot unknown; goplus partial data: is_mintable/hidden_owner/can_take_back_ownership/owner_change_balance/transfer_pausable/is_blacklisted/selfdestruct unknown; is_proxy; lp locked 0% < 95%
+   dex screen: REJECT FRXUSD@ethereum liq $1,005,998 - goplus partial data: is_honeypot/cannot_sell_all unknown; goplus partial data: is_mintable/hidden_owner/can_take_back_ownership/owner_change_balance/transfer_pausable/is_blacklisted/selfdestruct unknown; is_proxy; top-10 holders 87%
+   dex screen: REJECT SUSDE@ethereum liq $1,319,561 - goplus partial data: cannot_sell_all unknown; is_mintable; is_blacklisted; hidden_owner; owner_change_balance; top-10 holders 74%
+   dex screen: REJECT MEW@solana liq $5,219,027 - top-10 holders 77%
+   dex screen: REJECT KNTQ@base liq $486,801 - pool age unknown
+   social: reddit/CryptoMoonShots HTTP 403  (retry in 120 min)
+   social: reddit/SatoshiStreetBets HTTP 403  (retry in 120 min)
+   social: reddit/CryptoCurrency HTTP 403  (retry in 120 min)
+   social: reddit/memecoins HTTP 403  (retry in 120 min)
+   dex scanner: 2,103 pools (solana 1,447 / base 348 / ethereum 308), refresh cycle 85s (hot 82s), 3049 calls (108 feed, 429s 0, failed 0), 88,227 refreshed (15045 no pair), +109 added / -75 dropped (dead 72, stale 3, cap 0), movers 0 + warming 0 -> queued 0, screened 0 (passed 0), bought 0
+[2026-12-12 02:06 UTC] crypto/early_mover equity $0.00 (-100.0%) 0 open  market DOWN
+   >> crypto/mover: SELL $30.61 of LTC @ 38.3436, P/L $+1.22 (time limit)
+[2026-12-12 02:06 UTC] crypto/mover     equity $66.26 (-86.7%) 0 open  market DOWN
+[2026-12-12 02:06 UTC] crypto/announce  equity $480.79 (-3.8%) 0 open  market DOWN
+[2026-12-12 02:06 UTC] crypto/chaser    equity $500.00 (+0.0%) 0 open  market DOWN
+[2026-12-12 02:06 UTC] crypto/social_heat equity $275.22 (-45.0%) 1 open  market DOWN
+[2026-12-12 02:06 UTC] crypto/breakout10 equity $385.19 (-23.0%) 0 open  market DOWN
+[2026-12-12 02:06 UTC] crypto/momentum  equity $418.69 (-16.3%) 0 open  market DOWN
+[2026-12-12 02:06 UTC] crypto/breakout  equity $477.30 (-4.5%) 0 open  market DOWN
+[2026-12-12 02:06 UTC] crypto/hold_btc  equity $304.32 (-39.1%) 1 open  market DOWN
+   social heat top: BTC 40 (40/0/0), PENGU 37 (37/0/0), NEAR 29 (29/0/0), TAO 24 (24/0/0), SUI 21 (21/0/0)
