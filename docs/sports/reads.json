@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-12T22:09Z",
+ "updated": "2026-12-12T22:17Z",
  "games": [
   {
    "id": "ncaab:401909559",
@@ -654,8 +654,8 @@
    "away": "Arkansas St",
    "home": "St Thomas",
    "h1": null,
-   "why": "started",
-   "done": false,
+   "why": "final",
+   "done": true,
    "board": null,
    "lean": null
   },
@@ -699,8 +699,8 @@
    "away": "Chicago St",
    "home": "Valparaiso",
    "h1": null,
-   "why": "started",
-   "done": false,
+   "why": "final",
+   "done": true,
    "board": null,
    "lean": null
   },
@@ -1111,6 +1111,21 @@
    "start": "2026-12-12T21:30Z",
    "away": "Seton Hall",
    "home": "Rutgers",
+   "h1": null,
+   "why": "started",
+   "done": false,
+   "board": null,
+   "lean": null
+  },
+  {
+   "id": "nba:401910090",
+   "league": "nba",
+   "emoji": "\ud83c\udfc0",
+   "sport": "NBA",
+   "season": "regular season",
+   "start": "2026-12-12T22:00Z",
+   "away": "Bucks",
+   "home": "Grizzlies",
    "h1": null,
    "why": "started",
    "done": false,
@@ -1639,9 +1654,9 @@
     "team": "UAlbany",
     "opp": "Siena",
     "market": "spread",
-    "line": 10.5,
-    "odds": -105,
-    "p": 0.503,
+    "line": 11.5,
+    "odds": -112,
+    "p": 0.504,
     "win_p": 0.138,
     "reasons": [
      "the other side has beaten its spreads by 8.2 more a game this season - the market chases that too far (8 of 8 seasons)"
@@ -1775,7 +1790,7 @@
    "emoji": "\ud83c\udfc0",
    "h1": {
     "team": "76ers",
-    "p": 0.516,
+    "p": 0.51,
     "tie": 0.037,
     "name": "1st half"
    },
@@ -1791,9 +1806,9 @@
     "opp": "Magic",
     "market": "ml",
     "line": null,
-    "odds": -135,
-    "p": 0.551,
-    "win_p": 0.551,
+    "odds": -130,
+    "p": 0.543,
+    "win_p": 0.543,
     "reasons": [
      "the stronger team"
     ]
