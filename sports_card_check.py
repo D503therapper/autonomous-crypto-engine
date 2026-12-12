@@ -570,6 +570,13 @@ def team_facts(games, leg, which):
                 break
             n += 1
         streak = (last, n)
+    streak_d1 = streak                                       # (🔥 12/12: college hoops - the D1 games in that same run;
+    if s and lg == "ncaab":                                  #  what the pools say from breakdown VERSION 95, STREAK_D1)
+        try:
+            run = s[-streak[1]:] if streak[1] else []
+            streak_d1 = (streak[0], sum(1 for x in run if not v.non_d1(lg, v._opp_id(x, tid))))
+        except Exception:                                    # noqa: BLE001
+            streak_d1 = streak
 
     def rec(ls):
         w = sum(x.startswith("W") for x in ls)
@@ -578,7 +585,7 @@ def team_facts(games, leg, which):
     if len(_TF) > 2000:
         _TF.clear()
     _TF[key] = {"rec": {rec([v._line(x, tid) for x in reg]), rec(lines)}, "home": rec(home), "road": rec(road),
-                "last5": rec(lines[-5:]), "streak": streak, "lines": lines,
+                "last5": rec(lines[-5:]), "streak": streak, "streak_d1": streak_d1, "lines": lines,
                 "rest": v._days(start, v._t(s[-1]["start"])) if s else None, "n": len(s),
                 "weeks": (v._week(start) - v._week(v._t(s[-1]["start"]))) if s else None,
                 # (11/17 - the breakdown sweep: what the derived-fact checks read)
@@ -678,7 +685,8 @@ def facts(line, leg, games):
                 continue
             if f.get("unseen"):
                 return f"a streak for {names[i]}, whose games we don't all hold"
-            if f["streak"] != (kind, n):
+            if f["streak"] != (kind, n) and (f.get("streak_d1") or f["streak"]) != (kind, n):   # (🔥 12/12: a college hoops
+                #   streak is true on the whole run OR on the run's D1 games - a true line is never cut)
                 real = f"{'won' if f['streak'][0] == 'W' else 'lost'} {f['streak'][1]}" if f["streak"][1] else "no games"
                 return f"says {names[i]} {'won' if kind == 'W' else 'lost'} {n} straight - the games say {real}"
     # last 5

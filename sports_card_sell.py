@@ -809,6 +809,10 @@ def threes_edge(games, g, side, data=None):
         return None
 
 
+NET_LUCK = True      # 👌 12/12 board check: the "across a team lucky from three" stack weight says its NET on the card when
+#                      neither half is loud by itself (hoops_lines' fourth three_luck wording). False = no such line.
+
+
 def hoops_lines(lg, us, them, pu, pt, pt5, leg, d1="", cmp_ok=True, note=""):
     """College hoops / NBA: the matchup on the floor off both teams' box scores. -> [(key, ways, reason?, weight)]
     `note`: what goes after a line that says THEIR numbers when those leave games out (fair_trim)."""
@@ -845,6 +849,16 @@ def hoops_lines(lg, us, them, pu, pt, pt5, leg, d1="", cmp_ok=True, note=""):
         out.append(("three_luck", [f"👌 {them} are {m_} for {a_} from three{vs} - {_r(t3_s)}%. Nobody shoots that all year. It comes back down.",
                                    f"👌 {them} been living on the three: {m_} for {a_}{vs}, {_r(t3_s)}%. That don't last.",
                                    f"👌 {_r(t3_s)}% from deep{vs} for {them} ({m_} for {a_}). That's a hot stretch, not who they are - it cools off."],
+                    True, 8.0))
+    elif NET_LUCK and luck_r and (leg.get("opp_tp_net") or 0) >= 0.05 and t3_s is not None and o3_t is not None \
+            and pt.get("tpa", 0) >= 60 and pt.get("o_tpa", 0) >= 60 and t3_s - o3_t >= 5:
+        # 👌 12/12 board check (the SC Upstate +21.5 card, NET_LUCK): the stack stood on two weights - the hot-ATS side
+        # across (0.03) and "across a team lucky from three" (0.02) - and the card said only the first. Davidson's luck is
+        # the NET (their threes minus the threes hit on them, 5+ points), neither half loud enough for the lines above:
+        # the weight moved the pick and had no line. Both halves as counts, said as it closing up - never praise.
+        m_, a_, om_, oa_ = _r(pt["tpm"]), _r(pt["tpa"]), _r(pt["o_tpm"]), _r(pt["o_tpa"])
+        out.append(("three_luck", [f"👌 {them} are {m_} for {a_} from three{vs} ({_r(t3_s)}%) while the teams across from 'em are {om_} for {oa_} ({_r(o3_t)}%). A gap like that from deep closes up.",
+                                   f"👌 From three{vs}: {m_} for {a_} for {them} ({_r(t3_s)}%), {om_} for {oa_} for the other bench ({_r(o3_t)}%). Luck like that from deep don't hold all year."],
                     True, 8.0))
     if not cmp_ok:
         # 🛡️ 12/3 board check (the UC Davis +170 card: a dog read of 4, 2 of it "a defense-first team against a

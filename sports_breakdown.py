@@ -10,7 +10,11 @@ import sports_model as sm
 import sports_players as sp
 
 PT = ZoneInfo("America/Los_Angeles")
-VERSION = 94          # bump when the wording changes: posted plays get their breakdown rewritten (never the pick)
+VERSION = 95          # bump when the wording changes: posted plays get their breakdown rewritten (never the pick)
+#   (95 - 12/12 board check, the SC Upstate +21.5 card: "🔥 4 straight W's for SC Upstate" - one of the four a win over
+#    S Wesleyan, a non-D1 school; against D1 teams it is 3. A college hoops streak - a heater, a skid, ours or theirs -
+#    counts the Division I games of the run only (sports_breakdown_v24.STREAK_D1 / _streak_d1); the page's check takes
+#    either count, so a true line is never cut)
 #   (94 - 12/8 board check, the South Dakota +160 card: "won by 10 or more points in 3 of their last 5 games" - one of
 #    the three a 99-47 win over Clarke, a non-D1 school; against D1 teams it is 2 of 5. The 🧹 comfortable-wins /
 #    bad-losses count and OUR "won N of their last 10" read Division I games only in college hoops - _form)
