@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-12T02:43Z",
+ "updated": "2026-12-12T02:48Z",
  "games": [
   {
    "id": "ncaab:401927372",
@@ -86,8 +86,8 @@
    "away": "Islanders",
    "home": "Hurricanes",
    "h1": null,
-   "why": "started",
-   "done": false,
+   "why": "final",
+   "done": true,
    "board": null,
    "lean": null
   },
@@ -116,8 +116,8 @@
    "away": "Rangers",
    "home": "Red Wings",
    "h1": null,
-   "why": "started",
-   "done": false,
+   "why": "final",
+   "done": true,
    "board": null,
    "lean": null
   },
@@ -2369,8 +2369,8 @@
    "emoji": "\ud83c\udfd2",
    "h1": {
     "team": "Panthers",
-    "p": 0.419,
-    "tie": 0.295,
+    "p": 0.435,
+    "tie": 0.293,
     "name": "1st period"
    },
    "sport": "NHL",
@@ -2378,7 +2378,7 @@
    "start": "2026-12-13T00:00Z",
    "away": "Panthers",
    "home": "Red Wings",
-   "why": "no_value",
+   "why": "tight",
    "board": null,
    "lean": {
     "team": "Panthers",
@@ -2386,11 +2386,12 @@
     "market": "ml",
     "line": null,
     "odds": -192,
-    "p": 0.65,
-    "win_p": 0.65,
+    "p": 0.679,
+    "win_p": 0.679,
     "reasons": [
      "the stronger team",
-     "sharp money moving this way"
+     "sharp money moving this way",
+     "opponent on a back-to-back"
     ]
    }
   },
