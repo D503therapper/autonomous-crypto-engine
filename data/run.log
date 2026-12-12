@@ -42221,3 +42221,33 @@ error: failed to push some refs to 'https://githu
 [2026-12-12 14:06 UTC] crypto/breakout  equity $477.30 (-4.5%) 0 open  market DOWN
 [2026-12-12 14:06 UTC] crypto/hold_btc  equity $306.51 (-38.7%) 1 open  market DOWN
    social heat top: PONS 41 (37/0/4), BTC 40 (40/0/0), XRP 35 (35/0/0), SOL 34 (29/0/5), ALGO 21 (21/0/0)
+   footprint: LTC: footprint 3/4 (drift+hikes+rising_lows) 48h +9.4%, 6 volume hikes, 17% quiet hours @ 39
+   dex screen: REJECT SLC@solana liq $835,856 - mint authority; top-10 holders 93%; lp holders unknown
+   listings: coinbase failed (1x, retry in 30s): TimeoutError: The read operation timed out
+   listings: coinbase failed (1x, retry in 30s): TimeoutError: The read operation timed out
+   dex screen: REJECT TRUMP@solana liq $95,865 - liquidity $95,865 < $100,000
+   dex screen: UNREACHABLE FINE@ethereum liq $220,185 - goplus partial data: cannot_sell_all unknown; honeypot.is unreachable
+   listings: coinbase failed (1x, retry in 30s): TimeoutError: The read operation timed out
+   listings: coinbase failed (1x, retry in 30s): TimeoutError: The read operation timed out
+   listings: coinbase failed (1x, retry in 30s): TimeoutError: The read operation timed out
+   dex screen: UNREACHABLE FINE@ethereum liq $214,450 - goplus partial data: cannot_sell_all unknown; honeypot.is unreachable
+   listings: coinbase failed (1x, retry in 30s): TimeoutError: The read operation timed out
+   dex screen: REJECT ACT@solana liq $1,255,704 - 24h volume $47,957 < $100,000
+   listings: coinbase failed (1x, retry in 30s): TimeoutError: The read operation timed out
+   social: geckoterminal_5m HTTP 429 0 pools (retry in 15 min)
+   dex screen: REJECT VELVET@base liq $1,104,258 - goplus partial data: is_honeypot/cannot_sell_all unknown; goplus partial data: is_mintable/hidden_owner/can_take_back_ownership/owner_change_balance/transfer_pausable/is_blacklisted/selfdestruct unknown; is_proxy; top-10 holders 70%; lp locked 0% < 95%
+   dex screen: REJECT VELVET@solana liq $82,327,968 - top-10 holders 100%
+   listings: coinbase failed (1x, retry in 30s): TimeoutError: The read operation timed out
+   dex screen: PASS PEPE@ethereum liq $22,000,965
+   dex screen: UNREACHABLE FINE@ethereum liq $219,428 - goplus partial data: cannot_sell_all unknown; honeypot.is unreachable
+   dex scanner: 2,445 pools (solana 1,622 / base 425 / ethereum 398), refresh cycle 98s (hot 94s), 3052 calls (125 feed, 429s 1, failed 1), 87,808 refreshed (12503 no pair), +201 added / -97 dropped (dead 95, stale 2, cap 0), movers 0 + warming 0 -> queued 0, screened 0 (passed 0), bought 0
+[2026-12-12 15:06 UTC] crypto/early_mover equity $0.00 (-100.0%) 0 open  market DOWN
+[2026-12-12 15:06 UTC] crypto/mover     equity $67.11 (-86.6%) 1 open  market DOWN
+[2026-12-12 15:06 UTC] crypto/announce  equity $480.79 (-3.8%) 0 open  market DOWN
+[2026-12-12 15:06 UTC] crypto/chaser    equity $500.00 (+0.0%) 0 open  market DOWN
+[2026-12-12 15:06 UTC] crypto/social_heat equity $275.81 (-44.8%) 1 open  market DOWN
+[2026-12-12 15:06 UTC] crypto/breakout10 equity $385.19 (-23.0%) 0 open  market DOWN
+[2026-12-12 15:06 UTC] crypto/momentum  equity $418.69 (-16.3%) 0 open  market DOWN
+[2026-12-12 15:06 UTC] crypto/breakout  equity $477.30 (-4.5%) 0 open  market DOWN
+[2026-12-12 15:06 UTC] crypto/hold_btc  equity $307.01 (-38.6%) 1 open  market DOWN
+   social heat top: PONS 43 (37/0/5), BTC 40 (40/0/0), HYPE 32 (32/0/0), PEPE 29 (29/0/0), SOL 29 (24/0/5)
