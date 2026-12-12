@@ -42418,3 +42418,34 @@ error: failed to push some refs to 'https://githu
 [2026-12-12 21:04 UTC] crypto/breakout  equity $477.30 (-4.5%) 0 open  market DOWN
 [2026-12-12 21:04 UTC] crypto/hold_btc  equity $306.08 (-38.8%) 1 open  market DOWN
    social heat top: PENGU 40 (40/0/0), BTC 37 (37/0/0), HYPE 35 (35/0/0), LTC 32 (32/0/0), PONS 30 (27/0/3)
+   footprint: LTC: footprint 3/4 (drift+hikes+rising_lows) 48h +9.1%, 5 volume hikes, 17% quiet hours @ 39.65
+   dex screen: REJECT WOO@ethereum liq $408,279 - lp locked 0% < 95%
+   listings: coinbase failed (1x, retry in 30s): TimeoutError: The read operation timed out
+   dex screen: PASS UBF@solana liq $263,241
+   scanner: FLIP: +7.5% in 15 min on 5.3x volume @ 0.2207 spread 0.67%
+   dex screen: REJECT VELVET@base liq $8,188 - liquidity $8,188 < $100,000; 24h volume $551 < $100,000
+   scanner: FLIP: +6.5% in 15 min on 6.9x volume @ 0.218 spread 0.68%
+   social: reddit/CryptoMoonShots HTTP 403  (retry in 240 min)
+   social: reddit/SatoshiStreetBets HTTP 403  (retry in 240 min)
+   social: reddit/CryptoCurrency HTTP 403  (retry in 240 min)
+   social: reddit/memecoins HTTP 403  (retry in 240 min)
+   scanner: FLIP: +8.8% in 15 min on 9.8x volume @ 0.2227 spread 0.98%
+   dex screen: REJECT MUC@base liq $25,592 - liquidity $25,592 < $100,000; 24h volume $1,855 < $100,000
+   dex screen: UNREACHABLE FINE@ethereum liq $262,639 - goplus partial data: cannot_sell_all unknown; honeypot.is unreachable
+   dex screen: REJECT ZRO@base liq $162,047 - pool age unknown
+   dashboard push skipped: To https://github.com/D503therapper/autonomous-crypto-engine
+ ! [remote rejected]       a840892a9c17f30024199ad0b36301df22a8d0b0 -> main (cannot lock ref 'refs/heads/main': is at 1b1bbea3f217e053da297
+   dex scanner: 2,330 pools (solana 1,569 / base 383 / ethereum 378), refresh cycle 97s (hot 92s), 3005 calls (112 feed, 429s 0, failed 0), 86,788 refreshed (12246 no pair), +57 added / -63 dropped (dead 60, stale 3, cap 0), movers 1 + warming 0 -> queued 1, screened 2 (passed 1), bought 0
+[2026-12-12 22:04 UTC] crypto/early_mover equity $0.00 (-100.0%) 0 open  market DOWN
+[2026-12-12 22:04 UTC] crypto/mover     equity $67.77 (-86.4%) 2 open  market DOWN
+[2026-12-12 22:04 UTC] crypto/announce  equity $480.79 (-3.8%) 0 open  market DOWN
+[2026-12-12 22:04 UTC] crypto/chaser    equity $500.00 (+0.0%) 0 open  market DOWN
+[2026-12-12 22:04 UTC] crypto/social_heat equity $275.82 (-44.8%) 1 open  market DOWN
+[2026-12-12 22:04 UTC] crypto/breakout10 equity $385.19 (-23.0%) 0 open  market DOWN
+[2026-12-12 22:04 UTC] crypto/momentum  equity $418.69 (-16.3%) 0 open  market DOWN
+[2026-12-12 22:04 UTC] crypto/breakout  equity $477.30 (-4.5%) 0 open  market DOWN
+[2026-12-12 22:04 UTC] crypto/hold_btc  equity $307.06 (-38.6%) 1 open  market DOWN
+   social heat top: PONS 40 (37/0/3), BTC 40 (40/0/0), PENGU 35 (35/0/0), HYPE 27 (27/0/0), AAVE 21 (21/0/0)
+   [alert] Today +0.00 | Total -110.50: Stocks: $438.87  today +0.00  total -61.13
+DEX: $950.63  today +0.00  total -49.37
+DEX: $950.63 (-49.37) · Scammed: 1 (-$25.00)
