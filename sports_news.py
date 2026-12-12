@@ -107,10 +107,24 @@ def headline_kinds(headline):
     return [] if _OVER.search(h) else classify(h)
 
 
+# (12/11: the Rams' read carried "opponent drama: family/personal" a week on, off "Brock Purdy's ankle better as 49ers
+#  list QB as questionable for personal reasons" (12/5) - Purdy started the Giants game the next day. A man LISTED for a
+#  game for personal reasons is game news like an illness: stale once the team has played since. A death, a leave of
+#  absence, a bereavement keep their DRAMA_DAYS.)
+PERSONAL_ONE_GAME = True
+_LISTED = re.compile(r"\b(questionable|doubtful|probable|game[- ]time|ruled out|inactive|won'?t play|will(?: not|n'?t) play|"
+                     r"not travel(?:ing|s)?|miss(?:es|ing)?|sit(?:s|ting)? out|out (?:sunday|monday|thursday|saturday|"
+                     r"friday|tonight|vs\.?|against|for (?:the |his |their )?game))\b", re.I)
+
+
 def one_game(e):
     """A suspension for ONE game ("suspends X 1 game", "for opener") - game news: stale once the team has played since
-    (sports.fresh_drama), like an illness."""
-    return e.get("kind") == "suspension" and bool(_ONE_GAME.search(str(e.get("headline") or "")))
+    (sports.fresh_drama), like an illness. So is a man LISTED for a game for personal reasons (PERSONAL_ONE_GAME)."""
+    h = str(e.get("headline") or "")
+    if PERSONAL_ONE_GAME and e.get("kind") == "family/personal" and re.search(r"\bpersonal (reasons|matter)\b", h, re.I) \
+            and _LISTED.search(h) and not re.search(r"\b(passed away|died|death of|bereavement|leave of absence)\b", h, re.I):
+        return True
+    return e.get("kind") == "suspension" and bool(_ONE_GAME.search(h))
 
 
 def _alts(name):
