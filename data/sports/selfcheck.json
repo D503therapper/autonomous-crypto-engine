@@ -3,17 +3,17 @@
  "groups": {
   "all": {
    "extra_edge": 0.0,
-   "hit": 0.548,
-   "n": 270,
+   "hit": 0.55,
+   "n": 271,
    "said": 0.477,
    "verdict": "hitting at or above what we said"
   },
   "ctx:game:conf": {
    "extra_edge": 0.0,
-   "hit": 0.444,
-   "n": 99,
+   "hit": 0.45,
+   "n": 100,
    "said": 0.445,
-   "verdict": "a little below what we said - within noise (report only: forward-only tag)"
+   "verdict": "hitting at or above what we said (report only: forward-only tag)"
   },
   "ctx:game:div": {
    "extra_edge": 0.0,
@@ -192,8 +192,8 @@
   },
   "drama:none": {
    "extra_edge": 0.0,
-   "hit": 0.567,
-   "n": 245,
+   "hit": 0.569,
+   "n": 246,
    "said": 0.477,
    "verdict": "hitting at or above what we said"
   },
@@ -213,10 +213,10 @@
   },
   "label:dog": {
    "extra_edge": 0.0,
-   "hit": 0.409,
-   "n": 44,
+   "hit": 0.422,
+   "n": 45,
    "said": 0.413,
-   "verdict": "a little below what we said - within noise"
+   "verdict": "hitting at or above what we said"
   },
   "label:live": {
    "extra_edge": 0.0,
@@ -283,8 +283,8 @@
   },
   "league:nhl": {
    "extra_edge": 0.0,
-   "hit": 0.566,
-   "n": 76,
+   "hit": 0.571,
+   "n": 77,
    "said": 0.478,
    "verdict": "hitting at or above what we said"
   },
@@ -297,9 +297,9 @@
   },
   "market:ml": {
    "extra_edge": 0.0,
-   "hit": 0.544,
-   "n": 241,
-   "said": 0.474,
+   "hit": 0.545,
+   "n": 242,
+   "said": 0.473,
    "verdict": "hitting at or above what we said"
   },
   "market:spread": {
@@ -311,8 +311,8 @@
   },
   "price:+101..+179": {
    "extra_edge": 0.0,
-   "hit": 0.467,
-   "n": 152,
+   "hit": 0.471,
+   "n": 153,
    "said": 0.459,
    "verdict": "hitting at or above what we said"
   },
@@ -346,8 +346,8 @@
   },
   "source:pregame": {
    "extra_edge": 0.0,
-   "hit": 0.551,
-   "n": 243,
+   "hit": 0.553,
+   "n": 244,
    "said": 0.467,
    "verdict": "hitting at or above what we said"
   },
@@ -437,5 +437,5 @@
   }
  },
  "live_without_p": 13,
- "updated": "2026-12-12T23:27Z"
+ "updated": "2026-12-12T23:44Z"
 }
