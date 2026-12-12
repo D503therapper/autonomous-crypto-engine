@@ -41853,3 +41853,29 @@ error: failed to push some refs to 'https://githu
 [2026-12-12 00:08 UTC] crypto/breakout  equity $477.30 (-4.5%) 0 open  market DOWN
 [2026-12-12 00:08 UTC] crypto/hold_btc  equity $302.93 (-39.4%) 1 open  market DOWN
    social heat top: CAP 37 (37/0/0), PENGU 27 (27/0/0), ENA 24 (24/0/0), AAVE 21 (21/0/0), BTC 19 (19/0/0)
+   footprint: LTC: footprint 3/4 (drift+hikes+rising_lows) 48h +8.6%, 5 volume hikes, 15% quiet hours @ 38.703
+   scanner: 948 tickers, sample: {'i': 'BTC_USD', 'h': '47436.33', 'l': '45620.79', 'a': '47227.07', 'v': '4057.5204', 'vv': '189235335.81', 'c': '0.0084', 'b': '47229.81', 'k': '47229.82', 'oi': '0', 't': 1797034098236}
+   dex scanner: 1,929 pools (solana 1,353 / base 321 / ethereum 255), refresh cycle n/a (hot n/a), 0 calls (0 feed, 429s 0, failed 0), 0 refreshed (0 no pair), +0 added / -0 dropped (dead 0, stale 0, cap 0), movers 0 + warming 0 -> queued 0, screened 0 (passed 0), bought 0
+   dex screen: REJECT TWO@solana liq $102,536 - holders unknown; lp holders unknown; rugcheck lp locked 61% < 95%
+   dex screen: PASS JOB@solana liq $181,995
+   social: reddit/CryptoMoonShots HTTP 403  (retry in 30 min)
+   social: reddit/SatoshiStreetBets HTTP 403  (retry in 30 min)
+   social: reddit/CryptoCurrency HTTP 403  (retry in 30 min)
+   social: reddit/memecoins HTTP 403  (retry in 30 min)
+   dex screen: REJECT MPLX@solana liq $1,692,436 - mint authority; top-10 holders 69%
+   dex screen: REJECT USDE@ethereum liq $1,954,395 - goplus partial data: cannot_sell_all unknown; is_mintable; top-10 holders 95%
+   social: reddit/CryptoMoonShots HTTP 403  (retry in 60 min)
+   social: reddit/SatoshiStreetBets HTTP 403  (retry in 60 min)
+   social: reddit/CryptoCurrency HTTP 403  (retry in 60 min)
+   social: reddit/memecoins HTTP 403  (retry in 60 min)
+   dex scanner: 2,069 pools (solana 1,431 / base 345 / ethereum 293), refresh cycle 78s (hot 75s), 2881 calls (119 feed, 429s 1, failed 1), 82,833 refreshed (15308 no pair), +228 added / -88 dropped (dead 73, stale 15, cap 0), movers 0 + warming 0 -> queued 0, screened 0 (passed 0), bought 0
+[2026-12-12 01:06 UTC] crypto/early_mover equity $0.00 (-100.0%) 0 open  market DOWN
+[2026-12-12 01:06 UTC] crypto/mover     equity $66.30 (-86.7%) 1 open  market DOWN
+[2026-12-12 01:06 UTC] crypto/announce  equity $480.79 (-3.8%) 0 open  market DOWN
+[2026-12-12 01:06 UTC] crypto/chaser    equity $500.00 (+0.0%) 0 open  market DOWN
+[2026-12-12 01:06 UTC] crypto/social_heat equity $274.84 (-45.0%) 1 open  market DOWN
+[2026-12-12 01:06 UTC] crypto/breakout10 equity $385.19 (-23.0%) 0 open  market DOWN
+[2026-12-12 01:06 UTC] crypto/momentum  equity $418.69 (-16.3%) 0 open  market DOWN
+[2026-12-12 01:06 UTC] crypto/breakout  equity $477.30 (-4.5%) 0 open  market DOWN
+[2026-12-12 01:06 UTC] crypto/hold_btc  equity $302.55 (-39.5%) 1 open  market DOWN
+   social heat top: BTC 40 (40/0/0), PENGU 37 (37/0/0), ETH 29 (29/0/0), CAP 27 (27/0/0), MOG 21 (21/0/0)
