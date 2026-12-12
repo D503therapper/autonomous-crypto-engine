@@ -42066,3 +42066,28 @@ error: failed to push some refs to 'https://githu
 [2026-12-12 08:05 UTC] crypto/breakout  equity $477.30 (-4.5%) 0 open  market DOWN
 [2026-12-12 08:05 UTC] crypto/hold_btc  equity $304.02 (-39.2%) 1 open  market DOWN
    social heat top: BTC 40 (40/0/0), PENGU 37 (37/0/0), STRK 35 (35/0/0), ALGO 29 (29/0/0), SOL 27 (27/0/0)
+   footprint: LTC: footprint 3/4 (drift+hikes+rising_lows) 48h +7.4%, 6 volume hikes, 12% quiet hours @ 38.307
+   dex screen: REJECT CLAUDIA@solana liq $501,542 - lp holders unknown; rugcheck lp locked 65% < 95%
+   dex screen: REJECT SPCXC@base liq $1,252,546 - goplus partial data: is_honeypot/cannot_buy unknown; goplus partial data: is_mintable/hidden_owner/can_take_back_ownership/owner_change_balance/transfer_pausable/is_blacklisted/is_proxy/selfdestruct unknown; top-10 holders 73%; lp locked 0% < 95%
+   dex screen: REJECT AGENC@solana liq $135,081 - 24h volume $39,433 < $100,000
+   dex screen: PASS SPX@ethereum liq $6,909,428
+   dex screen: REJECT PYUSD@ethereum liq $100,175,261 - goplus partial data: is_honeypot unknown; goplus partial data: is_mintable/hidden_owner/can_take_back_ownership/owner_change_balance/transfer_pausable/is_blacklisted/selfdestruct unknown; is_proxy; top-10 holders 89%
+   dex screen: REJECT UOF@solana liq $3,160,914 - holders unknown; lp holders unknown; rugcheck score 54
+   dex screen: REJECT LMTS@base liq $103,519 - pool age unknown
+   dex screen: REJECT SNDKC@base liq $1,260,457 - goplus partial data: is_honeypot/cannot_buy unknown; goplus partial data: is_mintable/hidden_owner/can_take_back_ownership/owner_change_balance/transfer_pausable/is_blacklisted/is_proxy/selfdestruct unknown; top-10 holders 84%; lp locked 0% < 95%
+   dex screen: REJECT HUNT@ethereum liq $451,756 - 24h volume $71,030 < $100,000
+   dex screen: REJECT CBBTC@ethereum liq $3,524,151 - goplus partial data: is_honeypot unknown; goplus partial data: is_mintable/hidden_owner/can_take_back_ownership/owner_change_balance/transfer_pausable/is_blacklisted/selfdestruct unknown; is_proxy; top-10 holders 84%
+   dex screen: REJECT PIPPIN@solana liq $2,236,871 - top-10 holders 69%
+   dex screen: REJECT DRV@solana liq $382,405,453 - top-10 holders 100%
+   dex screen: REJECT DRV@base liq $1,289,967 - goplus partial data: is_honeypot unknown; goplus partial data: is_mintable/hidden_owner/can_take_back_ownership/owner_change_balance/transfer_pausable/is_blacklisted/selfdestruct unknown; honeypot_with_same_creator; is_proxy; top-10 holders 54%; lp locked 0% < 95%
+   dex scanner: 2,183 pools (solana 1,515 / base 339 / ethereum 329), refresh cycle 89s (hot 85s), 3049 calls (110 feed, 429s 0, failed 0), 88,161 refreshed (14945 no pair), +75 added / -56 dropped (dead 49, stale 7, cap 0), movers 0 + warming 0 -> queued 0, screened 0 (passed 0), bought 0
+[2026-12-12 09:05 UTC] crypto/early_mover equity $0.00 (-100.0%) 0 open  market DOWN
+[2026-12-12 09:05 UTC] crypto/mover     equity $66.24 (-86.8%) 1 open  market DOWN
+[2026-12-12 09:05 UTC] crypto/announce  equity $480.79 (-3.8%) 0 open  market DOWN
+[2026-12-12 09:05 UTC] crypto/chaser    equity $500.00 (+0.0%) 0 open  market DOWN
+[2026-12-12 09:05 UTC] crypto/social_heat equity $275.25 (-44.9%) 1 open  market DOWN
+[2026-12-12 09:05 UTC] crypto/breakout10 equity $385.19 (-23.0%) 0 open  market DOWN
+[2026-12-12 09:05 UTC] crypto/momentum  equity $418.69 (-16.3%) 0 open  market DOWN
+[2026-12-12 09:05 UTC] crypto/breakout  equity $477.30 (-4.5%) 0 open  market DOWN
+[2026-12-12 09:05 UTC] crypto/hold_btc  equity $304.45 (-39.1%) 1 open  market DOWN
+   social heat top: PENGU 40 (40/0/0), BTC 35 (35/0/0), HYPE 29 (29/0/0), SOL 27 (27/0/0), CAP 16 (16/0/0)
