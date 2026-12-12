@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-12T02:15Z",
+ "updated": "2026-12-12T02:27Z",
  "games": [
   {
    "id": "ncaab:401927372",
@@ -131,8 +131,8 @@
    "away": "SC State",
    "home": "N Kentucky",
    "h1": null,
-   "why": "started",
-   "done": false,
+   "why": "final",
+   "done": true,
    "board": null,
    "lean": null
   },
@@ -176,8 +176,8 @@
    "away": "NC Central",
    "home": "Drake",
    "h1": null,
-   "why": "started",
-   "done": false,
+   "why": "final",
+   "done": true,
    "board": null,
    "lean": null
   },
@@ -283,96 +283,6 @@
    "done": false,
    "board": null,
    "lean": null
-  },
-  {
-   "id": "nhl:401892908",
-   "league": "nhl",
-   "emoji": "\ud83c\udfd2",
-   "h1": {
-    "team": "Kings",
-    "p": 0.38,
-    "tie": 0.299,
-    "name": "1st period"
-   },
-   "sport": "NHL",
-   "season": "regular season",
-   "start": "2026-12-12T03:00Z",
-   "away": "Kings",
-   "home": "Sharks",
-   "why": "no_value",
-   "board": null,
-   "lean": {
-    "team": "Sharks",
-    "opp": "Kings",
-    "market": "spread",
-    "line": 1.5,
-    "odds": -225,
-    "p": 0.655,
-    "win_p": 0.437,
-    "reasons": []
-   }
-  },
-  {
-   "id": "ncaab:401925883",
-   "league": "ncaab",
-   "emoji": "\ud83c\udfc0",
-   "h1": {
-    "team": "San Diego St",
-    "p": 0.851,
-    "tie": 0.024,
-    "name": "1st half"
-   },
-   "sport": "College Basketball",
-   "season": "regular season",
-   "start": "2026-12-12T03:00Z",
-   "away": "Montana St",
-   "home": "San Diego St",
-   "why": "coin_flip",
-   "board": null,
-   "lean": {
-    "team": "San Diego St",
-    "opp": "Montana St",
-    "market": "spread",
-    "line": -13.5,
-    "odds": -115,
-    "p": 0.507,
-    "win_p": 0.927,
-    "reasons": [
-     "the stronger team",
-     "rolling off a blowout win",
-     "opponent's body clock is off"
-    ]
-   }
-  },
-  {
-   "id": "ncaab:401927391",
-   "league": "ncaab",
-   "emoji": "\ud83c\udfc0",
-   "h1": {
-    "team": "UC Irvine",
-    "p": 0.809,
-    "tie": 0.028,
-    "name": "1st half"
-   },
-   "sport": "College Basketball",
-   "season": "regular season",
-   "start": "2026-12-12T03:00Z",
-   "away": "Northern Iowa",
-   "home": "UC Irvine",
-   "why": "coin_flip",
-   "board": null,
-   "lean": {
-    "team": "Northern Iowa",
-    "opp": "UC Irvine",
-    "market": "spread",
-    "line": 11.5,
-    "odds": -104,
-    "p": 0.505,
-    "win_p": 0.111,
-    "reasons": [
-     "off a tune-up against a school that isn't Division I while UC Irvine just played a real game - teams in that spot beat the spread in 8 of 9 seasons"
-    ]
-   }
   },
   {
    "id": "ncaab:401909559",
