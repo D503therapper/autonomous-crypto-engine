@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-12T02:57Z",
+ "updated": "2026-12-12T03:02Z",
  "games": [
   {
    "id": "ncaab:401927372",
@@ -574,7 +574,7 @@
     "market": "spread",
     "line": 1.5,
     "odds": -250,
-    "p": 0.672,
+    "p": 0.673,
     "win_p": 0.456,
     "reasons": []
    }
@@ -900,9 +900,9 @@
     "team": "Purdue FW",
     "opp": "Buffalo",
     "market": "spread",
-    "line": 7.5,
-    "odds": -114,
-    "p": 0.506,
+    "line": 6.5,
+    "odds": -104,
+    "p": 0.504,
     "win_p": 0.248,
     "reasons": [
      "Buffalo haven't played in 7 days, we played 3 days ago - a home team off a week-plus hosting a team in rhythm lost -14% against the number (8 of 8 seasons)"
@@ -915,7 +915,7 @@
    "emoji": "\ud83c\udfc0",
    "h1": {
     "team": "Rhode Island",
-    "p": 0.586,
+    "p": 0.57,
     "tie": 0.042,
     "name": "1st half"
    },
@@ -931,9 +931,9 @@
     "opp": "Tulane",
     "market": "ml",
     "line": null,
-    "odds": -192,
-    "p": 0.653,
-    "win_p": 0.653,
+    "odds": -176,
+    "p": 0.633,
+    "win_p": 0.633,
     "reasons": [
      "the stronger team",
      "wins inside - the glass / few 3s (beat its price 3 of 3 seasons)",
@@ -947,7 +947,7 @@
    "emoji": "\ud83c\udfc0",
    "h1": {
     "team": "St Bonaventure",
-    "p": 0.546,
+    "p": 0.531,
     "tie": 0.043,
     "name": "1st half"
    },
@@ -963,12 +963,13 @@
     "opp": "Temple",
     "market": "ml",
     "line": null,
-    "odds": -156,
-    "p": 0.601,
-    "win_p": 0.601,
+    "odds": -144,
+    "p": 0.582,
+    "win_p": 0.582,
     "reasons": [
      "the stronger team",
-     "wins inside - the glass / few 3s (beat its price 3 of 3 seasons)"
+     "wins inside - the glass / few 3s (beat its price 3 of 3 seasons)",
+     "a small favorite away from home in Nov-Dec - those lose to their price (8 of 8 seasons)"
     ]
    }
   },
@@ -1143,7 +1144,7 @@
     "opp": "VCU",
     "market": "spread",
     "line": 10.5,
-    "odds": -110,
+    "odds": -114,
     "p": 0.506,
     "win_p": 0.152,
     "reasons": [
@@ -1310,8 +1311,8 @@
    "emoji": "\ud83c\udfc0",
    "h1": {
     "team": "California",
-    "p": 0.89,
-    "tie": 0.019,
+    "p": 0.886,
+    "tie": 0.02,
     "name": "1st half"
    },
    "sport": "College Basketball",
@@ -1326,9 +1327,9 @@
     "opp": "California",
     "market": "spread",
     "line": 17.5,
-    "odds": -108,
+    "odds": -112,
     "p": 0.503,
-    "win_p": 0.047,
+    "win_p": 0.05,
     "reasons": []
    }
   },
@@ -1730,7 +1731,7 @@
    "emoji": "\ud83c\udfc0",
    "h1": {
     "team": "Fresno St",
-    "p": 0.568,
+    "p": 0.549,
     "tie": 0.043,
     "name": "1st half"
    },
@@ -1746,9 +1747,9 @@
     "opp": "San Francisco",
     "market": "ml",
     "line": null,
-    "odds": -160,
-    "p": 0.618,
-    "win_p": 0.618,
+    "odds": -152,
+    "p": 0.594,
+    "win_p": 0.594,
     "reasons": [
      "the stronger team",
      "their Ben Oosterbaan (33 minutes a game) has missed 5 straight - the books stop adjusting for a long absence (0 of 5 seasons at the base)",
@@ -2160,7 +2161,7 @@
    "emoji": "\ud83c\udfc0",
    "h1": {
     "team": "Iona",
-    "p": 0.486,
+    "p": 0.478,
     "tie": 0.044,
     "name": "1st half"
    },
@@ -2172,18 +2173,14 @@
    "why": "coin_flip",
    "board": null,
    "lean": {
-    "team": "Iona",
-    "opp": "Colgate",
-    "market": "ml",
-    "line": null,
-    "odds": -107,
-    "p": 0.511,
-    "win_p": 0.511,
-    "reasons": [
-     "sharp money moving this way",
-     "their top scorer Andrew Alekseyenko (16.5 a game) missed their last game - the books under-price that (4 of 4 seasons)",
-     "our efficiency ratings have this one a lot closer than the price - favorites like that lost to their price 8 of 8 seasons"
-    ]
+    "team": "Colgate",
+    "opp": "Iona",
+    "market": "spread",
+    "line": -1.5,
+    "odds": -102,
+    "p": 0.501,
+    "win_p": 0.5,
+    "reasons": []
    }
   },
   {
@@ -2401,7 +2398,7 @@
    "emoji": "\ud83c\udfc0",
    "h1": {
     "team": "Dayton",
-    "p": 0.513,
+    "p": 0.521,
     "tie": 0.043,
     "name": "1st half"
    },
@@ -2410,16 +2407,16 @@
    "start": "2026-12-13T00:00Z",
    "away": "South Florida",
    "home": "Dayton",
-   "why": "coin_flip",
+   "why": "tight",
    "board": null,
    "lean": {
     "team": "Dayton",
     "opp": "South Florida",
     "market": "ml",
     "line": null,
-    "odds": -132,
-    "p": 0.546,
-    "win_p": 0.546,
+    "odds": -137,
+    "p": 0.557,
+    "win_p": 0.557,
     "reasons": [
      "the other side has beaten its spreads by 4.4 more a game this season - the market chases that too far (8 of 8 seasons)",
      "our efficiency ratings have this one a lot closer than the price - favorites like that lost to their price 8 of 8 seasons"
@@ -2522,7 +2519,7 @@
    "emoji": "\ud83c\udfc0",
    "h1": {
     "team": "76ers",
-    "p": 0.531,
+    "p": 0.534,
     "tie": 0.036,
     "name": "1st half"
    },
@@ -2538,9 +2535,9 @@
     "opp": "Magic",
     "market": "ml",
     "line": null,
-    "odds": -149,
-    "p": 0.574,
-    "win_p": 0.574,
+    "odds": -152,
+    "p": 0.579,
+    "win_p": 0.579,
     "reasons": [
      "the stronger team"
     ]
@@ -2614,8 +2611,8 @@
    "emoji": "\ud83c\udfc0",
    "h1": {
     "team": "Loyola Chicago",
-    "p": 0.845,
-    "tie": 0.025,
+    "p": 0.836,
+    "tie": 0.026,
     "name": "1st half"
    },
    "sport": "College Basketball",
@@ -2630,10 +2627,12 @@
     "opp": "Loyola Chicago",
     "market": "spread",
     "line": 13.5,
-    "odds": -110,
+    "odds": -117,
     "p": 0.505,
-    "win_p": 0.08,
-    "reasons": []
+    "win_p": 0.088,
+    "reasons": [
+     "sharp money moving this way"
+    ]
    }
   },
   {
@@ -2733,7 +2732,7 @@
    "emoji": "\ud83c\udfc0",
    "h1": {
     "team": "Santa Barbara",
-    "p": 0.704,
+    "p": 0.693,
     "tie": 0.037,
     "name": "1st half"
    },
@@ -2751,7 +2750,7 @@
     "line": -7.5,
     "odds": -110,
     "p": 0.501,
-    "win_p": 0.783,
+    "win_p": 0.771,
     "reasons": [
      "the stronger team",
      "rolling off a blowout win",
@@ -2884,7 +2883,7 @@
    "emoji": "\ud83c\udfc0",
    "h1": {
     "team": "Timberwolves",
-    "p": 0.527,
+    "p": 0.526,
     "tie": 0.036,
     "name": "1st half"
    },
@@ -2900,9 +2899,9 @@
     "opp": "Suns",
     "market": "ml",
     "line": null,
-    "odds": -141,
-    "p": 0.562,
-    "win_p": 0.562,
+    "odds": -140,
+    "p": 0.56,
+    "win_p": 0.56,
     "reasons": [
      "the stronger team",
      "they just lost Jalen Green (26.9 minutes a night) to another team - a team short a rotation man falls short of its number for about 10 games"
@@ -2915,7 +2914,7 @@
    "emoji": "\ud83c\udfc0",
    "h1": {
     "team": "Nuggets",
-    "p": 0.587,
+    "p": 0.586,
     "tie": 0.035,
     "name": "1st half"
    },
@@ -2931,9 +2930,9 @@
     "opp": "Jazz",
     "market": "ml",
     "line": null,
-    "odds": -212,
-    "p": 0.653,
-    "win_p": 0.653,
+    "odds": -211,
+    "p": 0.652,
+    "win_p": 0.652,
     "reasons": [
      "the stronger team"
     ]
@@ -3067,8 +3066,8 @@
    "emoji": "\ud83c\udfd2",
    "h1": {
     "team": "Predators",
-    "p": 0.396,
-    "tie": 0.297,
+    "p": 0.39,
+    "tie": 0.298,
     "name": "1st period"
    },
    "sport": "NHL",
@@ -3084,8 +3083,8 @@
     "market": "spread",
     "line": 1.5,
     "odds": -192,
-    "p": 0.624,
-    "win_p": 0.406,
+    "p": 0.635,
+    "win_p": 0.417,
     "reasons": []
    }
   },
