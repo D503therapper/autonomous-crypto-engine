@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-12T17:34Z",
+ "updated": "2026-12-12T17:44Z",
  "games": [
   {
    "id": "ncaab:401909559",
@@ -100,6 +100,21 @@
    "start": "2026-12-12T17:00Z",
    "away": "Youngstown St",
    "home": "S Dakota St",
+   "h1": null,
+   "why": "started",
+   "done": false,
+   "board": null,
+   "lean": null
+  },
+  {
+   "id": "ncaab:401920080",
+   "league": "ncaab",
+   "emoji": "\ud83c\udfc0",
+   "sport": "College Basketball",
+   "season": "regular season",
+   "start": "2026-12-12T17:30Z",
+   "away": "Old Dominion",
+   "home": "George Mason",
    "h1": null,
    "why": "started",
    "done": false,
@@ -559,7 +574,7 @@
     "opp": "UMass Lowell",
     "market": "spread",
     "line": 9.5,
-    "odds": -109,
+    "odds": -105,
     "p": 0.5,
     "win_p": 0.149,
     "reasons": [
@@ -693,7 +708,7 @@
    "emoji": "\ud83c\udfc0",
    "h1": {
     "team": "Oklahoma St",
-    "p": 0.684,
+    "p": 0.675,
     "tie": 0.038,
     "name": "1st half"
    },
@@ -702,17 +717,21 @@
    "start": "2026-12-12T19:30Z",
    "away": "Oklahoma St",
    "home": "Oklahoma",
-   "why": "coin_flip",
+   "why": "tight",
    "board": null,
    "lean": {
-    "team": "Oklahoma",
-    "opp": "Oklahoma St",
-    "market": "spread",
-    "line": 6.5,
-    "odds": -108,
-    "p": 0.505,
-    "win_p": 0.239,
-    "reasons": []
+    "team": "Oklahoma St",
+    "opp": "Oklahoma",
+    "market": "ml",
+    "line": null,
+    "odds": -288,
+    "p": 0.763,
+    "win_p": 0.763,
+    "reasons": [
+     "the stronger team",
+     "wins inside - the glass / few 3s (beat its price 3 of 3 seasons)",
+     "their top scorer Xzayvier Brown (15.2 a game) missed their last game - the books under-price that (4 of 4 seasons)"
+    ]
    }
   },
   {
@@ -1593,7 +1612,7 @@
    "emoji": "\ud83c\udfc0",
    "h1": {
     "team": "Rutgers",
-    "p": 0.55,
+    "p": 0.541,
     "tie": 0.043,
     "name": "1st half"
    },
@@ -1609,9 +1628,9 @@
     "opp": "Seton Hall",
     "market": "ml",
     "line": null,
-    "odds": -155,
-    "p": 0.594,
-    "win_p": 0.594,
+    "odds": -148,
+    "p": 0.583,
+    "win_p": 0.583,
     "reasons": [
      "wins inside - the glass / few 3s (beat its price 3 of 3 seasons)"
     ]
@@ -3256,7 +3275,7 @@
     "opp": "Chiefs @ Bengals",
     "market": "total",
     "line": 48.5,
-    "odds": -110,
+    "odds": -108,
     "p": 0.598,
     "win_p": 0.598,
     "reasons": [
@@ -3473,8 +3492,8 @@
     "team": "Under",
     "opp": "Giants @ Seahawks",
     "market": "total",
-    "line": 40.5,
-    "odds": -111,
+    "line": 40.0,
+    "odds": -112,
     "p": 0.599,
     "win_p": 0.599,
     "reasons": [
