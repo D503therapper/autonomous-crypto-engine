@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-12T20:27Z",
+ "updated": "2026-12-12T20:34Z",
  "games": [
   {
    "id": "ncaab:401909559",
@@ -101,8 +101,8 @@
    "away": "Youngstown St",
    "home": "S Dakota St",
    "h1": null,
-   "why": "started",
-   "done": false,
+   "why": "final",
+   "done": true,
    "board": null,
    "lean": null
   },
@@ -161,8 +161,8 @@
    "away": "Canadiens",
    "home": "Blue Jackets",
    "h1": null,
-   "why": "started",
-   "done": false,
+   "why": "final",
+   "done": true,
    "board": null,
    "lean": null
   },
@@ -795,6 +795,21 @@
    "lean": null
   },
   {
+   "id": "ncaab:401929415",
+   "league": "ncaab",
+   "emoji": "\ud83c\udfc0",
+   "sport": "College Basketball",
+   "season": "regular season",
+   "start": "2026-12-12T20:25Z",
+   "away": "Texas Southern",
+   "home": "Georgia St",
+   "h1": null,
+   "why": "started",
+   "done": false,
+   "board": null,
+   "lean": null
+  },
+  {
    "id": "nhl:401892911",
    "league": "nhl",
    "emoji": "\ud83c\udfd2",
@@ -820,6 +835,21 @@
     ],
     "result": null
    }
+  },
+  {
+   "id": "ncaab:401906765",
+   "league": "ncaab",
+   "emoji": "\ud83c\udfc0",
+   "sport": "College Basketball",
+   "season": "regular season",
+   "start": "2026-12-12T20:30Z",
+   "away": "St John's",
+   "home": "Alabama",
+   "h1": null,
+   "why": "started",
+   "done": false,
+   "board": null,
+   "lean": null
   },
   {
    "id": "ncaab:401922287",
@@ -2927,7 +2957,7 @@
    "emoji": "\ud83c\udfd2",
    "h1": {
     "team": "Rangers",
-    "p": 0.386,
+    "p": 0.387,
     "tie": 0.298,
     "name": "1st period"
    },
@@ -2944,8 +2974,8 @@
     "market": "spread",
     "line": 1.5,
     "odds": -205,
-    "p": 0.649,
-    "win_p": 0.433,
+    "p": 0.648,
+    "win_p": 0.432,
     "reasons": []
    }
   },
