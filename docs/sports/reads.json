@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-12T20:34Z",
+ "updated": "2026-12-12T20:46Z",
  "games": [
   {
    "id": "ncaab:401909559",
@@ -191,8 +191,8 @@
    "away": "Devils",
    "home": "Bruins",
    "h1": null,
-   "why": "started",
-   "done": false,
+   "why": "final",
+   "done": true,
    "board": null,
    "lean": null
   },
@@ -2437,8 +2437,8 @@
    "emoji": "\ud83c\udfd2",
    "h1": {
     "team": "Predators",
-    "p": 0.401,
-    "tie": 0.297,
+    "p": 0.412,
+    "tie": 0.296,
     "name": "1st period"
    },
    "sport": "NHL",
@@ -2446,17 +2446,20 @@
    "start": "2026-12-13T03:00Z",
    "away": "Predators",
    "home": "Kraken",
-   "why": "no_value",
+   "why": "tight",
    "board": null,
    "lean": {
-    "team": "Kraken",
-    "opp": "Predators",
-    "market": "spread",
-    "line": 1.5,
-    "odds": -185,
-    "p": 0.614,
-    "win_p": 0.396,
-    "reasons": []
+    "team": "Predators",
+    "opp": "Kraken",
+    "market": "ml",
+    "line": null,
+    "odds": -180,
+    "p": 0.636,
+    "win_p": 0.636,
+    "reasons": [
+     "sharp money moving this way",
+     "the stronger team"
+    ]
    }
   },
   {
@@ -2613,8 +2616,8 @@
    "emoji": "\ud83c\udfd2",
    "h1": {
     "team": "Hurricanes",
-    "p": 0.501,
-    "tie": 0.279,
+    "p": 0.516,
+    "tie": 0.275,
     "name": "1st period"
    },
    "sport": "NHL",
@@ -2630,11 +2633,12 @@
     "market": "spread",
     "line": -1.5,
     "odds": -130,
-    "p": 0.593,
-    "win_p": 0.779,
+    "p": 0.625,
+    "win_p": 0.801,
     "reasons": [
      "the stronger team",
-     "sharp money moving this way"
+     "sharp money moving this way",
+     "opponent on a back-to-back"
     ]
    }
   },
