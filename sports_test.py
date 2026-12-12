@@ -35494,6 +35494,31 @@ def test_daily_1211_the_top_scorer_sat_spread_rank_weight_comes_off_at_its_judge
         sports.NCAAB_TOP_OUT_RANK_OFF_FROM = keep
 
 
+def test_board_1211_a_man_listed_for_personal_reasons_is_one_game_news():
+    """12/11: the Rams' read (12/13 at the 49ers) carried "opponent drama: family/personal" off the 12/5 headline
+    "Brock Purdy's ankle better as 49ers list QB as questionable for personal reasons" - Purdy started the Giants
+    game on 12/6. A man listed for a game for personal reasons is stale once the team has played since; a death or a
+    leave of absence keeps its 10 days."""
+    import sports_news as sn
+    purdy = {"kind": "family/personal", "date": "2026-12-05",
+             "headline": "Brock Purdy's ankle better as 49ers list QB as questionable for personal reasons"}
+    assert sn.one_game(purdy)
+    for h in ("Coach takes leave of absence for personal reasons", "Star's father passed away; he is questionable",
+              "Guard away from team for personal reasons"):
+        assert not sn.one_game({"kind": "family/personal", "headline": h}), h
+    assert sn.one_game({"kind": "suspension", "headline": "League suspends X 1 game"})
+    old = dict(sports.LAST_STARTS)
+    try:
+        sports.LAST_STARTS[("nfl", "25")] = ["2026-12-06T18:00Z"]
+        assert sports.fresh_drama([purdy], "nfl", "25", "2026-12-13T21:25Z") == []
+        assert sports.fresh_drama([purdy], "nfl", "25", "2026-12-06T18:00Z") == [purdy]   # before the game: still news
+        sn.PERSONAL_ONE_GAME = False
+        assert sports.fresh_drama([purdy], "nfl", "25", "2026-12-13T21:25Z") == [purdy]
+    finally:
+        sn.PERSONAL_ONE_GAME = True
+        sports.LAST_STARTS.clear(); sports.LAST_STARTS.update(old)
+
+
 if __name__ == "__main__":
     os.environ.pop("ODDS_API_KEY", None)                 # (11/2: tests never spend the owner's Odds API credits)
     import sports_http as _sh
