@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-12T23:45Z",
+ "updated": "2026-12-12T23:58Z",
  "games": [
   {
    "id": "ncaab:401909559",
@@ -1112,8 +1112,8 @@
    "away": "Seton Hall",
    "home": "Rutgers",
    "h1": null,
-   "why": "started",
-   "done": false,
+   "why": "final",
+   "done": true,
    "board": null,
    "lean": null
   },
@@ -1157,8 +1157,8 @@
    "away": "George Fox",
    "home": "Portland St",
    "h1": null,
-   "why": "started",
-   "done": false,
+   "why": "final",
+   "done": true,
    "board": null,
    "lean": null
   },
@@ -1202,8 +1202,8 @@
    "away": "Utah Valley",
    "home": "Pacific",
    "h1": null,
-   "why": "started",
-   "done": false,
+   "why": "final",
+   "done": true,
    "board": null,
    "lean": null
   },
@@ -1313,6 +1313,21 @@
    "lean": null
   },
   {
+   "id": "ncaab:401906797",
+   "league": "ncaab",
+   "emoji": "\ud83c\udfc0",
+   "sport": "College Basketball",
+   "season": "regular season",
+   "start": "2026-12-12T23:30Z",
+   "away": "Mississippi St",
+   "home": "Marquette",
+   "h1": null,
+   "why": "started",
+   "done": false,
+   "board": null,
+   "lean": null
+  },
+  {
    "id": "ncaab:401917568",
    "league": "ncaab",
    "emoji": "\ud83c\udfc0",
@@ -1328,61 +1343,30 @@
    "lean": null
   },
   {
-   "id": "ncaab:401920283",
-   "league": "ncaab",
-   "emoji": "\ud83c\udfc0",
-   "h1": {
-    "team": "Duquesne",
-    "p": 0.921,
-    "tie": 0.015,
-    "name": "1st half"
-   },
-   "sport": "College Basketball",
-   "season": "regular season",
-   "start": "2026-12-13T00:30Z",
-   "away": "Canisius",
-   "home": "Duquesne",
-   "why": "coin_flip",
-   "board": null,
-   "lean": {
-    "team": "Canisius",
-    "opp": "Duquesne",
-    "market": "spread",
-    "line": 22.5,
-    "odds": -110,
-    "p": 0.515,
-    "win_p": 0.028,
-    "reasons": []
-   }
-  },
-  {
    "id": "nba:401910092",
    "league": "nba",
    "emoji": "\ud83c\udfc0",
-   "h1": {
-    "team": "76ers",
-    "p": 0.509,
-    "tie": 0.037,
-    "name": "1st half"
-   },
    "sport": "NBA",
    "season": "regular season",
    "start": "2026-12-13T00:30Z",
    "away": "Magic",
    "home": "76ers",
+   "h1": null,
    "why": "on_board",
+   "done": false,
    "board": "play",
    "lean": {
-    "team": "76ers",
-    "opp": "Magic",
+    "team": "Magic",
+    "opp": "76ers",
     "market": "ml",
     "line": null,
-    "odds": -129,
-    "p": 0.541,
-    "win_p": 0.541,
+    "odds": 120,
+    "p": 0.436,
+    "win_p": 0.436,
     "reasons": [
-     "the stronger team"
-    ]
+     "the NBA dog score backs it: +1.9 (our read -0.1 points on the price, every NBA dog study weighed)"
+    ],
+    "result": null
    }
   },
   {
@@ -1602,7 +1586,7 @@
    "emoji": "\ud83c\udfc0",
    "h1": {
     "team": "Heat",
-    "p": 0.505,
+    "p": 0.501,
     "tie": 0.037,
     "name": "1st half"
    },
@@ -1618,9 +1602,9 @@
     "opp": "Knicks",
     "market": "ml",
     "line": null,
-    "odds": -135,
-    "p": 0.535,
-    "win_p": 0.535,
+    "odds": -130,
+    "p": 0.529,
+    "win_p": 0.529,
     "reasons": [
      "the stronger team",
      "rolling off a blowout win"
@@ -1633,8 +1617,8 @@
    "emoji": "\ud83c\udfc0",
    "h1": {
     "team": "Colorado",
-    "p": 0.794,
-    "tie": 0.03,
+    "p": 0.798,
+    "tie": 0.029,
     "name": "1st half"
    },
    "sport": "College Basketball",
@@ -1648,10 +1632,10 @@
     "team": "C Arkansas",
     "opp": "Colorado",
     "market": "spread",
-    "line": 10.5,
-    "odds": -106,
-    "p": 0.503,
-    "win_p": 0.125,
+    "line": 11.5,
+    "odds": -116,
+    "p": 0.504,
+    "win_p": 0.121,
     "reasons": [
      "off a tune-up against a school that isn't Division I while Colorado just played a real game - teams in that spot beat the spread in 8 of 9 seasons"
     ]
@@ -1723,7 +1707,7 @@
    "emoji": "\ud83c\udfc0",
    "h1": {
     "team": "Timberwolves",
-    "p": 0.508,
+    "p": 0.507,
     "tie": 0.037,
     "name": "1st half"
    },
