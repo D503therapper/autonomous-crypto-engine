@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-12T19:54Z",
+ "updated": "2026-12-12T19:57Z",
  "games": [
   {
    "id": "ncaab:401909559",
@@ -176,8 +176,8 @@
    "away": "Dartmouth",
    "home": "New Hampshire",
    "h1": null,
-   "why": "started",
-   "done": false,
+   "why": "final",
+   "done": true,
    "board": null,
    "lean": null
   },
@@ -264,8 +264,8 @@
    "away": "UMBC",
    "home": "Wagner",
    "h1": null,
-   "why": "started",
-   "done": false,
+   "why": "final",
+   "done": true,
    "board": null,
    "lean": null
   },
@@ -615,95 +615,30 @@
    "lean": null
   },
   {
-   "id": "nhl:401892912",
-   "league": "nhl",
-   "emoji": "\ud83c\udfd2",
-   "h1": {
-    "team": "Wild",
-    "p": 0.41,
-    "tie": 0.296,
-    "name": "1st period"
-   },
-   "sport": "NHL",
-   "season": "regular season",
-   "start": "2026-12-12T20:30Z",
-   "away": "Jets",
-   "home": "Wild",
-   "why": "tight",
-   "board": null,
-   "lean": {
-    "team": "Wild",
-    "opp": "Jets",
-    "market": "ml",
-    "line": null,
-    "odds": -180,
-    "p": 0.622,
-    "win_p": 0.622,
-    "reasons": [
-     "the stronger team"
-    ]
-   }
-  },
-  {
    "id": "nhl:401892911",
    "league": "nhl",
    "emoji": "\ud83c\udfd2",
-   "h1": {
-    "team": "Lightning",
-    "p": 0.387,
-    "tie": 0.298,
-    "name": "1st period"
-   },
    "sport": "NHL",
    "season": "regular season",
    "start": "2026-12-12T20:30Z",
    "away": "Penguins",
    "home": "Lightning",
+   "h1": null,
    "why": "on_board",
+   "done": false,
    "board": "dog",
    "lean": {
     "team": "Penguins",
     "opp": "Lightning",
-    "market": "spread",
-    "line": 1.5,
-    "odds": -198,
-    "p": 0.648,
+    "market": "ml",
+    "line": null,
+    "odds": 124,
+    "p": 0.433,
     "win_p": 0.433,
     "reasons": [
      "sharp money moving this way"
-    ]
-   }
-  },
-  {
-   "id": "ncaab:401906765",
-   "league": "ncaab",
-   "emoji": "\ud83c\udfc0",
-   "h1": {
-    "team": "St John's",
-    "p": 0.556,
-    "tie": 0.043,
-    "name": "1st half"
-   },
-   "sport": "College Basketball",
-   "season": "regular season",
-   "start": "2026-12-12T20:30Z",
-   "away": "St John's",
-   "home": "Alabama",
-   "why": "no_value",
-   "board": null,
-   "lean": {
-    "team": "St John's",
-    "opp": "Alabama",
-    "market": "ml",
-    "line": null,
-    "odds": -155,
-    "p": 0.605,
-    "win_p": 0.605,
-    "reasons": [
-     "the stronger team",
-     "rolling off a blowout win",
-     "out-rebounding people by +6.7 a game to their -0.4 - the books don't price the glass (5 of 5 seasons)"
-    ]
+    ],
+    "result": null
    }
   },
   {
