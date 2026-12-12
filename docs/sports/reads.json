@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-12T06:31Z",
+ "updated": "2026-12-12T06:41Z",
  "games": [
   {
    "id": "ncaab:401927372",
@@ -1060,8 +1060,8 @@
    "emoji": "\ud83c\udfc0",
    "h1": {
     "team": "Michigan St",
-    "p": 0.955,
-    "tie": 0.009,
+    "p": 0.936,
+    "tie": 0.013,
     "name": "1st half"
    },
    "sport": "College Basketball",
@@ -1075,11 +1075,13 @@
     "team": "Merrimack",
     "opp": "Michigan St",
     "market": "spread",
-    "line": 27.5,
-    "odds": -104,
-    "p": 0.524,
-    "win_p": 0.011,
-    "reasons": []
+    "line": 28.5,
+    "odds": -114,
+    "p": 0.526,
+    "win_p": 0.02,
+    "reasons": [
+     "sharp money moving this way"
+    ]
    }
   },
   {
@@ -1194,9 +1196,9 @@
     "team": "Purdue FW",
     "opp": "Buffalo",
     "market": "spread",
-    "line": 7.5,
-    "odds": -112,
-    "p": 0.506,
+    "line": 6.5,
+    "odds": -104,
+    "p": 0.504,
     "win_p": 0.248,
     "reasons": [
      "Buffalo haven't played in 7 days, we played 3 days ago - a home team off a week-plus hosting a team in rhythm lost -14% against the number (8 of 8 seasons)"
@@ -1377,10 +1379,10 @@
    "lean": {
     "team": "Notre Dame",
     "opp": "Ohio State",
-    "market": "ml",
-    "line": null,
-    "odds": -110,
-    "p": 0.502,
+    "market": "spread",
+    "line": 1.5,
+    "odds": -129,
+    "p": 0.504,
     "win_p": 0.502,
     "reasons": [
      "rolling off a blowout win"
@@ -1409,7 +1411,7 @@
     "opp": "Oklahoma St",
     "market": "spread",
     "line": 6.5,
-    "odds": -103,
+    "odds": -108,
     "p": 0.501,
     "win_p": 0.239,
     "reasons": []
@@ -1629,7 +1631,7 @@
    "emoji": "\ud83c\udfc0",
    "h1": {
     "team": "Oral Roberts",
-    "p": 0.63,
+    "p": 0.651,
     "tie": 0.04,
     "name": "1st half"
    },
@@ -1645,9 +1647,9 @@
     "opp": "Louisiana",
     "market": "ml",
     "line": null,
-    "odds": -227,
-    "p": 0.696,
-    "win_p": 0.696,
+    "odds": -255,
+    "p": 0.722,
+    "win_p": 0.722,
     "reasons": [
      "the stronger team",
      "their top scorer Jamyron Keller (16.1 a game) missed their last game - the books under-price that (4 of 4 seasons)"
@@ -1731,14 +1733,18 @@
    "why": "coin_flip",
    "board": null,
    "lean": {
-    "team": "UC Riverside",
-    "opp": "California",
+    "team": "California",
+    "opp": "UC Riverside",
     "market": "spread",
-    "line": 16.5,
-    "odds": -107,
+    "line": -15.5,
+    "odds": -118,
     "p": 0.501,
-    "win_p": 0.055,
-    "reasons": []
+    "win_p": 0.947,
+    "reasons": [
+     "the stronger team",
+     "rolling off a blowout win",
+     "their top scorer Tony Duckett (17.7 a game) is in his second game back after sitting 2 - the books price him all the way back and that side came up short 5 of 5 seasons (-25% against the number)"
+    ]
    }
   },
   {
@@ -2320,8 +2326,8 @@
    "league": "ncaab",
    "emoji": "\ud83c\udfc0",
    "h1": {
-    "team": "ETSU",
-    "p": 0.479,
+    "team": "Jax State",
+    "p": 0.486,
     "tie": 0.044,
     "name": "1st half"
    },
@@ -2335,11 +2341,11 @@
    "lean": {
     "team": "Jax State",
     "opp": "ETSU",
-    "market": "spread",
-    "line": 1.5,
-    "odds": -119,
-    "p": 0.504,
-    "win_p": 0.499,
+    "market": "ml",
+    "line": null,
+    "odds": -105,
+    "p": 0.51,
+    "win_p": 0.51,
     "reasons": [
      "opponent's body clock is off"
     ]
@@ -2626,8 +2632,8 @@
    "emoji": "\ud83c\udfc0",
    "h1": {
     "team": "Marquette",
-    "p": 0.749,
-    "tie": 0.033,
+    "p": 0.728,
+    "tie": 0.035,
     "name": "1st half"
    },
    "sport": "College Basketball",
@@ -2644,7 +2650,7 @@
     "line": 8.5,
     "odds": -111,
     "p": 0.501,
-    "win_p": 0.169,
+    "win_p": 0.192,
     "reasons": [
      "the other side has beaten its spreads by 3.4 more a game this season - the market chases that too far (8 of 8 seasons)"
     ]
@@ -3630,8 +3636,8 @@
    "emoji": "\ud83c\udfd2",
    "h1": {
     "team": "Predators",
-    "p": 0.39,
-    "tie": 0.298,
+    "p": 0.396,
+    "tie": 0.297,
     "name": "1st period"
    },
    "sport": "NHL",
@@ -3647,8 +3653,8 @@
     "market": "spread",
     "line": 1.5,
     "odds": -192,
-    "p": 0.635,
-    "win_p": 0.417,
+    "p": 0.624,
+    "win_p": 0.406,
     "reasons": []
    }
   },
