@@ -41902,3 +41902,29 @@ error: failed to push some refs to 'https://githu
 [2026-12-12 02:06 UTC] crypto/breakout  equity $477.30 (-4.5%) 0 open  market DOWN
 [2026-12-12 02:06 UTC] crypto/hold_btc  equity $304.32 (-39.1%) 1 open  market DOWN
    social heat top: BTC 40 (40/0/0), PENGU 37 (37/0/0), NEAR 29 (29/0/0), TAO 24 (24/0/0), SUI 21 (21/0/0)
+   footprint: LTC: footprint 3/4 (drift+hikes+rising_lows) 48h +7.6%, 5 volume hikes, 15% quiet hours @ 38.382
+   footprint: BUY LTC (footprint 3/4 drift+hikes+rising_lows): LTC: footprint 3/4 (drift+hikes+rising_lows) 48h +7.6%, 5 volume hikes, 15% quiet hours @ 38.382
+   >> crypto/mover: BUY $29.70 of LTC @ 38.4204 (footprint 3/4 drift+hikes+rising_lows)
+   dex screen: REJECT HYUSD@solana liq $947,505 - mint authority; top-10 holders 97%; lp holders unknown
+   dex screen: REJECT KITE@ethereum liq $644,720 - goplus partial data: cannot_sell_all unknown; is_blacklisted; top-10 holders 69%; lp locked 0% < 95%
+   dex screen: REJECT NOCK@base liq $685,978 - goplus partial data: cannot_sell_all unknown; is_mintable; lp locked 0% < 95%
+   dex screen: REJECT CALYPSO@solana liq $0 - no price; liquidity $0 < $100,000; 24h volume $0 < $100,000
+   dex screen: REJECT REUSD@ethereum liq $428,132 - goplus partial data: is_honeypot/cannot_sell_all unknown; goplus partial data: is_mintable/hidden_owner/can_take_back_ownership/owner_change_balance/transfer_pausable/is_blacklisted/selfdestruct unknown; is_proxy; buy tax unknown; sell tax unknown; top-10 holders 90%; lp locked 0% < 95%
+   dex screen: REJECT JIMOTHY@solana liq $272,229 - lp holders unknown; rugcheck lp locked 84% < 95%
+   dex screen: PASS PEPE@ethereum liq $21,790,421
+   dex screen: REJECT AERO@base liq $169,693 - goplus partial data: cannot_sell_all unknown; buy tax unknown; sell tax unknown; top-10 holders 79%; lp holders unknown
+   dex screen: REJECT MSTRC@base liq $78,455 - liquidity $78,455 < $100,000; 24h volume $17,634 < $100,000
+   dex screen: REJECT XDP@base liq $615,630 - top-10 holders 94%; lp locked 0% < 95%
+   dex screen: REJECT DREAM@solana liq $66,810,395 - top-10 holders 100%
+   dex screen: REJECT XDP@base liq $615,169 - top-10 holders 94%; lp locked 0% < 95%
+   dex scanner: 2,125 pools (solana 1,465 / base 347 / ethereum 313), refresh cycle 86s (hot 83s), 3043 calls (109 feed, 429s 0, failed 0), 88,017 refreshed (14153 no pair), +100 added / -78 dropped (dead 74, stale 4, cap 0), movers 0 + warming 0 -> queued 0, screened 0 (passed 0), bought 0
+[2026-12-12 03:06 UTC] crypto/early_mover equity $0.00 (-100.0%) 0 open  market DOWN
+[2026-12-12 03:06 UTC] crypto/mover     equity $65.91 (-86.8%) 1 open  market DOWN
+[2026-12-12 03:06 UTC] crypto/announce  equity $480.79 (-3.8%) 0 open  market DOWN
+[2026-12-12 03:06 UTC] crypto/chaser    equity $500.00 (+0.0%) 0 open  market DOWN
+[2026-12-12 03:06 UTC] crypto/social_heat equity $275.09 (-45.0%) 1 open  market DOWN
+[2026-12-12 03:06 UTC] crypto/breakout10 equity $385.19 (-23.0%) 0 open  market DOWN
+[2026-12-12 03:06 UTC] crypto/momentum  equity $418.69 (-16.3%) 0 open  market DOWN
+[2026-12-12 03:06 UTC] crypto/breakout  equity $477.30 (-4.5%) 0 open  market DOWN
+[2026-12-12 03:06 UTC] crypto/hold_btc  equity $303.69 (-39.3%) 1 open  market DOWN
+   social heat top: BTC 40 (40/0/0), PENGU 37 (37/0/0), VVV 27 (27/0/0), NEAR 24 (24/0/0), TAO 21 (21/0/0)
