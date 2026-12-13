@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-13T20:12Z",
+ "updated": "2026-12-13T20:35Z",
  "games": [
   {
    "id": "ncaab:401922214",
@@ -375,6 +375,21 @@
    "lean": null
   },
   {
+   "id": "nba:401910098",
+   "league": "nba",
+   "emoji": "\ud83c\udfc0",
+   "sport": "NBA",
+   "season": "regular season",
+   "start": "2026-12-13T20:00Z",
+   "away": "Celtics",
+   "home": "Nets",
+   "h1": null,
+   "why": "started",
+   "done": false,
+   "board": null,
+   "lean": null
+  },
+  {
    "id": "ncaab:401921769",
    "league": "ncaab",
    "emoji": "\ud83c\udfc0",
@@ -420,160 +435,32 @@
    "lean": null
   },
   {
-   "id": "ncaab:401920873",
-   "league": "ncaab",
-   "emoji": "\ud83c\udfc0",
-   "h1": {
-    "team": "Drexel",
-    "p": 0.566,
-    "tie": 0.043,
-    "name": "1st half"
-   },
-   "sport": "College Basketball",
-   "season": "regular season",
-   "start": "2026-12-13T21:00Z",
-   "away": "Drexel",
-   "home": "NJIT",
-   "why": "no_value",
-   "board": null,
-   "lean": {
-    "team": "Drexel",
-    "opp": "NJIT",
-    "market": "ml",
-    "line": null,
-    "odds": -177,
-    "p": 0.617,
-    "win_p": 0.617,
-    "reasons": [
-     "the stronger team"
-    ]
-   }
-  },
-  {
-   "id": "ncaab:401917572",
-   "league": "ncaab",
-   "emoji": "\ud83c\udfc0",
-   "h1": {
-    "team": "Portland",
-    "p": 0.583,
-    "tie": 0.042,
-    "name": "1st half"
-   },
-   "sport": "College Basketball",
-   "season": "regular season",
-   "start": "2026-12-13T21:00Z",
-   "away": "E Washington",
-   "home": "Portland",
-   "why": "tight",
-   "board": null,
-   "lean": {
-    "team": "Portland",
-    "opp": "E Washington",
-    "market": "ml",
-    "line": null,
-    "odds": -164,
-    "p": 0.637,
-    "win_p": 0.637,
-    "reasons": [
-     "the stronger team",
-     "wins inside - the glass / few 3s (beat its price 3 of 3 seasons)"
-    ]
-   }
-  },
-  {
-   "id": "ncaab:401920712",
-   "league": "ncaab",
-   "emoji": "\ud83c\udfc0",
-   "h1": {
-    "team": "E Kentucky",
-    "p": 0.483,
-    "tie": 0.044,
-    "name": "1st half"
-   },
-   "sport": "College Basketball",
-   "season": "regular season",
-   "start": "2026-12-13T21:00Z",
-   "away": "Lipscomb",
-   "home": "E Kentucky",
-   "why": "coin_flip",
-   "board": null,
-   "lean": {
-    "team": "E Kentucky",
-    "opp": "Lipscomb",
-    "market": "ml",
-    "line": null,
-    "odds": -101,
-    "p": 0.506,
-    "win_p": 0.506,
-    "reasons": [
-     "opponent's body clock is off",
-     "out-rebounding people by +2.8 a game to their -4.7 - the books don't price the glass (5 of 5 seasons)",
-     "the turnover matchup is ours by 5.7 a 100 possessions (what each team forces against what it gives away) - the dog on the wrong end of that lost -17% to its price (5 of 5 seasons)"
-    ]
-   }
-  },
-  {
    "id": "ncaab:401920698",
    "league": "ncaab",
    "emoji": "\ud83c\udfc0",
-   "h1": {
-    "team": "Vermont",
-    "p": 0.592,
-    "tie": 0.042,
-    "name": "1st half"
-   },
    "sport": "College Basketball",
    "season": "regular season",
    "start": "2026-12-13T21:00Z",
    "away": "Northeastern",
    "home": "Vermont",
+   "h1": null,
    "why": "on_board",
+   "done": false,
    "board": "play",
    "lean": {
     "team": "Vermont",
     "opp": "Northeastern",
-    "market": "ml",
-    "line": null,
-    "odds": -175,
-    "p": 0.649,
-    "win_p": 0.649,
+    "market": "spread",
+    "line": -3.5,
+    "odds": -110,
+    "p": 0.5,
+    "win_p": 0.5,
     "reasons": [
      "the stronger team",
-     "wins inside - the glass / few 3s (beat its price 3 of 3 seasons)",
-     "the other side has beaten its spreads by 3.7 more a game this season - the market chases that too far (8 of 8 seasons)"
-    ]
-   }
-  },
-  {
-   "id": "nfl:401873118",
-   "league": "nfl",
-   "emoji": "\ud83c\udfc8",
-   "h1": {
-    "team": "Raiders",
-    "p": 0.564,
-    "tie": 0.038,
-    "name": "1st half"
-   },
-   "sport": "NFL",
-   "season": "regular season",
-   "start": "2026-12-13T21:05Z",
-   "away": "Chargers",
-   "home": "Raiders",
-   "why": "tight",
-   "board": null,
-   "lean": {
-    "team": "Raiders",
-    "opp": "Chargers",
-    "market": "ml",
-    "line": null,
-    "odds": -168,
-    "p": 0.621,
-    "win_p": 0.621,
-    "reasons": [
-     "the stronger team",
-     "better rested",
-     "opponent drama: coach fired"
-    ]
+     "the other side has beaten its spreads by 3.7 more a game this season - the market chases that too far (8 of 8 seasons)",
+     "out-rebounding people by +4.5 a game to their -3.0 - the books don't price the glass (5 of 5 seasons)"
+    ],
+    "result": null
    }
   },
   {
@@ -582,7 +469,7 @@
    "emoji": "\ud83c\udfc8",
    "h1": {
     "team": "Seahawks",
-    "p": 0.672,
+    "p": 0.674,
     "tie": 0.034,
     "name": "1st half"
    },
@@ -600,7 +487,7 @@
     "line": 9.5,
     "odds": -118,
     "p": 0.506,
-    "win_p": 0.221,
+    "win_p": 0.218,
     "reasons": []
    }
   },
@@ -610,7 +497,7 @@
    "emoji": "\ud83c\udfc8",
    "h1": {
     "team": "49ers",
-    "p": 0.631,
+    "p": 0.634,
     "tie": 0.036,
     "name": "1st half"
    },
@@ -626,9 +513,9 @@
     "opp": "Rams",
     "market": "ml",
     "line": null,
-    "odds": -232,
-    "p": 0.713,
-    "win_p": 0.713,
+    "odds": -238,
+    "p": 0.717,
+    "win_p": 0.717,
     "reasons": [
      "sharp money moving this way",
      "the stronger team",
@@ -797,8 +684,8 @@
    "league": "nba",
    "emoji": "\ud83c\udfc0",
    "h1": {
-    "team": "Pacers",
-    "p": 0.504,
+    "team": "Pistons",
+    "p": 0.496,
     "tie": 0.037,
     "name": "1st half"
    },
@@ -810,15 +697,16 @@
    "why": "coin_flip",
    "board": null,
    "lean": {
-    "team": "Pacers",
-    "opp": "Pistons",
+    "team": "Pistons",
+    "opp": "Pacers",
     "market": "ml",
     "line": null,
-    "odds": -135,
-    "p": 0.534,
-    "win_p": 0.534,
+    "odds": -115,
+    "p": 0.515,
+    "win_p": 0.515,
     "reasons": [
-     "sharp money moving this way"
+     "the stronger team",
+     "rolling off a blowout win"
     ]
    }
   },
@@ -884,7 +772,7 @@
    "emoji": "\ud83c\udfc0",
    "h1": {
     "team": "Rockets",
-    "p": 0.683,
+    "p": 0.678,
     "tie": 0.032,
     "name": "1st half"
    },
@@ -902,7 +790,7 @@
     "line": -10.5,
     "odds": -110,
     "p": 0.501,
-    "win_p": 0.783,
+    "win_p": 0.777,
     "reasons": [
      "the stronger team"
     ]
