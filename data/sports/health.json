@@ -1,28 +1,146 @@
 {
- "at": "2026-12-12T12:00Z",
+ "at": "2026-12-13T18:14Z",
  "fixes": [],
  "problems": [],
  "ok": [
-  "live watcher fresh (2s)",
+  "live watcher fresh (74s)",
   "every finished pick graded",
   "scores route up (200)",
   "question box answers",
-  "card audit: 1 live cards, 3 lines - nothing false, outdated or senseless",
-  "double check: 0 injury / starter / price claims on 0 live cards - 0 confirmed by a second source, 0 single-sourced, 0 waiting on a game-day word",
-  "card quality: 100/100 on 1 live cards (bad lines the write-up put on them: 0, thin cards: 0, fact lines a card: 0.0, unit cards under the floor: 0)",
+  "card audit: 2 live cards, 17 lines - nothing false, outdated or senseless",
+  "double check: 3 injury / starter / price claims on 2 live cards - 3 confirmed by a second source, 0 single-sourced, 0 waiting on a game-day word",
+  "card quality: 100/100 on 2 live cards (bad lines the write-up put on them: 0, thin cards: 0, fact lines a card: 6.5, unit cards under the floor: 0)",
+  "slate check: all 59 of today's games named, priced and looked at",
   "no failed workflows",
   "alerts: engine key works",
   "tennis live prices: 0 live lines, 0 fresh",
-  "all 1 backup sources answering",
+  "all 5 backup sources answering",
   "every live bet today saved",
   "every upcoming game has its real teams",
-  "studies ran 3h ago",
-  "simulator ran 2h ago",
-  "engine ran 59 min ago",
+  "studies ran 5h ago",
+  "simulator ran 4h ago",
+  "engine ran 24 min ago",
   "pacer running",
-  "tennis slate on time"
+  "tennis slate on time",
+  "main board up"
  ],
  "history": [
+  {
+   "at": "2026-12-13T18:14Z",
+   "fixes": [],
+   "problems": []
+  },
+  {
+   "at": "2026-12-13T17:28Z",
+   "fixes": [],
+   "problems": []
+  },
+  {
+   "at": "2026-12-13T16:42Z",
+   "fixes": [],
+   "problems": []
+  },
+  {
+   "at": "2026-12-13T15:56Z",
+   "fixes": [],
+   "problems": [
+    "live tennis scores: tennis Smith vs Martynov: no points for 2664s",
+    "live tennis points: none of 1 live matches has points + server on the 1-second route"
+   ]
+  },
+  {
+   "at": "2026-12-13T15:10Z",
+   "fixes": [],
+   "problems": [
+    "live tennis points: none of 1 live matches has points + server on the 1-second route"
+   ]
+  },
+  {
+   "at": "2026-12-13T13:39Z",
+   "fixes": [],
+   "problems": [
+    "live tennis scores: tennis Kazionova vs Laboutkova: no points for 2632s",
+    "live tennis points: none of 1 live matches has points + server on the 1-second route"
+   ]
+  },
+  {
+   "at": "2026-12-13T13:37Z",
+   "fixes": [],
+   "problems": [
+    "live tennis scores: tennis Kazionova vs Laboutkova: no points for 2632s",
+    "live tennis points: none of 1 live matches has points + server on the 1-second route"
+   ]
+  },
+  {
+   "at": "2026-12-13T12:05Z",
+   "fixes": [],
+   "problems": [
+    "live tennis scores: tennis Boulard vs Hodzic: no points for 2648s",
+    "live tennis points: none of 1 live matches has points + server on the 1-second route"
+   ]
+  },
+  {
+   "at": "2026-12-13T10:34Z",
+   "fixes": [],
+   "problems": [
+    "live tennis scores: tennis Liu vs Kucmova: no points for 2658s",
+    "live tennis points: none of 1 live matches has points + server on the 1-second route"
+   ]
+  },
+  {
+   "at": "2026-12-13T10:19Z",
+   "fixes": [],
+   "problems": [
+    "live tennis scores: tennis Liu vs Kucmova: no points for 1789s",
+    "live tennis points: none of 1 live matches has points + server on the 1-second route"
+   ]
+  },
+  {
+   "at": "2026-12-13T10:18Z",
+   "fixes": [],
+   "problems": [
+    "live tennis scores: tennis Liu vs Kucmova: no points for 1706s",
+    "live tennis points: none of 1 live matches has points + server on the 1-second route"
+   ]
+  },
+  {
+   "at": "2026-12-13T08:42Z",
+   "fixes": [],
+   "problems": []
+  },
+  {
+   "at": "2026-12-13T08:41Z",
+   "fixes": [],
+   "problems": []
+  },
+  {
+   "at": "2026-12-13T07:10Z",
+   "fixes": [
+    "tennis slate due (8am PT) and not up - sports.yml already running"
+   ],
+   "problems": []
+  },
+  {
+   "at": "2026-12-13T07:05Z",
+   "fixes": [
+    "tennis slate due (8am PT) and not up - sports.yml already running"
+   ],
+   "problems": []
+  },
+  {
+   "at": "2026-12-13T05:33Z",
+   "fixes": [
+    "tennis slate due (8am PT) and not up - sports.yml already running"
+   ],
+   "problems": []
+  },
+  {
+   "at": "2026-12-13T04:56Z",
+   "fixes": [
+    "tennis slate due (8am PT) and not up - sports.yml already running"
+   ],
+   "problems": []
+  },
   {
    "at": "2026-12-12T12:00Z",
    "fixes": [],
@@ -341,133 +459,6 @@
    "at": "2026-12-07T00:42Z",
    "fixes": [],
    "problems": []
-  },
-  {
-   "at": "2026-12-06T23:23Z",
-   "fixes": [
-    "live board 5 min stale with games on - sports-live.yml already running"
-   ],
-   "problems": []
-  },
-  {
-   "at": "2026-12-06T23:21Z",
-   "fixes": [],
-   "problems": []
-  },
-  {
-   "at": "2026-12-06T23:20Z",
-   "fixes": [],
-   "problems": []
-  },
-  {
-   "at": "2026-12-06T23:17Z",
-   "fixes": [],
-   "problems": []
-  },
-  {
-   "at": "2026-12-06T21:45Z",
-   "fixes": [
-    "live board 7 min stale with games on - sports-live.yml already running"
-   ],
-   "problems": []
-  },
-  {
-   "at": "2026-12-06T20:14Z",
-   "fixes": [],
-   "problems": []
-  },
-  {
-   "at": "2026-12-06T20:10Z",
-   "fixes": [],
-   "problems": []
-  },
-  {
-   "at": "2026-12-06T20:08Z",
-   "fixes": [],
-   "problems": []
-  },
-  {
-   "at": "2026-12-06T18:35Z",
-   "fixes": [
-    "live board 7 min stale with games on - sports-live.yml already running"
-   ],
-   "problems": [
-    "card audit: SHORT CARD - SE Missouri (2026-12-06): a short card: 4 fact lines on a unit play, the floor is 6 - the engine holds no more facts for this side (a new season, a team we don't fully see, or a side with little going for it but the price)"
-   ]
-  },
-  {
-   "at": "2026-12-06T18:18Z",
-   "fixes": [
-    "simulator overdue (10h) - started sports_sims.yml"
-   ],
-   "problems": [
-    "card audit: SHORT CARD - SE Missouri (2026-12-06): a short card: 4 fact lines on a unit play, the floor is 6 - the engine holds no more facts for this side (a new season, a team we don't fully see, or a side with little going for it but the price)",
-    "simulator last ran 10h ago - restarted"
-   ]
-  },
-  {
-   "at": "2026-12-06T17:00Z",
-   "fixes": [],
-   "problems": [
-    "live tennis scores: tennis Falei vs Burel: no points for 1202s",
-    "live tennis scores: tennis Semenistaja vs Oz: no points for 1202s",
-    "live tennis points: none of 2 live matches has points + server on the 1-second route",
-    "card audit: SHORT CARD - SE Missouri (2026-12-06): a short card: 4 fact lines on a unit play, the floor is 6 - the engine holds no more facts for this side (a new season, a team we don't fully see, or a side with little going for it but the price)",
-    "studies last ran 10h ago - restarted"
-   ]
-  },
-  {
-   "at": "2026-12-06T16:59Z",
-   "fixes": [
-    "studies overdue (10h) - started sports_studies.yml"
-   ],
-   "problems": [
-    "live tennis scores: tennis Falei vs Burel: no points for 1202s",
-    "live tennis scores: tennis Semenistaja vs Oz: no points for 1202s",
-    "live tennis points: none of 2 live matches has points + server on the 1-second route",
-    "card audit: SHORT CARD - SE Missouri (2026-12-06): a short card: 4 fact lines on a unit play, the floor is 6 - the engine holds no more facts for this side (a new season, a team we don't fully see, or a side with little going for it but the price)",
-    "studies last ran 10h ago - restarted"
-   ]
-  },
-  {
-   "at": "2026-12-06T15:23Z",
-   "fixes": [],
-   "problems": [
-    "live tennis scores: tennis Falei vs Burel: no points for 1075s",
-    "live tennis points: none of 1 live matches has points + server on the 1-second route"
-   ]
-  },
-  {
-   "at": "2026-12-06T15:22Z",
-   "fixes": [],
-   "problems": [
-    "live tennis scores: tennis Falei vs Burel: no points for 1075s",
-    "live tennis points: none of 1 live matches has points + server on the 1-second route"
-   ]
-  },
-  {
-   "at": "2026-12-06T15:18Z",
-   "fixes": [],
-   "problems": [
-    "live tennis scores: tennis Falei vs Burel: no points for 867s",
-    "live tennis points: none of 1 live matches has points + server on the 1-second route"
-   ]
-  },
-  {
-   "at": "2026-12-06T15:08Z",
-   "fixes": [],
-   "problems": [
-    "live tennis scores: tennis Falei vs Burel: no points for 258s",
-    "live tennis points: none of 1 live matches has points + server on the 1-second route"
-   ]
-  },
-  {
-   "at": "2026-12-06T15:07Z",
-   "fixes": [],
-   "problems": [
-    "live tennis scores: tennis Falei vs Burel: no points for 138s",
-    "live tennis points: none of 1 live matches has points + server on the 1-second route"
-   ]
   }
  ]
 }

@@ -78,6 +78,25 @@ def _streak(games, league, team, before):
     return n
 
 
+def _streak_d1(games, league, team, before, run):
+    """12/13: a college hoops card says the Division I games of the team's current win streak (12/12, breakdown VERSION
+    95 - a tune-up is never form), so the audit takes that count too: how many of the last `run` wins were over D1
+    teams. Another league, no streak, can't tell who is D1 = the run itself."""
+    if league != "ncaab" or not run:
+        return run
+    try:
+        import sports_card_check as cc
+        d1 = cc.d1_set(games)
+    except Exception:                                        # noqa: BLE001
+        d1 = None
+    if d1 is None:
+        return run
+    gs = sorted((g for g in games.values() if g.get("league") == league and g.get("status") == "final"
+                 and team in (g.get("home"), g.get("away")) and (g.get("start") or "") < before), key=lambda g: g["start"])
+    gs = [g for g in gs if str(g.get("home_score") or "").strip() and str(g.get("away_score") or "").strip()]
+    return sum(1 for g in gs[-run:] if str(g["away"] if g["home"] == team else g["home"]) in d1)
+
+
 def card_facts(leg, games):
     """The card's own words vs the real games and the injury report it was posted with (10/2, the owner: "check all
     injury reports ... absolutely everything, no bugs"): a win streak it states, 'road game' / 'at home', and every
@@ -94,16 +113,20 @@ def card_facts(leg, games):
             who = g.get(side) if us and us in ln else g.get(other) if them and them in ln else None
             if who is not None:
                 real = _streak(games, leg.get("league"), who, g.get("start") or "")
-                if real != int(m.group(1)):
+                if real != int(m.group(1)) and _streak_d1(games, leg.get("league"), who, g.get("start") or "", real) != int(m.group(1)):
                     out.append(f"the card says {m.group(1)} straight wins, the games say {real}: '{ln[:80]}'")
         if g and str(g.get("neutral")) != "1":
             if re.search(r"road game for " + re.escape(us), ln, re.I) and side == "home":
                 out.append(f"the card calls it a road game for {us} - they're at home")
     seen = " ".join(list(leg.get("outs") or []) + list(leg.get("opp_outs") or []) + list((leg.get("key_seen") or {}).keys()))
+    why = " ".join(str(x) for x in (leg.get("reasons") or []))
     for m in NAMED_OUT.finditer(text):
         nm = m.group(1)
         if nm in (us, them) or nm.split()[0] in ("The", "Both", "Backups", "Neither"):
             continue
+        if nm in why and "missed their last game" in why:   # (12/13: the 🪑 "played their last game without <their top
+            continue                                         #  scorer>" line is the BOX SCORE's fact and the leg's own
+            #   reason - never a claim about the injury report; the Tarleton St -6.5 card was flagged for it)
         if nm not in seen and leg.get("outs") is not None:
             out.append(f"the card names {nm} as out - he's not on the injury report it was posted with")
     return out

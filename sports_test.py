@@ -35657,6 +35657,60 @@ def test_daily_1212_board_check_the_across_three_point_luck_weight_says_its_net_
         cs.NET_LUCK = keep
 
 
+def test_daily_1213_board_check_the_page_reads_its_own_d1_set_so_a_true_d1_streak_is_never_cut():
+    """12/13 daily board check: the 12/12 fix wrote "🔥 3 straight W's for SC Upstate." (the run's Division I games -
+    one of the four wins was over S Wesleyan) and the PAGE then cut that true line on every render, leaving the card
+    SHORT at 5 facts, and the pick audit flagged it ("the card says 3 straight wins, the games say 4"). The page's
+    check asked the breakdown's D1 set, which is only loaded while a card is being WRITTEN - on a render it is empty,
+    every school read as D1 and the D1 count came out 4. The check now reads its own D1 set off the games file
+    (sports_card_check.d1_set), and the pick audit (sports_audit.card_facts) takes either count too. The audit also
+    no longer reads the 🪑 "played their last game without <their top scorer>" line - the box score's fact and the
+    leg's own reason - as a claim about the injury report. Words and flags only - no pick, price or size."""
+    import inspect
+    import sports_audit as sa
+    import sports_breakdown_v24 as v24
+    import sports_card_check as cc
+
+    def g(i, day, home, away, hs, as_):
+        return {"id": f"ncaab:{i}", "league": "ncaab", "status": "final", "stype": "2", "start": day + "T20:00Z", "home": home,
+                "away": away, "home_name": home, "away_name": away, "home_score": hs, "away_score": as_, "neutral": "0"}
+    rows = [g(1, "2026-11-25", "AA", "UP", 80, 60), g(2, "2026-11-29", "UP", "BB", 70, 66), g(3, "2026-12-02", "UP", "SW", 95, 50),
+            g(4, "2026-12-05", "CC", "UP", 60, 71), g(5, "2026-12-09", "UP", "NC", 56, 53)]
+    games = {x["id"]: x for x in rows}
+    games["ncaab:9"] = dict(g(9, "2026-12-12", "DV", "UP", 0, 0), status="pre", home_score=None, away_score=None)
+    leg = {"league": "ncaab", "game_id": "ncaab:9", "side": "away", "team": "SC Upstate", "opp": "Davidson",
+           "breakdown": ["🔥 3 straight W's for SC Upstate."], "why_line": "", "outs": [], "opp_outs": []}
+    keep_d1, keep_seen, keep_set = v24._D1.get("set"), v24.seen_all, cc.d1_set
+    v24.seen_all = lambda *a, **k: True
+    cc.d1_set = lambda gm: {"UP", "AA", "BB", "CC", "NC", "DV"}         # the page's own set: S Wesleyan ("SW") is not D1
+    try:
+        v24._D1["set"] = None                                           # a render: no card is being written
+        cc._TF.clear()
+        f = cc.team_facts(games, leg, "us")
+        assert f["streak"] == ("W", 4) and f["streak_d1"] == ("W", 3)
+        assert cc.facts("🔥 3 straight W's for SC Upstate.", leg, games) == ""
+        assert cc.facts("🔥 4 straight W's for SC Upstate.", leg, games) == ""
+        assert "the games say won 4" in cc.facts("🔥 5 straight W's for SC Upstate.", leg, games)
+        # the pick audit: 3 (the D1 games of the run) and 4 (the run) are both true, 2 is not
+        assert sa.card_facts(leg, games) == []
+        assert sa.card_facts(dict(leg, breakdown=["🔥 4 straight W's for SC Upstate."]), games) == []
+        bad = sa.card_facts(dict(leg, breakdown=["🔥 2 straight W's for SC Upstate."]), games)
+        assert bad and "the card says 2 straight wins, the games say 4" in bad[0]
+        # another league: the run is the run
+        assert sa._streak_d1(games, "nba", "UP", "2026-12-12T20:00Z", 4) == 4
+    finally:
+        v24._D1["set"], v24.seen_all, cc.d1_set = keep_d1, keep_seen, keep_set
+        cc._TF.clear()
+    assert "d1_set(games)" in inspect.getsource(cc.team_facts)
+    # the 🪑 line is the leg's reason, never an injury-report claim; a man the reasons don't hold is still flagged
+    t_leg = {"league": "ncaab", "game_id": "ncaab:x", "side": "home", "team": "Tarleton St", "opp": "Missouri St", "outs": [],
+             "opp_outs": [], "why_line": "",
+             "reasons": ["their top scorer Trey Williams Jr. (18.3 a game) missed their last game - the books under-price that (4 of 4 seasons)"],
+             "breakdown": ["🪑 Missouri St played their last game without Trey Williams Jr., their top scorer (18.3 a game)."]}
+    assert sa.card_facts(t_leg, {}) == []
+    assert sa.card_facts(dict(t_leg, reasons=[]), {}) and sa.card_facts(dict(t_leg, breakdown=["Missouri St is without Fake Guy tonight."]), {})
+
+
 if __name__ == "__main__":
     os.environ.pop("ODDS_API_KEY", None)                 # (11/2: tests never spend the owner's Odds API credits)
     import sports_http as _sh

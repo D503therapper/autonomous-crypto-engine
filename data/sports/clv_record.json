@@ -1,17 +1,17 @@
 {
  "all": {
-  "n": 198,
-  "beat": 73,
+  "n": 199,
+  "beat": 74,
   "same": 78,
   "worse": 47,
-  "avg_pts": 0.38
+  "avg_pts": 0.39
  },
  "unit_plays": {
-  "n": 198,
-  "beat": 73,
+  "n": 199,
+  "beat": 74,
   "same": 78,
   "worse": 47,
-  "avg_pts": 0.38
+  "avg_pts": 0.39
  },
  "by_kind": {
   "dog": {
@@ -29,11 +29,11 @@
    "avg_pts": 1.16
   },
   "play": {
-   "n": 137,
-   "beat": 52,
+   "n": 138,
+   "beat": 53,
    "same": 52,
    "worse": 33,
-   "avg_pts": 0.4
+   "avg_pts": 0.43
   },
   "solo": {
    "n": 1,
@@ -52,11 +52,11 @@
    "avg_pts": 0.55
   },
   "nba": {
-   "n": 25,
-   "beat": 14,
+   "n": 26,
+   "beat": 15,
    "same": 7,
    "worse": 4,
-   "avg_pts": 0.95
+   "avg_pts": 1.04
   },
   "ncaab": {
    "n": 43,
@@ -3051,6 +3051,20 @@
    "odds": -110,
    "close": -110,
    "pts": 0.0,
+   "units": 0.5,
+   "result": "won"
+  },
+  {
+   "date": "2026-12-12",
+   "kind": "play",
+   "lean": false,
+   "league": "nba",
+   "team": "Magic",
+   "market": "ml",
+   "line": null,
+   "odds": 120,
+   "close": 105,
+   "pts": 3.3,
    "units": 0.5,
    "result": "won"
   }
