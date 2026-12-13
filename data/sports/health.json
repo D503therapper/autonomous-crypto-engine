@@ -1,12 +1,11 @@
 {
- "at": "2026-12-13T13:39Z",
+ "at": "2026-12-13T15:10Z",
  "fixes": [],
  "problems": [
-  "live tennis scores: tennis Kazionova vs Laboutkova: no points for 2632s",
   "live tennis points: none of 1 live matches has points + server on the 1-second route"
  ],
  "ok": [
-  "live watcher fresh (128s)",
+  "live watcher fresh (6s)",
   "every finished pick graded",
   "scores route up (200)",
   "question box answers",
@@ -18,13 +17,20 @@
   "all 1 backup sources answering",
   "every live bet today saved",
   "every upcoming game has its real teams",
-  "studies ran 1h ago",
-  "simulator ran 6h ago",
-  "engine ran 18 min ago",
+  "studies ran 2h ago",
+  "simulator ran 1h ago",
+  "engine ran 34 min ago",
   "pacer running",
   "tennis slate on time"
  ],
  "history": [
+  {
+   "at": "2026-12-13T15:10Z",
+   "fixes": [],
+   "problems": [
+    "live tennis points: none of 1 live matches has points + server on the 1-second route"
+   ]
+  },
   {
    "at": "2026-12-13T13:39Z",
    "fixes": [],
@@ -450,13 +456,6 @@
   {
    "at": "2026-12-06T23:17Z",
    "fixes": [],
-   "problems": []
-  },
-  {
-   "at": "2026-12-06T21:45Z",
-   "fixes": [
-    "live board 7 min stale with games on - sports-live.yml already running"
-   ],
    "problems": []
   }
  ]
