@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-13T02:38Z",
+ "updated": "2026-12-13T02:45Z",
  "games": [
   {
    "id": "ncaab:401909559",
@@ -1457,8 +1457,8 @@
    "away": "Oilers",
    "home": "Senators",
    "h1": null,
-   "why": "started",
-   "done": false,
+   "why": "final",
+   "done": true,
    "board": null,
    "lean": null
   },
@@ -1679,8 +1679,8 @@
    "away": "Puget Sound",
    "home": "Seattle U",
    "h1": null,
-   "why": "started",
-   "done": false,
+   "why": "final",
+   "done": true,
    "board": null,
    "lean": null
   },
@@ -1820,6 +1820,21 @@
    "lean": null
   },
   {
+   "id": "nba:401910096",
+   "league": "nba",
+   "emoji": "\ud83c\udfc0",
+   "sport": "NBA",
+   "season": "regular season",
+   "start": "2026-12-13T02:30Z",
+   "away": "Nuggets",
+   "home": "Jazz",
+   "h1": null,
+   "why": "started",
+   "done": false,
+   "board": null,
+   "lean": null
+  },
+  {
    "id": "ncaab:401920140",
    "league": "ncaab",
    "emoji": "\ud83c\udfc0",
@@ -1868,8 +1883,8 @@
    "emoji": "\ud83c\udfc0",
    "h1": {
     "team": "Murray St",
-    "p": 0.605,
-    "tie": 0.041,
+    "p": 0.596,
+    "tie": 0.042,
     "name": "1st half"
    },
    "sport": "College Basketball",
@@ -1884,13 +1899,13 @@
     "opp": "Santa Clara",
     "market": "ml",
     "line": null,
-    "odds": -192,
-    "p": 0.665,
-    "win_p": 0.665,
+    "odds": -182,
+    "p": 0.653,
+    "win_p": 0.653,
     "reasons": [
      "the stronger team",
      "rolling off a blowout win",
-     "sharp money moving this way"
+     "wins inside - the glass / few 3s (beat its price 3 of 3 seasons)"
     ]
    }
   },
