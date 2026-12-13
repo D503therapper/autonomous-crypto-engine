@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-13T19:50Z",
+ "updated": "2026-12-13T20:01Z",
  "games": [
   {
    "id": "ncaab:401922214",
@@ -144,8 +144,8 @@
    "away": "East Carolina",
    "home": "App State",
    "h1": null,
-   "why": "started",
-   "done": false,
+   "why": "final",
+   "done": true,
    "board": null,
    "lean": null
   },
@@ -345,67 +345,6 @@
    "lean": null
   },
   {
-   "id": "ncaab:401921705",
-   "league": "ncaab",
-   "emoji": "\ud83c\udfc0",
-   "h1": {
-    "team": "Houston",
-    "p": 0.808,
-    "tie": 0.028,
-    "name": "1st half"
-   },
-   "sport": "College Basketball",
-   "season": "regular season",
-   "start": "2026-12-13T20:30Z",
-   "away": "LSU",
-   "home": "Houston",
-   "why": "coin_flip",
-   "board": null,
-   "lean": {
-    "team": "LSU",
-    "opp": "Houston",
-    "market": "spread",
-    "line": 10.5,
-    "odds": -107,
-    "p": 0.503,
-    "win_p": 0.113,
-    "reasons": [
-     "rolling off a blowout win"
-    ]
-   }
-  },
-  {
-   "id": "nba:401910099",
-   "league": "nba",
-   "emoji": "\ud83c\udfc0",
-   "h1": {
-    "team": "Thunder",
-    "p": 0.529,
-    "tie": 0.036,
-    "name": "1st half"
-   },
-   "sport": "NBA",
-   "season": "regular season",
-   "start": "2026-12-13T20:30Z",
-   "away": "Raptors",
-   "home": "Thunder",
-   "why": "no_value",
-   "board": null,
-   "lean": {
-    "team": "Thunder",
-    "opp": "Raptors",
-    "market": "ml",
-    "line": null,
-    "odds": -162,
-    "p": 0.571,
-    "win_p": 0.571,
-    "reasons": [
-     "the stronger team",
-     "rolling off a blowout win"
-    ]
-   }
-  },
-  {
    "id": "ncaab:401920873",
    "league": "ncaab",
    "emoji": "\ud83c\udfc0",
@@ -536,7 +475,7 @@
    "emoji": "\ud83c\udfc8",
    "h1": {
     "team": "Raiders",
-    "p": 0.56,
+    "p": 0.564,
     "tie": 0.038,
     "name": "1st half"
    },
@@ -552,13 +491,13 @@
     "opp": "Chargers",
     "market": "ml",
     "line": null,
-    "odds": -165,
-    "p": 0.615,
-    "win_p": 0.615,
+    "odds": -168,
+    "p": 0.621,
+    "win_p": 0.621,
     "reasons": [
      "the stronger team",
      "better rested",
-     "coming off a bye"
+     "opponent drama: coach fired"
     ]
    }
   },
@@ -596,7 +535,7 @@
    "emoji": "\ud83c\udfc8",
    "h1": {
     "team": "49ers",
-    "p": 0.63,
+    "p": 0.631,
     "tie": 0.036,
     "name": "1st half"
    },
@@ -612,9 +551,9 @@
     "opp": "Rams",
     "market": "ml",
     "line": null,
-    "odds": -231,
-    "p": 0.712,
-    "win_p": 0.712,
+    "odds": -232,
+    "p": 0.713,
+    "win_p": 0.713,
     "reasons": [
      "sharp money moving this way",
      "the stronger team",
