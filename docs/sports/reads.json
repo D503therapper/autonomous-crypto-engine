@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-13T22:11Z",
+ "updated": "2026-12-13T22:34Z",
  "games": [
   {
    "id": "ncaab:401922214",
@@ -354,8 +354,8 @@
    "away": "Abilene Chrstn",
    "home": "Utah",
    "h1": null,
-   "why": "started",
-   "done": false,
+   "why": "final",
+   "done": true,
    "board": null,
    "lean": null
   },
@@ -384,8 +384,8 @@
    "away": "Celtics",
    "home": "Nets",
    "h1": null,
-   "why": "started",
-   "done": false,
+   "why": "final",
+   "done": true,
    "board": null,
    "lean": null
   },
@@ -719,6 +719,21 @@
    "lean": null
   },
   {
+   "id": "nba:401910100",
+   "league": "nba",
+   "emoji": "\ud83c\udfc0",
+   "sport": "NBA",
+   "season": "regular season",
+   "start": "2026-12-13T22:00Z",
+   "away": "Pistons",
+   "home": "Pacers",
+   "h1": null,
+   "why": "started",
+   "done": false,
+   "board": null,
+   "lean": null
+  },
+  {
    "id": "ncaab:401929360",
    "league": "ncaab",
    "emoji": "\ud83c\udfc0",
@@ -732,64 +747,6 @@
    "done": false,
    "board": null,
    "lean": null
-  },
-  {
-   "id": "nhl:401892923",
-   "league": "nhl",
-   "emoji": "\ud83c\udfd2",
-   "h1": {
-    "team": "Rangers",
-    "p": 0.37,
-    "tie": 0.299,
-    "name": "1st period"
-   },
-   "sport": "NHL",
-   "season": "regular season",
-   "start": "2026-12-13T23:00Z",
-   "away": "Blue Jackets",
-   "home": "Rangers",
-   "why": "no_value",
-   "board": null,
-   "lean": {
-    "team": "Blue Jackets",
-    "opp": "Rangers",
-    "market": "spread",
-    "line": 1.5,
-    "odds": -225,
-    "p": 0.68,
-    "win_p": 0.462,
-    "reasons": []
-   }
-  },
-  {
-   "id": "nba:401910101",
-   "league": "nba",
-   "emoji": "\ud83c\udfc0",
-   "h1": {
-    "team": "Rockets",
-    "p": 0.674,
-    "tie": 0.032,
-    "name": "1st half"
-   },
-   "sport": "NBA",
-   "season": "regular season",
-   "start": "2026-12-13T23:00Z",
-   "away": "Rockets",
-   "home": "Bulls",
-   "why": "coin_flip",
-   "board": null,
-   "lean": {
-    "team": "Rockets",
-    "opp": "Bulls",
-    "market": "spread",
-    "line": -10.5,
-    "odds": -106,
-    "p": 0.501,
-    "win_p": 0.771,
-    "reasons": [
-     "the stronger team"
-    ]
-   }
   },
   {
    "id": "nba:401910102",
@@ -873,8 +830,8 @@
     "market": "ml",
     "line": null,
     "odds": -185,
-    "p": 0.663,
-    "win_p": 0.663,
+    "p": 0.662,
+    "win_p": 0.662,
     "reasons": [
      "the stronger team",
      "sharp money moving this way",
@@ -964,8 +921,8 @@
     "market": "ml",
     "line": null,
     "odds": -150,
-    "p": 0.578,
-    "win_p": 0.578,
+    "p": 0.577,
+    "win_p": 0.577,
     "reasons": [
      "the stronger team"
     ]
@@ -1096,7 +1053,7 @@
    "emoji": "\ud83c\udfc8",
    "h1": {
     "team": "Jaguars",
-    "p": 0.572,
+    "p": 0.563,
     "tie": 0.038,
     "name": "1st half"
    },
@@ -1113,8 +1070,8 @@
     "market": "ml",
     "line": null,
     "odds": -284,
-    "p": 0.633,
-    "win_p": 0.633,
+    "p": 0.62,
+    "win_p": 0.62,
     "reasons": [
      "the stronger team"
     ]
