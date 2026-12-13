@@ -1,9 +1,9 @@
 {
- "at": "2026-12-13T08:41Z",
+ "at": "2026-12-13T08:42Z",
  "fixes": [],
  "problems": [],
  "ok": [
-  "live watcher fresh (19s)",
+  "live watcher fresh (83s)",
   "every finished pick graded",
   "scores route up (200)",
   "question box answers",
@@ -17,11 +17,16 @@
   "every upcoming game has its real teams",
   "studies ran 1h ago",
   "simulator ran 1h ago",
-  "engine ran 47 min ago",
+  "engine ran 48 min ago",
   "pacer running",
   "tennis slate on time"
  ],
  "history": [
+  {
+   "at": "2026-12-13T08:42Z",
+   "fixes": [],
+   "problems": []
+  },
   {
    "at": "2026-12-13T08:41Z",
    "fixes": [],
@@ -440,19 +445,6 @@
   {
    "at": "2026-12-06T17:00Z",
    "fixes": [],
-   "problems": [
-    "live tennis scores: tennis Falei vs Burel: no points for 1202s",
-    "live tennis scores: tennis Semenistaja vs Oz: no points for 1202s",
-    "live tennis points: none of 2 live matches has points + server on the 1-second route",
-    "card audit: SHORT CARD - SE Missouri (2026-12-06): a short card: 4 fact lines on a unit play, the floor is 6 - the engine holds no more facts for this side (a new season, a team we don't fully see, or a side with little going for it but the price)",
-    "studies last ran 10h ago - restarted"
-   ]
-  },
-  {
-   "at": "2026-12-06T16:59Z",
-   "fixes": [
-    "studies overdue (10h) - started sports_studies.yml"
-   ],
    "problems": [
     "live tennis scores: tennis Falei vs Burel: no points for 1202s",
     "live tennis scores: tennis Semenistaja vs Oz: no points for 1202s",
