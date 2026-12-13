@@ -1,9 +1,12 @@
 {
- "at": "2026-12-13T08:42Z",
+ "at": "2026-12-13T10:18Z",
  "fixes": [],
- "problems": [],
+ "problems": [
+  "live tennis scores: tennis Liu vs Kucmova: no points for 1706s",
+  "live tennis points: none of 1 live matches has points + server on the 1-second route"
+ ],
  "ok": [
-  "live watcher fresh (83s)",
+  "live watcher fresh (82s)",
   "every finished pick graded",
   "scores route up (200)",
   "question box answers",
@@ -15,13 +18,21 @@
   "all 1 backup sources answering",
   "every live bet today saved",
   "every upcoming game has its real teams",
-  "studies ran 1h ago",
-  "simulator ran 1h ago",
-  "engine ran 48 min ago",
+  "studies ran 3h ago",
+  "simulator ran 3h ago",
+  "engine ran 13 min ago",
   "pacer running",
   "tennis slate on time"
  ],
  "history": [
+  {
+   "at": "2026-12-13T10:18Z",
+   "fixes": [],
+   "problems": [
+    "live tennis scores: tennis Liu vs Kucmova: no points for 1706s",
+    "live tennis points: none of 1 live matches has points + server on the 1-second route"
+   ]
+  },
   {
    "at": "2026-12-13T08:42Z",
    "fixes": [],
@@ -440,17 +451,6 @@
    "problems": [
     "card audit: SHORT CARD - SE Missouri (2026-12-06): a short card: 4 fact lines on a unit play, the floor is 6 - the engine holds no more facts for this side (a new season, a team we don't fully see, or a side with little going for it but the price)",
     "simulator last ran 10h ago - restarted"
-   ]
-  },
-  {
-   "at": "2026-12-06T17:00Z",
-   "fixes": [],
-   "problems": [
-    "live tennis scores: tennis Falei vs Burel: no points for 1202s",
-    "live tennis scores: tennis Semenistaja vs Oz: no points for 1202s",
-    "live tennis points: none of 2 live matches has points + server on the 1-second route",
-    "card audit: SHORT CARD - SE Missouri (2026-12-06): a short card: 4 fact lines on a unit play, the floor is 6 - the engine holds no more facts for this side (a new season, a team we don't fully see, or a side with little going for it but the price)",
-    "studies last ran 10h ago - restarted"
    ]
   }
  ]
