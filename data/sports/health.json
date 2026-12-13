@@ -1,31 +1,35 @@
 {
- "at": "2026-12-13T17:28Z",
+ "at": "2026-12-13T18:14Z",
  "fixes": [],
  "problems": [],
  "ok": [
-  "live watcher fresh (83s)",
+  "live watcher fresh (74s)",
   "every finished pick graded",
   "scores route up (200)",
   "question box answers",
-  "live tennis points + server: 1 of 1 live matches",
   "card audit: 2 live cards, 17 lines - nothing false, outdated or senseless",
   "double check: 3 injury / starter / price claims on 2 live cards - 3 confirmed by a second source, 0 single-sourced, 0 waiting on a game-day word",
   "card quality: 100/100 on 2 live cards (bad lines the write-up put on them: 0, thin cards: 0, fact lines a card: 6.5, unit cards under the floor: 0)",
   "slate check: all 59 of today's games named, priced and looked at",
   "no failed workflows",
   "alerts: engine key works",
-  "tennis live prices: 1 live lines, 1 fresh (betrivers 1)",
-  "all 3 backup sources answering",
+  "tennis live prices: 0 live lines, 0 fresh",
+  "all 5 backup sources answering",
   "every live bet today saved",
   "every upcoming game has its real teams",
-  "studies ran 4h ago",
+  "studies ran 5h ago",
   "simulator ran 4h ago",
-  "engine ran 44 min ago",
+  "engine ran 24 min ago",
   "pacer running",
   "tennis slate on time",
   "main board up"
  ],
  "history": [
+  {
+   "at": "2026-12-13T18:14Z",
+   "fixes": [],
+   "problems": []
+  },
   {
    "at": "2026-12-13T17:28Z",
    "fixes": [],
@@ -454,13 +458,6 @@
   {
    "at": "2026-12-07T00:42Z",
    "fixes": [],
-   "problems": []
-  },
-  {
-   "at": "2026-12-06T23:23Z",
-   "fixes": [
-    "live board 5 min stale with games on - sports-live.yml already running"
-   ],
    "problems": []
   }
  ]
