@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-13T02:10Z",
+ "updated": "2026-12-13T02:12Z",
  "games": [
   {
    "id": "ncaab:401909559",
@@ -1562,8 +1562,8 @@
    "away": "UMass",
    "home": "Kent State",
    "h1": null,
-   "why": "started",
-   "done": false,
+   "why": "final",
+   "done": true,
    "board": null,
    "lean": null
   },
@@ -1805,6 +1805,21 @@
    "lean": null
   },
   {
+   "id": "nba:401910095",
+   "league": "nba",
+   "emoji": "\ud83c\udfc0",
+   "sport": "NBA",
+   "season": "regular season",
+   "start": "2026-12-13T02:00Z",
+   "away": "Timberwolves",
+   "home": "Suns",
+   "h1": null,
+   "why": "started",
+   "done": false,
+   "board": null,
+   "lean": null
+  },
+  {
    "id": "nhl:401892920",
    "league": "nhl",
    "emoji": "\ud83c\udfd2",
@@ -1979,7 +1994,7 @@
     "opp": "Nevada",
     "market": "spread",
     "line": 14.5,
-    "odds": -115,
+    "odds": -111,
     "p": 0.507,
     "win_p": 0.069,
     "reasons": []
