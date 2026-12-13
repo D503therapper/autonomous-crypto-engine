@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-13T01:10Z",
+ "updated": "2026-12-13T01:11Z",
  "games": [
   {
    "id": "ncaab:401909559",
@@ -1625,51 +1625,6 @@
    "lean": null
   },
   {
-   "id": "ncaab:401921178",
-   "league": "ncaab",
-   "emoji": "\ud83c\udfc0",
-   "sport": "College Basketball",
-   "season": "regular season",
-   "start": "2026-12-13T01:00Z",
-   "away": "IU Indy",
-   "home": "Loyola Chicago",
-   "h1": null,
-   "why": "started",
-   "done": false,
-   "board": null,
-   "lean": null
-  },
-  {
-   "id": "ncaab:401917567",
-   "league": "ncaab",
-   "emoji": "\ud83c\udfc0",
-   "sport": "College Basketball",
-   "season": "regular season",
-   "start": "2026-12-13T01:00Z",
-   "away": "Puget Sound",
-   "home": "Seattle U",
-   "h1": null,
-   "why": "started",
-   "done": false,
-   "board": null,
-   "lean": null
-  },
-  {
-   "id": "ncaab:401920957",
-   "league": "ncaab",
-   "emoji": "\ud83c\udfc0",
-   "sport": "College Basketball",
-   "season": "regular season",
-   "start": "2026-12-13T01:00Z",
-   "away": "S Illinois",
-   "home": "Little Rock",
-   "h1": null,
-   "why": "started",
-   "done": false,
-   "board": null,
-   "lean": null
-  },
-  {
    "id": "ncaab:401924747",
    "league": "ncaab",
    "emoji": "\ud83c\udfc0",
@@ -2236,7 +2191,7 @@
    "emoji": "\ud83c\udfc8",
    "h1": {
     "team": "Chiefs",
-    "p": 0.536,
+    "p": 0.535,
     "tie": 0.039,
     "name": "1st half"
    },
@@ -2252,9 +2207,9 @@
     "opp": "Bengals",
     "market": "ml",
     "line": null,
-    "odds": -140,
-    "p": 0.568,
-    "win_p": 0.568,
+    "odds": -139,
+    "p": 0.566,
+    "win_p": 0.566,
     "reasons": [
      "sharp money moving this way",
      "better rested"
@@ -2314,9 +2269,9 @@
     "opp": "Falcons",
     "market": "ml",
     "line": null,
-    "odds": -171,
-    "p": 0.655,
-    "win_p": 0.655,
+    "odds": -172,
+    "p": 0.656,
+    "win_p": 0.656,
     "reasons": [
      "the stronger team",
      "sharp money moving this way",
@@ -2487,7 +2442,7 @@
    "emoji": "\ud83c\udfc0",
    "h1": {
     "team": "Celtics",
-    "p": 0.663,
+    "p": 0.662,
     "tie": 0.033,
     "name": "1st half"
    },
@@ -2503,7 +2458,7 @@
     "opp": "Nets",
     "market": "spread",
     "line": -8.5,
-    "odds": -105,
+    "odds": -115,
     "p": 0.5,
     "win_p": 0.756,
     "reasons": [
@@ -2733,8 +2688,8 @@
    "league": "nba",
    "emoji": "\ud83c\udfc0",
    "h1": {
-    "team": "Pistons",
-    "p": 0.484,
+    "team": "Pacers",
+    "p": 0.485,
     "tie": 0.037,
     "name": "1st half"
    },
@@ -2746,17 +2701,14 @@
    "why": "coin_flip",
    "board": null,
    "lean": {
-    "team": "Pistons",
-    "opp": "Pacers",
+    "team": "Pacers",
+    "opp": "Pistons",
     "market": "ml",
     "line": null,
-    "odds": -109,
-    "p": 0.502,
-    "win_p": 0.502,
-    "reasons": [
-     "the stronger team",
-     "rolling off a blowout win"
-    ]
+    "odds": -114,
+    "p": 0.505,
+    "win_p": 0.505,
+    "reasons": []
    }
   },
   {
@@ -2818,6 +2770,36 @@
    }
   },
   {
+   "id": "nba:401910102",
+   "league": "nba",
+   "emoji": "\ud83c\udfc0",
+   "h1": {
+    "team": "Spurs",
+    "p": 0.6,
+    "tie": 0.035,
+    "name": "1st half"
+   },
+   "sport": "NBA",
+   "season": "regular season",
+   "start": "2026-12-14T00:00Z",
+   "away": "Clippers",
+   "home": "Spurs",
+   "why": "tight",
+   "board": null,
+   "lean": {
+    "team": "Spurs",
+    "opp": "Clippers",
+    "market": "ml",
+    "line": null,
+    "odds": -235,
+    "p": 0.673,
+    "win_p": 0.673,
+    "reasons": [
+     "the stronger team"
+    ]
+   }
+  },
+  {
    "id": "nhl:401892924",
    "league": "nhl",
    "emoji": "\ud83c\udfd2",
@@ -2843,6 +2825,38 @@
     "p": 0.679,
     "win_p": 0.462,
     "reasons": []
+   }
+  },
+  {
+   "id": "ncaab:401917571",
+   "league": "ncaab",
+   "emoji": "\ud83c\udfc0",
+   "h1": {
+    "team": "McNeese",
+    "p": 0.552,
+    "tie": 0.043,
+    "name": "1st half"
+   },
+   "sport": "College Basketball",
+   "season": "regular season",
+   "start": "2026-12-14T00:00Z",
+   "away": "LMU",
+   "home": "McNeese",
+   "why": "tight",
+   "board": null,
+   "lean": {
+    "team": "McNeese",
+    "opp": "LMU",
+    "market": "ml",
+    "line": null,
+    "odds": -146,
+    "p": 0.597,
+    "win_p": 0.597,
+    "reasons": [
+     "the stronger team",
+     "rolling off a blowout win",
+     "wins inside - the glass / few 3s (beat its price 3 of 3 seasons)"
+    ]
    }
   },
   {
@@ -2931,6 +2945,36 @@
     "odds": -145,
     "p": 0.576,
     "win_p": 0.576,
+    "reasons": [
+     "the stronger team"
+    ]
+   }
+  },
+  {
+   "id": "nba:401910103",
+   "league": "nba",
+   "emoji": "\ud83c\udfc0",
+   "h1": {
+    "team": "Pelicans",
+    "p": 0.559,
+    "tie": 0.036,
+    "name": "1st half"
+   },
+   "sport": "NBA",
+   "season": "regular season",
+   "start": "2026-12-14T02:00Z",
+   "away": "Pelicans",
+   "home": "Kings",
+   "why": "tight",
+   "board": null,
+   "lean": {
+    "team": "Pelicans",
+    "opp": "Kings",
+    "market": "ml",
+    "line": null,
+    "odds": -176,
+    "p": 0.612,
+    "win_p": 0.612,
     "reasons": [
      "the stronger team"
     ]
