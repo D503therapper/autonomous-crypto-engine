@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-13T01:14Z",
+ "updated": "2026-12-13T01:25Z",
  "games": [
   {
    "id": "ncaab:401909559",
@@ -1247,8 +1247,8 @@
    "away": "Miami",
    "home": "Texas",
    "h1": null,
-   "why": "started",
-   "done": false,
+   "why": "final",
+   "done": true,
    "board": null,
    "lean": null
   },
@@ -1728,127 +1728,6 @@
    "done": false,
    "board": null,
    "lean": null
-  },
-  {
-   "id": "ncaab:401909766",
-   "league": "ncaab",
-   "emoji": "\ud83c\udfc0",
-   "h1": {
-    "team": "Colorado",
-    "p": 0.798,
-    "tie": 0.029,
-    "name": "1st half"
-   },
-   "sport": "College Basketball",
-   "season": "regular season",
-   "start": "2026-12-13T02:00Z",
-   "away": "C Arkansas",
-   "home": "Colorado",
-   "why": "coin_flip",
-   "board": null,
-   "lean": {
-    "team": "C Arkansas",
-    "opp": "Colorado",
-    "market": "spread",
-    "line": 11.5,
-    "odds": -116,
-    "p": 0.504,
-    "win_p": 0.121,
-    "reasons": [
-     "off a tune-up against a school that isn't Division I while Colorado just played a real game - teams in that spot beat the spread in 8 of 9 seasons"
-    ]
-   }
-  },
-  {
-   "id": "nhl:401892919",
-   "league": "nhl",
-   "emoji": "\ud83c\udfd2",
-   "h1": {
-    "team": "Avalanche",
-    "p": 0.382,
-    "tie": 0.298,
-    "name": "1st period"
-   },
-   "sport": "NHL",
-   "season": "regular season",
-   "start": "2026-12-13T02:00Z",
-   "away": "Capitals",
-   "home": "Avalanche",
-   "why": "tight",
-   "board": null,
-   "lean": {
-    "team": "Capitals",
-    "opp": "Avalanche",
-    "market": "spread",
-    "line": 1.5,
-    "odds": -205,
-    "p": 0.657,
-    "win_p": 0.44,
-    "reasons": [
-     "sharp money moving this way"
-    ]
-   }
-  },
-  {
-   "id": "ncaab:401911476",
-   "league": "ncaab",
-   "emoji": "\ud83c\udfc0",
-   "h1": {
-    "team": "San Jos\u00e9 St",
-    "p": 0.845,
-    "tie": 0.025,
-    "name": "1st half"
-   },
-   "sport": "College Basketball",
-   "season": "regular season",
-   "start": "2026-12-13T02:00Z",
-   "away": "Southern Utah",
-   "home": "San Jos\u00e9 St",
-   "why": "coin_flip",
-   "board": null,
-   "lean": {
-    "team": "Southern Utah",
-    "opp": "San Jos\u00e9 St",
-    "market": "spread",
-    "line": 13.5,
-    "odds": -107,
-    "p": 0.506,
-    "win_p": 0.08,
-    "reasons": [
-     "sharp money moving this way"
-    ]
-   }
-  },
-  {
-   "id": "nba:401910095",
-   "league": "nba",
-   "emoji": "\ud83c\udfc0",
-   "h1": {
-    "team": "Timberwolves",
-    "p": 0.507,
-    "tie": 0.037,
-    "name": "1st half"
-   },
-   "sport": "NBA",
-   "season": "regular season",
-   "start": "2026-12-13T02:00Z",
-   "away": "Timberwolves",
-   "home": "Suns",
-   "why": "coin_flip",
-   "board": null,
-   "lean": {
-    "team": "Timberwolves",
-    "opp": "Suns",
-    "market": "ml",
-    "line": null,
-    "odds": -125,
-    "p": 0.532,
-    "win_p": 0.532,
-    "reasons": [
-     "the stronger team",
-     "they just lost Jalen Green (26.9 minutes a night) to another team - a team short a rotation man falls short of its number for about 10 games"
-    ]
-   }
   },
   {
    "id": "nba:401910096",
