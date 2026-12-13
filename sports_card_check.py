@@ -574,7 +574,13 @@ def team_facts(games, leg, which):
     if s and lg == "ncaab":                                  #  what the pools say from breakdown VERSION 95, STREAK_D1)
         try:
             run = s[-streak[1]:] if streak[1] else []
-            streak_d1 = (streak[0], sum(1 for x in run if not v.non_d1(lg, v._opp_id(x, tid))))
+            _d1 = d1_set(games)                              # (12/13: the page's OWN D1 set, off the games file - the
+            #   breakdown's set is only loaded while a card is being WRITTEN, so on a render every school read as D1
+            #   and the true "3 straight W's for SC Upstate" was cut from the 12/12 card, leaving it SHORT)
+            if _d1 is None:
+                _d1 = v._D1.get("set")
+            if _d1 is not None:
+                streak_d1 = (streak[0], sum(1 for x in run if str(v._opp_id(x, tid)) in _d1))
         except Exception:                                    # noqa: BLE001
             streak_d1 = streak
 
