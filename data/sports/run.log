@@ -1,41 +1,3 @@
-   no units on Sabres: missing Mattias Samuelsson, Noah Ostlund, Josh Norris
-   no units on Ducks: missing Troy Terry, Tim Washe
-   no units on Red Wings: missing Michael Rasmussen, Mason Appleton
-   no units on Canucks: missing Elias Pettersson, Zeev Buium, Filip Chytil, Jake DeBrusk
-   no units on Kraken: missing Mackie Samoskevich, Berkly Catton
-   no thin-edge Lock: Senators -142 - a thin edge is never a Lock (the owner, 10/28)
-tennis sync: 74223 matches stored, 18 calls, 0 failed
-tennis study ATP: 26343 rated matches, acc 0.646 (surface ratings alone 0.644), loss 0.6291 vs 0.6302, own weights [-0.004, 0.826, 0.073, 0.158, 0.42, 0.05, 0.05]
-tennis study ATP life factors vs current loss 0.6291: experience 0.6284 (+0.70 mnats, z 0.82), age 0.6278 (+1.30 mnats, z 0.92), young_vs_aging 0.6288 (+0.26 mnats, z 0.65), last_match 0.626 (+3.06 mnats, z 2.16), streaks 0.6294 (-0.34 mnats, z -0.34), first_set 0.6284 (+0.71 mnats, z 1.08), injury 0.6301 (-1.00 mnats, z -1.56), travel 0.6291 (+0.02 mnats, z 0.42) -> KEPT last_match · 2000/2000 graded matches have both ages
-tennis study WTA: 30977 rated matches, acc 0.643 (surface ratings alone 0.644), loss 0.623 vs 0.6232, own weights [0.005, 0.904, 0.001, -0.071, 0.296, 0.024, -0.197]
-tennis study WTA life factors vs current loss 0.623: experience 0.6203 (+2.65 mnats, z 1.53), age 0.6221 (+0.84 mnats, z 1.07), young_vs_aging 0.6226 (+0.35 mnats, z 2.23), last_match 0.623 (-0.04 mnats, z -0.05), streaks 0.6229 (+0.11 mnats, z 0.25), first_set 0.6228 (+0.20 mnats, z 0.41), injury 0.6224 (+0.56 mnats, z 0.96), travel 0.6231 (-0.11 mnats, z -0.63) -> KEPT young_vs_aging · 2000/2000 graded matches have both ages
-tennis odds: THE ODDS API FAILED (odds api sports list: HTTP Error 401: Unauthorized)
-tennis first-set lines: 0 first-set winner markets seen (0 matches with any set market)
-tennis odds: 2 singles matches priced (bovada)
-tennis reads: 0 matches
-1H line log: 0 rows (0 with a 1st-half line) from 136 AN games
-source check (6.0s): plain requests answered by 242 of 245 sources - quiet: espn_depth_ncaaf, rotowire_ncaab, rotowire_ncaaf
-CARD CHECK (render) 2026-12-12: Penguins 124: Andrei Vasilevskiy's numbers on the card for the Lightning with nobody confirming him in net: 🥅 Andrei Vasilevskiy, in net last time out for the Lightning, can't keep the puck out lately: a 0.866 save % (
-CARD CHECK (render) 2026-12-12: Penguins 124: said twice on the card: 🥊 3 times this year the Lightning got blown out in their own building, the last two 6-2 by the Senators and 5-
-CARD AUDIT: SHORT on the San Francisco card (2026-12-12): a short card: 5 fact lines on a unit play, the floor is 6 - the engine holds no more facts for this side (a new season, a team we don't fully see, or a side with little going for it but the price) - ""
-sync: 134833 games stored, 52 calls, 0 failed, 7s
-odds history: 0 games got odds, 55 calls, 0 failed, 5s
-player stats: 0 box scores added, 0 to fetch, 0 failed, 1s
-weather: 34 games got weather, 0 new stadiums located, 5s
-4th-down rates: 32 NFL teams
-news: 0 new drama tags
-goalies: 13 games on the page, 13 matched, 12 confirmed
-qb depth charts: {} read, 0s
-nfl starters (snap counts): 0 teams read
-nba rosters: 30 teams as of 2026-12-12, 0 failed, 0 moves
-beat the close: unit plays 73 of 194 better than the close, avg +0.4 pts
-public splits: 119 upcoming games
-   ncaab web injuries: only 5 rows - not used
-   ncaab injury page: 9 stale rows dropped (a note dated before a game the player played since)
-   ncaab injury page: 365 schools (134 players), 365 matched, 0 unmatched
-   ncaaf web injuries: only 5 rows - not used
-   ncaaf injury page: 222 stale rows dropped (a note dated before a game the player played since)
-   ncaaf injury page: 138 schools (588 players), 138 matched, 0 unmatched
    one voice: the main read fights Iowa 164 (37.8% vs the 37.9% the price needs) - no early play
    one voice: the main read fights Texas Tech 215 (31.7% vs the 31.7% the price needs) - no early play
    ncaaf web injuries: only 5 rows - not used
@@ -2995,6 +2957,44 @@ tennis odds: no new prices this run - the last prices stay (odds api: odds api s
 tennis reads: 1 matches
 1H line log: 0 rows (0 with a 1st-half line) from 136 AN games
 source check (1.7s): plain requests answered by 242 of 245 sources - quiet: espn_depth_ncaaf, rotowire_ncaab, rotowire_ncaaf
+CARD CHECK (render) 2026-12-12: Penguins 124: our own men out inside the write-up (the 🚑 header says it once): 🔄 Update: Trevor van Riemsdyk is out for the Penguins too.
+CARD CHECK (render) 2026-12-12: SC Upstate -110: a fact the game files don't back: says SC Upstate won 3 straight - the games say won 4: 🔥 3 straight W's for SC Upstate.
+CARD CHECK (render) 2026-12-12: Magic 120: fights the rest of its card: 🏀 Magic: their bench outscored teams by 6 a game last season - deep squad · 8 guys play real minutes.
+sync: 134906 games stored, 52 calls, 0 failed, 10s
+odds history: 0 games got odds, 55 calls, 0 failed, 4s
+player stats: 0 box scores added, 0 to fetch, 0 failed, 1s
+weather: 36 games got weather, 0 new stadiums located, 5s
+4th-down rates: 32 NFL teams
+news: 0 new drama tags
+goalies: 4 games on the page, 4 matched, 0 confirmed
+qb depth charts: {} read, 0s
+nfl starters (snap counts): 0 teams read
+nba rosters: 30 teams as of 2026-12-12, 0 failed, 0 moves
+PICK AUDIT FLAG 2026-12-12: play Tarleton St -108: the card names Trey Williams Jr. as out - he's not on the injury report it was posted with
+PICK AUDIT FLAG 2026-12-12: play SC Upstate -110: the card says 3 straight wins, the games say 4: '🔥 3 straight W's for SC Upstate.'
+beat the close: unit plays 74 of 199 better than the close, avg +0.4 pts
+public splits: 45 upcoming games
+   ncaaf web injuries: only 5 rows - not used
+   ncaaf injury page: 222 stale rows dropped (a note dated before a game the player played since)
+   ncaaf injury page: 138 schools (588 players), 138 matched, 0 unmatched
+   one voice: the main read fights Iowa 164 (37.8% vs the 37.9% the price needs) - no early play
+   ncaaf web injuries: only 5 rows - not used
+   ncaaf injury page: 222 stale rows dropped (a note dated before a game the player played since)
+   ncaaf injury page: 138 schools (588 players), 138 matched, 0 unmatched
+   ncaab web injuries: only 5 rows - not used
+   ncaab injury page: 8 stale rows dropped (a note dated before a game the player played since)
+   ncaab injury page: 365 schools (129 players), 365 matched, 0 unmatched
+tennis sync: 74224 matches stored, 18 calls, 0 failed
+tennis study ATP: 26344 rated matches, acc 0.6455 (surface ratings alone 0.6435), loss 0.6295 vs 0.6306, own weights [-0.004, 0.826, 0.073, 0.158, 0.42, 0.05, 0.049]
+tennis study ATP life factors vs current loss 0.6295: experience 0.6288 (+0.69 mnats, z 0.8), age 0.6281 (+1.33 mnats, z 0.94), young_vs_aging 0.6291 (+0.32 mnats, z 0.79), last_match 0.6264 (+3.06 mnats, z 2.16), streaks 0.6297 (-0.29 mnats, z -0.28), first_set 0.6288 (+0.68 mnats, z 1.03), injury 0.6305 (-1.02 mnats, z -1.58), travel 0.6294 (+0.02 mnats, z 0.43) -> KEPT last_match · 2000/2000 graded matches have both ages
+tennis study WTA: 30977 rated matches, acc 0.643 (surface ratings alone 0.644), loss 0.623 vs 0.6232, own weights [0.005, 0.904, 0.001, -0.071, 0.296, 0.024, -0.197]
+tennis study WTA life factors vs current loss 0.623: experience 0.6203 (+2.65 mnats, z 1.53), age 0.6221 (+0.84 mnats, z 1.07), young_vs_aging 0.6226 (+0.35 mnats, z 2.23), last_match 0.623 (-0.04 mnats, z -0.05), streaks 0.6229 (+0.11 mnats, z 0.25), first_set 0.6228 (+0.20 mnats, z 0.41), injury 0.6224 (+0.56 mnats, z 0.96), travel 0.6231 (-0.11 mnats, z -0.63) -> KEPT young_vs_aging · 2000/2000 graded matches have both ages
+tennis odds: THE ODDS API FAILED (odds api sports list: HTTP Error 401: Unauthorized)
+tennis first-set lines: 0 first-set winner markets seen (0 matches with any set market)
+tennis odds: 1 singles matches priced (bovada)
+tennis reads: 1 matches
+1H line log: 0 rows (0 with a 1st-half line) from 136 AN games
+source check (2.7s): plain requests answered by 242 of 245 sources - quiet: espn_depth_ncaaf, rotowire_ncaab, rotowire_ncaaf
 CARD CHECK (render) 2026-12-12: Penguins 124: our own men out inside the write-up (the 🚑 header says it once): 🔄 Update: Trevor van Riemsdyk is out for the Penguins too.
 CARD CHECK (render) 2026-12-12: SC Upstate -110: a fact the game files don't back: says SC Upstate won 3 straight - the games say won 4: 🔥 3 straight W's for SC Upstate.
 CARD CHECK (render) 2026-12-12: Magic 120: fights the rest of its card: 🏀 Magic: their bench outscored teams by 6 a game last season - deep squad · 8 guys play real minutes.
