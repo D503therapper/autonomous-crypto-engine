@@ -3,16 +3,16 @@
  "groups": {
   "all": {
    "extra_edge": 0.0,
-   "hit": 0.553,
-   "n": 273,
+   "hit": 0.551,
+   "n": 274,
    "said": 0.477,
    "verdict": "hitting at or above what we said"
   },
   "ctx:game:conf": {
    "extra_edge": 0.0,
-   "hit": 0.455,
-   "n": 101,
-   "said": 0.445,
+   "hit": 0.451,
+   "n": 102,
+   "said": 0.446,
    "verdict": "hitting at or above what we said (report only: forward-only tag)"
   },
   "ctx:game:div": {
@@ -71,12 +71,26 @@
    "said": 0.493,
    "verdict": "only 7 graded - report only (report only: forward-only tag)"
   },
+  "ctx:them:mustwin": {
+   "extra_edge": 0.0,
+   "hit": 0.0,
+   "n": 1,
+   "said": 0.57,
+   "verdict": "only 1 graded - report only (report only: forward-only tag)"
+  },
   "ctx:them:out_dome": {
    "extra_edge": 0.0,
    "hit": 0.667,
    "n": 3,
    "said": 0.512,
    "verdict": "only 3 graded - report only (report only: forward-only tag)"
+  },
+  "ctx:them:race": {
+   "extra_edge": 0.0,
+   "hit": 0.0,
+   "n": 1,
+   "said": 0.57,
+   "verdict": "only 1 graded - report only (report only: forward-only tag)"
   },
   "ctx:them:road3in6": {
    "extra_edge": 0.0,
@@ -192,8 +206,8 @@
   },
   "drama:none": {
    "extra_edge": 0.0,
-   "hit": 0.573,
-   "n": 248,
+   "hit": 0.57,
+   "n": 249,
    "said": 0.477,
    "verdict": "hitting at or above what we said"
   },
@@ -227,10 +241,10 @@
   },
   "label:lock": {
    "extra_edge": 0.0,
-   "hit": 0.579,
-   "n": 19,
+   "hit": 0.55,
+   "n": 20,
    "said": 0.569,
-   "verdict": "only 19 graded - report only"
+   "verdict": "only 20 graded - report only"
   },
   "label:parlay leg": {
    "extra_edge": 0.0,
@@ -276,10 +290,10 @@
   },
   "league:nfl": {
    "extra_edge": 0.0,
-   "hit": 0.613,
-   "n": 31,
-   "said": 0.542,
-   "verdict": "only 31 graded - report only"
+   "hit": 0.594,
+   "n": 32,
+   "said": 0.543,
+   "verdict": "only 32 graded - report only"
   },
   "league:nhl": {
    "extra_edge": 0.0,
@@ -297,9 +311,9 @@
   },
   "market:ml": {
    "extra_edge": 0.0,
-   "hit": 0.547,
-   "n": 243,
-   "said": 0.473,
+   "hit": 0.545,
+   "n": 244,
+   "said": 0.474,
    "verdict": "hitting at or above what we said"
   },
   "market:spread": {
@@ -325,8 +339,8 @@
   },
   "price:-149..-101": {
    "extra_edge": 0.0,
-   "hit": 0.727,
-   "n": 88,
+   "hit": 0.719,
+   "n": 89,
    "said": 0.549,
    "verdict": "hitting at or above what we said"
   },
@@ -346,8 +360,8 @@
   },
   "source:pregame": {
    "extra_edge": 0.0,
-   "hit": 0.557,
-   "n": 246,
+   "hit": 0.555,
+   "n": 247,
    "said": 0.467,
    "verdict": "hitting at or above what we said"
   },
@@ -437,5 +451,5 @@
   }
  },
  "live_without_p": 13,
- "updated": "2026-12-13T21:21Z"
+ "updated": "2026-12-13T22:12Z"
 }
