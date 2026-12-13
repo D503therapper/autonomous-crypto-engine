@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-13T16:45Z",
+ "updated": "2026-12-13T16:52Z",
  "games": [
   {
    "id": "nfl:401873111",
@@ -23,7 +23,7 @@
     "opp": "Bears @ Dolphins",
     "market": "total",
     "line": 39.5,
-    "odds": -110,
+    "odds": -108,
     "p": 0.583,
     "win_p": 0.583,
     "reasons": [
@@ -37,7 +37,7 @@
    "emoji": "\ud83c\udfc8",
    "h1": {
     "team": "Broncos",
-    "p": 0.607,
+    "p": 0.606,
     "tie": 0.037,
     "name": "1st half"
    },
@@ -53,9 +53,9 @@
     "opp": "Jets",
     "market": "ml",
     "line": null,
-    "odds": -184,
-    "p": 0.667,
-    "win_p": 0.667,
+    "odds": -182,
+    "p": 0.666,
+    "win_p": 0.666,
     "reasons": [
      "the stronger team"
     ]
@@ -130,7 +130,7 @@
    "emoji": "\ud83c\udfc8",
    "h1": {
     "team": "Chiefs",
-    "p": 0.538,
+    "p": 0.539,
     "tie": 0.039,
     "name": "1st half"
    },
@@ -147,8 +147,8 @@
     "market": "ml",
     "line": null,
     "odds": -139,
-    "p": 0.57,
-    "win_p": 0.57,
+    "p": 0.572,
+    "win_p": 0.572,
     "reasons": [
      "sharp money moving this way",
      "better rested"
@@ -238,9 +238,9 @@
     "opp": "Falcons",
     "market": "ml",
     "line": null,
-    "odds": -170,
-    "p": 0.655,
-    "win_p": 0.655,
+    "odds": -169,
+    "p": 0.656,
+    "win_p": 0.656,
     "reasons": [
      "the stronger team",
      "sharp money moving this way",
@@ -254,7 +254,7 @@
    "emoji": "\ud83c\udfc0",
    "h1": {
     "team": "West Florida",
-    "p": 0.626,
+    "p": 0.617,
     "tie": 0.041,
     "name": "1st half"
    },
@@ -270,9 +270,9 @@
     "opp": "Navy",
     "market": "ml",
     "line": null,
-    "odds": -215,
-    "p": 0.691,
-    "win_p": 0.691,
+    "odds": -204,
+    "p": 0.68,
+    "win_p": 0.68,
     "reasons": [
      "the stronger team",
      "opponent's body clock is off",
@@ -314,7 +314,7 @@
    "emoji": "\ud83c\udfc8",
    "h1": {
     "team": "Panthers",
-    "p": 0.606,
+    "p": 0.602,
     "tie": 0.037,
     "name": "1st half"
    },
@@ -330,9 +330,9 @@
     "opp": "Saints",
     "market": "ml",
     "line": null,
-    "odds": -259,
-    "p": 0.679,
-    "win_p": 0.679,
+    "odds": -253,
+    "p": 0.675,
+    "win_p": 0.675,
     "reasons": [
      "the stronger team",
      "better QB play lately",
@@ -346,7 +346,7 @@
    "emoji": "\ud83c\udfc8",
    "h1": {
     "team": "Texans",
-    "p": 0.565,
+    "p": 0.566,
     "tie": 0.038,
     "name": "1st half"
    },
@@ -362,7 +362,7 @@
     "opp": "Commanders",
     "market": "ml",
     "line": null,
-    "odds": -162,
+    "odds": -163,
     "p": 0.61,
     "win_p": 0.61,
     "reasons": [
@@ -377,7 +377,7 @@
    "emoji": "\ud83c\udfc8",
    "h1": {
     "team": "Lions",
-    "p": 0.703,
+    "p": 0.702,
     "tie": 0.033,
     "name": "1st half"
    },
@@ -864,7 +864,7 @@
    "emoji": "\ud83c\udfc8",
    "h1": {
     "team": "Seahawks",
-    "p": 0.657,
+    "p": 0.659,
     "tie": 0.035,
     "name": "1st half"
    },
@@ -873,19 +873,17 @@
    "start": "2026-12-13T21:25Z",
    "away": "Giants",
    "home": "Seahawks",
-   "why": "tight",
+   "why": "coin_flip",
    "board": null,
    "lean": {
-    "team": "Under",
-    "opp": "Giants @ Seahawks",
-    "market": "total",
-    "line": 40.0,
-    "odds": -110,
-    "p": 0.583,
-    "win_p": 0.583,
-    "reasons": [
-     "the engine's scoring read"
-    ]
+    "team": "Giants",
+    "opp": "Seahawks",
+    "market": "spread",
+    "line": 8.5,
+    "odds": -104,
+    "p": 0.504,
+    "win_p": 0.238,
+    "reasons": []
    }
   },
   {
@@ -1492,7 +1490,7 @@
    "emoji": "\ud83c\udfc8",
    "h1": {
     "team": "Jaguars",
-    "p": 0.584,
+    "p": 0.585,
     "tie": 0.038,
     "name": "1st half"
    },
@@ -1501,18 +1499,19 @@
    "start": "2026-12-15T01:15Z",
    "away": "Steelers",
    "home": "Jaguars",
-   "why": "no_value",
+   "why": "coin_flip",
    "board": null,
    "lean": {
-    "team": "Jaguars",
-    "opp": "Steelers",
-    "market": "ml",
-    "line": null,
-    "odds": -300,
-    "p": 0.649,
-    "win_p": 0.649,
+    "team": "Steelers",
+    "opp": "Jaguars",
+    "market": "spread",
+    "line": 6.5,
+    "odds": -107,
+    "p": 0.516,
+    "win_p": 0.337,
     "reasons": [
-     "the stronger team"
+     "better QB play lately",
+     "opponent drama: suspension"
     ]
    }
   },
