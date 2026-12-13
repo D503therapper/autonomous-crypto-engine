@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-13T00:50Z",
+ "updated": "2026-12-13T00:56Z",
  "games": [
   {
    "id": "ncaab:401909559",
@@ -1262,8 +1262,8 @@
    "away": "Elon",
    "home": "Richmond",
    "h1": null,
-   "why": "started",
-   "done": false,
+   "why": "final",
+   "done": true,
    "board": null,
    "lean": null
   },
@@ -1610,35 +1610,19 @@
    }
   },
   {
-   "id": "nba:401910094",
-   "league": "nba",
-   "emoji": "\ud83c\udfc0",
-   "h1": {
-    "team": "Heat",
-    "p": 0.496,
-    "tie": 0.037,
-    "name": "1st half"
-   },
-   "sport": "NBA",
+   "id": "ncaaf:401934113",
+   "league": "ncaaf",
+   "emoji": "\ud83c\udfc8",
+   "sport": "College Football",
    "season": "regular season",
-   "start": "2026-12-13T01:30Z",
-   "away": "Knicks",
-   "home": "Heat",
-   "why": "coin_flip",
+   "start": "2026-12-13T00:45Z",
+   "away": "South Dakota",
+   "home": "Tarleton St",
+   "h1": null,
+   "why": "started",
+   "done": false,
    "board": null,
-   "lean": {
-    "team": "Heat",
-    "opp": "Knicks",
-    "market": "ml",
-    "line": null,
-    "odds": -125,
-    "p": 0.522,
-    "win_p": 0.522,
-    "reasons": [
-     "the stronger team",
-     "rolling off a blowout win"
-    ]
-   }
+   "lean": null
   },
   {
    "id": "ncaab:401909766",
