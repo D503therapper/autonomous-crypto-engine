@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-13T20:40Z",
+ "updated": "2026-12-13T20:53Z",
  "games": [
   {
    "id": "ncaab:401922214",
@@ -129,8 +129,8 @@
    "away": "Colts",
    "home": "Eagles",
    "h1": null,
-   "why": "started",
-   "done": false,
+   "why": "final",
+   "done": true,
    "board": null,
    "lean": null
   },
@@ -279,8 +279,8 @@
    "away": "Frostburg St",
    "home": "Akron",
    "h1": null,
-   "why": "started",
-   "done": false,
+   "why": "final",
+   "done": true,
    "board": null,
    "lean": null
   },
@@ -294,8 +294,8 @@
    "away": "Mansfield",
    "home": "Niagara",
    "h1": null,
-   "why": "started",
-   "done": false,
+   "why": "final",
+   "done": true,
    "board": null,
    "lean": null
   },
@@ -309,8 +309,8 @@
    "away": "Monmouth",
    "home": "Robert Morris",
    "h1": null,
-   "why": "started",
-   "done": false,
+   "why": "final",
+   "done": true,
    "board": null,
    "lean": null
   },
@@ -450,6 +450,21 @@
    "lean": null
   },
   {
+   "id": "nba:401910099",
+   "league": "nba",
+   "emoji": "\ud83c\udfc0",
+   "sport": "NBA",
+   "season": "regular season",
+   "start": "2026-12-13T20:30Z",
+   "away": "Raptors",
+   "home": "Thunder",
+   "h1": null,
+   "why": "started",
+   "done": false,
+   "board": null,
+   "lean": null
+  },
+  {
    "id": "ncaab:401920698",
    "league": "ncaab",
    "emoji": "\ud83c\udfc0",
@@ -476,66 +491,6 @@
      "out-rebounding people by +4.5 a game to their -3.0 - the books don't price the glass (5 of 5 seasons)"
     ],
     "result": null
-   }
-  },
-  {
-   "id": "nfl:401873121",
-   "league": "nfl",
-   "emoji": "\ud83c\udfc8",
-   "h1": {
-    "team": "Seahawks",
-    "p": 0.674,
-    "tie": 0.034,
-    "name": "1st half"
-   },
-   "sport": "NFL",
-   "season": "regular season",
-   "start": "2026-12-13T21:25Z",
-   "away": "Giants",
-   "home": "Seahawks",
-   "why": "coin_flip",
-   "board": null,
-   "lean": {
-    "team": "Giants",
-    "opp": "Seahawks",
-    "market": "spread",
-    "line": 9.5,
-    "odds": -118,
-    "p": 0.506,
-    "win_p": 0.218,
-    "reasons": []
-   }
-  },
-  {
-   "id": "nfl:401873120",
-   "league": "nfl",
-   "emoji": "\ud83c\udfc8",
-   "h1": {
-    "team": "49ers",
-    "p": 0.634,
-    "tie": 0.036,
-    "name": "1st half"
-   },
-   "sport": "NFL",
-   "season": "regular season",
-   "start": "2026-12-13T21:25Z",
-   "away": "Rams",
-   "home": "49ers",
-   "why": "tight",
-   "board": null,
-   "lean": {
-    "team": "49ers",
-    "opp": "Rams",
-    "market": "ml",
-    "line": null,
-    "odds": -238,
-    "p": 0.717,
-    "win_p": 0.717,
-    "reasons": [
-     "sharp money moving this way",
-     "the stronger team",
-     "better QB play lately"
-    ]
    }
   },
   {
@@ -775,7 +730,7 @@
     "opp": "Rangers",
     "market": "spread",
     "line": 1.5,
-    "odds": -218,
+    "odds": -225,
     "p": 0.68,
     "win_p": 0.462,
     "reasons": []
