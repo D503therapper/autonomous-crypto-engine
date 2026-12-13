@@ -43882,6 +43882,11 @@
     ],
     "day_game_me": false,
     "dec": 2.24,
+    "decider": {
+     "s": "2-1",
+     "type": "so",
+     "win": "away"
+    },
     "dog_ctx": {
      "cw5": 0,
      "hits_top": false,
@@ -43915,6 +43920,10 @@
     "fbs_game": null,
     "fired_on": null,
     "first_timer": false,
+    "flow": {
+     "a": "0,1,0,0,1",
+     "h": "0,0,1,0,0"
+    },
     "form_state": [
      -2.0,
      -1,
@@ -44015,10 +44024,12 @@
      "Nikita Kucherov": "out"
     },
     "rested_vs_b2b": false,
-    "result": null,
+    "result": "won",
     "revenge": false,
     "road_opener": false,
+    "score": "Penguins 2 @ Lightning 1",
     "season_games": null,
+    "settled": "2026-12-12T23:24Z",
     "shelled": false,
     "side": "away",
     "sold": [],
@@ -44047,12 +44058,14 @@
    }
   ],
   "p_hit": 0.4326,
-  "pnl": 0.0,
+  "pnl": 124.0,
   "posted": "2026-12-12T16:00Z",
   "round": 1,
+  "settled": "2026-12-12T23:24Z",
   "stake": 100.0,
-  "status": "open",
-  "tier": "value"
+  "status": "won",
+  "tier": "value",
+  "units": 2.0
  },
  {
   "american": -108,
@@ -44336,6 +44349,7 @@
     ],
     "day_game_me": false,
     "dec": 1.9615384615384617,
+    "decider": {},
     "def_first": true,
     "dog_ctx": {
      "cw5": 1,
@@ -44354,6 +44368,10 @@
     "fbs_game": null,
     "fired_on": null,
     "first_timer": false,
+    "flow": {
+     "a": "23,41",
+     "h": "17,35"
+    },
     "form_state": [
      61.0,
      2,
@@ -44452,7 +44470,7 @@
      "N. Zulemie": "out"
     },
     "rested_vs_b2b": false,
-    "result": null,
+    "result": "won",
     "revenge": false,
     "road_opener": false,
     "roster_cut": [
@@ -44461,7 +44479,9 @@
     ],
     "roster_new": 0.647,
     "roster_tin": 0.219,
+    "score": "San Francisco 64 @ Fresno St 52",
     "season_games": null,
+    "settled": "2026-12-12T23:41Z",
     "side": "away",
     "sold": [
      "\ud83d\udc4c|41,1,97,236",
@@ -44504,17 +44524,19 @@
    }
   ],
   "p_hit": 0.4872,
-  "pnl": 0.0,
+  "pnl": 96.15,
   "posted": "2026-12-12T16:00Z",
   "round": 1,
+  "settled": "2026-12-12T23:41Z",
   "stack_play": {
    "line": 1.5,
    "n": 3,
    "stack": 0.07
   },
   "stake": 100.0,
-  "status": "open",
-  "tier": "value"
+  "status": "won",
+  "tier": "value",
+  "units": 0.5
  },
  {
   "american": -110,
@@ -44562,6 +44584,7 @@
     ],
     "day_game_me": false,
     "dec": 1.9090909090909092,
+    "decider": {},
     "def_first": false,
     "dog_ctx": {
      "cw5": 1,
@@ -44580,6 +44603,10 @@
     "fbs_game": null,
     "fired_on": null,
     "first_timer": false,
+    "flow": {
+     "a": "24,38",
+     "h": "30,39"
+    },
     "form_state": [
      3.0,
      4,
@@ -44655,7 +44682,7 @@
     "rep_off_wait": {},
     "rep_status": {},
     "rested_vs_b2b": false,
-    "result": null,
+    "result": "won",
     "revenge": false,
     "road_cm": -4.17,
     "road_games": 6,
@@ -44666,8 +44693,10 @@
     ],
     "roster_new": 0.387,
     "roster_tin": 0.399,
+    "score": "SC Upstate 62 @ Davidson 69",
     "season_games": null,
     "second_half_road": true,
+    "settled": "2026-12-12T23:10Z",
     "side": "away",
     "sold": [
      "\ud83d\udc4c|1,96,254,38,73,243,30",
@@ -44703,17 +44732,19 @@
    }
   ],
   "p_hit": 0.5097,
-  "pnl": 0.0,
+  "pnl": 90.91,
   "posted": "2026-12-12T16:00Z",
   "round": 1,
+  "settled": "2026-12-12T23:10Z",
   "stack_play": {
    "line": 21.5,
    "n": 2,
    "stack": 0.05
   },
   "stake": 100.0,
-  "status": "open",
-  "tier": "value"
+  "status": "won",
+  "tier": "value",
+  "units": 0.5
  },
  {
   "american": 120,
@@ -44727,6 +44758,9 @@
   "lean": false,
   "legs": [
    {
+    "added_outs": [
+     "Alex Morales"
+    ],
     "ats_run": -1,
     "b2b_me": false,
     "bd_tags": [
@@ -44841,6 +44875,9 @@
      false,
      0
     ],
+    "fresh": [
+     "\ud83d\udd04 Update: Alex Morales is out for the Magic too."
+    ],
     "g_role_me": null,
     "g_role_opp": null,
     "game_id": "nba:401910092",
@@ -44850,6 +44887,10 @@
     "hrs_me": 48.5,
     "hrs_opp": 48.5,
     "hurt": [],
+    "inj_now": {
+     "away": "",
+     "home": ""
+    },
     "inj_ok": true,
     "inj_src": {
      "Ariel Hukporti": [
@@ -44970,6 +45011,7 @@
      "\ud83c\udfc1 6 of the last 10 times out, Magic took the 1st quarter.",
      "\ud83d\udcaf Franz Wagner is giving Magic 26 a night over the last 10 games he's played."
     ],
+    "stale": [],
     "start": "2026-12-13T00:30Z",
     "stype": "2",
     "talk_ours": [],

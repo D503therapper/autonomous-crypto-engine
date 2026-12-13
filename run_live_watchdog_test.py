@@ -131,7 +131,11 @@ def test_sync_error_published_with_the_dashboard():
         run_live.SYNC_ERR.clear()
         run_live.SYNC_ERR["push"] = err["push"]
         open("docs/index.html", "w").write("y\n")
-        run_live.push_docs()
+        gap, run_live.PAGES_GAP_S = run_live.PAGES_GAP_S, 0           # (the fresh repo's commit is seconds old)
+        try:
+            run_live.push_docs()
+        finally:
+            run_live.PAGES_GAP_S = gap
         shown = subprocess.run("git fetch -q && git show origin/main:docs/engine_sync.txt", shell=True,
                                capture_output=True, text=True).stdout
         assert "[push]" in shown and "boom" in shown, shown
@@ -159,10 +163,42 @@ def test_run_log_rotates_under_the_github_limit():
     assert run_live.rotate_log(out, limit=1000) is None                         # small again: left alone
 
 
+def test_minute_push_never_cancels_a_site_rebuild():
+    # 12-12: the minute push cancelled GitHub Pages' rebuild every time (56 of 75 pushes an hour) - the sports page
+    # showed a graded pick half an hour late. It waits while main got a push in the last PAGES_GAP_S seconds.
+    import os, subprocess, tempfile
+    r, cwd = tempfile.mkdtemp(), os.getcwd()
+    sh = lambda c, d: subprocess.run(c, shell=True, check=True, cwd=d, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+    head = lambda: subprocess.run("git fetch -q && git rev-parse origin/main", shell=True, capture_output=True,
+                                  text=True).stdout.strip()
+    try:
+        sh("git init -q --bare -b main remote.git && git clone -q remote.git a && cd a && "
+           "git config user.email t@t && git config user.name t && mkdir docs && echo x > docs/index.html && "
+           "git add -A && git commit -qm i && git push -q origin main", r)
+        os.chdir(os.path.join(r, "a"))
+        run_live.SYNC_ERR.clear()
+        before = head()
+        open("docs/index.html", "w").write("y\n")
+        assert run_live.PAGES_GAP_S >= 80                               # longer than a rebuild (~70 s)
+        run_live.push_docs()
+        assert head() == before                                         # main was pushed seconds ago: wait
+        sh("git commit -q --amend --no-edit --date='2026-01-01T00:00:00' && "
+           "GIT_COMMITTER_DATE='2026-01-01T00:00:00' git commit -q --amend --no-edit && git push -q -f origin main",
+           os.path.join(r, "a"))
+        before = head()
+        open("docs/index.html", "w").write("z\n")
+        run_live.push_docs()
+        assert head() != before                                         # quiet for a while: it goes out
+        shown = subprocess.run("git show origin/main:docs/index.html", shell=True, capture_output=True, text=True).stdout
+        assert shown == "z\n", shown
+    finally:
+        os.chdir(cwd)
+
+
 if __name__ == "__main__":
     for f in (test_watchdog_fires_when_loop_stalls, test_watchdog_quiet_while_ticking, test_hung_git_is_bounded,
               test_git_unjam_clears_stale_lock_and_rebase, test_flush_log_copies_only_new_lines,
               test_force_sync_publishes_our_paths_without_a_merge, test_sync_error_published_with_the_dashboard,
-              test_run_log_rotates_under_the_github_limit):
+              test_run_log_rotates_under_the_github_limit, test_minute_push_never_cancels_a_site_rebuild):
         f()
         print("ok", f.__name__)
