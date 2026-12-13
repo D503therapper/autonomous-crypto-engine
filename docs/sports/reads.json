@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-13T23:11Z",
+ "updated": "2026-12-13T23:40Z",
  "games": [
   {
    "id": "ncaab:401922214",
@@ -779,6 +779,21 @@
    "lean": null
   },
   {
+   "id": "nba:401910101",
+   "league": "nba",
+   "emoji": "\ud83c\udfc0",
+   "sport": "NBA",
+   "season": "regular season",
+   "start": "2026-12-13T23:00Z",
+   "away": "Rockets",
+   "home": "Bulls",
+   "h1": null,
+   "why": "started",
+   "done": false,
+   "board": null,
+   "lean": null
+  },
+  {
    "id": "ncaab:401920729",
    "league": "ncaab",
    "emoji": "\ud83c\udfc0",
@@ -792,97 +807,6 @@
    "done": false,
    "board": null,
    "lean": null
-  },
-  {
-   "id": "nba:401910102",
-   "league": "nba",
-   "emoji": "\ud83c\udfc0",
-   "h1": {
-    "team": "Spurs",
-    "p": 0.604,
-    "tie": 0.035,
-    "name": "1st half"
-   },
-   "sport": "NBA",
-   "season": "regular season",
-   "start": "2026-12-14T00:00Z",
-   "away": "Clippers",
-   "home": "Spurs",
-   "why": "tight",
-   "board": null,
-   "lean": {
-    "team": "Spurs",
-    "opp": "Clippers",
-    "market": "ml",
-    "line": null,
-    "odds": -243,
-    "p": 0.68,
-    "win_p": 0.68,
-    "reasons": [
-     "the stronger team",
-     "sharp money moving this way"
-    ]
-   }
-  },
-  {
-   "id": "nhl:401892924",
-   "league": "nhl",
-   "emoji": "\ud83c\udfd2",
-   "h1": {
-    "team": "Maple Leafs",
-    "p": 0.375,
-    "tie": 0.299,
-    "name": "1st period"
-   },
-   "sport": "NHL",
-   "season": "regular season",
-   "start": "2026-12-14T00:00Z",
-   "away": "Ducks",
-   "home": "Maple Leafs",
-   "why": "no_value",
-   "board": null,
-   "lean": {
-    "team": "Ducks",
-    "opp": "Maple Leafs",
-    "market": "spread",
-    "line": 1.5,
-    "odds": -225,
-    "p": 0.671,
-    "win_p": 0.454,
-    "reasons": []
-   }
-  },
-  {
-   "id": "ncaab:401917571",
-   "league": "ncaab",
-   "emoji": "\ud83c\udfc0",
-   "h1": {
-    "team": "McNeese",
-    "p": 0.603,
-    "tie": 0.041,
-    "name": "1st half"
-   },
-   "sport": "College Basketball",
-   "season": "regular season",
-   "start": "2026-12-14T00:00Z",
-   "away": "LMU",
-   "home": "McNeese",
-   "why": "tight",
-   "board": null,
-   "lean": {
-    "team": "McNeese",
-    "opp": "LMU",
-    "market": "ml",
-    "line": null,
-    "odds": -185,
-    "p": 0.663,
-    "win_p": 0.663,
-    "reasons": [
-     "the stronger team",
-     "sharp money moving this way",
-     "rolling off a blowout win"
-    ]
-   }
   },
   {
    "id": "nhl:401892925",
@@ -1066,6 +990,34 @@
    }
   },
   {
+   "id": "nba:401910106",
+   "league": "nba",
+   "emoji": "\ud83c\udfc0",
+   "h1": {
+    "team": "76ers",
+    "p": 0.531,
+    "tie": 0.036,
+    "name": "1st half"
+   },
+   "sport": "NBA",
+   "season": "regular season",
+   "start": "2026-12-15T00:00Z",
+   "away": "76ers",
+   "home": "Magic",
+   "why": "no_value",
+   "board": null,
+   "lean": {
+    "team": "76ers",
+    "opp": "Magic",
+    "market": "ml",
+    "line": null,
+    "odds": -147,
+    "p": 0.571,
+    "win_p": 0.571,
+    "reasons": []
+   }
+  },
+  {
    "id": "nhl:401892927",
    "league": "nhl",
    "emoji": "\ud83c\udfd2",
@@ -1177,8 +1129,8 @@
     "market": "ml",
     "line": null,
     "odds": -284,
-    "p": 0.62,
-    "win_p": 0.62,
+    "p": 0.619,
+    "win_p": 0.619,
     "reasons": [
      "the stronger team"
     ]
@@ -1220,8 +1172,8 @@
    "emoji": "\ud83c\udfc0",
    "h1": {
     "team": "UC Davis",
-    "p": 0.508,
-    "tie": 0.044,
+    "p": 0.515,
+    "tie": 0.043,
     "name": "1st half"
    },
    "sport": "College Basketball",
@@ -1236,9 +1188,9 @@
     "opp": "CA Baptist",
     "market": "ml",
     "line": null,
-    "odds": -127,
-    "p": 0.539,
-    "win_p": 0.539,
+    "odds": -132,
+    "p": 0.549,
+    "win_p": 0.549,
     "reasons": []
    }
   },
@@ -1339,7 +1291,7 @@
    "emoji": "\ud83c\udfc0",
    "h1": {
     "team": "Oregon St",
-    "p": 0.485,
+    "p": 0.48,
     "tie": 0.044,
     "name": "1st half"
    },
@@ -1351,16 +1303,17 @@
    "why": "coin_flip",
    "board": null,
    "lean": {
-    "team": "Oregon St",
-    "opp": "Arizona St",
+    "team": "Arizona St",
+    "opp": "Oregon St",
     "market": "ml",
     "line": null,
-    "odds": -101,
-    "p": 0.509,
-    "win_p": 0.509,
+    "odds": -117,
+    "p": 0.508,
+    "win_p": 0.508,
     "reasons": [
-     "opponent's body clock is off",
-     "our efficiency ratings have this one a lot closer than the price - favorites like that lost to their price 8 of 8 seasons"
+     "wins inside - the glass / few 3s (beat its price 3 of 3 seasons)",
+     "the other side has beaten its spreads by 5.5 more a game this season - the market chases that too far (8 of 8 seasons)",
+     "out-rebounding people by +11.8 a game to their +4.2 - the books don't price the glass (5 of 5 seasons)"
     ]
    }
   },
