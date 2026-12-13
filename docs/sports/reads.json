@@ -1,145 +1,48 @@
 {
- "updated": "2026-12-13T16:52Z",
+ "updated": "2026-12-13T17:28Z",
  "games": [
   {
-   "id": "nfl:401873111",
-   "league": "nfl",
-   "emoji": "\ud83c\udfc8",
-   "h1": {
-    "team": "Bears",
-    "p": 0.823,
-    "tie": 0.024,
-    "name": "1st half"
-   },
-   "sport": "NFL",
+   "id": "ncaab:401922214",
+   "league": "ncaab",
+   "emoji": "\ud83c\udfc0",
+   "sport": "College Basketball",
    "season": "regular season",
-   "start": "2026-12-13T18:00Z",
-   "away": "Bears",
-   "home": "Dolphins",
-   "why": "tight",
+   "start": "2026-12-13T17:00Z",
+   "away": "Alcorn St",
+   "home": "FGCU",
+   "h1": null,
+   "why": "started",
+   "done": false,
    "board": null,
-   "lean": {
-    "team": "Under",
-    "opp": "Bears @ Dolphins",
-    "market": "total",
-    "line": 39.5,
-    "odds": -108,
-    "p": 0.583,
-    "win_p": 0.583,
-    "reasons": [
-     "the engine's scoring read"
-    ]
-   }
+   "lean": null
   },
   {
-   "id": "nfl:401873112",
-   "league": "nfl",
-   "emoji": "\ud83c\udfc8",
-   "h1": {
-    "team": "Broncos",
-    "p": 0.606,
-    "tie": 0.037,
-    "name": "1st half"
-   },
-   "sport": "NFL",
+   "id": "ncaab:401920432",
+   "league": "ncaab",
+   "emoji": "\ud83c\udfc0",
+   "sport": "College Basketball",
    "season": "regular season",
-   "start": "2026-12-13T18:00Z",
-   "away": "Broncos",
-   "home": "Jets",
-   "why": "tight",
+   "start": "2026-12-13T17:00Z",
+   "away": "W Carolina",
+   "home": "Virginia",
+   "h1": null,
+   "why": "started",
+   "done": false,
    "board": null,
-   "lean": {
-    "team": "Broncos",
-    "opp": "Jets",
-    "market": "ml",
-    "line": null,
-    "odds": -182,
-    "p": 0.666,
-    "win_p": 0.666,
-    "reasons": [
-     "the stronger team"
-    ]
-   }
-  },
-  {
-   "id": "nhl:401892922",
-   "league": "nhl",
-   "emoji": "\ud83c\udfd2",
-   "h1": {
-    "team": "Hurricanes",
-    "p": 0.527,
-    "tie": 0.272,
-    "name": "1st period"
-   },
-   "sport": "NHL",
-   "season": "regular season",
-   "start": "2026-12-13T18:00Z",
-   "away": "Bruins",
-   "home": "Hurricanes",
-   "why": "tight",
-   "board": null,
-   "lean": {
-    "team": "Hurricanes",
-    "opp": "Bruins",
-    "market": "spread",
-    "line": -1.5,
-    "odds": -166,
-    "p": 0.648,
-    "win_p": 0.816,
-    "reasons": [
-     "the stronger team",
-     "sharp money moving this way"
-    ]
-   }
-  },
-  {
-   "id": "nfl:401873116",
-   "league": "nfl",
-   "emoji": "\ud83c\udfc8",
-   "h1": {
-    "team": "Ravens",
-    "p": 0.523,
-    "tie": 0.039,
-    "name": "1st half"
-   },
-   "sport": "NFL",
-   "season": "regular season",
-   "start": "2026-12-13T18:00Z",
-   "away": "Buccaneers",
-   "home": "Ravens",
-   "why": "tight",
-   "board": null,
-   "lean": {
-    "team": "Ravens",
-    "opp": "Buccaneers",
-    "market": "ml",
-    "line": null,
-    "odds": -135,
-    "p": 0.562,
-    "win_p": 0.562,
-    "reasons": [
-     "better rested",
-     "coming off a bye",
-     "cold-weather edge"
-    ]
-   }
+   "lean": null
   },
   {
    "id": "nfl:401873119",
    "league": "nfl",
    "emoji": "\ud83c\udfc8",
-   "h1": {
-    "team": "Chiefs",
-    "p": 0.539,
-    "tie": 0.039,
-    "name": "1st half"
-   },
    "sport": "NFL",
    "season": "regular season",
    "start": "2026-12-13T18:00Z",
    "away": "Chiefs",
    "home": "Bengals",
+   "h1": null,
    "why": "on_board",
+   "done": false,
    "board": "lock",
    "lean": {
     "team": "Chiefs",
@@ -147,258 +50,13 @@
     "market": "ml",
     "line": null,
     "odds": -139,
-    "p": 0.572,
-    "win_p": 0.572,
+    "p": 0.57,
+    "win_p": 0.57,
     "reasons": [
      "sharp money moving this way",
      "better rested"
-    ]
-   }
-  },
-  {
-   "id": "nfl:401873114",
-   "league": "nfl",
-   "emoji": "\ud83c\udfc8",
-   "h1": {
-    "team": "Eagles",
-    "p": 0.525,
-    "tie": 0.039,
-    "name": "1st half"
-   },
-   "sport": "NFL",
-   "season": "regular season",
-   "start": "2026-12-13T18:00Z",
-   "away": "Colts",
-   "home": "Eagles",
-   "why": "tight",
-   "board": null,
-   "lean": {
-    "team": "Eagles",
-    "opp": "Colts",
-    "market": "ml",
-    "line": null,
-    "odds": -157,
-    "p": 0.564,
-    "win_p": 0.564,
-    "reasons": [
-     "the stronger team",
-     "cold-weather edge"
-    ]
-   }
-  },
-  {
-   "id": "ncaab:401918983",
-   "league": "ncaab",
-   "emoji": "\ud83c\udfc0",
-   "h1": {
-    "team": "App State",
-    "p": 0.633,
-    "tie": 0.04,
-    "name": "1st half"
-   },
-   "sport": "College Basketball",
-   "season": "regular season",
-   "start": "2026-12-13T18:00Z",
-   "away": "East Carolina",
-   "home": "App State",
-   "why": "no_value",
-   "board": null,
-   "lean": {
-    "team": "App State",
-    "opp": "East Carolina",
-    "market": "ml",
-    "line": null,
-    "odds": -220,
-    "p": 0.699,
-    "win_p": 0.699,
-    "reasons": [
-     "the stronger team"
-    ]
-   }
-  },
-  {
-   "id": "nfl:401873110",
-   "league": "nfl",
-   "emoji": "\ud83c\udfc8",
-   "h1": {
-    "team": "Browns",
-    "p": 0.589,
-    "tie": 0.038,
-    "name": "1st half"
-   },
-   "sport": "NFL",
-   "season": "regular season",
-   "start": "2026-12-13T18:00Z",
-   "away": "Falcons",
-   "home": "Browns",
-   "why": "tight",
-   "board": null,
-   "lean": {
-    "team": "Browns",
-    "opp": "Falcons",
-    "market": "ml",
-    "line": null,
-    "odds": -169,
-    "p": 0.656,
-    "win_p": 0.656,
-    "reasons": [
-     "the stronger team",
-     "sharp money moving this way",
-     "better QB play lately"
-    ]
-   }
-  },
-  {
-   "id": "ncaab:401921246",
-   "league": "ncaab",
-   "emoji": "\ud83c\udfc0",
-   "h1": {
-    "team": "West Florida",
-    "p": 0.617,
-    "tie": 0.041,
-    "name": "1st half"
-   },
-   "sport": "College Basketball",
-   "season": "regular season",
-   "start": "2026-12-13T18:00Z",
-   "away": "Navy",
-   "home": "West Florida",
-   "why": "tight",
-   "board": null,
-   "lean": {
-    "team": "West Florida",
-    "opp": "Navy",
-    "market": "ml",
-    "line": null,
-    "odds": -204,
-    "p": 0.68,
-    "win_p": 0.68,
-    "reasons": [
-     "the stronger team",
-     "opponent's body clock is off",
-     "the turnover matchup is ours by 7.5 a 100 possessions (what each team forces against what it gives away) - the dog on the wrong end of that lost -17% to its price (5 of 5 seasons)"
-    ]
-   }
-  },
-  {
-   "id": "ncaab:401920386",
-   "league": "ncaab",
-   "emoji": "\ud83c\udfc0",
-   "h1": {
-    "team": "Virginia Tech",
-    "p": 0.905,
-    "tie": 0.017,
-    "name": "1st half"
-   },
-   "sport": "College Basketball",
-   "season": "regular season",
-   "start": "2026-12-13T18:00Z",
-   "away": "Radford",
-   "home": "Virginia Tech",
-   "why": "coin_flip",
-   "board": null,
-   "lean": {
-    "team": "Radford",
-    "opp": "Virginia Tech",
-    "market": "spread",
-    "line": 19.5,
-    "odds": -108,
-    "p": 0.512,
-    "win_p": 0.038,
-    "reasons": []
-   }
-  },
-  {
-   "id": "nfl:401873115",
-   "league": "nfl",
-   "emoji": "\ud83c\udfc8",
-   "h1": {
-    "team": "Panthers",
-    "p": 0.602,
-    "tie": 0.037,
-    "name": "1st half"
-   },
-   "sport": "NFL",
-   "season": "regular season",
-   "start": "2026-12-13T18:00Z",
-   "away": "Saints",
-   "home": "Panthers",
-   "why": "tight",
-   "board": null,
-   "lean": {
-    "team": "Panthers",
-    "opp": "Saints",
-    "market": "ml",
-    "line": null,
-    "odds": -253,
-    "p": 0.675,
-    "win_p": 0.675,
-    "reasons": [
-     "the stronger team",
-     "better QB play lately",
-     "opponent drama: legal trouble"
-    ]
-   }
-  },
-  {
-   "id": "nfl:401873113",
-   "league": "nfl",
-   "emoji": "\ud83c\udfc8",
-   "h1": {
-    "team": "Texans",
-    "p": 0.566,
-    "tie": 0.038,
-    "name": "1st half"
-   },
-   "sport": "NFL",
-   "season": "regular season",
-   "start": "2026-12-13T18:00Z",
-   "away": "Texans",
-   "home": "Commanders",
-   "why": "tight",
-   "board": null,
-   "lean": {
-    "team": "Texans",
-    "opp": "Commanders",
-    "market": "ml",
-    "line": null,
-    "odds": -163,
-    "p": 0.61,
-    "win_p": 0.61,
-    "reasons": [
-     "sharp money moving this way",
-     "the stronger team"
-    ]
-   }
-  },
-  {
-   "id": "nfl:401873117",
-   "league": "nfl",
-   "emoji": "\ud83c\udfc8",
-   "h1": {
-    "team": "Lions",
-    "p": 0.702,
-    "tie": 0.033,
-    "name": "1st half"
-   },
-   "sport": "NFL",
-   "season": "regular season",
-   "start": "2026-12-13T18:00Z",
-   "away": "Titans",
-   "home": "Lions",
-   "why": "coin_flip",
-   "board": null,
-   "lean": {
-    "team": "Lions",
-    "opp": "Titans",
-    "market": "spread",
-    "line": -9.5,
-    "odds": -114,
-    "p": 0.512,
-    "win_p": 0.803,
-    "reasons": [
-     "the stronger team"
-    ]
+    ],
+    "result": null
    }
   },
   {
@@ -463,7 +121,7 @@
    "emoji": "\ud83c\udfc0",
    "h1": {
     "team": "Robert Morris",
-    "p": 0.487,
+    "p": 0.479,
     "tie": 0.044,
     "name": "1st half"
    },
@@ -475,16 +133,17 @@
    "why": "coin_flip",
    "board": null,
    "lean": {
-    "team": "Robert Morris",
-    "opp": "Monmouth",
+    "team": "Monmouth",
+    "opp": "Robert Morris",
     "market": "ml",
     "line": null,
-    "odds": -110,
-    "p": 0.512,
-    "win_p": 0.512,
+    "odds": -119,
+    "p": 0.509,
+    "win_p": 0.509,
     "reasons": [
-     "sharp money moving this way",
-     "the other side has beaten its spreads by 7.9 more a game this season - the market chases that too far (8 of 8 seasons)"
+     "wins inside - the glass / few 3s (beat its price 3 of 3 seasons)",
+     "their top scorer KJ Garris Jr. (14.3 a game) missed their last game - the books under-price that (4 of 4 seasons)",
+     "a small favorite away from home in Nov-Dec - those lose to their price (8 of 8 seasons)"
     ]
    }
   },
@@ -494,8 +153,8 @@
    "emoji": "\ud83c\udfc0",
    "h1": {
     "team": "Texas Tech",
-    "p": 0.649,
-    "tie": 0.04,
+    "p": 0.662,
+    "tie": 0.039,
     "name": "1st half"
    },
    "sport": "College Basketball",
@@ -510,9 +169,9 @@
     "opp": "USC",
     "market": "ml",
     "line": null,
-    "odds": -245,
-    "p": 0.718,
-    "win_p": 0.718,
+    "odds": -261,
+    "p": 0.734,
+    "win_p": 0.734,
     "reasons": [
      "sharp money moving this way",
      "the stronger team",
@@ -646,8 +305,8 @@
    "emoji": "\ud83c\udfc0",
    "h1": {
     "team": "Houston",
-    "p": 0.803,
-    "tie": 0.029,
+    "p": 0.808,
+    "tie": 0.028,
     "name": "1st half"
    },
    "sport": "College Basketball",
@@ -661,10 +320,10 @@
     "team": "LSU",
     "opp": "Houston",
     "market": "spread",
-    "line": 10.5,
-    "odds": -111,
-    "p": 0.503,
-    "win_p": 0.116,
+    "line": 11.5,
+    "odds": -116,
+    "p": 0.504,
+    "win_p": 0.113,
     "reasons": [
      "rolling off a blowout win"
     ]
@@ -864,8 +523,8 @@
    "emoji": "\ud83c\udfc8",
    "h1": {
     "team": "Seahawks",
-    "p": 0.659,
-    "tie": 0.035,
+    "p": 0.672,
+    "tie": 0.034,
     "name": "1st half"
    },
    "sport": "NFL",
@@ -879,10 +538,10 @@
     "team": "Giants",
     "opp": "Seahawks",
     "market": "spread",
-    "line": 8.5,
-    "odds": -104,
-    "p": 0.504,
-    "win_p": 0.238,
+    "line": 9.5,
+    "odds": -118,
+    "p": 0.506,
+    "win_p": 0.221,
     "reasons": []
    }
   },
@@ -987,8 +646,8 @@
    "emoji": "\ud83c\udfc0",
    "h1": {
     "team": "Fairfield",
-    "p": 0.685,
-    "tie": 0.038,
+    "p": 0.697,
+    "tie": 0.037,
     "name": "1st half"
    },
    "sport": "College Basketball",
@@ -1003,9 +662,9 @@
     "opp": "Le Moyne",
     "market": "ml",
     "line": null,
-    "odds": -278,
-    "p": 0.762,
-    "win_p": 0.762,
+    "odds": -300,
+    "p": 0.775,
+    "win_p": 0.775,
     "reasons": [
      "the stronger team",
      "wins inside - the glass / few 3s (beat its price 3 of 3 seasons)",
@@ -1049,7 +708,7 @@
    "emoji": "\ud83c\udfc0",
    "h1": {
     "team": "Pepperdine",
-    "p": 0.565,
+    "p": 0.555,
     "tie": 0.043,
     "name": "1st half"
    },
@@ -1065,9 +724,9 @@
     "opp": "Sacramento St",
     "market": "ml",
     "line": null,
-    "odds": -175,
-    "p": 0.615,
-    "win_p": 0.615,
+    "odds": -166,
+    "p": 0.603,
+    "win_p": 0.603,
     "reasons": [
      "the stronger team",
      "out-rebounding people by +11.5 a game to their +1.4 - the books don't price the glass (5 of 5 seasons)"
@@ -1126,7 +785,7 @@
     "opp": "Arkansas",
     "market": "spread",
     "line": 24.5,
-    "odds": -116,
+    "odds": -106,
     "p": 0.517,
     "win_p": 0.023,
     "reasons": []
@@ -1303,7 +962,7 @@
     "opp": "Lightning",
     "market": "spread",
     "line": 1.5,
-    "odds": -245,
+    "odds": -238,
     "p": 0.673,
     "win_p": 0.456,
     "reasons": []
