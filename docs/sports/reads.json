@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-13T21:23Z",
+ "updated": "2026-12-13T21:26Z",
  "games": [
   {
    "id": "ncaab:401922214",
@@ -56,8 +56,8 @@
    "away": "Broncos",
    "home": "Jets",
    "h1": null,
-   "why": "started",
-   "done": false,
+   "why": "final",
+   "done": true,
    "board": null,
    "lean": null
   },
@@ -86,8 +86,8 @@
    "away": "Buccaneers",
    "home": "Ravens",
    "h1": null,
-   "why": "started",
-   "done": false,
+   "why": "final",
+   "done": true,
    "board": null,
    "lean": null
   },
@@ -612,190 +612,6 @@
    "done": false,
    "board": null,
    "lean": null
-  },
-  {
-   "id": "ncaab:401921270",
-   "league": "ncaab",
-   "emoji": "\ud83c\udfc0",
-   "h1": {
-    "team": "C Connecticut",
-    "p": 0.507,
-    "tie": 0.044,
-    "name": "1st half"
-   },
-   "sport": "College Basketball",
-   "season": "regular season",
-   "start": "2026-12-13T22:00Z",
-   "away": "C Connecticut",
-   "home": "Loyola MD",
-   "why": "coin_flip",
-   "board": null,
-   "lean": {
-    "team": "C Connecticut",
-    "opp": "Loyola MD",
-    "market": "ml",
-    "line": null,
-    "odds": -137,
-    "p": 0.539,
-    "win_p": 0.539,
-    "reasons": [
-     "the stronger team",
-     "sharp money moving this way",
-     "the turnover matchup is ours by 9.0 a 100 possessions (what each team forces against what it gives away) - the dog on the wrong end of that lost -17% to its price (5 of 5 seasons)"
-    ]
-   }
-  },
-  {
-   "id": "ncaab:401919789",
-   "league": "ncaab",
-   "emoji": "\ud83c\udfc0",
-   "h1": {
-    "team": "Fairfield",
-    "p": 0.684,
-    "tie": 0.038,
-    "name": "1st half"
-   },
-   "sport": "College Basketball",
-   "season": "regular season",
-   "start": "2026-12-13T22:00Z",
-   "away": "Le Moyne",
-   "home": "Fairfield",
-   "why": "tight",
-   "board": null,
-   "lean": {
-    "team": "Fairfield",
-    "opp": "Le Moyne",
-    "market": "ml",
-    "line": null,
-    "odds": -276,
-    "p": 0.761,
-    "win_p": 0.761,
-    "reasons": [
-     "the stronger team",
-     "wins inside - the glass / few 3s (beat its price 3 of 3 seasons)",
-     "the turnover matchup is ours by 6.7 a 100 possessions (what each team forces against what it gives away) - the dog on the wrong end of that lost -17% to its price (5 of 5 seasons)"
-    ]
-   }
-  },
-  {
-   "id": "ncaab:401927376",
-   "league": "ncaab",
-   "emoji": "\ud83c\udfc0",
-   "h1": {
-    "team": "Illinois St",
-    "p": 0.838,
-    "tie": 0.025,
-    "name": "1st half"
-   },
-   "sport": "College Basketball",
-   "season": "regular season",
-   "start": "2026-12-13T22:00Z",
-   "away": "N Dakota St",
-   "home": "Illinois St",
-   "why": "coin_flip",
-   "board": null,
-   "lean": {
-    "team": "N Dakota St",
-    "opp": "Illinois St",
-    "market": "spread",
-    "line": 13.5,
-    "odds": -107,
-    "p": 0.506,
-    "win_p": 0.086,
-    "reasons": [
-     "their top scorer Malik Messina-Moore (15.6 a game) missed their last game - the books under-price that (4 of 4 seasons)"
-    ]
-   }
-  },
-  {
-   "id": "ncaab:401920352",
-   "league": "ncaab",
-   "emoji": "\ud83c\udfc0",
-   "h1": {
-    "team": "Pepperdine",
-    "p": 0.555,
-    "tie": 0.043,
-    "name": "1st half"
-   },
-   "sport": "College Basketball",
-   "season": "regular season",
-   "start": "2026-12-13T22:00Z",
-   "away": "Pepperdine",
-   "home": "Sacramento St",
-   "why": "tight",
-   "board": null,
-   "lean": {
-    "team": "Pepperdine",
-    "opp": "Sacramento St",
-    "market": "ml",
-    "line": null,
-    "odds": -166,
-    "p": 0.603,
-    "win_p": 0.603,
-    "reasons": [
-     "the stronger team",
-     "out-rebounding people by +11.5 a game to their +1.4 - the books don't price the glass (5 of 5 seasons)"
-    ]
-   }
-  },
-  {
-   "id": "nba:401910100",
-   "league": "nba",
-   "emoji": "\ud83c\udfc0",
-   "h1": {
-    "team": "Pistons",
-    "p": 0.496,
-    "tie": 0.037,
-    "name": "1st half"
-   },
-   "sport": "NBA",
-   "season": "regular season",
-   "start": "2026-12-13T22:00Z",
-   "away": "Pistons",
-   "home": "Pacers",
-   "why": "coin_flip",
-   "board": null,
-   "lean": {
-    "team": "Pistons",
-    "opp": "Pacers",
-    "market": "ml",
-    "line": null,
-    "odds": -115,
-    "p": 0.515,
-    "win_p": 0.515,
-    "reasons": [
-     "the stronger team",
-     "rolling off a blowout win"
-    ]
-   }
-  },
-  {
-   "id": "ncaab:401929360",
-   "league": "ncaab",
-   "emoji": "\ud83c\udfc0",
-   "h1": {
-    "team": "Arkansas",
-    "p": 0.932,
-    "tie": 0.013,
-    "name": "1st half"
-   },
-   "sport": "College Basketball",
-   "season": "regular season",
-   "start": "2026-12-13T22:00Z",
-   "away": "UT Arlington",
-   "home": "Arkansas",
-   "why": "coin_flip",
-   "board": null,
-   "lean": {
-    "team": "UT Arlington",
-    "opp": "Arkansas",
-    "market": "spread",
-    "line": 24.5,
-    "odds": -106,
-    "p": 0.517,
-    "win_p": 0.022,
-    "reasons": []
-   }
   },
   {
    "id": "nhl:401892923",
