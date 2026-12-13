@@ -1,11 +1,11 @@
 {
- "at": "2026-12-13T07:05Z",
+ "at": "2026-12-13T07:10Z",
  "fixes": [
   "tennis slate due (8am PT) and not up - sports.yml already running"
  ],
  "problems": [],
  "ok": [
-  "live watcher fresh (60s)",
+  "live watcher fresh (88s)",
   "every finished pick graded",
   "scores route up (200)",
   "question box answers",
@@ -20,11 +20,18 @@
   "every upcoming game has its real teams",
   "studies ran 3h ago",
   "simulator ran 2h ago",
-  "engine ran 2 min ago",
+  "engine ran 7 min ago",
   "pacer running",
   "main board up"
  ],
  "history": [
+  {
+   "at": "2026-12-13T07:10Z",
+   "fixes": [
+    "tennis slate due (8am PT) and not up - sports.yml already running"
+   ],
+   "problems": []
+  },
   {
    "at": "2026-12-13T07:05Z",
    "fixes": [
@@ -454,14 +461,6 @@
   },
   {
    "at": "2026-12-06T15:23Z",
-   "fixes": [],
-   "problems": [
-    "live tennis scores: tennis Falei vs Burel: no points for 1075s",
-    "live tennis points: none of 1 live matches has points + server on the 1-second route"
-   ]
-  },
-  {
-   "at": "2026-12-06T15:22Z",
    "fixes": [],
    "problems": [
     "live tennis scores: tennis Falei vs Burel: no points for 1075s",
