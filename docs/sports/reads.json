@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-13T03:31Z",
+ "updated": "2026-12-13T03:47Z",
  "games": [
   {
    "id": "ncaab:401909559",
@@ -1634,8 +1634,8 @@
    "away": "Blues",
    "home": "Stars",
    "h1": null,
-   "why": "started",
-   "done": false,
+   "why": "final",
+   "done": true,
    "board": null,
    "lean": null
   },
@@ -3150,8 +3150,8 @@
    "league": "nhl",
    "emoji": "\ud83c\udfd2",
    "h1": {
-    "team": "Blues",
-    "p": 0.353,
+    "team": "Lightning",
+    "p": 0.366,
     "tie": 0.299,
     "name": "1st period"
    },
@@ -3160,7 +3160,7 @@
    "start": "2026-12-14T01:00Z",
    "away": "Lightning",
    "home": "Blues",
-   "why": "tight",
+   "why": "no_value",
    "board": null,
    "lean": {
     "team": "Blues",
@@ -3168,11 +3168,9 @@
     "market": "spread",
     "line": 1.5,
     "odds": -238,
-    "p": 0.716,
-    "win_p": 0.506,
-    "reasons": [
-     "opponent on a back-to-back"
-    ]
+    "p": 0.682,
+    "win_p": 0.467,
+    "reasons": []
    }
   },
   {
