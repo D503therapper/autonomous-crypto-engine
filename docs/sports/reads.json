@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-13T10:36Z",
+ "updated": "2026-12-13T11:17Z",
  "games": [
   {
    "id": "ncaab:401922214",
@@ -65,7 +65,7 @@
    "emoji": "\ud83c\udfc8",
    "h1": {
     "team": "Bears",
-    "p": 0.819,
+    "p": 0.818,
     "tie": 0.025,
     "name": "1st half"
    },
@@ -189,8 +189,8 @@
    "emoji": "\ud83c\udfc8",
    "h1": {
     "team": "Chiefs",
-    "p": 0.537,
-    "tie": 0.039,
+    "p": 0.542,
+    "tie": 0.038,
     "name": "1st half"
    },
    "sport": "NFL",
@@ -201,15 +201,16 @@
    "why": "tight",
    "board": null,
    "lean": {
-    "team": "Under",
-    "opp": "Chiefs @ Bengals",
-    "market": "total",
-    "line": 48.5,
-    "odds": -108,
-    "p": 0.587,
-    "win_p": 0.587,
+    "team": "Chiefs",
+    "opp": "Bengals",
+    "market": "ml",
+    "line": null,
+    "odds": -144,
+    "p": 0.576,
+    "win_p": 0.576,
     "reasons": [
-     "the engine's scoring read"
+     "sharp money moving this way",
+     "better rested"
     ]
    }
   },
@@ -280,7 +281,7 @@
    "emoji": "\ud83c\udfc8",
    "h1": {
     "team": "Browns",
-    "p": 0.588,
+    "p": 0.587,
     "tie": 0.038,
     "name": "1st half"
    },
@@ -297,8 +298,8 @@
     "market": "ml",
     "line": null,
     "odds": -170,
-    "p": 0.654,
-    "win_p": 0.654,
+    "p": 0.653,
+    "win_p": 0.653,
     "reasons": [
      "the stronger team",
      "sharp money moving this way",
@@ -372,7 +373,7 @@
    "emoji": "\ud83c\udfc8",
    "h1": {
     "team": "Panthers",
-    "p": 0.59,
+    "p": 0.595,
     "tie": 0.037,
     "name": "1st half"
    },
@@ -389,8 +390,8 @@
     "market": "ml",
     "line": null,
     "odds": -257,
-    "p": 0.658,
-    "win_p": 0.658,
+    "p": 0.665,
+    "win_p": 0.665,
     "reasons": [
      "the stronger team",
      "cold-weather edge",
@@ -435,7 +436,7 @@
    "emoji": "\ud83c\udfc8",
    "h1": {
     "team": "Lions",
-    "p": 0.716,
+    "p": 0.711,
     "tie": 0.032,
     "name": "1st half"
    },
@@ -453,7 +454,7 @@
     "line": -9.5,
     "odds": -109,
     "p": 0.513,
-    "win_p": 0.819,
+    "win_p": 0.813,
     "reasons": [
      "the stronger team"
     ]
@@ -465,8 +466,8 @@
    "emoji": "\ud83c\udfc0",
    "h1": {
     "team": "Georgia",
-    "p": 0.95,
-    "tie": 0.01,
+    "p": 0.956,
+    "tie": 0.009,
     "name": "1st half"
    },
    "sport": "College Basketball",
@@ -481,9 +482,9 @@
     "opp": "Georgia",
     "market": "spread",
     "line": 29.5,
-    "odds": -116,
+    "odds": -111,
     "p": 0.522,
-    "win_p": 0.014,
+    "win_p": 0.012,
     "reasons": []
    }
   },
@@ -524,7 +525,7 @@
    "emoji": "\ud83c\udfc0",
    "h1": {
     "team": "Texas Tech",
-    "p": 0.64,
+    "p": 0.649,
     "tie": 0.04,
     "name": "1st half"
    },
@@ -540,9 +541,9 @@
     "opp": "USC",
     "market": "ml",
     "line": null,
-    "odds": -233,
-    "p": 0.708,
-    "win_p": 0.708,
+    "odds": -245,
+    "p": 0.718,
+    "win_p": 0.718,
     "reasons": [
      "sharp money moving this way",
      "the stronger team",
@@ -586,7 +587,7 @@
    "emoji": "\ud83c\udfc0",
    "h1": {
     "team": "Celtics",
-    "p": 0.64,
+    "p": 0.631,
     "tie": 0.034,
     "name": "1st half"
    },
@@ -595,18 +596,19 @@
    "start": "2026-12-13T20:00Z",
    "away": "Celtics",
    "home": "Nets",
-   "why": "coin_flip",
+   "why": "no_value",
    "board": null,
    "lean": {
     "team": "Celtics",
     "opp": "Nets",
-    "market": "spread",
-    "line": -8.5,
-    "odds": -105,
-    "p": 0.5,
-    "win_p": 0.726,
+    "market": "ml",
+    "line": null,
+    "odds": -289,
+    "p": 0.724,
+    "win_p": 0.724,
     "reasons": [
-     "the stronger team"
+     "the stronger team",
+     "wins inside - the glass / few 3s (beat its price 3 of 3 seasons)"
     ]
    }
   },
@@ -706,7 +708,7 @@
    "emoji": "\ud83c\udfc0",
    "h1": {
     "team": "Thunder",
-    "p": 0.554,
+    "p": 0.55,
     "tie": 0.036,
     "name": "1st half"
    },
@@ -722,9 +724,9 @@
     "opp": "Raptors",
     "market": "ml",
     "line": null,
-    "odds": -191,
-    "p": 0.608,
-    "win_p": 0.608,
+    "odds": -185,
+    "p": 0.601,
+    "win_p": 0.601,
     "reasons": [
      "the stronger team",
      "rolling off a blowout win"
@@ -911,8 +913,8 @@
     "market": "total",
     "line": 40.0,
     "odds": -112,
-    "p": 0.595,
-    "win_p": 0.595,
+    "p": 0.588,
+    "win_p": 0.588,
     "reasons": [
      "the engine's scoring read"
     ]
@@ -940,9 +942,9 @@
     "opp": "Rams",
     "market": "ml",
     "line": null,
-    "odds": -241,
-    "p": 0.717,
-    "win_p": 0.717,
+    "odds": -242,
+    "p": 0.718,
+    "win_p": 0.718,
     "reasons": [
      "sharp money moving this way",
      "the stronger team",
