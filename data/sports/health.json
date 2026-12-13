@@ -1,30 +1,41 @@
 {
- "at": "2026-12-13T20:34Z",
- "fixes": [],
- "problems": [],
+ "at": "2026-12-13T22:08Z",
+ "fixes": [
+  "studies overdue (9h) - started sports_studies.yml"
+ ],
+ "problems": [
+  "studies last ran 9h ago - restarted"
+ ],
  "ok": [
-  "live watcher fresh (79s)",
+  "live watcher fresh (3s)",
   "every finished pick graded",
   "scores route up (200)",
   "question box answers",
-  "card audit: 1 live cards, 9 lines - nothing false, outdated or senseless",
-  "double check: 3 injury / starter / price claims on 2 live cards - 3 confirmed by a second source, 0 single-sourced, 0 waiting on a game-day word",
-  "card quality: 100/100 on 1 live cards (bad lines the write-up put on them: 0, thin cards: 0, fact lines a card: 7.0, unit cards under the floor: 0)",
+  "card audit: 0 live cards, 0 lines - nothing false, outdated or senseless",
+  "double check: 1 injury / starter / price claims on 1 live cards - 1 confirmed by a second source, 0 single-sourced, 0 waiting on a game-day word",
   "slate check: all 59 of today's games named, priced and looked at",
   "no failed workflows",
   "alerts: engine key works",
   "tennis live prices: 0 live lines, 0 fresh",
-  "all 9 backup sources answering",
+  "all 7 backup sources answering",
   "every live bet today saved",
   "every upcoming game has its real teams",
-  "studies ran 8h ago",
-  "simulator ran 7h ago",
-  "engine ran 35 min ago",
+  "simulator ran 8h ago",
+  "engine ran 51 min ago",
   "pacer running",
   "tennis slate on time",
   "main board up"
  ],
  "history": [
+  {
+   "at": "2026-12-13T22:08Z",
+   "fixes": [
+    "studies overdue (9h) - started sports_studies.yml"
+   ],
+   "problems": [
+    "studies last ran 9h ago - restarted"
+   ]
+  },
   {
    "at": "2026-12-13T20:34Z",
    "fixes": [],
@@ -449,13 +460,6 @@
   {
    "at": "2026-12-07T02:47Z",
    "fixes": [],
-   "problems": []
-  },
-  {
-   "at": "2026-12-07T01:12Z",
-   "fixes": [
-    "live board 6 min stale with games on - sports-live.yml already running"
-   ],
    "problems": []
   }
  ]
