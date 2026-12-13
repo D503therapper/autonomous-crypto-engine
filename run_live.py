@@ -684,6 +684,14 @@ def dashboard_sync():
     push_docs()
 
 
+# 12-12: the minute push starved the site. GitHub Pages rebuilds the whole site (the sports page too) on every push to
+# main and a new push CANCELS the rebuild still running (~70 seconds) - with this push every minute, 56 of the hour's 75
+# pushes, a rebuild only finished in a lull about every 30 minutes, so a graded pick sat on main for up to half an hour
+# before anyone saw it (the Saint Mary's @ New Mexico over, 12/12). The minute push now waits while main got any push in
+# the last PAGES_GAP_S seconds, so the rebuild under way finishes; this dashboard goes out a minute later at worst.
+PAGES_GAP_S = 100
+
+
 def push_docs(remote="origin", branch="main"):
     """Publish docs/index.html as its own commit on top of the remote branch, built with a
     throwaway index: the working tree, the local branch and the engine's data files are never
@@ -697,6 +705,9 @@ def push_docs(remote="origin", branch="main"):
     try:
         git("fetch", "-q", remote, branch)
         base = git("rev-parse", "FETCH_HEAD")
+        age = time.time() - int(git("log", "-1", "--format=%ct", base) or 0)
+        if PAGES_GAP_S and age < PAGES_GAP_S:          # a site rebuild is likely under way - don't cancel it
+            return
         git("read-tree", base)
         blob = git("hash-object", "-w", "docs/index.html")
         git("update-index", "--add", "--cacheinfo", f"100644,{blob},docs/index.html")
