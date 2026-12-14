@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-14T21:26Z",
+ "updated": "2026-12-14T21:48Z",
  "games": [
   {
    "id": "ncaab:401922235",
@@ -56,8 +56,8 @@
    "away": "Sabres",
    "home": "Senators",
    "h1": null,
-   "why": "started",
-   "done": false,
+   "why": "final",
+   "done": true,
    "board": null,
    "lean": null
   },
@@ -216,8 +216,8 @@
    "emoji": "\ud83c\udfc0",
    "h1": {
     "team": "Cincinnati",
-    "p": 0.934,
-    "tie": 0.013,
+    "p": 0.956,
+    "tie": 0.009,
     "name": "1st half"
    },
    "sport": "College Basketball",
@@ -231,10 +231,10 @@
     "team": "Stetson",
     "opp": "Cincinnati",
     "market": "spread",
-    "line": 30.5,
+    "line": 29.5,
     "odds": -110,
-    "p": 0.522,
-    "win_p": 0.021,
+    "p": 0.521,
+    "win_p": 0.01,
     "reasons": []
    }
   },
@@ -458,7 +458,7 @@
    "emoji": "\ud83c\udfc8",
    "h1": {
     "team": "Jaguars",
-    "p": 0.572,
+    "p": 0.566,
     "tie": 0.038,
     "name": "1st half"
    },
@@ -474,9 +474,9 @@
     "opp": "Steelers",
     "market": "ml",
     "line": null,
-    "odds": -279,
-    "p": 0.632,
-    "win_p": 0.632,
+    "odds": -267,
+    "p": 0.624,
+    "win_p": 0.624,
     "reasons": [
      "the stronger team"
     ]
@@ -668,7 +668,7 @@
    "emoji": "\ud83c\udfc0",
    "h1": {
     "team": "Santa Clara",
-    "p": 0.568,
+    "p": 0.541,
     "tie": 0.043,
     "name": "1st half"
    },
@@ -677,16 +677,16 @@
    "start": "2026-12-15T02:00Z",
    "away": "Santa Clara",
    "home": "McNeese",
-   "why": "tight",
+   "why": "no_value",
    "board": null,
    "lean": {
     "team": "Santa Clara",
     "opp": "McNeese",
     "market": "ml",
     "line": null,
-    "odds": -175,
-    "p": 0.619,
-    "win_p": 0.619,
+    "odds": -160,
+    "p": 0.585,
+    "win_p": 0.585,
     "reasons": [
      "opponent on a back-to-back",
      "opponent's body clock is off"
@@ -1051,8 +1051,8 @@
     "market": "spread",
     "line": 1.5,
     "odds": -185,
-    "p": 0.639,
-    "win_p": 0.422,
+    "p": 0.64,
+    "win_p": 0.423,
     "reasons": [
      "sharp money moving this way"
     ]
