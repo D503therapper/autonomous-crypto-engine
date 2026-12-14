@@ -1,9 +1,12 @@
 {
- "at": "2026-12-14T09:50Z",
+ "at": "2026-12-14T11:22Z",
  "fixes": [],
- "problems": [],
+ "problems": [
+  "live tennis scores: tennis Timofeeva vs Lene: no points for 2308s",
+  "live tennis points: none of 1 live matches has points + server on the 1-second route"
+ ],
  "ok": [
-  "live watcher fresh (77s)",
+  "live watcher fresh (75s)",
   "every finished pick graded",
   "scores route up (200)",
   "question box answers",
@@ -16,13 +19,21 @@
   "all 1 backup sources answering",
   "every live bet today saved",
   "every upcoming game has its real teams",
-  "studies ran 2h ago",
-  "simulator ran 2h ago",
-  "engine ran 50 min ago",
+  "studies ran 4h ago",
+  "simulator ran 3h ago",
+  "engine ran 12 min ago",
   "pacer running",
   "tennis slate on time"
  ],
  "history": [
+  {
+   "at": "2026-12-14T11:22Z",
+   "fixes": [],
+   "problems": [
+    "live tennis scores: tennis Timofeeva vs Lene: no points for 2308s",
+    "live tennis points: none of 1 live matches has points + server on the 1-second route"
+   ]
+  },
   {
    "at": "2026-12-14T09:50Z",
    "fixes": [],
@@ -450,11 +461,6 @@
   },
   {
    "at": "2026-12-07T08:53Z",
-   "fixes": [],
-   "problems": []
-  },
-  {
-   "at": "2026-12-07T08:43Z",
    "fixes": [],
    "problems": []
   }
