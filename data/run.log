@@ -43791,3 +43791,41 @@ $NKLA: No data found, symbol may be delisted
    dex screen: REJECT QBTC@base liq $204,095 - goplus partial data: is_honeypot unknown; goplus partial data: is_mintable/hidden_owner/can_take_back_ownership/owner_change_balance/transfer_pausable/is_blacklisted/is_proxy/selfdestruct unknown; not open source; lp locked 0% < 95%
    dex screen: REJECT QBTC@solana liq $120,516,716 - top-10 holders 100%; lp holders unknown
    dex screen: REJECT ZAMA@ethereum liq $344,564 - is_mintable; top-10 holders 95%; lp locked 0% < 95%
+   social: reddit/CryptoMoonShots HTTP 403  (retry in 15 min)
+   social: reddit/SatoshiStreetBets HTTP 403  (retry in 15 min)
+   social: reddit/CryptoCurrency HTTP 403  (retry in 15 min)
+   social: reddit/memecoins HTTP 403  (retry in 15 min)
+   social self-check: coingecko 200 | reddit/CryptoMoonShots 403 | reddit/SatoshiStreetBets 403 | reddit/CryptoCurrency 403 | reddit/memecoins 403 | dexscreener 200 | geckoterminal_5m 200 | geckoterminal_1h 200
+   dex self-check: goplus 200 | honeypot.is 200 | rugcheck 200 | dexscreener 200 | geckoterminal 200
+[2026-12-14 19:46 UTC] crypto/early_mover equity $0.00 (-100.0%) 0 open  market DOWN
+[2026-12-14 19:46 UTC] crypto/mover     equity $64.69 (-87.1%) 2 open  market DOWN
+[2026-12-14 19:46 UTC] crypto/announce  equity $480.79 (-3.8%) 0 open  market DOWN
+[2026-12-14 19:46 UTC] crypto/chaser    equity $500.00 (+0.0%) 0 open  market DOWN
+[2026-12-14 19:46 UTC] crypto/social_heat equity $271.36 (-45.7%) 2 open  market DOWN
+[2026-12-14 19:46 UTC] crypto/breakout10 equity $385.19 (-23.0%) 0 open  market DOWN
+[2026-12-14 19:46 UTC] crypto/momentum  equity $418.69 (-16.3%) 0 open  market DOWN
+[2026-12-14 19:46 UTC] crypto/breakout  equity $477.30 (-4.5%) 0 open  market DOWN
+[2026-12-14 19:46 UTC] crypto/hold_btc  equity $300.57 (-39.9%) 1 open  market DOWN
+HTTP Error 404: {"quoteSummary":{"result":null,"error":{"code":"Not Found","description":"Quote not found for symbol: SAVA"}}}
+HTTP Error 404: {"quoteSummary":{"result":null,"error":{"code":"Not Found","description":"Quote not found for symbol: NKLA"}}}
+$SAVA: No data found, symbol may be delisted
+$NKLA: No data found, symbol may be delisted
+$BITF: possibly delisted; no price data found  (period=407d)
+
+3 Failed downloads:
+['SAVA', 'NKLA']: No data found, symbol may be delisted
+['BITF']: possibly delisted; no price data found  (period=407d)
+[2026-12-14 19:46 UTC] stocks/rsi2      equity $448.59 (-10.3%) 3 open  market DOWN
+   rsi2 closest to a buy (needs RSI2 < 25 and above its 200-day avg): UBER 0, XLU 1, XLF 1 BUY, COST 2 BUY
+[2026-12-14 19:46 UTC] stocks/breakout52 equity $426.69 (-14.7%) 2 open  market DOWN
+   breakout52: SPY above its 200-day average: NO (no buys); 81 names with data; at a 52-week high: none
+[2026-12-14 19:46 UTC] stocks/tqqq200   equity $500.00 (+0.0%) 0 open  market UP
+   tqqq200: TQQQ last close 45.94 vs its 200-day average 65.56: BELOW (cash)
+[2026-12-14 19:46 UTC] stocks/dual_momentum equity $433.81 (-13.2%) 2 open  market DOWN
+[2026-12-14 19:46 UTC] stocks/trend_ensemble equity $490.72 (-1.9%) 0 open  market DOWN
+[2026-12-14 19:46 UTC] stocks/rotation10 equity $443.59 (-11.3%) 0 open  market DOWN
+[2026-12-14 19:46 UTC] stocks/momentum  equity $478.81 (-4.2%) 0 open  market DOWN
+   >> stocks/trend: SELL $104.06 of PLTR @ 177.266, P/L $-2.03 (trend reversed)
+[2026-12-14 19:46 UTC] stocks/trend     equity $408.63 (-18.3%) 1 open  market DOWN
+[2026-12-14 19:46 UTC] stocks/hold_spy  equity $460.85 (-7.8%) 1 open  market DOWN
+   social heat top: BTC 40 (40/0/0), STRK 37 (37/0/0), XRP 35 (35/0/0), MON 35 (35/0/0), SOL 29 (29/0/0)
