@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-14T17:11Z",
+ "updated": "2026-12-14T17:58Z",
  "games": [
   {
    "id": "ncaab:401922235",
@@ -52,8 +52,8 @@
    "emoji": "\ud83c\udfd2",
    "h1": {
     "team": "Senators",
-    "p": 0.409,
-    "tie": 0.296,
+    "p": 0.391,
+    "tie": 0.298,
     "name": "1st period"
    },
    "sport": "NHL",
@@ -64,17 +64,14 @@
    "why": "no_value",
    "board": null,
    "lean": {
-    "team": "Senators",
-    "opp": "Sabres",
-    "market": "ml",
-    "line": null,
-    "odds": -180,
-    "p": 0.621,
-    "win_p": 0.621,
-    "reasons": [
-     "sharp money moving this way",
-     "the stronger team"
-    ]
+    "team": "Sabres",
+    "opp": "Senators",
+    "market": "spread",
+    "line": 1.5,
+    "odds": -185,
+    "p": 0.639,
+    "win_p": 0.422,
+    "reasons": []
    }
   },
   {
@@ -83,7 +80,7 @@
    "emoji": "\ud83c\udfc0",
    "h1": {
     "team": "76ers",
-    "p": 0.516,
+    "p": 0.515,
     "tie": 0.037,
     "name": "1st half"
    },
@@ -99,9 +96,9 @@
     "opp": "Magic",
     "market": "ml",
     "line": null,
-    "odds": -134,
-    "p": 0.549,
-    "win_p": 0.549,
+    "odds": -133,
+    "p": 0.548,
+    "win_p": 0.548,
     "reasons": []
    }
   },
@@ -169,7 +166,7 @@
    "emoji": "\ud83c\udfd2",
    "h1": {
     "team": "Panthers",
-    "p": 0.38,
+    "p": 0.368,
     "tie": 0.299,
     "name": "1st period"
    },
@@ -185,9 +182,9 @@
     "opp": "Panthers",
     "market": "spread",
     "line": 1.5,
-    "odds": -225,
-    "p": 0.655,
-    "win_p": 0.437,
+    "odds": -245,
+    "p": 0.679,
+    "win_p": 0.463,
     "reasons": [
      "sharp money moving this way"
     ]
@@ -198,8 +195,8 @@
    "league": "nba",
    "emoji": "\ud83c\udfc0",
    "h1": {
-    "team": "Raptors",
-    "p": 0.498,
+    "team": "Hornets",
+    "p": 0.483,
     "tie": 0.037,
     "name": "1st half"
    },
@@ -215,9 +212,9 @@
     "opp": "Hornets",
     "market": "ml",
     "line": null,
-    "odds": -119,
-    "p": 0.531,
-    "win_p": 0.531,
+    "odds": -111,
+    "p": 0.515,
+    "win_p": 0.515,
     "reasons": [
      "the stronger team",
      "wins inside - the glass / few 3s (beat its price 3 of 3 seasons)"
@@ -349,8 +346,8 @@
    "emoji": "\ud83c\udfc0",
    "h1": {
     "team": "Celtics",
-    "p": 0.646,
-    "tie": 0.034,
+    "p": 0.605,
+    "tie": 0.035,
     "name": "1st half"
    },
    "sport": "NBA",
@@ -358,18 +355,19 @@
    "start": "2026-12-15T00:30Z",
    "away": "Wizards",
    "home": "Celtics",
-   "why": "coin_flip",
+   "why": "no_value",
    "board": null,
    "lean": {
     "team": "Celtics",
     "opp": "Wizards",
-    "market": "spread",
-    "line": -8.5,
-    "odds": -112,
-    "p": 0.5,
-    "win_p": 0.737,
+    "market": "ml",
+    "line": null,
+    "odds": -261,
+    "p": 0.681,
+    "win_p": 0.681,
     "reasons": [
-     "the stronger team"
+     "the stronger team",
+     "wins inside - the glass / few 3s (beat its price 3 of 3 seasons)"
     ]
    }
   },
@@ -400,7 +398,8 @@
     "win_p": 0.707,
     "reasons": [
      "the stronger team",
-     "rolling off a blowout win"
+     "rolling off a blowout win",
+     "sharp money moving this way"
     ]
    }
   },
@@ -471,7 +470,7 @@
    "emoji": "\ud83c\udfc8",
    "h1": {
     "team": "Jaguars",
-    "p": 0.576,
+    "p": 0.572,
     "tie": 0.038,
     "name": "1st half"
    },
@@ -487,9 +486,9 @@
     "opp": "Steelers",
     "market": "ml",
     "line": null,
-    "odds": -286,
-    "p": 0.639,
-    "win_p": 0.639,
+    "odds": -277,
+    "p": 0.633,
+    "win_p": 0.633,
     "reasons": [
      "the stronger team"
     ]
@@ -501,7 +500,7 @@
    "emoji": "\ud83c\udfc0",
    "h1": {
     "team": "Rockets",
-    "p": 0.551,
+    "p": 0.545,
     "tie": 0.036,
     "name": "1st half"
    },
@@ -517,9 +516,9 @@
     "opp": "Knicks",
     "market": "ml",
     "line": null,
-    "odds": -179,
-    "p": 0.603,
-    "win_p": 0.603,
+    "odds": -173,
+    "p": 0.595,
+    "win_p": 0.595,
     "reasons": [
      "the stronger team",
      "sharp money moving this way",
@@ -744,7 +743,7 @@
    "emoji": "\ud83c\udfc0",
    "h1": {
     "team": "Oregon St",
-    "p": 0.493,
+    "p": 0.488,
     "tie": 0.044,
     "name": "1st half"
    },
@@ -760,12 +759,12 @@
     "opp": "Arizona St",
     "market": "ml",
     "line": null,
-    "odds": -115,
-    "p": 0.52,
-    "win_p": 0.52,
+    "odds": -112,
+    "p": 0.513,
+    "win_p": 0.513,
     "reasons": [
-     "sharp money moving this way",
      "opponent's body clock is off",
+     "sharp money moving this way",
      "our efficiency ratings have this one a lot closer than the price - favorites like that lost to their price 8 of 8 seasons"
     ]
    }
