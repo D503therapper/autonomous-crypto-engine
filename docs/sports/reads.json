@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-14T04:43Z",
+ "updated": "2026-12-14T05:06Z",
  "games": [
   {
    "id": "ncaab:401922214",
@@ -982,8 +982,8 @@
    "emoji": "\ud83c\udfc0",
    "h1": {
     "team": "76ers",
-    "p": 0.531,
-    "tie": 0.036,
+    "p": 0.517,
+    "tie": 0.037,
     "name": "1st half"
    },
    "sport": "NBA",
@@ -998,10 +998,40 @@
     "opp": "Magic",
     "market": "ml",
     "line": null,
-    "odds": -147,
-    "p": 0.571,
-    "win_p": 0.571,
+    "odds": -135,
+    "p": 0.551,
+    "win_p": 0.551,
     "reasons": []
+   }
+  },
+  {
+   "id": "nba:401910105",
+   "league": "nba",
+   "emoji": "\ud83c\udfc0",
+   "h1": {
+    "team": "Pistons",
+    "p": 0.63,
+    "tie": 0.034,
+    "name": "1st half"
+   },
+   "sport": "NBA",
+   "season": "regular season",
+   "start": "2026-12-15T00:00Z",
+   "away": "Nets",
+   "home": "Pistons",
+   "why": "coin_flip",
+   "board": null,
+   "lean": {
+    "team": "Pistons",
+    "opp": "Nets",
+    "market": "spread",
+    "line": -8.5,
+    "odds": -114,
+    "p": 0.5,
+    "win_p": 0.716,
+    "reasons": [
+     "the stronger team"
+    ]
    }
   },
   {
@@ -1190,8 +1220,8 @@
    "emoji": "\ud83c\udfc0",
    "h1": {
     "team": "Celtics",
-    "p": 0.678,
-    "tie": 0.032,
+    "p": 0.667,
+    "tie": 0.033,
     "name": "1st half"
    },
    "sport": "NBA",
@@ -1206,9 +1236,9 @@
     "opp": "Wizards",
     "market": "spread",
     "line": -11.5,
-    "odds": -110,
+    "odds": -104,
     "p": 0.501,
-    "win_p": 0.778,
+    "win_p": 0.764,
     "reasons": [
      "the stronger team"
     ]
@@ -1220,7 +1250,7 @@
    "emoji": "\ud83c\udfc0",
    "h1": {
     "team": "Mavericks",
-    "p": 0.61,
+    "p": 0.619,
     "tie": 0.035,
     "name": "1st half"
    },
@@ -1236,9 +1266,9 @@
     "opp": "Bucks",
     "market": "ml",
     "line": null,
-    "odds": -253,
-    "p": 0.688,
-    "win_p": 0.688,
+    "odds": -270,
+    "p": 0.701,
+    "win_p": 0.701,
     "reasons": [
      "the stronger team",
      "rolling off a blowout win"
@@ -1282,7 +1312,7 @@
    "emoji": "\ud83c\udfc0",
    "h1": {
     "team": "Warriors",
-    "p": 0.489,
+    "p": 0.498,
     "tie": 0.037,
     "name": "1st half"
    },
@@ -1298,9 +1328,9 @@
     "opp": "Grizzlies",
     "market": "ml",
     "line": null,
-    "odds": -113,
-    "p": 0.519,
-    "win_p": 0.519,
+    "odds": -119,
+    "p": 0.532,
+    "win_p": 0.532,
     "reasons": [
      "wins inside - the glass / few 3s (beat its price 3 of 3 seasons)"
     ]
@@ -1333,6 +1363,37 @@
     "win_p": 0.636,
     "reasons": [
      "the stronger team"
+    ]
+   }
+  },
+  {
+   "id": "nba:401910111",
+   "league": "nba",
+   "emoji": "\ud83c\udfc0",
+   "h1": {
+    "team": "Rockets",
+    "p": 0.536,
+    "tie": 0.036,
+    "name": "1st half"
+   },
+   "sport": "NBA",
+   "season": "regular season",
+   "start": "2026-12-15T01:30Z",
+   "away": "Knicks",
+   "home": "Rockets",
+   "why": "tight",
+   "board": null,
+   "lean": {
+    "team": "Rockets",
+    "opp": "Knicks",
+    "market": "ml",
+    "line": null,
+    "odds": -163,
+    "p": 0.582,
+    "win_p": 0.582,
+    "reasons": [
+     "the stronger team",
+     "wins inside - the glass / few 3s (beat its price 3 of 3 seasons)"
     ]
    }
   },
@@ -1605,6 +1666,38 @@
     "p": 0.514,
     "win_p": 0.026,
     "reasons": []
+   }
+  },
+  {
+   "id": "nba:401910114",
+   "league": "nba",
+   "emoji": "\ud83c\udfc0",
+   "h1": {
+    "team": "Lakers",
+    "p": 0.617,
+    "tie": 0.035,
+    "name": "1st half"
+   },
+   "sport": "NBA",
+   "season": "regular season",
+   "start": "2026-12-15T03:00Z",
+   "away": "Pelicans",
+   "home": "Lakers",
+   "why": "tight",
+   "board": null,
+   "lean": {
+    "team": "Lakers",
+    "opp": "Pelicans",
+    "market": "ml",
+    "line": null,
+    "odds": -253,
+    "p": 0.698,
+    "win_p": 0.698,
+    "reasons": [
+     "the stronger team",
+     "opponent on a back-to-back",
+     "wins inside - the glass / few 3s (beat its price 3 of 3 seasons)"
+    ]
    }
   }
  ]
