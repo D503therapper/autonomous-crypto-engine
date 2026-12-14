@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-14T22:04Z",
+ "updated": "2026-12-14T22:35Z",
  "games": [
   {
    "id": "ncaab:401922235",
@@ -67,7 +67,7 @@
    "emoji": "\ud83c\udfc0",
    "h1": {
     "team": "76ers",
-    "p": 0.515,
+    "p": 0.505,
     "tie": 0.037,
     "name": "1st half"
    },
@@ -83,9 +83,9 @@
     "opp": "Magic",
     "market": "ml",
     "line": null,
-    "odds": -133,
-    "p": 0.548,
-    "win_p": 0.548,
+    "odds": -125,
+    "p": 0.532,
+    "win_p": 0.532,
     "reasons": []
    }
   },
@@ -95,8 +95,8 @@
    "emoji": "\ud83c\udfc0",
    "h1": {
     "team": "UT Martin",
-    "p": 0.761,
-    "tie": 0.033,
+    "p": 0.765,
+    "tie": 0.032,
     "name": "1st half"
    },
    "sport": "College Basketball",
@@ -113,7 +113,7 @@
     "line": 9.5,
     "odds": -115,
     "p": 0.502,
-    "win_p": 0.157,
+    "win_p": 0.153,
     "reasons": []
    }
   },
@@ -335,7 +335,7 @@
    "emoji": "\ud83c\udfc0",
    "h1": {
     "team": "Celtics",
-    "p": 0.622,
+    "p": 0.62,
     "tie": 0.034,
     "name": "1st half"
    },
@@ -344,19 +344,18 @@
    "start": "2026-12-15T00:30Z",
    "away": "Wizards",
    "home": "Celtics",
-   "why": "no_value",
+   "why": "coin_flip",
    "board": null,
    "lean": {
     "team": "Celtics",
     "opp": "Wizards",
-    "market": "ml",
-    "line": null,
-    "odds": -296,
-    "p": 0.705,
-    "win_p": 0.705,
+    "market": "spread",
+    "line": -8.5,
+    "odds": -108,
+    "p": 0.5,
+    "win_p": 0.702,
     "reasons": [
-     "the stronger team",
-     "wins inside - the glass / few 3s (beat its price 3 of 3 seasons)"
+     "the stronger team"
     ]
    }
   },
@@ -366,7 +365,7 @@
    "emoji": "\ud83c\udfc0",
    "h1": {
     "team": "Mavericks",
-    "p": 0.624,
+    "p": 0.631,
     "tie": 0.034,
     "name": "1st half"
    },
@@ -382,12 +381,12 @@
     "opp": "Bucks",
     "market": "ml",
     "line": null,
-    "odds": -279,
-    "p": 0.707,
-    "win_p": 0.707,
+    "odds": -294,
+    "p": 0.717,
+    "win_p": 0.717,
     "reasons": [
      "the stronger team",
-     "rolling off a blowout win"
+     "sharp money moving this way"
     ]
    }
   },
@@ -397,8 +396,8 @@
    "emoji": "\ud83c\udfc0",
    "h1": {
     "team": "Heat",
-    "p": 0.645,
-    "tie": 0.034,
+    "p": 0.649,
+    "tie": 0.033,
     "name": "1st half"
    },
    "sport": "NBA",
@@ -413,12 +412,13 @@
     "opp": "Bulls",
     "market": "spread",
     "line": -8.5,
-    "odds": -105,
+    "odds": -112,
     "p": 0.5,
-    "win_p": 0.733,
+    "win_p": 0.739,
     "reasons": [
      "the stronger team",
-     "opponent on a back-to-back"
+     "opponent on a back-to-back",
+     "sharp money moving this way"
     ]
    }
   },
@@ -458,7 +458,7 @@
    "emoji": "\ud83c\udfc8",
    "h1": {
     "team": "Jaguars",
-    "p": 0.559,
+    "p": 0.563,
     "tie": 0.038,
     "name": "1st half"
    },
@@ -474,9 +474,9 @@
     "opp": "Steelers",
     "market": "ml",
     "line": null,
-    "odds": -253,
-    "p": 0.613,
-    "win_p": 0.613,
+    "odds": -256,
+    "p": 0.619,
+    "win_p": 0.619,
     "reasons": [
      "the stronger team"
     ]
@@ -852,8 +852,8 @@
    "league": "ncaab",
    "emoji": "\ud83c\udfc0",
    "h1": {
-    "team": "Morehead St",
-    "p": 0.482,
+    "team": "North Alabama",
+    "p": 0.48,
     "tie": 0.044,
     "name": "1st half"
    },
@@ -865,16 +865,17 @@
    "why": "coin_flip",
    "board": null,
    "lean": {
-    "team": "Morehead St",
-    "opp": "North Alabama",
+    "team": "North Alabama",
+    "opp": "Morehead St",
     "market": "ml",
     "line": null,
-    "odds": 101,
-    "p": 0.505,
-    "win_p": 0.505,
+    "odds": -126,
+    "p": 0.503,
+    "win_p": 0.503,
     "reasons": [
-     "the stronger team",
-     "opponent's body clock is off"
+     "the turnover matchup is ours by 6.6 a 100 possessions (what each team forces against what it gives away) - the dog on the wrong end of that lost -17% to its price (5 of 5 seasons)",
+     "a small favorite away from home in Nov-Dec - those lose to their price (8 of 8 seasons)",
+     "our efficiency ratings have this one a lot closer than the price - favorites like that lost to their price 8 of 8 seasons"
     ]
    }
   },
@@ -884,8 +885,8 @@
    "emoji": "\ud83c\udfc0",
    "h1": {
     "team": "Siena",
-    "p": 0.651,
-    "tie": 0.04,
+    "p": 0.662,
+    "tie": 0.039,
     "name": "1st half"
    },
    "sport": "College Basketball",
@@ -900,9 +901,9 @@
     "opp": "Monmouth",
     "market": "ml",
     "line": null,
-    "odds": -245,
-    "p": 0.723,
-    "win_p": 0.723,
+    "odds": -264,
+    "p": 0.736,
+    "win_p": 0.736,
     "reasons": [
      "the stronger team",
      "rolling off a blowout win"
@@ -976,8 +977,8 @@
    "emoji": "\ud83c\udfc0",
    "h1": {
     "team": "Duquesne",
-    "p": 0.709,
-    "tie": 0.036,
+    "p": 0.705,
+    "tie": 0.037,
     "name": "1st half"
    },
    "sport": "College Basketball",
@@ -992,9 +993,9 @@
     "opp": "Duquesne",
     "market": "spread",
     "line": 7.5,
-    "odds": -108,
+    "odds": -104,
     "p": 0.5,
-    "win_p": 0.213,
+    "win_p": 0.217,
     "reasons": []
    }
   },
@@ -1034,8 +1035,8 @@
    "emoji": "\ud83c\udfd2",
    "h1": {
     "team": "Sabres",
-    "p": 0.391,
-    "tie": 0.298,
+    "p": 0.396,
+    "tie": 0.297,
     "name": "1st period"
    },
    "sport": "NHL",
@@ -1050,9 +1051,9 @@
     "opp": "Sabres",
     "market": "spread",
     "line": 1.5,
-    "odds": -185,
-    "p": 0.64,
-    "win_p": 0.423,
+    "odds": -192,
+    "p": 0.63,
+    "win_p": 0.413,
     "reasons": [
      "sharp money moving this way"
     ]
@@ -1173,6 +1174,38 @@
     "p": 0.655,
     "win_p": 0.438,
     "reasons": []
+   }
+  },
+  {
+   "id": "ncaab:401926110",
+   "league": "ncaab",
+   "emoji": "\ud83c\udfc0",
+   "h1": {
+    "team": "ETSU",
+    "p": 0.669,
+    "tie": 0.039,
+    "name": "1st half"
+   },
+   "sport": "College Basketball",
+   "season": "regular season",
+   "start": "2026-12-16T00:00Z",
+   "away": "N Kentucky",
+   "home": "ETSU",
+   "why": "tight",
+   "board": null,
+   "lean": {
+    "team": "ETSU",
+    "opp": "N Kentucky",
+    "market": "ml",
+    "line": null,
+    "odds": -284,
+    "p": 0.742,
+    "win_p": 0.742,
+    "reasons": [
+     "their Willie Foster (28 minutes a game) has missed 4 straight - the books stop adjusting for a long absence (0 of 5 seasons at the base)",
+     "the turnover matchup is ours by 8.6 a 100 possessions (what each team forces against what it gives away) - the dog on the wrong end of that lost -17% to its price (5 of 5 seasons)",
+     "they've lost 1 rotation man in the last three weeks - Willie Foster (28 minutes a game)"
+    ]
    }
   },
   {
@@ -1297,6 +1330,62 @@
    }
   },
   {
+   "id": "ncaab:401911192",
+   "league": "ncaab",
+   "emoji": "\ud83c\udfc0",
+   "h1": {
+    "team": "Dayton",
+    "p": 0.811,
+    "tie": 0.028,
+    "name": "1st half"
+   },
+   "sport": "College Basketball",
+   "season": "regular season",
+   "start": "2026-12-16T00:00Z",
+   "away": "UT Rio Grande",
+   "home": "Dayton",
+   "why": "coin_flip",
+   "board": null,
+   "lean": {
+    "team": "UT Rio Grande",
+    "opp": "Dayton",
+    "market": "spread",
+    "line": 12.5,
+    "odds": -112,
+    "p": 0.505,
+    "win_p": 0.109,
+    "reasons": []
+   }
+  },
+  {
+   "id": "ncaab:401920754",
+   "league": "ncaab",
+   "emoji": "\ud83c\udfc0",
+   "h1": {
+    "team": "Ole Miss",
+    "p": 0.932,
+    "tie": 0.013,
+    "name": "1st half"
+   },
+   "sport": "College Basketball",
+   "season": "regular season",
+   "start": "2026-12-16T00:00Z",
+   "away": "Youngstown St",
+   "home": "Ole Miss",
+   "why": "coin_flip",
+   "board": null,
+   "lean": {
+    "team": "Youngstown St",
+    "opp": "Ole Miss",
+    "market": "spread",
+    "line": 28.5,
+    "odds": -106,
+    "p": 0.52,
+    "win_p": 0.022,
+    "reasons": []
+   }
+  },
+  {
    "id": "nhl:401892933",
    "league": "nhl",
    "emoji": "\ud83c\udfd2",
@@ -1311,17 +1400,19 @@
    "start": "2026-12-16T00:30Z",
    "away": "Kings",
    "home": "Red Wings",
-   "why": "no_value",
+   "why": "tight",
    "board": null,
    "lean": {
-    "team": "Red Wings",
-    "opp": "Kings",
+    "team": "Kings",
+    "opp": "Red Wings",
     "market": "spread",
     "line": 1.5,
-    "odds": -278,
-    "p": 0.698,
-    "win_p": 0.484,
-    "reasons": []
+    "odds": -290,
+    "p": 0.73,
+    "win_p": 0.518,
+    "reasons": [
+     "the stronger team"
+    ]
    }
   },
   {
@@ -1389,7 +1480,7 @@
    "emoji": "\ud83c\udfd2",
    "h1": {
     "team": "Blues",
-    "p": 0.364,
+    "p": 0.37,
     "tie": 0.299,
     "name": "1st period"
    },
@@ -1406,8 +1497,8 @@
     "market": "spread",
     "line": 1.5,
     "odds": -238,
-    "p": 0.691,
-    "win_p": 0.473,
+    "p": 0.681,
+    "win_p": 0.463,
     "reasons": []
    }
   },
@@ -1527,6 +1618,34 @@
     "reasons": [
      "wins inside - the glass / few 3s (beat its price 3 of 3 seasons)"
     ]
+   }
+  },
+  {
+   "id": "ncaab:401916300",
+   "league": "ncaab",
+   "emoji": "\ud83c\udfc0",
+   "h1": {
+    "team": "Maryland",
+    "p": 0.939,
+    "tie": 0.012,
+    "name": "1st half"
+   },
+   "sport": "College Basketball",
+   "season": "regular season",
+   "start": "2026-12-16T01:00Z",
+   "away": "Morgan St",
+   "home": "Maryland",
+   "why": "coin_flip",
+   "board": null,
+   "lean": {
+    "team": "Morgan St",
+    "opp": "Maryland",
+    "market": "spread",
+    "line": 31.5,
+    "odds": -117,
+    "p": 0.523,
+    "win_p": 0.019,
+    "reasons": []
    }
   },
   {
@@ -1685,8 +1804,8 @@
    "emoji": "\ud83c\udfc0",
    "h1": {
     "team": "South Carolina",
-    "p": 0.637,
-    "tie": 0.04,
+    "p": 0.601,
+    "tie": 0.042,
     "name": "1st half"
    },
    "sport": "College Basketball",
@@ -1694,19 +1813,49 @@
    "start": "2026-12-16T02:00Z",
    "away": "Clemson",
    "home": "South Carolina",
-   "why": "tight",
+   "why": "no_value",
    "board": null,
    "lean": {
     "team": "South Carolina",
     "opp": "Clemson",
     "market": "ml",
     "line": null,
-    "odds": -215,
-    "p": 0.704,
-    "win_p": 0.704,
+    "odds": -178,
+    "p": 0.66,
+    "win_p": 0.66,
     "reasons": [
      "the stronger team",
      "wins inside - the glass / few 3s (beat its price 3 of 3 seasons)"
+    ]
+   }
+  },
+  {
+   "id": "ncaab:401909734",
+   "league": "ncaab",
+   "emoji": "\ud83c\udfc0",
+   "h1": {
+    "team": "Wake Forest",
+    "p": 0.941,
+    "tie": 0.012,
+    "name": "1st half"
+   },
+   "sport": "College Basketball",
+   "season": "regular season",
+   "start": "2026-12-16T02:00Z",
+   "away": "Gardner-Webb",
+   "home": "Wake Forest",
+   "why": "coin_flip",
+   "board": null,
+   "lean": {
+    "team": "Gardner-Webb",
+    "opp": "Wake Forest",
+    "market": "spread",
+    "line": 28.5,
+    "odds": -113,
+    "p": 0.52,
+    "win_p": 0.018,
+    "reasons": [
+     "Wake Forest haven't played in 7 days, we played 3 days ago - a home team off a week-plus hosting a team in rhythm lost -14% against the number (8 of 8 seasons)"
     ]
    }
   },
