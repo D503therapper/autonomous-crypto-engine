@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-14T00:03Z",
+ "updated": "2026-12-14T00:11Z",
  "games": [
   {
    "id": "ncaab:401922214",
@@ -713,8 +713,8 @@
    "away": "Pepperdine",
    "home": "Sacramento St",
    "h1": null,
-   "why": "started",
-   "done": false,
+   "why": "final",
+   "done": true,
    "board": null,
    "lean": null
   },
@@ -809,6 +809,21 @@
    "lean": null
   },
   {
+   "id": "nhl:401892924",
+   "league": "nhl",
+   "emoji": "\ud83c\udfd2",
+   "sport": "NHL",
+   "season": "regular season",
+   "start": "2026-12-14T00:00Z",
+   "away": "Ducks",
+   "home": "Maple Leafs",
+   "h1": null,
+   "why": "started",
+   "done": false,
+   "board": null,
+   "lean": null
+  },
+  {
    "id": "ncaab:401917571",
    "league": "ncaab",
    "emoji": "\ud83c\udfc0",
@@ -845,7 +860,7 @@
     "opp": "Lightning",
     "market": "spread",
     "line": 1.5,
-    "odds": -238,
+    "odds": -250,
     "p": 0.682,
     "win_p": 0.467,
     "reasons": []
@@ -888,7 +903,7 @@
    "emoji": "\ud83c\udfc8",
    "h1": {
     "team": "Bills",
-    "p": 0.541,
+    "p": 0.542,
     "tie": 0.039,
     "name": "1st half"
    },
@@ -904,9 +919,9 @@
     "opp": "Packers",
     "market": "ml",
     "line": null,
-    "odds": -151,
-    "p": 0.577,
-    "win_p": 0.577,
+    "odds": -152,
+    "p": 0.579,
+    "win_p": 0.579,
     "reasons": [
      "the stronger team"
     ]
