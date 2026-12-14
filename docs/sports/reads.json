@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-14T03:52Z",
+ "updated": "2026-12-14T04:05Z",
  "games": [
   {
    "id": "ncaab:401922214",
@@ -1185,6 +1185,98 @@
    }
   },
   {
+   "id": "nba:401910107",
+   "league": "nba",
+   "emoji": "\ud83c\udfc0",
+   "h1": {
+    "team": "Celtics",
+    "p": 0.678,
+    "tie": 0.032,
+    "name": "1st half"
+   },
+   "sport": "NBA",
+   "season": "regular season",
+   "start": "2026-12-15T00:30Z",
+   "away": "Wizards",
+   "home": "Celtics",
+   "why": "coin_flip",
+   "board": null,
+   "lean": {
+    "team": "Celtics",
+    "opp": "Wizards",
+    "market": "spread",
+    "line": -11.5,
+    "odds": -110,
+    "p": 0.501,
+    "win_p": 0.778,
+    "reasons": [
+     "the stronger team"
+    ]
+   }
+  },
+  {
+   "id": "nba:401910109",
+   "league": "nba",
+   "emoji": "\ud83c\udfc0",
+   "h1": {
+    "team": "Mavericks",
+    "p": 0.61,
+    "tie": 0.035,
+    "name": "1st half"
+   },
+   "sport": "NBA",
+   "season": "regular season",
+   "start": "2026-12-15T01:00Z",
+   "away": "Bucks",
+   "home": "Mavericks",
+   "why": "tight",
+   "board": null,
+   "lean": {
+    "team": "Mavericks",
+    "opp": "Bucks",
+    "market": "ml",
+    "line": null,
+    "odds": -253,
+    "p": 0.688,
+    "win_p": 0.688,
+    "reasons": [
+     "the stronger team",
+     "rolling off a blowout win"
+    ]
+   }
+  },
+  {
+   "id": "nba:401910108",
+   "league": "nba",
+   "emoji": "\ud83c\udfc0",
+   "h1": {
+    "team": "Heat",
+    "p": 0.634,
+    "tie": 0.034,
+    "name": "1st half"
+   },
+   "sport": "NBA",
+   "season": "regular season",
+   "start": "2026-12-15T01:00Z",
+   "away": "Heat",
+   "home": "Bulls",
+   "why": "tight",
+   "board": null,
+   "lean": {
+    "team": "Heat",
+    "opp": "Bulls",
+    "market": "ml",
+    "line": null,
+    "odds": -298,
+    "p": 0.719,
+    "win_p": 0.719,
+    "reasons": [
+     "the stronger team",
+     "opponent on a back-to-back"
+    ]
+   }
+  },
+  {
    "id": "nba:401910110",
    "league": "nba",
    "emoji": "\ud83c\udfc0",
@@ -1220,7 +1312,7 @@
    "emoji": "\ud83c\udfc8",
    "h1": {
     "team": "Jaguars",
-    "p": 0.571,
+    "p": 0.574,
     "tie": 0.038,
     "name": "1st half"
    },
@@ -1236,9 +1328,9 @@
     "opp": "Steelers",
     "market": "ml",
     "line": null,
-    "odds": -282,
-    "p": 0.631,
-    "win_p": 0.631,
+    "odds": -290,
+    "p": 0.636,
+    "win_p": 0.636,
     "reasons": [
      "the stronger team"
     ]
@@ -1333,6 +1425,34 @@
      "the stronger team",
      "wins inside - the glass / few 3s (beat its price 3 of 3 seasons)"
     ]
+   }
+  },
+  {
+   "id": "nba:401910112",
+   "league": "nba",
+   "emoji": "\ud83c\udfc0",
+   "h1": {
+    "team": "Suns",
+    "p": 0.503,
+    "tie": 0.037,
+    "name": "1st half"
+   },
+   "sport": "NBA",
+   "season": "regular season",
+   "start": "2026-12-15T02:00Z",
+   "away": "Hawks",
+   "home": "Suns",
+   "why": "coin_flip",
+   "board": null,
+   "lean": {
+    "team": "Suns",
+    "opp": "Hawks",
+    "market": "ml",
+    "line": null,
+    "odds": -134,
+    "p": 0.532,
+    "win_p": 0.532,
+    "reasons": []
    }
   },
   {
