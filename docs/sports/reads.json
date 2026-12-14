@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-14T18:43Z",
+ "updated": "2026-12-14T19:29Z",
  "games": [
   {
    "id": "ncaab:401922235",
@@ -26,8 +26,8 @@
    "away": "Justice",
    "home": "N Arizona",
    "h1": null,
-   "why": "started",
-   "done": false,
+   "why": "final",
+   "done": true,
    "board": null,
    "lean": null
   },
@@ -40,6 +40,21 @@
    "start": "2026-12-14T17:00Z",
    "away": "Mt Aloysius",
    "home": "Mercyhurst",
+   "h1": null,
+   "why": "started",
+   "done": false,
+   "board": null,
+   "lean": null
+  },
+  {
+   "id": "nhl:401892926",
+   "league": "nhl",
+   "emoji": "\ud83c\udfd2",
+   "sport": "NHL",
+   "season": "regular season",
+   "start": "2026-12-14T19:00Z",
+   "away": "Sabres",
+   "home": "Senators",
    "h1": null,
    "why": "started",
    "done": false,
@@ -168,7 +183,7 @@
    "emoji": "\ud83c\udfc0",
    "h1": {
     "team": "Hornets",
-    "p": 0.494,
+    "p": 0.485,
     "tie": 0.037,
     "name": "1st half"
    },
@@ -180,16 +195,15 @@
    "why": "coin_flip",
    "board": null,
    "lean": {
-    "team": "Hornets",
-    "opp": "Raptors",
+    "team": "Raptors",
+    "opp": "Hornets",
     "market": "ml",
     "line": null,
-    "odds": -113,
-    "p": 0.519,
-    "win_p": 0.519,
+    "odds": -110,
+    "p": 0.514,
+    "win_p": 0.514,
     "reasons": [
-     "opponent on a back-to-back",
-     "sharp money moving this way",
+     "the stronger team",
      "wins inside - the glass / few 3s (beat its price 3 of 3 seasons)"
     ]
    }
@@ -307,7 +321,7 @@
     "opp": "Canadiens",
     "market": "spread",
     "line": 1.5,
-    "odds": -250,
+    "odds": -265,
     "p": 0.712,
     "win_p": 0.494,
     "reasons": []
@@ -371,8 +385,7 @@
     "win_p": 0.707,
     "reasons": [
      "the stronger team",
-     "rolling off a blowout win",
-     "sharp money moving this way"
+     "rolling off a blowout win"
     ]
    }
   },
@@ -443,7 +456,7 @@
    "emoji": "\ud83c\udfc8",
    "h1": {
     "team": "Jaguars",
-    "p": 0.575,
+    "p": 0.57,
     "tie": 0.038,
     "name": "1st half"
    },
@@ -459,9 +472,9 @@
     "opp": "Steelers",
     "market": "ml",
     "line": null,
-    "odds": -284,
-    "p": 0.637,
-    "win_p": 0.637,
+    "odds": -279,
+    "p": 0.63,
+    "win_p": 0.63,
     "reasons": [
      "the stronger team"
     ]
@@ -473,7 +486,7 @@
    "emoji": "\ud83c\udfc0",
    "h1": {
     "team": "Rockets",
-    "p": 0.545,
+    "p": 0.528,
     "tie": 0.036,
     "name": "1st half"
    },
@@ -489,12 +502,11 @@
     "opp": "Knicks",
     "market": "ml",
     "line": null,
-    "odds": -173,
-    "p": 0.595,
-    "win_p": 0.595,
+    "odds": -154,
+    "p": 0.569,
+    "win_p": 0.569,
     "reasons": [
      "the stronger team",
-     "sharp money moving this way",
      "wins inside - the glass / few 3s (beat its price 3 of 3 seasons)"
     ]
    }
@@ -685,7 +697,7 @@
    "emoji": "\ud83c\udfc0",
    "h1": {
     "team": "Timberwolves",
-    "p": 0.576,
+    "p": 0.567,
     "tie": 0.036,
     "name": "1st half"
    },
@@ -694,16 +706,16 @@
    "start": "2026-12-15T02:00Z",
    "away": "Timberwolves",
    "home": "Jazz",
-   "why": "tight",
+   "why": "no_value",
    "board": null,
    "lean": {
     "team": "Timberwolves",
     "opp": "Jazz",
     "market": "ml",
     "line": null,
-    "odds": -195,
-    "p": 0.645,
-    "win_p": 0.645,
+    "odds": -184,
+    "p": 0.632,
+    "win_p": 0.632,
     "reasons": [
      "the stronger team",
      "wins inside - the glass / few 3s (beat its price 3 of 3 seasons)"
@@ -856,8 +868,8 @@
     "market": "ml",
     "line": null,
     "odds": -230,
-    "p": 0.625,
-    "win_p": 0.625,
+    "p": 0.624,
+    "win_p": 0.624,
     "reasons": [
      "the stronger team",
      "opponent's body clock is off"

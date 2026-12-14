@@ -43739,3 +43739,48 @@ $NKLA: No data found, symbol may be delisted
 [2026-12-14 18:05 UTC] stocks/trend     equity $408.26 (-18.3%) 2 open  market DOWN
 [2026-12-14 18:05 UTC] stocks/hold_spy  equity $459.76 (-8.0%) 1 open  market DOWN
    social heat top: BTC 40 (40/0/0), TAO 34 (32/0/2), PENGU 29 (29/0/0), PONS 28 (16/0/12), HYPE 27 (27/0/1)
+   dex screen: REJECT ICNT@base liq $151,520 - is_mintable; hidden_owner; owner_change_balance; top-10 holders 47%; lp locked 0% < 95%
+   scanner: STRK: +7.4% in 18 min on 10.8x volume @ 0.042478 spread 0.41%
+   take-off: BUY STRK (scanner mover): STRK: +7.4% in 18 min on 10.8x volume @ 0.042478 spread 0.41%
+   >> crypto/mover: BUY $29.47 of STRK @ 0.04252 (scanner mover)
+   scanner: STRK: +5.1% in 14 min on 13.1x volume @ 0.042523 spread 0.31%
+   scanner: STRK: +5.1% in 15 min on 12.3x volume @ 0.042523 spread 0.52%
+   scanner: STRK: +5.1% in 15 min on 12.3x volume @ 0.042523 spread 0.23%
+   scanner: STRK: +8.8% in 30 min on 7.0x volume @ 0.043 spread 0.39%
+   scanner: STRK: +8.8% in 30 min on 7.0x volume @ 0.043 spread 0.56%
+   scanner: STRK: +8.9% in 30 min on 7.1x volume @ 0.043041 spread 0.49%
+   scanner: STRK: +8.9% in 30 min on 7.1x volume @ 0.043041 spread 0.45%
+   scanner: STRK: +8.9% in 31 min on 6.9x volume @ 0.043041 spread 0.38%
+   dex screen: REJECT MOG@ethereum liq $3,299,133 - top-10 holders 47%
+   dex screen: REJECT WARTIME@ethereum liq $99,881 - liquidity $99,881 < $100,000
+   listings: coinbase failed (1x, retry in 30s): TimeoutError: The read operation timed out
+   dex scanner: 2,624 pools (solana 1,805 / base 459 / ethereum 360), refresh cycle 110s (hot 105s), 2998 calls (110 feed, 429s 0, failed 0), 86,637 refreshed (14453 no pair), +104 added / -116 dropped (dead 91, stale 25, cap 0), movers 0 + warming 0 -> queued 0, screened 0 (passed 0), bought 0
+[2026-12-14 19:05 UTC] crypto/early_mover equity $0.00 (-100.0%) 0 open  market DOWN
+[2026-12-14 19:05 UTC] crypto/mover     equity $64.77 (-87.0%) 2 open  market DOWN
+[2026-12-14 19:05 UTC] crypto/announce  equity $480.79 (-3.8%) 0 open  market DOWN
+[2026-12-14 19:05 UTC] crypto/chaser    equity $500.00 (+0.0%) 0 open  market DOWN
+[2026-12-14 19:05 UTC] crypto/social_heat equity $271.27 (-45.7%) 2 open  market DOWN
+[2026-12-14 19:05 UTC] crypto/breakout10 equity $385.19 (-23.0%) 0 open  market DOWN
+[2026-12-14 19:05 UTC] crypto/momentum  equity $418.69 (-16.3%) 0 open  market DOWN
+[2026-12-14 19:05 UTC] crypto/breakout  equity $477.30 (-4.5%) 0 open  market DOWN
+[2026-12-14 19:05 UTC] crypto/hold_btc  equity $300.13 (-40.0%) 1 open  market DOWN
+$SAVA: No data found, symbol may be delisted
+$BITF: possibly delisted; no price data found  (period=407d)
+$NKLA: No data found, symbol may be delisted
+
+3 Failed downloads:
+['SAVA', 'NKLA']: No data found, symbol may be delisted
+['BITF']: possibly delisted; no price data found  (period=407d)
+[2026-12-14 19:05 UTC] stocks/rsi2      equity $449.05 (-10.2%) 3 open  market DOWN
+   rsi2 closest to a buy (needs RSI2 < 25 and above its 200-day avg): UBER 0, XLU 1, XLF 1 BUY, COST 2 BUY
+[2026-12-14 19:05 UTC] stocks/breakout52 equity $427.14 (-14.6%) 2 open  market DOWN
+   breakout52: SPY above its 200-day average: NO (no buys); 81 names with data; at a 52-week high: none
+[2026-12-14 19:05 UTC] stocks/tqqq200   equity $500.00 (+0.0%) 0 open  market UP
+   tqqq200: TQQQ last close 45.94 vs its 200-day average 65.33: BELOW (cash)
+[2026-12-14 19:05 UTC] stocks/dual_momentum equity $434.44 (-13.1%) 2 open  market DOWN
+[2026-12-14 19:05 UTC] stocks/trend_ensemble equity $490.72 (-1.9%) 0 open  market DOWN
+[2026-12-14 19:05 UTC] stocks/rotation10 equity $443.59 (-11.3%) 0 open  market DOWN
+[2026-12-14 19:05 UTC] stocks/momentum  equity $478.81 (-4.2%) 0 open  market DOWN
+[2026-12-14 19:05 UTC] stocks/trend     equity $409.13 (-18.2%) 2 open  market DOWN
+[2026-12-14 19:05 UTC] stocks/hold_spy  equity $461.56 (-7.7%) 1 open  market DOWN
+   social heat top: BTC 40 (40/0/0), SOL 35 (29/0/6), MON 35 (35/0/0), TAO 32 (32/0/0), STRK 27 (27/0/0)

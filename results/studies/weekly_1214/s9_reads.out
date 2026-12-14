@@ -1,0 +1,119 @@
+==== (a) THE READ CELLS - 1214 moneyline board plays with both reads on the row (of 1214)
+  both over                                        83-54    +19.5% z +2.45 | train   30-22    +19.7% | HELD   53-32    +19.3% | up 4/4 | 1pt worse  +17.1% | replay-live 20-17    +20.2%
+       a random same-size draw of the board's moneyline plays as good: 558 of 2,000 (as bad: 1442)
+  weighed UNDER / own OVER                        168-179   +11.5% z +1.76 | train  114-116   +14.7% | HELD   54-63     +5.2% | up 3/4 | 1pt worse   +8.9% | replay-live 21-18    +29.9%
+       a random same-size draw of the board's moneyline plays as good: 1402 of 2,000 (as bad: 598)
+  weighed over / own under                         25-31    -12.1% z -0.90 | train   10-15    -22.4% | HELD   15-16     -3.7% | up 0/3 | 1pt worse  -13.8% | replay-live 4-3      +5.1%
+       a random same-size draw of the board's moneyline plays as good: 1922 of 2,000 (as bad: 78)
+  neither over                                    300-244   +16.9% z +3.67 | train  194-185    +9.1% | HELD  106-59    +34.7% | up 4/4 | 1pt worse  +14.4% | replay-live 30-17    +32.2%
+       a random same-size draw of the board's moneyline plays as good: 395 of 2,000 (as bad: 1605)
+ -- the weak cell (weighed under / own over) by kind, by size, by sport
+    kind: Dog - NBA (0.5u)                          8-4     +56.3% z +1.77 | train    7-4     +45.7% | HELD    1-0    +173.0% | up 3/3 | 1pt worse  +52.7% | replay-live -
+    kind: Dog - hockey +100..+150 (2u)             13-20    -12.3% z -0.60 | train    7-11    -11.1% | HELD    6-9     -13.7% | up 0/3 | 1pt worse  -14.2% | replay-live 1-1     +25.0%
+    kind: Lock - college football, thin (½u)        7-1     +47.6% z +1.62 | train    4-1     +35.4% | HELD    3-0     +67.9% | up 4/4 | 1pt worse  +45.1% | replay-live 1-0     +67.6%
+    kind: NBA favorite play (1u)                   13-6     +18.1% z +0.93 | train   11-4     +27.3% | HELD    2-2     -16.4% | up 1/3 | 1pt worse  +16.1% | replay-live -
+    kind: NBA floor dog (½u)                       35-39    +16.6% z +1.12 | train   25-23    +27.5% | HELD   10-16     -3.6% | up 2/3 | 1pt worse  +13.7% | replay-live 2-9     -58.6%
+    kind: college hoops dog slot, read 4 (1u)      15-21     +2.4% z +0.13 | train   12-15     +9.6% | HELD    3-6     -19.3% | up 1/3 | 1pt worse   -0.2% | replay-live 4-1    +110.4%
+    kind: college hoops dog slot, read 5+ (2u)     14-8     +62.6% z +2.21 | train   11-6     +68.8% | HELD    3-2     +41.6% | up 3/3 | 1pt worse  +58.3% | replay-live 2-3     +23.0%
+    kind: floor - NFL dog (½u)                     15-24    +10.5% z +0.02 | train    7-14     +0.0% | HELD    8-10    +22.7% | up 2/4 | 1pt worse   +7.2% | replay-live 1-1     +70.0%
+    kind: floor - hockey dog (½u)                  13-15     +9.2% z +0.43 | train   10-12     +9.0% | HELD    3-3     +10.2% | up 4/4 | 1pt worse   +6.7% | replay-live 1-2     -13.3%
+    kind: value play - hockey favorite (½u)         5-5     -15.7% z -0.57 | train    3-4     -27.4% | HELD    2-1     +11.7% | up 2/3 | 1pt worse  -17.1% | replay-live -
+    kind: 🔍 college hoops gap play (1u)             5-11    -31.7% z -0.99 | train    2-8     -56.6% | HELD    3-3      +9.8% | up 1/2 | 1pt worse  -33.2% | replay-live 2-0    +150.0%
+    kind: 🔍 college hoops gap play (2u)             6-4     +36.1% z +1.00 | train    3-3     +12.2% | HELD    3-1     +72.0% | up 2/3 | 1pt worse  +33.1% | replay-live 1-0    +105.0%
+    size today: 1u                                 36-38     +1.7% z +0.39 | train   27-27     +4.5% | HELD    9-11     -5.7% | up 1/3 | 1pt worse   -0.4% | replay-live 7-1    +114.9%
+    size today: 2u                                 45-36    +26.6% z +2.01 | train   29-23    +31.0% | HELD   16-13    +18.7% | up 4/4 | 1pt worse  +23.7% | replay-live 8-4     +58.4%
+    size today: ½u                                 87-105    +8.9% z +0.81 | train   58-66    +12.3% | HELD   29-39     +2.6% | up 3/4 | 1pt worse   +6.2% | replay-live 6-13    -23.9%
+    sport: nba                                     59-52    +20.1% z +1.95 | train   46-32    +31.0% | HELD   13-20     -5.6% | up 2/3 | 1pt worse  +17.4% | replay-live 2-9     -58.6%
+    sport: ncaab                                   41-47    +12.8% z +0.91 | train   28-35    +10.1% | HELD   13-12    +19.6% | up 3/3 | 1pt worse  +10.0% | replay-live 10-4     +85.1%
+    sport: ncaaf                                   10-7      +5.8% z +0.63 | train    6-2     +38.9% | HELD    4-5     -23.7% | up 2/4 | 1pt worse   +3.9% | replay-live 3-0     +69.6%
+    sport: nfl                                     20-27     +9.8% z +0.11 | train   10-15     +4.6% | HELD   10-12    +15.8% | up 2/4 | 1pt worse   +6.8% | replay-live 1-2     +13.3%
+    sport: nhl                                     38-46     +0.8% z +0.04 | train   24-32     -1.8% | HELD   14-14     +6.0% | up 3/4 | 1pt worse   -1.5% | replay-live 5-3     +46.2%
+    price: +100..+150                              90-102    +4.1% z +0.60 | train   61-64     +9.5% | HELD   29-38     -5.9% | up 1/4 | 1pt worse   +1.9% | replay-live 10-14     -7.0%
+    price: +151..+199                              34-48    +11.2% z +0.82 | train   22-36     +1.2% | HELD   12-12    +35.6% | up 3/4 | 1pt worse   +8.3% | replay-live 5-3     +66.3%
+    price: +200..+350                              11-12    +70.4% z +2.12 | train    8-6    +105.0% | HELD    3-6     +16.7% | up 3/4 | 1pt worse  +64.5% | replay-live 3-0    +231.7%
+    price: fav -150..-101                          33-17    +12.9% z +1.09 | train   23-10    +19.7% | HELD   10-7      -0.3% | up 3/4 | 1pt worse  +11.0% | replay-live 3-1     +27.2%
+ -- the same kind OUTSIDE the weak cell (is it the cell or the kind?)
+    Dog - hockey +100..+150 (2u) - IN the cell     13-20    -12.3% z -0.60 | train    7-11    -11.1% | HELD    6-9     -13.7% | up 0/3 | 1pt worse  -14.2% | replay-live 1-1     +25.0%
+    Dog - hockey +100..+150 (2u) - outside it      68-67    +10.9% z +1.12 | train   40-44     +5.3% | HELD   28-23    +20.1% | up 2/3 | 1pt worse   +8.5% | replay-live 6-3     +44.6%
+       a random same-size draw of this kind as BAD as the cell's: 318 of 2,000
+    NBA favorite play (1u) - IN the cell           13-6     +18.1% z +0.93 | train   11-4     +27.3% | HELD    2-2     -16.4% | up 1/3 | 1pt worse  +16.1% | replay-live -
+    NBA favorite play (1u) - outside it            36-13    +26.5% z +2.21 | train   18-11     +6.9% | HELD   18-2     +54.9% | up 2/3 | 1pt worse  +24.4% | replay-live 1-0     +80.7%
+       a random same-size draw of this kind as BAD as the cell's: 708 of 2,000
+    NBA floor dog (½u) - IN the cell               35-39    +16.6% z +1.12 | train   25-23    +27.5% | HELD   10-16     -3.6% | up 2/3 | 1pt worse  +13.7% | replay-live 2-9     -58.6%
+    NBA floor dog (½u) - outside it                44-41    +20.8% z +1.65 | train   30-30    +17.7% | HELD   14-11    +28.5% | up 3/3 | 1pt worse  +18.1% | replay-live 6-5     +31.5%
+       a random same-size draw of this kind as BAD as the cell's: 825 of 2,000
+    college hoops dog slot, read 4 (1u) - IN the cell   15-21     +2.4% z +0.13 | train   12-15     +9.6% | HELD    3-6     -19.3% | up 1/3 | 1pt worse   -0.2% | replay-live 4-1    +110.4%
+    college hoops dog slot, read 4 (1u) - outside it   17-11    +46.9% z +2.02 | train   12-7     +52.7% | HELD    5-4     +34.7% | up 3/3 | 1pt worse  +43.3% | replay-live 3-1     +59.8%
+       a random same-size draw of this kind as BAD as the cell's: 158 of 2,000
+    floor - NFL dog (½u) - IN the cell             15-24    +10.5% z +0.02 | train    7-14     +0.0% | HELD    8-10    +22.7% | up 2/4 | 1pt worse   +7.2% | replay-live 1-1     +70.0%
+    floor - NFL dog (½u) - outside it               7-13     -4.1% z -0.19 | train    5-12    -28.8% | HELD    2-1    +135.7% | up 2/4 | 1pt worse   -6.8% | replay-live 0-1    -100.0%
+       a random same-size draw of this kind as BAD as the cell's: 1250 of 2,000
+    floor - hockey dog (½u) - IN the cell          13-15     +9.2% z +0.43 | train   10-12     +9.0% | HELD    3-3     +10.2% | up 4/4 | 1pt worse   +6.7% | replay-live 1-2     -13.3%
+    floor - hockey dog (½u) - outside it           21-31     -1.9% z -0.34 | train   11-24    -24.5% | HELD   10-7     +44.6% | up 1/3 | 1pt worse   -4.3% | replay-live 1-2      -5.0%
+       a random same-size draw of this kind as BAD as the cell's: 1362 of 2,000
+ -- THE ⭐ by cell (the label today's rule makes), and the 2u raise inside each
+  the ⭐ - both over                                47-30    +24.6% z +2.29 | train   16-13    +17.5% | HELD   31-17    +28.9% | up 4/4 | 1pt worse  +22.0% | replay-live 9-7     +47.8%
+     on its units                                  47-30    +25.4% z +2.29 | train   16-13    +28.1% | HELD   31-17    +24.3% | up 4/4 | 1pt worse  +22.8% | replay-live 9-7     +44.2%
+     the RAISED ⭐s there (the added units)          2-0     +67.1% z +1.16 | train    1-0     +66.7% | HELD    1-0     +67.6% | up 2/2 | 1pt worse  +64.4% | replay-live 0-1    -100.0%
+  the ⭐ - weighed UNDER / own OVER                 29-31     +2.5% z +0.32 | train   19-21     +1.0% | HELD   10-10     +5.5% | up 2/4 | 1pt worse   +0.3% | replay-live 3-1     +57.6%
+     on its units                                  29-31     +1.9% z +0.32 | train   19-21     +9.1% | HELD   10-10    -10.8% | up 3/4 | 1pt worse   -0.2% | replay-live 3-1     +57.6%
+     the RAISED ⭐s there (the added units)          9-2     +66.8% z +2.06 | train    7-2     +66.6% | HELD    2-0     +68.0% | up 3/3 | 1pt worse  +63.4% | replay-live 1-0     +70.4%
+  the ⭐ - weighed over / own under                 12-19    -16.5% z -0.91 | train    4-9     -36.1% | HELD    8-10     -2.3% | up 0/2 | 1pt worse  -18.3% | replay-live 1-1      +7.0%
+     on its units                                  12-19    -14.6% z -0.91 | train    4-9     -43.2% | HELD    8-10     +8.8% | up 1/2 | 1pt worse  -16.4% | replay-live 1-1      +7.0%
+  the ⭐ - neither over                             97-83    +14.5% z +1.76 | train   66-62    +10.3% | HELD   31-21    +24.8% | up 2/3 | 1pt worse  +12.0% | replay-live 6-2     +61.1%
+     on its units                                  97-83    +17.4% z +1.76 | train   66-62    +13.7% | HELD   31-21    +26.2% | up 3/3 | 1pt worse  +14.9% | replay-live 6-2     +61.1%
+     the RAISED ⭐s there (the added units)          5-3     +40.9% z +1.00 | train    2-3      -5.0% | HELD    3-0    +117.3% | up 2/3 | 1pt worse  +37.8% | replay-live -
+   a random same-size draw of the ⭐s as BAD as the weak cell's ⭐s: 432 of 2,000
+  the board today                                             +63.7u/yr (+193.0u on 1111.5u) ROI +17.4% | train  +98.2u +14.5% | held  +94.8u +21.9% | worst stretch  -18.4u | up 4/4
+  ... the weak cell's plays at ½u (never bigger)              +52.8u/yr (+160.0u on  953.0u) ROI +16.8% | train  +72.8u +12.7% | held  +87.2u +23.0% | worst stretch  -15.1u | up 4/4 | vs today -10.9u/yr, worst x0.82
+  ... the ⭐'s 2u raise never in the weak cell                 +60.6u/yr (+183.6u on 1097.5u) ROI +16.7% | train  +90.2u +13.5% | held  +93.4u +21.7% | worst stretch  -20.3u | up 4/4 | vs today  -3.1u/yr, worst x1.10
+  ... the weak cell not bet at all                            +46.2u/yr (+140.1u on  779.5u) ROI +18.0% | train  +55.9u +12.2% | held  +84.2u +26.3% | worst stretch  -16.2u | up 4/4 | vs today -17.4u/yr, worst x0.88
+
+==== (b) 'sharp money moving this way' ON THE BOARD'S OWN PLAYS (the rig reads the stored open, as live does)
+  nfl: every board play                            34-45     +5.6% z +0.12 | train   18-30     -8.3% | HELD   16-15    +27.2% | up 2/4 | 1pt worse   +2.8% | replay-live 3-3     +14.6%
+  nfl: carrying the reason                         11-18    -28.0% z -1.11 | train    6-11    -35.8% | HELD    5-7     -17.0% | up 0/4 | 1pt worse  -29.4% | replay-live 2-2     -13.2%
+  nfl: the reason is its ONLY named reason          1-1     +52.5% z +0.29 | train    -               | HELD    1-1     +52.5% | up 1/1 | 1pt worse  +48.0% | replay-live 1-2     -43.2%
+  nfl: no such reason                              23-27    +25.1% z +1.01 | train   12-19     +6.8% | HELD   11-8     +55.1% | up 3/4 | 1pt worse  +21.6% | replay-live 1-1     +70.0%
+     only-reason, kind floor                        1-1     +52.5% z +0.29 | train    -               | HELD    1-1     +52.5% | up 1/1 | 1pt worse  +48.0% | replay-live 0-2    -100.0%
+  ncaaf: every board play                          26-18    +12.3% z +1.18 | train    7-3     +27.8% | HELD   19-15     +7.8% | up 3/4 | 1pt worse  +10.2% | replay-live 17-13    +21.3%
+  ncaaf: carrying the reason                        9-7      +7.3% z +0.59 | train    3-1     +41.0% | HELD    6-6      -3.9% | up 2/4 | 1pt worse   +5.3% | replay-live 6-5     +35.8%
+  ncaaf: the reason is its ONLY named reason        1-4     -54.2% z -1.03 | train    1-1     +14.5% | HELD    0-3    -100.0% | up 1/3 | 1pt worse  -55.2% | replay-live 0-1    -100.0%
+  ncaaf: no such reason                            17-11    +15.1% z +1.04 | train    4-2     +18.9% | HELD   13-9     +14.1% | up 4/4 | 1pt worse  +13.0% | replay-live 11-8     +12.9%
+     only-reason, kind dog                          0-1    -100.0% z -0.94 | train    -               | HELD    0-1    -100.0% | up 0/1 | 1pt worse -100.0% | replay-live 0-1    -100.0%
+     only-reason, kind floor                        1-3     -42.8% z -0.68 | train    1-1     +14.5% | HELD    0-2    -100.0% | up 1/3 | 1pt worse  -44.0% | replay-live -
+  nhl: every board play                           281-257    +9.6% z +1.97 | train  168-170    +5.5% | HELD  113-87    +16.5% | up 3/4 | 1pt worse   +7.3% | replay-live 31-17    +33.3%
+  nhl: carrying the reason                        179-160    +7.7% z +1.26 | train  101-97     +3.1% | HELD   78-63    +14.1% | up 2/4 | 1pt worse   +5.5% | replay-live 18-11    +23.9%
+  nhl: the reason is its ONLY named reason        100-97     +8.1% z +0.80 | train   53-57     +2.0% | HELD   47-40    +15.7% | up 3/4 | 1pt worse   +5.8% | replay-live 8-6     +24.2%
+  nhl: no such reason                             102-97    +12.9% z +1.59 | train   67-73     +8.9% | HELD   35-24    +22.3% | up 3/4 | 1pt worse  +10.4% | replay-live 13-6     +47.7%
+     only-reason, kind dog                         36-38     +9.7% z +0.82 | train   18-21     +4.4% | HELD   18-17    +15.7% | up 3/3 | 1pt worse   +7.3% | replay-live 3-1     +66.2%
+     only-reason, kind dogplay                     16-9     +49.7% z +2.07 | train   10-4     +70.1% | HELD    6-5     +23.7% | up 3/3 | 1pt worse  +46.2% | replay-live 2-1     +56.3%
+     only-reason, kind floor                       19-23     +6.2% z +0.20 | train    9-15    -15.3% | HELD   10-8     +34.9% | up 1/4 | 1pt worse   +3.8% | replay-live 1-4     -48.0%
+     only-reason, kind play                        29-27    -11.3% z -1.00 | train   16-17    -17.0% | HELD   13-10     -3.0% | up 0/3 | 1pt worse  -12.8% | replay-live 2-0     +72.2%
+  nba: every board play                           148-114   +20.9% z +3.32 | train   97-79    +19.8% | HELD   51-35    +23.2% | up 3/3 | 1pt worse  +18.3% | replay-live 10-14     -4.1%
+  nba: carrying the reason                         80-58    +20.9% z +2.75 | train   53-42    +19.7% | HELD   27-16    +23.6% | up 3/3 | 1pt worse  +18.4% | replay-live 5-7      -7.9%
+  nba: the reason is its ONLY named reason         40-39    +13.3% z +1.29 | train   29-25    +22.1% | HELD   11-14     -5.7% | up 2/3 | 1pt worse  +10.8% | replay-live 4-3     +32.1%
+  nba: no such reason                              68-56    +20.9% z +1.93 | train   44-37    +19.9% | HELD   24-19    +22.9% | up 2/3 | 1pt worse  +18.2% | replay-live 5-7      -0.2%
+     only-reason, kind dog                          5-5     +19.0% z +0.61 | train    4-5      +7.6% | HELD    1-0    +122.0% | up 2/3 | 1pt worse  +16.2% | replay-live 1-0    +120.0%
+     only-reason, kind floor                        2-3      -5.0% z +0.01 | train    2-1     +58.3% | HELD    0-2    -100.0% | up 1/3 | 1pt worse   -7.2% | replay-live -
+     only-reason, kind nbafav                       7-2     +33.6% z +1.20 | train    5-1     +42.8% | HELD    2-1     +15.2% | up 3/3 | 1pt worse  +31.3% | replay-live -
+     only-reason, kind nbafloor                    26-29    +10.6% z +0.80 | train   18-18    +19.3% | HELD    8-11     -5.8% | up 1/3 | 1pt worse   +8.1% | replay-live 3-3     +17.5%
+  ncaab: every board play                          87-74    +21.8% z +2.51 | train   58-56    +18.1% | HELD   29-18    +30.8% | up 3/3 | 1pt worse  +19.0% | replay-live 14-8     +56.2%
+  ncaab: carrying the reason                       12-12     +0.1% z +0.23 | train    4-8     -34.6% | HELD    8-4     +34.8% | up 2/3 | 1pt worse   -1.9% | replay-live 5-3     +46.5%
+  ncaab: the reason is its ONLY named reason        2-2      +9.5% z +0.13 | train    1-2     -20.7% | HELD    1-0    +100.0% | up 2/3 | 1pt worse   +7.1% | replay-live -
+  ncaab: no such reason                            75-62    +25.6% z +2.63 | train   54-48    +24.3% | HELD   21-14    +29.4% | up 3/3 | 1pt worse  +22.7% | replay-live 9-5     +61.7%
+     only-reason, kind floor                        2-2      +9.5% z +0.13 | train    1-2     -20.7% | HELD    1-0    +100.0% | up 2/3 | 1pt worse   +7.1% | replay-live -
+   football, the only-reason plays against a random same-size draw of the football plays: as good 1550 of 2,000
+  the board today                                             +63.7u/yr (+193.0u on 1111.5u) ROI +17.4% | train  +98.2u +14.5% | held  +94.8u +21.9% | worst stretch  -18.4u | up 4/4
+  ... no football play whose ONLY reason is the move          +64.5u/yr (+195.3u on 1106.5u) ROI +17.6% | train  +98.1u +14.5% | held  +97.2u +22.7% | worst stretch  -18.4u | up 4/4 | vs today  +0.8u/yr, worst x1.00
+
+==== (c) THE NFL LOCK (½u today)
+  the NFL Lock, every one                           9-6      +1.7% z +0.10 | train    5-2     +21.8% | HELD    4-4     -16.0% | up 3/4 | 1pt worse   -0.0% | replay-live 2-1     +15.8%
+     season 2023-24: 3-1  flat +1.08u  thin 0 of 4
+     season 2024-25: 2-1  flat +0.44u  thin 0 of 3
+     season 2025-26: 3-2  flat +0.02u  thin 0 of 5
+     season 2026-27: 3-3  flat -0.82u  thin 0 of 6
+    not thin                                        9-6      +1.7% z +0.10 | train    5-2     +21.8% | HELD    4-4     -16.0% | up 3/4 | 1pt worse   -0.0% | replay-live 2-1     +15.8%
+   a random same-size draw of the board's favorite plays as BAD as the NFL Lock: 477 of 2,000
+  the board today                                             +63.7u/yr (+193.0u on 1111.5u) ROI +17.4% | train  +98.2u +14.5% | held  +94.8u +21.9% | worst stretch  -18.4u | up 4/4
+  ... no NFL Lock                                             +63.6u/yr (+192.8u on 1104.0u) ROI +17.5% | train  +97.4u +14.4% | held  +95.4u +22.3% | worst stretch  -18.4u | up 4/4 | vs today  -0.0u/yr, worst x1.00
+  ... the NFL Lock at 1u                                      +63.7u/yr (+193.1u on 1119.0u) ROI +17.3% | train  +99.0u +14.5% | held  +94.1u +21.6% | worst stretch  -18.4u | up 4/4 | vs today  +0.0u/yr, worst x1.00
