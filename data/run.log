@@ -43868,3 +43868,30 @@ $BITF: possibly delisted; no price data found  (period=407d)
 [2026-12-14 20:06 UTC] stocks/trend     equity $408.30 (-18.3%) 2 open  market DOWN
 [2026-12-14 20:06 UTC] stocks/hold_spy  equity $460.56 (-7.9%) 1 open  market DOWN
    social heat top: BTC 40 (40/0/0), PENGU 37 (37/0/0), XRP 35 (35/0/0), MON 35 (35/0/0), STRK 29 (29/0/0)
+   dex screen: REJECT OPENAI@solana liq $366,607 - freeze authority; mint authority; balance_mutable_authority; transfer_fee_upgradable; transfer hook; top-10 holders 61%; lp holders unknown
+   dex screen: REJECT TRUMP@solana liq $95,497 - liquidity $95,497 < $100,000
+   dex screen: REJECT OSETH@ethereum liq $8,182,502 - is_mintable; hidden_owner; owner_change_balance; top-10 holders 95%
+   listing: kraken_pairs #GEN 'New Kraken listing (GEN)' -> ['GEN']
+   listing: GEN: kraken_pairs notice "New Kraken listing (GEN)" -> not on Crypto.com USD
+   dex screen: REJECT AAVE@ethereum liq $227,170 - goplus partial data: is_mintable/hidden_owner/can_take_back_ownership/owner_change_balance/transfer_pausable/is_blacklisted/selfdestruct unknown; is_proxy; top-10 holders 43%; lp locked 0% < 95%
+   dex screen: REJECT TWO@solana liq $154,830 - lp holders unknown; rugcheck lp locked 35% < 95%
+   dex screen: PASS JOB@solana liq $145,474
+   social: reddit/CryptoMoonShots HTTP 403  (retry in 60 min)
+   social: reddit/SatoshiStreetBets HTTP 403  (retry in 60 min)
+   social: reddit/CryptoCurrency HTTP 403  (retry in 60 min)
+   social: reddit/memecoins HTTP 403  (retry in 60 min)
+   dex screen: REJECT CBZEC@base liq $705,268 - pool age unknown
+   dex screen: REJECT ZEC@solana liq $2,725,112 - mint authority
+   dex screen: REJECT TTWO@solana liq $196,212 - freeze authority; mint authority; balance_mutable_authority; transfer hook; top-10 holders 43%; lp holders unknown
+   dex screen: PASS SPX@ethereum liq $6,795,532
+   dex scanner: 2,620 pools (solana 1,774 / base 460 / ethereum 386), refresh cycle 113s (hot 108s), 2976 calls (108 feed, 429s 0, failed 0), 86,036 refreshed (15299 no pair), +43 added / -179 dropped (dead 174, stale 5, cap 0), movers 0 + warming 0 -> queued 0, screened 0 (passed 0), bought 0
+[2026-12-14 21:06 UTC] crypto/early_mover equity $0.00 (-100.0%) 0 open  market DOWN
+[2026-12-14 21:06 UTC] crypto/mover     equity $63.69 (-87.3%) 2 open  market DOWN
+[2026-12-14 21:06 UTC] crypto/announce  equity $480.79 (-3.8%) 0 open  market DOWN
+[2026-12-14 21:06 UTC] crypto/chaser    equity $500.00 (+0.0%) 0 open  market DOWN
+[2026-12-14 21:06 UTC] crypto/social_heat equity $270.74 (-45.9%) 2 open  market DOWN
+[2026-12-14 21:06 UTC] crypto/breakout10 equity $385.19 (-23.0%) 0 open  market DOWN
+[2026-12-14 21:06 UTC] crypto/momentum  equity $418.69 (-16.3%) 0 open  market DOWN
+[2026-12-14 21:06 UTC] crypto/breakout  equity $477.30 (-4.5%) 0 open  market DOWN
+[2026-12-14 21:06 UTC] crypto/hold_btc  equity $297.70 (-40.5%) 1 open  market DOWN
+   social heat top: BTC 40 (40/0/0), NEAR 32 (32/0/0), TAO 29 (29/0/0), PENGU 27 (27/0/0), PONS 26 (13/0/13)
