@@ -11,15 +11,15 @@ Every candidate strategy runs its own separate pretend $500 so they can be compa
 | crypto | announce | $480.79 | -3.8% | 2 |
 | stocks | momentum | $478.81 | -4.2% | 12 |
 | crypto | breakout | $477.30 | -4.5% | 8 |
-| stocks | hold_spy | $460.85 | -7.8% | 1 |
-| stocks | rsi2 (official) | $448.59 | -10.3% | 73 |
+| stocks | hold_spy | $460.56 | -7.9% | 1 |
+| stocks | rsi2 (official) | $448.86 | -10.2% | 73 |
 | stocks | rotation10 | $443.59 | -11.3% | 58 |
-| stocks | dual_momentum | $433.81 | -13.2% | 6 |
-| stocks | breakout52 (official) | $426.69 | -16.3% | 16 |
+| stocks | dual_momentum | $433.65 | -13.3% | 6 |
+| stocks | breakout52 (official) | $426.50 | -16.3% | 16 |
 | crypto | momentum | $418.69 | -16.3% | 16 |
-| stocks | trend | $408.63 | -18.3% | 186 |
+| stocks | trend | $408.30 | -18.3% | 187 |
 | crypto | breakout10 | $385.19 | -23.0% | 4 |
-| crypto | hold_btc | $300.57 | -39.9% | 1 |
-| crypto | social_heat | $271.36 | -45.7% | 88 |
-| crypto | mover | $64.69 | -87.1% | 198 |
+| crypto | hold_btc | $300.49 | -39.9% | 1 |
+| crypto | social_heat | $271.35 | -45.7% | 88 |
+| crypto | mover | $64.48 | -87.1% | 198 |
 | crypto | early_mover (official) | $0.00 | -100.0% | 6 |
