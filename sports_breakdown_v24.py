@@ -2153,6 +2153,20 @@ def _qb_nums(txt):
     return (int(m.group(1)), int(m.group(2)), int(m.group(3).replace(",", ""))) if m else None
 
 
+L10_ONCE = True              # 🗓️ 12/14 board check (the Arizona St +1.5 card: "🔥 Arizona St has won 3 straight (8-2)." and
+#   "🗓️ 8 wins in the last 10 for Arizona St." - ten games played, so the last 10 IS the 8-2 the card had just said):
+#   the same record twice is one fact (11/23). When a team's last 10 is its whole season and the card already says
+#   that record next to its name, the last-10 line is not written. False = as before.
+
+
+def l10_is_record(l10, gs, name, said):
+    """Is this last-10 count the season record the card already says for `name`? (10 games played or fewer in the count)"""
+    if not L10_ONCE or not l10 or len(gs or []) > 10:
+        return False
+    rec = f"{l10[0]}-{l10[1]}"
+    return any(name in seg and re.search(rf"(?<![\d-]){rec}(?![\d-])", seg) for seg in re.split(r"(?<=[.!?])\s+|\n", str(said or "")))
+
+
 def _last_n(gs, tid, n=5):
     """(wins, losses) over the team's last n games on file - only with the full n."""
     last = (gs or [])[-n:]
@@ -2386,10 +2400,27 @@ STAR_MIN = {"nba": 18.0, "ncaab": 14.0, "nhl": 0.8}  # ...worth a line at this m
 FB_STAT_MIN = {"rushingYards": 70.0, "receivingYards": 70.0}   # football: a back / a catcher worth a line (yards a game)
 
 
-def top_scorer(lg, team_id, before, skip=(), rank=0, stat=None):
+STAR_D1 = True         # 💯 12/14 board check - A TUNE-UP IS NEVER FORM, THE SCORER LINE TOO (the Charleston -1.5 card: "💯
+#   Charleston's top scorer Martin Kalu is putting up 20 a night lately (5 games)" - 29 of his 99 points came in the
+#   126-65 win over Voorhees, a non-D1 school; over his last five games against D1 teams it is 15). The 11/22 / 11/24 /
+#   12/2 / 12/8 / 12/12 rules took the tune-up out of every other "lately" line (points, big nights, the box edges, the
+#   last 10, the streak, the record) and the scorer line was the one left. A college hoops scorer line counts the
+#   team's last STAR_WINDOW games against D1 teams (`tune`: the game ids of its non-D1 games, left out); the man must
+#   still have played the team's LAST game, whatever it was (he is healthy). False = as before.
+
+
+def tune_ids(lg, games_, tid):
+    """The ids of a college hoops team's non-D1 games (the breakdown's D1 set - known only while a card is written)."""
+    if lg != "ncaab" or not STAR_D1:
+        return set()
+    return {x.get("id") for x in games_ or [] if non_d1(lg, _opp_id(x, tid))}
+
+
+def top_scorer(lg, team_id, before, skip=(), rank=0, stat=None, tune=()):
     """(name, points a game, games) - the team's top scorer over its last box scores, a man who played its LAST game
     and isn't on the card's out / questionable lists. None when the box scores can't say. Football (stat =
-    'rushingYards' / 'receivingYards'): the leader in yards a game over the last 3 box scores."""
+    'rushingYards' / 'receivingYards'): the leader in yards a game over the last 3 box scores. `tune`: game ids left
+    out of the count (a college hoops team's non-D1 tune-ups - STAR_D1)."""
     fb = lg in ("nfl", "ncaaf")
     n = 3 if fb else STAR_WINDOW.get(lg)
     if not n or (fb and stat not in FB_STAT_MIN):
@@ -2397,7 +2428,8 @@ def top_scorer(lg, team_id, before, skip=(), rank=0, stat=None):
     try:
         import json as _json
         import sports_absences as _sa
-        last = _sa._real(None, lg, team_id, before)[-n:]
+        every = _sa._real(None, lg, team_id, before)
+        last = [x for x in every if x[1] not in tune][-n:] if tune else every[-n:]
     except Exception:                                     # noqa: BLE001
         return None
     if len(last) < 3:
@@ -2416,7 +2448,7 @@ def top_scorer(lg, team_id, before, skip=(), rank=0, stat=None):
             t = tot.setdefault(r["player"], [0.0, 0])
             t[0] += p
             t[1] += 1
-    in_last = {r["player"] for r in last[-1][2]}
+    in_last = {r["player"] for r in every[-1][2]}         # (the team's LAST game, a tune-up or not: he is playing)
     gone = {_sa._nm(str(x).split(" (")[0]) for x in skip if x}
     ok = sorted(((name, pts / gp, gp) for name, (pts, gp) in tot.items()
                  if gp >= (2 if fb else 3) and name in in_last and _sa._nm(name) not in gone), key=lambda x: -x[1])
@@ -3369,7 +3401,8 @@ def fill_facts(leg, v, g, us, them, tid, oid, lg, s_ours, s_theirs, r_ours, r_th
     try:                                                  # 1. our top scorer, with his numbers
         skip = list(leg.get("outs") or []) + list(leg.get("absent") or []) + list(leg.get("on_report") or []) \
             + list(leg.get("waiting") or []) + list((leg.get("rep_status") or {}).keys())
-        ts = top_scorer(lg, tid, g.get("start") or "9", skip)
+        _tune = tune_ids(lg, s_ours, tid)                   # (💯 12/14 STAR_D1: a tune-up is never form)
+        ts = top_scorer(lg, tid, g.get("start") or "9", skip, tune=_tune)
         if ts and ts[0].lower() not in low:
             nm, ppg, gp = ts
             if nhl:
@@ -3483,13 +3516,16 @@ def fill_facts(leg, v, g, us, them, tid, oid, lg, s_ours, s_theirs, r_ours, r_th
                 _tougher(x, oid, tid, e) for x in (gs or [])[-10:] if _line(x, oid).startswith("L")):
             continue                                      # (🥊 12/3: a slide with losses to teams rated above US in it
             #                                               says nothing - the last-5 line's 11/15 rule, on the last 10)
+        if l10_is_record(l10, _form(gs, t_id, lg) if ours_ else gs, nm_, said):
+            continue                                      # (🗓️ 12/14: the last 10 IS the record the card already said)
         if l10 and "last 10" not in low and ((ours_ and l10[0] >= 6) or (not ours_ and l10[0] <= 4)):
             out.append(say("fill_l10" + ("" if ours_ else "_t"),
                              [f"🗓️ {nm_} won {l10[0]} of their last 10.", f"🗓️ {l10[0]} wins in the last 10 for {nm_}."] if ours_ else
                              [f"🗓️ {nm_} won only {l10[0]} of their last 10.", f"🗓️ Just {l10[0]} wins in the last 10 for {nm_}."],
                              fact=True))
     try:                                                  # 7. our second scorer
-        ts2 = None if STORY and STAR_ONE else top_scorer(lg, tid, g.get("start") or "9", skip, rank=1)
+        ts2 = None if STORY and STAR_ONE else top_scorer(lg, tid, g.get("start") or "9", skip, rank=1,
+                                                         tune=tune_ids(lg, s_ours, tid))
         if ts2 and ts2[0].lower() not in low:
             nm, ppg, gp = ts2
             out.append(say("fill_star2", [f"💯 {nm} has {round(ppg * gp)} points in his last {gp} games for {us}."] if nhl else

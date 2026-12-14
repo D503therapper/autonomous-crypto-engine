@@ -1,17 +1,17 @@
 {
  "all": {
-  "n": 199,
+  "n": 201,
   "beat": 74,
-  "same": 78,
-  "worse": 47,
-  "avg_pts": 0.39
+  "same": 79,
+  "worse": 48,
+  "avg_pts": 0.38
  },
  "unit_plays": {
-  "n": 199,
+  "n": 201,
   "beat": 74,
-  "same": 78,
-  "worse": 47,
-  "avg_pts": 0.39
+  "same": 79,
+  "worse": 48,
+  "avg_pts": 0.38
  },
  "by_kind": {
   "dog": {
@@ -22,18 +22,18 @@
    "avg_pts": -0.02
   },
   "lock": {
-   "n": 17,
+   "n": 18,
    "beat": 10,
    "same": 4,
-   "worse": 3,
-   "avg_pts": 1.16
+   "worse": 4,
+   "avg_pts": 1.01
   },
   "play": {
-   "n": 138,
+   "n": 139,
    "beat": 53,
-   "same": 52,
+   "same": 53,
    "worse": 33,
-   "avg_pts": 0.43
+   "avg_pts": 0.42
   },
   "solo": {
    "n": 1,
@@ -59,11 +59,11 @@
    "avg_pts": 1.04
   },
   "ncaab": {
-   "n": 43,
+   "n": 44,
    "beat": 18,
-   "same": 13,
+   "same": 14,
    "worse": 12,
-   "avg_pts": 0.37
+   "avg_pts": 0.36
   },
   "ncaaf": {
    "n": 44,
@@ -73,11 +73,11 @@
    "avg_pts": 0.06
   },
   "nfl": {
-   "n": 16,
+   "n": 17,
    "beat": 8,
    "same": 5,
-   "worse": 3,
-   "avg_pts": 0.7
+   "worse": 4,
+   "avg_pts": 0.56
   },
   "nhl": {
    "n": 68,
@@ -89,11 +89,11 @@
  },
  "lock_by_size": {
   "\u00bdu": {
-   "n": 10,
+   "n": 11,
    "beat": 5,
    "same": 3,
-   "worse": 2,
-   "avg_pts": 0.74
+   "worse": 3,
+   "avg_pts": 0.53
   },
   "1-2u": {
    "n": 4,
@@ -3067,6 +3067,34 @@
    "pts": 3.3,
    "units": 0.5,
    "result": "won"
+  },
+  {
+   "date": "2026-12-13",
+   "kind": "lock",
+   "lean": false,
+   "league": "nfl",
+   "team": "Chiefs",
+   "market": "ml",
+   "line": null,
+   "odds": -139,
+   "close": -130,
+   "pts": -1.6,
+   "units": 0.5,
+   "result": "lost"
+  },
+  {
+   "date": "2026-12-13",
+   "kind": "play",
+   "lean": false,
+   "league": "ncaab",
+   "team": "Vermont",
+   "market": "spread",
+   "line": -3.5,
+   "odds": -110,
+   "close": -110,
+   "pts": 0.0,
+   "units": 0.5,
+   "result": "lost"
   }
  ]
 }

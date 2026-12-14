@@ -35711,6 +35711,143 @@ def test_daily_1213_board_check_the_page_reads_its_own_d1_set_so_a_true_d1_strea
     assert sa.card_facts(dict(t_leg, reasons=[]), {}) and sa.card_facts(dict(t_leg, breakdown=["Missouri St is without Fake Guy tonight."]), {})
 
 
+def test_daily_1214_board_check_a_college_hoops_scorer_line_counts_division_i_games():
+    """12/14 daily board check (the Charleston -1.5 card): "💯 Charleston's top scorer Martin Kalu is putting up 20 a
+    night lately (5 games)" - 29 of those 99 points came in a 126-65 win over Voorhees, a non-D1 school; over his last
+    five games against D1 teams he is at 15 and another man leads the team. A tune-up is never form - the scorer line
+    was the last "lately" line still counting one. A college hoops scorer line reads the team's last five games against
+    D1 teams (STAR_D1, `tune` = the ids of its non-D1 games); the man must still have played the team's LAST game.
+    Words only - no pick, price or size."""
+    import inspect
+    import sports_breakdown as sb
+    import sports_breakdown_v24 as v24
+    import sports_absences as sa_
+    assert sb.VERSION >= 96 and v24.STAR_D1 is True
+    keep, keep_d1 = sa_._TEAM.get("ncaab"), v24._D1.get("set")
+    all_ = list(range(7))
+    pts = {"Kalu": [5, 22, 22, 17, 9, 15, 29], "Johnson": [18, 19, 17, 18, 18, 18, 10]}
+    box = []
+    for i in range(7):
+        rs = [{"gid": f"ncaab:b{i}", "start": f"2026-12-{i + 1:02d}T02:00Z", "team": "232", "player": nm, "pos": "G",
+               "starter": "1", "stats": json.dumps({"points": str(v[i]), "minutes": "30"})} for nm, v in pts.items()]
+        box.append((f"2026-12-{i + 1:02d}T02:00Z", f"ncaab:b{i}", rs))
+    sa_._TEAM["ncaab"] = {"232": box}
+    ours = [{"id": f"ncaab:b{i}", "home": "232", "away": "VOOR" if i == 6 else f"D{i}"} for i in all_]
+    try:
+        v24._D1["set"] = {"232"} | {f"D{i}" for i in all_}              # Voorhees ("VOOR") is not a D1 school
+        tune = v24.tune_ids("ncaab", ours, "232")
+        assert tune == {"ncaab:b6"}
+        every = v24.top_scorer("ncaab", "232", "2026-12-14T00:00Z")
+        d1 = v24.top_scorer("ncaab", "232", "2026-12-14T00:00Z", tune=tune)
+        assert every[0] == "Kalu" and round(every[1]) == 18 and every[2] == 5          # 22+17+9+15+29 with the tune-up in
+        assert d1[0] == "Johnson" and round(d1[1]) == 18 and d1[2] == 5                # the last five against D1 teams
+        assert v24.top_scorer("ncaab", "232", "2026-12-14T00:00Z", skip=["Johnson (G)"], tune=tune)[0] == "Kalu"
+        assert round(v24.top_scorer("ncaab", "232", "2026-12-14T00:00Z", skip=["Johnson (G)"], tune=tune)[1]) == 17
+        # a man who sat the team's LAST game (the tune-up) is never the line, D1 count or not
+        sa_._TEAM["ncaab"] = {"232": box[:6] + [(box[6][0], box[6][1], [r for r in box[6][2] if r["player"] != "Johnson"])]}
+        assert v24.top_scorer("ncaab", "232", "2026-12-14T00:00Z", tune=tune)[0] == "Kalu"
+        # another league / the switch off / no D1 set: every game counts, as before
+        assert v24.tune_ids("nba", ours, "232") == set()
+        v24._D1["set"] = None
+        assert v24.tune_ids("ncaab", ours, "232") == set()
+        v24._D1["set"] = {"232"}
+        v24.STAR_D1 = False
+        assert v24.tune_ids("ncaab", ours, "232") == set()
+    finally:
+        v24.STAR_D1 = True
+        v24._D1["set"] = keep_d1
+        if keep is None:
+            sa_._TEAM.pop("ncaab", None)
+        else:
+            sa_._TEAM["ncaab"] = keep
+    src = inspect.getsource(v24.fill_facts)
+    assert "tune_ids(lg, s_ours, tid)" in src and "tune=_tune" in src
+    # 🗓️ the same board check, the Arizona St +1.5 card: "🔥 Arizona St has won 3 straight (8-2)." next to "🗓️ 8 wins in
+    # the last 10 for Arizona St." - ten games played, the last 10 IS that 8-2: the same record twice is one fact
+    assert v24.L10_ONCE is True and "l10_is_record(" in src
+    said = "🔥 Arizona St has won 3 straight (8-2). 📅 Fresh off an 88-63 win over Mercer for Arizona St."
+    assert v24.l10_is_record((8, 2), [0] * 10, "Arizona St", said) is True
+    assert v24.l10_is_record((8, 2), [0] * 14, "Arizona St", said) is False          # 14 games in: the last 10 is its own fact
+    assert v24.l10_is_record((7, 3), [0] * 10, "Arizona St", said) is False          # (a D1-only count the card didn't say)
+    assert v24.l10_is_record((8, 2), [0] * 10, "Arizona St", "📋 Oregon St sits 8-2.") is False   # the other team's record
+    assert v24.l10_is_record((8, 2), [0] * 10, "Arizona St", "Arizona St won 108-62.") is False   # a score is no record
+    assert v24.l10_is_record(None, [0] * 10, "Arizona St", said) is False
+
+
+def test_daily_1214_the_spread_tags_of_the_12_4_to_12_6_studies_reach_the_tracker():
+    """12/14 daily studies, the tracker read: seven SPREAD tags - the built weak-building rank weight's own judge among
+    them - had not logged one row since they were written (12/4-12/6). They live inside daily_1204_tags / _1205 /
+    _1206, and those were only called on the MONEYLINE path of sports_leads.tags; a spread side goes through
+    spread_tags, which never reached them (the tests of the day called the functions directly). spread_tags calls
+    them now. A lead only - nothing the board reads."""
+    import inspect
+    import sports_leads as sl
+    assert sl.SPREAD_REACH is True
+    day = "2026-12-16T00:00Z"
+    sp = {"market": "spread", "league": "ncaab", "side": "away", "line": 3.5, "odds": -110, "start": day,
+          "game_id": "ncaab:x", "weak_building": True, "case_threes": True}
+    got = sl.tags(sp, sports)
+    assert sl.NCAAB_BUILDING_SPREAD_TAG in got and sl.NCAAB_THREES_SPREAD_TAG in got
+    home = dict(sp, side="home", line=-3.5, league_early=True, case_threes=False)
+    got = sl.tags(home, sports)
+    assert sl.NCAAB_BUILDING_HOME_SPREAD_TAG in got and sl.NCAAB_LEAGUE_HOME_SPREAD_TAG in got
+    assert sl.NBA_SHORT_NIGHT_SPREAD_TAG in sl.tags({"market": "spread", "league": "nba", "side": "home", "line": -4.5,
+                                                     "odds": -110, "start": day, "game_id": "nba:x", "short_night": True}, sports)
+    for nm in ("daily_1204_tags", "daily_1205_tags", "daily_1206_tags", "daily_1214_tags"):
+        assert nm + "(c, sports)" in inspect.getsource(sl.spread_tags)
+    # every tag these functions give a spread side is a spread tag (a moneyline tag never rides on a spread row)
+    for t in sl.tags(sp, sports) + sl.tags(home, sports):
+        assert "dog" not in t and "small fav" not in t, t
+    keep = sl.SPREAD_REACH
+    try:
+        sl.SPREAD_REACH = False
+        assert sl.NCAAB_BUILDING_SPREAD_TAG not in sl.tags(sp, sports)
+    finally:
+        sl.SPREAD_REACH = keep
+
+
+def test_daily_1214_the_top_scorer_who_sat_by_the_result_and_the_hockey_hold_are_leads_and_move_nothing():
+    """12/14 daily studies S1 / S2 - tracker leads off stamps the board already carries, never read by the board.
+    S2 (asked by the Charleston -1.5 stack play - Belmont WON at UAB without Jack Smiley): the spread side across a
+    college hoops team whose top scorer sat its last game covers +3.2% on 1,159 when that team LOST the game and -2.8%
+    on 812 when it WON it; the dog across 116 of 246 (+18.5%) / -23.3% on 238. S1: the hockey dog with 2+ everyday
+    skaters who sat its last game won 453 of 1,171 where the early price expected 454.6 - the hold ("2+ men out = no
+    units", never studied in hockey) keeps off a dog that is at its price when its top ice-time men all played. Under
+    the day's bar - five tags, from the 12/15 games; no read, weight, hold or size moves."""
+    import inspect
+    import sports_leads as sl
+    assert sl.DAILY_1214_FROM == "2026-12-15"
+    day = "2026-12-16T00:00Z"
+    sp = {"market": "spread", "league": "ncaab", "side": "away", "line": -1.5, "odds": 106, "start": day, "game_id": "ncaab:c",
+          "opp_top_out": True, "dog_ctx": {"opp_won": True}}
+    assert sl.daily_1214_tags(sp, sports) == [sl.NCAAB_TOPOUT_WON_SPREAD_TAG] and sl.NCAAB_TOPOUT_WON_SPREAD_TAG in sl.tags(sp, sports)
+    assert sl.daily_1214_tags(dict(sp, dog_ctx={"opp_won": False}), sports) == []        # they lost without him: the strong half, no tag
+    assert sl.daily_1214_tags(dict(sp, dog_ctx={}), sports) == []                        # their last result unknown: unread
+    assert sl.daily_1214_tags(dict(sp, top_out=True), sports) == []                      # ours sat too: not the cell
+    assert sl.daily_1214_tags(dict(sp, opp_top_out=False), sports) == []
+    assert sl.daily_1214_tags(dict(sp, start="2026-12-14T23:00Z"), sports) == []         # before the 12/15 games
+    dog = dict(sp, market="ml", odds=170, line=None)
+    assert sl.daily_1214_tags(dog, sports) == [sl.NCAAB_TOPOUT_WON_DOG_TAG]
+    assert sl.daily_1214_tags(dict(dog, dog_ctx={"opp_won": False}), sports) == [sl.NCAAB_TOPOUT_LOST_DOG_TAG]
+    assert sl.NCAAB_TOPOUT_LOST_DOG_TAG in sl.tags(dict(dog, dog_ctx={"opp_won": False}), sports)
+    assert sl.daily_1214_tags(dict(dog, odds=-130), sports) == [] and sl.daily_1214_tags(dict(dog, odds=400), sports) == []
+    # the hockey hold: the side the engine is holding, split by the built top ice-time read
+    nhl = {"market": "ml", "league": "nhl", "side": "away", "odds": 124, "start": day, "game_id": "nhl:h",
+           "hurt": ["Mattias Samuelsson", "Noah Ostlund"], "top_sat_last": 0}
+    assert sl.daily_1214_tags(nhl, sports) == [sl.NHL_HELD_DOG_TAG] and sl.NHL_HELD_DOG_TAG in sl.tags(nhl, sports)
+    assert sl.daily_1214_tags(dict(nhl, top_sat_last=1), sports) == [sl.NHL_HELD_TOP_DOG_TAG]
+    assert sl.daily_1214_tags(dict(nhl, hurt=["2 players out (0 for Flames)"]), sports) == [sl.NHL_HELD_DOG_TAG]   # the banged-up hold
+    assert sl.daily_1214_tags(dict(nhl, hurt=[]), sports) == []                          # not held
+    assert sl.daily_1214_tags(dict(nhl, top_sat_last=None), sports) == []                # the ice-time read unknown: unread
+    assert sl.daily_1214_tags(dict(nhl, hurt=['a suspension in the news since their last game - who plays is unknown ("x")']), sports) == []
+    assert sl.daily_1214_tags(dict(nhl, odds=-130), sports) == [] and sl.daily_1214_tags(dict(nhl, league="nba"), sports) == []
+    # leads only: the board never reads them
+    src = inspect.getsource(sports)
+    for nm in ("NCAAB_TOPOUT_WON_SPREAD_TAG", "NCAAB_TOPOUT_LOST_DOG_TAG", "NCAAB_TOPOUT_WON_DOG_TAG", "NHL_HELD_DOG_TAG",
+               "NHL_HELD_TOP_DOG_TAG", "daily_1214_tags", "DAILY_1214_FROM"):
+        assert nm not in src, nm
+
+
 if __name__ == "__main__":
     os.environ.pop("ODDS_API_KEY", None)                 # (11/2: tests never spend the owner's Odds API credits)
     import sports_http as _sh

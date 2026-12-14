@@ -1,0 +1,54 @@
+{'american': -139, 'date': '2026-12-13', 'dec': 1.7194, 'kind': 'lock', 'lean': False, 'p_hit': 0.5703, 'pnl': -100.0, 'posted': '2026-12-13T16:00Z', 'round': 1, 'settled': '2026-12-13T21:11Z', 'stake': 100.0, 'status': 'lost', 'tier': 'lock', 'units': 0.5}
+    team : "Chiefs"
+    opp : "Bengals"
+    odds : -139
+    p : 0.570285216143991
+    p_market : 0.5590568613704292
+    raw_own : 0.5101
+    reasons : ["sharp money moving this way", "better rested"]
+    result : "lost"
+    why_line : "🛌 The Chiefs had 3 more days off than the Bengals, we on Chiefs, no hesitation."
+    hurt : []
+    outs : ["Omarr Norman-Lott (DT)"]
+    opp_outs : []
+    g_role_me : null
+    g_role_opp : null
+    rep_status : {"Omarr Norman-Lott": "out"}
+    other keys: ['revenge']
+       | 🛡️ On the year Chiefs allow 16 a game, Bengals 21.
+       | 🏃 125 rushing yards a game for Chiefs; 127 allowed a game by Bengals. We run it down their throat.
+       | 🔗 Bengals can't get off the field - 65 of 150 third downs converted against 'em this year. Chiefs moved the chains on 62 of 149.
+       | 📅 Last time out: Chiefs got a 17-10 win over the Rams · Bengals took a 27-10 loss to the Browns.
+       | 🎲 4th and short between their own 40 and the other 30 this season: Chiefs went for it 7 of 10 times, Bengals 4 of 9 (last season 12 of 16 vs 2 of 4).
+       | 🗓️ Chiefs are 4-1 over their last 5.
+       | 📋 Chiefs sit 9-3; Bengals are 8-4. Better record's on our side.
+       | ✅ Bottom line: Chiefs (-139). Trust the algorithm.
+{'american': -110, 'date': '2026-12-13', 'dec': 1.9091, 'kind': 'play', 'lean': False, 'p_hit': 0.5, 'pnl': -100.0, 'posted': '2026-12-13T16:00Z', 'round': 1, 'settled': '2026-12-13T23:03Z', 'stack_play': {'line': -3.5, 'n': 2, 'stack': 0.05}, 'stake': 100.0, 'status': 'lost', 'tier': 'value', 'units': 0.5}
+    team : "Vermont"
+    opp : "Northeastern"
+    odds : -110
+    p : 0.5
+    p_market : 0.5238095238095238
+    raw_own : 0.6954
+    reasons : ["the stronger team", "the other side has beaten its spreads by 3.7 more a game this season - the market chases that too far (8 of 8 seasons)", "out-rebounding people by +4.5 a game to their -3.0 - the books don't price the glass (5 of 5 seasons)"]
+    result : "lost"
+    why_line : "🎨 Vermont score 33 a game in the paint against D1 teams and Northeastern gives up 37 in the paint. We on Vermont."
+    hurt : []
+    outs : []
+    opp_outs : []
+    g_role_me : null
+    g_role_opp : null
+    rep_status : {}
+    other keys: ['revenge']
+       | 🧲 The glass is ours: Vermont plus 3 rebounds a game against D1 teams, Northeastern minus 4.
+       | 🪣 Northeastern let teams hit 47% of their shots against D1 teams. Vermont shoot 46%. Buckets.
+       | 🧭 Northeastern covered in 7 of 11 this year. That kind of run comes back down.
+       | 🧭 Who did Northeastern beat? Harvard, Yale, Holy Cross and Princeton - four teams that won 13 of their 41 games against D1 teams between them.
+       | 🏆 Vermont already beat Fairfield this year, 79-67 on the road.
+       | 📅 Fresh off an 84-74 win over Merrimack for Vermont.
+       | 📅 Northeastern took an 80-58 loss to Boston College last time out.
+       | ✅ Bottom line: Vermont -3.5 (-110). Vermont the side today.
+journal: list 218
+  J {"date": "2026-12-13", "kind": "lock", "lean": false, "tier": "lock", "league": "nfl", "game_id": "nfl:401873119", "team": "Chiefs", "opp": "Bengals", "home": false, "market": "ml", "line": null, "odds": -139, "posted": "2026-12-13T16:00Z", "price_says": 0.582, "win_p": 0.570285216143991, "own_read": 0.599, "weighed": 0.5989, "dog_p": null, "edge_own": -0.021762843072712035, "near_lock": false, "units": 0.5, "reasons": ["sharp money moving this way", "better rested"], "angles": {"east_west": false, "fades": [], "go4_gap": 0.1479, "last_margin": 7.0, "last_pts": 17.0, "neutral": false, "record": [9, 3], "win_pct": 0.75, "win_streak": 1}, "injuries_seen": {}, "ours_out": ["Omarr Norman-Lott (DT)"], "theirs_out": [], "goalie_roles": null, "public": "ride", "close": -130, "beat_close_pts": -1.6, "result": "lost", "score": "20-30", "margin": -10.0, "pnl_units": -0.5}
+  J {"close_line": -3.5, "beat_close_line_pts": 0.0, "date": "2026-12-13", "kind": "play", "lean": false, "tier": "value", "league": "ncaab", "game_id": "ncaab:401920698", "team": "Vermont", "opp": "Northeastern", "home": true, "market": "spread", "line": -3.5, "odds": -110, "posted": "2026-12-13T16:00Z", "price_says": 0.524, "win_p": 0.5, "own_read": 0.5, "weighed": null, "dog_p": null, "edge_own": null, "near_lock": false, "units": 0.5, "reasons": ["the stronger team", "the other side has beaten its spreads by 3.7 more a game this season - the market chases that too far (8 of 8 seasons)", "out-rebounding people by +4.5 a game to their -3.0 - the books don't price the glass (5 of 5 seasons)"], "angles": ["f_last:2", "latest:3", "h2h1:1", "w_last:88", "sell_paint:1", "sell_shooting:1", "sell_glass:1", "sell_sched_w:2", "sell_ats_hot:2", "sell_best_win:0", "bottom_unit_fair:0", "fill_star:2", "fill_year_t:0"], "injuries_seen": {}, "ours_out": [], "theirs_out": [], "goalie_roles": null, "public": "fade", "close": -110, "beat_close_pts": 0.0, "result": "lost", "score": "69-76", "margin": -7.0, "pnl_units": -0.5}
+live log: dict ['plays']

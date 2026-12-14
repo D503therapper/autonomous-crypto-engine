@@ -1,31 +1,54 @@
 {
- "at": "2026-12-13T17:59Z",
- "bad_cards": 0,
- "by_class": {},
- "cards": 2,
+ "at": "2026-12-14T18:09Z",
+ "bad_cards": 1,
+ "by_class": {
+  "short": 1
+ },
+ "cards": 3,
  "double_check": {
   "cards": 2,
   "claims": 3,
-  "confirmed": 3,
+  "confirmed": 2,
   "disagree": [],
-  "single": [],
+  "single": [
+   "Charleston card (2026-12-14): E. Ellis out - only Covers says so"
+  ],
   "unconfirmed": [],
   "waiting": []
  },
- "lines": 17,
- "problems": [],
+ "lines": 19,
+ "problems": [
+  {
+   "class": "short",
+   "date": "2026-12-14",
+   "kind": "play",
+   "league": "ncaab",
+   "line": "",
+   "team": "Charleston",
+   "why": "a short card: 4 fact lines on a unit play, the floor is 6 - the engine holds no more facts for this side (a new season, a team we don't fully see, or a side with little going for it but the price)"
+  }
+ ],
  "quality": {
-  "avg_facts": 6.5,
-  "cards": 2,
+  "avg_facts": 3.3,
+  "cards": 3,
   "cards_that_say_why": 2,
-  "matchup_lines": 4,
+  "matchup_lines": 1,
   "no_why": [],
-  "reason_lines": 6,
+  "reason_lines": 4,
   "score": 100,
-  "short": [],
+  "short": [
+   {
+    "date": "2026-12-14",
+    "facts": 4,
+    "floor": 6,
+    "league": "ncaab",
+    "team": "Charleston",
+    "why": "the engine holds no more facts for this side (a new season, a team we don't fully see, or a side with little going for it but the price)"
+   }
+  ],
   "shown": {},
   "thin": 0,
-  "under_floor": 0,
+  "under_floor": 1,
   "worst": [],
   "written": {}
  },

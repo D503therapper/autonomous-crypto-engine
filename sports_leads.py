@@ -576,6 +576,7 @@ def tags(c, sports):
     t += daily_1204_tags(c, sports)                          # 12/4 daily studies: the win that didn't cover / the loss that covered (football), the upset victim (the pros) - LEADS
     t += daily_1205_tags(c, sports)                          # 12/5 daily studies: the weak building (the built weights' two records) + the early league game, the short night, AFC-NFC, the game after the best - LEADS
     t += daily_1206_tags(c, sports)                          # 12/6 daily studies: the side the card's threes edge would sell - two LEADS
+    t += daily_1214_tags(c, sports)                          # 12/14 daily studies: the top scorer who sat, by the result without him + the hockey hold's judge - LEADS
     t += daily_1119_tags(c, sports)                          # 11/19 daily studies: the NHL dog off a wire-to-wire win vs
     #                                                          a team that never led, the hoops two-scorer dog (two LEADS)
     return t + sharp
@@ -1214,6 +1215,57 @@ NFL_CROSS_HOME_DOG_TAG = "NFL home dog in a cross-conference game (fade) (lead)"
 NFL_FACED_BEST_DOG_TAG = "NFL dog whose last game was against a top-tenth team (fade) (lead)"   # S7: 37 of 133 against 47.0 (z -1.8),
 #   -29.3% (train -19.2% / held -37.8%; on the road in that game 13 of 64; the first fair number 32 of 103 against 37.5,
 #   college football's 39 of 134 against 46.7). Judge at 30.
+
+
+SPREAD_REACH = True              # 📒 12/14: spread_tags calls the 12/4 / 12/5 / 12/6 / 12/14 tag functions (False = as before)
+DAILY_1214_FROM = "2026-12-15"   # 12/14 daily studies (results/studies/daily_1214/ S1 / S2): logs from the 12/15 games.
+#   LEADS only - stamps the board already carries (opp_top_out, dog_ctx, hurt, top_sat_last), never read by the board.
+#   S2 - THE COLLEGE HOOPS TOP SCORER WHO SAT THE LAST GAME, BY WHAT HIS TEAM DID WITHOUT HIM (box scores 2021-26, the
+#   live read sports_ncaab_roster.top_out, a D1 game missed; ESPN's close): the side ACROSS covers +3.2% on 1,159 when
+#   his team LOST that game (train +2.9% / held +3.6%, 6 of 2,000 against its own control) and -2.8% on 812 when it WON
+#   (train -5.2% / held +0.4%, 525 of 2,000 - the base). Under the day's bar (114 cells, |z| 3.5), so nothing moves:
+NCAAB_TOPOUT_WON_SPREAD_TAG = "college hoops spread side across a top scorer who sat a game his team WON (the stack fact's weak half)"
+#   the half of the built +0.03 stack fact with nothing behind it in the replay. Judge at 60 graded: under 50% covered =
+#   the owner's call on taking the +0.03 off this half (the stack play's replay first); 54%+ = it stands.
+NCAAB_TOPOUT_LOST_DOG_TAG = "college hoops dog across a team that LOST its last game without its top scorer (lead)"
+#   116 of 246 at the close, +18.5% against -2.8% for the dogs across a team that lost with its man in (train +13.7%,
+#   3 of 3 / held +25.0%; a price-matched set as good 16 of 2,000; z +2.1). Judge at 40: +10% or better = the five
+#   checks for a +1 on the dog read.
+NCAAB_TOPOUT_WON_DOG_TAG = "college hoops dog across a team that WON its last game without its top scorer (fade) (lead)"
+#   -23.3% on 238 against -9.9% (train -28.5% / held -16.1%; 95 of 2,000; won it as the favorite -31.8% on 148).
+#   Judge at 40: -15% or worse = the five checks for a -1.
+#   S1 - THE HOCKEY HOLD (sports.hurt: 2+ men out = no units; "not studied yet" in hockey): by the box 2021-26 the dog
+#   with 2+ everyday skaters who sat its last game won 453 of 1,171 where the early price expected 454.6 (-4.5%
+#   against -4.6% for every dog); with all three top ice-time men in its last game 278 of 660 against 261.4 (+2.8%),
+#   with one of them among the missing 175 of 511 against 193.2 (-13.9% - the 12/2 weight's ground). The study is the
+#   box score, the hold is the injury report - so the hold's own sides are logged, never moved:
+NHL_HELD_DOG_TAG = "NHL dog the 2+ men out hold keeps off the board, its top ice-time men all played its last game (the hold's judge)"
+#   Judge at 60 graded: -5% or better against its prices = the owner's call on weighing instead of holding (the NBA's
+#   10/28 rule - the top men are already weighed); -15% or worse = the hold stands and the question is closed.
+NHL_HELD_TOP_DOG_TAG = "NHL dog the 2+ men out hold keeps off the board, a top ice-time man sat its last game"   # its control
+
+
+def daily_1214_tags(c, sports):
+    """12/14 daily studies: five LEADS off stamps the board already carries - never read by the board."""
+    try:
+        if (sports.pt_day(c) or "") < DAILY_1214_FROM:
+            return []
+        lg, mk, o = c.get("league"), c.get("market", "ml"), c.get("odds") or 0
+        won = (c.get("dog_ctx") or {}).get("opp_won")
+        if lg == "ncaab" and c.get("opp_top_out") is True and not c.get("top_out") and won in (True, False):
+            if mk == "spread":
+                return [NCAAB_TOPOUT_WON_SPREAD_TAG] if won else []
+            if mk == "ml" and 100 <= o <= 350:
+                return [NCAAB_TOPOUT_WON_DOG_TAG if won else NCAAB_TOPOUT_LOST_DOG_TAG]
+            return []
+        if lg == "nhl" and mk == "ml" and 100 <= o <= 350:
+            men = [x for x in c.get("hurt") or [] if "suspension" not in str(x)]
+            n = c.get("top_sat_last")
+            if men and isinstance(n, int) and not isinstance(n, bool):
+                return [NHL_HELD_DOG_TAG if n == 0 else NHL_HELD_TOP_DOG_TAG]
+        return []
+    except Exception:                                        # noqa: BLE001 - a lead never breaks the board
+        return []
 
 
 DAILY_1206_FROM = "2026-12-07"   # 12/6 daily studies (results/studies/daily_1206/ S2; sports_card_sell.threes_edge): logs from the 12/7 games
@@ -2325,6 +2377,14 @@ def spread_tags(c, sports):
     t += daily_1125_tags(c, sports)                          # 11/25 DAILY: the second-half road team laying points / the home side getting them (LEADS)
     t += daily_1127_tags(c, sports)                          # 11/27 DAILY: beat up on the glass last game on a neutral floor / the side across (LEADS)
     t += daily_1130_tags(c, sports)                          # 11/30 DAILY: the mountain team visiting a mountain floor (a LEAD)
+    if SPREAD_REACH:                                         # 📒 12/14 (the tracker read): the 12/4 / 12/5 / 12/6 SPREAD tags were written
+        #   inside daily_120x_tags and those were only ever called from the MONEYLINE path - a spread side never reached
+        #   them, so seven spread tags (the BUILT weak-building rank weight's own judge among them) had not logged one
+        #   row in nine days. Each function answers a spread side with its spread tags only.
+        t += daily_1204_tags(c, sports)                      # 12/4 DAILY: the spread side off a win that didn't cover / a loss that covered (LEADS)
+        t += daily_1205_tags(c, sports)                      # 12/5 DAILY: the weak building (the rank weight's judge) + the early league game, the short night
+        t += daily_1206_tags(c, sports)                      # 12/6 DAILY: the spread side the card's threes edge would sell (a LEAD)
+        t += daily_1214_tags(c, sports)                      # 12/14 DAILY: the spread side across a top scorer who sat a game his team WON (the stack fact's weak half)
     return t
 
 

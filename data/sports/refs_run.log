@@ -12084,3 +12084,93 @@ nhl: 13713 games · proven - · confirmed - · killed -
    any:west1000|total|over      n=  1390 roi old +0.004 new -0.013 edge +0.0218 z=-0.18
    trip2000|ml|fade             n=   549 roi old -0.032 new -0.003 edge +0.0059 z=-0.39
    ref_home-|total|under        n=   610 roi old +0.017 new -0.051 edge +0.0151 z=-0.42
+   officials: 27 saved this run, 125177 total, 0 to go (0 errors)
+refs backfill: 27 games saved, ~8 left, 3s
+THE CONTEXT STUDY: 586 tests with 300+ bets; bar z >= 3.5 + profit in both halves. Luck alone: ~0.136 false positives expected (fake no-edge results passed 0.0 on average); refs: officials.json loaded
+nfl: 2916 games · proven - · confirmed - · killed -
+   any:out_dome|total|over      n=   493 roi old +0.059 new +0.073 edge +0.0577 z=+1.55
+   out_dome|ml|team             n=   481 roi old +0.117 new +0.019 edge +0.0486 z=+1.17
+   ref_home-|spread|dog         n=   484 roi old +0.011 new +0.073 edge +0.0440 z=+0.96
+   div|spread|dog               n=   823 roi old +0.038 new +0.005 edge +0.0338 z=+0.65
+   any:dome_out|total|under     n=   491 roi old +0.022 new +0.033 edge +0.0377 z=+0.64
+   nonconf|total|under          n=   614 roi old +0.053 new -0.023 edge +0.0312 z=+0.39
+ncaaf: 10634 games · proven - · confirmed - · killed -
+   any:east1000|total|under     n=   511 roi old +0.057 new +0.065 edge +0.0557 z=+1.45
+   west1000|ml|fade             n=   522 roi old -0.011 new +0.159 edge +0.0466 z=+1.32
+   trip1000|ml|fade             n=  1027 roi old -0.023 new +0.119 edge +0.0294 z=+1.22
+   rival|total|under            n=   338 roi old +0.038 new +0.071 edge +0.0532 z=+1.05
+   west1000|spread|fade         n=   509 roi old -0.033 new +0.092 edge +0.0397 z=+0.71
+   rival|spread|road            n=   337 roi old +0.033 new +0.027 edge +0.0399 z=+0.58
+nba: 13216 games · proven - · confirmed - · killed -
+   any:rest|total|over          n=   328 roi old +0.140 new +0.105 edge +0.0881 z=+2.36
+   ref_under|ml|road            n=   410 roi old +0.100 new +0.224 edge +0.0713 z=+2.14
+   any:tank|total|over          n=   584 roi old +0.006 new +0.124 edge +0.0581 z=+1.66
+   any:elim|total|over          n=   664 roi old -0.017 new +0.110 edge +0.0481 z=+1.26
+   ref_under|ml|dog             n=   407 roi old +0.048 new +0.123 edge +0.0395 z=+1.02
+   tank|spread|fade             n=   527 roi old +0.032 new +0.050 edge +0.0445 z=+0.99
+ncaab: 61373 games · proven - · confirmed - · killed -
+   ref_under|total|under        n=  2634 roi old +0.043 new +0.062 edge +0.0510 z=+2.84
+   ref_over|total|over          n=  1636 roi old +0.055 new +0.023 edge +0.0444 z=+1.66
+   rival|spread|home            n=   379 roi old +0.130 new -0.033 edge +0.0489 z=+0.99
+   rival|ml|home                n=   385 roi old +0.042 new +0.019 edge +0.0383 z=+0.63
+   trip2000|ml|fade             n=   603 roi old +0.006 new +0.022 edge +0.0228 z=+0.33
+   rival|total|under            n=   381 roi old +0.075 new -0.057 edge +0.0281 z=+0.18
+mlb: 23268 games · proven - · confirmed - · killed -
+   east1000|ml|team             n=  1401 roi old +0.040 new -0.013 edge +0.0231 z=+0.48
+   trip2000|ml|fade             n=   663 roi old +0.073 new -0.039 edge +0.0233 z=+0.42
+   nonconf|ml|road              n=  4280 roi old +0.038 new -0.032 edge +0.0177 z=+0.18
+   any:west1000|total|over      n=  1449 roi old -0.020 new +0.022 edge +0.0231 z=+0.03
+   ref_under|total|under        n=  3081 roi old +0.001 new -0.002 edge +0.0220 z=-0.02
+   dome_cold|ml|team            n=   666 roi old -0.091 new +0.082 edge +0.0143 z=-0.12
+nhl: 13714 games · proven - · confirmed - · killed -
+   ref_home+|ml|road            n=   496 roi old +0.062 new -0.017 edge +0.0288 z=+0.45
+   race|ml|team                 n=  1320 roi old +0.025 new -0.022 edge +0.0237 z=+0.04
+   mustwin|ml|team              n=  1228 roi old +0.036 new -0.040 edge +0.0226 z=-0.07
+   any:west1000|total|over      n=  1390 roi old +0.004 new -0.013 edge +0.0218 z=-0.18
+   trip2000|ml|fade             n=   549 roi old -0.032 new -0.003 edge +0.0059 z=-0.39
+   ref_home-|total|under        n=   610 roi old +0.017 new -0.051 edge +0.0151 z=-0.42
+   officials: 33 saved this run, 125210 total, 0 to go (0 errors)
+refs backfill: 33 games saved, ~8 left, 3s
+THE CONTEXT STUDY: 586 tests with 300+ bets; bar z >= 3.5 + profit in both halves. Luck alone: ~0.136 false positives expected (fake no-edge results passed 0.0 on average); refs: officials.json loaded
+nfl: 2920 games · proven - · confirmed - · killed -
+   any:out_dome|total|over      n=   494 roi old +0.055 new +0.081 edge +0.0586 z=+1.59
+   out_dome|ml|team             n=   482 roi old +0.112 new +0.029 edge +0.0497 z=+1.21
+   ref_home-|spread|dog         n=   485 roi old +0.011 new +0.068 edge +0.0429 z=+0.91
+   div|spread|dog               n=   825 roi old +0.040 new +0.003 edge +0.0337 z=+0.65
+   any:dome_out|total|under     n=   491 roi old +0.022 new +0.033 edge +0.0377 z=+0.64
+   out_dome|spread|team         n=   478 roi old +0.017 new +0.019 edge +0.0315 z=+0.41
+ncaaf: 10634 games · proven - · confirmed - · killed -
+   any:east1000|total|under     n=   511 roi old +0.057 new +0.065 edge +0.0557 z=+1.45
+   west1000|ml|fade             n=   522 roi old -0.011 new +0.159 edge +0.0466 z=+1.32
+   trip1000|ml|fade             n=  1027 roi old -0.023 new +0.119 edge +0.0294 z=+1.22
+   rival|total|under            n=   338 roi old +0.038 new +0.071 edge +0.0532 z=+1.05
+   west1000|spread|fade         n=   509 roi old -0.033 new +0.092 edge +0.0397 z=+0.71
+   rival|spread|road            n=   337 roi old +0.033 new +0.027 edge +0.0399 z=+0.58
+nba: 13222 games · proven - · confirmed - · killed -
+   any:rest|total|over          n=   328 roi old +0.140 new +0.105 edge +0.0881 z=+2.36
+   ref_under|ml|road            n=   410 roi old +0.100 new +0.224 edge +0.0713 z=+2.14
+   any:tank|total|over          n=   584 roi old +0.006 new +0.124 edge +0.0581 z=+1.66
+   any:elim|total|over          n=   664 roi old -0.017 new +0.110 edge +0.0481 z=+1.26
+   ref_under|ml|dog             n=   407 roi old +0.048 new +0.123 edge +0.0395 z=+1.02
+   tank|spread|fade             n=   527 roi old +0.032 new +0.050 edge +0.0445 z=+0.99
+ncaab: 61393 games · proven - · confirmed - · killed -
+   ref_under|total|under        n=  2637 roi old +0.042 new +0.065 edge +0.0515 z=+2.90
+   ref_over|total|over          n=  1636 roi old +0.055 new +0.023 edge +0.0444 z=+1.66
+   rival|spread|home            n=   379 roi old +0.130 new -0.033 edge +0.0489 z=+0.99
+   rival|ml|home                n=   385 roi old +0.042 new +0.019 edge +0.0383 z=+0.63
+   trip2000|ml|fade             n=   603 roi old +0.006 new +0.022 edge +0.0228 z=+0.33
+   rival|total|under            n=   381 roi old +0.075 new -0.057 edge +0.0281 z=+0.18
+mlb: 23268 games · proven - · confirmed - · killed -
+   east1000|ml|team             n=  1401 roi old +0.040 new -0.013 edge +0.0231 z=+0.48
+   trip2000|ml|fade             n=   663 roi old +0.073 new -0.039 edge +0.0233 z=+0.42
+   nonconf|ml|road              n=  4280 roi old +0.038 new -0.032 edge +0.0177 z=+0.18
+   any:west1000|total|over      n=  1449 roi old -0.020 new +0.022 edge +0.0231 z=+0.03
+   ref_under|total|under        n=  3081 roi old +0.001 new -0.002 edge +0.0220 z=-0.02
+   dome_cold|ml|team            n=   666 roi old -0.091 new +0.082 edge +0.0143 z=-0.12
+nhl: 13717 games · proven - · confirmed - · killed -
+   ref_home+|ml|road            n=   496 roi old +0.062 new -0.017 edge +0.0288 z=+0.45
+   race|ml|team                 n=  1320 roi old +0.025 new -0.022 edge +0.0237 z=+0.04
+   mustwin|ml|team              n=  1228 roi old +0.036 new -0.040 edge +0.0226 z=-0.07
+   any:west1000|total|over      n=  1390 roi old +0.004 new -0.013 edge +0.0218 z=-0.18
+   trip2000|ml|fade             n=   549 roi old -0.032 new -0.003 edge +0.0059 z=-0.39
+   ref_home-|total|under        n=   610 roi old +0.017 new -0.051 edge +0.0151 z=-0.42
