@@ -1,9 +1,11 @@
 {
- "at": "2026-12-14T12:08Z",
+ "at": "2026-12-14T12:54Z",
  "fixes": [],
- "problems": [],
+ "problems": [
+  "live tennis points: none of 1 live matches has points + server on the 1-second route"
+ ],
  "ok": [
-  "live watcher fresh (6s)",
+  "live watcher fresh (16s)",
   "every finished pick graded",
   "scores route up (200)",
   "question box answers",
@@ -16,13 +18,20 @@
   "all 1 backup sources answering",
   "every live bet today saved",
   "every upcoming game has its real teams",
-  "studies ran 4h ago",
-  "simulator ran 4h ago",
-  "engine ran 58 min ago",
+  "studies ran 5h ago",
+  "simulator ran 5h ago",
+  "engine ran 38 min ago",
   "pacer running",
   "tennis slate on time"
  ],
  "history": [
+  {
+   "at": "2026-12-14T12:54Z",
+   "fixes": [],
+   "problems": [
+    "live tennis points: none of 1 live matches has points + server on the 1-second route"
+   ]
+  },
   {
    "at": "2026-12-14T12:08Z",
    "fixes": [],
@@ -453,11 +462,6 @@
   },
   {
    "at": "2026-12-07T10:38Z",
-   "fixes": [],
-   "problems": []
-  },
-  {
-   "at": "2026-12-07T09:03Z",
    "fixes": [],
    "problems": []
   }
