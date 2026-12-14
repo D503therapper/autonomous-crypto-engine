@@ -246,13 +246,13 @@
   }
  },
  "ncaab": {
-  "games": 30933,
+  "games": 30934,
   "grade": {
    "all": {
-    "hit": 0.5113,
-    "low80": 0.505,
-    "n": 10311,
-    "roi": -0.024
+    "hit": 0.5112,
+    "low80": 0.5049,
+    "n": 10312,
+    "roi": -0.0241
    },
    "top10": {
     "hit": 0.5344,
@@ -273,27 +273,27 @@
     "roi": -0.0051
    }
   },
-  "hit_all": 0.5113,
+  "hit_all": 0.5112,
   "hit_top": 0.5215,
-  "intercept": 0.00901,
+  "intercept": 0.00908,
   "kept": [
    "lg_trend",
    "thin_air",
    "ou_away"
   ],
   "ll_test_base": 0.69315,
-  "ll_test_kept": 0.6927,
+  "ll_test_kept": 0.69271,
   "ll_val_base": 0.6933,
   "ll_val_kept": 0.69234,
   "n_top": 3093,
   "norm": {
    "lg_trend": [
-    0.6349,
-    1.39951
+    0.63488,
+    1.3995
    ],
    "ou_away": [
-    0.43387,
-    5.56208
+    0.43389,
+    5.56199
    ],
    "thin_air": [
     0.03162,
@@ -373,11 +373,11 @@
    }
   },
   "test_from": "2024-02-21",
-  "test_games": 10311,
+  "test_games": 10312,
   "weights": {
-   "lg_trend": 0.03135,
-   "ou_away": 0.02147,
-   "thin_air": 0.07449
+   "lg_trend": 0.03132,
+   "ou_away": 0.02148,
+   "thin_air": 0.07447
   }
  },
  "ncaaf": {
