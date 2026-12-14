@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-14T05:16Z",
+ "updated": "2026-12-14T05:26Z",
  "games": [
   {
    "id": "ncaab:401922214",
@@ -1010,7 +1010,7 @@
    "emoji": "\ud83c\udfc0",
    "h1": {
     "team": "Pistons",
-    "p": 0.63,
+    "p": 0.633,
     "tie": 0.034,
     "name": "1st half"
    },
@@ -1028,7 +1028,7 @@
     "line": -8.5,
     "odds": -114,
     "p": 0.5,
-    "win_p": 0.716,
+    "win_p": 0.719,
     "reasons": [
      "the stronger team"
     ]
@@ -1235,8 +1235,8 @@
     "team": "Celtics",
     "opp": "Wizards",
     "market": "spread",
-    "line": -11.5,
-    "odds": -104,
+    "line": -10.5,
+    "odds": -117,
     "p": 0.501,
     "win_p": 0.764,
     "reasons": [
@@ -1250,8 +1250,8 @@
    "emoji": "\ud83c\udfc0",
    "h1": {
     "team": "Mavericks",
-    "p": 0.619,
-    "tie": 0.035,
+    "p": 0.626,
+    "tie": 0.034,
     "name": "1st half"
    },
    "sport": "NBA",
@@ -1266,11 +1266,12 @@
     "opp": "Bucks",
     "market": "ml",
     "line": null,
-    "odds": -270,
-    "p": 0.701,
-    "win_p": 0.701,
+    "odds": -283,
+    "p": 0.71,
+    "win_p": 0.71,
     "reasons": [
      "the stronger team",
+     "sharp money moving this way",
      "rolling off a blowout win"
     ]
    }
@@ -1342,7 +1343,7 @@
    "emoji": "\ud83c\udfc8",
    "h1": {
     "team": "Jaguars",
-    "p": 0.574,
+    "p": 0.567,
     "tie": 0.038,
     "name": "1st half"
    },
@@ -1358,9 +1359,9 @@
     "opp": "Steelers",
     "market": "ml",
     "line": null,
-    "odds": -290,
-    "p": 0.636,
-    "win_p": 0.636,
+    "odds": -273,
+    "p": 0.625,
+    "win_p": 0.625,
     "reasons": [
      "the stronger team"
     ]
@@ -1372,7 +1373,7 @@
    "emoji": "\ud83c\udfc0",
    "h1": {
     "team": "Rockets",
-    "p": 0.536,
+    "p": 0.55,
     "tie": 0.036,
     "name": "1st half"
    },
@@ -1388,11 +1389,12 @@
     "opp": "Knicks",
     "market": "ml",
     "line": null,
-    "odds": -163,
-    "p": 0.582,
-    "win_p": 0.582,
+    "odds": -179,
+    "p": 0.603,
+    "win_p": 0.603,
     "reasons": [
      "the stronger team",
+     "sharp money moving this way",
      "wins inside - the glass / few 3s (beat its price 3 of 3 seasons)"
     ]
    }
@@ -1419,7 +1421,7 @@
     "opp": "Wyoming",
     "market": "spread",
     "line": 21.5,
-    "odds": -106,
+    "odds": -112,
     "p": 0.513,
     "win_p": 0.033,
     "reasons": [
@@ -1494,7 +1496,7 @@
    "emoji": "\ud83c\udfc0",
    "h1": {
     "team": "Suns",
-    "p": 0.503,
+    "p": 0.509,
     "tie": 0.037,
     "name": "1st half"
    },
@@ -1510,9 +1512,9 @@
     "opp": "Hawks",
     "market": "ml",
     "line": null,
-    "odds": -134,
-    "p": 0.532,
-    "win_p": 0.532,
+    "odds": -142,
+    "p": 0.542,
+    "win_p": 0.542,
     "reasons": []
    }
   },
@@ -1578,13 +1580,44 @@
    }
   },
   {
+   "id": "nba:401910113",
+   "league": "nba",
+   "emoji": "\ud83c\udfc0",
+   "h1": {
+    "team": "Timberwolves",
+    "p": 0.593,
+    "tie": 0.035,
+    "name": "1st half"
+   },
+   "sport": "NBA",
+   "season": "regular season",
+   "start": "2026-12-15T02:00Z",
+   "away": "Timberwolves",
+   "home": "Jazz",
+   "why": "tight",
+   "board": null,
+   "lean": {
+    "team": "Timberwolves",
+    "opp": "Jazz",
+    "market": "ml",
+    "line": null,
+    "odds": -219,
+    "p": 0.669,
+    "win_p": 0.669,
+    "reasons": [
+     "the stronger team",
+     "wins inside - the glass / few 3s (beat its price 3 of 3 seasons)"
+    ]
+   }
+  },
+  {
    "id": "ncaab:401921737",
    "league": "ncaab",
    "emoji": "\ud83c\udfc0",
    "h1": {
     "team": "Oregon St",
-    "p": 0.51,
-    "tie": 0.043,
+    "p": 0.5,
+    "tie": 0.044,
     "name": "1st half"
    },
    "sport": "College Basketball",
@@ -1599,9 +1632,9 @@
     "opp": "Arizona St",
     "market": "ml",
     "line": null,
-    "odds": -125,
-    "p": 0.542,
-    "win_p": 0.542,
+    "odds": -119,
+    "p": 0.529,
+    "win_p": 0.529,
     "reasons": [
      "sharp money moving this way",
      "opponent's body clock is off",
