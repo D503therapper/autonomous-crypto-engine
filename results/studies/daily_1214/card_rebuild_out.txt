@@ -1,0 +1,59 @@
+AS POSTED:
+   | 📊 Charleston at 80 points a game against D1 teams. Belmont at 69. Ours scores more.
+   | 📅 Last time out, Charleston got a 126-65 win over Voorhees (a no-name non-D1 school).
+   | 🏦 4 wins in 5 games as the favorite for Charleston this season.
+   | 💯 Charleston's top scorer Martin Kalu is putting up 20 a night lately (5 games).
+   | ✅ Bottom line: Charleston -1.5 (+106).
+--- sports_card_sell.case_edges offered:
+--- sports_card_sell.sched_lines offered:
+--- sports_card_sell.sell_facts offered:
+       ["🪑 Belmont played their last game without Jack Smiley, their top scorer (17.9 a game).", true, "topout", ["🪑 Belmont's top scorer Jack Smiley (17.9 a game) sat out their last game.", "🪑 Jack Smiley is Belmont's top scorer at 17.9 a game and he didn't play the
+--- sports_breakdown_v24.matchup_facts offered:
+--- sports_breakdown_v24.deep_facts offered:
+       {"role": "🏦 4 wins in 5 games as the favorite for Charleston this season."}
+--- sports_breakdown_v24.fill_facts offered:
+       "🏦 4 wins in 5 games as the favorite for Charleston this season."
+       "💯 Charleston's top scorer Tavari Johnson is putting up 18 a night lately (5 games)."
+BREAKDOWN SHORT: Charleston vs Belmont (ncaab) has 4 fact lines, floor 6 - games on file: ours 11, theirs 11
+REBUILT:
+   | 📊 Charleston at 80 points a game against D1 teams. Belmont at 69. Ours scores more.
+   | 📅 Last time out, Charleston got a 126-65 win over Voorhees (a no-name non-D1 school).
+   | 🏦 4 wins in 5 games as the favorite for Charleston this season.
+   | 💯 Charleston's top scorer Tavari Johnson is putting up 18 a night lately (5 games).
+   | ✅ Bottom line: Charleston -1.5 (+106). Easy money.
+spare: []
+bd_tags: ['f_last:1', 'sell_topout:2', 'f_gpg:2', 'bottom_so:1', 'fill_star:1', 'deep_role:2']
+
+=================== Arizona St
+AS POSTED:
+   | 👌 41% from deep against D1 teams for Oregon St (122 for 294). That's a hot stretch, not who they are - it cools off.
+   | 🛡️ On the year Arizona St allows 67 a game, Oregon St 74.
+   | 🔥 Arizona St has won 3 straight (8-2).
+   | 🎟️ Arizona St beat the spread in their last 2 games - the last one laying 19.5 against Mercer, they won by 25.
+   | 📅 Fresh off an 88-63 win over Mercer for Arizona St.
+   | 🗓️ 8 wins in the last 10 for Arizona St.
+   | ✅ Bottom line: Arizona St +1.5 (-122). Arizona St the side tonight.
+--- sports_card_sell.case_edges offered:
+--- sports_card_sell.sched_lines offered:
+--- sports_card_sell.sell_facts offered:
+       ["🧲 10 more boards a game than the other team for Arizona St against D1 teams. They clean it up.", true, "glass", ["🧲 Arizona St out-rebound teams by 10 a game against D1 teams.", "🧲 Arizona St own the glass - plus 10 rebounds a game against D1 teams.", "🧲 10 
+       ["👌 41% from deep against D1 teams for Oregon St (122 for 294). That's a hot stretch, not who they are - it cools off.", true, "three_luck", ["👌 Oregon St are 122 for 294 from three against D1 teams - 41%. Nobody shoots that all year. It comes back down.", "👌 
+--- sports_breakdown_v24.matchup_facts offered:
+--- sports_breakdown_v24.deep_facts offered:
+       {"start": "🏁 The first half, last 5 games: 182 points for Arizona St, 152 against.", "cover": "🎟️ 5 covers in the last 8 for Arizona St. They been better than the book thinks."}
+--- sports_breakdown_v24.fill_facts offered:
+       "🎟️ Arizona St beat the spread in their last 2 games - the last one laying 19.5 against Mercer, they won by 25."
+       "📊 79 a game for Arizona St this year, 67 against. They outscore people."
+       "🏁 The first half, last 5 games: 182 points for Arizona St, 152 against."
+       "🎟️ 5 covers in the last 8 for Arizona St. They been better than the book thinks."
+       "💯 Paulius Murauskas been cooking for Arizona St - 27 a night over his last 5."
+REBUILT:
+   | 👌 41% from deep against D1 teams for Oregon St (122 for 294). That's a hot stretch, not who they are - it cools off.
+   | 🛡️ On the year Arizona St allows 67 a game, Oregon St 74.
+   | 🔥 Arizona St has won 3 straight (8-2).
+   | 🎟️ Arizona St beat the spread in their last 2 games - the last one laying 19.5 against Mercer, they won by 25.
+   | 📅 Fresh off a 88-63 win over Mercer for Arizona St.
+   | 🏁 The first half, last 5 games: 182 points for Arizona St, 152 against.
+   | ✅ Bottom line: Arizona St +1.5 (-122). Arizona St the side tonight.
+spare: ['🎟️ 5 covers in the last 8 for Arizona St. They been better than the book thinks.', '💯 Paulius Murauskas been cooking for Arizona St - 27 a night over his last 5.']
+bd_tags: ['bothhot:0', 'f_last:2', 'w_rolling:105', 'sell_glass:2', 'sell_three_luck:2', 'f_wall:1', 'bottom_unit_fair:0', 'fill_star:2', 'fill_pts:2', 'fill_year:2', 'fill_cov:0', 'deep_start:1', 'deep_cover:1']
