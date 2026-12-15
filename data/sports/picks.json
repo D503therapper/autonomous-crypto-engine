@@ -45558,6 +45558,7 @@
     ],
     "day_game_me": false,
     "dec": 2.06,
+    "decider": {},
     "def_first": false,
     "dog_ctx": {
      "cw5": 0,
@@ -45576,6 +45577,10 @@
     "fbs_game": null,
     "fired_on": null,
     "first_timer": false,
+    "flow": {
+     "a": "32,42",
+     "h": "42,39"
+    },
     "form_state": [
      61.0,
      1,
@@ -45673,7 +45678,7 @@
      "E. Ellis": "out"
     },
     "rested_vs_b2b": false,
-    "result": null,
+    "result": "lost",
     "revenge": false,
     "road_cm": -3.83,
     "road_games": 3,
@@ -45684,7 +45689,9 @@
     ],
     "roster_new": 0.125,
     "roster_tin": 0.671,
+    "score": "Charleston 74 @ Belmont 81",
     "season_games": null,
+    "settled": "2026-12-15T02:33Z",
     "side": "away",
     "sold": [
      "\ud83e\ude91|17.9"
@@ -45720,17 +45727,19 @@
    }
   ],
   "p_hit": 0.5,
-  "pnl": 0.0,
+  "pnl": -100.0,
   "posted": "2026-12-14T16:00Z",
   "round": 1,
+  "settled": "2026-12-15T02:33Z",
   "stack_play": {
    "line": -1.5,
    "n": 2,
    "stack": 0.05
   },
   "stake": 100.0,
-  "status": "open",
-  "tier": "value"
+  "status": "lost",
+  "tier": "value",
+  "units": 0.5
  },
  {
   "american": -122,
@@ -45782,6 +45791,15 @@
     ],
     "day_game_me": false,
     "dec": 1.819672131147541,
+    "decider": {
+     "c": "0:02",
+     "k": "",
+     "p": null,
+     "s": "83-81",
+     "type": "late",
+     "win": "home",
+     "y": null
+    },
     "def_first": false,
     "dog_ctx": {
      "cw5": 0,
@@ -45809,6 +45827,10 @@
     "fbs_game": null,
     "fired_on": null,
     "first_timer": false,
+    "flow": {
+     "a": "34,47",
+     "h": "39,44"
+    },
     "form_state": [
      25.0,
      3,
@@ -45888,7 +45910,7 @@
     "rep_off_wait": {},
     "rep_status": {},
     "rested_vs_b2b": false,
-    "result": null,
+    "result": "lost",
     "revenge": false,
     "road_opener": false,
     "roster_cut": [
@@ -45897,7 +45919,9 @@
     ],
     "roster_new": 0.171,
     "roster_tin": 0.769,
+    "score": "Arizona St 81 @ Oregon St 83",
     "season_games": null,
+    "settled": "2026-12-15T05:14Z",
     "side": "away",
     "sold": [
      "\ud83d\udc4c|41,1,122,294",
@@ -45937,16 +45961,18 @@
   ],
   "midday": true,
   "p_hit": 0.5,
-  "pnl": 0.0,
+  "pnl": -100.0,
   "posted": "2026-12-14T16:22Z",
   "round": 1,
+  "settled": "2026-12-15T05:14Z",
   "stack_play": {
    "line": 1.5,
    "n": 3,
    "stack": 0.07
   },
   "stake": 100.0,
-  "status": "open",
-  "tier": "value"
+  "status": "lost",
+  "tier": "value",
+  "units": 0.5
  }
 ]

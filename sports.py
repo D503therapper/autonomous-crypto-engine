@@ -237,6 +237,9 @@ def hold_memory(cands, model, now, iso):
         rec = seen.get(key)
         if not rec:
             continue
+        if any(c.get("hurt_weighed") for c in cs):           # 🏒 12/15: not a clean read - the men are still on the report,
+            seen.pop(key, None)                              # the hockey hold just no longer reads them (NHL_HOLD_KEY_FROM)
+            continue
         try:
             then = datetime.strptime(rec["at"][:16], "%Y-%m-%dT%H:%M").replace(tzinfo=timezone.utc)
             age = (now - then).total_seconds() / 3600
@@ -800,7 +803,77 @@ def ol_gap_penalty(lg, n_me, n_opp, day="", dog=True):
     return OL_GAP_PTS if (n_me or 0) - (n_opp or 0) >= OL_GAP_MIN else 0.0
 
 
-def hurt(g, side, injuries):
+NHL_HOLD_KEY_FROM = "2026-12-16"   # 🏒 12/15 FABLE - THE OWNER'S OPEN DECISIONS (the owner, 12/15: "you need to run Fable, and
+NHL_HOLD_TOP_TOI = 3               # Fable makes the call on what makes us the most money"; results/studies/decisions_1215/,
+NHL_HOLD_TOP_PTS = 3               # the 12/14 daily study S1 - the hold's first study): IN HOCKEY THE "2+ MEN OUT = NO UNITS"
+#   HOLD (and the "more banged-up team" hold) STAYS ONLY WHEN A KEY MAN IS AMONG THE MISSING - one of the team's three
+#   top ice-time skaters, its three top point men (the men sports_absences.penalty weighs) or its #1 goalie, out /
+#   doubtful / questionable / day-to-day on the report. Everyone else is WEIGHED, never a block - football's 10/4 rule
+#   and the NBA's 10/28 rule, in the last sport that still blocked. By the box 2021-26 at the early price the dog with
+#   2+ everyday skaters who sat its last game won 453 of 1,171 where the price expected 454.6 (-4.5% against -4.6% for
+#   every dog - the hold buys nothing); with its three top ice-time men all in 278 of 660 against 261.4 (+2.8%); with one
+#   of them missing 175 of 511 against 193.2 (-13.9% - the half the hold keeps, and the 12/2 -1 reads). The small
+#   favorite with 2+ sat 357 of 684 against 360.2. Every hockey number the sizes stand on (the Dog, the runner-up, the
+#   floor's hockey dogs +15.5%, the favorite value play) was replayed with NO injury report - the hold was taking plays
+#   out of the engine's best sport (live 34-15, +19.2u since 10/25) that its own replays count as winners; on 12/14 it
+#   held three sides, on 12/11 two. For a game on / after this Pacific day; a side with no box scores keeps the old
+#   rule (who plays is unknown); baseball keeps it (not studied). No read, price or size moves - the side simply reaches
+#   the same Dog / runner-up / floor / value-play checks every other side does; a posted pick is untouched. THE JUDGE:
+#   the tracker's 12/14 "hold's judge" tag (sports_leads) logs every hockey dog the old hold would have kept off (stamp hurt_weighed) at the
+#   8 AM price - at 60 graded, -15% or worse against its prices = the hold comes back (None here). None = the old hold.
+
+
+def nhl_key_men(g, side):
+    """🏒 12/15: the normalized names of a hockey side's KEY men - its NHL_HOLD_TOP_TOI skaters with the most ice time a
+    game they dressed for (in 30%+ of the team's last 10 box scores), its NHL_HOLD_TOP_PTS point men over those games
+    and its #1 goalie (the most starts). None = no box scores on file - nothing is claimed, the old hold stands."""
+    import json as _json
+    import sports_absences as sa
+    try:
+        last = sa._real(None, "nhl", str(g[side]), g.get("start") or "9")[-sa.MATTERS_WINDOW["nhl"]:]
+    except Exception:                                        # noqa: BLE001 - can't read the boxes: unknown
+        return None
+    tot, pos_of, starts = {}, {}, {}
+    for _, _, rs in last:
+        for r in rs:
+            try:
+                st = _json.loads(r.get("stats") or "{}")
+            except ValueError:
+                continue
+            p = sa._nm(r["player"])
+            pos_of[p] = str(r.get("pos") or "").upper()
+            t = tot.setdefault(p, {"toi": 0.0, "gp": 0, "pts": 0.0})
+            toi = sa._toi(st.get("timeOnIce"))
+            t["toi"] += toi
+            t["gp"] += 1 if toi > 0 else 0
+            t["pts"] += sa._num(st.get("goals")) + sa._num(st.get("assists"))
+            if str(r.get("starter")) == "1":
+                starts[p] = starts.get(p, 0) + 1
+    sk = [p for p in tot if pos_of.get(p) != "G" and tot[p]["gp"] >= max(1, round(0.3 * len(last)))]
+    if len(sk) < NHL_HOLD_TOP_TOI:
+        return None
+    toi = sorted(sk, key=lambda p: -tot[p]["toi"] / tot[p]["gp"])[:NHL_HOLD_TOP_TOI]
+    pts = [p for p in sorted(sk, key=lambda p: -tot[p]["pts"]) if tot[p]["pts"] > 0][:NHL_HOLD_TOP_PTS]
+    g1 = sorted((p for p in tot if pos_of.get(p) == "G"), key=lambda p: (-starts.get(p, 0), -tot[p]["toi"]))[:1]
+    return set(toi) | set(pts) | set(g1)
+
+
+def nhl_hold_weighed(g, side, injuries):
+    """🏒 12/15: is this hockey side's "2+ men out" hold OFF - a game from NHL_HOLD_KEY_FROM, box scores that say who its
+    key men are (nhl_key_men), and none of them on the report as out / doubtful / questionable / day-to-day / on
+    injured reserve? Then its other absences are weighed, never a block. Unknown = False (the old hold)."""
+    if not NHL_HOLD_KEY_FROM or g.get("league") != "nhl" or (pt_day(g) or "") < NHL_HOLD_KEY_FROM:
+        return False
+    key = nhl_key_men(g, side)
+    if not key:
+        return False
+    import sports_absences as sa
+    rows = sd._team_rows((injuries or {}).get("nhl"), g[side], g[side + "_name"])
+    bad = sd.SHORT_TERM + sd.UNSURE + sd.LONG_OUT
+    return not any(any(x in str(r[2]).lower() for x in bad) and sa.match(r[0], key) for r in rows)
+
+
+def hurt(g, side, injuries, weigh=True):
     """Players out / doubtful (2+) or questionable (4+) the engine doesn't weigh yet (10/2, the owner: "if the running
     backs are out and the wide receivers are out and they got a bunch of backups, that changes everything"): a side like
     that never carries units - a lean at most, and its card names who's out. Season-long absences are already in the
@@ -817,6 +890,8 @@ def hurt(g, side, injuries):
         return []
     if reg and g["league"] == "nba" and NBA_HURT_WEIGHED:    # 🏀 10/28: hoops with box scores - WEIGHED (the top scorers
         return []                                            # by sports_absences.penalty, -9 / -11), never a block
+    if reg and weigh and nhl_hold_weighed(g, side, injuries):   # 🏒 12/15: hockey - no key man among the missing:
+        return []                                            # WEIGHED, never a block (weigh=False = what the old hold read)
     if reg:                                                  # football / hoops: only players who actually play count
         rows = [r for r in rows if sports_absences.match(r[0], reg)]   # (10/3 - a college report lists walk-ons and
         #   redshirts); a regular ruled out long-term (injured reserve, out for the season) just PLAYED - a fresh hole
@@ -1243,6 +1318,8 @@ def candidates(games, model, now=None, day=None, injuries=None):
         ph, ph_own = _shifted(ph, s_ml), _shifted(ph_own, s_ml)
         waiting = waiting_on(g, injuries)
         hurt_ = {sd_: hurt(g, sd_, injuries) for sd_ in ("home", "away")}
+        nhl_w = {sd_: lg == "nhl" and nhl_hold_weighed(g, sd_, injuries) for sd_ in ("home", "away")}   # 🏒 12/15
+        was_held = {sd_: hurt(g, sd_, injuries, weigh=False) if nhl_w[sd_] else [] for sd_ in ("home", "away")}
         news = sports_news.load()
         drama = {side: fresh_drama(sports_news.drama(news, lg, g[side], name=g.get(side + "_name") or "?",
                                                      others=team_names.get(lg, ())), lg, g[side], g["start"])
@@ -1265,7 +1342,10 @@ def candidates(games, model, now=None, day=None, injuries=None):
                 fbs_game = None
         for side in ("home", "away"):
             other = "away" if side == "home" else "home"
-            if n_out[side] - n_out[other] > MAX_EXTRA_OUT and not hurt_[side] and not weighed[side]:   # the more banged-up team: never
+            if n_out[side] - n_out[other] > MAX_EXTRA_OUT and not hurt_[side] and not weighed[side] and nhl_w[side] \
+                    and not was_held[side]:                   # 🏒 12/15: hockey, no key man missing - weighed; the tag's stamp
+                was_held[side] = [f"{n_out[side]} players out ({n_out[other]} for {g[other + '_name']})"]
+            if n_out[side] - n_out[other] > MAX_EXTRA_OUT and not hurt_[side] and not weighed[side] and not nhl_w[side]:   # the more banged-up team: never
                 hurt_[side] = [f"{n_out[side]} players out ({n_out[other]} for {g[other + '_name']})"]   # units (10/2:
                 #                                    a lean still fills the board - its card names who's out)
             team, opp = (g["home_name"], g["away_name"]) if side == "home" else (g["away_name"], g["home_name"])
@@ -1279,7 +1359,7 @@ def candidates(games, model, now=None, day=None, injuries=None):
                     "start": g["start"], "reasons": true_reasons(_reasons(side, f, g, lg, params,
                                                                           p_side=None if ph is None else (ph if side == "home" else 1 - ph)),
                                                                  games, g),   # (11/16: never a stale "revenge game")
-                    "waiting": waiting, "hurt": hurt_[side], "intl": str(g.get("intl")) == "1", "country": g.get("country", ""),
+                    "waiting": waiting, "hurt": hurt_[side], "hurt_weighed": was_held[side], "intl": str(g.get("intl")) == "1", "country": g.get("country", ""),
                     "lost_last": lost_last_in_series(games, g, side),
                     "opp_lost_last": lost_last_in_series(games, g, "away" if side == "home" else "home"),
                     "road_opener": side == "away" and home_opener(games, g),
@@ -10902,6 +10982,9 @@ def post_board(games, model, picks, now, day, force=False):
             print(f"   no units on {c['team']}: missing {', '.join(c['hurt'][:4])}"
                   + (" (on the report last read, off it this one - a hold needs two clean reads in a row)"
                      if c.get("hurt_kept") else ""))
+        elif c.get("hurt_weighed") and c.get("market") == "ml":
+            print(f"   🏒 units stay on {c['team']}: missing {', '.join(c['hurt_weighed'][:4])} - none of them a top "
+                  "ice-time man, a top scorer or the #1 goalie (weighed, never a block - 12/15)")
     try:                                                     # 🧪 the lead tracker (for Claude, not the dashboard)
         import sports_leads
         sports_leads.log(iso, cands, sys.modules[__name__])

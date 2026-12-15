@@ -35848,6 +35848,102 @@ def test_daily_1214_the_top_scorer_who_sat_by_the_result_and_the_hockey_hold_are
         assert nm not in src, nm
 
 
+def test_decisions_1215_the_hockey_hold_stays_only_when_a_key_man_is_missing_from_the_12_16_games():
+    """12/15 FABLE - THE OWNER'S OPEN DECISIONS (the owner, 12/15: "you need to run Fable, and Fable makes the call on
+    what makes us the most money"; results/studies/decisions_1215/). The one thing wired: hockey's "2+ men out = no
+    units" hold (the last sport that still blocked - football went to a weight 10/4, the NBA 10/28) stays only when a
+    KEY man is among the missing - a top-3 ice-time skater, a top-3 point man or the #1 goalie. The 12/14 daily S1: the
+    held dog wins what its price says (453 of 1,171 against 454.6), +2.8% on 660 with its top ice-time men all in, and
+    every hockey replay the sizes stand on ran with no injury report. From the games of the 12/16 Pacific day; no box
+    scores = the old rule; baseball keeps it; no read, price or size moves; the tracker's tag is the judge."""
+    import inspect
+    import json as _j
+    import sports_absences as A
+    import sports_leads as sl
+    assert sports.NHL_HOLD_KEY_FROM == "2026-12-16" and sports.NHL_HOLD_TOP_TOI == 3 and sports.NHL_HOLD_TOP_PTS == 3
+    keep, keep_from = dict(A._TEAM), sports.NHL_HOLD_KEY_FROM
+    men = [("Top Dman", "D", "25:00", 0), ("Top Center", "C", "22:00", 1), ("Top Wing", "LW", "21:00", 1),
+           ("Second Dman", "D", "19:00", 0), ("Sniper", "RW", "13:00", 2), ("Third Liner", "C", "12:00", 0),
+           ("Fourth Liner", "LW", "9:00", 0), ("Depth Dman", "D", "14:00", 0)]
+
+    def rows(gid, start):
+        out = [{"gid": gid, "start": start, "team": "1", "player": n, "pos": pos,
+                "stats": _j.dumps({"timeOnIce": toi, "goals": str(pts), "assists": "0"})} for n, pos, toi, pts in men]
+        return out + [{"gid": gid, "start": start, "team": "1", "player": "Number One", "pos": "G", "starter": "1",
+                       "stats": _j.dumps({"timeOnIce": "60:00", "saves": "28"})}]
+    try:
+        A._TEAM["nhl"] = {"1": [(f"2026-12-{i:02d}T03:00Z", f"g{i}", rows(f"g{i}", f"2026-12-{i:02d}T03:00Z")) for i in range(1, 11)]}
+        on = {"league": "nhl", "home": "1", "away": "2", "home_name": "Sabres", "away_name": "Flames", "start": "2026-12-17T03:00Z"}
+        off = dict(on, start="2026-12-16T03:00Z")                 # 7 PM Pacific on 12/15: the day before the rule
+        rep = lambda ps: {"nhl": {"1": ps}}
+        two = [("Third Liner", "C", "Out"), ("Fourth Liner", "LW", "Out")]
+        assert sports.nhl_key_men(on, "home") == {"top dman", "top center", "top wing", "sniper", "number one"}
+        assert sports.hurt(off, "home", rep(two)) == ["Third Liner", "Fourth Liner"]          # before the 12/16 games: the hold
+        assert not sports.nhl_hold_weighed(off, "home", rep(two))
+        assert sports.nhl_hold_weighed(on, "home", rep(two)) and sports.hurt(on, "home", rep(two)) == []   # weighed, never a block
+        assert sports.hurt(on, "home", rep(two), weigh=False) == ["Third Liner", "Fourth Liner"]   # (what the old hold read - the tag's stamp)
+        three = two + [("Depth Dman", "D", "Out")]
+        assert sports.hurt(on, "home", rep(three)) == []                                     # three depth men: still no key man
+        dtd = [(n, "F", "Day-To-Day") for n in ("Third Liner", "Fourth Liner", "Depth Dman", "Second Dman")]
+        assert sports.hurt(on, "home", rep(dtd)) == [] and len(sports.hurt(off, "home", rep(dtd))) == 4   # the 4+ questionable half too
+        # a KEY man among the missing: the hold stays, exactly as before
+        for key_row in (("Top Dman", "D", "Out"), ("Top Wing", "LW", "Day-To-Day"), ("Sniper", "RW", "Questionable"),
+                        ("Number One", "G", "Out"), ("Top Center", "C", "Injured Reserve")):
+            assert not sports.nhl_hold_weighed(on, "home", rep(two + [key_row])), key_row
+            assert sports.hurt(on, "home", rep(two + [key_row]))[:2] == ["Third Liner", "Fourth Liner"], key_row
+        assert sports.hurt(on, "home", rep([("Top Dman", "D", "Out")])) == []                # one man out was never a hold
+        assert sports.hurt(on, "away", rep(two)) == []                                       # the other side: nobody listed
+        # no box scores: who plays is unknown - the old rule
+        A._TEAM["nhl"] = {}
+        assert sports.nhl_key_men(on, "home") is None and not sports.nhl_hold_weighed(on, "home", rep(two))
+        assert sports.hurt(on, "home", rep(two)) == ["Third Liner", "Fourth Liner"]
+        A._TEAM["nhl"] = {"1": [(f"2026-12-{i:02d}T03:00Z", f"g{i}", rows(f"g{i}", f"2026-12-{i:02d}T03:00Z")) for i in range(1, 11)]}
+        # the switch: None = the old hold
+        sports.NHL_HOLD_KEY_FROM = None
+        assert sports.hurt(on, "home", rep(two)) == ["Third Liner", "Fourth Liner"]
+        sports.NHL_HOLD_KEY_FROM = keep_from
+        # hockey only
+        assert not sports.nhl_hold_weighed(dict(on, league="mlb"), "home", {"mlb": {"1": two}})
+    finally:
+        A._TEAM.clear(); A._TEAM.update(keep)
+        sports.NHL_HOLD_KEY_FROM = keep_from
+    # the "more banged-up team" hold reads the same rule, and the side the hold let through carries its stamp
+    src = inspect.getsource(sports)
+    assert "and not weighed[side] and not nhl_w[side]:" in src and '"hurt_weighed": was_held[side]' in src
+    # the judge: the tracker's tag logs the side the old hold would have kept off (the board's candidates carry no "hurt")
+    day = "2026-12-17T03:00Z"
+    c = {"market": "ml", "league": "nhl", "side": "home", "odds": 124, "start": day, "game_id": "nhl:h", "hurt": [],
+         "hurt_weighed": ["Third Liner", "Fourth Liner"], "top_sat_last": 0}
+    assert sl.daily_1214_tags(c, sports) == [sl.NHL_HELD_DOG_TAG] and sl.NHL_HELD_DOG_TAG in sl.tags(c, sports)
+    assert sl.daily_1214_tags(dict(c, hurt_weighed=[]), sports) == []
+    # a hold the rule lifted is not "a clean read": the two-clean-reads memory lets it go at once
+    now = datetime(2026, 12, 16, 16, 0, tzinfo=timezone.utc)
+    model = {"hold_seen": {"nhl|1": {"men": ["Third Liner", "Fourth Liner"], "at": "2026-12-15T16:00Z", "clean": 0}}}
+    cand = {"league": "nhl", "team_id": "1", "hurt": [], "hurt_weighed": ["Third Liner", "Fourth Liner"]}
+    assert sports.hold_memory([cand], model, now, "2026-12-16") == [] and not cand["hurt"] and "nhl|1" not in model["hold_seen"]
+    model = {"hold_seen": {"nhl|1": {"men": ["Top Dman", "Top Wing"], "at": "2026-12-15T16:00Z", "clean": 0}}}
+    cand = {"league": "nhl", "team_id": "1", "hurt": [], "hurt_weighed": []}
+    assert sports.hold_memory([cand], model, now, "2026-12-16") == ["nhl|1"] and cand["hurt"] == ["Top Dman", "Top Wing"]   # a real hold: as built
+
+
+def test_decisions_1215_what_fable_left_as_it_is_stays_as_it_is():
+    """12/15 FABLE - THE OWNER'S OPEN DECISIONS: every other open item was decided "leave it" on its numbers
+    (results/studies/decisions_1215/README.md) - pinned here so a later session does not re-open one without new games:
+    the altitude over stays 1u to its judge at 50 (the rule 512-351 +13.1%; ½u = +1.9u instead of +3.7u over the next
+    28), the hockey Dog +100..+150 stays 2u (1u = -3.5u a year; ½u under the weighed read: a random draw as bad 16%),
+    the ⭐'s 2u raise stays (a pure label = -5.1u a year), the 🔍 hoops gap play keeps its 2u at a read of 6+ (1u flat =
+    -1.2u a year), the suspension hold stays on, the NBA second-night dog keeps its -1 and no hold, the top-scorer term
+    and the glass stay in the spread stack, football's "sharp money" reason stays as built."""
+    import sports_early as se
+    assert se.ALT_1U_FROM == "2026-11-13" and se.ALT_OVER_QUIT == (50, -0.05)
+    assert sports.DOG_SHORT_UNITS == 2.0 and sports.DOG_SHORT_MAX == 150
+    assert sports.BEST_2U_KINDS_FROM == "2026-12-01" and sports.BEST_UNITS_1117 == 2.0
+    assert sports.NCAAB_GAP_UNITS_2U == 2.0
+    assert sports.SUSP_HOLD_FROM == "2026-12-07"
+    assert sports.NBA_SECOND_NIGHT_FROM == "2026-12-02" and sports.NBA_SECOND_NIGHT_PTS == 1
+    assert sports.NCAAB_ACROSS_TOP_OUT_W == 0.03 and sports.NCAAB_REB_W == 0.02
+
+
 if __name__ == "__main__":
     os.environ.pop("ODDS_API_KEY", None)                 # (11/2: tests never spend the owner's Odds API credits)
     import sports_http as _sh
