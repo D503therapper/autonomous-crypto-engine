@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-15T18:53Z",
+ "updated": "2026-12-15T18:56Z",
  "games": [
   {
    "id": "ncaab:401919854",
@@ -56,8 +56,8 @@
    "away": "LeTourneau",
    "home": "UT Arlington",
    "h1": null,
-   "why": "started",
-   "done": false,
+   "why": "final",
+   "done": true,
    "board": null,
    "lean": null
   },
@@ -99,7 +99,7 @@
    "emoji": "\ud83c\udfc0",
    "h1": {
     "team": "Siena",
-    "p": 0.678,
+    "p": 0.685,
     "tie": 0.038,
     "name": "1st half"
    },
@@ -108,20 +108,18 @@
    "start": "2026-12-15T22:00Z",
    "away": "Siena",
    "home": "Monmouth",
-   "why": "tight",
+   "why": "coin_flip",
    "board": null,
    "lean": {
-    "team": "Siena",
-    "opp": "Monmouth",
-    "market": "ml",
-    "line": null,
-    "odds": -293,
-    "p": 0.756,
-    "win_p": 0.756,
+    "team": "Monmouth",
+    "opp": "Siena",
+    "market": "spread",
+    "line": 7.5,
+    "odds": -114,
+    "p": 0.5,
+    "win_p": 0.239,
     "reasons": [
-     "the stronger team",
-     "rolling off a blowout win",
-     "sharp money moving this way"
+     "the other side has beaten its spreads by 9.0 more a game this season - the market chases that too far (8 of 8 seasons)"
     ]
    }
   },
