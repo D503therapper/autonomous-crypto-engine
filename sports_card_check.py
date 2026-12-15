@@ -1009,10 +1009,12 @@ ZERO_NET = re.compile(r"(?<![\d.])[+-]0(?:\.0)?(?![\d.])")
 H2H_W = re.compile(r"last time these two met|the last meeting|these two already (?:met|played)|^🆚", re.I)
 H2H_GARBLE = re.compile(r"\bgot [\w.' ]+ last time these two met, an? \d+-\d+ loss to\b")
 _TEAM_RX = r"([A-Z][\w.'&-]*(?: [A-Z0-9][\w.'&-]*){0,3}?)"
-B2B_SAID = re.compile(r"(?:\b[Tt]he )?" + _TEAM_RX + r" (?:played|were on the ice) (?:last night|yesterday)|"
-                      r"[Ss]econd night (?:in a row|of a back-to-back) for (?:the )?" + _TEAM_RX + r"(?=[,. ]|$)|"
+B2B_SAID = re.compile(r"(?:\b[Tt]he )?" + _TEAM_RX + r" (?:played|were on the ice) (?:last night|yesterday|earlier today)|"
+                      r"[Ss]econd (?:night (?:in a row|of a back-to-back)|game (?:in two days|today|of a back-to-back)) for (?:the )?"
+                      + _TEAM_RX + r"(?=[,. ]|$)|"
                       r"(?:\b[Tt]he )?" + _TEAM_RX + r" (?:is |are )?on a back-to-back")
-B2B_ANY = re.compile(r"played (?:last night|yesterday)|on the ice last night|second night (?:in a row|of a back-to-back)|"
+B2B_ANY = re.compile(r"played (?:last night|yesterday|earlier today)|on the ice (?:last night|yesterday|earlier today)|"
+                     r"second night (?:in a row|of a back-to-back)|second game (?:in two days|today|of a back-to-back)|"
                      r"on a back-to-back", re.I)
 ROAD_NTH = re.compile(r"(\d)(?:st|nd|rd|th) road game in 6 days")
 ROAD_N = re.compile(r"(\d) road games in (?:the last )?6 days")
@@ -1280,6 +1282,43 @@ def we_played_too(line, leg, games):
     return new, Q_US_YDAY
 
 
+Q_DAY_GAME = "says last night - the first game of the back-to-back was a day game (said as it was played)"
+
+
+def day_game_said(line, leg, games):
+    """☀️ 12/15 (the board check - the Flames +136 2u Dog card: "Colten Ellis was in net for Sabres last night" /
+    "Sabres played last night"; the Sabres' last game started at 2 PM Eastern in Ottawa, 29 hours before this puck
+    drop - a back-to-back by the clock, never "last night"). A line that says "last night" / "second night in a row"
+    of a team whose last game (inside the back-to-back clock) started before sports_breakdown_v24.NIGHT_FROM_H on its
+    own building's clock is said as it was played - "yesterday afternoon", "yesterday", "earlier today", "second game
+    in two days" (sports_breakdown_v24.game_when / said_when) -> (the line, what was caught). Pinned to the team the
+    line names; a line that names a team that really played at night is left alone; no clock on file = left alone.
+    Words only, every render - an older card is fixed on the page; the pick and the read never change."""
+    t = str(line or "")
+    if not DERIVED_CHECK or not games or '"' in t:
+        return line, ""
+    try:
+        import sports_breakdown_v24 as v
+        if not v.YDAY_SAID or not v.NIGHT_SAID.search(t):
+            return line, ""
+        g = games.get(leg.get("game_id"))
+        whens = []
+        for w in ("us", "them"):
+            f = team_facts(games, leg, w)
+            ok = f and not f.get("unseen") and f.get("season") and f.get("hours") is not None and f["hours"] <= v.B2B_HOURS
+            whens.append(v.game_when(f["season"][-1], g) if ok else None)
+        names = [[str(leg.get("team") or "").lower()], [str(leg.get("opp") or "").lower()]]
+        low = t.lower()
+        said = [i for i in (0, 1) if names[i][0] and _named(names[i], names[1 - i], low)]
+        pool = [whens[i] for i in (said or (1, 0)) if whens[i]] if said else [w for w in (whens[1], whens[0]) if w]
+        if not pool or "night" in pool:
+            return line, ""
+        new = v.said_when(t, pool[0])
+    except Exception:                                        # noqa: BLE001 - the check never breaks a card
+        return line, ""
+    return (new, Q_DAY_GAME) if new != t else (line, "")
+
+
 def rest_talk(line, leg, games):
     """'' or why not: REST TALK ONLY ON A BACK-TO-BACK in the every-other-night leagues (11/15, Victor: "Both teams rested
     lol" - sports_breakdown_v24.REST_B2B_ONLY). The breakdown stopped writing it 11/15; this takes it off a card that
@@ -1528,6 +1567,10 @@ def check(pk, leg, lines, games=None, why="", where="render"):
             new, yw = we_played_too(new, leg, games)
             if yw:
                 w = "; ".join(y for y in (w, yw) if y)
+        if new:                                             # ☀️ 12/15: "last night" only after a night game - the
+            new, gw = day_game_said(new, leg, games)        #  bottom line too
+            if gw:
+                w = "; ".join(y for y in (w, gw) if y)
         if new and not BOTTOM.match(new):                   # (11/17: the derived facts + the sense check)
             dw = sense(new, leg) or derived(new, leg, games) or contra.get(x) or contra.get(new) \
                 or sell_numbers(new, leg, games)             # (🗣️ 11/22: a box-score line's numbers, re-derived)
@@ -1687,6 +1730,10 @@ def check_one(pk, leg, line, games=None, where="render"):
         new, yw = we_played_too(new, leg, games)
         if yw:
             w = add(yw)
+    if new:                                                  # ☀️ 12/15: "last night" only after a night game
+        new, gw = day_game_said(new, leg, games)
+        if gw:
+            w = add(gw)
     if new:                                                  # (11/17: the derived facts + the sense check)
         dw = sense(new, leg) or derived(new, leg, games)
         if dw:
@@ -1887,6 +1934,10 @@ def early_lines(p, lines, where="render", games=None):
         except Exception:                                    # noqa: BLE001
             pass
         y, w = wording(y, cx, leg) if y else (y, "")
+        if y and games and not p.get("result"):              # ☀️ 12/15: "last night" only after a night game
+            y, gw = day_game_said(y, leg, games)
+            if gw:
+                w = "; ".join(z for z in (w, gw) if z)
         if y and games and not p.get("result"):              # (a graded play's row is history - left as it posted)
             lead, parts = _sentences(y)
             keep = []

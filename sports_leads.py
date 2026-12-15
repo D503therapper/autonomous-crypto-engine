@@ -577,6 +577,7 @@ def tags(c, sports):
     t += daily_1205_tags(c, sports)                          # 12/5 daily studies: the weak building (the built weights' two records) + the early league game, the short night, AFC-NFC, the game after the best - LEADS
     t += daily_1206_tags(c, sports)                          # 12/6 daily studies: the side the card's threes edge would sell - two LEADS
     t += daily_1214_tags(c, sports)                          # 12/14 daily studies: the top scorer who sat, by the result without him + the hockey hold's judge - LEADS
+    t += daily_1215_tags(c, sports)                          # 12/15 daily studies: the NBA back-to-back that opened with a day game (a LEAD)
     t += daily_1119_tags(c, sports)                          # 11/19 daily studies: the NHL dog off a wire-to-wire win vs
     #                                                          a team that never led, the hoops two-scorer dog (two LEADS)
     return t + sharp
@@ -1215,6 +1216,36 @@ NFL_CROSS_HOME_DOG_TAG = "NFL home dog in a cross-conference game (fade) (lead)"
 NFL_FACED_BEST_DOG_TAG = "NFL dog whose last game was against a top-tenth team (fade) (lead)"   # S7: 37 of 133 against 47.0 (z -1.8),
 #   -29.3% (train -19.2% / held -37.8%; on the road in that game 13 of 64; the first fair number 32 of 103 against 37.5,
 #   college football's 39 of 134 against 46.7). Judge at 30.
+
+
+DAILY_1215_FROM = "2026-12-16"   # 12/15 daily studies (results/studies/daily_1215/ S2 / S3 / f1): logs from the 12/16 games.
+#   LEADS only - sports.mark_1215's stamps (b2b_first / opp_b2b_first), never read by the board. An NBA back-to-back that
+#   opened with a DAY game (the first game started before 5 PM on its own building's clock) does not play like one:
+NBA_DAY_SECOND_DOG_TAG = "NBA dog on the second night of a back-to-back that opened with a day game, the 8 AM price (lead - the -1's weak half)"
+#   31 of 74 where the early price expected 25.4, +19.3% (the paid 8 AM look +27.9% on 32, ESPN's open +12.9% on 42)
+#   against 323 of 1,012 where it expected 356.2 after a night game (-14.4%, a price-matched set as bad 29 of 2,000);
+#   every price 71 of 132 against 60.6. The built -1 (sports.NBA_SECOND_NIGHT_PTS) sits on both. Judge at 30 graded:
+#   +10% or better = the five checks for taking the -1 off after a day game; -10% or worse = dropped.
+NBA_ACROSS_DAY_SECOND_SPREAD_TAG = "NBA spread side across a team on a back-to-back that opened with a day game (fade) (lead)"
+#   the rested side across one covered -14.3% on 185 at the close (train -6.5% / held 2022-26 every season down, z
+#   -2.0); across a night-first back-to-back -3.1% on 2,176 (the base). Judge at 40 graded: under 45% covered = the
+#   five checks for a spread rank weight; 52%+ = dropped.
+
+
+def daily_1215_tags(c, sports):
+    """12/15 daily studies: two NBA LEADS off sports.mark_1215's stamps - never read by the board. A spread side gets
+    the spread tag only (spread_tags calls this - the 12/14 lesson), a moneyline dog the dog tag only."""
+    try:
+        if (sports.pt_day(c) or "") < DAILY_1215_FROM or c.get("league") != "nba":
+            return []
+        mk, o = c.get("market", "ml"), c.get("odds") or 0
+        if mk == "spread":
+            return [NBA_ACROSS_DAY_SECOND_SPREAD_TAG] if c.get("opp_b2b_first") == "day" and not c.get("b2b_first") else []
+        if mk == "ml" and 100 <= o <= 350 and c.get("b2b_first") == "day":
+            return [NBA_DAY_SECOND_DOG_TAG]
+        return []
+    except Exception:                                        # noqa: BLE001 - a lead never breaks the board
+        return []
 
 
 SPREAD_REACH = True              # 📒 12/14: spread_tags calls the 12/4 / 12/5 / 12/6 / 12/14 tag functions (False = as before)
@@ -2387,6 +2418,7 @@ def spread_tags(c, sports):
         t += daily_1205_tags(c, sports)                      # 12/5 DAILY: the weak building (the rank weight's judge) + the early league game, the short night
         t += daily_1206_tags(c, sports)                      # 12/6 DAILY: the spread side the card's threes edge would sell (a LEAD)
         t += daily_1214_tags(c, sports)                      # 12/14 DAILY: the spread side across a top scorer who sat a game his team WON (the stack fact's weak half)
+        t += daily_1215_tags(c, sports)                      # 12/15 DAILY: the spread side across an NBA back-to-back that opened with a day game (a LEAD)
     return t
 
 

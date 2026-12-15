@@ -2070,6 +2070,19 @@ def breakdown(leg, games, elo, injuries, used=None):
         lines = whole_card(lines, leg, v, us, lg, g, side, games)
     except Exception:                                     # noqa: BLE001 - the write-up never breaks on its own tidy-up
         pass
+    try:                                                  # ☀️ 12/15: "last night" only when the first game of the
+        _uw, _tw = b2b_whens(start, ours, theirs, g)      #  back-to-back was a night game (YDAY_SAID) - the last step,
+        _cw = card_when(_uw, _tw)                         #  so every pool, the line under the pick, the ways-to-say
+        if _cw:                                           #  lists and the spares all say the same true thing
+            leg["b2b_when"] = _cw
+            lines = said_when(lines, _cw)
+            for _k in ("why_line", "fact", "facts", "spare"):
+                if leg.get(_k):
+                    leg[_k] = said_when(leg[_k], _cw)
+        else:
+            leg.pop("b2b_when", None)
+    except Exception:                                     # noqa: BLE001 - words only, never breaks a card
+        pass
     if len(lines) - 1 < short_floor:                      # (never padded with filler: the log says the facts ran out)
         print(f"BREAKDOWN SHORT: {us} vs {them} ({lg}) has {len(lines) - 1} fact lines, floor {short_floor} - "
               f"games on file: ours {len(s_ours)}, theirs {len(s_theirs)}", flush=True)
@@ -4141,6 +4154,83 @@ def not_tonight(x):
     return re.sub(r"\btonight\b", "today", x)
 
 
+YDAY_SAID = True       # ☀️ 12/15 (the board check - the Flames +136 2u Dog card: "Colten Ellis was in net for Sabres last
+#   night" and "Sabres played last night" - the Sabres' last game was a 2 PM Eastern start in Ottawa, 29 hours before
+#   this puck drop: a back-to-back by the clock, and NOT "last night" to anybody who watched it that afternoon; about
+#   1 hockey back-to-back in 6 and 1 NBA one in 10 opens with a day game). A back-to-back line says WHEN the first game
+#   was by the clock on the wall of the building it was played in (the game row's tzo): a start from NIGHT_FROM_H on is
+#   "last night", noon to then "yesterday afternoon", before noon "yesterday", the same local day "earlier today"; "second
+#   night in a row" is said only of two night games. Every pool keeps writing "last night" and the write-up's last
+#   step (breakdown -> said_when) and the page's check (sports_card_check.day_game_said, every render - an older
+#   card's words are fixed on the page) turn it into what happened. No clock on file = the words as written. Words
+#   only: the back-to-back is still read by the 29-hour clock, no weight, read or pick moves. False = as before.
+NIGHT_FROM_H = 17      # a game that started at 5 PM or later on its own building's clock was played "last night"
+WHEN_WORD = {"afternoon": "yesterday afternoon", "day": "yesterday", "today": "earlier today"}
+
+
+def game_when(prev, g=None):
+    """When a team's last game ('prev', a game row) was played, as a fan would say it before the game 'g': 'night' (a
+    start from NIGHT_FROM_H on its own building's clock, the day before), 'afternoon' (noon to then), 'day' (before
+    noon), 'today' (the same local day as g - a doubleheader) - or None when the row carries no clock (tzo)."""
+    try:
+        tz = float(prev.get("tzo"))
+        loc = _t(prev["start"]) + timedelta(hours=tz)
+    except (TypeError, ValueError, KeyError, AttributeError):
+        return None
+    try:
+        now = _t(g["start"]) + timedelta(hours=float(g.get("tzo") if g.get("tzo") not in (None, "") else tz))
+        if now.date() == loc.date():
+            return "today"
+    except (TypeError, ValueError, KeyError, AttributeError):
+        pass
+    h = loc.hour + loc.minute / 60
+    return "night" if (h >= NIGHT_FROM_H or h < 4) else "afternoon" if h >= 12 else "day"
+
+
+_NIGHT_RX = (
+    (re.compile(r"\b([Ss])econd night in a row\b"), lambda m, w: m.group(1) + ("econd game today" if w == "today" else "econd game in two days")),
+    (re.compile(r"\b([Ss])econd night of a back-to-back\b"), lambda m, w: m.group(1) + "econd game of a back-to-back"),
+    (re.compile(r"\b([Ll])ast night\b"), lambda m, w: (WHEN_WORD[w][0].upper() if m.group(1) == "L" else WHEN_WORD[w][0]) + WHEN_WORD[w][1:]),
+)
+NIGHT_SAID = re.compile(r"\blast night\b|\bsecond night (?:in a row|of a back-to-back)\b", re.I)
+
+
+def said_when(x, when):
+    """A card string with its back-to-back words turned into what happened: 'when' is game_when() of the first game -
+    'night' / None leave the words alone. A list is done item by item (the leg's ways-to-say lists)."""
+    if not YDAY_SAID or when not in WHEN_WORD:
+        return x
+    if isinstance(x, (list, tuple)):
+        return type(x)(said_when(y, when) for y in x)
+    if not isinstance(x, str) or not NIGHT_SAID.search(x):
+        return x
+    for rx, fn in _NIGHT_RX:
+        x = rx.sub(lambda m, fn=fn: fn(m, when), x)
+    return x
+
+
+def b2b_whens(start, ours, theirs, g=None):
+    """(when OUR last game was, when THEIRS was) for the sides inside the back-to-back clock (B2B_HOURS) - None for a
+    side that isn't on one, or with no clock on file."""
+    out = []
+    for gs in (ours, theirs):
+        try:
+            h = (start - _t(gs[-1]["start"])).total_seconds() / 3600
+            out.append(game_when(gs[-1], g) if h <= B2B_HOURS else None)
+        except Exception:                                 # noqa: BLE001
+            out.append(None)
+    return tuple(out)
+
+
+def card_when(us_when, them_when):
+    """The one word a card's back-to-back lines take: THEIR first game's when they are the side on the back-to-back (the
+    lines the pools write are about them), ours when only we are - and nothing to fix when a side on a back-to-back
+    really played at night (a line can't be pinned to one team here; the page's check pins each line to its team)."""
+    if "night" in (us_when, them_when):
+        return None
+    return them_when or us_when
+
+
 LINE_MOVE = re.compile(r"line'?s? (?:been |keeps? )?mov|\bmoved\b|since the open|\bopened\b|\bthe open\b|shorten|"
                        r"money'?s? (?:coming|on 'em|followed|went|is on|came)|got bet|been bet|getting bet|bet up|"
                        r"\bsteam\b|\bsharps?\b|\bbettors\b|→|price (?:keeps|dropped|fell|rose|came)|hammered early",
@@ -4150,7 +4240,7 @@ LINE_MOVE = re.compile(r"line'?s? (?:been |keeps? )?mov|\bmoved\b|since the open
 LINE_MAX = 150         # a one-liner never runs past today's lines (the owner: never lengthen)
 
 
-REST_FACT = re.compile(r"last night|back-to-back|yesterday|night off|second night", re.I)   # a real rest fact, no number
+REST_FACT = re.compile(r"last night|back-to-back|yesterday|earlier today|night off|second night|second game", re.I)   # a real rest fact, no number
 
 
 def _has_fact(line, names=()):

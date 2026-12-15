@@ -1509,6 +1509,7 @@ def candidates(games, model, now=None, day=None, injuries=None):
     mark_building(games, out)                         # 🏟️ 12/5 daily S4 / S1: the college hoops weak building (a fav weight + a spread rank weight) + the early league game (leads)
     mark_1205(games, out, elo)                        # 🪫 12/5 daily S2 / S6 / S7: the NBA short night, the NFL cross-conference game, the game after the best (tracker leads)
     mark_1206(games, out)                             # 👌 12/6 daily S2: the side the card's threes edge would sell (a tracker lead)
+    mark_1215(games, out)                             # ☀️ 12/15 daily S2 / S3: the NBA back-to-back that opened with a day game (tracker leads)
     mark_ncaab_ranked_road(games, out, elo.get("ncaab"))   # 🏀 11/3 FABLE: the top-25 team on the road in Nov-Dec (fade)
     mark_ncaab_ats_gap(games, out)                    # 🏀 11/3 FABLE: the hot-ATS side (fade) / the cold one
     mark_ncaab_reb(games, out)                        # 🏀 11/3 FABLE: the glass - season rebound margin, both teams
@@ -6594,6 +6595,51 @@ def mark_sched(games, cands):
                 if x is True:
                     c["longest_price"] = True
         except Exception:                                    # noqa: BLE001 - a weight never breaks the board
+            continue
+
+
+DAILY_1215_LEADS_FROM = "2026-12-16"  # ☀️ 12/15 DAILY STUDIES - S1 / S2 / S3 (results/studies/daily_1215/): THE BACK-TO-BACK BY WHEN
+#   ITS FIRST GAME WAS PLAYED - asked by the 12/15 board (the Flames +136 2u Dog: the Sabres' back-to-back opened with a
+#   2 PM game, 29 hours before the puck). The engine reads a back-to-back as one fact (the last game started inside 29
+#   hours) and had never read whether the first game was a night game (22-24 hours, a flight overnight) or a day game
+#   (26-29 hours and a night in bed). HOCKEY: NO DIFFERENCE - the rested dog against a back-to-back +11.8% on 272 at
+#   the early price when the first game was at night, +17.3% on 48 when it was a day game (the close moves 2.3 / 1.7
+#   points to the dog either way); the dog ON one -24.7% on 477 / -28.6% on 87. The 29-hour clock is right, the +3
+#   stands, the Flames' spot was the spot. THE NBA: a team on its second night after a DAY game does not play like a
+#   team on a back-to-back - at every early price 71 of 132 where the price expected 60.6 (z +1.9, 6 of 7 seasons up)
+#   against 882 of 1,954 where it expected 927.5 after a night game (z -2.2); as a dog 31 of 74 against 25.4 (+19.3%)
+#   against 323 of 1,012 against 356.2 (-14.4%); the spread side ACROSS one covered -14.3% on 185 (held seasons 5 of
+#   5 down). Under the day's bar (about 200 cells, |z| 3.7; the best new cell 2.1 on 84) and with no mechanism (the
+#   top-minutes men sit as often after a day game - 14.9% against 12.0%): LEADS, the built -1 (NBA_SECOND_NIGHT_PTS)
+#   stays on every second night. mark_1215 stamps an NBA side's b2b_first / opp_b2b_first ("day" / "night") for the
+#   tracker only (sports_leads.daily_1215_tags) - the board never reads them. None = no stamp.
+
+
+def mark_1215(games, cands):
+    """☀️ 12/15 (the tracker only): b2b_first on an NBA side on the second leg of a back-to-back - "day" when the first
+    game started before 5 PM on its own building's clock, else "night" - and opp_b2b_first for the team across.
+    Unknown = nothing. Never read by the board."""
+    if not DAILY_1215_LEADS_FROM:
+        return
+    try:
+        import sports_sched as ss
+    except Exception:                                        # noqa: BLE001
+        return
+    for c in cands:
+        side = c.get("side")
+        if c.get("league") != "nba" or side not in ("home", "away") or (pt_day(c) or "") < DAILY_1215_LEADS_FROM:
+            continue
+        g = (games or {}).get(c.get("game_id")) or {}
+        start = str(g.get("start") or c.get("start") or "")
+        other = "away" if side == "home" else "home"
+        if len(start) < 16 or not g.get(side) or not g.get(other):
+            continue
+        try:
+            for key, tm in (("b2b_first", g[side]), ("opp_b2b_first", g[other])):
+                x = ss.first_game_when(games, "nba", tm, start)
+                if x:
+                    c[key] = x
+        except Exception:                                    # noqa: BLE001 - a lead never breaks the board
             continue
 
 

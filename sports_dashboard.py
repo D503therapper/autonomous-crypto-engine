@@ -912,7 +912,7 @@ WHY_TAG = {   # a pick written before the one-line "why" existed: its top reason
     "hotter recent form": "🔥 The engine's form read has {us} playing better than {opp} lately.",
     "opponent missing key players": "🚑 {opp} are missing players the engine weighs — that's in our read.",
     "better rested": "🛌 {us} got the extra rest. Fresh legs.",
-    "opponent on a back-to-back": "😮‍💨 {opp} played last night — tired legs.",
+    "opponent on a back-to-back": "😮‍💨 {opp} on a back-to-back — tired legs.",   # (☀️ 12/15: true after a day game too)
     "better starting pitcher": "⚾ We got the better arm on the mound.",
     "hotter goalie": "🧱 {us} got the hotter goalie.",
     "better QB play lately": "🎯 {us} got the better QB play lately.",
@@ -1334,7 +1334,13 @@ def max_note(pk, spin=0):
     """💎 the max play's note at the units the pick carries (11/23: 2u from sports.MAX_PLAY_2U_FROM - a 3u one keeps "3 units")."""
     import sports
     u = sports.units_for(pk) or sports.max_play_units(pk.get("date") or "")
-    return _rot(spin, MAX_NOTE).replace("3 units", f"{u:g} units")
+    note = _rot(spin, MAX_NOTE).replace("3 units", f"{u:g} units")
+    try:                                                     # ☀️ 12/15: "played last night" only after a night game - a
+        import sports_card_check                             #  favorite off a 2 PM start "played yesterday afternoon"
+        note = sports_card_check.day_game_said(note, (pk.get("legs") or [{}])[0], _GAMES_[0])[0]
+    except Exception:                                        # noqa: BLE001 - words only
+        pass
+    return note
 
 
 def _max_day():
@@ -2976,7 +2982,7 @@ function vibe(p,id){{return pick(id+"v",p>=0.65?["The engine likes them to handl
  ["Barely an edge. Proceed with caution.","Basically a toss-up — tiny edge.","A hair of an edge. Be careful with this one.","Barely there. Don’t bet the rent."])}}
 var WHYL={{"the stronger team":"💪 {{u}} are just the better team tonight.","hotter recent form":"🔥 {{u}} are playing better ball lately.",
  "opponent missing key players":"🚑 {{o}} are banged up — that's the opening.",
- "better rested":"🛌 {{u}} got the extra rest. Fresh legs.","opponent on a back-to-back":"😮‍💨 {{o}} played last night — tired legs.",
+ "better rested":"🛌 {{u}} got the extra rest. Fresh legs.","opponent on a back-to-back":"😮‍💨 {{o}} on a back-to-back — tired legs.",
  "better starting pitcher":"⚾ {{u}} got the better arm on the mound.","hotter goalie":"🧱 {{u}} got the hotter goalie.",
  "better QB play lately":"🎯 {{u}} got the better QB play lately.","revenge game":"😤 {{u}} owe these guys one."}};
 function whyl(L,g){{var o=L.team===g.home?g.away:g.home;   // a read's top reason in our lingo - never a bare tag (the owner, 9/29)
