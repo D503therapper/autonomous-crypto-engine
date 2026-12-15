@@ -1,85 +1,3 @@
-   one voice: the main read fights Iowa 164 (37.8% vs the 37.9% the price needs) - no early play
-tennis sync: 74224 matches stored, 18 calls, 0 failed
-tennis study ATP: 26344 rated matches, acc 0.6455 (surface ratings alone 0.6435), loss 0.6295 vs 0.6306, own weights [-0.004, 0.826, 0.073, 0.158, 0.42, 0.05, 0.049]
-tennis study ATP life factors vs current loss 0.6295: experience 0.6288 (+0.69 mnats, z 0.8), age 0.6281 (+1.33 mnats, z 0.94), young_vs_aging 0.6291 (+0.32 mnats, z 0.79), last_match 0.6264 (+3.06 mnats, z 2.16), streaks 0.6297 (-0.29 mnats, z -0.28), first_set 0.6288 (+0.68 mnats, z 1.03), injury 0.6305 (-1.02 mnats, z -1.58), travel 0.6294 (+0.02 mnats, z 0.43) -> KEPT last_match · 2000/2000 graded matches have both ages
-tennis study WTA: 30977 rated matches, acc 0.643 (surface ratings alone 0.644), loss 0.623 vs 0.6232, own weights [0.005, 0.904, 0.001, -0.071, 0.296, 0.024, -0.197]
-tennis study WTA life factors vs current loss 0.623: experience 0.6203 (+2.65 mnats, z 1.53), age 0.6221 (+0.84 mnats, z 1.07), young_vs_aging 0.6226 (+0.35 mnats, z 2.23), last_match 0.623 (-0.04 mnats, z -0.05), streaks 0.6229 (+0.11 mnats, z 0.25), first_set 0.6228 (+0.20 mnats, z 0.41), injury 0.6224 (+0.56 mnats, z 0.96), travel 0.6231 (-0.11 mnats, z -0.63) -> KEPT young_vs_aging · 2000/2000 graded matches have both ages
-tennis odds: THE ODDS API FAILED (odds api sports list: HTTP Error 401: Unauthorized)
-tennis first-set lines: 0 first-set winner markets seen (0 matches with any set market)
-tennis odds: no new prices this run - the last prices stay (odds api: odds api sports list: HTTP Error 401: Unauthorized)
-tennis reads: 1 matches
-1H line log: 34 rows (4 with a 1st-half line) from 56 AN games
-source check (3.6s): plain requests answered by 242 of 245 sources - quiet: espn_depth_ncaaf, rotowire_ncaab, rotowire_ncaaf
-sync: 134940 games stored, 52 calls, 0 failed, 10s
-odds history: 0 games got odds, 55 calls, 0 failed, 5s
-player stats: 0 box scores added, 0 to fetch, 0 failed, 1s
-weather: 48 games got weather, 0 new stadiums located, 7s
-4th-down rates: 32 NFL teams
-news: 0 new drama tags
-goalies: 4 games on the page, 4 matched, 0 confirmed
-qb depth charts: {} read, 0s
-nfl starters (snap counts): 0 teams read
-nba rosters: 30 teams as of 2026-12-13, 0 failed, 0 moves
-PICK AUDIT FLAG 2026-12-12: play Tarleton St -108: the card names Trey Williams Jr. as out - he's not on the injury report it was posted with
-PICK AUDIT FLAG 2026-12-12: play SC Upstate -110: the card says 3 straight wins, the games say 4: '🔥 3 straight W's for SC Upstate.'
-beat the close: unit plays 74 of 199 better than the close, avg +0.4 pts
-public splits: 47 upcoming games
-   ncaaf web injuries: only 5 rows - not used
-   ncaaf injury page: 223 stale rows dropped (a note dated before a game the player played since)
-   ncaaf injury page: 138 schools (588 players), 138 matched, 0 unmatched
-   one voice: the main read fights Iowa 164 (37.8% vs the 37.9% the price needs) - no early play
-tennis sync: 74224 matches stored, 18 calls, 0 failed
-tennis study ATP: 26344 rated matches, acc 0.6455 (surface ratings alone 0.6435), loss 0.6295 vs 0.6306, own weights [-0.004, 0.826, 0.073, 0.158, 0.42, 0.05, 0.049]
-tennis study ATP life factors vs current loss 0.6295: experience 0.6288 (+0.69 mnats, z 0.8), age 0.6281 (+1.33 mnats, z 0.94), young_vs_aging 0.6291 (+0.32 mnats, z 0.79), last_match 0.6264 (+3.06 mnats, z 2.16), streaks 0.6297 (-0.29 mnats, z -0.28), first_set 0.6288 (+0.68 mnats, z 1.03), injury 0.6305 (-1.02 mnats, z -1.58), travel 0.6294 (+0.02 mnats, z 0.43) -> KEPT last_match · 2000/2000 graded matches have both ages
-tennis study WTA: 30977 rated matches, acc 0.643 (surface ratings alone 0.644), loss 0.623 vs 0.6232, own weights [0.005, 0.904, 0.001, -0.071, 0.296, 0.024, -0.197]
-tennis study WTA life factors vs current loss 0.623: experience 0.6203 (+2.65 mnats, z 1.53), age 0.6221 (+0.84 mnats, z 1.07), young_vs_aging 0.6226 (+0.35 mnats, z 2.23), last_match 0.623 (-0.04 mnats, z -0.05), streaks 0.6229 (+0.11 mnats, z 0.25), first_set 0.6228 (+0.20 mnats, z 0.41), injury 0.6224 (+0.56 mnats, z 0.96), travel 0.6231 (-0.11 mnats, z -0.63) -> KEPT young_vs_aging · 2000/2000 graded matches have both ages
-tennis odds: THE ODDS API FAILED (odds api sports list: HTTP Error 401: Unauthorized)
-tennis first-set lines: 0 first-set winner markets seen (0 matches with any set market)
-tennis odds: no new prices this run - the last prices stay (odds api: odds api sports list: HTTP Error 401: Unauthorized)
-tennis reads: 1 matches
-1H line log: 34 rows (18 with a 1st-half line) from 56 AN games
-source check (6.5s): plain requests answered by 242 of 245 sources - quiet: espn_depth_ncaaf, rotowire_ncaab, rotowire_ncaaf
-sync: 134940 games stored, 52 calls, 0 failed, 9s
-odds history: 0 games got odds, 55 calls, 0 failed, 5s
-player stats: 0 box scores added, 0 to fetch, 0 failed, 1s
-weather: 48 games got weather, 0 new stadiums located, 4s
-4th-down rates: 32 NFL teams
-news: 0 new drama tags
-goalies: 4 games on the page, 4 matched, 0 confirmed
-qb depth charts: {'nfl': 1, 'ncaaf': 0} read, 0s
-nfl starters (snap counts): 0 teams read
-nba rosters: 30 teams as of 2026-12-13, 0 failed, 0 moves
-PICK AUDIT FLAG 2026-12-12: play Tarleton St -108: the card names Trey Williams Jr. as out - he's not on the injury report it was posted with
-PICK AUDIT FLAG 2026-12-12: play SC Upstate -110: the card says 3 straight wins, the games say 4: '🔥 3 straight W's for SC Upstate.'
-beat the close: unit plays 74 of 199 better than the close, avg +0.4 pts
-public splits: 47 upcoming games
-   ncaaf web injuries: only 5 rows - not used
-   ncaaf injury page: 223 stale rows dropped (a note dated before a game the player played since)
-   ncaaf injury page: 138 schools (588 players), 138 matched, 0 unmatched
-   one voice: the main read fights Iowa 164 (37.8% vs the 37.9% the price needs) - no early play
-tennis sync: 74224 matches stored, 18 calls, 0 failed
-tennis study ATP: 26344 rated matches, acc 0.6455 (surface ratings alone 0.6435), loss 0.6295 vs 0.6306, own weights [-0.004, 0.826, 0.073, 0.158, 0.42, 0.05, 0.049]
-tennis study ATP life factors vs current loss 0.6295: experience 0.6288 (+0.69 mnats, z 0.8), age 0.6281 (+1.33 mnats, z 0.94), young_vs_aging 0.6291 (+0.32 mnats, z 0.79), last_match 0.6264 (+3.06 mnats, z 2.16), streaks 0.6297 (-0.29 mnats, z -0.28), first_set 0.6288 (+0.68 mnats, z 1.03), injury 0.6305 (-1.02 mnats, z -1.58), travel 0.6294 (+0.02 mnats, z 0.43) -> KEPT last_match · 2000/2000 graded matches have both ages
-tennis study WTA: 30977 rated matches, acc 0.643 (surface ratings alone 0.644), loss 0.623 vs 0.6232, own weights [0.005, 0.904, 0.001, -0.071, 0.296, 0.024, -0.197]
-tennis study WTA life factors vs current loss 0.623: experience 0.6203 (+2.65 mnats, z 1.53), age 0.6221 (+0.84 mnats, z 1.07), young_vs_aging 0.6226 (+0.35 mnats, z 2.23), last_match 0.623 (-0.04 mnats, z -0.05), streaks 0.6229 (+0.11 mnats, z 0.25), first_set 0.6228 (+0.20 mnats, z 0.41), injury 0.6224 (+0.56 mnats, z 0.96), travel 0.6231 (-0.11 mnats, z -0.63) -> KEPT young_vs_aging · 2000/2000 graded matches have both ages
-tennis odds: THE ODDS API FAILED (odds api sports list: HTTP Error 401: Unauthorized)
-tennis first-set lines: 0 first-set winner markets seen (0 matches with any set market)
-tennis odds: 1 singles matches priced (bovada)
-tennis reads: 1 matches
-1H line log: 34 rows (21 with a 1st-half line) from 56 AN games
-source check (6.8s): plain requests answered by 242 of 245 sources - quiet: espn_depth_ncaaf, rotowire_ncaab, rotowire_ncaaf
-sync: 134940 games stored, 52 calls, 0 failed, 9s
-odds history: 0 games got odds, 55 calls, 0 failed, 8s
-player stats: 0 box scores added, 0 to fetch, 0 failed, 1s
-weather: 48 games got weather, 0 new stadiums located, 4s
-4th-down rates: 32 NFL teams
-news: 0 new drama tags
-goalies: 4 games on the page, 4 matched, 0 confirmed
-qb depth charts: {'nfl': 27} read, 1s
-nfl starters (snap counts): 0 teams read
-nba rosters: 30 teams as of 2026-12-13, 0 failed, 0 moves
-PICK AUDIT FLAG 2026-12-12: play Tarleton St -108: the card names Trey Williams Jr. as out - he's not on the injury report it was posted with
-PICK AUDIT FLAG 2026-12-12: play SC Upstate -110: the card says 3 straight wins, the games say 4: '🔥 3 straight W's for SC Upstate.'
 beat the close: unit plays 74 of 199 better than the close, avg +0.4 pts
 public splits: 47 upcoming games
    ncaaf web injuries: only 5 rows - not used
@@ -2998,3 +2916,85 @@ tennis first-set lines: 0 first-set winner markets seen (0 matches with any set 
 tennis odds: no new prices this run - the last prices stay (odds api: odds api sports list: HTTP Error 401: Unauthorized)
 1H line log: 37 rows (35 with a 1st-half line) from 99 AN games
 source check (3.3s): plain requests answered by 243 of 246 sources - quiet: espn_depth_ncaaf, rotowire_ncaab, rotowire_ncaaf
+sync: 135030 games stored, 52 calls, 0 failed, 11s
+odds history: 0 games got odds, 55 calls, 0 failed, 6s
+player stats: 0 box scores added, 0 to fetch, 0 failed, 1s
+weather: 40 games got weather, 0 new stadiums located, 3s
+4th-down rates: 32 NFL teams
+news: 0 new drama tags
+goalies: 11 games on the page, 11 matched, 2 confirmed
+qb depth charts: {} read, 0s
+nfl starters (snap counts): 0 teams read
+nba rosters: 30 teams as of 2026-12-15, 0 failed, 0 moves
+beat the close: unit plays 75 of 202 better than the close, avg +0.4 pts
+SLATE CHECK (not held): Regis College @ Stonehill (NCAAB): no price - a small-school game the books skip
+SLATE CHECK (not held): Bryan @ Samford (NCAAB): no price - a small-school game the books skip
+SLATE CHECK (not held): Allen @ Presbyterian (NCAAB): no price - a small-school game the books skip
+SLATE CHECK (not held): LeTourneau @ UT Arlington (NCAAB): no price - a small-school game the books skip
+SLATE CHECK (not held): Texas College @ Prairie View (NCAAB): no price - a small-school game the books skip
+SLATE CHECK (not held): NC Central @ High Point (NCAAB): no price - a small-school game the books skip
+SLATE CHECK (not held): Delaware St @ UConn (NCAAB): no price - a small-school game the books skip
+SLATE CHECK (not held): Lesley @ Holy Cross (NCAAB): no price - a small-school game the books skip
+SLATE CHECK (not held): Bluefield @ Radford (NCAAB): no price - a small-school game the books skip
+SLATE CHECK (not held): Westminster MO @ Lindenwood (NCAAB): no price - a small-school game the books skip
+SLATE CHECK (not held): Lady of Lake @ UTSA (NCAAB): no price - a small-school game the books skip
+SLATE CHECK (not held): Florida A&M @ Saint Louis (NCAAB): no price - a small-school game the books skip
+SLATE CHECK (not held): LeMoyne-Owen @ Alabama A&M (NCAAB): no price - a small-school game the books skip
+SLATE CHECK (not held): Weber St @ BYU (NCAAB): no price - a small-school game the books skip
+everything's pulled and checked - the board goes up at 8:00 sharp (waiting 755s)
+public splits: 75 upcoming games
+   ncaaf web injuries: only 5 rows - not used
+   ncaaf injury page: 223 stale rows dropped (a note dated before a game the player played since)
+   ncaaf injury page: 138 schools (588 players), 138 matched, 0 unmatched
+   ncaaf web injuries: only 5 rows - not used
+   ncaaf injury page: 223 stale rows dropped (a note dated before a game the player played since)
+   ncaaf injury page: 138 schools (588 players), 138 matched, 0 unmatched
+   ncaab web injuries: only 5 rows - not used
+   ncaab injury page: 13 stale rows dropped (a note dated before a game the player played since)
+   ncaab injury page: 365 schools (141 players), 365 matched, 0 unmatched
+   no units on North Carolina: missing N. Avdalas, M. Smith
+   no units on Clemson: missing H. Reynolds, Z. Foster, C. Welling, H. Huff
+   no units on Bruins: missing Nikita Zadorov, David Pastrnak, Elias Lindholm, Hampus Lindholm
+   no units on Sabres: missing Mattias Samuelsson, Noah Ostlund
+   no units on Devils: missing Brett Pesce, Cody Glass, Jesper Bratt, Evan Rodrigues
+   no units on Lightning: missing Sam O'Reilly, Emil Lilleberg, Nikita Kucherov, Anthony Cirelli
+   no units on Red Wings: missing Michael Rasmussen, Mason Appleton
+   no units on Kraken: missing Mackie Samoskevich, Berkly Catton
+   no units on Wild: missing Yakov Trenin, Kirill Kaprizov
+   no units on Maple Leafs: missing Oliver Ekman-Larsson, Chris Tanev
+   no units on Stars: missing Tyler Myers, Radek Faksa
+SLATE CHECK (not held): Regis College @ Stonehill (NCAAB): no price - a small-school game the books skip
+SLATE CHECK (not held): Bryan @ Samford (NCAAB): no price - a small-school game the books skip
+SLATE CHECK (not held): Allen @ Presbyterian (NCAAB): no price - a small-school game the books skip
+SLATE CHECK (not held): LeTourneau @ UT Arlington (NCAAB): no price - a small-school game the books skip
+SLATE CHECK (not held): Texas College @ Prairie View (NCAAB): no price - a small-school game the books skip
+SLATE CHECK (not held): NC Central @ High Point (NCAAB): no price - a small-school game the books skip
+SLATE CHECK (not held): Delaware St @ UConn (NCAAB): no price - a small-school game the books skip
+SLATE CHECK (not held): Lesley @ Holy Cross (NCAAB): no price - a small-school game the books skip
+SLATE CHECK (not held): Bluefield @ Radford (NCAAB): no price - a small-school game the books skip
+SLATE CHECK (not held): Westminster MO @ Lindenwood (NCAAB): no price - a small-school game the books skip
+SLATE CHECK (not held): Lady of Lake @ UTSA (NCAAB): no price - a small-school game the books skip
+SLATE CHECK (not held): Florida A&M @ Saint Louis (NCAAB): no price - a small-school game the books skip
+SLATE CHECK (not held): LeMoyne-Owen @ Alabama A&M (NCAAB): no price - a small-school game the books skip
+SLATE CHECK (not held): Weber St @ BYU (NCAAB): no price - a small-school game the books skip
+FACTOR NOTE: 5 game(s) priced 12h+ ago: Creighton, Duke, Maryland, Mississippi St
+FACTOR NOTE: 21 stale opening line(s) replaced by the first price we saw that week: 49ers @ Chargers: open -142 -> 710; UConn @ FAU: open 164 -> 130; Indiana @ BYU: open 120 -> -130
+CHECKER SELF-TEST: all 12 checks caught their problem
+CARD GUARD (head-to-head history) dropped for Flames: 🆚 Flames been owning Sabres lately — 2 of the last 3.
+   injuries seen for Flames vs Sabres: no key players listed · ours out: - · theirs out: -
+   🏀 NBA floor: no play - Cavaliers +162: waiting on Dylan Harper (G) questionable; Trail Blazers +105: waiting on Toumani Camara (F) questionable
+   floor: Capitals 100 sits out - a dog score of -0.48 (under 0) only goes up when the board has no unit play
+   floor: Islanders 105 sits out - our raw read likes it more than the full read does
+   ⭐ the engine's best pick: Flames 136 - 2u
+PICK CHECK: 1 pick(s) checked, 0 held
+posted dog for 2026-12-15: Flames ML (+136) -> +136, hit 41%
+tennis sync: 74224 matches stored, 18 calls, 0 failed
+tennis study ATP: 26345 rated matches, acc 0.6455 (surface ratings alone 0.6435), loss 0.6296 vs 0.6308, own weights [-0.004, 0.826, 0.073, 0.158, 0.42, 0.05, 0.049]
+tennis study ATP life factors vs current loss 0.6296: experience 0.6289 (+0.69 mnats, z 0.8), age 0.6283 (+1.33 mnats, z 0.94), young_vs_aging 0.6293 (+0.34 mnats, z 0.84), last_match 0.6265 (+3.06 mnats, z 2.16), streaks 0.6299 (-0.27 mnats, z -0.26), first_set 0.6289 (+0.66 mnats, z 0.99), injury 0.6306 (-1.03 mnats, z -1.59), travel 0.6296 (+0.02 mnats, z 0.43) -> KEPT last_match · 2000/2000 graded matches have both ages
+tennis study WTA: 30984 rated matches, acc 0.642 (surface ratings alone 0.6425), loss 0.6237 vs 0.6239, own weights [0.005, 0.904, 0.001, -0.073, 0.296, 0.024, -0.197]
+tennis study WTA life factors vs current loss 0.6237: experience 0.6212 (+2.42 mnats, z 1.4), age 0.6228 (+0.90 mnats, z 1.15), young_vs_aging 0.6233 (+0.37 mnats, z 2.52), last_match 0.6236 (+0.09 mnats, z 0.09), streaks 0.6235 (+0.12 mnats, z 0.25), first_set 0.6235 (+0.19 mnats, z 0.4), injury 0.6231 (+0.53 mnats, z 0.91), travel 0.6238 (-0.11 mnats, z -0.63) -> KEPT young_vs_aging · 2000/2000 graded matches have both ages
+tennis odds: THE ODDS API FAILED (odds api sports list: HTTP Error 401: Unauthorized)
+tennis first-set lines: 0 first-set winner markets seen (0 matches with any set market)
+tennis odds: no new prices this run - the last prices stay (odds api: odds api sports list: HTTP Error 401: Unauthorized)
+1H line log: 37 rows (35 with a 1st-half line) from 99 AN games
+source check (2.3s): plain requests answered by 243 of 246 sources - quiet: espn_depth_ncaaf, rotowire_ncaab, rotowire_ncaaf
