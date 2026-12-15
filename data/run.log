@@ -43953,3 +43953,26 @@ DEX: $950.63 (-49.37) · Scammed: 1 (-$25.00)
 [2026-12-15 00:06 UTC] crypto/breakout  equity $477.30 (-4.5%) 0 open  market DOWN
 [2026-12-15 00:06 UTC] crypto/hold_btc  equity $294.59 (-41.1%) 1 open  market DOWN
    social heat top: BTC 40 (40/0/0), SOL 36 (35/0/2), STRK 32 (32/0/0), TAO 29 (29/0/0), PENGU 27 (27/0/0)
+   dex screen: REJECT CASH@solana liq $2,658,823 - freeze authority; mint authority; close authority; balance_mutable_authority; transfer hook; top-10 holders 80%
+   dex screen: REJECT HYPE@base liq $6,937 - liquidity $6,937 < $100,000; 24h volume $69,685 < $100,000
+   dex screen: REJECT MUC@base liq $25,391 - liquidity $25,391 < $100,000; 24h volume $11,368 < $100,000
+   dex screen: REJECT CFG@ethereum liq $223,454 - goplus partial data: cannot_sell_all unknown; is_mintable; hidden_owner; owner_change_balance; honeypot_with_same_creator; top-10 holders 48%; lp locked 0% < 95%
+   dex screen: REJECT REPPO@base liq $218,398 - top-10 holders 71%; lp locked 0% < 95%
+   dex screen: REJECT DOG@solana liq $126,403,263 - top-10 holders 100%
+   dex screen: REJECT MIHAO@solana liq $225,956 - lp holders unknown; rugcheck lp locked 64% < 95%
+   dex screen: REJECT CBETH@base liq $1,997,998 - goplus partial data: is_honeypot unknown; goplus partial data: is_mintable/hidden_owner/can_take_back_ownership/owner_change_balance/transfer_pausable/is_blacklisted/selfdestruct unknown; is_proxy; top-10 holders 94%; lp locked 0% < 95%
+   dashboard push skipped: To https://github.com/D503therapper/autonomous-crypto-engine
+ ! [remote rejected]       00be6be4dec6f91769fcb17a00087c2ea26b4eb0 -> main (cannot lock ref 'refs/heads/main': is at 4d6f475ba9e81810429bd
+   dex screen: REJECT AMDC@base liq $21,889 - liquidity $21,889 < $100,000; 24h volume $12,698 < $100,000
+   dex screen: REJECT SHFL@ethereum liq $7,544,099 - top-10 holders 85%
+   dex scanner: 2,522 pools (solana 1,714 / base 444 / ethereum 364), refresh cycle 103s (hot 98s), 3049 calls (108 feed, 429s 0, failed 0), 88,227 refreshed (17107 no pair), +84 added / -89 dropped (dead 88, stale 1, cap 0), movers 1 + warming 0 -> queued 0, screened 0 (passed 0), bought 0
+[2026-12-15 01:06 UTC] crypto/early_mover equity $0.00 (-100.0%) 0 open  market DOWN
+[2026-12-15 01:06 UTC] crypto/mover     equity $65.03 (-87.0%) 2 open  market DOWN
+[2026-12-15 01:06 UTC] crypto/announce  equity $480.79 (-3.8%) 0 open  market DOWN
+[2026-12-15 01:06 UTC] crypto/chaser    equity $500.00 (+0.0%) 0 open  market DOWN
+[2026-12-15 01:06 UTC] crypto/social_heat equity $269.05 (-46.2%) 2 open  market DOWN
+[2026-12-15 01:06 UTC] crypto/breakout10 equity $385.19 (-23.0%) 0 open  market DOWN
+[2026-12-15 01:06 UTC] crypto/momentum  equity $418.69 (-16.3%) 0 open  market DOWN
+[2026-12-15 01:06 UTC] crypto/breakout  equity $477.30 (-4.5%) 0 open  market DOWN
+[2026-12-15 01:06 UTC] crypto/hold_btc  equity $293.72 (-41.3%) 1 open  market DOWN
+   social heat top: SOL 41 (35/0/7), BTC 40 (40/0/0), STRK 32 (32/0/0), HYPE 29 (29/0/0), ETH 27 (27/0/0)
