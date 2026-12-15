@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-15T20:30Z",
+ "updated": "2026-12-15T21:02Z",
  "games": [
   {
    "id": "ncaab:401919854",
@@ -190,7 +190,7 @@
    "emoji": "\ud83c\udfc0",
    "h1": {
     "team": "VCU",
-    "p": 0.936,
+    "p": 0.933,
     "tie": 0.013,
     "name": "1st half"
    },
@@ -205,10 +205,10 @@
     "team": "C Connecticut",
     "opp": "VCU",
     "market": "spread",
-    "line": 29.5,
-    "odds": -112,
-    "p": 0.521,
-    "win_p": 0.021,
+    "line": 28.5,
+    "odds": -105,
+    "p": 0.52,
+    "win_p": 0.022,
     "reasons": [
      "sharp money moving this way"
     ]
@@ -517,7 +517,7 @@
    "emoji": "\ud83c\udfc0",
    "h1": {
     "team": "NC State",
-    "p": 0.509,
+    "p": 0.517,
     "tie": 0.043,
     "name": "1st half"
    },
@@ -526,16 +526,16 @@
    "start": "2026-12-16T00:00Z",
    "away": "North Carolina",
    "home": "NC State",
-   "why": "coin_flip",
+   "why": "tight",
    "board": null,
    "lean": {
     "team": "NC State",
     "opp": "North Carolina",
     "market": "ml",
     "line": null,
-    "odds": -128,
-    "p": 0.541,
-    "win_p": 0.541,
+    "odds": -133,
+    "p": 0.551,
+    "win_p": 0.551,
     "reasons": [
      "sharp money moving this way",
      "rolling off a blowout win",
@@ -712,9 +712,9 @@
     "team": "East Texas A&M",
     "opp": "C Arkansas",
     "market": "spread",
-    "line": 12.5,
-    "odds": -118,
-    "p": 0.505,
+    "line": 11.5,
+    "odds": -101,
+    "p": 0.504,
     "win_p": 0.095,
     "reasons": []
    }
@@ -845,8 +845,8 @@
    "emoji": "\ud83c\udfc0",
    "h1": {
     "team": "Tulsa",
-    "p": 0.932,
-    "tie": 0.013,
+    "p": 0.926,
+    "tie": 0.014,
     "name": "1st half"
    },
    "sport": "College Basketball",
@@ -863,7 +863,7 @@
     "line": 22.5,
     "odds": -109,
     "p": 0.515,
-    "win_p": 0.023,
+    "win_p": 0.026,
     "reasons": []
    }
   },
@@ -1801,6 +1801,37 @@
    }
   },
   {
+   "id": "nba:401910117",
+   "league": "nba",
+   "emoji": "\ud83c\udfc0",
+   "h1": {
+    "team": "Celtics",
+    "p": 0.693,
+    "tie": 0.032,
+    "name": "1st half"
+   },
+   "sport": "NBA",
+   "season": "regular season",
+   "start": "2026-12-17T00:00Z",
+   "away": "Wizards",
+   "home": "Celtics",
+   "why": "coin_flip",
+   "board": null,
+   "lean": {
+    "team": "Celtics",
+    "opp": "Wizards",
+    "market": "spread",
+    "line": -11.5,
+    "odds": -110,
+    "p": 0.501,
+    "win_p": 0.796,
+    "reasons": [
+     "the stronger team",
+     "rolling off a blowout win"
+    ]
+   }
+  },
+  {
    "id": "nhl:401892942",
    "league": "nhl",
    "emoji": "\ud83c\udfd2",
@@ -1983,8 +2014,8 @@
    "emoji": "\ud83c\udfd2",
    "h1": {
     "team": "Avalanche",
-    "p": 0.443,
-    "tie": 0.291,
+    "p": 0.449,
+    "tie": 0.29,
     "name": "1st period"
    },
    "sport": "NHL",
@@ -1999,9 +2030,9 @@
     "opp": "Islanders",
     "market": "ml",
     "line": null,
-    "odds": -245,
-    "p": 0.684,
-    "win_p": 0.684,
+    "odds": -258,
+    "p": 0.694,
+    "win_p": 0.694,
     "reasons": [
      "the stronger team",
      "sharp money moving this way"
