@@ -1259,7 +1259,9 @@ def daily_1214_tags(c, sports):
                 return [NCAAB_TOPOUT_WON_DOG_TAG if won else NCAAB_TOPOUT_LOST_DOG_TAG]
             return []
         if lg == "nhl" and mk == "ml" and 100 <= o <= 350:
-            men = [x for x in c.get("hurt") or [] if "suspension" not in str(x)]
+            men = [x for x in (c.get("hurt") or c.get("hurt_weighed") or []) if "suspension" not in str(x)]   # (12/15: the
+            #   hold is off when no key man is missing - sports.NHL_HOLD_KEY_FROM; the side it let through carries
+            #   hurt_weighed and this tag is its judge: at 60 graded, -15% or worse = the hold comes back)
             n = c.get("top_sat_last")
             if men and isinstance(n, int) and not isinstance(n, bool):
                 return [NHL_HELD_DOG_TAG if n == 0 else NHL_HELD_TOP_DOG_TAG]
