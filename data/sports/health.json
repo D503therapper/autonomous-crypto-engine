@@ -1,12 +1,14 @@
 {
- "at": "2026-12-14T22:48Z",
- "fixes": [],
+ "at": "2026-12-15T00:23Z",
+ "fixes": [
+  "simulator overdue (10h) - started sports_sims.yml"
+ ],
  "problems": [
   "card audit: SHORT CARD - Charleston (2026-12-14): a short card: 4 fact lines on a unit play, the floor is 6 - the engine holds no more facts for this side (a new season, a team we don't fully see, or a side with little going for it but the price)",
-  "studies last ran 9h ago - restarted"
+  "simulator last ran 10h ago - restarted"
  ],
  "ok": [
-  "live watcher fresh (147s)",
+  "live watcher fresh (4s)",
   "every finished pick graded",
   "scores route up (200)",
   "question box answers",
@@ -16,16 +18,26 @@
   "no failed workflows",
   "alerts: engine key works",
   "tennis live prices: 0 live lines, 0 fresh",
-  "all 1 backup sources answering",
+  "all 5 backup sources answering",
   "every live bet today saved",
   "every upcoming game has its real teams",
-  "simulator ran 8h ago",
-  "engine ran 31 min ago",
+  "studies ran 2h ago",
+  "engine ran 62 min ago",
   "pacer running",
   "tennis slate on time",
   "main board up"
  ],
  "history": [
+  {
+   "at": "2026-12-15T00:23Z",
+   "fixes": [
+    "simulator overdue (10h) - started sports_sims.yml"
+   ],
+   "problems": [
+    "card audit: SHORT CARD - Charleston (2026-12-14): a short card: 4 fact lines on a unit play, the floor is 6 - the engine holds no more facts for this side (a new season, a team we don't fully see, or a side with little going for it but the price)",
+    "simulator last ran 10h ago - restarted"
+   ]
+  },
   {
    "at": "2026-12-14T22:48Z",
    "fixes": [],
@@ -494,13 +506,6 @@
   {
    "at": "2026-12-07T15:05Z",
    "fixes": [],
-   "problems": []
-  },
-  {
-   "at": "2026-12-07T13:31Z",
-   "fixes": [
-    "live board 5 min stale with games on - sports-live.yml already running"
-   ],
    "problems": []
   }
  ]
