@@ -669,13 +669,13 @@
   }
  },
  "nhl": {
-  "games": 10263,
+  "games": 10264,
   "grade": {
    "all": {
-    "hit": 0.4899,
-    "low80": 0.479,
-    "n": 3421,
-    "roi": -0.0885
+    "hit": 0.4901,
+    "low80": 0.4791,
+    "n": 3422,
+    "roi": -0.0883
    },
    "top10": {
     "hit": 0.5,
@@ -696,21 +696,21 @@
     "roi": -0.1112
    }
   },
-  "hit_all": 0.4899,
+  "hit_all": 0.4901,
   "hit_top": 0.4864,
-  "intercept": -0.00799,
+  "intercept": -0.0078,
   "kept": [
    "form"
   ],
   "ll_test_base": 0.69315,
-  "ll_test_kept": 0.69497,
+  "ll_test_kept": 0.69496,
   "ll_val_base": 0.69312,
   "ll_val_kept": 0.69202,
   "n_top": 1026,
   "norm": {
    "form": [
-    0.09247,
-    0.33611
+    0.0925,
+    0.3361
    ]
   },
   "proven": false,
@@ -786,9 +786,9 @@
    }
   },
   "test_from": "2024-04-08",
-  "test_games": 3421,
+  "test_games": 3422,
   "weights": {
-   "form": 0.02236
+   "form": 0.0225
   }
  }
 }
