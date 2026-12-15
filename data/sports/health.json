@@ -1,11 +1,11 @@
 {
- "at": "2026-12-15T13:36Z",
+ "at": "2026-12-15T14:21Z",
  "fixes": [],
  "problems": [
   "live tennis points: none of 1 live matches has points + server on the 1-second route"
  ],
  "ok": [
-  "live watcher fresh (11s)",
+  "live watcher fresh (8s)",
   "every finished pick graded",
   "scores route up (200)",
   "question box answers",
@@ -18,13 +18,20 @@
   "all 1 backup sources answering",
   "every live bet today saved",
   "every upcoming game has its real teams",
-  "studies ran 4h ago",
-  "simulator ran 3h ago",
-  "engine ran 37 min ago",
+  "studies ran 1h ago",
+  "simulator ran 4h ago",
+  "engine ran 8 min ago",
   "pacer running",
   "tennis slate on time"
  ],
  "history": [
+  {
+   "at": "2026-12-15T14:21Z",
+   "fixes": [],
+   "problems": [
+    "live tennis points: none of 1 live matches has points + server on the 1-second route"
+   ]
+  },
   {
    "at": "2026-12-15T13:36Z",
    "fixes": [],
@@ -491,17 +498,6 @@
    "at": "2026-12-11T22:28Z",
    "fixes": [],
    "problems": []
-  },
-  {
-   "at": "2026-12-11T04:48Z",
-   "fixes": [
-    "studies overdue (15h) - started sports_studies.yml",
-    "tennis slate due (8am PT) and not up - sports.yml already running"
-   ],
-   "problems": [
-    "studies last ran 15h ago - restarted",
-    "simulator last ran 14h ago - restarted"
-   ]
   }
  ]
 }
