@@ -1,30 +1,63 @@
 {
- "at": "2026-12-15T13:36Z",
+ "at": "2026-12-15T18:11Z",
  "fixes": [],
  "problems": [
   "live tennis points: none of 1 live matches has points + server on the 1-second route"
  ],
  "ok": [
-  "live watcher fresh (11s)",
+  "live watcher fresh (61s)",
   "every finished pick graded",
   "scores route up (200)",
   "question box answers",
-  "card audit: 1 live cards, 1 lines - nothing false, outdated or senseless",
-  "double check: 0 injury / starter / price claims on 0 live cards - 0 confirmed by a second source, 0 single-sourced, 0 waiting on a game-day word",
-  "card quality: 100/100 on 1 live cards (bad lines the write-up put on them: 0, thin cards: 0, fact lines a card: 0.0, unit cards under the floor: 0)",
+  "card audit: 3 live cards, 18 lines - nothing false, outdated or senseless",
+  "double check: 3 injury / starter / price claims on 2 live cards - 2 confirmed by a second source, 1 single-sourced, 0 waiting on a game-day word \u00b7 single: Pacific card (2026-12-15): G. Warren out - only Covers says so",
+  "card quality: 100/100 on 3 live cards (bad lines the write-up put on them: 0, thin cards: 0, fact lines a card: 4.0, unit cards under the floor: 0)",
+  "slate check: all 60 of today's games named, priced and looked at",
   "no failed workflows",
   "alerts: engine key works",
   "tennis live prices: 0 live lines, 0 fresh",
-  "all 1 backup sources answering",
+  "all 2 backup sources answering",
   "every live bet today saved",
   "every upcoming game has its real teams",
   "studies ran 4h ago",
-  "simulator ran 3h ago",
-  "engine ran 37 min ago",
+  "simulator ran 4h ago",
+  "engine ran 4 min ago",
   "pacer running",
-  "tennis slate on time"
+  "tennis slate on time",
+  "main board up"
  ],
  "history": [
+  {
+   "at": "2026-12-15T18:11Z",
+   "fixes": [],
+   "problems": [
+    "live tennis points: none of 1 live matches has points + server on the 1-second route"
+   ]
+  },
+  {
+   "at": "2026-12-15T18:10Z",
+   "fixes": [],
+   "problems": [
+    "live tennis points: none of 1 live matches has points + server on the 1-second route"
+   ]
+  },
+  {
+   "at": "2026-12-15T16:38Z",
+   "fixes": [],
+   "problems": []
+  },
+  {
+   "at": "2026-12-15T15:54Z",
+   "fixes": [],
+   "problems": []
+  },
+  {
+   "at": "2026-12-15T14:21Z",
+   "fixes": [],
+   "problems": [
+    "live tennis points: none of 1 live matches has points + server on the 1-second route"
+   ]
+  },
   {
    "at": "2026-12-15T13:36Z",
    "fixes": [],
@@ -467,41 +500,6 @@
     "tennis slate due (8am PT) and not up - sports.yml already running"
    ],
    "problems": []
-  },
-  {
-   "at": "2026-12-13T05:33Z",
-   "fixes": [
-    "tennis slate due (8am PT) and not up - sports.yml already running"
-   ],
-   "problems": []
-  },
-  {
-   "at": "2026-12-13T04:56Z",
-   "fixes": [
-    "tennis slate due (8am PT) and not up - sports.yml already running"
-   ],
-   "problems": []
-  },
-  {
-   "at": "2026-12-12T12:00Z",
-   "fixes": [],
-   "problems": []
-  },
-  {
-   "at": "2026-12-11T22:28Z",
-   "fixes": [],
-   "problems": []
-  },
-  {
-   "at": "2026-12-11T04:48Z",
-   "fixes": [
-    "studies overdue (15h) - started sports_studies.yml",
-    "tennis slate due (8am PT) and not up - sports.yml already running"
-   ],
-   "problems": [
-    "studies last ran 15h ago - restarted",
-    "simulator last ran 14h ago - restarted"
-   ]
   }
  ]
 }

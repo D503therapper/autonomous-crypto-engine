@@ -185,6 +185,28 @@ def second_night(games, lg, team, start):
     return None if h is None else 0 < h <= sports_form.B2B_HOURS
 
 
+NIGHT_FROM_H = 17        # ☀️ 12/15: a game that started at 5 PM or later on its own building's clock is a night game
+
+
+def first_game_when(games, lg, team, start):
+    """☀️ 12/15 daily S2 / S3 (the tracker's leads): for a team on the second leg of a back-to-back (its last game
+    started inside sports_form.B2B_HOURS), WHEN the first game was played - "day" (it started before NIGHT_FROM_H on
+    its own building's clock, the game row's tzo) or "night". None = not on a back-to-back, or no clock on the row."""
+    import sports_form
+    g = last_game(games, lg, team, start)
+    if not g:
+        return None
+    h = hours(g.get("start"), start)
+    if h is None or not 0 < h <= sports_form.B2B_HOURS:
+        return None
+    try:
+        s = str(g["start"])
+        loc = (int(s[11:13]) + int(s[14:16]) / 60 + float(g.get("tzo"))) % 24
+    except (TypeError, ValueError, KeyError):
+        return None
+    return "night" if (loc >= NIGHT_FROM_H or loc < 4) else "day"
+
+
 def altitude_hangover(games, lg, g, side):
     """True = `side`'s last game (inside HANG_HOURS) was a ROAD game in one of the league's mile-high buildings and
     tonight is under 3,300 ft and the team is not a mountain team itself; False = not; None = unread."""

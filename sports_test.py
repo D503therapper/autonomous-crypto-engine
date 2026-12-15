@@ -35944,6 +35944,189 @@ def test_decisions_1215_what_fable_left_as_it_is_stays_as_it_is():
     assert sports.NCAAB_ACROSS_TOP_OUT_W == 0.03 and sports.NCAAB_REB_W == 0.02
 
 
+def test_daily_1215_board_check_last_night_is_only_said_of_a_night_game():
+    """12/15 board check: the Flames +136 2u Dog of the Day card said "Colten Ellis was in net for Sabres last night",
+    "second night in a row for the Sabres" and "Sabres played last night" - the Sabres' last game was a 19:00 UTC
+    Monday start in Ottawa (2 PM Eastern), 29 hours before the 00:00 UTC puck drop: a back-to-back by the clock, and
+    not "last night" to anybody who watched it that afternoon. A back-to-back line says when the first game was by
+    the clock of the building it was played in (the game row's tzo): 5 PM on = "last night", noon to then "yesterday
+    afternoon", before noon "yesterday", the same local day "earlier today" - at the write-up's last step and on every
+    render (an older card's words are fixed on the page). No clock on file = the words as written. Words only: the
+    29-hour clock, the read and the pick never move."""
+    import sports_card_check as cc
+    import sports_breakdown_v24 as v24
+    import sports_breakdown as sb
+    import sports_dashboard as dash
+    assert v24.YDAY_SAID and v24.NIGHT_FROM_H == 17 and sb.VERSION >= 97
+    rows = {}
+
+    def g(i, start, home, away, hs, as_, tzo="-5.0", status="final"):
+        names = {"2": "Sabres", "3": "Flames", "9": "Senators", "5": "Flyers"}
+        rows[f"nhl:{i}"] = {"id": f"nhl:{i}", "league": "nhl", "start": start, "status": status, "home": home, "away": away,
+                            "home_name": names[home], "away_name": names[away], "home_score": str(hs), "away_score": str(as_),
+                            "stype": "2", "neutral": "0", "tzo": tzo}
+    g(1, "2026-12-12T00:00Z", "5", "3", 4, 0)              # the Flames lost 4-0 at the Flyers, a 7 PM start, 96 hours back
+    g(2, "2026-12-13T00:00Z", "2", "5", 3, 2)              # the Sabres at home, a 7 PM start
+    g(3, "2026-12-14T19:00Z", "9", "2", 3, 4)              # THE SABRES AT THE SENATORS - 2 PM Eastern, 29 hours back
+    g(4, "2026-12-16T00:00Z", "2", "3", "", "", status="pre")
+    leg = {"game_id": "nhl:4", "side": "away", "team": "Flames", "opp": "Sabres", "league": "nhl", "market": "ml", "odds": 136}
+    start, prev = v24._t(rows["nhl:4"]["start"]), rows["nhl:3"]
+    assert (start - v24._t(prev["start"])).total_seconds() / 3600 == 29 <= v24.B2B_HOURS      # still a back-to-back by the clock
+    assert v24.game_when(prev, rows["nhl:4"]) == "afternoon" and v24.game_when(rows["nhl:2"], rows["nhl:4"]) == "night"
+    assert v24.game_when({**prev, "start": "2026-12-14T16:00Z"}, rows["nhl:4"]) == "day"       # an 11 AM start
+    assert v24.game_when({**prev, "start": "2026-12-14T22:00Z"}, rows["nhl:4"]) == "night"     # a 5 PM start
+    assert v24.game_when({**prev, "start": "2026-12-15T17:30Z"}, rows["nhl:4"]) == "today"     # the same local day
+    assert v24.game_when({k: v for k, v in prev.items() if k != "tzo"}, rows["nhl:4"]) is None   # no clock on file
+    assert v24.game_when({**prev, "start": "2026-12-15T03:00Z", "tzo": "-8.0"}, rows["nhl:4"]) == "night"   # 7 PM Pacific
+    said = {   # the card as it posted -> as it is said
+        "😮‍💨 Live dog. We got Flames — second night in a row for the Sabres, a night off for the Flames.":
+            "😮‍💨 Live dog. We got Flames — second game in two days for the Sabres, a night off for the Flames.",
+        "🥅 Colten Ellis was in net for Sabres last night, so it's Ukko-Pekka Luukkonen (confirmed in net) tonight.":
+            "🥅 Colten Ellis was in net for Sabres yesterday afternoon, so it's Ukko-Pekka Luukkonen (confirmed in net) tonight.",
+        "✅ Bottom line: Flames (+136). Sabres played last night. Tell the homies.":
+            "✅ Bottom line: Flames (+136). Sabres played yesterday afternoon. Tell the homies.",
+        "😴 Second night of a back-to-back for Sabres. Flames are rested.":
+            "😴 Second game of a back-to-back for Sabres. Flames are rested.",
+        "⏳ Sabres were on the ice last night (a 4-3 win over the Senators); Flames come in on 4 days rest. That matters late.":
+            "⏳ Sabres were on the ice yesterday afternoon (a 4-3 win over the Senators); Flames come in on 4 days rest. That matters late.",
+        "💎 MAX PLAY — 2 units on the dog. They played last night, we didn't, and nothing in the read is fighting it.":
+            "💎 MAX PLAY — 2 units on the dog. They played yesterday afternoon, we didn't, and nothing in the read is fighting it.",
+    }
+    cc.reset()
+    for x, want in said.items():
+        assert cc.day_game_said(x, leg, rows) == (want, cc.Q_DAY_GAME), (x, cc.day_game_said(x, leg, rows))
+        assert v24.said_when(x, "afternoon") == want
+        assert v24.said_when(x, "night") == x and v24.said_when(x, None) == x
+        assert not cc.played_last_night(want, leg, rows), want       # the page still knows it as a back-to-back line
+    for x in ("The Sabres are on a back-to-back; the Flames had the night off.",       # true by the clock: untouched
+              "The Sabres played yesterday, the Flames rested.",
+              "🧳 Last 3 on the road for Flames: 2 wins, a 3-1 win at the Red Wings and a 3-2 win at the Islanders."):
+        assert cc.day_game_said(x, leg, rows) == (x, "")
+    assert v24.said_when("Last night the Sabres played.", "today") == "Earlier today the Sabres played."
+    assert v24.said_when("second night in a row for the Sabres", "today") == "second game today for the Sabres"
+    assert v24.said_when("The Sabres played last night", "day") == "The Sabres played yesterday"
+    assert v24.said_when([["a last night b", "c"]], "afternoon") == [["a yesterday afternoon b", "c"]]     # the ways-to-say lists
+    # the line under the pick and the body, through the page's check
+    first = next(iter(said))
+    assert cc.check_one(None, leg, first, rows) == said[first]
+    bottom = "✅ Bottom line: Flames (+136). Sabres played last night. Tell the homies."
+    out = cc.check(None, leg, ["🏟️ Sabres are 1-0 at home this year.", bottom], rows)
+    assert out[-1] == said[bottom], out
+    # a NIGHT game the day before: every word stays ("last night" is true)
+    night = {**rows, "nhl:3": {**rows["nhl:3"], "start": "2026-12-15T00:00Z"}}
+    cc.reset()
+    for x in said:
+        assert cc.day_game_said(x, leg, night) == (x, ""), x
+    # a line pinned to the team that really played at night is left alone when the two differ
+    both = {**rows, "nhl:5": {**rows["nhl:1"], "id": "nhl:5", "start": "2026-12-15T00:00Z"}}      # the Flames, 7 PM the night before
+    cc.reset()
+    assert cc.day_game_said("Flames played last night too.", leg, both) == ("Flames played last night too.", "")
+    assert cc.day_game_said("Sabres played last night.", leg, both)[0] == "Sabres played yesterday afternoon."
+    # no clock on the row = the words as written (never a guess)
+    notz = {k: {kk: vv for kk, vv in r.items() if kk != "tzo"} for k, r in rows.items()}
+    cc.reset()
+    assert cc.day_game_said(bottom, leg, notz) == (bottom, "")
+    # the write-up's last step reads the same clock
+    ours = [rows["nhl:1"]]
+    theirs = [rows["nhl:2"], rows["nhl:3"]]
+    assert v24.b2b_whens(start, ours, theirs, rows["nhl:4"]) == (None, "afternoon")
+    assert v24.card_when(None, "afternoon") == "afternoon" and v24.card_when(None, "night") is None
+    assert v24.card_when("night", "afternoon") is None and v24.card_when(None, None) is None
+    src = __import__("inspect").getsource(v24.breakdown)
+    assert "b2b_whens(start, ours, theirs, g)" in src and 'said_when(lines, _cw)' in src
+    # the generic reason chips say what is always true by the clock
+    assert "last night" not in dash.WHY_TAG["opponent on a back-to-back"] and "back-to-back" in dash.WHY_TAG["opponent on a back-to-back"]
+    assert "played last night — tired legs" not in open("sports_dashboard.py", encoding="utf-8").read()
+    assert v24.REST_FACT.search("Sabres played earlier today") and v24.REST_FACT.search("Second game in two days for the Sabres")
+    old = v24.YDAY_SAID
+    try:                                                     # the switch
+        v24.YDAY_SAID = False
+        cc.reset()
+        assert cc.day_game_said(bottom, leg, rows) == (bottom, "")
+        assert v24.said_when(bottom, "afternoon") == bottom
+    finally:
+        v24.YDAY_SAID = old
+        cc.reset()
+
+
+def test_daily_1215_the_back_to_back_that_opened_with_a_day_game_is_an_nba_lead_and_moves_nothing():
+    """12/15 daily studies S1 / S2 / S3 (asked by the Flames +136 2u Dog - the Sabres' back-to-back opened with a 2 PM
+    game): the back-to-back by WHEN its first game was played, never read before. HOCKEY: no difference - the rested
+    dog +11.8% on 272 at the early price after a night game, +17.3% on 48 after a day game; the 29-hour clock is right
+    and the +3 stands. THE NBA: a team on its second night after a DAY game won 71 of 132 where the early price
+    expected 60.6 against 882 of 1,954 where it expected 927.5 after a night game; the spread side across one covered
+    -14.3% on 185. Under the day's bar and with no mechanism - two tracker LEADS from the 12/16 games, stamps the
+    board never reads; the built -1 on the NBA dog's second night stays on both halves."""
+    import inspect
+    import sports_leads as sl
+    import sports_sched as ss
+    assert sports.DAILY_1215_LEADS_FROM == "2026-12-16" == sl.DAILY_1215_FROM and ss.NIGHT_FROM_H == 17
+    assert sports.NBA_SECOND_NIGHT_PTS == 1 and sports.NBA_SECOND_NIGHT_FROM == "2026-12-02"      # the built weight: untouched
+
+    def nba(gid, start, home, away, status="final", tzo="-5.0"):
+        return {"id": gid, "league": "nba", "start": start, "status": status, "stype": "2", "home": home, "away": away,
+                "home_name": home, "away_name": away, "neutral": "0", "elev": "200", "home_score": "110", "away_score": "100",
+                "tzo": tzo}
+    rows = [nba("nba:d", "2026-12-16T20:00Z", "X", "D"),                       # D: a 3 PM Eastern game, 28 hours before
+            nba("nba:n", "2026-12-17T00:30Z", "Y", "N"),                       # N: a 7:30 PM game the night before
+            nba("nba:r", "2026-12-14T00:00Z", "R", "Z"),                       # R: three nights off
+            nba("nba:q", "2026-12-16T20:00Z", "W", "Q", tzo=""),               # Q: a back-to-back with no clock on the row
+            nba("nba:1", "2026-12-18T00:00Z", "R", "D", status="pre"),
+            nba("nba:2", "2026-12-18T00:00Z", "R2", "N", status="pre"),
+            nba("nba:3", "2026-12-18T00:00Z", "R3", "Q", status="pre")]
+    games = {g["id"]: g for g in rows}
+    ss._IDX.clear()
+    at = "2026-12-18T00:00Z"
+    assert ss.first_game_when(games, "nba", "D", at) == "day" and ss.first_game_when(games, "nba", "N", at) == "night"
+    assert ss.first_game_when(games, "nba", "R", at) is None                   # not on a back-to-back
+    assert ss.first_game_when(games, "nba", "Q", at) is None                   # no clock on the row = unread
+    assert ss.first_game_when(games, "nba", "nobody", at) is None
+    assert ss.first_game_when(games, "nba", "D", "2026-12-16T20:00Z") is None  # no look-ahead
+
+    def side(gid, s, odds, **kw):
+        g = games[gid]
+        return {"league": "nba", "market": "ml", "side": s, "home": s == "home", "team": g[s], "game_id": gid,
+                "opp": g["away" if s == "home" else "home"], "start": g["start"], "odds": odds, "dog_ctx": {}, **kw}
+    dog, fav = side("nba:1", "away", 150), side("nba:1", "home", -170)
+    ndog, qdog = side("nba:2", "away", 150), side("nba:3", "away", 150)
+    sp = side("nba:1", "home", -110, market="spread", line=-4.5)
+    sp_me = side("nba:1", "away", -110, market="spread", line=4.5)
+    hockey = dict(side("nba:1", "away", 150), league="nhl")
+    before = [dict(x) for x in (dog, fav)]
+    sports.mark_1215(games, [dog, fav, ndog, qdog, sp, sp_me, hockey])
+    assert dog["b2b_first"] == "day" and "opp_b2b_first" not in dog
+    assert fav["opp_b2b_first"] == "day" and "b2b_first" not in fav
+    assert ndog["b2b_first"] == "night" and "b2b_first" not in qdog and "b2b_first" not in hockey
+    assert sp["opp_b2b_first"] == "day" and sp_me["b2b_first"] == "day"
+    # the tags, through the tracker's own entry (the 12/14 lesson: a spread side goes through spread_tags)
+    assert sl.daily_1215_tags(dog, sports) == [sl.NBA_DAY_SECOND_DOG_TAG] and sl.NBA_DAY_SECOND_DOG_TAG in sl.tags(dog, sports)
+    assert sl.daily_1215_tags(sp, sports) == [sl.NBA_ACROSS_DAY_SECOND_SPREAD_TAG]
+    assert sl.NBA_ACROSS_DAY_SECOND_SPREAD_TAG in sl.tags(sp, sports) and sl.NBA_DAY_SECOND_DOG_TAG not in sl.tags(sp, sports)
+    for x in (fav, ndog, qdog, sp_me, hockey, dict(dog, odds=400), dict(dog, odds=-120),
+              dict(dog, start="2026-12-15T23:00Z"), dict(sp, b2b_first="night")):
+        assert sl.daily_1215_tags(x, sports) == [], x
+    # leads only: the stamps move no read - the dog score, the second-night weight and the favorite's read are the same
+    for a, b in zip((dog, fav), before):
+        assert sports.nba_second_night_pts(a) == sports.nba_second_night_pts(b)
+        assert {k: v for k, v in a.items() if k not in ("b2b_first", "opp_b2b_first")} == b
+    src = inspect.getsource(sports)
+    rest = src[:src.index("DAILY_1215_LEADS_FROM = ")] + src[src.index("def nba_second_night_pts"):]
+    assert "b2b_first" not in rest                           # only mark_1215 and its note name the stamps
+    for fn in (sports.dog_score, sports.rank_p, sports.nba_second_night_pts, sports.dog_spots):
+        assert "b2b_first" not in inspect.getsource(fn)
+    for nm in ("NBA_DAY_SECOND_DOG_TAG", "NBA_ACROSS_DAY_SECOND_SPREAD_TAG", "daily_1215_tags"):
+        assert nm not in src.replace("sports_leads.daily_1215_tags", ""), nm
+    old = sports.DAILY_1215_LEADS_FROM
+    try:                                                     # the switch
+        sports.DAILY_1215_LEADS_FROM = None
+        d2 = side("nba:1", "away", 150)
+        sports.mark_1215(games, [d2])
+        assert "b2b_first" not in d2
+    finally:
+        sports.DAILY_1215_LEADS_FROM = old
+        ss._IDX.clear()
+
+
 if __name__ == "__main__":
     os.environ.pop("ODDS_API_KEY", None)                 # (11/2: tests never spend the owner's Odds API credits)
     import sports_http as _sh

@@ -1,0 +1,50 @@
+{'american': 106, 'date': '2026-12-14', 'dec': 2.06, 'kind': 'play', 'lean': False, 'p_hit': 0.5, 'pnl': -100.0, 'posted': '2026-12-14T16:00Z', 'round': 1, 'settled': '2026-12-15T02:33Z', 'stack_play': {'line': -1.5, 'n': 2, 'stack': 0.05}, 'stake': 100.0, 'status': 'lost', 'tier': 'value', 'units': 0.5}
+    team : "Charleston"
+    opp : "Belmont"
+    odds : 106
+    p : 0.5
+    p_market : 0.4854368932038835
+    raw_own : 0.2961
+    reasons : ["their top scorer Jack Smiley (17.9 a game) missed their last game - the books under-price that (4 of 4 seasons)", "off a tune-up against a school that isn't Division I while Belmont just played a real game - teams in that spot beat the spread in 8 of 9 seasons"]
+    result : "lost"
+    why_line : "🪑 Give me Charleston: Belmont's top scorer Jack Smiley (17.9 a game) sat out their last game."
+    hurt : []
+    outs : ["E. Ellis (G)"]
+    opp_outs : []
+    g_role_me : null
+    g_role_opp : null
+    rep_status : {"E. Ellis": "out"}
+    other keys: ['revenge']
+       | 📊 Charleston at 80 points a game against D1 teams. Belmont at 69. Ours scores more.
+       | 📅 Fresh off a 126-65 win over Voorhees (a no-name non-D1 school) for Charleston.
+       | 🏦 4 wins in 5 games as the favorite for Charleston this season.
+       | 💯 Charleston's top scorer Tavari Johnson is putting up 18 a night lately (5 games).
+       | ✅ Bottom line: Charleston -1.5 (+106). Give me that.
+{'american': -122, 'date': '2026-12-14', 'dec': 1.8197, 'kind': 'play', 'lean': False, 'midday': True, 'p_hit': 0.5, 'pnl': -100.0, 'posted': '2026-12-14T16:22Z', 'round': 1, 'settled': '2026-12-15T05:14Z', 'stack_play': {'line': 1.5, 'n': 3, 'stack': 0.07}, 'stake': 100.0, 'status': 'lost', 'tier': 'value', 'units': 0.5}
+    team : "Arizona St"
+    opp : "Oregon St"
+    odds : -122
+    p : 0.5
+    p_market : 0.5495495495495495
+    raw_own : 0.3222
+    reasons : ["the other side has beaten its spreads by 5.5 more a game this season - the market chases that too far (8 of 8 seasons)", "out-rebounding people by +11.8 a game to their +4.2 - the books don't price the glass (5 of 5 seasons)"]
+    result : "lost"
+    why_line : "🧲 Arizona St out-rebound teams by 10 a game against D1 teams. We on Arizona St."
+    hurt : []
+    outs : []
+    opp_outs : []
+    g_role_me : null
+    g_role_opp : null
+    rep_status : {}
+    other keys: ['revenge']
+       | 👌 41% from deep against D1 teams for Oregon St (122 for 294). That's a hot stretch, not who they are - it cools off.
+       | 🛡️ Oregon St is leaking 74 points a game this season. Arizona St holds teams to 67.
+       | 🔥 Arizona St has won 3 straight (8-2).
+       | 🎟️ Arizona St beat the spread in their last 2 games - the last one laying 19.5 against Mercer, they won by 25.
+       | 📅 Arizona St comes off a 88-63 win over Mercer.
+       | 🏁 The first half, last 5 games: 182 points for Arizona St, 152 against.
+       | ✅ Bottom line: Arizona St +1.5 (-122). Trust the algorithm.
+journal: list 220
+  J {"close_line": -1.5, "beat_close_line_pts": 0.0, "date": "2026-12-14", "kind": "play", "lean": false, "tier": "value", "league": "ncaab", "game_id": "ncaab:401920764", "team": "Charleston", "opp": "Belmont", "home": false, "market": "spread", "line": -1.5, "odds": 106, "posted": "2026-12-14T16:00Z", "price_says": 0.485, "win_p": 0.5, "own_read": 0.5, "weighed": null, "dog_p": null, "edge_own": null, "near_lock": false, "units": 0.5, "reasons": ["their top scorer Jack Smiley (17.9 a game) missed their last game - the books under-price that (4 of 4 seasons)", "off a tune-up against a school that isn't Division I while Belmont just played a real game - teams in that spot beat the spread in 8 of 9 seasons"], "angles": ["f_last:2", "sell_topout:2", "f_gpg:2", "fill_star:1", "deep_role:2"], "injuries_seen": {}, "ours_out": ["E. Ellis (G)"], "theirs_out": [], "goalie_roles": null, "public": null, "close": 101, "beat_close_pts": 1.2, "result": "lost", "score": "74-81", "margin": -7.0, "pnl_units": -0.5}
+  J {"close_line": -1.5, "beat_close_line_pts": 3.0, "date": "2026-12-14", "kind": "play", "lean": false, "tier": "value", "league": "ncaab", "game_id": "ncaab:401921737", "team": "Arizona St", "opp": "Oregon St", "home": false, "market": "spread", "line": 1.5, "odds": -122, "posted": "2026-12-14T16:22Z", "price_says": 0.55, "win_p": 0.5, "own_read": 0.5, "weighed": null, "dog_p": null, "edge_own": null, "near_lock": false, "units": 0.5, "reasons": ["the other side has beaten its spreads by 5.5 more a game this season - the market chases that too far (8 of 8 seasons)", "out-rebounding people by +11.8 a game to their +4.2 - the books don't price the glass (5 of 5 seasons)"], "angles": ["bothhot:0", "f_last:0", "w_rolling:105", "sell_glass:2", "sell_three_luck:2", "f_wall:2", "fill_star:2", "fill_pts:1", "fill_cov:0", "deep_start:1", "deep_cover:1"], "injuries_seen": {}, "ours_out": [], "theirs_out": [], "goalie_roles": null, "public": null, "close": 100, "beat_close_pts": null, "result": "lost", "score": "81-83", "margin": -2.0, "pnl_units": -0.5}
+live log: dict ['plays']
