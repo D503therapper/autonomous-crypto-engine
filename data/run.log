@@ -44658,3 +44658,20 @@ $BITF: possibly delisted; no price data found  (period=407d)
    [alert] Today -4.40 | Total -116.09: Stocks: $433.28  today -4.40  total -66.72
 DEX: $950.63  today +0.00  total -49.37
 DEX: $950.63 (-49.37) · Scammed: 1 (-$25.00)
+   dex screen: REJECT SKHY@solana liq $1,788,854 - freeze authority; mint authority; balance_mutable_authority; transfer hook; top-10 holders 85%
+   dex screen: REJECT SQQQ@solana liq $140,580 - freeze authority; mint authority; balance_mutable_authority; transfer hook; top-10 holders 64%; lp holders unknown
+   dex screen: REJECT POD@base liq $2,453,342 - goplus partial data: cannot_sell_all unknown; is_mintable; hidden_owner; owner_change_balance; top-10 holders 94%
+   dex screen: UNREACHABLE WARTIME@ethereum liq $267,844 - goplus partial data: cannot_sell_all unknown; honeypot.is unreachable
+   dex screen: UNREACHABLE WARTIME@ethereum liq $277,044 - goplus partial data: cannot_sell_all unknown; honeypot.is unreachable
+   dex scanner: 2,571 pools (solana 1,683 / base 517 / ethereum 371), refresh cycle 105s (hot 100s), 3033 calls (108 feed, 429s 0, failed 0), 87,748 refreshed (12240 no pair), +94 added / -51 dropped (dead 41, stale 10, cap 0), movers 1 + warming 0 -> queued 0, screened 0 (passed 0), bought 0
+   dex screen: UNREACHABLE WARTIME@ethereum liq $279,675 - goplus partial data: cannot_sell_all unknown; honeypot.is unreachable
+[2026-12-15 23:06 UTC] crypto/early_mover equity $0.00 (-100.0%) 0 open  market DOWN
+[2026-12-15 23:06 UTC] crypto/mover     equity $64.59 (-87.1%) 0 open  market DOWN
+[2026-12-15 23:06 UTC] crypto/announce  equity $480.79 (-3.8%) 0 open  market DOWN
+[2026-12-15 23:06 UTC] crypto/chaser    equity $500.00 (+0.0%) 0 open  market DOWN
+[2026-12-15 23:06 UTC] crypto/social_heat equity $272.03 (-45.6%) 3 open  market DOWN
+[2026-12-15 23:06 UTC] crypto/breakout10 equity $385.19 (-23.0%) 0 open  market DOWN
+[2026-12-15 23:06 UTC] crypto/momentum  equity $418.69 (-16.3%) 0 open  market DOWN
+[2026-12-15 23:06 UTC] crypto/breakout  equity $477.30 (-4.5%) 0 open  market DOWN
+[2026-12-15 23:06 UTC] crypto/hold_btc  equity $290.64 (-41.9%) 1 open  market DOWN
+   social heat top: PENGU 40 (40/0/0), ONDO 37 (37/0/0), ENA 29 (29/0/0), STRK 27 (27/0/0), PENDLE 24 (24/0/0)
