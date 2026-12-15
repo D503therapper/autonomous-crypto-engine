@@ -1,11 +1,11 @@
 {
- "at": "2026-12-15T10:12Z",
+ "at": "2026-12-15T13:36Z",
  "fixes": [],
  "problems": [
   "live tennis points: none of 1 live matches has points + server on the 1-second route"
  ],
  "ok": [
-  "live watcher fresh (19s)",
+  "live watcher fresh (11s)",
   "every finished pick graded",
   "scores route up (200)",
   "question box answers",
@@ -18,13 +18,35 @@
   "all 1 backup sources answering",
   "every live bet today saved",
   "every upcoming game has its real teams",
-  "studies ran 0h ago",
-  "simulator ran 1h ago",
-  "engine ran 22 min ago",
+  "studies ran 4h ago",
+  "simulator ran 3h ago",
+  "engine ran 37 min ago",
   "pacer running",
   "tennis slate on time"
  ],
  "history": [
+  {
+   "at": "2026-12-15T13:36Z",
+   "fixes": [],
+   "problems": [
+    "live tennis points: none of 1 live matches has points + server on the 1-second route"
+   ]
+  },
+  {
+   "at": "2026-12-15T12:04Z",
+   "fixes": [],
+   "problems": [
+    "live tennis points: none of 1 live matches has points + server on the 1-second route"
+   ]
+  },
+  {
+   "at": "2026-12-15T11:48Z",
+   "fixes": [],
+   "problems": [
+    "live tennis scores: tennis Gorgodze vs De Stefano: no points for 1785s",
+    "live tennis points: none of 1 live matches has points + server on the 1-second route"
+   ]
+  },
   {
    "at": "2026-12-15T10:12Z",
    "fixes": [],
@@ -480,28 +502,6 @@
     "studies last ran 15h ago - restarted",
     "simulator last ran 14h ago - restarted"
    ]
-  },
-  {
-   "at": "2026-12-10T10:52Z",
-   "fixes": [],
-   "problems": []
-  },
-  {
-   "at": "2026-12-09T21:48Z",
-   "fixes": [
-    "studies overdue (11h) - started sports_studies.yml"
-   ],
-   "problems": [
-    "studies last ran 11h ago - restarted",
-    "simulator last ran 10h ago - restarted"
-   ]
-  },
-  {
-   "at": "2026-12-09T06:13Z",
-   "fixes": [
-    "tennis slate due (8am PT) and not up - started sports.yml"
-   ],
-   "problems": []
   }
  ]
 }
