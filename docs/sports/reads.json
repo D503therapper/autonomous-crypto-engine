@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-14T23:35Z",
+ "updated": "2026-12-15T00:19Z",
  "games": [
   {
    "id": "ncaab:401922235",
@@ -62,92 +62,136 @@
    "lean": null
   },
   {
+   "id": "nba:401910106",
+   "league": "nba",
+   "emoji": "\ud83c\udfc0",
+   "sport": "NBA",
+   "season": "regular season",
+   "start": "2026-12-15T00:00Z",
+   "away": "76ers",
+   "home": "Magic",
+   "h1": null,
+   "why": "started",
+   "done": false,
+   "board": null,
+   "lean": null
+  },
+  {
+   "id": "ncaab:401926737",
+   "league": "ncaab",
+   "emoji": "\ud83c\udfc0",
+   "sport": "College Basketball",
+   "season": "regular season",
+   "start": "2026-12-15T00:00Z",
+   "away": "N'Western St",
+   "home": "UT Martin",
+   "h1": null,
+   "why": "started",
+   "done": false,
+   "board": null,
+   "lean": null
+  },
+  {
+   "id": "nba:401910105",
+   "league": "nba",
+   "emoji": "\ud83c\udfc0",
+   "sport": "NBA",
+   "season": "regular season",
+   "start": "2026-12-15T00:00Z",
+   "away": "Nets",
+   "home": "Pistons",
+   "h1": null,
+   "why": "started",
+   "done": false,
+   "board": null,
+   "lean": null
+  },
+  {
+   "id": "nhl:401892927",
+   "league": "nhl",
+   "emoji": "\ud83c\udfd2",
+   "sport": "NHL",
+   "season": "regular season",
+   "start": "2026-12-15T00:00Z",
+   "away": "Panthers",
+   "home": "Flyers",
+   "h1": null,
+   "why": "started",
+   "done": false,
+   "board": null,
+   "lean": null
+  },
+  {
+   "id": "nba:401910104",
+   "league": "nba",
+   "emoji": "\ud83c\udfc0",
+   "sport": "NBA",
+   "season": "regular season",
+   "start": "2026-12-15T00:00Z",
+   "away": "Raptors",
+   "home": "Hornets",
+   "h1": null,
+   "why": "started",
+   "done": false,
+   "board": null,
+   "lean": null
+  },
+  {
+   "id": "ncaab:401921750",
+   "league": "ncaab",
+   "emoji": "\ud83c\udfc0",
+   "sport": "College Basketball",
+   "season": "regular season",
+   "start": "2026-12-15T00:00Z",
+   "away": "Stetson",
+   "home": "Cincinnati",
+   "h1": null,
+   "why": "started",
+   "done": false,
+   "board": null,
+   "lean": null
+  },
+  {
+   "id": "ncaab:401926860",
+   "league": "ncaab",
+   "emoji": "\ud83c\udfc0",
+   "sport": "College Basketball",
+   "season": "regular season",
+   "start": "2026-12-15T00:00Z",
+   "away": "Towson",
+   "home": "Howard",
+   "h1": null,
+   "why": "started",
+   "done": false,
+   "board": null,
+   "lean": null
+  },
+  {
    "id": "ncaab:401920764",
    "league": "ncaab",
    "emoji": "\ud83c\udfc0",
-   "h1": {
-    "team": "Belmont",
-    "p": 0.485,
-    "tie": 0.044,
-    "name": "1st half"
-   },
    "sport": "College Basketball",
    "season": "regular season",
    "start": "2026-12-15T00:30Z",
    "away": "Charleston",
    "home": "Belmont",
+   "h1": null,
    "why": "on_board",
+   "done": false,
    "board": "play",
    "lean": {
-    "team": "Belmont",
-    "opp": "Charleston",
-    "market": "ml",
-    "line": null,
-    "odds": -105,
-    "p": 0.509,
-    "win_p": 0.509,
-    "reasons": [
-     "the stronger team",
-     "opponent's body clock is off"
-    ]
-   }
-  },
-  {
-   "id": "nhl:401892928",
-   "league": "nhl",
-   "emoji": "\ud83c\udfd2",
-   "h1": {
-    "team": "Canadiens",
-    "p": 0.359,
-    "tie": 0.299,
-    "name": "1st period"
-   },
-   "sport": "NHL",
-   "season": "regular season",
-   "start": "2026-12-15T00:30Z",
-   "away": "Oilers",
-   "home": "Canadiens",
-   "why": "no_value",
-   "board": null,
-   "lean": {
-    "team": "Oilers",
-    "opp": "Canadiens",
+    "team": "Charleston",
+    "opp": "Belmont",
     "market": "spread",
-    "line": 1.5,
-    "odds": -250,
-    "p": 0.701,
-    "win_p": 0.483,
-    "reasons": []
-   }
-  },
-  {
-   "id": "nba:401910107",
-   "league": "nba",
-   "emoji": "\ud83c\udfc0",
-   "h1": {
-    "team": "Celtics",
-    "p": 0.62,
-    "tie": 0.034,
-    "name": "1st half"
-   },
-   "sport": "NBA",
-   "season": "regular season",
-   "start": "2026-12-15T00:30Z",
-   "away": "Wizards",
-   "home": "Celtics",
-   "why": "coin_flip",
-   "board": null,
-   "lean": {
-    "team": "Celtics",
-    "opp": "Wizards",
-    "market": "spread",
-    "line": -8.5,
-    "odds": -108,
+    "line": -1.5,
+    "odds": 106,
     "p": 0.5,
-    "win_p": 0.702,
+    "win_p": 0.5,
     "reasons": [
-     "the stronger team"
-    ]
+     "their top scorer Jack Smiley (17.9 a game) missed their last game - the books under-price that (4 of 4 seasons)",
+     "off a tune-up against a school that isn't Division I while Belmont just played a real game - teams in that spot beat the spread in 8 of 9 seasons"
+    ],
+    "result": null
    }
   },
   {
@@ -218,8 +262,8 @@
    "league": "nba",
    "emoji": "\ud83c\udfc0",
    "h1": {
-    "team": "Grizzlies",
-    "p": 0.484,
+    "team": "Warriors",
+    "p": 0.487,
     "tie": 0.037,
     "name": "1st half"
    },
@@ -235,9 +279,9 @@
     "opp": "Grizzlies",
     "market": "ml",
     "line": null,
-    "odds": -107,
-    "p": 0.504,
-    "win_p": 0.504,
+    "odds": -111,
+    "p": 0.516,
+    "win_p": 0.516,
     "reasons": [
      "wins inside - the glass / few 3s (beat its price 3 of 3 seasons)"
     ]
@@ -249,7 +293,7 @@
    "emoji": "\ud83c\udfc8",
    "h1": {
     "team": "Jaguars",
-    "p": 0.563,
+    "p": 0.559,
     "tie": 0.038,
     "name": "1st half"
    },
@@ -265,9 +309,9 @@
     "opp": "Steelers",
     "market": "ml",
     "line": null,
-    "odds": -259,
-    "p": 0.619,
-    "win_p": 0.619,
+    "odds": -255,
+    "p": 0.614,
+    "win_p": 0.614,
     "reasons": [
      "the stronger team"
     ]
@@ -279,8 +323,8 @@
    "emoji": "\ud83c\udfc0",
    "h1": {
     "team": "Rockets",
-    "p": 0.524,
-    "tie": 0.036,
+    "p": 0.511,
+    "tie": 0.037,
     "name": "1st half"
    },
    "sport": "NBA",
@@ -288,16 +332,16 @@
    "start": "2026-12-15T01:30Z",
    "away": "Knicks",
    "home": "Rockets",
-   "why": "tight",
+   "why": "coin_flip",
    "board": null,
    "lean": {
     "team": "Rockets",
     "opp": "Knicks",
     "market": "ml",
     "line": null,
-    "odds": -150,
-    "p": 0.564,
-    "win_p": 0.564,
+    "odds": -135,
+    "p": 0.545,
+    "win_p": 0.545,
     "reasons": [
      "the stronger team",
      "wins inside - the glass / few 3s (beat its price 3 of 3 seasons)"
@@ -325,9 +369,9 @@
     "team": "Winthrop",
     "opp": "Wyoming",
     "market": "spread",
-    "line": 21.5,
-    "odds": -105,
-    "p": 0.513,
+    "line": 22.5,
+    "odds": -112,
+    "p": 0.514,
     "win_p": 0.03,
     "reasons": [
      "the other side has beaten its spreads by 11.6 more a game this season - the market chases that too far (8 of 8 seasons)"
@@ -340,7 +384,7 @@
    "emoji": "\ud83c\udfc0",
    "h1": {
     "team": "UC Davis",
-    "p": 0.545,
+    "p": 0.539,
     "tie": 0.043,
     "name": "1st half"
    },
@@ -356,9 +400,9 @@
     "opp": "CA Baptist",
     "market": "ml",
     "line": null,
-    "odds": -155,
-    "p": 0.589,
-    "win_p": 0.589,
+    "odds": -149,
+    "p": 0.58,
+    "win_p": 0.58,
     "reasons": [
      "sharp money moving this way"
     ]
@@ -521,7 +565,7 @@
    "emoji": "\ud83c\udfc0",
    "h1": {
     "team": "Oregon St",
-    "p": 0.489,
+    "p": 0.482,
     "tie": 0.044,
     "name": "1st half"
    },
@@ -533,17 +577,17 @@
    "why": "on_board",
    "board": "play",
    "lean": {
-    "team": "Oregon St",
-    "opp": "Arizona St",
+    "team": "Arizona St",
+    "opp": "Oregon St",
     "market": "ml",
     "line": null,
-    "odds": -108,
-    "p": 0.514,
-    "win_p": 0.514,
+    "odds": -116,
+    "p": 0.506,
+    "win_p": 0.506,
     "reasons": [
-     "opponent's body clock is off",
-     "sharp money moving this way",
-     "our efficiency ratings have this one a lot closer than the price - favorites like that lost to their price 8 of 8 seasons"
+     "wins inside - the glass / few 3s (beat its price 3 of 3 seasons)",
+     "the other side has beaten its spreads by 5.5 more a game this season - the market chases that too far (8 of 8 seasons)",
+     "out-rebounding people by +11.8 a game to their +4.2 - the books don't price the glass (5 of 5 seasons)"
     ]
    }
   },
