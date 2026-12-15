@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-15T17:26Z",
+ "updated": "2026-12-15T18:09Z",
  "games": [
   {
    "id": "ncaab:401919854",
@@ -11,8 +11,8 @@
    "away": "Regis College",
    "home": "Stonehill",
    "h1": null,
-   "why": "started",
-   "done": false,
+   "why": "final",
+   "done": true,
    "board": null,
    "lean": null
   },
@@ -433,7 +433,7 @@
    "emoji": "\ud83c\udfd2",
    "h1": {
     "team": "Lightning",
-    "p": 0.376,
+    "p": 0.38,
     "tie": 0.299,
     "name": "1st period"
    },
@@ -449,9 +449,9 @@
     "opp": "Lightning",
     "market": "spread",
     "line": 1.5,
-    "odds": -238,
-    "p": 0.664,
-    "win_p": 0.446,
+    "odds": -225,
+    "p": 0.656,
+    "win_p": 0.438,
     "reasons": [
      "sharp money moving this way"
     ]
@@ -488,13 +488,41 @@
    }
   },
   {
+   "id": "ncaab:401920418",
+   "league": "ncaab",
+   "emoji": "\ud83c\udfc0",
+   "h1": {
+    "team": "High Point",
+    "p": 0.944,
+    "tie": 0.011,
+    "name": "1st half"
+   },
+   "sport": "College Basketball",
+   "season": "regular season",
+   "start": "2026-12-16T00:00Z",
+   "away": "NC Central",
+   "home": "High Point",
+   "why": "coin_flip",
+   "board": null,
+   "lean": {
+    "team": "NC Central",
+    "opp": "High Point",
+    "market": "spread",
+    "line": 30.5,
+    "odds": -110,
+    "p": 0.522,
+    "win_p": 0.017,
+    "reasons": []
+   }
+  },
+  {
    "id": "ncaab:401912713",
    "league": "ncaab",
    "emoji": "\ud83c\udfc0",
    "h1": {
     "team": "NC State",
-    "p": 0.5,
-    "tie": 0.044,
+    "p": 0.509,
+    "tie": 0.043,
     "name": "1st half"
    },
    "sport": "College Basketball",
@@ -509,9 +537,9 @@
     "opp": "North Carolina",
     "market": "ml",
     "line": null,
-    "odds": -122,
-    "p": 0.529,
-    "win_p": 0.529,
+    "odds": -128,
+    "p": 0.541,
+    "win_p": 0.541,
     "reasons": [
      "sharp money moving this way",
      "rolling off a blowout win",
@@ -848,7 +876,7 @@
    "emoji": "\ud83c\udfd2",
    "h1": {
     "team": "Blues",
-    "p": 0.37,
+    "p": 0.353,
     "tie": 0.299,
     "name": "1st period"
    },
@@ -857,17 +885,19 @@
    "start": "2026-12-16T01:00Z",
    "away": "Jets",
    "home": "Blues",
-   "why": "no_value",
+   "why": "tight",
    "board": null,
    "lean": {
     "team": "Jets",
     "opp": "Blues",
     "market": "spread",
     "line": 1.5,
-    "odds": -238,
-    "p": 0.681,
-    "win_p": 0.463,
-    "reasons": []
+    "odds": -245,
+    "p": 0.712,
+    "win_p": 0.495,
+    "reasons": [
+     "sharp money moving this way"
+    ]
    }
   },
   {
@@ -965,7 +995,7 @@
    "emoji": "\ud83c\udfc0",
    "h1": {
     "team": "Little Rock",
-    "p": 0.612,
+    "p": 0.627,
     "tie": 0.041,
     "name": "1st half"
    },
@@ -981,9 +1011,9 @@
     "opp": "Milwaukee",
     "market": "ml",
     "line": null,
-    "odds": -200,
-    "p": 0.674,
-    "win_p": 0.674,
+    "odds": -217,
+    "p": 0.692,
+    "win_p": 0.692,
     "reasons": [
      "sharp money moving this way",
      "wins inside - the glass / few 3s (beat its price 3 of 3 seasons)"
@@ -1054,8 +1084,8 @@
    "emoji": "\ud83c\udfc0",
    "h1": {
     "team": "Spurs",
-    "p": 0.575,
-    "tie": 0.036,
+    "p": 0.587,
+    "tie": 0.035,
     "name": "1st half"
    },
    "sport": "NBA",
@@ -1070,9 +1100,9 @@
     "opp": "Cavaliers",
     "market": "ml",
     "line": null,
-    "odds": -194,
-    "p": 0.634,
-    "win_p": 0.634,
+    "odds": -210,
+    "p": 0.651,
+    "win_p": 0.651,
     "reasons": [
      "the stronger team"
     ]
@@ -1084,7 +1114,7 @@
    "emoji": "\ud83c\udfc0",
    "h1": {
     "team": "St Thomas",
-    "p": 0.661,
+    "p": 0.666,
     "tie": 0.039,
     "name": "1st half"
    },
@@ -1100,9 +1130,9 @@
     "opp": "UC San Diego",
     "market": "ml",
     "line": null,
-    "odds": -262,
-    "p": 0.733,
-    "win_p": 0.733,
+    "odds": -272,
+    "p": 0.739,
+    "win_p": 0.739,
     "reasons": [
      "the stronger team",
      "sharp money moving this way",
@@ -1264,7 +1294,7 @@
    "emoji": "\ud83c\udfd2",
    "h1": {
     "team": "Islanders",
-    "p": 0.361,
+    "p": 0.366,
     "tie": 0.299,
     "name": "1st period"
    },
@@ -1281,10 +1311,11 @@
     "market": "spread",
     "line": 1.5,
     "odds": -250,
-    "p": 0.736,
-    "win_p": 0.525,
+    "p": 0.744,
+    "win_p": 0.537,
     "reasons": [
-     "opponent on a back-to-back"
+     "opponent on a back-to-back",
+     "sharp money moving this way"
     ]
    }
   },

@@ -6,7 +6,7 @@
   "2026-12-15": "2026-12-15T16:00Z"
  },
  "calib": "nba,mlb,nhl,ncaab|fbs",
- "finals_seen": 125187,
+ "finals_seen": 125188,
  "graded_seen": 250,
  "hold_seen": {
   "ncaab|130": {
@@ -29,7 +29,7 @@
    ]
   },
   "ncaab|153": {
-   "at": "2026-12-15T16:51Z",
+   "at": "2026-12-15T17:58Z",
    "clean": 0,
    "men": [
     "N. Avdalas",
@@ -37,7 +37,7 @@
    ]
   },
   "ncaab|228": {
-   "at": "2026-12-15T16:51Z",
+   "at": "2026-12-15T17:58Z",
    "clean": 0,
    "men": [
     "H. Reynolds",
@@ -124,53 +124,43 @@
    ]
   },
   "nhl|1": {
-   "at": "2026-12-15T16:51Z",
+   "at": "2026-12-15T17:58Z",
    "clean": 0,
    "men": [
+    "Hampus Lindholm",
     "Nikita Zadorov",
     "David Pastrnak",
-    "Elias Lindholm",
-    "Hampus Lindholm"
+    "Elias Lindholm"
    ]
   },
   "nhl|11": {
-   "at": "2026-12-15T16:51Z",
+   "at": "2026-12-15T17:58Z",
    "clean": 0,
    "men": [
     "Brett Pesce",
-    "Cody Glass",
-    "Jesper Bratt",
-    "Evan Rodrigues"
+    "Cody Glass"
    ]
   },
   "nhl|124292": {
-   "at": "2026-12-15T16:51Z",
+   "at": "2026-12-15T17:58Z",
    "clean": 0,
    "men": [
     "Mackie Samoskevich",
     "Berkly Catton"
    ]
   },
-  "nhl|2": {
-   "at": "2026-12-15T16:00Z",
-   "clean": 1,
-   "men": [
-    "Mattias Samuelsson",
-    "Noah Ostlund"
-   ]
-  },
   "nhl|20": {
-   "at": "2026-12-15T16:51Z",
+   "at": "2026-12-15T17:58Z",
    "clean": 0,
    "men": [
-    "Nikita Kucherov",
     "Sam O'Reilly",
+    "Nikita Kucherov",
     "Emil Lilleberg",
     "Anthony Cirelli"
    ]
   },
   "nhl|21": {
-   "at": "2026-12-15T16:51Z",
+   "at": "2026-12-15T17:58Z",
    "clean": 0,
    "men": [
     "Oliver Ekman-Larsson",
@@ -195,7 +185,7 @@
    ]
   },
   "nhl|30": {
-   "at": "2026-12-15T16:51Z",
+   "at": "2026-12-15T17:58Z",
    "clean": 0,
    "men": [
     "Yakov Trenin",
@@ -203,7 +193,7 @@
    ]
   },
   "nhl|5": {
-   "at": "2026-12-15T16:51Z",
+   "at": "2026-12-15T17:58Z",
    "clean": 0,
    "men": [
     "Michael Rasmussen",
@@ -211,7 +201,7 @@
    ]
   },
   "nhl|9": {
-   "at": "2026-12-15T16:51Z",
+   "at": "2026-12-15T17:58Z",
    "clean": 0,
    "men": [
     "Tyler Myers",
@@ -28011,9 +28001,105 @@
    "move_w": 0.03500724658200199,
    "odds_games": 9872,
    "trust": 0.015786905012315063
+  },
+  {
+   "accuracy": 0.667,
+   "change": "no change",
+   "date": "2026-12-15",
+   "games": 2921,
+   "hfa": 40,
+   "k": 20.0,
+   "league": "nfl",
+   "logloss_final": 0.6015,
+   "logloss_market": 0.6049,
+   "logloss_own": 0.6164,
+   "market_accuracy": 0.6804,
+   "move_w": 0.15996644169046578,
+   "odds_games": 898,
+   "trust": 0.3036016466001756
+  },
+  {
+   "accuracy": 0.6667,
+   "change": "no change",
+   "date": "2026-12-15",
+   "games": 10634,
+   "hfa": 40,
+   "k": 25.0,
+   "league": "ncaaf",
+   "logloss_final": 0.5793,
+   "logloss_market": 0.5807,
+   "logloss_own": 0.5919,
+   "market_accuracy": 0.6939,
+   "move_w": -0.1655076798814663,
+   "odds_games": 869,
+   "trust": 0.11615362875685041
+  },
+  {
+   "accuracy": 0.7022,
+   "change": "no change",
+   "date": "2026-12-15",
+   "games": 13233,
+   "hfa": 40,
+   "k": 15.0,
+   "league": "nba",
+   "logloss_final": 0.6008,
+   "logloss_market": 0.6009,
+   "logloss_own": 0.5826,
+   "market_accuracy": 0.6751,
+   "move_w": 0.026297668002308112,
+   "odds_games": 9921,
+   "trust": 0.017970681163588582
+  },
+  {
+   "accuracy": 0.5856,
+   "change": "no change",
+   "date": "2026-12-15",
+   "games": 23268,
+   "hfa": 40,
+   "k": 3.0,
+   "league": "mlb",
+   "logloss_final": 0.6727,
+   "logloss_market": 0.6728,
+   "logloss_own": 0.6713,
+   "market_accuracy": 0.5809,
+   "move_w": -0.00666614597779859,
+   "odds_games": 17062,
+   "trust": 0.037725727798381126
+  },
+  {
+   "accuracy": 0.5811,
+   "change": "no change",
+   "date": "2026-12-15",
+   "games": 13722,
+   "hfa": 0,
+   "k": 9.0,
+   "league": "nhl",
+   "logloss_final": 0.6617,
+   "logloss_market": 0.6619,
+   "logloss_own": 0.6667,
+   "market_accuracy": 0.6001,
+   "move_w": 0.03500724658200199,
+   "odds_games": 9872,
+   "trust": 0.015786905012315063
+  },
+  {
+   "accuracy": 0.72,
+   "change": "no change",
+   "date": "2026-12-15",
+   "games": 61410,
+   "hfa": 60,
+   "k": 33.0,
+   "league": "ncaab",
+   "logloss_final": 0.5246,
+   "logloss_market": 0.5261,
+   "logloss_own": 0.5268,
+   "market_accuracy": 0.7255,
+   "move_w": -0.03588638893038655,
+   "odds_games": 30158,
+   "trust": 0.042827931173542264
   }
  ],
- "ls_seen": 131886,
+ "ls_seen": 131887,
  "odds_seen": 86279,
  "params": {
   "mlb": {
@@ -28040,7 +28126,7 @@
     "ll_market": 0.6763
    },
    "trust": 0.037725727798381126,
-   "tuned": "2026-12-15 06:42",
+   "tuned": "2026-12-15 18:00",
    "w": [
     -0.0831709864301148,
     0.9884860778974308,
@@ -28125,7 +28211,7 @@
     -0.1925503840344605
    ],
    "trust": 0.017970681163588582,
-   "tuned": "2026-12-15 06:41",
+   "tuned": "2026-12-15 17:59",
    "w": [
     0.05307967370789308,
     0.8609608868969026,
@@ -28170,7 +28256,7 @@
    "blend": "stable",
    "cal": 0.1275105881450859,
    "eval_games": 900,
-   "games": 61409,
+   "games": 61410,
    "hdog": 0.040606714794389404,
    "hfa": 60,
    "k": 33.0,
@@ -28210,7 +28296,7 @@
     1.9465789854152968
    ],
    "trust": 0.042827931173542264,
-   "tuned": "2026-12-15 06:43",
+   "tuned": "2026-12-15 18:01",
    "w": [
     0.16646894119738442,
     0.9407011344948784,
@@ -28295,7 +28381,7 @@
     1.3586865785395597
    ],
    "trust": 0.11615362875685041,
-   "tuned": "2026-12-15 06:41",
+   "tuned": "2026-12-15 17:59",
    "w": [
     0.07006303276581179,
     1.203222474302556,
@@ -28380,7 +28466,7 @@
     -1.7330835119842865
    ],
    "trust": 0.3036016466001756,
-   "tuned": "2026-12-15 06:41",
+   "tuned": "2026-12-15 17:58",
    "w": [
     -0.016685343993795183,
     0.9564428366720173,
@@ -28426,8 +28512,8 @@
    "hdog": -0.03027568661990884,
    "hfa": 0,
    "hockey": {
-    "b2b": 0.1255,
-    "rest": 0.0125
+    "b2b": 0.1254,
+    "rest": 0.0129
    },
    "k": 9.0,
    "logloss_elo": 0.6705,
@@ -28445,7 +28531,7 @@
     "ll_market": 0.665
    },
    "trust": 0.015786905012315063,
-   "tuned": "2026-12-15 06:42",
+   "tuned": "2026-12-15 18:00",
    "w": [
     0.13293407879643254,
     1.114322786662713,
@@ -28496,5 +28582,5 @@
   "date": "2026-12-15",
   "finals": 125187
  },
- "tuned_on": "Dec 14, 10:43 PM PT"
+ "tuned_on": "Dec 15, 10:01 AM PT"
 }
