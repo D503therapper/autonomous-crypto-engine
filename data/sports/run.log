@@ -1,28 +1,3 @@
-   ncaaf injury page: 222 stale rows dropped (a note dated before a game the player played since)
-   ncaaf injury page: 138 schools (588 players), 138 matched, 0 unmatched
-   one voice: the main read fights Iowa 164 (37.8% vs the 37.9% the price needs) - no early play
-   ncaaf web injuries: only 5 rows - not used
-   ncaaf injury page: 222 stale rows dropped (a note dated before a game the player played since)
-   ncaaf injury page: 138 schools (588 players), 138 matched, 0 unmatched
-   ncaab web injuries: only 5 rows - not used
-   ncaab injury page: 8 stale rows dropped (a note dated before a game the player played since)
-   ncaab injury page: 365 schools (128 players), 365 matched, 0 unmatched
-tennis sync: 74224 matches stored, 18 calls, 0 failed
-tennis study ATP: 26344 rated matches, acc 0.6455 (surface ratings alone 0.6435), loss 0.6295 vs 0.6306, own weights [-0.004, 0.826, 0.073, 0.158, 0.42, 0.05, 0.049]
-tennis study ATP life factors vs current loss 0.6295: experience 0.6288 (+0.69 mnats, z 0.8), age 0.6281 (+1.33 mnats, z 0.94), young_vs_aging 0.6291 (+0.32 mnats, z 0.79), last_match 0.6264 (+3.06 mnats, z 2.16), streaks 0.6297 (-0.29 mnats, z -0.28), first_set 0.6288 (+0.68 mnats, z 1.03), injury 0.6305 (-1.02 mnats, z -1.58), travel 0.6294 (+0.02 mnats, z 0.43) -> KEPT last_match · 2000/2000 graded matches have both ages
-tennis study WTA: 30977 rated matches, acc 0.643 (surface ratings alone 0.644), loss 0.623 vs 0.6232, own weights [0.005, 0.904, 0.001, -0.071, 0.296, 0.024, -0.197]
-tennis study WTA life factors vs current loss 0.623: experience 0.6203 (+2.65 mnats, z 1.53), age 0.6221 (+0.84 mnats, z 1.07), young_vs_aging 0.6226 (+0.35 mnats, z 2.23), last_match 0.623 (-0.04 mnats, z -0.05), streaks 0.6229 (+0.11 mnats, z 0.25), first_set 0.6228 (+0.20 mnats, z 0.41), injury 0.6224 (+0.56 mnats, z 0.96), travel 0.6231 (-0.11 mnats, z -0.63) -> KEPT young_vs_aging · 2000/2000 graded matches have both ages
-tennis odds: THE ODDS API FAILED (odds api sports list: HTTP Error 401: Unauthorized)
-tennis first-set lines: 0 first-set winner markets seen (0 matches with any set market)
-tennis odds: no new prices this run - the last prices stay (odds api: odds api sports list: HTTP Error 401: Unauthorized)
-tennis reads: 1 matches
-1H line log: 0 rows (0 with a 1st-half line) from 136 AN games
-source check (6.5s): plain requests answered by 242 of 245 sources - quiet: espn_depth_ncaaf, rotowire_ncaab, rotowire_ncaaf
-CARD CHECK (render) 2026-12-12: Penguins 124: our own men out inside the write-up (the 🚑 header says it once): 🔄 Update: Trevor van Riemsdyk is out for the Penguins too.
-CARD CHECK (render) 2026-12-12: SC Upstate -110: a fact the game files don't back: says SC Upstate won 3 straight - the games say won 4: 🔥 3 straight W's for SC Upstate.
-CARD CHECK (render) 2026-12-12: Magic 120: fights the rest of its card: 🏀 Magic: their bench outscored teams by 6 a game last season - deep squad · 8 guys play real minutes.
-sync: 134906 games stored, 52 calls, 0 failed, 8s
-odds history: 0 games got odds, 55 calls, 0 failed, 5s
 player stats: 0 box scores added, 0 to fetch, 0 failed, 1s
 weather: 36 games got weather, 0 new stadiums located, 3s
 4th-down rates: 32 NFL teams
@@ -2998,3 +2973,28 @@ tennis first-set lines: 0 first-set winner markets seen (0 matches with any set 
 tennis odds: no new prices this run - the last prices stay (odds api: odds api sports list: HTTP Error 401: Unauthorized)
 1H line log: 37 rows (2 with a 1st-half line) from 99 AN games
 source check (1.3s): plain requests answered by 243 of 246 sources - quiet: espn_depth_ncaaf, rotowire_ncaab, rotowire_ncaaf
+sync: 135030 games stored, 52 calls, 0 failed, 11s
+odds history: 0 games got odds, 55 calls, 0 failed, 5s
+player stats: 0 box scores added, 0 to fetch, 0 failed, 1s
+weather: 40 games got weather, 0 new stadiums located, 6s
+4th-down rates: 32 NFL teams
+news: 7 new drama tags
+goalies: 11 games on the page, 11 matched, 2 confirmed
+qb depth charts: {} read, 0s
+nfl starters (snap counts): 0 teams read
+nba rosters: 30 teams as of 2026-12-15, 0 failed, 0 moves
+beat the close: unit plays 75 of 202 better than the close, avg +0.4 pts
+public splits: 72 upcoming games
+   ncaaf web injuries: only 5 rows - not used
+   ncaaf injury page: 223 stale rows dropped (a note dated before a game the player played since)
+   ncaaf injury page: 138 schools (588 players), 138 matched, 0 unmatched
+tennis sync: 74224 matches stored, 18 calls, 0 failed
+tennis study ATP: 26345 rated matches, acc 0.6455 (surface ratings alone 0.6435), loss 0.6296 vs 0.6308, own weights [-0.004, 0.826, 0.073, 0.158, 0.42, 0.05, 0.049]
+tennis study ATP life factors vs current loss 0.6296: experience 0.6289 (+0.69 mnats, z 0.8), age 0.6283 (+1.33 mnats, z 0.94), young_vs_aging 0.6293 (+0.34 mnats, z 0.84), last_match 0.6265 (+3.06 mnats, z 2.16), streaks 0.6299 (-0.27 mnats, z -0.26), first_set 0.6289 (+0.66 mnats, z 0.99), injury 0.6306 (-1.03 mnats, z -1.59), travel 0.6296 (+0.02 mnats, z 0.43) -> KEPT last_match · 2000/2000 graded matches have both ages
+tennis study WTA: 30982 rated matches, acc 0.643 (surface ratings alone 0.6435), loss 0.6232 vs 0.6234, own weights [0.005, 0.904, 0.001, -0.072, 0.296, 0.024, -0.197]
+tennis study WTA life factors vs current loss 0.6232: experience 0.6207 (+2.44 mnats, z 1.41), age 0.6222 (+0.95 mnats, z 1.22), young_vs_aging 0.6228 (+0.37 mnats, z 2.52), last_match 0.6231 (+0.08 mnats, z 0.08), streaks 0.6231 (+0.10 mnats, z 0.23), first_set 0.623 (+0.18 mnats, z 0.38), injury 0.6226 (+0.52 mnats, z 0.89), travel 0.6233 (-0.11 mnats, z -0.63) -> KEPT young_vs_aging · 2000/2000 graded matches have both ages
+tennis odds: THE ODDS API FAILED (odds api sports list: HTTP Error 401: Unauthorized)
+tennis first-set lines: 0 first-set winner markets seen (0 matches with any set market)
+tennis odds: no new prices this run - the last prices stay (odds api: odds api sports list: HTTP Error 401: Unauthorized)
+1H line log: 0 rows (0 with a 1st-half line) from 99 AN games
+source check (1.1s): plain requests answered by 243 of 246 sources - quiet: espn_depth_ncaaf, rotowire_ncaab, rotowire_ncaaf
