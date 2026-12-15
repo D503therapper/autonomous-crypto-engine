@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-15T04:38Z",
+ "updated": "2026-12-15T04:45Z",
  "games": [
   {
    "id": "ncaab:401922235",
@@ -414,8 +414,8 @@
    "away": "Mammoth",
    "home": "Avalanche",
    "h1": null,
-   "why": "started",
-   "done": false,
+   "why": "final",
+   "done": true,
    "board": null,
    "lean": null
   },
@@ -1599,7 +1599,7 @@
    "emoji": "\ud83c\udfd2",
    "h1": {
     "team": "Mammoth",
-    "p": 0.37,
+    "p": 0.353,
     "tie": 0.299,
     "name": "1st period"
    },
@@ -1608,7 +1608,7 @@
    "start": "2026-12-16T02:00Z",
    "away": "Islanders",
    "home": "Mammoth",
-   "why": "no_value",
+   "why": "tight",
    "board": null,
    "lean": {
     "team": "Islanders",
@@ -1616,9 +1616,11 @@
     "market": "spread",
     "line": 1.5,
     "odds": -230,
-    "p": 0.681,
-    "win_p": 0.463,
-    "reasons": []
+    "p": 0.713,
+    "win_p": 0.495,
+    "reasons": [
+     "opponent on a back-to-back"
+    ]
    }
   },
   {
