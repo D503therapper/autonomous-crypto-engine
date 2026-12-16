@@ -44812,3 +44812,29 @@ DEX: $950.63 (-49.37) · Scammed: 1 (-$25.00)
 [2026-12-16 04:05 UTC] crypto/breakout  equity $477.30 (-4.5%) 0 open  market DOWN
 [2026-12-16 04:05 UTC] crypto/hold_btc  equity $290.82 (-41.8%) 1 open  market DOWN
    social heat top: PNUT 40 (40/0/0), BTC 37 (37/0/0), ETH 32 (32/0/0), NEAR 29 (29/0/0), XLM 27 (27/0/0)
+   dex screen: REJECT NVDAC@base liq $4,165,543 - goplus partial data: is_honeypot/cannot_buy unknown; goplus partial data: is_mintable/hidden_owner/can_take_back_ownership/owner_change_balance/transfer_pausable/is_blacklisted/is_proxy/selfdestruct unknown; top-10 holders 81%; lp locked 0% < 95%
+   dex screen: UNREACHABLE FINE@ethereum liq $155,303 - goplus partial data: cannot_sell_all unknown; honeypot.is unreachable
+   dex screen: REJECT RALLY@ethereum liq $4,210,412 - 24h volume $20,621 < $100,000
+   dex screen: REJECT LIZ@ethereum liq $101,509 - goplus partial data: cannot_sell_all unknown; is_mintable; owner_change_balance
+   dex screen: REJECT USDE@ethereum liq $1,199,351 - goplus partial data: cannot_sell_all unknown; is_mintable; top-10 holders 96%
+   dex screen: REJECT SPCX@solana liq $2,935,900,368 - top-10 holders 100%
+   dex screen: REJECT SPCX@solana liq $1,247,432,340 - top-10 holders 100%
+   dex screen: UNREACHABLE SPCX@solana liq $452,655,900 - goplus unreachable
+   dex screen: REJECT WOO@ethereum liq $425,051 - lp locked 0% < 95%
+   listings: coinbase failed (1x, retry in 30s): TimeoutError: The read operation timed out
+   dex screen: REJECT SOL@base liq $247,414 - pool age unknown
+   dex screen: PASS BITBALLS@solana liq $100,820
+   dex screen: REJECT ANSEM@solana liq $632,341 - top-10 holders 60%; lp holders unknown
+   dex screen: UNREACHABLE ANSEM@solana liq $317,701,555 - goplus unreachable
+   dex screen: UNREACHABLE ANSEM@solana liq $262,454,312 - goplus unreachable
+   dex scanner: 2,568 pools (solana 1,652 / base 514 / ethereum 402), refresh cycle 107s (hot 102s), 2994 calls (110 feed, 429s 0, failed 0), 86,518 refreshed (12257 no pair), +60 added / -73 dropped (dead 56, stale 17, cap 0), movers 1 + warming 0 -> queued 0, screened 0 (passed 0), bought 0
+[2026-12-16 05:05 UTC] crypto/early_mover equity $0.00 (-100.0%) 0 open  market DOWN
+[2026-12-16 05:05 UTC] crypto/mover     equity $64.59 (-87.1%) 0 open  market DOWN
+[2026-12-16 05:05 UTC] crypto/announce  equity $480.79 (-3.8%) 0 open  market DOWN
+[2026-12-16 05:05 UTC] crypto/chaser    equity $500.00 (+0.0%) 0 open  market DOWN
+[2026-12-16 05:05 UTC] crypto/social_heat equity $271.24 (-45.8%) 2 open  market DOWN
+[2026-12-16 05:05 UTC] crypto/breakout10 equity $385.19 (-23.0%) 0 open  market DOWN
+[2026-12-16 05:05 UTC] crypto/momentum  equity $418.69 (-16.3%) 0 open  market DOWN
+[2026-12-16 05:05 UTC] crypto/breakout  equity $477.30 (-4.5%) 0 open  market DOWN
+[2026-12-16 05:05 UTC] crypto/hold_btc  equity $290.96 (-41.8%) 1 open  market DOWN
+   social heat top: HYPE 40 (40/0/0), BTC 37 (37/0/0), VVV 35 (32/0/3), ALGO 35 (35/0/0), PNUT 29 (16/0/13)
