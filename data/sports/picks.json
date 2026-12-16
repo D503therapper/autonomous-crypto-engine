@@ -46310,6 +46310,7 @@
     ],
     "day_game_me": false,
     "dec": 2.0700000000000003,
+    "decider": {},
     "def_first": true,
     "dog_bad": [],
     "dog_ctx": {
@@ -46362,6 +46363,10 @@
     "fbs_game": null,
     "fired_on": null,
     "first_timer": false,
+    "flow": {
+     "a": "17,35",
+     "h": "24,31"
+    },
     "form_state": [
      20.0,
      1,
@@ -46464,7 +46469,7 @@
      "G. Warren": "out"
     },
     "rested_vs_b2b": false,
-    "result": null,
+    "result": "lost",
     "resume_dog": false,
     "revenge": false,
     "road_cm": 0.0,
@@ -46476,7 +46481,9 @@
     ],
     "roster_new": 0.075,
     "roster_tin": 0.777,
+    "score": "Pacific 52 @ New Mexico St 55",
     "season_games": null,
+    "settled": "2026-12-16T04:08Z",
     "side": "away",
     "sold": [
      "\ud83d\udee1|1,39",
@@ -46530,12 +46537,14 @@
    "two_at": 5
   },
   "p_hit": 0.4602,
-  "pnl": 0.0,
+  "pnl": -100.0,
   "posted": "2026-12-15T16:38Z",
   "round": 1,
+  "settled": "2026-12-16T04:08Z",
   "stake": 100.0,
-  "status": "open",
-  "tier": "value"
+  "status": "lost",
+  "tier": "value",
+  "units": 2.0
  },
  {
   "american": 158,
