@@ -46091,6 +46091,15 @@
     ],
     "day_game_me": false,
     "dec": 2.3600000000000003,
+    "decider": {
+     "k": "",
+     "n": 1,
+     "p": "Tage Thompson",
+     "s": "4-3",
+     "type": "ot",
+     "win": "home",
+     "y": null
+    },
     "dog_ctx": {
      "cw5": 0,
      "hits_top": false,
@@ -46118,6 +46127,10 @@
     "fbs_game": null,
     "fired_on": null,
     "first_timer": false,
+    "flow": {
+     "a": "0,0,3,0",
+     "h": "1,1,1,1"
+    },
     "form_state": [
      -4.0,
      -1,
@@ -46199,10 +46212,12 @@
     "rep_off_wait": {},
     "rep_status": {},
     "rested_vs_b2b": true,
-    "result": null,
+    "result": "lost",
     "revenge": false,
     "road_opener": false,
+    "score": "Flames 3 @ Sabres 4",
     "season_games": null,
+    "settled": "2026-12-16T02:52Z",
     "shelled": false,
     "side": "away",
     "sold": [],
@@ -46236,12 +46251,14 @@
    }
   ],
   "p_hit": 0.4129,
-  "pnl": 0.0,
+  "pnl": -100.0,
   "posted": "2026-12-15T16:00Z",
   "round": 1,
+  "settled": "2026-12-16T02:52Z",
   "stake": 100.0,
-  "status": "open",
-  "tier": "value"
+  "status": "lost",
+  "tier": "value",
+  "units": 2.0
  },
  {
   "american": 107,
