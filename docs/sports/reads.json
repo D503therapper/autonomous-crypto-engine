@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-16T23:45Z",
+ "updated": "2026-12-16T23:58Z",
  "games": [
   {
    "id": "ncaab:401921101",
@@ -280,184 +280,31 @@
    }
   },
   {
-   "id": "ncaab:401920713",
-   "league": "ncaab",
-   "emoji": "\ud83c\udfc0",
-   "h1": {
-    "team": "Western KY",
-    "p": 0.863,
-    "tie": 0.023,
-    "name": "1st half"
-   },
-   "sport": "College Basketball",
-   "season": "regular season",
-   "start": "2026-12-17T00:30Z",
-   "away": "Lipscomb",
-   "home": "Western KY",
-   "why": "coin_flip",
-   "board": null,
-   "lean": {
-    "team": "Lipscomb",
-    "opp": "Western KY",
-    "market": "spread",
-    "line": 15.5,
-    "odds": -116,
-    "p": 0.505,
-    "win_p": 0.066,
-    "reasons": []
-   }
-  },
-  {
-   "id": "nba:401910122",
-   "league": "nba",
-   "emoji": "\ud83c\udfc0",
-   "h1": {
-    "team": "Mavericks",
-    "p": 0.572,
-    "tie": 0.036,
-    "name": "1st half"
-   },
-   "sport": "NBA",
-   "season": "regular season",
-   "start": "2026-12-17T00:30Z",
-   "away": "Mavericks",
-   "home": "Nets",
-   "why": "tight",
-   "board": null,
-   "lean": {
-    "team": "Mavericks",
-    "opp": "Nets",
-    "market": "ml",
-    "line": null,
-    "odds": -191,
-    "p": 0.63,
-    "win_p": 0.63,
-    "reasons": [
-     "the stronger team",
-     "sharp money moving this way",
-     "rolling off a blowout win"
-    ]
-   }
-  },
-  {
-   "id": "nhl:401892942",
-   "league": "nhl",
-   "emoji": "\ud83c\udfd2",
-   "h1": {
-    "team": "Flyers",
-    "p": 0.407,
-    "tie": 0.296,
-    "name": "1st period"
-   },
-   "sport": "NHL",
-   "season": "regular season",
-   "start": "2026-12-17T00:30Z",
-   "away": "Rangers",
-   "home": "Flyers",
-   "why": "tight",
-   "board": null,
-   "lean": {
-    "team": "Flyers",
-    "opp": "Rangers",
-    "market": "ml",
-    "line": null,
-    "odds": -155,
-    "p": 0.618,
-    "win_p": 0.618,
-    "reasons": [
-     "sharp money moving this way",
-     "opponent on a back-to-back"
-    ]
-   }
-  },
-  {
-   "id": "ncaab:401920981",
-   "league": "ncaab",
-   "emoji": "\ud83c\udfc0",
-   "h1": {
-    "team": "Chattanooga",
-    "p": 0.826,
-    "tie": 0.027,
-    "name": "1st half"
-   },
-   "sport": "College Basketball",
-   "season": "regular season",
-   "start": "2026-12-17T00:30Z",
-   "away": "SC State",
-   "home": "Chattanooga",
-   "why": "coin_flip",
-   "board": null,
-   "lean": {
-    "team": "SC State",
-    "opp": "Chattanooga",
-    "market": "spread",
-    "line": 12.5,
-    "odds": -106,
-    "p": 0.511,
-    "win_p": 0.096,
-    "reasons": []
-   }
-  },
-  {
    "id": "ncaaf:401932016",
    "league": "ncaaf",
    "emoji": "\ud83c\udfc8",
-   "h1": {
-    "team": "Fresno St",
-    "p": 0.514,
-    "tie": 0.034,
-    "name": "1st half"
-   },
    "sport": "College Football",
    "season": "playoffs",
    "start": "2026-12-17T00:30Z",
    "away": "South Alabama",
    "home": "Fresno St",
+   "h1": null,
    "why": "on_board",
+   "done": false,
    "board": "dog",
    "lean": {
-    "team": "Fresno St",
-    "opp": "South Alabama",
+    "team": "South Alabama",
+    "opp": "Fresno St",
     "market": "ml",
     "line": null,
-    "odds": -148,
-    "p": 0.537,
-    "win_p": 0.537,
-    "reasons": [
-     "college favorite off a loss - those lose to their price (8 of 9 seasons)"
-    ]
-   }
-  },
-  {
-   "id": "nba:401910123",
-   "league": "nba",
-   "emoji": "\ud83c\udfc0",
-   "h1": {
-    "team": "Raptors",
-    "p": 0.488,
-    "tie": 0.037,
-    "name": "1st half"
-   },
-   "sport": "NBA",
-   "season": "regular season",
-   "start": "2026-12-17T00:30Z",
-   "away": "Spurs",
-   "home": "Raptors",
-   "why": "coin_flip",
-   "board": null,
-   "lean": {
-    "team": "Raptors",
-    "opp": "Spurs",
-    "market": "ml",
-    "line": null,
-    "odds": -109,
-    "p": 0.509,
-    "win_p": 0.509,
+    "odds": 154,
+    "p": 0.395,
+    "win_p": 0.395,
     "reasons": [
      "sharp money moving this way",
-     "opponent on a back-to-back",
-     "wins inside - the glass / few 3s (beat its price 3 of 3 seasons)"
-    ]
+     "opponent's body clock is off"
+    ],
+    "result": null
    }
   },
   {
@@ -1098,7 +945,7 @@
    "emoji": "\ud83c\udfc0",
    "h1": {
     "team": "Timberwolves",
-    "p": 0.522,
+    "p": 0.516,
     "tie": 0.037,
     "name": "1st half"
    },
@@ -1114,9 +961,9 @@
     "opp": "Lakers",
     "market": "ml",
     "line": null,
-    "odds": -148,
-    "p": 0.56,
-    "win_p": 0.56,
+    "odds": -141,
+    "p": 0.552,
+    "win_p": 0.552,
     "reasons": [
      "the stronger team",
      "sharp money moving this way",
