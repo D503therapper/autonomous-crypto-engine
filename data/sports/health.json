@@ -1,12 +1,11 @@
 {
- "at": "2026-12-16T12:28Z",
+ "at": "2026-12-16T14:00Z",
  "fixes": [],
  "problems": [
-  "live tennis scores: tennis Avdeeva vs Zhang Shuai: no points for 1617s",
   "live tennis points: none of 1 live matches has points + server on the 1-second route"
  ],
  "ok": [
-  "live watcher fresh (102s)",
+  "live watcher fresh (31s)",
   "every finished pick graded",
   "scores route up (200)",
   "question box answers",
@@ -19,13 +18,20 @@
   "all 1 backup sources answering",
   "every live bet today saved",
   "every upcoming game has its real teams",
-  "studies ran 1h ago",
-  "simulator ran 1h ago",
-  "engine ran 25 min ago",
+  "studies ran 2h ago",
+  "simulator ran 2h ago",
+  "engine ran 52 min ago",
   "pacer running",
   "tennis slate on time"
  ],
  "history": [
+  {
+   "at": "2026-12-16T14:00Z",
+   "fixes": [],
+   "problems": [
+    "live tennis points: none of 1 live matches has points + server on the 1-second route"
+   ]
+  },
   {
    "at": "2026-12-16T12:28Z",
    "fixes": [],
@@ -483,15 +489,6 @@
   {
    "at": "2026-12-13T22:09Z",
    "fixes": [],
-   "problems": [
-    "studies last ran 9h ago - restarted"
-   ]
-  },
-  {
-   "at": "2026-12-13T22:08Z",
-   "fixes": [
-    "studies overdue (9h) - started sports_studies.yml"
-   ],
    "problems": [
     "studies last ran 9h ago - restarted"
    ]
