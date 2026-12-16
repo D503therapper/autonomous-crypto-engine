@@ -1,25 +1,25 @@
 {
  "all": {
-  "n": 202,
-  "beat": 75,
+  "n": 203,
+  "beat": 76,
   "same": 79,
   "worse": 48,
-  "avg_pts": 0.38
+  "avg_pts": 0.4
  },
  "unit_plays": {
-  "n": 202,
-  "beat": 75,
+  "n": 203,
+  "beat": 76,
   "same": 79,
   "worse": 48,
-  "avg_pts": 0.38
+  "avg_pts": 0.4
  },
  "by_kind": {
   "dog": {
-   "n": 43,
-   "beat": 11,
+   "n": 44,
+   "beat": 12,
    "same": 21,
    "worse": 11,
-   "avg_pts": -0.02
+   "avg_pts": 0.08
   },
   "lock": {
    "n": 18,
@@ -80,11 +80,11 @@
    "avg_pts": 0.56
   },
   "nhl": {
-   "n": 68,
-   "beat": 23,
+   "n": 69,
+   "beat": 24,
    "same": 29,
    "worse": 16,
-   "avg_pts": 0.3
+   "avg_pts": 0.36
   }
  },
  "lock_by_size": {
@@ -3121,6 +3121,20 @@
    "close": 101,
    "pts": 1.2,
    "units": 0.5,
+   "result": "lost"
+  },
+  {
+   "date": "2026-12-15",
+   "kind": "dog",
+   "lean": false,
+   "league": "nhl",
+   "team": "Flames",
+   "market": "ml",
+   "line": null,
+   "odds": 136,
+   "close": 114,
+   "pts": 4.4,
+   "units": 2.0,
    "result": "lost"
   }
  ]
