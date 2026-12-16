@@ -1,5 +1,181 @@
 [
  {
+  "at": "2026-12-16T20:54Z",
+  "games": 135133,
+  "studies": {
+   "underdogs + favorites": {
+    "ok": true,
+    "secs": 2.0,
+    "proven": {
+     "nfl": [],
+     "nfl price check": false,
+     "ncaaf": [],
+     "ncaaf price check": false,
+     "nba": [],
+     "nba price check": false,
+     "ncaab": [],
+     "ncaab price check": true,
+     "mlb": [],
+     "mlb price check": false,
+     "nhl": [],
+     "nhl price check": true
+    }
+   },
+   "over/unders": {
+    "ok": true,
+    "secs": 8.4,
+    "proven": {
+     "nfl": true,
+     "ncaaf": false,
+     "nba": true,
+     "ncaab": false,
+     "mlb": false,
+     "nhl": false
+    }
+   },
+   "hockey": {
+    "ok": true,
+    "secs": 12.2,
+    "proven": null
+   },
+   "spread vs moneyline": {
+    "ok": true,
+    "secs": 7.5,
+    "proven": {
+     "nfl": false,
+     "ncaaf": false,
+     "nba": false,
+     "ncaab": false
+    }
+   },
+   "puck lines / run lines": {
+    "ok": true,
+    "secs": 4.0,
+    "proven": null
+   },
+   "halves / first period": {
+    "ok": true,
+    "secs": 1.2,
+    "proven": null
+   },
+   "comebacks": {
+    "ok": true,
+    "secs": 135.0,
+    "proven": null
+   },
+   "trends": {
+    "ok": true,
+    "secs": 6.4,
+    "proven": {
+     "proven": [
+      "ncaab|rate|fav_cover",
+      "ncaaf|rate|total"
+     ]
+    }
+   },
+   "rigged / fade the public": {
+    "ok": true,
+    "secs": 0.4,
+    "proven": {
+     "proven": []
+    }
+   },
+   "self-check on our picks": {
+    "ok": true,
+    "secs": 0.0,
+    "proven": null
+   },
+   "situational spots": {
+    "ok": true,
+    "secs": 10.7,
+    "proven": {
+     "nfl": [],
+     "ncaaf": [],
+     "nba": [],
+     "ncaab": [],
+     "mlb": [],
+     "nhl": []
+    }
+   },
+   "line movement + CLV": {
+    "ok": true,
+    "secs": 1.8,
+    "proven": {
+     "proven": []
+    }
+   },
+   "our engine vs the move (can it beat the pros?)": {
+    "ok": true,
+    "secs": 3.8,
+    "proven": {
+     "proven": []
+    }
+   },
+   "the engine's strengths, sport by sport": {
+    "ok": true,
+    "secs": 4.1,
+    "proven": {
+     "proven": [
+      "nba"
+     ]
+    }
+   },
+   "context: rivalries, travel, domes, stakes, refs": {
+    "ok": true,
+    "secs": 24.1,
+    "proven": {
+     "nfl": [],
+     "ncaaf": [],
+     "nba": [],
+     "ncaab": [],
+     "mlb": [],
+     "nhl": []
+    }
+   },
+   "early value plays: the early-price exam": {
+    "ok": true,
+    "secs": 40.1,
+    "proven": {
+     "proven": [
+      "ncaaf +4..8"
+     ]
+    }
+   },
+   "the explorer: NEW angles": {
+    "ok": true,
+    "secs": 25.1,
+    "proven": {
+     "proven": []
+    }
+   },
+   "tennis edge": {
+    "ok": true,
+    "secs": 23.0,
+    "proven": {
+     "proven": [
+      "wta|avg|age:vet&agegap:+8&p:65-80",
+      "wta|pin|age:vet&agegap:+8&p:65-80"
+     ]
+    }
+   },
+   "tennis first set": {
+    "ok": true,
+    "secs": 2.9,
+    "proven": {
+     "proven": []
+    }
+   },
+   "tennis heavy favorites": {
+    "ok": true,
+    "secs": 9.7,
+    "proven": {
+     "proven": []
+    }
+   }
+  },
+  "secs": 323
+ },
+ {
   "at": "2026-12-16T11:38Z",
   "games": 135133,
   "studies": {
@@ -10426,183 +10602,5 @@
    }
   },
   "secs": 510
- },
- {
-  "at": "2026-12-01T08:29Z",
-  "games": 134121,
-  "studies": {
-   "underdogs + favorites": {
-    "ok": true,
-    "secs": 2.5,
-    "proven": {
-     "nfl": [],
-     "nfl price check": false,
-     "ncaaf": [],
-     "ncaaf price check": false,
-     "nba": [],
-     "nba price check": false,
-     "ncaab": [],
-     "ncaab price check": true,
-     "mlb": [],
-     "mlb price check": false,
-     "nhl": [],
-     "nhl price check": true
-    }
-   },
-   "over/unders": {
-    "ok": true,
-    "secs": 10.1,
-    "proven": {
-     "nfl": false,
-     "ncaaf": false,
-     "nba": false,
-     "ncaab": false,
-     "mlb": false,
-     "nhl": false
-    }
-   },
-   "hockey": {
-    "ok": true,
-    "secs": 16.2,
-    "proven": null
-   },
-   "spread vs moneyline": {
-    "ok": true,
-    "secs": 9.2,
-    "proven": {
-     "nfl": false,
-     "ncaaf": false,
-     "nba": false,
-     "ncaab": false
-    }
-   },
-   "puck lines / run lines": {
-    "ok": true,
-    "secs": 5.5,
-    "proven": null
-   },
-   "halves / first period": {
-    "ok": true,
-    "secs": 1.6,
-    "proven": null
-   },
-   "comebacks": {
-    "ok": true,
-    "secs": 167.4,
-    "proven": null
-   },
-   "trends": {
-    "ok": true,
-    "secs": 9.1,
-    "proven": {
-     "proven": [
-      "ncaab|rate|fav_cover",
-      "ncaaf|rate|total"
-     ]
-    }
-   },
-   "rigged / fade the public": {
-    "ok": true,
-    "secs": 0.5,
-    "proven": {
-     "proven": []
-    }
-   },
-   "self-check on our picks": {
-    "ok": true,
-    "secs": 0.0,
-    "proven": null
-   },
-   "situational spots": {
-    "ok": true,
-    "secs": 14.1,
-    "proven": {
-     "nfl": [],
-     "ncaaf": [],
-     "nba": [],
-     "ncaab": [],
-     "mlb": [],
-     "nhl": []
-    }
-   },
-   "line movement + CLV": {
-    "ok": true,
-    "secs": 2.4,
-    "proven": {
-     "proven": []
-    }
-   },
-   "our engine vs the move (can it beat the pros?)": {
-    "ok": true,
-    "secs": 3.9,
-    "proven": {
-     "proven": [
-      "nfl"
-     ]
-    }
-   },
-   "the engine's strengths, sport by sport": {
-    "ok": true,
-    "secs": 4.3,
-    "proven": {
-     "proven": [
-      "nba"
-     ]
-    }
-   },
-   "context: rivalries, travel, domes, stakes, refs": {
-    "ok": true,
-    "secs": 27.4,
-    "proven": {
-     "nfl": [],
-     "ncaaf": [],
-     "nba": [],
-     "ncaab": [],
-     "mlb": [],
-     "nhl": []
-    }
-   },
-   "early value plays: the early-price exam": {
-    "ok": true,
-    "secs": 43.4,
-    "proven": {
-     "proven": [
-      "ncaaf +4..8"
-     ]
-    }
-   },
-   "the explorer: NEW angles": {
-    "ok": true,
-    "secs": 27.7,
-    "proven": {
-     "proven": []
-    }
-   },
-   "tennis edge": {
-    "ok": true,
-    "secs": 33.0,
-    "proven": {
-     "proven": [
-      "wta|avg|age:vet&agegap:+8&p:65-80",
-      "wta|pin|age:vet&agegap:+8&p:65-80"
-     ]
-    }
-   },
-   "tennis first set": {
-    "ok": true,
-    "secs": 3.8,
-    "proven": {
-     "proven": []
-    }
-   },
-   "tennis heavy favorites": {
-    "ok": true,
-    "secs": 11.7,
-    "proven": {
-     "proven": []
-    }
-   }
-  },
-  "secs": 394
  }
 ]
