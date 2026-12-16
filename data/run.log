@@ -44983,3 +44983,21 @@ DEX: $950.63 (-49.37) · Scammed: 1 (-$25.00)
 [2026-12-16 11:05 UTC] crypto/breakout  equity $477.30 (-4.5%) 0 open  market DOWN
 [2026-12-16 11:05 UTC] crypto/hold_btc  equity $283.62 (-43.3%) 1 open  market DOWN
    social heat top: DOGE 40 (40/0/0), BTC 37 (37/0/0), VVV 35 (35/0/0), HYPE 32 (32/0/0), SOL 27 (27/0/0)
+   listing: binanceus_symbols #ZBCN 'New Binance.US listing (ZBCN)' -> ['ZBCN']
+   listing: ZBCN: binanceus_symbols notice "New Binance.US listing (ZBCN)" -> spread 1.84%
+   dex screen: REJECT DMR@ethereum liq $130,872 - goplus partial data: cannot_sell_all unknown; is_mintable; owner_change_balance
+   dex screen: PASS JOBCOIN@solana liq $419,233
+   listings: coinbase failed (1x, retry in 30s): TimeoutError: The read operation timed out
+   dex screen: REJECT CTR@base liq $631,797 - pool age unknown
+   dex screen: PASS HODL@solana liq $280,939
+   dex scanner: 2,567 pools (solana 1,714 / base 492 / ethereum 361), refresh cycle 101s (hot 96s), 3105 calls (110 feed, 429s 0, failed 0), 89,850 refreshed (12499 no pair), +87 added / -0 dropped (dead 0, stale 0, cap 0), movers 0 + warming 0 -> queued 0, screened 0 (passed 0), bought 0
+[2026-12-16 12:06 UTC] crypto/early_mover equity $0.00 (-100.0%) 0 open  market DOWN
+[2026-12-16 12:06 UTC] crypto/mover     equity $64.59 (-87.1%) 0 open  market DOWN
+[2026-12-16 12:06 UTC] crypto/announce  equity $480.79 (-3.8%) 0 open  market DOWN
+[2026-12-16 12:06 UTC] crypto/chaser    equity $500.00 (+0.0%) 0 open  market DOWN
+[2026-12-16 12:06 UTC] crypto/social_heat equity $270.66 (-45.9%) 2 open  market DOWN
+[2026-12-16 12:06 UTC] crypto/breakout10 equity $385.19 (-23.0%) 0 open  market DOWN
+[2026-12-16 12:06 UTC] crypto/momentum  equity $418.69 (-16.3%) 0 open  market DOWN
+[2026-12-16 12:06 UTC] crypto/breakout  equity $477.30 (-4.5%) 0 open  market DOWN
+[2026-12-16 12:06 UTC] crypto/hold_btc  equity $284.92 (-43.0%) 1 open  market DOWN
+   social heat top: VVV 38 (35/0/3), BTC 37 (37/0/0), STRK 32 (32/0/0), PONS 28 (24/0/4), HYPE 27 (27/0/0)
