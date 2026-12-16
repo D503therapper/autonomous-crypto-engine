@@ -624,6 +624,26 @@ def _d1_share(gs, tid, lg):
     return sum(1 for x in d if _line(x, tid).startswith("W")), len(d)
 
 
+LAST5_D1 = True        # 🗓️ 12/16 board check - THE SAME CLASS, OUR LAST 5 (the 💎 Marshall -141 2u card: "🗓️ Last 5 for
+#   Marshall: 4-1" - one of the five was a 115-70 win over KCU, a non-D1 school; the last 5 D1 games are 3-2, a record
+#   up by one, which is no line). The 12/8 rule had OUR last 10 on D1 games; the last 5 was the one count left. From
+#   breakdown VERSION 98 OUR last-5 line in college hoops is said only when the last 5 D1 games clear the same bar
+#   (up by 2+) - A GATE like REC_D1: the record a line does say is still the whole one, so the page's check reads it
+#   as before. THEIR last 5 (said when they lost more) is untouched - a tune-up win only flatters them. False = as before.
+
+
+def last5_puffed(gs, tid, lg, _up_by=2):
+    """Is a college hoops team's winning last 5 carried by a non-D1 tune-up - the last 5 D1 games don't clear the
+    bar by themselves (LAST5_D1)? No tune-up in the five, another league, the switch off = False."""
+    if lg != "ncaab" or not LAST5_D1:
+        return False
+    d = _real(gs, tid, lg)
+    if (gs or [])[-5:] == d[-5:]:
+        return False
+    r = _last_n(d, tid)
+    return not (r and r[0] - r[1] >= _up_by)
+
+
 def _cold_run(gs, tid, lg, n):
     """The n games a streak of n was counted on: the last n, in college hoops the last n D1 games (STREAK_D1)."""
     if lg == "ncaab" and STREAK_D1:
@@ -3932,6 +3952,8 @@ def more_facts(leg, v, g, us, them, the_us, the_them, pro, tid, oid, start, s_ou
 
     # the last 5 (ours when we've won more than we lost, theirs when they've lost more) - fresh facts for a thin card
     l5u, l5t = _last_n(s_ours, tid), _last_n(s_theirs, oid)
+    if l5u and last5_puffed(s_ours, tid, lg, _up_by=(2 if STORY else 1)):
+        l5u = None                                   # (🗓️ 12/16 LAST5_D1: a tune-up win inside our last 5 - no line)
     if lg in SCHEDULE_FAIR and l5t and any(_tougher(x, oid, tid, e) for x in (s_theirs or [])[-5:]
                                           if _line(x, oid).startswith("L")):
         l5t = None                                   # (11/15: a college slide that includes losses to better teams - no line)

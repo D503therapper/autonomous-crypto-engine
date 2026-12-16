@@ -36126,6 +36126,94 @@ def test_daily_1215_the_back_to_back_that_opened_with_a_day_game_is_an_nba_lead_
         ss._IDX.clear()
 
 
+def test_daily_1216_board_check_our_last_five_never_counts_a_tune_up_win():
+    """12/16 board check: the 💎 Marshall -141 2u card said "🗓️ Last 5 for Marshall: 4-1" - one of the five was a
+    115-70 win over KCU, a non-D1 school; Marshall's last 5 D1 games are 3-2, a record up by one, which is no line.
+    OUR last 10 read D1 games from 12/8; the last 5 was the count left. A gate like REC_D1: the line is said only when
+    the last 5 D1 games clear the bar by themselves; the record a line does say is the whole one (the page's check
+    reads it as before). Words only - never a pick."""
+    import sports_breakdown_v24 as v24
+    import sports_breakdown as sb
+    assert v24.LAST5_D1 and sb.VERSION >= 98
+    old = v24._D1.get("set")
+
+    def g(i, home, away, hs, as_):
+        return {"id": f"ncaab:{i}", "league": "ncaab", "start": f"2026-11-{10 + i:02d}T00:00Z", "status": "final",
+                "home": home, "away": away, "home_name": "T" + home, "away_name": "T" + away, "home_score": str(hs),
+                "away_score": str(as_), "neutral": "0"}
+    try:
+        v24._D1["set"] = {"1", "2", "3", "4", "5", "6", "7"}                # "99" (KCU) is not a D1 school
+        # Marshall ("1"): L at "2", W, W, L, W, then the tune-up W - the last 5 are 4-1, the last 5 D1 games 3-2
+        gs = [g(1, "2", "1", 88, 72), g(2, "1", "3", 64, 58), g(3, "1", "4", 88, 59), g(4, "1", "5", 75, 86),
+              g(5, "1", "6", 86, 74), g(6, "1", "99", 115, 70)]
+        assert v24._last_n(gs, "1") == (4, 1) and v24._last_n(v24._real(gs, "1", "ncaab"), "1") == (3, 2)
+        assert v24.last5_puffed(gs, "1", "ncaab")                          # the tune-up carries it: no line
+        assert not v24.last5_puffed(gs[:5], "1", "ncaab")                  # no tune-up in the five: as before
+        gs2 = [g(0, "1", "7", 80, 60)] + gs[1:]                            # the D1 five are 4-1 by themselves
+        assert v24._last_n(v24._real(gs2, "1", "ncaab"), "1") == (4, 1) and not v24.last5_puffed(gs2, "1", "ncaab")
+        assert v24.last5_puffed(gs[2:], "1", "ncaab")                      # under 5 D1 games on file: no line
+        assert not v24.last5_puffed(gs, "1", "nba")                        # another league: untouched
+        v24.LAST5_D1 = False
+        assert not v24.last5_puffed(gs, "1", "ncaab")                      # the switch
+    finally:
+        v24.LAST5_D1 = True
+        v24._D1["set"] = old
+
+
+def test_daily_1216_a_bowl_sit_out_headline_is_named_on_a_bowl_pick_and_moves_nothing():
+    """12/16 daily studies S1-S3 (the owner's question on the South Alabama +154 bowl Dog): players who sit a bowl for
+    the draft / the portal are on no injury report. Off the box scores (the 2023-25 bowls) the bowl side missing clearly more of
+    its regulars won 14 of 47 where the close expected 20.3 while the same read on ordinary weeks is at its price -
+    but a blind bowl dog is no loser (59 of 153 against 53.5 the day before), so NO hold, weight or size. From the
+    12/17 Pacific day the pre-post check NAMES the opt-out / portal / draft headlines the news feed holds on either
+    side of a college football postseason pick - a note, never a held pick, a read or a card line; the headlines live
+    under their own key so the drama / talk readers never see them."""
+    import sports_news as sn
+    from datetime import date
+    assert sports.BOWL_NEWS_FROM == "2026-12-17" and sn.BOWL_NEWS and sn.BOWL_DAYS == 30
+    yes = {"Ohio State WR declares for NFL draft, will skip Cotton Bowl": "draft",
+           "Fresno St QB E.J. Warner to enter transfer portal": "portal",
+           "Texas RB opts out of Citrus Bowl": "opt-out",
+           "Penn State's Allar to miss Music City Bowl": "out",
+           "Sources: Auburn QB entering portal": "portal"}
+    for h, k in yes.items():
+        assert sn.opt_out(h) == k, h
+    for h in ("Oregon lands transfer QB from Tulane", "Transfer portal tracker: Latest news", "Top 25 players in the transfer portal",
+              "Alabama's Ty Simpson won't opt out, will play in ReliaQuest Bowl", "South Alabama RB commits to Auburn out of portal",
+              "Miami beats Texas Tech in playoff opener", "Fresno St suspends two players", ""):
+        assert sn.opt_out(h) is None, h
+    news = {"bowl:278": [{"id": "1|bowl", "kind": "portal", "opt": 1, "date": "2026-12-10",
+                          "headline": "Fresno St QB E.J. Warner to enter transfer portal"},
+                         {"id": "2|bowl", "kind": "portal", "opt": 1, "date": "2026-11-01",       # older than 30 days
+                          "headline": "Fresno St WR to enter transfer portal"},
+                         {"id": "3|bowl", "kind": "portal", "opt": 1, "date": "2026-12-12",       # about ANOTHER team
+                          "headline": "Boise St RB enters portal after Fresno St loss"}],
+            "ncaaf:278": [{"id": "9", "kind": "suspension", "date": "2026-12-12", "headline": "Fresno St suspends two players"}]}
+    day = date(2026, 12, 16)
+    got = sn.bowl_news(news, "278", name="Fresno St", others={"Fresno St", "Boise St", "South Alabama"}, today=day)
+    assert [e["id"] for e in got] == ["1|bowl"]
+    assert sn.bowl_news(news, "6", name="South Alabama", others={"Fresno St"}, today=day) == []
+    assert sn.drama(news, "ncaaf", "278") and all(not e.get("opt") for e in sn.drama(news, "ncaaf", "278"))   # drama: its own key
+    assert sn.talk(news, "ncaaf", "278", today=day) == [] and sn.drama(news, "bowl", "278") == []
+    g = {"id": "ncaaf:b", "league": "ncaaf", "stype": "3", "neutral": "1", "home": "278", "away": "6", "home_name": "Fresno St",
+         "away_name": "South Alabama", "start": "2026-12-18T00:30Z", "status": "pre"}
+    leg = {"game_id": "ncaaf:b", "side": "away", "team": "South Alabama", "opp": "Fresno St", "league": "ncaaf", "odds": 154}
+    before = dict(leg)
+    ctx = {"bowl_news_file": news, ("names", "ncaaf"): {"Fresno St", "Boise St", "South Alabama"}}
+    from datetime import datetime, timezone
+    note = sports.bowl_news_note(g, leg, {"ncaaf:b": g}, ctx, datetime(2026, 12, 16, 16, tzinfo=timezone.utc))
+    assert note.startswith("🎓 bowl sit-out news - theirs (Fresno St): Fresno St QB E.J. Warner to enter transfer portal (12-10)")
+    assert "ours" not in note and leg == before                                 # a note: the leg is never touched
+    assert sports.bowl_news_note(g, leg, {"ncaaf:b": g}, {"bowl_news_file": {}, ("names", "ncaaf"): set()}) == ""
+    src = __import__("inspect").getsource(sports.pick_checks)
+    assert 'add("bowl_news", "warn", bn)' in src and 'str(g.get("stype")) == "3"' in src    # a warn = a note, never a fail
+    sn.BOWL_NEWS = False
+    try:
+        assert sn.bowl_news(news, "278", name="Fresno St", today=day) == []    # the switch
+    finally:
+        sn.BOWL_NEWS = True
+
+
 if __name__ == "__main__":
     os.environ.pop("ODDS_API_KEY", None)                 # (11/2: tests never spend the owner's Odds API credits)
     import sports_http as _sh

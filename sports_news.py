@@ -45,6 +45,65 @@ TALK_KINDS = [   # forward-only pregame talk - display + self-check grading only
 ]
 
 
+# 🎓 12/16 DAILY STUDIES - THE BOWL OPT-OUT (the owner, 12/16, on the South Alabama +154 Dog in the bowl in San Juan:
+# players who sit a bowl for the draft / the transfer portal are on no injury report, so the engine can't see them).
+# The study (results/studies/daily_1216/s_bowl.py - the box scores we hold, nearly all the 2023-25 bowls): a team's QB sits a bowl 20.8% of the time
+# against 12.1% of ordinary weeks, its lead back 18.4% against 7.3%, a top-2 catcher 19.7% against 11.2% - and the
+# bowl side missing clearly MORE of its regulars won 14 of 47 where THE CLOSE expected 20.3 (ATS 19 of 47) while the
+# same read on 431 ordinary-week sides is at its price (179 against 175.4): a bowl sit-out is NOT all in the closing
+# number. So the news is worth reading. FACTS AND FLAGS ONLY: a college football headline that says a man opts out /
+# enters the portal / declares for the draft / will miss the bowl is kept under its team ("bowl:<team id>" - its own
+# key, so the drama / talk / totals readers never see it) for BOWL_DAYS days, and the pre-post check NAMES it on a
+# bowl pick (sports.pick_checks "bowl_news" - a note in the run log and pick_check.json: never a pick held, a price,
+# a size, a read or a card line). ESPN's news feed, the plain request the engine already makes. Written without a live
+# payload (the sandbox can't reach ESPN) - the first "bowl_news" note in run.log is the check. False = off.
+BOWL_NEWS = True
+BOWL_DAYS = 30
+_OPT_OUT = re.compile(
+    r"\bopt(?:s|ed|ing)?[ -]out\b|\bopt-outs?\b|"
+    r"\b(?:enter(?:s|ed|ing)?|into|hits?|headed to|in) (?:the )?(?:ncaa )?(?:transfer )?portal\b|\bto transfer\b|"
+    r"\bdeclar(?:es|ed|ing) for (?:the )?(?:\d{4} )?(?:nfl )?draft\b|\b(?:enter(?:s|ed|ing)?|headed to) (?:the )?(?:\d{4} )?nfl draft\b|"
+    r"\b(?:skip(?:s|ping)?|sit(?:s|ting)? out|miss(?:es|ing)?|won'?t play in|will not play in|out for|ruled out (?:of|for))\b"
+    r"[^.]{0,40}\b(?:bowl|playoff)\b", re.I)
+_OPT_NOT = re.compile(   # a league round-up, or a man ARRIVING (next season's roster) - never this bowl's sit-out
+    r"\btracker\b|\brank(?:s|ed|ing|ings)\b|\btop \d+\b|\bbest available\b|\bwindow\b|\bwinners\b|\bwhat to know\b|"
+    r"\bbiggest\b|\bcommit(?:s|ted|ment)? to\b|\btransfer(?:s|red|ring)? to\b|\blands?\b|\bsigns? with\b|\bpledges?\b|"
+    r"\bwill play in\b|\bto play in\b|\bwon'?t opt\b|\bnot opt(?:ing)?\b|\bwithdraw(?:s|n)? from (?:the )?portal\b|"
+    r"\breturn(?:s|ing)? (?:to|for)\b", re.I)
+
+
+def opt_out(headline):
+    """🎓 Does this college football HEADLINE say a man is sitting the bowl / leaving ("opts out", "enters the transfer
+    portal", "declares for the NFL draft", "will miss the ... Bowl")? -> "opt-out" | "portal" | "draft" | "out" | None.
+    Off the headline alone (the line a note shows); a round-up, a ranking or a man arriving = None."""
+    h = str(headline or "")
+    m = _OPT_OUT.search(h)
+    if not m or _OPT_NOT.search(h):
+        return None
+    w = m.group(0).lower()
+    return "opt-out" if "opt" in w else "portal" if ("portal" in w or "transfer" in w) else "draft" if "draft" in w else "out"
+
+
+def bowl_news(news, team_id, name=None, others=(), today=None, days=BOWL_DAYS):
+    """🎓 The opt-out / portal / draft headlines on file for a college football team from the last `days` days, newest
+    first, one per headline. With the team's `name` only a headline that is ABOUT this team (about). A flag for the
+    pre-post check - never drama, never a card line."""
+    if not BOWL_NEWS:
+        return []
+    today = today or datetime.now(timezone.utc).date()
+    cut = (today - timedelta(days=days)).isoformat()
+    out, seen = [], set()
+    for e in sorted((news or {}).get(f"bowl:{team_id}", []), key=lambda e: e.get("date") or "", reverse=True):
+        h = str(e.get("headline") or "")
+        if not e.get("opt") or (e.get("date") or "") < cut or h in seen or not opt_out(h):
+            continue
+        if name is not None and not about(h, name, others):
+            continue
+        seen.add(h)
+        out.append(e)
+    return out
+
+
 def talk_kinds(text):
     """The pregame-talk tags a headline + description carries (forward only)."""
     t = text.lower()
@@ -193,6 +252,14 @@ def sync(budget_s=60):
                 continue
             text = f'{a.get("headline", "")} {a.get("description", "")}'
             kinds, talk_ = headline_kinds(a.get("headline", "")), talk_kinds(text)   # (11/11: drama off the headline only)
+            opt_ = opt_out(a.get("headline", "")) if (BOWL_NEWS and lg == "ncaaf") else None   # (🎓 12/16: its own key)
+            if opt_:
+                for tid in _teams(a):
+                    data.setdefault(f"bowl:{tid}", []).append({
+                        "id": f"{aid}|bowl", "kind": opt_, "opt": 1, "headline": (a.get("headline") or "")[:140],
+                        "date": (a.get("published") or now.isoformat())[:10]})
+                    new += 1
+                seen.add(aid)
             if not kinds and not talk_:
                 continue
             day = (a.get("published") or now.isoformat())[:10]
@@ -207,7 +274,8 @@ def sync(budget_s=60):
                     new += 1
             seen.add(aid)
     cutoff = (now - timedelta(days=DRAMA_DAYS)).strftime("%Y-%m-%d")
-    data = {k: [e for e in v if e["date"] >= cutoff] for k, v in data.items()}
+    cut_b = (now - timedelta(days=BOWL_DAYS)).strftime("%Y-%m-%d")     # (🎓 a bowl sit-out is news for weeks, not days)
+    data = {k: [e for e in v if e["date"] >= (cut_b if k.startswith("bowl:") else cutoff)] for k, v in data.items()}
     data = {k: v for k, v in data.items() if v}
     os.makedirs(os.path.dirname(PATH), exist_ok=True)
     with open(PATH, "w") as f:
