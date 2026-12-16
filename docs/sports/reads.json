@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-16T01:09Z",
+ "updated": "2026-12-16T01:14Z",
  "games": [
   {
    "id": "ncaab:401919854",
@@ -644,6 +644,21 @@
    "lean": null
   },
   {
+   "id": "nhl:401892939",
+   "league": "nhl",
+   "emoji": "\ud83c\udfd2",
+   "sport": "NHL",
+   "season": "regular season",
+   "start": "2026-12-16T01:00Z",
+   "away": "Maple Leafs",
+   "home": "Wild",
+   "h1": null,
+   "why": "started",
+   "done": false,
+   "board": null,
+   "lean": null
+  },
+  {
    "id": "ncaab:401926872",
    "league": "ncaab",
    "emoji": "\ud83c\udfc0",
@@ -729,37 +744,6 @@
    "done": false,
    "board": null,
    "lean": null
-  },
-  {
-   "id": "ncaab:401928798",
-   "league": "ncaab",
-   "emoji": "\ud83c\udfc0",
-   "h1": {
-    "team": "Sam Houston",
-    "p": 0.666,
-    "tie": 0.039,
-    "name": "1st half"
-   },
-   "sport": "College Basketball",
-   "season": "regular season",
-   "start": "2026-12-16T01:45Z",
-   "away": "Sam Houston",
-   "home": "Omaha",
-   "why": "tight",
-   "board": null,
-   "lean": {
-    "team": "Sam Houston",
-    "opp": "Omaha",
-    "market": "ml",
-    "line": null,
-    "odds": -296,
-    "p": 0.742,
-    "win_p": 0.742,
-    "reasons": [
-     "sharp money moving this way",
-     "the stronger team"
-    ]
-   }
   },
   {
    "id": "ncaaf:401874404",
@@ -1037,7 +1021,7 @@
    "emoji": "\ud83c\udfc0",
    "h1": {
     "team": "Nuggets",
-    "p": 0.51,
+    "p": 0.517,
     "tie": 0.037,
     "name": "1st half"
    },
@@ -1046,16 +1030,16 @@
    "start": "2026-12-16T04:00Z",
    "away": "Nuggets",
    "home": "Trail Blazers",
-   "why": "coin_flip",
+   "why": "no_value",
    "board": null,
    "lean": {
     "team": "Nuggets",
     "opp": "Trail Blazers",
     "market": "ml",
     "line": null,
-    "odds": -129,
-    "p": 0.541,
-    "win_p": 0.541,
+    "odds": -135,
+    "p": 0.551,
+    "win_p": 0.551,
     "reasons": []
    }
   },
