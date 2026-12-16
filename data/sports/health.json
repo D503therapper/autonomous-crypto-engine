@@ -1,11 +1,12 @@
 {
- "at": "2026-12-16T14:45Z",
+ "at": "2026-12-16T14:56Z",
  "fixes": [],
  "problems": [
+  "live tennis scores: tennis Jacquemot vs Tormo: no points for 614s",
   "live tennis points: none of 1 live matches has points + server on the 1-second route"
  ],
  "ok": [
-  "live watcher fresh (3s)",
+  "live watcher fresh (8s)",
   "every finished pick graded",
   "scores route up (200)",
   "question box answers",
@@ -20,11 +21,19 @@
   "every upcoming game has its real teams",
   "studies ran 3h ago",
   "simulator ran 3h ago",
-  "engine ran 31 min ago",
+  "engine ran 41 min ago",
   "pacer running",
   "tennis slate on time"
  ],
  "history": [
+  {
+   "at": "2026-12-16T14:56Z",
+   "fixes": [],
+   "problems": [
+    "live tennis scores: tennis Jacquemot vs Tormo: no points for 614s",
+    "live tennis points: none of 1 live matches has points + server on the 1-second route"
+   ]
+  },
   {
    "at": "2026-12-16T14:45Z",
    "fixes": [],
@@ -483,15 +492,6 @@
    "at": "2026-12-14T00:30Z",
    "fixes": [],
    "problems": []
-  },
-  {
-   "at": "2026-12-13T23:44Z",
-   "fixes": [
-    "simulator overdue (10h) - started sports_sims.yml"
-   ],
-   "problems": [
-    "simulator last ran 10h ago - restarted"
-   ]
   }
  ]
 }
