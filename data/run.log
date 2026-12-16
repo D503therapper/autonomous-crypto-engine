@@ -45184,3 +45184,41 @@ $NKLA: No data found, symbol may be delisted
 [2026-12-16 17:06 UTC] stocks/trend     equity $409.19 (-18.2%) 2 open  market DOWN
 [2026-12-16 17:06 UTC] stocks/hold_spy  equity $455.57 (-8.9%) 1 open  market DOWN
    social heat top: BTC 40 (40/0/0), VVV 40 (35/0/5), SOL 34 (27/0/8), SUI 32 (32/0/0), TAO 24 (24/0/0)
+   dex screen: REJECT FLOKI@ethereum liq $4,208,986 - owner_percent 45%
+   dex screen: REJECT OVR@ethereum liq $158,869 - is_mintable; owner_change_balance; top-10 holders 45%; lp locked 0% < 95%
+   dex screen: REJECT AMZNC@base liq $1,722,283 - goplus partial data: is_honeypot/cannot_buy unknown; goplus partial data: is_mintable/hidden_owner/can_take_back_ownership/owner_change_balance/transfer_pausable/is_blacklisted/is_proxy/selfdestruct unknown; top-10 holders 81%; lp locked 0% < 95%
+   dex screen: REJECT SDLR@ethereum liq $568,145 - transfer_pausable; is_blacklisted; lp locked 0% < 95%
+   dex screen: REJECT GDLR@ethereum liq $433,085 - transfer_pausable; is_blacklisted; top-10 holders 58%; lp locked 0% < 95%
+   listing: kraken_pairs #AF 'New Kraken listing (AF)' -> ['AF']
+   listing: AF: kraken_pairs notice "New Kraken listing (AF)" -> not on Crypto.com USD
+   dex screen: REJECT PNUT @solana liq $790,627 - top-10 holders 72%; lp locked 0% < 95%
+   dex scanner: 2,366 pools (solana 1,626 / base 420 / ethereum 320), refresh cycle 98s (hot 92s), 3037 calls (108 feed, 429s 0, failed 0), 87,863 refreshed (14655 no pair), +54 added / -145 dropped (dead 143, stale 2, cap 0), movers 0 + warming 0 -> queued 0, screened 0 (passed 0), bought 0
+[2026-12-16 18:06 UTC] crypto/early_mover equity $0.00 (-100.0%) 0 open  market DOWN
+[2026-12-16 18:06 UTC] crypto/mover     equity $64.59 (-87.1%) 0 open  market DOWN
+[2026-12-16 18:06 UTC] crypto/announce  equity $480.79 (-3.8%) 0 open  market DOWN
+[2026-12-16 18:06 UTC] crypto/chaser    equity $500.00 (+0.0%) 0 open  market DOWN
+[2026-12-16 18:06 UTC] crypto/social_heat equity $266.01 (-46.8%) 2 open  market DOWN
+[2026-12-16 18:06 UTC] crypto/breakout10 equity $385.19 (-23.0%) 0 open  market DOWN
+[2026-12-16 18:06 UTC] crypto/momentum  equity $418.69 (-16.3%) 0 open  market DOWN
+[2026-12-16 18:06 UTC] crypto/breakout  equity $477.30 (-4.5%) 0 open  market DOWN
+[2026-12-16 18:06 UTC] crypto/hold_btc  equity $278.34 (-44.3%) 1 open  market DOWN
+$BITF: possibly delisted; no price data found  (period=407d)
+$SAVA: No data found, symbol may be delisted
+$NKLA: No data found, symbol may be delisted
+
+3 Failed downloads:
+['BITF']: possibly delisted; no price data found  (period=407d)
+['SAVA', 'NKLA']: No data found, symbol may be delisted
+[2026-12-16 18:06 UTC] stocks/rsi2      equity $439.92 (-12.0%) 3 open  market DOWN
+   rsi2 closest to a buy (needs RSI2 < 25 and above its 200-day avg): UBER 0, XLF 0, COST 0 BUY, XLP 1 BUY
+[2026-12-16 18:06 UTC] stocks/breakout52 equity $424.73 (-15.1%) 1 open  market DOWN
+   breakout52: SPY above its 200-day average: NO (no buys); 81 names with data; at a 52-week high: none
+[2026-12-16 18:06 UTC] stocks/tqqq200   equity $500.00 (+0.0%) 0 open  market UP
+   tqqq200: TQQQ last close 42.90 vs its 200-day average 65.50: BELOW (cash)
+[2026-12-16 18:06 UTC] stocks/dual_momentum equity $427.91 (-14.4%) 2 open  market DOWN
+[2026-12-16 18:06 UTC] stocks/trend_ensemble equity $490.72 (-1.9%) 0 open  market DOWN
+[2026-12-16 18:06 UTC] stocks/rotation10 equity $443.59 (-11.3%) 0 open  market DOWN
+[2026-12-16 18:06 UTC] stocks/momentum  equity $478.81 (-4.2%) 0 open  market DOWN
+[2026-12-16 18:06 UTC] stocks/trend     equity $408.76 (-18.2%) 2 open  market DOWN
+[2026-12-16 18:06 UTC] stocks/hold_spy  equity $455.64 (-8.9%) 1 open  market DOWN
+   social heat top: BTC 40 (40/0/0), SOL 40 (32/0/8), SUI 37 (37/0/0), VVV 35 (35/0/0), HYPE 29 (29/0/0)
