@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-16T04:30Z",
+ "updated": "2026-12-16T04:49Z",
  "games": [
   {
    "id": "ncaab:401919854",
@@ -830,8 +830,8 @@
    "away": "Islanders",
    "home": "Mammoth",
    "h1": null,
-   "why": "started",
-   "done": false,
+   "why": "final",
+   "done": true,
    "board": null,
    "lean": null
   },
@@ -2477,8 +2477,8 @@
    "emoji": "\ud83c\udfd2",
    "h1": {
     "team": "Avalanche",
-    "p": 0.449,
-    "tie": 0.29,
+    "p": 0.486,
+    "tie": 0.282,
     "name": "1st period"
    },
    "sport": "NHL",
@@ -2486,7 +2486,7 @@
    "start": "2026-12-17T02:00Z",
    "away": "Islanders",
    "home": "Avalanche",
-   "why": "no_value",
+   "why": "tight",
    "board": null,
    "lean": {
     "team": "Avalanche",
@@ -2494,11 +2494,12 @@
     "market": "ml",
     "line": null,
     "odds": -258,
-    "p": 0.694,
-    "win_p": 0.694,
+    "p": 0.757,
+    "win_p": 0.757,
     "reasons": [
      "the stronger team",
-     "sharp money moving this way"
+     "sharp money moving this way",
+     "opponent on a back-to-back"
     ]
    }
   },
