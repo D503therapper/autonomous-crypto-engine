@@ -1,30 +1,45 @@
 {
- "at": "2026-12-16T03:17Z",
- "fixes": [],
- "problems": [],
+ "at": "2026-12-16T04:49Z",
+ "fixes": [
+  "studies overdue (9h) - started sports_studies.yml",
+  "simulator overdue (9h) - started sports_sims.yml"
+ ],
+ "problems": [
+  "studies last ran 9h ago - restarted",
+  "simulator last ran 9h ago - restarted"
+ ],
  "ok": [
-  "live watcher fresh (173s)",
+  "live watcher fresh (5s)",
   "every finished pick graded",
   "scores route up (200)",
   "question box answers",
   "card audit: 1 live cards, 1 lines - nothing false, outdated or senseless",
-  "double check: 9 injury / starter / price claims on 3 live cards - 3 confirmed by a second source, 6 single-sourced, 0 waiting on a game-day word \u00b7 single: Pacific card (2026-12-15): G. Warren out - only Covers says so; Cavaliers card (2026-12-15): Nae'Qwan Tomlin out - only ESPN says so; Cavaliers card (2026-12-15): Dylan Harper out - only ESPN says so; Cavaliers card (2026-12-15): Luke Kornet out - only ESPN says so",
+  "double check: 0 injury / starter / price claims on 0 live cards - 0 confirmed by a second source, 0 single-sourced, 0 waiting on a game-day word",
   "card quality: 100/100 on 1 live cards (bad lines the write-up put on them: 0, thin cards: 0, fact lines a card: 0.0, unit cards under the floor: 0)",
   "slate check: all 60 of today's games named, priced and looked at",
   "no failed workflows",
   "alerts: engine key works",
   "tennis live prices: 0 live lines, 0 fresh",
-  "all 9 backup sources answering",
+  "all 6 backup sources answering",
   "every live bet today saved",
   "every upcoming game has its real teams",
-  "studies ran 8h ago",
-  "simulator ran 7h ago",
-  "engine ran 2 min ago",
+  "engine ran 29 min ago",
   "pacer running",
   "tennis slate on time",
   "main board up"
  ],
  "history": [
+  {
+   "at": "2026-12-16T04:49Z",
+   "fixes": [
+    "studies overdue (9h) - started sports_studies.yml",
+    "simulator overdue (9h) - started sports_sims.yml"
+   ],
+   "problems": [
+    "studies last ran 9h ago - restarted",
+    "simulator last ran 9h ago - restarted"
+   ]
+  },
   {
    "at": "2026-12-16T03:17Z",
    "fixes": [],
@@ -473,13 +488,6 @@
    "fixes": [],
    "problems": [
     "live tennis scores: tennis Smith vs Martynov: no points for 2664s",
-    "live tennis points: none of 1 live matches has points + server on the 1-second route"
-   ]
-  },
-  {
-   "at": "2026-12-13T15:10Z",
-   "fixes": [],
-   "problems": [
     "live tennis points: none of 1 live matches has points + server on the 1-second route"
    ]
   }
