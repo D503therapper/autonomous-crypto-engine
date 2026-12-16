@@ -10598,6 +10598,14 @@ def pick_checks(pk, games=None, injuries=None, now=None, ctx=None, unit=None):
             #          rule: a bad card line is rewritten or dropped, NEVER a pick held. The line comes off; the pick stands.)
             leg["breakdown"] = [x for x in leg.get("breakdown") or [] if str(x) not in hit]
             add("neutral_site", "warn", f"dropped a home line at a neutral site: {hit[0][:80]}")
+    if g is not None and lg == "ncaaf" and str(g.get("stype")) == "3" and BOWL_NEWS_FROM \
+            and (pk.get("date") or "") >= BOWL_NEWS_FROM:   # 🎓 12/16: a bowl sit-out is on no injury report - the news
+        try:                                                 #    feed's opt-out / portal / draft headlines, NAMED (a note)
+            bn = bowl_news_note(g, leg, games, ctx, now)
+            if bn:
+                add("bowl_news", "warn", bn)
+        except Exception:                                    # noqa: BLE001 - a note, never a reason to stop a check
+            pass
     try:
         import sports_owner_lingo as _ol
         bad = [w for w in _ol.NEVER if w in txt.lower()]
@@ -10612,6 +10620,46 @@ def pick_checks(pk, games=None, injuries=None, now=None, ctx=None, unit=None):
     except Exception:                                        # noqa: BLE001
         pass
     return out
+
+
+BOWL_NEWS_FROM = "2026-12-17"   # 🎓 12/16 DAILY STUDIES S1-S3 (the owner's question on the South Alabama +154 bowl Dog; results/
+#   studies/daily_1216/s_bowl.py): players who sit a bowl for the draft / the portal are on no injury report. Off the
+#   box scores we hold (nearly all the 2023-25 bowls, each season down) a team's QB sits a bowl 20.8% of the time (12.1% of ordinary weeks), the lead back 18.4% (7.3%),
+#   a top-2 catcher 19.7% (11.2%); the bowl side missing clearly MORE of its regulars (weight gap 3+, known only after
+#   the game) won 14 of 47 where THE CLOSE expected 20.3 (z -2.0; ATS 19 of 47), the side whose QB sat while the other
+#   one played 12 of 42 against 17.6 - where the same read on ordinary weeks is at its price (179 of 431 against 175.4;
+#   120 of 313 against 119.7). The bowl price moves twice as far as an ordinary week's (the first fair look to the
+#   close 4.5 points against 2.0; the day before to the close 2.2 against 1.2) and still does not have all of it. BUT A
+#   BLIND BOWL DOG IS NOT A LOSER: every bowl dog +100..+350 is 59 of 153 against 53.5 at the day-before price, 73 of
+#   174 against 62.1 at the first look, 75 of 212 against 75.0 at the close 2016-25 - so NO HOLD, no weight, no size:
+#   nothing here says to stop betting bowls, it says who sits is worth knowing. From this Pacific day the pre-post
+#   check NAMES the opt-out / portal / draft headlines ESPN's news feed holds on either side of a college football
+#   POSTSEASON pick (sports_news.opt_out / bowl_news - kept 30 days under their own key) - a "bowl_news" NOTE in the
+#   run log and pick_check.json. Facts and flags only: never a pick held, a price, a size, a read or a card line.
+#   None = off. The next step is the owner's / a later study's: once real headlines are on file, a named regular (the
+#   QB first) who a headline says sits may be read as "questionable" by the injury machinery - not built today.
+
+
+def bowl_news_note(g, leg, games, ctx=None, now=None):
+    """🎓 The opt-out / portal / draft headlines on file for the two sides of a bowl pick -> one line ("ours: ... ·
+    theirs: ...") or "" (none on file - which is NOT 'nobody sits': the feed names only the stars)."""
+    ctx = ctx if ctx is not None else {}
+    news = ctx.get("bowl_news_file")
+    if news is None:
+        news = ctx["bowl_news_file"] = sports_news.load() or {}
+    names_ = ctx.get(("names", "ncaaf"))
+    if names_ is None:
+        names_ = ctx[("names", "ncaaf")] = (league_team_names(games).get("ncaaf", ()) if games else ())
+    side = leg.get("side")
+    oside = "away" if side == "home" else "home"
+    parts = []
+    for word, sd_ in (("ours", side), ("theirs", oside)):
+        evs = sports_news.bowl_news(news, g.get(sd_), name=g.get(sd_ + "_name") or "?", others=names_,
+                                    today=(now.date() if now is not None else None))
+        if evs:
+            parts.append(f"{word} ({g.get(sd_ + '_name')}): " + " | ".join(
+                f"{e['headline'][:90]} ({e['date'][5:]})" for e in evs[:3]))
+    return ("🎓 bowl sit-out news - " + " · ".join(parts)) if parts else ""
 
 
 def save_pick_check(iso, now, report, path=None):
