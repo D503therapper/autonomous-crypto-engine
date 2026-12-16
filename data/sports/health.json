@@ -1,32 +1,155 @@
 {
- "at": "2026-12-15T18:11Z",
+ "at": "2026-12-16T14:00Z",
  "fixes": [],
  "problems": [
   "live tennis points: none of 1 live matches has points + server on the 1-second route"
  ],
  "ok": [
-  "live watcher fresh (61s)",
+  "live watcher fresh (31s)",
   "every finished pick graded",
   "scores route up (200)",
   "question box answers",
-  "card audit: 3 live cards, 18 lines - nothing false, outdated or senseless",
-  "double check: 3 injury / starter / price claims on 2 live cards - 2 confirmed by a second source, 1 single-sourced, 0 waiting on a game-day word \u00b7 single: Pacific card (2026-12-15): G. Warren out - only Covers says so",
-  "card quality: 100/100 on 3 live cards (bad lines the write-up put on them: 0, thin cards: 0, fact lines a card: 4.0, unit cards under the floor: 0)",
-  "slate check: all 60 of today's games named, priced and looked at",
+  "card audit: 1 live cards, 1 lines - nothing false, outdated or senseless",
+  "double check: 0 injury / starter / price claims on 0 live cards - 0 confirmed by a second source, 0 single-sourced, 0 waiting on a game-day word",
+  "card quality: 100/100 on 1 live cards (bad lines the write-up put on them: 0, thin cards: 0, fact lines a card: 0.0, unit cards under the floor: 0)",
   "no failed workflows",
   "alerts: engine key works",
   "tennis live prices: 0 live lines, 0 fresh",
-  "all 2 backup sources answering",
+  "all 1 backup sources answering",
   "every live bet today saved",
   "every upcoming game has its real teams",
-  "studies ran 4h ago",
-  "simulator ran 4h ago",
-  "engine ran 4 min ago",
+  "studies ran 2h ago",
+  "simulator ran 2h ago",
+  "engine ran 52 min ago",
   "pacer running",
-  "tennis slate on time",
-  "main board up"
+  "tennis slate on time"
  ],
  "history": [
+  {
+   "at": "2026-12-16T14:00Z",
+   "fixes": [],
+   "problems": [
+    "live tennis points: none of 1 live matches has points + server on the 1-second route"
+   ]
+  },
+  {
+   "at": "2026-12-16T12:28Z",
+   "fixes": [],
+   "problems": [
+    "live tennis scores: tennis Avdeeva vs Zhang Shuai: no points for 1617s",
+    "live tennis points: none of 1 live matches has points + server on the 1-second route"
+   ]
+  },
+  {
+   "at": "2026-12-16T11:46Z",
+   "fixes": [],
+   "problems": [
+    "live tennis scores: tennis Valdmannova vs Smith: no points for 209s",
+    "live tennis points: none of 1 live matches has points + server on the 1-second route"
+   ]
+  },
+  {
+   "at": "2026-12-16T10:11Z",
+   "fixes": [],
+   "problems": [
+    "live tennis scores: tennis Valdmannova vs Smith: no points for 2628s",
+    "live tennis points: none of 1 live matches has points + server on the 1-second route"
+   ]
+  },
+  {
+   "at": "2026-12-16T09:25Z",
+   "fixes": [],
+   "problems": [
+    "live tennis points: none of 1 live matches has points + server on the 1-second route"
+   ]
+  },
+  {
+   "at": "2026-12-16T07:53Z",
+   "fixes": [],
+   "problems": []
+  },
+  {
+   "at": "2026-12-16T07:06Z",
+   "fixes": [],
+   "problems": []
+  },
+  {
+   "at": "2026-12-16T06:21Z",
+   "fixes": [],
+   "problems": []
+  },
+  {
+   "at": "2026-12-16T05:35Z",
+   "fixes": [],
+   "problems": []
+  },
+  {
+   "at": "2026-12-16T04:49Z",
+   "fixes": [
+    "studies overdue (9h) - started sports_studies.yml",
+    "simulator overdue (9h) - started sports_sims.yml"
+   ],
+   "problems": [
+    "studies last ran 9h ago - restarted",
+    "simulator last ran 9h ago - restarted"
+   ]
+  },
+  {
+   "at": "2026-12-16T03:17Z",
+   "fixes": [],
+   "problems": []
+  },
+  {
+   "at": "2026-12-16T03:14Z",
+   "fixes": [],
+   "problems": []
+  },
+  {
+   "at": "2026-12-16T01:43Z",
+   "fixes": [],
+   "problems": []
+  },
+  {
+   "at": "2026-12-16T01:06Z",
+   "fixes": [],
+   "problems": []
+  },
+  {
+   "at": "2026-12-15T23:31Z",
+   "fixes": [],
+   "problems": []
+  },
+  {
+   "at": "2026-12-15T22:45Z",
+   "fixes": [],
+   "problems": []
+  },
+  {
+   "at": "2026-12-15T22:00Z",
+   "fixes": [],
+   "problems": []
+  },
+  {
+   "at": "2026-12-15T21:13Z",
+   "fixes": [],
+   "problems": [
+    "live tennis points: none of 1 live matches has points + server on the 1-second route"
+   ]
+  },
+  {
+   "at": "2026-12-15T20:28Z",
+   "fixes": [],
+   "problems": [
+    "live tennis points: none of 1 live matches has points + server on the 1-second route"
+   ]
+  },
+  {
+   "at": "2026-12-15T18:56Z",
+   "fixes": [],
+   "problems": [
+    "live tennis points: none of 1 live matches has points + server on the 1-second route"
+   ]
+  },
   {
    "at": "2026-12-15T18:11Z",
    "fixes": [],
@@ -369,137 +492,6 @@
    "problems": [
     "studies last ran 9h ago - restarted"
    ]
-  },
-  {
-   "at": "2026-12-13T22:08Z",
-   "fixes": [
-    "studies overdue (9h) - started sports_studies.yml"
-   ],
-   "problems": [
-    "studies last ran 9h ago - restarted"
-   ]
-  },
-  {
-   "at": "2026-12-13T20:34Z",
-   "fixes": [],
-   "problems": []
-  },
-  {
-   "at": "2026-12-13T20:26Z",
-   "fixes": [],
-   "problems": []
-  },
-  {
-   "at": "2026-12-13T19:47Z",
-   "fixes": [],
-   "problems": []
-  },
-  {
-   "at": "2026-12-13T19:01Z",
-   "fixes": [],
-   "problems": []
-  },
-  {
-   "at": "2026-12-13T18:14Z",
-   "fixes": [],
-   "problems": []
-  },
-  {
-   "at": "2026-12-13T17:28Z",
-   "fixes": [],
-   "problems": []
-  },
-  {
-   "at": "2026-12-13T16:42Z",
-   "fixes": [],
-   "problems": []
-  },
-  {
-   "at": "2026-12-13T15:56Z",
-   "fixes": [],
-   "problems": [
-    "live tennis scores: tennis Smith vs Martynov: no points for 2664s",
-    "live tennis points: none of 1 live matches has points + server on the 1-second route"
-   ]
-  },
-  {
-   "at": "2026-12-13T15:10Z",
-   "fixes": [],
-   "problems": [
-    "live tennis points: none of 1 live matches has points + server on the 1-second route"
-   ]
-  },
-  {
-   "at": "2026-12-13T13:39Z",
-   "fixes": [],
-   "problems": [
-    "live tennis scores: tennis Kazionova vs Laboutkova: no points for 2632s",
-    "live tennis points: none of 1 live matches has points + server on the 1-second route"
-   ]
-  },
-  {
-   "at": "2026-12-13T13:37Z",
-   "fixes": [],
-   "problems": [
-    "live tennis scores: tennis Kazionova vs Laboutkova: no points for 2632s",
-    "live tennis points: none of 1 live matches has points + server on the 1-second route"
-   ]
-  },
-  {
-   "at": "2026-12-13T12:05Z",
-   "fixes": [],
-   "problems": [
-    "live tennis scores: tennis Boulard vs Hodzic: no points for 2648s",
-    "live tennis points: none of 1 live matches has points + server on the 1-second route"
-   ]
-  },
-  {
-   "at": "2026-12-13T10:34Z",
-   "fixes": [],
-   "problems": [
-    "live tennis scores: tennis Liu vs Kucmova: no points for 2658s",
-    "live tennis points: none of 1 live matches has points + server on the 1-second route"
-   ]
-  },
-  {
-   "at": "2026-12-13T10:19Z",
-   "fixes": [],
-   "problems": [
-    "live tennis scores: tennis Liu vs Kucmova: no points for 1789s",
-    "live tennis points: none of 1 live matches has points + server on the 1-second route"
-   ]
-  },
-  {
-   "at": "2026-12-13T10:18Z",
-   "fixes": [],
-   "problems": [
-    "live tennis scores: tennis Liu vs Kucmova: no points for 1706s",
-    "live tennis points: none of 1 live matches has points + server on the 1-second route"
-   ]
-  },
-  {
-   "at": "2026-12-13T08:42Z",
-   "fixes": [],
-   "problems": []
-  },
-  {
-   "at": "2026-12-13T08:41Z",
-   "fixes": [],
-   "problems": []
-  },
-  {
-   "at": "2026-12-13T07:10Z",
-   "fixes": [
-    "tennis slate due (8am PT) and not up - sports.yml already running"
-   ],
-   "problems": []
-  },
-  {
-   "at": "2026-12-13T07:05Z",
-   "fixes": [
-    "tennis slate due (8am PT) and not up - sports.yml already running"
-   ],
-   "problems": []
   }
  ]
 }

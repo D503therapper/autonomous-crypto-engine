@@ -45987,6 +45987,7 @@
    {
     "ats_run": 0,
     "b2b_me": false,
+    "b2b_when": "afternoon",
     "bd_tags": [
      "h2h:3",
      "b2b:2",
@@ -45996,28 +45997,30 @@
      "m_rout:0",
      "m_common:0",
      "f_site:0",
-     "f_net_b2b:0",
+     "f_net_b2b:1",
      "f_pdo:2",
      "f_theirrec:0",
-     "bottom_so:3",
      "fill_star:2",
      "deep_start_t:0"
     ],
     "big_cover": false,
     "breakdown": [
      "\ud83e\udd4a The Sabres got run in their own building 5 times already this year - the last two 8-3 by the Lightning and 6-3 by the Penguins.",
-     "\u26a1 27 goals against on 98 kills for Sabres this year. That penalty kill is leaking.",
+     "\u26a1 27 goals against on 103 kills for Sabres this year. That penalty kill is leaking.",
      "\ud83c\udf40 Flames been putting the puck on net - 289 shots their last 10. A team shooting that much is due.",
      "\ud83e\uddf3 Last 3 on the road for Flames: 2 wins, a 3-1 win at the Red Wings and a 3-2 win at the Islanders.",
      "\ud83c\udfdf\ufe0f Sabres are 6-8 at home this year. That ain't a fortress.",
-     "\ud83e\udd45 Colten Ellis was in net for Sabres last night, so it's Ukko-Pekka Luukkonen (expected in net, not confirmed) tonight.",
+     "\ud83e\udd45 Sabres used Colten Ellis yesterday afternoon - Ukko-Pekka Luukkonen (expected in net, not confirmed) gets this one.",
      "\ud83d\udccb Sabres come in 15-18 on the year.",
-     "\u2705 Bottom line: Flames (+136). Sabres played last night. Tell the homies."
+     "\u2705 Bottom line: Flames (+136). Sabres played yesterday afternoon. Get in."
     ],
-    "bv": 96,
+    "bv": 97,
     "coach": [
      null,
      false
+    ],
+    "confirmed": [
+     "Ukko-Pekka Luukkonen"
     ],
     "country": "USA",
     "ctx": [],
@@ -46030,6 +46033,15 @@
     ],
     "day_game_me": false,
     "dec": 2.3600000000000003,
+    "decider": {
+     "k": "",
+     "n": 1,
+     "p": "Tage Thompson",
+     "s": "4-3",
+     "type": "ot",
+     "win": "home",
+     "y": null
+    },
     "dog_ctx": {
      "cw5": 0,
      "hits_top": false,
@@ -46045,18 +46057,22 @@
     "edge_own": -0.025520873847368564,
     "elo_edge": -82.3,
     "elo_raw": -82.3,
-    "fact": "The Sabres played last night and the Flames didn't.",
+    "fact": "The Sabres played yesterday afternoon and the Flames didn't.",
     "facts": [
      [
-      "The Sabres played last night and the Flames didn't.",
+      "The Sabres played yesterday afternoon and the Flames didn't.",
       "The Sabres are on a back-to-back; the Flames had the night off.",
-      "Second night in a row for the Sabres, a night off for the Flames.",
+      "Second game in two days for the Sabres, a night off for the Flames.",
       "The Sabres played yesterday, the Flames rested."
      ]
     ],
     "fbs_game": null,
     "fired_on": null,
     "first_timer": false,
+    "flow": {
+     "a": "0,0,3,0",
+     "h": "1,1,1,1"
+    },
     "form_state": [
      -4.0,
      -1,
@@ -46065,7 +46081,8 @@
      3
     ],
     "fresh": [
-     "\ud83d\udd04 Update: Ukko-Pekka Luukkonen is expected in net for the Sabres now, not Colten Ellis (not confirmed yet)."
+     "\u2705 Update: Ukko-Pekka Luukkonen is confirmed in net for the Sabres.",
+     "\ud83d\udd04 Update: Ukko-Pekka Luukkonen is the Sabres goalie now, not Colten Ellis."
     ],
     "g_role_me": null,
     "g_role_opp": true,
@@ -46137,10 +46154,12 @@
     "rep_off_wait": {},
     "rep_status": {},
     "rested_vs_b2b": true,
-    "result": null,
+    "result": "lost",
     "revenge": false,
     "road_opener": false,
+    "score": "Flames 3 @ Sabres 4",
     "season_games": null,
+    "settled": "2026-12-16T02:52Z",
     "shelled": false,
     "side": "away",
     "sold": [],
@@ -46169,17 +46188,19 @@
     "waiting": [],
     "was_fav_last": false,
     "why_key": "w_rest",
-    "why_line": "\ud83d\ude2e\u200d\ud83d\udca8 Live dog. We got Flames \u2014 second night in a row for the Sabres, a night off for the Flames.",
+    "why_line": "\ud83d\ude2e\u200d\ud83d\udca8 Live dog. We got Flames \u2014 second game in two days for the Sabres, a night off for the Flames.",
     "won_last_meeting": false
    }
   ],
   "p_hit": 0.4129,
-  "pnl": 0.0,
+  "pnl": -100.0,
   "posted": "2026-12-15T16:00Z",
   "round": 1,
+  "settled": "2026-12-16T02:52Z",
   "stake": 100.0,
-  "status": "open",
-  "tier": "value"
+  "status": "lost",
+  "tier": "value",
+  "units": 2.0
  },
  {
   "american": 107,
@@ -46192,30 +46213,30 @@
     "ats_run": 1,
     "b2b_me": false,
     "bd_tags": [
-     "rec:0",
+     "rec:1",
      "trash:2",
      "latest:1",
      "momentum:0",
-     "w_rolling:135",
+     "w_rolling:137",
      "sell_sched_w:0",
      "sell_defense:2",
-     "bottom_unit_fair:0",
      "fill_star:2",
+     "fill_year:2",
      "fill_l10:1",
      "deep_box_reb:0",
-     "deep_start:1"
+     "deep_start:0"
     ],
     "big_cover": false,
     "breakdown": [
      "\ud83d\udee1\ufe0f D1 teams shoot 39% on Pacific. Buckets don't come easy.",
      "\ud83e\uddf2 Pacific been owning the glass: 35 rebounds a night over their last 4, New Mexico St 30.",
      "\ud83d\uddd1\ufe0f 2-4 for New Mexico St against everybody not rated above Pacific. They been ass.",
-     "\ud83d\uddd3\ufe0f 6 wins in the last 10 for Pacific.",
+     "\ud83d\udcca 69 a game for Pacific against D1 teams, 65 against. They outscore people.",
      "\ud83d\udcc5 New Mexico St took a 77-73 loss to Saint Mary's last time out.",
-     "\ud83d\udccb Pacific is 8-4 on the year.",
-     "\u2705 Bottom line: Pacific (+107). Pacific the side tonight."
+     "\ud83d\udccb Pacific sits 8-4 so far.",
+     "\u2705 Bottom line: Pacific (+107). Give me that."
     ],
-    "bv": 96,
+    "bv": 97,
     "case_threes": false,
     "coach": [
      null,
@@ -46231,6 +46252,7 @@
     ],
     "day_game_me": false,
     "dec": 2.0700000000000003,
+    "decider": {},
     "def_first": true,
     "dog_bad": [],
     "dog_ctx": {
@@ -46283,6 +46305,10 @@
     "fbs_game": null,
     "fired_on": null,
     "first_timer": false,
+    "flow": {
+     "a": "17,35",
+     "h": "24,31"
+    },
     "form_state": [
      20.0,
      1,
@@ -46315,6 +46341,9 @@
     "league": "ncaab",
     "league_early": false,
     "line": null,
+    "line_alerts": [
+     "The money's running away from Pacific: +107 when we posted, +123 now. We still riding \u2014 your call."
+    ],
     "lost_last": false,
     "market": "ml",
     "men_side": {
@@ -46367,7 +46396,7 @@
      "ok": true,
      "src": "actionnetwork"
     },
-    "public": null,
+    "public": "fade",
     "pyth_luck": null,
     "raw_own": 0.5374,
     "reasons": [
@@ -46382,7 +46411,7 @@
      "G. Warren": "out"
     },
     "rested_vs_b2b": false,
-    "result": null,
+    "result": "lost",
     "resume_dog": false,
     "revenge": false,
     "road_cm": 0.0,
@@ -46394,14 +46423,17 @@
     ],
     "roster_new": 0.075,
     "roster_tin": 0.777,
+    "score": "Pacific 52 @ New Mexico St 55",
     "season_games": null,
+    "settled": "2026-12-16T04:08Z",
     "side": "away",
     "sold": [
      "\ud83d\udee1|1,39",
      "\ud83e\udded|1,3,12,1"
     ],
     "spare": [
-     "\ud83c\udfc1 The first half, last 5 games: 164 points for Pacific, 149 against.",
+     "\ud83d\uddd3\ufe0f 6 wins in the last 10 for Pacific.",
+     "\ud83c\udfc1 Pacific outscored teams 164 to 149 in the first half over their last 5 games. They come out ready.",
      "\ud83d\udcaf Jaion Pitt been cooking for Pacific - 18 a night over his last 5."
     ],
     "spread_stack": 0.0,
@@ -46447,11 +46479,306 @@
    "two_at": 5
   },
   "p_hit": 0.4602,
-  "pnl": 0.0,
+  "pnl": -100.0,
   "posted": "2026-12-15T16:38Z",
   "round": 1,
+  "settled": "2026-12-16T04:08Z",
   "stake": 100.0,
-  "status": "open",
-  "tier": "value"
+  "status": "lost",
+  "tier": "value",
+  "units": 2.0
+ },
+ {
+  "american": 158,
+  "date": "2026-12-15",
+  "dec": 2.58,
+  "floor": {
+   "dog_score": 0.51,
+   "nba": true
+  },
+  "kind": "play",
+  "lean": false,
+  "legs": [
+   {
+    "added_outs": [
+     "Jayden Quaintance"
+    ],
+    "ats_run": -3,
+    "b2b_me": false,
+    "bd_tags": [
+     "h2h:1",
+     "cx_trip:1",
+     "k_trip:1",
+     "sell_paint:1",
+     "m_common:1",
+     "bottom_floor_low:3",
+     "fill_star:2",
+     "deep_gone:0",
+     "deep_start:0",
+     "deep_start_t:1",
+     "deep_cover_t:1"
+    ],
+    "big_cover": false,
+    "breakdown": [
+     "\ud83d\udcc9 Dylan Harper was giving Spurs 19 points a night (21 games) and he's out.",
+     "\ud83d\udd01 Same opponent, two results - Cavaliers got a 136-111 win over the Bucks (10/31); Spurs took a 132-125 loss to 'em (11/30).",
+     "\ud83e\uddf3 Travel check on the Spurs: 1,260-mile trip east.",
+     "\ud83c\udfc1 Cavaliers won the 1st quarter in 7 of their last 10 games. They come out ready.",
+     "\ud83c\udf9f\ufe0f Spurs didn't cover the spread in 7 of their last 10. The book keeps asking too much of 'em.",
+     "\ud83d\udcaf Donovan Mitchell been cooking for Cavaliers - 28 a night over his last 10.",
+     "\ud83c\udfc1 7 of the last 10 times out, Spurs were behind after the 1st quarter.",
+     "\ud83c\udfc0 Cavaliers: their bench outscored teams by 4 a game last season - deep squad \u00b7 8 guys play real minutes.",
+     "\u2705 Bottom line: Cavaliers (+158). Half-unit play on Cavaliers.",
+     "\ud83c\udf1f Cavaliers: Donovan Mitchell (All-NBA 2025, top-5 MVP), James Harden (All-NBA 2025) and Evan Mobley (All-NBA 2025) are in the lineup tonight."
+    ],
+    "bv": 97,
+    "coach": [
+     4,
+     false
+    ],
+    "country": "",
+    "ctx": [
+     {
+      "dir": "E",
+      "k": "trip",
+      "mi": 1257,
+      "road6": 1,
+      "who": "them",
+      "wk": 3272
+     }
+    ],
+    "ctx_tags": [
+     "game:nonconf",
+     "them:east1000",
+     "them:trip1000",
+     "them:week3000"
+    ],
+    "day_game_me": false,
+    "dec": 2.58,
+    "decider": {},
+    "depth_gap": -4,
+    "dog_ctx": {
+     "cw5": 0,
+     "hits_top": false,
+     "opp_won": true,
+     "won": false
+    },
+    "dog_more": {
+     "blew_lead": false,
+     "comeback": false,
+     "games_in": 25,
+     "home_after_trip": 0,
+     "last_margin": -10.0,
+     "last_ot": false,
+     "last_pts": 106.0,
+     "last_upset": false,
+     "last_year_wp": 0.634,
+     "lose_streak": 3,
+     "opp_blew_lead": false,
+     "opp_comeback": false,
+     "opp_heavy_last": true,
+     "opp_last_margin": 5.0,
+     "opp_last_ot": true,
+     "opp_last_pts": 111.0,
+     "opp_last_upset": false,
+     "opp_next_days": 0,
+     "opp_next_soft": false,
+     "opp_next_wp": 0.4,
+     "opp_pace": 99.96,
+     "opp_rest": 2,
+     "opp_trip_game": 1,
+     "pace": 100.59,
+     "record": [
+      10,
+      15
+     ],
+     "rest": 3,
+     "slate": 2,
+     "spread_gap": -0.0105,
+     "total": 223.5,
+     "total_vs_league": -1.0,
+     "win_streak": 0
+    },
+    "drift": -0.0108,
+    "edge": -0.051931582977298274,
+    "edge_own": -0.05266592184622376,
+    "elo_edge": -229.2,
+    "elo_raw": -269.2,
+    "fact": "",
+    "facts": [],
+    "fbs_game": null,
+    "fired_on": null,
+    "first_timer": false,
+    "floor_score": 0.51,
+    "flow": {
+     "a": "34,31,24,28",
+     "h": "34,25,28,26"
+    },
+    "form_state": [
+     -10.0,
+     -3,
+     -147,
+     false,
+     0
+    ],
+    "fresh": [
+     "\ud83d\udd04 Update: Jayden Quaintance is out for the Spurs too.",
+     "\ud83d\udd04 Update: Evan Mobley is starting for the Cavaliers."
+    ],
+    "g_role_me": null,
+    "g_role_opp": null,
+    "game_id": "nba:401910115",
+    "gameday": {
+     "Evan Mobley": "starting"
+    },
+    "games_in": null,
+    "home": true,
+    "hot_key": false,
+    "hrs_me": 72.0,
+    "hrs_opp": 49.0,
+    "hurt": [],
+    "hurt_weighed": [],
+    "inj_now": {
+     "away": "\ud83d\ude91 Spurs out: G Dylan Harper, G De'Aaron Fox.",
+     "home": ""
+    },
+    "inj_ok": true,
+    "inj_src": {
+     "De'Aaron Fox": [
+      "espn"
+     ],
+     "Dylan Harper": [
+      "espn"
+     ],
+     "Keldon Johnson": [
+      "espn"
+     ],
+     "Luke Kornet": [
+      "espn"
+     ],
+     "Nae'Qwan Tomlin": [
+      "espn"
+     ]
+    },
+    "intl": false,
+    "is_lean": false,
+    "key_edge": null,
+    "key_out_me": false,
+    "key_seen": {},
+    "league": "nba",
+    "line": null,
+    "lost_last": false,
+    "market": "ml",
+    "men_side": {
+     "De'Aaron Fox": "away",
+     "Dylan Harper": "away",
+     "Evan Mobley": "home",
+     "Keldon Johnson": "away",
+     "Luke Kornet": "away",
+     "Nae'Qwan Tomlin": "home"
+    },
+    "mkt_trend": -0.0834,
+    "n1_sat": null,
+    "neutral": false,
+    "neutral_back": null,
+    "odds": 158,
+    "off_wait": {},
+    "on_report": [
+     "De'Aaron Fox",
+     "Dylan Harper",
+     "Keldon Johnson",
+     "Luke Kornet",
+     "Nae'Qwan Tomlin"
+    ],
+    "opp": "Spurs",
+    "opp_games_in": null,
+    "opp_lost_last": false,
+    "opp_ot_last": null,
+    "opp_outs": [
+     "Dylan Harper (G)",
+     "Luke Kornet (C)",
+     "De'Aaron Fox (G)",
+     "Keldon Johnson (F)"
+    ],
+    "ot_last": null,
+    "our_drama": [],
+    "outs": [
+     "Nae'Qwan Tomlin (F)"
+    ],
+    "outshot_me": false,
+    "outshot_opp": false,
+    "p": 0.36746837869096965,
+    "p_market": 0.3721253637557621,
+    "paint_shut": true,
+    "pdo": null,
+    "pdo_parts": null,
+    "price_2nd": {
+     "at": "2026-12-15T23:43Z",
+     "odds": 160,
+     "ok": true,
+     "src": "actionnetwork"
+    },
+    "public": "fade",
+    "pyth_luck": null,
+    "raw_own": 0.3028,
+    "reasons": [
+     "the NBA dog score backs it: +0.5 (our read -0.5 points on the price, every NBA dog study weighed)"
+    ],
+    "rep_off_wait": {},
+    "rep_status": {
+     "De'Aaron Fox": "out",
+     "Dylan Harper": "out",
+     "Evan Mobley": "in",
+     "Keldon Johnson": "out",
+     "Luke Kornet": "out",
+     "Nae'Qwan Tomlin": "out"
+    },
+    "rested_vs_b2b": false,
+    "result": "lost",
+    "revenge": false,
+    "road_opener": false,
+    "score": "Spurs 117 @ Cavaliers 113",
+    "season_games": 25,
+    "second_night": false,
+    "settled": "2026-12-16T03:50Z",
+    "short_night": false,
+    "side": "home",
+    "sold": [
+     "\ud83c\udfa8|39"
+    ],
+    "spare": [],
+    "stale": [
+     "Evan Mobley"
+    ],
+    "start": "2026-12-16T01:00Z",
+    "stype": "2",
+    "talk_ours": [],
+    "talk_theirs": [],
+    "team": "Cavaliers",
+    "team_id": "5",
+    "their_drama": [],
+    "tier": "value",
+    "tired_vs_rested": false,
+    "top_sat_last": 0,
+    "trap": false,
+    "upset_victim": false,
+    "vs_paint_shut": false,
+    "vs_short_night": false,
+    "vs_upset_victim": false,
+    "waiting": [],
+    "why_key": "w_sell",
+    "why_line": "\ud83c\udfa8 Give me Cavaliers: Only 39% of what teams score on Cavaliers comes in the paint this year - one of the lowest shares in the league."
+   }
+  ],
+  "midday": true,
+  "p_hit": 0.3675,
+  "pnl": -100.0,
+  "posted": "2026-12-15T23:43Z",
+  "round": 1,
+  "settled": "2026-12-16T03:50Z",
+  "stake": 100.0,
+  "status": "lost",
+  "tier": "value",
+  "units": 0.5
  }
 ]

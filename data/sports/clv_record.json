@@ -1,25 +1,25 @@
 {
  "all": {
-  "n": 202,
-  "beat": 75,
-  "same": 79,
-  "worse": 48,
+  "n": 205,
+  "beat": 76,
+  "same": 80,
+  "worse": 49,
   "avg_pts": 0.38
  },
  "unit_plays": {
-  "n": 202,
-  "beat": 75,
-  "same": 79,
-  "worse": 48,
+  "n": 205,
+  "beat": 76,
+  "same": 80,
+  "worse": 49,
   "avg_pts": 0.38
  },
  "by_kind": {
   "dog": {
-   "n": 43,
-   "beat": 11,
+   "n": 44,
+   "beat": 12,
    "same": 21,
    "worse": 11,
-   "avg_pts": -0.02
+   "avg_pts": 0.08
   },
   "lock": {
    "n": 18,
@@ -29,11 +29,11 @@
    "avg_pts": 1.01
   },
   "play": {
-   "n": 140,
+   "n": 142,
    "beat": 54,
-   "same": 53,
-   "worse": 33,
-   "avg_pts": 0.43
+   "same": 54,
+   "worse": 34,
+   "avg_pts": 0.4
   },
   "solo": {
    "n": 1,
@@ -52,18 +52,18 @@
    "avg_pts": 0.55
   },
   "nba": {
-   "n": 26,
+   "n": 27,
    "beat": 15,
-   "same": 7,
+   "same": 8,
    "worse": 4,
-   "avg_pts": 1.04
+   "avg_pts": 1.0
   },
   "ncaab": {
-   "n": 45,
+   "n": 46,
    "beat": 19,
    "same": 14,
-   "worse": 12,
-   "avg_pts": 0.38
+   "worse": 13,
+   "avg_pts": 0.29
   },
   "ncaaf": {
    "n": 44,
@@ -80,11 +80,11 @@
    "avg_pts": 0.56
   },
   "nhl": {
-   "n": 68,
-   "beat": 23,
+   "n": 69,
+   "beat": 24,
    "same": 29,
    "worse": 16,
-   "avg_pts": 0.3
+   "avg_pts": 0.36
   }
  },
  "lock_by_size": {
@@ -3120,6 +3120,48 @@
    "odds": 106,
    "close": 101,
    "pts": 1.2,
+   "units": 0.5,
+   "result": "lost"
+  },
+  {
+   "date": "2026-12-15",
+   "kind": "dog",
+   "lean": false,
+   "league": "nhl",
+   "team": "Flames",
+   "market": "ml",
+   "line": null,
+   "odds": 136,
+   "close": 114,
+   "pts": 4.4,
+   "units": 2.0,
+   "result": "lost"
+  },
+  {
+   "date": "2026-12-15",
+   "kind": "play",
+   "lean": false,
+   "league": "ncaab",
+   "team": "Pacific",
+   "market": "ml",
+   "line": null,
+   "odds": 107,
+   "close": 123,
+   "pts": -3.5,
+   "units": 2.0,
+   "result": "lost"
+  },
+  {
+   "date": "2026-12-15",
+   "kind": "play",
+   "lean": false,
+   "league": "nba",
+   "team": "Cavaliers",
+   "market": "ml",
+   "line": null,
+   "odds": 158,
+   "close": 158,
+   "pts": 0.0,
    "units": 0.5,
    "result": "lost"
   }
