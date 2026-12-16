@@ -1,15 +1,9 @@
 {
- "at": "2026-12-16T04:49Z",
- "fixes": [
-  "studies overdue (9h) - started sports_studies.yml",
-  "simulator overdue (9h) - started sports_sims.yml"
- ],
- "problems": [
-  "studies last ran 9h ago - restarted",
-  "simulator last ran 9h ago - restarted"
- ],
+ "at": "2026-12-16T05:35Z",
+ "fixes": [],
+ "problems": [],
  "ok": [
-  "live watcher fresh (5s)",
+  "live watcher fresh (166s)",
   "every finished pick graded",
   "scores route up (200)",
   "question box answers",
@@ -20,15 +14,22 @@
   "no failed workflows",
   "alerts: engine key works",
   "tennis live prices: 0 live lines, 0 fresh",
-  "all 6 backup sources answering",
+  "all 3 backup sources answering",
   "every live bet today saved",
   "every upcoming game has its real teams",
-  "engine ran 29 min ago",
+  "studies ran 1h ago",
+  "simulator ran 1h ago",
+  "engine ran 10 min ago",
   "pacer running",
   "tennis slate on time",
   "main board up"
  ],
  "history": [
+  {
+   "at": "2026-12-16T05:35Z",
+   "fixes": [],
+   "problems": []
+  },
   {
    "at": "2026-12-16T04:49Z",
    "fixes": [
@@ -482,14 +483,6 @@
    "at": "2026-12-13T16:42Z",
    "fixes": [],
    "problems": []
-  },
-  {
-   "at": "2026-12-13T15:56Z",
-   "fixes": [],
-   "problems": [
-    "live tennis scores: tennis Smith vs Martynov: no points for 2664s",
-    "live tennis points: none of 1 live matches has points + server on the 1-second route"
-   ]
   }
  ]
 }
