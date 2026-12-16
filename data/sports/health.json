@@ -1,18 +1,16 @@
 {
- "at": "2026-12-16T15:31Z",
+ "at": "2026-12-16T17:03Z",
  "fixes": [],
  "problems": [
-  "live tennis scores: tennis Jacquemot vs Tormo: no points for 2673s",
-  "live tennis points: none of 1 live matches has points + server on the 1-second route"
+  "card audit: SHORT CARD - Bowling Green (2026-12-16): a short card: 5 fact lines on a unit play, the floor is 6 - the engine holds no more facts for this side (a new season, a team we don't fully see, or a side with little going for it but the price)"
  ],
  "ok": [
-  "live watcher fresh (83s)",
+  "live watcher fresh (106s)",
   "every finished pick graded",
   "scores route up (200)",
   "question box answers",
-  "card audit: 1 live cards, 1 lines - nothing false, outdated or senseless",
-  "double check: 0 injury / starter / price claims on 0 live cards - 0 confirmed by a second source, 0 single-sourced, 0 waiting on a game-day word",
-  "card quality: 100/100 on 1 live cards (bad lines the write-up put on them: 0, thin cards: 0, fact lines a card: 0.0, unit cards under the floor: 0)",
+  "double check: 8 injury / starter / price claims on 5 live cards - 4 confirmed by a second source, 4 single-sourced, 0 waiting on a game-day word \u00b7 single: South Alabama card (2026-12-16): Andrew Hines out - only the official report says so; South Alabama card (2026-12-16): Edward Fonua out - only the official report says so; South Alabama card (2026-12-16): the price 154 - no second source lists this game; Penn State card (2026-12-16): the price -113 - no second source lists this game",
+  "card quality: 100/100 on 6 live cards (bad lines the write-up put on them: 0, thin cards: 0, fact lines a card: 5.0, unit cards under the floor: 1)",
   "slate check: all 71 of today's games named, priced and looked at",
   "no failed workflows",
   "alerts: engine key works",
@@ -20,13 +18,21 @@
   "all 1 backup sources answering",
   "every live bet today saved",
   "every upcoming game has its real teams",
-  "studies ran 4h ago",
-  "simulator ran 4h ago",
-  "engine ran 12 min ago",
+  "studies ran 5h ago",
+  "simulator ran 5h ago",
+  "engine ran 5 min ago",
   "pacer running",
-  "tennis slate on time"
+  "tennis slate on time",
+  "main board up"
  ],
  "history": [
+  {
+   "at": "2026-12-16T17:03Z",
+   "fixes": [],
+   "problems": [
+    "card audit: SHORT CARD - Bowling Green (2026-12-16): a short card: 5 fact lines on a unit play, the floor is 6 - the engine holds no more facts for this side (a new season, a team we don't fully see, or a side with little going for it but the price)"
+   ]
+  },
   {
    "at": "2026-12-16T15:31Z",
    "fixes": [],
@@ -489,11 +495,6 @@
   },
   {
    "at": "2026-12-14T02:03Z",
-   "fixes": [],
-   "problems": []
-  },
-  {
-   "at": "2026-12-14T01:17Z",
    "fixes": [],
    "problems": []
   }
