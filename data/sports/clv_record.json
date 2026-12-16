@@ -1,17 +1,17 @@
 {
  "all": {
-  "n": 203,
+  "n": 205,
   "beat": 76,
-  "same": 79,
-  "worse": 48,
-  "avg_pts": 0.4
+  "same": 80,
+  "worse": 49,
+  "avg_pts": 0.38
  },
  "unit_plays": {
-  "n": 203,
+  "n": 205,
   "beat": 76,
-  "same": 79,
-  "worse": 48,
-  "avg_pts": 0.4
+  "same": 80,
+  "worse": 49,
+  "avg_pts": 0.38
  },
  "by_kind": {
   "dog": {
@@ -29,11 +29,11 @@
    "avg_pts": 1.01
   },
   "play": {
-   "n": 140,
+   "n": 142,
    "beat": 54,
-   "same": 53,
-   "worse": 33,
-   "avg_pts": 0.43
+   "same": 54,
+   "worse": 34,
+   "avg_pts": 0.4
   },
   "solo": {
    "n": 1,
@@ -52,18 +52,18 @@
    "avg_pts": 0.55
   },
   "nba": {
-   "n": 26,
+   "n": 27,
    "beat": 15,
-   "same": 7,
+   "same": 8,
    "worse": 4,
-   "avg_pts": 1.04
+   "avg_pts": 1.0
   },
   "ncaab": {
-   "n": 45,
+   "n": 46,
    "beat": 19,
    "same": 14,
-   "worse": 12,
-   "avg_pts": 0.38
+   "worse": 13,
+   "avg_pts": 0.29
   },
   "ncaaf": {
    "n": 44,
@@ -3135,6 +3135,34 @@
    "close": 114,
    "pts": 4.4,
    "units": 2.0,
+   "result": "lost"
+  },
+  {
+   "date": "2026-12-15",
+   "kind": "play",
+   "lean": false,
+   "league": "ncaab",
+   "team": "Pacific",
+   "market": "ml",
+   "line": null,
+   "odds": 107,
+   "close": 123,
+   "pts": -3.5,
+   "units": 2.0,
+   "result": "lost"
+  },
+  {
+   "date": "2026-12-15",
+   "kind": "play",
+   "lean": false,
+   "league": "nba",
+   "team": "Cavaliers",
+   "market": "ml",
+   "line": null,
+   "odds": 158,
+   "close": 158,
+   "pts": 0.0,
+   "units": 0.5,
    "result": "lost"
   }
  ]
