@@ -45020,3 +45020,31 @@ DEX: $950.63 (-49.37) · Scammed: 1 (-$25.00)
 [2026-12-16 13:06 UTC] crypto/breakout  equity $477.30 (-4.5%) 0 open  market DOWN
 [2026-12-16 13:06 UTC] crypto/hold_btc  equity $285.66 (-42.9%) 1 open  market DOWN
    social heat top: VVV 49 (40/0/9), PONS 38 (29/0/8), HYPE 37 (37/0/0), BTC 35 (35/0/0), STRK 32 (32/0/0)
+   scanner: 940 tickers, sample: {'i': 'BTC_USD', 'h': '45931.05', 'l': '43347.85', 'a': '43974.25', 'v': '5516.1857', 'vv': '246443504.06', 'c': '-0.0422', 'b': '43974.24', 'k': '43974.25', 'oi': '0', 't': 1797426401557}
+   dex scanner: 2,607 pools (solana 1,747 / base 494 / ethereum 366), refresh cycle n/a (hot n/a), 0 calls (0 feed, 429s 0, failed 0), 0 refreshed (0 no pair), +0 added / -0 dropped (dead 0, stale 0, cap 0), movers 0 + warming 0 -> queued 0, screened 0 (passed 0), bought 0
+   dex screen: REJECT TETSUO@solana liq $133,957 - top-10 holders 53%; lp locked 0% < 95%
+   dex screen: REJECT VVV@solana liq $174,619 - mint authority; top-10 holders 64%; lp holders unknown
+   social: reddit/CryptoMoonShots HTTP 403  (retry in 30 min)
+   social: reddit/SatoshiStreetBets HTTP 403  (retry in 30 min)
+   social: reddit/CryptoCurrency HTTP 403  (retry in 30 min)
+   social: reddit/memecoins HTTP 403  (retry in 30 min)
+   listings: coinbase failed (1x, retry in 30s): TimeoutError: The read operation timed out
+   dex screen: REJECT MCU@solana liq $1,971,200 - top-10 holders 100%; lp holders unknown
+   dex screen: REJECT WFRAX@ethereum liq $2,032,307 - goplus partial data: is_honeypot/cannot_sell_all unknown; goplus partial data: is_mintable/hidden_owner/can_take_back_ownership/owner_change_balance/transfer_pausable/is_blacklisted/selfdestruct unknown; is_proxy; top-10 holders 94%
+   social: reddit/CryptoMoonShots HTTP 403  (retry in 60 min)
+   social: reddit/SatoshiStreetBets HTTP 403  (retry in 60 min)
+   social: reddit/CryptoCurrency HTTP 403  (retry in 60 min)
+   social: reddit/memecoins HTTP 403  (retry in 60 min)
+   dex screen: REJECT GEN@base liq $704,035 - pool age unknown
+   dex screen: REJECT SPCXC@base liq $1,207,641 - goplus partial data: is_honeypot/cannot_buy unknown; goplus partial data: is_mintable/hidden_owner/can_take_back_ownership/owner_change_balance/transfer_pausable/is_blacklisted/is_proxy/selfdestruct unknown; top-10 holders 72%; lp locked 0% < 95%
+   dex scanner: 2,596 pools (solana 1,747 / base 496 / ethereum 353), refresh cycle 100s (hot 95s), 2996 calls (122 feed, 429s 0, failed 0), 86,189 refreshed (12851 no pair), +210 added / -221 dropped (dead 214, stale 7, cap 0), movers 0 + warming 0 -> queued 0, screened 0 (passed 0), bought 0
+[2026-12-16 14:06 UTC] crypto/early_mover equity $0.00 (-100.0%) 0 open  market DOWN
+[2026-12-16 14:06 UTC] crypto/mover     equity $64.59 (-87.1%) 0 open  market DOWN
+[2026-12-16 14:06 UTC] crypto/announce  equity $480.79 (-3.8%) 0 open  market DOWN
+[2026-12-16 14:06 UTC] crypto/chaser    equity $500.00 (+0.0%) 0 open  market DOWN
+[2026-12-16 14:06 UTC] crypto/social_heat equity $270.35 (-45.9%) 2 open  market DOWN
+[2026-12-16 14:06 UTC] crypto/breakout10 equity $385.19 (-23.0%) 0 open  market DOWN
+[2026-12-16 14:06 UTC] crypto/momentum  equity $418.69 (-16.3%) 0 open  market DOWN
+[2026-12-16 14:06 UTC] crypto/breakout  equity $477.30 (-4.5%) 0 open  market DOWN
+[2026-12-16 14:06 UTC] crypto/hold_btc  equity $284.26 (-43.1%) 1 open  market DOWN
+   social heat top: HYPE 40 (40/0/0), AERO 40 (32/0/8), VVV 37 (37/0/0), BTC 35 (35/0/0), PONS 33 (29/0/4)
