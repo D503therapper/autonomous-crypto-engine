@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-16T08:40Z",
+ "updated": "2026-12-16T09:25Z",
  "games": [
   {
    "id": "ncaab:401922256",
@@ -7,8 +7,8 @@
    "emoji": "\ud83c\udfc0",
    "h1": {
     "team": "West Florida",
-    "p": 0.608,
-    "tie": 0.041,
+    "p": 0.595,
+    "tie": 0.042,
     "name": "1st half"
    },
    "sport": "College Basketball",
@@ -23,9 +23,9 @@
     "opp": "Alabama St",
     "market": "ml",
     "line": null,
-    "odds": -190,
-    "p": 0.668,
-    "win_p": 0.668,
+    "odds": -177,
+    "p": 0.652,
+    "win_p": 0.652,
     "reasons": [
      "the stronger team",
      "the turnover matchup is ours by 8.3 a 100 possessions (what each team forces against what it gives away) - the dog on the wrong end of that lost -17% to its price (5 of 5 seasons)"
@@ -38,8 +38,8 @@
    "emoji": "\ud83c\udfc0",
    "h1": {
     "team": "Columbia",
-    "p": 0.835,
-    "tie": 0.026,
+    "p": 0.796,
+    "tie": 0.03,
     "name": "1st half"
    },
    "sport": "College Basketball",
@@ -50,15 +50,17 @@
    "why": "coin_flip",
    "board": null,
    "lean": {
-    "team": "Norfolk St",
-    "opp": "Columbia",
+    "team": "Columbia",
+    "opp": "Norfolk St",
     "market": "spread",
-    "line": 13.5,
-    "odds": -115,
-    "p": 0.501,
-    "win_p": 0.088,
+    "line": -10.5,
+    "odds": -112,
+    "p": 0.506,
+    "win_p": 0.879,
     "reasons": [
-     "the other side has beaten its spreads by 6.2 more a game this season - the market chases that too far (8 of 8 seasons)"
+     "the stronger team",
+     "out-rebounding people by +3.4 a game to their -3.9 - the books don't price the glass (5 of 5 seasons)",
+     "Norfolk St have come up 7.1 points a game short of their number on the road this year (8 road games) - that road dog lost 8 of 8 seasons"
     ]
    }
   },
@@ -551,8 +553,8 @@
    "emoji": "\ud83c\udfc0",
    "h1": {
     "team": "Elon",
-    "p": 0.604,
-    "tie": 0.041,
+    "p": 0.536,
+    "tie": 0.043,
     "name": "1st half"
    },
    "sport": "College Basketball",
@@ -560,16 +562,16 @@
    "start": "2026-12-17T00:00Z",
    "away": "Longwood",
    "home": "Elon",
-   "why": "tight",
+   "why": "no_value",
    "board": null,
    "lean": {
     "team": "Elon",
     "opp": "Longwood",
     "market": "ml",
     "line": null,
-    "odds": -196,
-    "p": 0.664,
-    "win_p": 0.664,
+    "odds": -140,
+    "p": 0.576,
+    "win_p": 0.576,
     "reasons": [
      "the stronger team"
     ]
@@ -824,7 +826,7 @@
    "emoji": "\ud83c\udfc0",
    "h1": {
     "team": "Pistons",
-    "p": 0.557,
+    "p": 0.562,
     "tie": 0.036,
     "name": "1st half"
    },
@@ -840,12 +842,42 @@
     "opp": "Suns",
     "market": "ml",
     "line": null,
-    "odds": -195,
-    "p": 0.612,
-    "win_p": 0.612,
+    "odds": -202,
+    "p": 0.619,
+    "win_p": 0.619,
     "reasons": [
      "the stronger team",
      "they just lost Jalen Green (26.9 minutes a night) to another team - a team short a rotation man falls short of its number for about 10 games"
+    ]
+   }
+  },
+  {
+   "id": "ncaab:401911267",
+   "league": "ncaab",
+   "emoji": "\ud83c\udfc0",
+   "h1": {
+    "team": "St Bonaventure",
+    "p": 0.909,
+    "tie": 0.017,
+    "name": "1st half"
+   },
+   "sport": "College Basketball",
+   "season": "regular season",
+   "start": "2026-12-17T00:00Z",
+   "away": "UAlbany",
+   "home": "St Bonaventure",
+   "why": "coin_flip",
+   "board": null,
+   "lean": {
+    "team": "UAlbany",
+    "opp": "St Bonaventure",
+    "market": "spread",
+    "line": 20.5,
+    "odds": -116,
+    "p": 0.507,
+    "win_p": 0.035,
+    "reasons": [
+     "the other side has beaten its spreads by 7.4 more a game this season - the market chases that too far (8 of 8 seasons)"
     ]
    }
   },
@@ -928,8 +960,8 @@
     "team": "Celtics",
     "opp": "Wizards",
     "market": "spread",
-    "line": -11.5,
-    "odds": -116,
+    "line": -12.5,
+    "odds": -104,
     "p": 0.501,
     "win_p": 0.802,
     "reasons": [
@@ -972,7 +1004,7 @@
    "emoji": "\ud83c\udfc0",
    "h1": {
     "team": "Mavericks",
-    "p": 0.54,
+    "p": 0.546,
     "tie": 0.036,
     "name": "1st half"
    },
@@ -988,9 +1020,9 @@
     "opp": "Nets",
     "market": "ml",
     "line": null,
-    "odds": -154,
-    "p": 0.582,
-    "win_p": 0.582,
+    "odds": -160,
+    "p": 0.591,
+    "win_p": 0.591,
     "reasons": [
      "the stronger team",
      "rolling off a blowout win",
@@ -1060,8 +1092,8 @@
    "emoji": "\ud83c\udfc8",
    "h1": {
     "team": "Fresno St",
-    "p": 0.535,
-    "tie": 0.034,
+    "p": 0.539,
+    "tie": 0.033,
     "name": "1st half"
    },
    "sport": "College Football",
@@ -1076,9 +1108,9 @@
     "opp": "South Alabama",
     "market": "ml",
     "line": null,
-    "odds": -175,
-    "p": 0.563,
-    "win_p": 0.563,
+    "odds": -180,
+    "p": 0.568,
+    "win_p": 0.568,
     "reasons": []
    }
   },
