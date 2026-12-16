@@ -45141,3 +45141,46 @@ $NKLA: No data found, symbol may be delisted
 [2026-12-16 16:06 UTC] stocks/trend     equity $407.52 (-18.5%) 2 open  market DOWN
 [2026-12-16 16:06 UTC] stocks/hold_spy  equity $452.96 (-9.4%) 1 open  market DOWN
    social heat top: HYPE 44 (35/0/10), BTC 40 (40/0/0), ETH 37 (37/0/0), VVV 32 (32/0/0), NEAR 29 (29/0/0)
+   listings: coinbase failed (1x, retry in 30s): TimeoutError: The read operation timed out
+   dex screen: REJECT EURCV@ethereum liq $1,653,503 - goplus partial data: is_honeypot unknown; goplus partial data: is_mintable/hidden_owner/can_take_back_ownership/owner_change_balance/transfer_pausable/is_blacklisted/selfdestruct unknown; honeypot_with_same_creator; is_proxy; top-10 holders 98%
+   dex screen: REJECT RLUSD@ethereum liq $50,054,998 - goplus partial data: is_honeypot/cannot_sell_all unknown; goplus partial data: is_mintable/hidden_owner/can_take_back_ownership/owner_change_balance/transfer_pausable/is_blacklisted/selfdestruct unknown; is_proxy; top-10 holders 79%
+   listings: coinbase failed (1x, retry in 30s): TimeoutError: The read operation timed out
+   social: reddit/CryptoMoonShots HTTP 403  (retry in 240 min)
+   social: reddit/SatoshiStreetBets HTTP 403  (retry in 240 min)
+   social: reddit/CryptoCurrency HTTP 403  (retry in 240 min)
+   social: reddit/memecoins HTTP 403  (retry in 240 min)
+   dex screen: PASS SPX@ethereum liq $6,462,795
+   dex screen: REJECT CIRBTC@ethereum liq $4,917,248 - goplus partial data: is_honeypot unknown; goplus partial data: is_mintable/hidden_owner/can_take_back_ownership/owner_change_balance/transfer_pausable/is_blacklisted/selfdestruct unknown; is_proxy; top-10 holders 79%
+   dex screen: REJECT AZTEC@ethereum liq $6,609,159 - is_mintable; top-10 holders 100%
+   dex screen: REJECT GHO@ethereum liq $363,267 - 24h volume $27,025 < $100,000
+   dex screen: REJECT ENA@ethereum liq $1,357,516 - is_mintable; top-10 holders 59%
+   dex scanner: 2,457 pools (solana 1,661 / base 466 / ethereum 330), refresh cycle 103s (hot 97s), 3003 calls (108 feed, 429s 0, failed 0), 86,847 refreshed (14011 no pair), +72 added / -178 dropped (dead 164, stale 14, cap 0), movers 0 + warming 0 -> queued 0, screened 0 (passed 0), bought 0
+[2026-12-16 17:06 UTC] crypto/early_mover equity $0.00 (-100.0%) 0 open  market DOWN
+[2026-12-16 17:06 UTC] crypto/mover     equity $64.59 (-87.1%) 0 open  market DOWN
+[2026-12-16 17:06 UTC] crypto/announce  equity $480.79 (-3.8%) 0 open  market DOWN
+[2026-12-16 17:06 UTC] crypto/chaser    equity $500.00 (+0.0%) 0 open  market DOWN
+[2026-12-16 17:06 UTC] crypto/social_heat equity $266.59 (-46.7%) 2 open  market DOWN
+[2026-12-16 17:06 UTC] crypto/breakout10 equity $385.19 (-23.0%) 0 open  market DOWN
+[2026-12-16 17:06 UTC] crypto/momentum  equity $418.69 (-16.3%) 0 open  market DOWN
+[2026-12-16 17:06 UTC] crypto/breakout  equity $477.30 (-4.5%) 0 open  market DOWN
+[2026-12-16 17:06 UTC] crypto/hold_btc  equity $279.93 (-44.0%) 1 open  market DOWN
+$BITF: possibly delisted; no price data found  (period=407d)
+$SAVA: No data found, symbol may be delisted
+$NKLA: No data found, symbol may be delisted
+
+3 Failed downloads:
+['BITF']: possibly delisted; no price data found  (period=407d)
+['SAVA', 'NKLA']: No data found, symbol may be delisted
+[2026-12-16 17:06 UTC] stocks/rsi2      equity $439.90 (-12.0%) 3 open  market DOWN
+   rsi2 closest to a buy (needs RSI2 < 25 and above its 200-day avg): UBER 0, XLF 0, COST 0 BUY, XLP 1 BUY
+[2026-12-16 17:06 UTC] stocks/breakout52 equity $424.73 (-15.1%) 1 open  market DOWN
+   breakout52: SPY above its 200-day average: NO (no buys); 81 names with data; at a 52-week high: none
+[2026-12-16 17:06 UTC] stocks/tqqq200   equity $500.00 (+0.0%) 0 open  market UP
+   tqqq200: TQQQ last close 42.90 vs its 200-day average 65.50: BELOW (cash)
+[2026-12-16 17:06 UTC] stocks/dual_momentum equity $427.94 (-14.4%) 2 open  market DOWN
+[2026-12-16 17:06 UTC] stocks/trend_ensemble equity $490.72 (-1.9%) 0 open  market DOWN
+[2026-12-16 17:06 UTC] stocks/rotation10 equity $443.59 (-11.3%) 0 open  market DOWN
+[2026-12-16 17:06 UTC] stocks/momentum  equity $478.81 (-4.2%) 0 open  market DOWN
+[2026-12-16 17:06 UTC] stocks/trend     equity $409.19 (-18.2%) 2 open  market DOWN
+[2026-12-16 17:06 UTC] stocks/hold_spy  equity $455.57 (-8.9%) 1 open  market DOWN
+   social heat top: BTC 40 (40/0/0), VVV 40 (35/0/5), SOL 34 (27/0/8), SUI 32 (32/0/0), TAO 24 (24/0/0)
