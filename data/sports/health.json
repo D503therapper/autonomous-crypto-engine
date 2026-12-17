@@ -1,32 +1,45 @@
 {
- "at": "2026-12-17T15:09Z",
+ "at": "2026-12-17T15:55Z",
  "fixes": [
-  "studies overdue (10h) - started sports_studies.yml"
+  "simulator overdue (9h) - started sports_sims.yml"
  ],
  "problems": [
+  "live tennis scores: tennis Ristic vs Alexandrova: no points for 994s",
   "live tennis points: none of 1 live matches has points + server on the 1-second route",
-  "studies last ran 10h ago - restarted"
+  "simulator last ran 9h ago - restarted"
  ],
  "ok": [
-  "live watcher fresh (13s)",
+  "live watcher fresh (91s)",
   "every finished pick graded",
   "scores route up (200)",
   "question box answers",
   "card audit: 1 live cards, 1 lines - nothing false, outdated or senseless",
   "double check: 0 injury / starter / price claims on 0 live cards - 0 confirmed by a second source, 0 single-sourced, 0 waiting on a game-day word",
   "card quality: 100/100 on 1 live cards (bad lines the write-up put on them: 0, thin cards: 0, fact lines a card: 0.0, unit cards under the floor: 0)",
+  "slate check: all 30 of today's games named, priced and looked at",
   "no failed workflows",
   "alerts: engine key works",
   "tennis live prices: 0 live lines, 0 fresh",
   "all 1 backup sources answering",
   "every live bet today saved",
   "every upcoming game has its real teams",
-  "simulator ran 9h ago",
-  "engine ran 52 min ago",
+  "studies ran 1h ago",
+  "engine ran 3 min ago",
   "pacer running",
   "tennis slate on time"
  ],
  "history": [
+  {
+   "at": "2026-12-17T15:55Z",
+   "fixes": [
+    "simulator overdue (9h) - started sports_sims.yml"
+   ],
+   "problems": [
+    "live tennis scores: tennis Ristic vs Alexandrova: no points for 994s",
+    "live tennis points: none of 1 live matches has points + server on the 1-second route",
+    "simulator last ran 9h ago - restarted"
+   ]
+  },
   {
    "at": "2026-12-17T15:09Z",
    "fixes": [
@@ -509,13 +522,6 @@
    "fixes": [
     "live board 7 min stale with games on - sports-live.yml already running"
    ],
-   "problems": [
-    "card audit: SHORT CARD - Charleston (2026-12-14): a short card: 4 fact lines on a unit play, the floor is 6 - the engine holds no more facts for this side (a new season, a team we don't fully see, or a side with little going for it but the price)"
-   ]
-  },
-  {
-   "at": "2026-12-14T21:10Z",
-   "fixes": [],
    "problems": [
     "card audit: SHORT CARD - Charleston (2026-12-14): a short card: 4 fact lines on a unit play, the floor is 6 - the engine holds no more facts for this side (a new season, a team we don't fully see, or a side with little going for it but the price)"
    ]
