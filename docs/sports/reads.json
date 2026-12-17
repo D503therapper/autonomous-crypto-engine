@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-17T12:56Z",
+ "updated": "2026-12-17T13:37Z",
  "games": [
   {
    "id": "ncaab:401922513",
@@ -154,8 +154,8 @@
    "emoji": "\ud83c\udfd2",
    "h1": {
     "team": "Blue Jackets",
-    "p": 0.402,
-    "tie": 0.297,
+    "p": 0.409,
+    "tie": 0.296,
     "name": "1st period"
    },
    "sport": "NHL",
@@ -166,14 +166,17 @@
    "why": "no_value",
    "board": null,
    "lean": {
-    "team": "Kraken",
-    "opp": "Blue Jackets",
-    "market": "spread",
-    "line": 1.5,
-    "odds": -170,
-    "p": 0.617,
-    "win_p": 0.4,
-    "reasons": []
+    "team": "Blue Jackets",
+    "opp": "Kraken",
+    "market": "ml",
+    "line": null,
+    "odds": -180,
+    "p": 0.62,
+    "win_p": 0.62,
+    "reasons": [
+     "sharp money moving this way",
+     "the stronger team"
+    ]
    }
   },
   {
@@ -182,8 +185,8 @@
    "emoji": "\ud83c\udfc0",
    "h1": {
     "team": "Wagner",
-    "p": 0.529,
-    "tie": 0.043,
+    "p": 0.503,
+    "tie": 0.044,
     "name": "1st half"
    },
    "sport": "College Basketball",
@@ -191,16 +194,16 @@
    "start": "2026-12-18T00:00Z",
    "away": "Manhattan",
    "home": "Wagner",
-   "why": "no_value",
+   "why": "coin_flip",
    "board": null,
    "lean": {
     "team": "Wagner",
     "opp": "Manhattan",
     "market": "ml",
     "line": null,
-    "odds": -131,
-    "p": 0.567,
-    "win_p": 0.567,
+    "odds": -115,
+    "p": 0.533,
+    "win_p": 0.533,
     "reasons": [
      "the stronger team",
      "wins inside - the glass / few 3s (beat its price 3 of 3 seasons)",
@@ -275,7 +278,7 @@
    "emoji": "\ud83c\udfc0",
    "h1": {
     "team": "Trail Blazers",
-    "p": 0.518,
+    "p": 0.513,
     "tie": 0.037,
     "name": "1st half"
    },
@@ -291,12 +294,12 @@
     "opp": "Pacers",
     "market": "ml",
     "line": null,
-    "odds": -133,
-    "p": 0.558,
-    "win_p": 0.558,
+    "odds": -129,
+    "p": 0.551,
+    "win_p": 0.551,
     "reasons": [
-     "sharp money moving this way",
      "opponent on a back-to-back",
+     "sharp money moving this way",
      "wins inside - the glass / few 3s (beat its price 3 of 3 seasons)"
     ]
    }
@@ -398,8 +401,8 @@
    "emoji": "\ud83c\udfc0",
    "h1": {
     "team": "Howard",
-    "p": 0.663,
-    "tie": 0.039,
+    "p": 0.676,
+    "tie": 0.038,
     "name": "1st half"
    },
    "sport": "College Basketball",
@@ -414,9 +417,9 @@
     "opp": "NC A&T",
     "market": "ml",
     "line": null,
-    "odds": -271,
-    "p": 0.736,
-    "win_p": 0.736,
+    "odds": -295,
+    "p": 0.752,
+    "win_p": 0.752,
     "reasons": [
      "the stronger team",
      "sharp money moving this way"
@@ -457,7 +460,7 @@
    "emoji": "\ud83c\udfc8",
    "h1": {
     "team": "49ers",
-    "p": 0.739,
+    "p": 0.74,
     "tie": 0.031,
     "name": "1st half"
    },
@@ -475,7 +478,7 @@
     "line": -10.5,
     "odds": -106,
     "p": 0.506,
-    "win_p": 0.828,
+    "win_p": 0.83,
     "reasons": [
      "the stronger team",
      "better QB play lately",
@@ -517,8 +520,8 @@
    "emoji": "\ud83c\udfc0",
    "h1": {
     "team": "Iowa",
-    "p": 0.953,
-    "tie": 0.01,
+    "p": 0.942,
+    "tie": 0.012,
     "name": "1st half"
    },
    "sport": "College Basketball",
@@ -535,7 +538,7 @@
     "line": 26.5,
     "odds": -109,
     "p": 0.522,
-    "win_p": 0.013,
+    "win_p": 0.017,
     "reasons": []
    }
   },
@@ -638,8 +641,8 @@
    "emoji": "\ud83c\udfc0",
    "h1": {
     "team": "Oklahoma",
-    "p": 0.95,
-    "tie": 0.01,
+    "p": 0.941,
+    "tie": 0.012,
     "name": "1st half"
    },
    "sport": "College Basketball",
@@ -653,10 +656,10 @@
     "team": "Jackson St",
     "opp": "Oklahoma",
     "market": "spread",
-    "line": 26.5,
-    "odds": -105,
-    "p": 0.525,
-    "win_p": 0.014,
+    "line": 27.5,
+    "odds": -115,
+    "p": 0.527,
+    "win_p": 0.018,
     "reasons": []
    }
   },
