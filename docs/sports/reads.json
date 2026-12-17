@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-17T19:25Z",
+ "updated": "2026-12-17T19:47Z",
  "games": [
   {
    "id": "ncaab:401921179",
@@ -262,8 +262,8 @@
    "emoji": "\ud83c\udfd2",
    "h1": {
     "team": "Capitals",
-    "p": 0.419,
-    "tie": 0.295,
+    "p": 0.412,
+    "tie": 0.296,
     "name": "1st period"
    },
    "sport": "NHL",
@@ -278,9 +278,9 @@
     "opp": "Red Wings",
     "market": "ml",
     "line": null,
-    "odds": -198,
-    "p": 0.64,
-    "win_p": 0.64,
+    "odds": -185,
+    "p": 0.626,
+    "win_p": 0.626,
     "reasons": [
      "the stronger team"
     ]
@@ -446,7 +446,7 @@
    "emoji": "\ud83c\udfd2",
    "h1": {
     "team": "Oilers",
-    "p": 0.354,
+    "p": 0.357,
     "tie": 0.299,
     "name": "1st period"
    },
@@ -463,8 +463,8 @@
     "market": "spread",
     "line": 1.5,
     "odds": -278,
-    "p": 0.711,
-    "win_p": 0.494,
+    "p": 0.705,
+    "win_p": 0.487,
     "reasons": []
    }
   },
@@ -715,7 +715,7 @@
    "emoji": "\ud83c\udfc8",
    "h1": {
     "team": "UConn",
-    "p": 0.504,
+    "p": 0.499,
     "tie": 0.034,
     "name": "1st half"
    },
@@ -730,10 +730,10 @@
     "team": "FAU",
     "opp": "UConn",
     "market": "spread",
-    "line": 2.5,
-    "odds": -112,
-    "p": 0.529,
-    "win_p": 0.474,
+    "line": 1.5,
+    "odds": -105,
+    "p": 0.525,
+    "win_p": 0.481,
     "reasons": [
      "sharp money moving this way",
      "rolling off a blowout win"
@@ -1120,13 +1120,43 @@
     "opp": "Indiana",
     "market": "spread",
     "line": 1.5,
-    "odds": -120,
+    "odds": -115,
     "p": 0.503,
     "win_p": 0.499,
     "reasons": [
      "altitude edge",
      "rolling off a blowout win",
      "opponent's body clock is off"
+    ]
+   }
+  },
+  {
+   "id": "nba:401910142",
+   "league": "nba",
+   "emoji": "\ud83c\udfc0",
+   "h1": {
+    "team": "Timberwolves",
+    "p": 0.491,
+    "tie": 0.037,
+    "name": "1st half"
+   },
+   "sport": "NBA",
+   "season": "regular season",
+   "start": "2026-12-19T01:00Z",
+   "away": "Lakers",
+   "home": "Timberwolves",
+   "why": "coin_flip",
+   "board": null,
+   "lean": {
+    "team": "Timberwolves",
+    "opp": "Lakers",
+    "market": "ml",
+    "line": null,
+    "odds": -111,
+    "p": 0.514,
+    "win_p": 0.514,
+    "reasons": [
+     "wins inside - the glass / few 3s (beat its price 3 of 3 seasons)"
     ]
    }
   },
