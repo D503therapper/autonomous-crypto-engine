@@ -588,8 +588,6 @@
    "strength": 3.3,
    "trend": "home team wins",
    "upcoming": [
-    "ncaab:401920713",
-    "ncaab:401920981",
     "ncaab:401906857",
     "ncaab:401911948",
     "ncaab:401911949",
@@ -604,12 +602,12 @@
     "ncaab:401920437",
     "ncaab:401926075",
     "ncaab:401922513",
+    "ncaab:401925634",
     "ncaab:401924957",
-    "ncaab:401911528"
+    "ncaab:401906812",
+    "ncaab:401921172"
    ],
    "upcoming_names": [
-    "Lipscomb @ Western KY",
-    "SC State @ Chattanooga",
     "Morehead St @ Tennessee",
     "South Alabama @ Arkansas St",
     "UL Monroe @ Louisiana",
@@ -624,8 +622,10 @@
     "Utah Valley @ Boise St",
     "Southern @ Oregon",
     "Illinois St @ Murray St",
+    "Coppin St @ Liberty",
     "Nicholls @ Hou Christian",
-    "Idaho St @ UC Davis"
+    "Jackson St @ Oklahoma",
+    "Cleveland St @ Oregon St"
    ],
    "verdict": "coin flip"
   },
@@ -645,8 +645,6 @@
    "strength": 2.96,
    "trend": "favorites win",
    "upcoming": [
-    "ncaab:401920713",
-    "ncaab:401920981",
     "ncaab:401906857",
     "ncaab:401911948",
     "ncaab:401911949",
@@ -661,12 +659,12 @@
     "ncaab:401920437",
     "ncaab:401926075",
     "ncaab:401922513",
+    "ncaab:401925634",
     "ncaab:401924957",
-    "ncaab:401911528"
+    "ncaab:401906812",
+    "ncaab:401921172"
    ],
    "upcoming_names": [
-    "Lipscomb @ Western KY",
-    "SC State @ Chattanooga",
     "Morehead St @ Tennessee",
     "South Alabama @ Arkansas St",
     "UL Monroe @ Louisiana",
@@ -681,8 +679,10 @@
     "Utah Valley @ Boise St",
     "Southern @ Oregon",
     "Illinois St @ Murray St",
+    "Coppin St @ Liberty",
     "Nicholls @ Hou Christian",
-    "Idaho St @ UC Davis"
+    "Jackson St @ Oklahoma",
+    "Cleveland St @ Oregon St"
    ],
    "verdict": "coin flip"
   },
@@ -941,20 +941,30 @@
    "strength": 2.3,
    "trend": "favorites win",
    "upcoming": [
-    "nhl:401892942",
     "nhl:401892943",
     "nhl:401892956",
     "nhl:401892957",
     "nhl:401892959",
-    "nhl:401892967"
+    "nhl:401892967",
+    "nhl:401892970",
+    "nhl:401892971",
+    "nhl:401892973",
+    "nhl:401892972",
+    "nhl:401892974",
+    "nhl:401892976"
    ],
    "upcoming_names": [
-    "Rangers @ Flyers",
     "Islanders @ Avalanche",
     "Red Wings @ Flyers",
     "Kraken @ Penguins",
     "Hurricanes @ Avalanche",
-    "Canadiens @ Wild"
+    "Canadiens @ Wild",
+    "Flyers @ Bruins",
+    "Lightning @ Red Wings",
+    "Stars @ Jets",
+    "Kings @ Sabres",
+    "Predators @ Devils",
+    "Ducks @ Oilers"
    ],
    "verdict": "coin flip"
   },
@@ -973,8 +983,6 @@
    "strength": 2.26,
    "trend": "underdogs cover",
    "upcoming": [
-    "ncaab:401920713",
-    "ncaab:401920981",
     "ncaab:401906857",
     "ncaab:401911948",
     "ncaab:401911949",
@@ -994,8 +1002,6 @@
     "ncaab:401926075"
    ],
    "upcoming_names": [
-    "Lipscomb @ Western KY",
-    "SC State @ Chattanooga",
     "Morehead St @ Tennessee",
     "South Alabama @ Arkansas St",
     "UL Monroe @ Louisiana",
@@ -1053,14 +1059,14 @@
    "strength": 1.97,
    "trend": "favorites win",
    "upcoming": [
-    "ncaaf:401932016",
     "ncaaf:401874412",
-    "ncaaf:401874413"
+    "ncaaf:401874413",
+    "ncaaf:401915245"
    ],
    "upcoming_names": [
-    "South Alabama @ Fresno St",
     "Louisiana @ Jax State",
-    "UTSA @ Air Force"
+    "UTSA @ Air Force",
+    "Stanford @ Oregon St"
    ],
    "verdict": "coin flip"
   },
@@ -1205,14 +1211,14 @@
    "strength": 1.29,
    "trend": "favorites cover",
    "upcoming": [
-    "ncaaf:401932016",
     "ncaaf:401874412",
-    "ncaaf:401874413"
+    "ncaaf:401874413",
+    "ncaaf:401915245"
    ],
    "upcoming_names": [
-    "South Alabama @ Fresno St",
     "Louisiana @ Jax State",
-    "UTSA @ Air Force"
+    "UTSA @ Air Force",
+    "Stanford @ Oregon St"
    ],
    "verdict": "coin flip"
   },
@@ -1283,13 +1289,11 @@
    "strength": 1.12,
    "trend": "favorites win",
    "upcoming": [
-    "nhl:401892942",
     "nhl:401892943",
     "nhl:401892944",
     "nhl:401892945"
    ],
    "upcoming_names": [
-    "Rangers @ Flyers",
     "Islanders @ Avalanche",
     "Canucks @ Ducks",
     "Sharks @ Golden Knights"
@@ -1336,8 +1340,28 @@
    "streak": 1,
    "strength": 0.94,
    "trend": "favorites win",
-   "upcoming": [],
-   "upcoming_names": [],
+   "upcoming": [
+    "nhl:401891811",
+    "nhl:401892970",
+    "nhl:401892971",
+    "nhl:401892973",
+    "nhl:401892972",
+    "nhl:401892974",
+    "nhl:401892975",
+    "nhl:401892976",
+    "nhl:401892977"
+   ],
+   "upcoming_names": [
+    "Blackhawks @ Senators",
+    "Flyers @ Bruins",
+    "Lightning @ Red Wings",
+    "Stars @ Jets",
+    "Kings @ Sabres",
+    "Predators @ Devils",
+    "Rangers @ Islanders",
+    "Ducks @ Oilers",
+    "Kraken @ Avalanche"
+   ],
    "verdict": "coin flip"
   },
   {
@@ -1439,13 +1463,11 @@
    "strength": 0.56,
    "trend": "favorites win",
    "upcoming": [
-    "nba:401910122",
     "nba:401910124",
     "nba:401910125",
     "nba:401910126"
    ],
    "upcoming_names": [
-    "Mavericks @ Nets",
     "Jazz @ Bulls",
     "Heat @ Grizzlies",
     "Knicks @ Pelicans"
@@ -1467,7 +1489,6 @@
    "strength": 0.43,
    "trend": "favorites win",
    "upcoming": [
-    "ncaaf:401932016",
     "ncaaf:401874406",
     "ncaaf:401874296",
     "ncaaf:401874297",
@@ -1477,10 +1498,10 @@
     "ncaaf:401874408",
     "ncaaf:401874410",
     "ncaaf:401874411",
-    "ncaaf:401874413"
+    "ncaaf:401874413",
+    "ncaaf:401915245"
    ],
    "upcoming_names": [
-    "South Alabama @ Fresno St",
     "Cincinnati @ Alabama",
     "Iowa @ Tennessee",
     "Boise St @ Texas",
@@ -1490,7 +1511,8 @@
     "W Michigan @ Texas St",
     "Toledo @ GA Southern",
     "Arizona St @ Washington",
-    "UTSA @ Air Force"
+    "UTSA @ Air Force",
+    "Stanford @ Oregon St"
    ],
    "verdict": "coin flip"
   },
@@ -1509,8 +1531,6 @@
    "strength": 0.43,
    "trend": "favorites win",
    "upcoming": [
-    "ncaab:401920713",
-    "ncaab:401920981",
     "ncaab:401906857",
     "ncaab:401911948",
     "ncaab:401911949",
@@ -1530,8 +1550,6 @@
     "ncaab:401926075"
    ],
    "upcoming_names": [
-    "Lipscomb @ Western KY",
-    "SC State @ Chattanooga",
     "Morehead St @ Tennessee",
     "South Alabama @ Arkansas St",
     "UL Monroe @ Louisiana",
@@ -1615,22 +1633,18 @@
    "strength": 0.3,
    "trend": "favorites win",
    "upcoming": [
-    "nba:401910123",
-    "nba:401910130",
-    "nba:401910131",
     "nba:401910145",
     "nba:401910146",
     "nba:401910147",
-    "nba:401910148"
+    "nba:401910148",
+    "nba:401910154"
    ],
    "upcoming_names": [
-    "Spurs @ Raptors",
-    "Trail Blazers @ Pacers",
-    "Mavericks @ 76ers",
     "Trail Blazers @ Hornets",
     "Magic @ Hawks",
     "Bulls @ Mavericks",
-    "Lakers @ Nuggets"
+    "Lakers @ Nuggets",
+    "Thunder @ Hawks"
    ],
    "verdict": "coin flip"
   },
@@ -1648,8 +1662,30 @@
    "streak": 2,
    "strength": 0.14,
    "trend": "favorites win",
-   "upcoming": [],
-   "upcoming_names": [],
+   "upcoming": [
+    "nba:401910149",
+    "nba:401910150",
+    "nba:401910151",
+    "nba:401910152",
+    "nba:401910153",
+    "nba:401910154",
+    "nba:401910155",
+    "nba:401910156",
+    "nba:401910157",
+    "nba:401910158"
+   ],
+   "upcoming_names": [
+    "Wizards @ Nets",
+    "Rockets @ Raptors",
+    "Suns @ Grizzlies",
+    "Jazz @ Cavaliers",
+    "Kings @ Heat",
+    "Thunder @ Hawks",
+    "Spurs @ Pelicans",
+    "Pistons @ Celtics",
+    "Warriors @ Bucks",
+    "Pacers @ Clippers"
+   ],
    "verdict": "coin flip"
   },
   {
@@ -1684,8 +1720,84 @@
    "streak": 4,
    "strength": -0.1,
    "trend": "favorites win",
-   "upcoming": [],
-   "upcoming_names": [],
+   "upcoming": [
+    "ncaab:401920928",
+    "ncaab:401920779",
+    "ncaab:401912237",
+    "ncaab:401909560",
+    "ncaab:401909703",
+    "ncaab:401923404",
+    "ncaab:401923313",
+    "ncaab:401920910",
+    "ncaab:401919045",
+    "ncaab:401926760",
+    "ncaab:401924848",
+    "ncaab:401922026",
+    "ncaab:401920756",
+    "ncaab:401920699",
+    "ncaab:401920243",
+    "ncaab:401916311",
+    "ncaab:401911207",
+    "ncaab:401906789",
+    "ncaab:401920433",
+    "ncaab:401926014",
+    "ncaab:401918062",
+    "ncaab:401911259",
+    "ncaab:401919766",
+    "ncaab:401906858",
+    "ncaab:401925891",
+    "ncaab:401925835",
+    "ncaab:401920360",
+    "ncaab:401925920",
+    "ncaab:401920163",
+    "ncaab:401925884",
+    "ncaab:401923266",
+    "ncaab:401929397",
+    "ncaab:401917582",
+    "ncaab:401913533",
+    "ncaab:401911236",
+    "ncaab:401930158",
+    "ncaab:401929008"
+   ],
+   "upcoming_names": [
+    "Central Penn @ Mount St Marys",
+    "Siena @ Colgate",
+    "Army @ Rutgers",
+    "New Haven @ Boston College",
+    "Houston @ Florida St",
+    "Boston U @ UMass Lowell",
+    "Manhattan @ New Hampshire",
+    "Delaware @ Bryant",
+    "Northwestern @ Oklahoma St",
+    "Lehigh @ FIU",
+    "Niagara @ Duquesne",
+    "Idaho St @ N Dakota St",
+    "Bethany (WV) @ Youngstown St",
+    "Vermont @ Robert Morris",
+    "Sacred Heart @ Dartmouth",
+    "Alcorn St @ Minnesota",
+    "C Connecticut @ Fordham",
+    "Gardner-Webb @ Georgia",
+    "UConn @ Virginia",
+    "UT Southern @ MTSU",
+    "Southern @ California",
+    "Jackson St @ Saint Louis",
+    "FDU @ Nebraska",
+    "Marist @ Tennessee",
+    "Regis U @ N Colorado",
+    "Bethune @ North Texas",
+    "N Kentucky @ Harvard",
+    "Portland St @ Oregon",
+    "Utah Tech @ Fullerton",
+    "North Dakota @ Montana St",
+    "Colorado St @ FAU",
+    "Omaha @ Kent State",
+    "San Diego @ Arizona St",
+    "Illinois @ Missouri",
+    "Nevada @ Loyola Chicago",
+    "Howard @ UTEP",
+    "UC Irvine @ Hawai'i"
+   ],
    "verdict": "coin flip"
   },
   {
@@ -1943,8 +2055,6 @@
    "strength": -0.85,
    "trend": "favorites win",
    "upcoming": [
-    "ncaab:401920713",
-    "ncaab:401920981",
     "ncaab:401906857",
     "ncaab:401911948",
     "ncaab:401911949",
@@ -1959,14 +2069,17 @@
     "ncaab:401920437",
     "ncaab:401926075",
     "ncaab:401922513",
+    "ncaab:401924782",
+    "ncaab:401925634",
     "ncaab:401919026",
+    "ncaab:401921163",
     "ncaab:401928809",
     "ncaab:401924957",
-    "ncaab:401911528"
+    "ncaab:401906812",
+    "ncaab:401911528",
+    "ncaab:401921172"
    ],
    "upcoming_names": [
-    "Lipscomb @ Western KY",
-    "SC State @ Chattanooga",
     "Morehead St @ Tennessee",
     "South Alabama @ Arkansas St",
     "UL Monroe @ Louisiana",
@@ -1981,10 +2094,15 @@
     "Utah Valley @ Boise St",
     "Southern @ Oregon",
     "Illinois St @ Murray St",
+    "Manhattan @ Wagner",
+    "Coppin St @ Liberty",
     "MTSU @ UAB",
+    "NC A&T @ Howard",
     "Green Bay @ North Dakota",
     "Nicholls @ Hou Christian",
-    "Idaho St @ UC Davis"
+    "Jackson St @ Oklahoma",
+    "Idaho St @ UC Davis",
+    "Cleveland St @ Oregon St"
    ],
    "verdict": "coin flip"
   },
@@ -2021,8 +2139,6 @@
    "strength": -1.19,
    "trend": "home team wins",
    "upcoming": [
-    "ncaab:401920713",
-    "ncaab:401920981",
     "ncaab:401906857",
     "ncaab:401911948",
     "ncaab:401911949",
@@ -2042,8 +2158,6 @@
     "ncaab:401926075"
    ],
    "upcoming_names": [
-    "Lipscomb @ Western KY",
-    "SC State @ Chattanooga",
     "Morehead St @ Tennessee",
     "South Alabama @ Arkansas St",
     "UL Monroe @ Louisiana",
@@ -3356,5 +3470,5 @@
   "streak": 5,
   "z": 1.64
  },
- "updated": "2026-12-17T00:02Z"
+ "updated": "2026-12-17T00:57Z"
 }
