@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-17T01:40Z",
+ "updated": "2026-12-17T01:42Z",
  "games": [
   {
    "id": "ncaab:401921101",
@@ -146,8 +146,8 @@
    "away": "Saint Peter's",
    "home": "Rutgers",
    "h1": null,
-   "why": "started",
-   "done": false,
+   "why": "final",
+   "done": true,
    "board": null,
    "lean": null
   },
@@ -908,6 +908,21 @@
    "lean": null
   },
   {
+   "id": "nba:401910128",
+   "league": "nba",
+   "emoji": "\ud83c\udfc0",
+   "sport": "NBA",
+   "season": "regular season",
+   "start": "2026-12-17T01:30Z",
+   "away": "Bucks",
+   "home": "Rockets",
+   "h1": null,
+   "why": "started",
+   "done": false,
+   "board": null,
+   "lean": null
+  },
+  {
    "id": "ncaab:401921069",
    "league": "ncaab",
    "emoji": "\ud83c\udfc0",
@@ -916,6 +931,21 @@
    "start": "2026-12-17T01:30Z",
    "away": "San Francisco",
    "home": "Texas St",
+   "h1": null,
+   "why": "started",
+   "done": false,
+   "board": null,
+   "lean": null
+  },
+  {
+   "id": "ncaab:401916310",
+   "league": "ncaab",
+   "emoji": "\ud83c\udfc0",
+   "sport": "College Basketball",
+   "season": "regular season",
+   "start": "2026-12-17T01:30Z",
+   "away": "Texas Southern",
+   "home": "Minnesota",
    "h1": null,
    "why": "started",
    "done": false,
@@ -1030,15 +1060,15 @@
    "why": "coin_flip",
    "board": null,
    "lean": {
-    "team": "Illinois St",
-    "opp": "Murray St",
+    "team": "Murray St",
+    "opp": "Illinois St",
     "market": "spread",
-    "line": 9.5,
-    "odds": -112,
-    "p": 0.501,
-    "win_p": 0.168,
+    "line": -8.5,
+    "odds": -116,
+    "p": 0.502,
+    "win_p": 0.834,
     "reasons": [
-     "the other side has beaten its spreads by 3.9 more a game this season - the market chases that too far (8 of 8 seasons)"
+     "the stronger team"
     ]
    }
   },
@@ -1318,7 +1348,7 @@
    "emoji": "\ud83c\udfc0",
    "h1": {
     "team": "North Dakota",
-    "p": 0.486,
+    "p": 0.507,
     "tie": 0.044,
     "name": "1st half"
    },
@@ -1334,9 +1364,9 @@
     "opp": "Green Bay",
     "market": "ml",
     "line": null,
-    "odds": -112,
-    "p": 0.51,
-    "win_p": 0.51,
+    "odds": -126,
+    "p": 0.539,
+    "win_p": 0.539,
     "reasons": []
    }
   },
