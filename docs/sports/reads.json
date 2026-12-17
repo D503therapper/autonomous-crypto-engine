@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-17T01:51Z",
+ "updated": "2026-12-17T01:55Z",
  "games": [
   {
    "id": "ncaab:401921101",
@@ -340,8 +340,8 @@
    "away": "Georgia St",
    "home": "James Madison",
    "h1": null,
-   "why": "started",
-   "done": false,
+   "why": "final",
+   "done": true,
    "board": null,
    "lean": null
   },
@@ -428,8 +428,8 @@
    "away": "Mid Atl Chrstn",
    "home": "Hampton",
    "h1": null,
-   "why": "started",
-   "done": false,
+   "why": "final",
+   "done": true,
    "board": null,
    "lean": null
   },
@@ -951,37 +951,6 @@
    "done": false,
    "board": null,
    "lean": null
-  },
-  {
-   "id": "nba:401910129",
-   "league": "nba",
-   "emoji": "\ud83c\udfc0",
-   "h1": {
-    "team": "Timberwolves",
-    "p": 0.482,
-    "tie": 0.037,
-    "name": "1st half"
-   },
-   "sport": "NBA",
-   "season": "regular season",
-   "start": "2026-12-17T02:30Z",
-   "away": "Lakers",
-   "home": "Timberwolves",
-   "why": "coin_flip",
-   "board": null,
-   "lean": {
-    "team": "Lakers",
-    "opp": "Timberwolves",
-    "market": "ml",
-    "line": null,
-    "odds": -111,
-    "p": 0.517,
-    "win_p": 0.517,
-    "reasons": [
-     "sharp money moving this way",
-     "wins inside - the glass / few 3s (beat its price 3 of 3 seasons)"
-    ]
-   }
   },
   {
    "id": "nhl:401892945",
