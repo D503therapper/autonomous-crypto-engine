@@ -47607,6 +47607,7 @@
     ],
     "day_game_me": false,
     "dec": 1.8771929824561404,
+    "decider": {},
     "def_first": false,
     "dog_ctx": {
      "cw5": 0,
@@ -47632,6 +47633,10 @@
     "fbs_game": null,
     "fired_on": null,
     "first_timer": false,
+    "flow": {
+     "a": "43,36",
+     "h": "49,45"
+    },
     "form_state": [
      68.0,
      1,
@@ -47716,7 +47721,7 @@
     "rep_off_wait": {},
     "rep_status": {},
     "rested_vs_b2b": false,
-    "result": null,
+    "result": "lost",
     "revenge": false,
     "road_opener": false,
     "roster_cut": [
@@ -47726,7 +47731,9 @@
     "roster_new": 0.362,
     "roster_tin": 0.312,
     "rust_home": true,
+    "score": "Stetson 79 @ Wright St 94",
     "season_games": null,
+    "settled": "2026-12-17T02:01Z",
     "side": "home",
     "sold": [
      "\ud83e\ude91|18.3"
@@ -47768,17 +47775,19 @@
    }
   ],
   "p_hit": 0.4928,
-  "pnl": 0.0,
+  "pnl": -100.0,
   "posted": "2026-12-16T16:00Z",
   "round": 1,
+  "settled": "2026-12-17T02:01Z",
   "stack_play": {
    "line": -17.5,
    "n": 4,
    "stack": 0.05
   },
   "stake": 100.0,
-  "status": "open",
-  "tier": "value"
+  "status": "lost",
+  "tier": "value",
+  "units": 0.5
  },
  {
   "american": -113,
