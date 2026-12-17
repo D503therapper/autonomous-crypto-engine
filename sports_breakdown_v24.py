@@ -3141,6 +3141,8 @@ OUTSHOT_MIN = 15       # hockey: we outshot teams by this many over the last 10 
 NO_OUR_NUMBER = True   # 🚫 11/19 (the owner: "we can't say that we're better at pricing the lines than the fucking line
 #                        makers"): no line says our fair price or that the book has it wrong (sports_owner_lingo.PRICE_CLAIM)
 CARD_MAX = 9           # the owner's range is 6-9 fact lines: past it the weakest lines ride along as spares
+ROUT_SAYS = True       # 🥊 12/17: the "got blown out on the road N times" count says what it counts when the rating filter
+#                        (SCHEDULE_FAIR - blowouts by teams rated above us are left out) cut games from it. False = bare.
 STAR_ONE = True        # one 💯 scorer line a card, the last resort of the refill - never two, never the price math
 
 
@@ -3239,15 +3241,29 @@ def matchup_facts(leg, v, g, us, them, the_us, the_them, pro, tid, oid, lg, side
     try:
         ts = _site_side(g, other)
         big = BIG_L.get(lg, 15)
-        bad = [x for x in r_theirs or [] if ts and x.get(ts) == oid and not _neutral(x) and lost_(x, oid)
-               and -_margin(x, oid) >= big and not (lg in SCHEDULE_FAIR and _tougher(x, oid, tid, e))]
+        bad_all = [x for x in r_theirs or [] if ts and x.get(ts) == oid and not _neutral(x) and lost_(x, oid)
+                   and -_margin(x, oid) >= big]
+        bad = [x for x in bad_all if not (lg in SCHEDULE_FAIR and _tougher(x, oid, tid, e))]
         if len(bad) >= SITE_ROUT_MIN:
             where = "in their own building" if ts == "home" else "on the road"
             named = _and([f"{_last_parts(x, oid, pro)[2]} by {_last_parts(x, oid, pro)[0]}" for x in bad[-2:]])
             n = "twice" if len(bad) == 2 else f"{len(bad)} times"
             if len(bad) > 2:                              # (12/3 board check: "3 times ...: 7-2 by X and 4-1 by Y" named
                 named = f"the last two {named}"           #  two of three - the list reads as all of them; say which two)
-            say("rout", [f"🥊 {_cap(the_them)} got run {where} {n} already this year - {named}.",
+            if ROUT_SAYS and len(bad) != len(bad_all):
+                # 🥊 12/17 board check (the Oklahoma -26.5 card: "3 times this year Jackson St got blown out on the
+                # road" - Jackson St lost by 20+ on the road SEVEN times; four came from teams rated above Oklahoma,
+                # which the Oakland rule leaves out): a count the rating filter cut is never said as the plain count -
+                # the line says what it counts, like the 🗑️ record line does. (" - " keeps our name out of the clause
+                # with the beating in it, so the page's knock check never reads it as ours.)
+                say("rout", [f"🥊 Forget the teams rated above {us} - {the_them} still got blown out {where} {n} this year, {named}."
+                             if len(bad) > 2 else
+                             f"🥊 Forget the teams rated above {us} - {the_them} still got blown out {where} {n} this year: {named}.",
+                             f"🥊 Leave out the teams rated above {us} - {the_them} still got run {where} {n} this year, {named}."
+                             if len(bad) > 2 else
+                             f"🥊 Leave out the teams rated above {us} - {the_them} still got run {where} {n} this year: {named}."])
+            else:
+              say("rout", [f"🥊 {_cap(the_them)} got run {where} {n} already this year - {named}.",
                          f"🥊 {n.capitalize()} this year {the_them} got blown out {where}, {named}." if len(bad) > 2 else
                          f"🥊 {n.capitalize()} this year {the_them} got blown out {where}: {named}."])
     except Exception:                                     # noqa: BLE001
