@@ -45645,3 +45645,25 @@ DEX: $950.63 (-49.37) · Scammed: 1 (-$25.00)
 [2026-12-17 08:04 UTC] crypto/breakout  equity $477.30 (-4.5%) 0 open  market DOWN
 [2026-12-17 08:04 UTC] crypto/hold_btc  equity $290.95 (-41.8%) 1 open  market DOWN
    social heat top: NOT 42 (32/0/10), BTC 37 (37/0/0), HYPE 35 (35/0/0), SUI 29 (29/0/0), TAO 27 (27/0/0)
+   listings: coinbase_products failed (1x, retry in 30s): TimeoutError: The read operation timed out
+   social: reddit/CryptoMoonShots HTTP 403  (retry in 120 min)
+   social: reddit/SatoshiStreetBets HTTP 403  (retry in 120 min)
+   social: reddit/CryptoCurrency HTTP 403  (retry in 120 min)
+   social: reddit/memecoins HTTP 403  (retry in 120 min)
+   dex screen: REJECT SWARMS@solana liq $933,461 - top-10 holders 67%; lp locked 0% < 95%
+   dex screen: REJECT BROK@ethereum liq $271,239 - goplus partial data: cannot_sell_all unknown; is_mintable; owner_change_balance
+   dex screen: REJECT SNOWBALL@solana liq $11,246,755 - top-10 holders 100%; lp holders unknown
+   dex screen: REJECT EPIK@solana liq $323,957 - top-10 holders 67%; lp locked 0% < 95%
+   dex screen: REJECT SNDKC@base liq $1,063,843 - goplus partial data: is_honeypot/cannot_buy unknown; goplus partial data: is_mintable/hidden_owner/can_take_back_ownership/owner_change_balance/transfer_pausable/is_blacklisted/is_proxy/selfdestruct unknown; top-10 holders 84%; lp locked 0% < 95%
+   dex screen: REJECT SOGNI@base liq $631,254 - goplus partial data: cannot_sell_all unknown; is_mintable; top-10 holders 106%; lp locked 0% < 95%
+   dex scanner: 2,445 pools (solana 1,661 / base 418 / ethereum 366), refresh cycle 100s (hot 97s), 3039 calls (112 feed, 429s 0, failed 0), 87,807 refreshed (16978 no pair), +45 added / -57 dropped (dead 48, stale 9, cap 0), movers 0 + warming 0 -> queued 0, screened 0 (passed 0), bought 0
+[2026-12-17 09:04 UTC] crypto/early_mover equity $0.00 (-100.0%) 0 open  market DOWN
+[2026-12-17 09:04 UTC] crypto/mover     equity $64.59 (-87.1%) 0 open  market DOWN
+[2026-12-17 09:04 UTC] crypto/announce  equity $480.79 (-3.8%) 0 open  market DOWN
+[2026-12-17 09:04 UTC] crypto/chaser    equity $500.00 (+0.0%) 0 open  market DOWN
+[2026-12-17 09:04 UTC] crypto/social_heat equity $258.70 (-48.3%) 2 open  market DOWN
+[2026-12-17 09:04 UTC] crypto/breakout10 equity $385.19 (-23.0%) 0 open  market DOWN
+[2026-12-17 09:04 UTC] crypto/momentum  equity $418.69 (-16.3%) 0 open  market DOWN
+[2026-12-17 09:04 UTC] crypto/breakout  equity $477.30 (-4.5%) 0 open  market DOWN
+[2026-12-17 09:04 UTC] crypto/hold_btc  equity $289.99 (-42.0%) 1 open  market DOWN
+   social heat top: NOT 37 (37/0/0), BTC 35 (35/0/0), SOL 34 (29/0/4), HYPE 32 (32/0/0), TAO 27 (27/0/0)
