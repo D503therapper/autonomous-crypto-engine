@@ -1,74 +1,11 @@
 {
- "day": "2026-12-16",
+ "day": "2026-12-17",
  "picks": {
-  "dog|ncaaf:401932016|away|ml": {
-   "key": "dog|ncaaf:401932016|away|ml",
-   "kind": "dog",
-   "team": "South Alabama",
-   "odds": 154,
-   "league": "ncaaf",
-   "units": 1.0,
-   "lean": false,
-   "held": false,
-   "why": "",
-   "checks": {
-    "game": "pass",
-    "read": "pass",
-    "price_fresh": "pass",
-    "injuries": "pass",
-    "college_games": "pass",
-    "neutral_site": "warn: dropped a home line at a neutral site: \ud83c\udfc6 South Alabama already beat Ohio this year, 41-36 at home.",
-    "price_2nd": "warn: no second source lists this game",
-    "card": "pass"
-   }
-  },
-  "play|ncaab:401911947|home|ml": {
-   "key": "play|ncaab:401911947|home|ml",
-   "kind": "ncaabmax",
-   "team": "Marshall",
-   "odds": -141,
-   "league": "ncaab",
-   "units": 2.0,
-   "lean": false,
-   "held": false,
-   "why": "",
-   "checks": {
-    "game": "pass",
-    "read": "pass",
-    "price_fresh": "pass",
-    "injuries": "pass",
-    "college_games": "pass",
-    "d1": "pass",
-    "price_2nd": "pass",
-    "card": "pass"
-   }
-  },
-  "play|ncaab:401911055|home|ml": {
-   "key": "play|ncaab:401911055|home|ml",
-   "kind": "gap",
-   "team": "Bowling Green",
-   "odds": 110,
-   "league": "ncaab",
-   "units": 2.0,
-   "lean": false,
-   "held": false,
-   "why": "",
-   "checks": {
-    "game": "pass",
-    "read": "pass",
-    "price_fresh": "pass",
-    "injuries": "pass",
-    "college_games": "pass",
-    "d1": "pass",
-    "price_2nd": "pass",
-    "card": "pass"
-   }
-  },
-  "play|ncaab:401922243|home|spread": {
-   "key": "play|ncaab:401922243|home|spread",
+  "play|ncaab:401906812|home|spread": {
+   "key": "play|ncaab:401906812|home|spread",
    "kind": "stackplay",
-   "team": "Wright St",
-   "odds": -114,
+   "team": "Oklahoma",
+   "odds": -108,
    "league": "ncaab",
    "units": 0.5,
    "lean": false,
@@ -82,35 +19,12 @@
     "college_games": "pass",
     "d1": "pass",
     "stack": "pass",
-    "reasons": "pass: 'the stronger team' with the read at 49%, rated +323.3 raw (taken off)",
+    "reasons": "pass: 'the stronger team' with the read at 48%, rated +354.4 raw (taken off)",
     "price_2nd": "pass",
     "card": "pass"
-   }
-  },
-  "play|ncaab:401917180|home|spread": {
-   "key": "play|ncaab:401917180|home|spread",
-   "kind": "stackplay",
-   "team": "Penn State",
-   "odds": -113,
-   "league": "ncaab",
-   "units": 0.5,
-   "lean": false,
-   "held": false,
-   "why": "",
-   "checks": {
-    "game": "pass",
-    "read": "pass",
-    "price_fresh": "pass",
-    "injuries": "pass",
-    "college_games": "pass",
-    "d1": "pass",
-    "stack": "pass",
-    "reasons": "pass: 'the stronger team' with the read at 49%, rated +11.9 raw (taken off)",
-    "price_2nd": "warn: no second source lists this game",
-    "card": "fixed: 1 line(s) rewritten or dropped"
    }
   }
  },
- "updated": "2026-12-16T16:00Z",
+ "updated": "2026-12-17T16:00Z",
  "held": []
 }
