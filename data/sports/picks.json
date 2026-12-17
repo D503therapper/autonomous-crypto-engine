@@ -47377,6 +47377,7 @@
     ],
     "day_game_me": false,
     "dec": 2.1,
+    "decider": {},
     "def_first": false,
     "dog_bad": [],
     "dog_ctx": {
@@ -47428,6 +47429,10 @@
     "fbs_game": null,
     "fired_on": null,
     "first_timer": false,
+    "flow": {
+     "a": "36,50",
+     "h": "40,43"
+    },
     "form_state": [
      20.0,
      1,
@@ -47511,7 +47516,7 @@
     "rep_off_wait": {},
     "rep_status": {},
     "rested_vs_b2b": false,
-    "result": null,
+    "result": "lost",
     "resume_dog": false,
     "revenge": false,
     "road_opener": false,
@@ -47522,7 +47527,9 @@
     "roster_new": 0.105,
     "roster_tin": 0.267,
     "rust_home": true,
+    "score": "Miami OH 86 @ Bowling Green 83",
     "season_games": null,
+    "settled": "2026-12-17T02:15Z",
     "side": "home",
     "sold": [
      "\ud83c\udfa8|37,1,37"
@@ -47556,12 +47563,14 @@
    }
   ],
   "p_hit": 0.4668,
-  "pnl": 0.0,
+  "pnl": -100.0,
   "posted": "2026-12-16T16:00Z",
   "round": 1,
+  "settled": "2026-12-17T02:15Z",
   "stake": 100.0,
-  "status": "open",
-  "tier": "value"
+  "status": "lost",
+  "tier": "value",
+  "units": 2.0
  },
  {
   "american": -114,
