@@ -1,49 +1,3 @@
-nfl|streak: following hit 59.3% vs 59.8% the price said over 1675 (edge -3.2% older, +2.3% newer, z -0.37) -> watch only
-nfl|rate: following hit 65.5% vs 65.2% the price said over 4357 (edge +0.3% older, +0.2% newer, z 0.4) -> watch only
-ncaaf|streak: following hit 70.0% vs 69.5% the price said over 7760 (edge -0.2% older, +1.2% newer, z 1.06) -> watch only
-ncaaf|rate: following hit 72.2% vs 71.5% the price said over 24275 (edge +0.8% older, +0.6% newer, z 2.66) -> watch only
-nba|streak: following hit 61.2% vs 61.3% the price said over 10137 (edge -0.1% older, -0.1% newer, z -0.15) -> watch only
-nba|rate: following hit 68.3% vs 68.6% the price said over 24742 (edge -0.3% older, -0.4% newer, z -1.15) -> watch only
-ncaab|streak: following hit 68.2% vs 67.2% the price said over 38148 (edge +1.1% older, +0.7% newer, z 4.12) -> watch only
-ncaab|rate: following hit 72.7% vs 71.4% the price said over 108262 (edge +1.4% older, +1.3% newer, z 10.53) -> watch only
-mlb|streak: following hit 53.7% vs 53.6% the price said over 10773 (edge +0.6% older, -0.4% newer, z 0.16) -> watch only
-mlb|rate: following hit 60.7% vs 59.5% the price said over 5362 (edge +0.0% older, +2.3% newer, z 1.73) -> watch only
-nhl|streak: following hit 56.8% vs 55.4% the price said over 5318 (edge +1.3% older, +1.4% newer, z 2.04) -> watch only
-nhl|rate: following hit 61.9% vs 60.8% the price said over 5708 (edge +0.2% older, +1.9% newer, z 1.68) -> watch only
-proven: ncaab|rate|fav_cover, ncaaf|rate|total
-ACTIVE ncaab saturday: home team wins 289-132 (prices said 271.6) (7 straight) -> coin flip
-ACTIVE nhl tuesday: over 62-39 (6 straight) -> coin flip · next: Panthers @ Bruins, Flames @ Sabres, Rangers @ Devils
-ACTIVE mlb monday: over 146-116 (6 straight) -> coin flip
-ACTIVE ncaab big favorite: underdogs cover 574-511 (5 straight) -> coin flip · next: Siena @ Monmouth, Stony Brook @ Ohio State, Campbell @ Duke
-ACTIVE ncaaf away favorite: underdogs cover 242-215 (6 straight) -> coin flip · next: UConn @ FAU, App State @ MTSU, Delaware @ Miami OH
-ACTIVE nba tuesday: road team wins 18-13 (prices said 13.7) (5 straight) -> coin flip · next: Spurs @ Cavaliers, Nuggets @ Trail Blazers
-ACTIVE ncaab monday: home team wins 184-50 (prices said 181.6) (7 straight) -> coin flip
-ACTIVE nfl big favorite: favorites win 63-18 (prices said 62.1) (7 straight) -> coin flip · next: 49ers @ Chargers, Seahawks @ Eagles, Dolphins @ Packers
-totals study: {'nfl': (0.5417, True), 'ncaaf': (0.4959, False), 'nba': (0.5238, False), 'ncaab': (0.522, False), 'mlb': (0.4862, False), 'nhl': (0.4864, False)}
-public splits: 75 upcoming games
-   ncaab web injuries: only 5 rows - not used
-   ncaab injury page: 13 stale rows dropped (a note dated before a game the player played since)
-   ncaab injury page: 365 schools (141 players), 365 matched, 0 unmatched
-   ncaaf web injuries: only 5 rows - not used
-   ncaaf injury page: 223 stale rows dropped (a note dated before a game the player played since)
-   ncaaf injury page: 138 schools (588 players), 138 matched, 0 unmatched
-   ncaaf web injuries: only 5 rows - not used
-   ncaaf injury page: 223 stale rows dropped (a note dated before a game the player played since)
-   ncaaf injury page: 138 schools (588 players), 138 matched, 0 unmatched
-   ncaab web injuries: only 5 rows - not used
-   ncaab injury page: 13 stale rows dropped (a note dated before a game the player played since)
-   ncaab injury page: 365 schools (141 players), 365 matched, 0 unmatched
-   no units on North Carolina: missing N. Avdalas, M. Smith
-   no units on Clemson: missing H. Reynolds, Z. Foster, C. Welling, H. Huff
-   no units on Bruins: missing Hampus Lindholm, Nikita Zadorov, David Pastrnak, Elias Lindholm
-   no units on Devils: missing Brett Pesce, Cody Glass
-   no units on Lightning: missing Nikita Kucherov, Emil Lilleberg, Anthony Cirelli
-   no units on Red Wings: missing Michael Rasmussen, Mason Appleton
-   no units on Kraken: missing Mackie Samoskevich, Berkly Catton
-   no units on Wild: missing Yakov Trenin, Kirill Kaprizov
-   no units on Stars: missing Tyler Myers, Radek Faksa
-   🏀 NBA floor: no play - Cavaliers +183: waiting on Dylan Harper (G) questionable; Trail Blazers +109: waiting on Toumani Camara (F) questionable
-tennis sync: 74224 matches stored, 18 calls, 0 failed
 tennis study ATP: 26345 rated matches, acc 0.6455 (surface ratings alone 0.6435), loss 0.6296 vs 0.6308, own weights [-0.004, 0.826, 0.073, 0.158, 0.42, 0.05, 0.049]
 tennis study ATP life factors vs current loss 0.6296: experience 0.6289 (+0.69 mnats, z 0.8), age 0.6283 (+1.33 mnats, z 0.94), young_vs_aging 0.6293 (+0.34 mnats, z 0.84), last_match 0.6265 (+3.06 mnats, z 2.16), streaks 0.6299 (-0.27 mnats, z -0.26), first_set 0.6289 (+0.66 mnats, z 0.99), injury 0.6306 (-1.03 mnats, z -1.59), travel 0.6296 (+0.02 mnats, z 0.43) -> KEPT last_match · 2000/2000 graded matches have both ages
 tennis study WTA: 30985 rated matches, acc 0.6425 (surface ratings alone 0.6425), loss 0.6234 vs 0.6237, own weights [0.005, 0.904, 0.001, -0.072, 0.295, 0.024, -0.197]
@@ -2998,3 +2952,49 @@ tennis first-set lines: 0 first-set winner markets seen (0 matches with any set 
 tennis odds: no new prices this run - the last prices stay (odds api: odds api sports list: HTTP Error 401: Unauthorized)
 1H line log: 0 rows (0 with a 1st-half line) from 66 AN games
 source check (2.6s): plain requests answered by 243 of 246 sources - quiet: espn_depth_ncaaf, rotowire_ncaab, rotowire_ncaaf
+sync: 135192 games stored, 52 calls, 0 failed, 7s
+odds history: 0 games got odds, 55 calls, 0 failed, 7s
+player stats: 0 box scores added, 0 to fetch, 0 failed, 1s
+weather: 46 games got weather, 0 new stadiums located, 7s
+4th-down rates: 32 NFL teams
+news: 2 new drama tags
+goalies: 8 games on the page, 8 matched, 6 confirmed
+qb depth charts: {'nfl': 3, 'ncaaf': 0} read, 0s
+nfl starters (snap counts): 0 teams read
+nba rosters: 30 teams as of 2026-12-17, 0 failed, 0 moves
+PICK AUDIT FLAG 2026-12-16: play Marshall -141: 2.0u on a thin edge (under 3%) - should be ½u
+beat the close: unit plays 79 of 209 better than the close, avg +0.4 pts
+public splits: 73 upcoming games
+   ncaab web injuries: only 5 rows - not used
+   ncaab injury page: 17 stale rows dropped (a note dated before a game the player played since)
+   ncaab injury page: 365 schools (179 players), 365 matched, 0 unmatched
+   ncaaf web injuries: only 5 rows - not used
+   ncaaf injury page: 224 stale rows dropped (a note dated before a game the player played since)
+   ncaaf injury page: 138 schools (588 players), 138 matched, 0 unmatched
+   ncaaf web injuries: only 5 rows - not used
+   ncaaf injury page: 224 stale rows dropped (a note dated before a game the player played since)
+   ncaaf injury page: 138 schools (588 players), 138 matched, 0 unmatched
+   ncaab web injuries: only 5 rows - not used
+   ncaab injury page: 17 stale rows dropped (a note dated before a game the player played since)
+   ncaab injury page: 365 schools (179 players), 365 matched, 0 unmatched
+   no units on Green Bay: missing J. Overway, J. Edwards
+   no units on Bruins: missing David Pastrnak, Hampus Lindholm, Nikita Zadorov, Elias Lindholm
+   no units on Lightning: missing 2 players out (0 for Flames)
+   🏒 units stay on Penguins: missing Blake Lizotte, Trevor van Riemsdyk - none of them a top ice-time man, a top scorer or the #1 goalie (weighed, never a block - 12/15)
+   no units on Capitals: missing Boone Jenner, Jakob Chychrun
+   🏒 units stay on Red Wings: missing Michael Rasmussen, Mason Appleton - none of them a top ice-time man, a top scorer or the #1 goalie (weighed, never a block - 12/15)
+   no units on Devils: missing Brett Pesce, Cody Glass
+   🏒 units stay on Stars: missing Tyler Myers, Radek Faksa - none of them a top ice-time man, a top scorer or the #1 goalie (weighed, never a block - 12/15)
+   🏀 NBA floor: no play - Pacers +109: waiting on Tyrese Haliburton (G) questionable; Mavericks +261: waiting on Kyrie Irving (G) questionable; Hawks +149: dog score -0.86 (the floor needs 0 or better)
+   floor: Hawks 149 sits out - the NBA has its own floor
+RULE CHECK: Monday/Thursday NFL game nfl:401873124 has no pick yet
+tennis sync: 74224 matches stored, 18 calls, 0 failed
+tennis study ATP: 26345 rated matches, acc 0.6455 (surface ratings alone 0.6435), loss 0.6296 vs 0.6308, own weights [-0.004, 0.826, 0.073, 0.158, 0.42, 0.05, 0.049]
+tennis study ATP life factors vs current loss 0.6296: experience 0.6289 (+0.69 mnats, z 0.8), age 0.6283 (+1.33 mnats, z 0.94), young_vs_aging 0.6293 (+0.34 mnats, z 0.84), last_match 0.6265 (+3.06 mnats, z 2.16), streaks 0.6299 (-0.27 mnats, z -0.26), first_set 0.6289 (+0.66 mnats, z 0.99), injury 0.6306 (-1.03 mnats, z -1.59), travel 0.6296 (+0.02 mnats, z 0.43) -> KEPT last_match · 2000/2000 graded matches have both ages
+tennis study WTA: 30997 rated matches, acc 0.6425 (surface ratings alone 0.6425), loss 0.6235 vs 0.6237, own weights [0.005, 0.904, 0.001, -0.074, 0.295, 0.024, -0.197]
+tennis study WTA life factors vs current loss 0.6235: experience 0.6211 (+2.37 mnats, z 1.37), age 0.6227 (+0.85 mnats, z 1.09), young_vs_aging 0.6232 (+0.35 mnats, z 2.36), last_match 0.6232 (+0.26 mnats, z 0.26), streaks 0.6234 (+0.15 mnats, z 0.32), first_set 0.6232 (+0.27 mnats, z 0.57), injury 0.623 (+0.52 mnats, z 0.89), travel 0.6236 (-0.11 mnats, z -0.64) -> KEPT young_vs_aging · 2000/2000 graded matches have both ages
+tennis odds: THE ODDS API FAILED (odds api sports list: HTTP Error 401: Unauthorized)
+tennis first-set lines: 0 first-set winner markets seen (0 matches with any set market)
+tennis odds: no new prices this run - the last prices stay (odds api: odds api sports list: HTTP Error 401: Unauthorized)
+1H line log: 17 rows (17 with a 1st-half line) from 66 AN games
+source check (2.9s): plain requests answered by 243 of 246 sources - quiet: espn_depth_ncaaf, rotowire_ncaab, rotowire_ncaaf
