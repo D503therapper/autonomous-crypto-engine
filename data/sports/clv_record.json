@@ -1,25 +1,25 @@
 {
  "all": {
-  "n": 208,
-  "beat": 78,
+  "n": 209,
+  "beat": 79,
   "same": 81,
   "worse": 49,
-  "avg_pts": 0.38
+  "avg_pts": 0.41
  },
  "unit_plays": {
-  "n": 208,
-  "beat": 78,
+  "n": 209,
+  "beat": 79,
   "same": 81,
   "worse": 49,
-  "avg_pts": 0.38
+  "avg_pts": 0.41
  },
  "by_kind": {
   "dog": {
-   "n": 44,
-   "beat": 12,
+   "n": 45,
+   "beat": 13,
    "same": 21,
    "worse": 11,
-   "avg_pts": 0.08
+   "avg_pts": 0.2
   },
   "lock": {
    "n": 18,
@@ -66,11 +66,11 @@
    "avg_pts": 0.3
   },
   "ncaaf": {
-   "n": 44,
-   "beat": 9,
+   "n": 45,
+   "beat": 10,
    "same": 24,
    "worse": 11,
-   "avg_pts": 0.06
+   "avg_pts": 0.17
   },
   "nfl": {
    "n": 17,
@@ -3176,6 +3176,20 @@
    "close": 158,
    "pts": 0.0,
    "units": 0.5,
+   "result": "lost"
+  },
+  {
+   "date": "2026-12-16",
+   "kind": "dog",
+   "lean": false,
+   "league": "ncaaf",
+   "team": "South Alabama",
+   "market": "ml",
+   "line": null,
+   "odds": 154,
+   "close": 124,
+   "pts": 5.3,
+   "units": 1.0,
    "result": "lost"
   },
   {
