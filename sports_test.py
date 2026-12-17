@@ -36312,6 +36312,129 @@ def test_dogs_1217_the_college_hoops_dog_read_earns_no_2u_from_the_12_18_games_a
         sports.ncaab_play_dog, sports.ncaab_play_fav, sports.floor_plays, sports.plays, sports.dog_plays, sports.gap_plays = keep_fn
 
 
+def test_daily_1217_board_check_a_blowout_count_the_rating_filter_cut_says_what_it_counts():
+    """12/17 board check: the Oklahoma -26.5 card said "🥊 3 times this year Jackson St got blown out on the road, the
+    last two 83-57 by Memphis and 86-66 by Tulsa." Jackson St (2-8, every game on the road) lost by 20+ SEVEN times -
+    four of them to teams rated above Oklahoma, which the Oakland rule leaves out of the count. A filtered count said
+    as the plain count is a false number. The pool now says what it counts ("Forget the teams rated above Oklahoma -
+    ...") whenever the filter cut a game, the page's check rewrites an older card the same way, drops a count the
+    files don't hold, and leaves a true plain count alone. Words only - never a pick."""
+    import sports_breakdown_v24 as v24
+    import sports_breakdown as sb
+    import sports_card_check as cc
+    assert v24.ROUT_SAYS and cc.ROUT_CHECK and sb.VERSION >= 99
+
+    def g(i, home, hn, hs, as_, day):
+        return {"id": f"ncaab:{i}", "league": "ncaab", "start": f"2026-{day}T00:00Z", "status": "final", "stype": "2",
+                "home": home, "away": "2", "home_name": hn, "away_name": "Jackson St", "home_score": str(hs),
+                "away_score": str(as_), "neutral": "0"}
+    theirs = [g(1, "10", "Texas Tech", 76, 42, "11-05"), g(2, "11", "Mississippi St", 98, 57, "11-09"),
+              g(3, "12", "Baylor", 104, 55, "11-14"), g(4, "20", "Oklahoma St", 93, 58, "11-25"),
+              g(5, "21", "Memphis", 83, 57, "11-29"), g(6, "13", "Texas", 83, 41, "12-03"),
+              g(7, "30", "Tulane", 70, 75, "12-06"), g(8, "22", "Tulsa", 86, 66, "12-13")]
+
+    class E:                                                   # Oklahoma ("1") 1700: four of the seven beatings came
+        r = {"1": 1700.0, "2": 1300.0, "10": 1800.0, "11": 1750.0, "12": 1790.0, "13": 1780.0,   # from teams above it
+             "20": 1650.0, "21": 1640.0, "22": 1600.0, "30": 1500.0}
+    game = {"id": "ncaab:99", "start": "2026-12-18T02:00Z", "home": "1", "away": "2", "neutral": "0"}
+    leg = {"odds": -108, "market": "spread", "line": -26.5, "league": "ncaab", "team": "Oklahoma", "opp": "Jackson St",
+           "side": "home", "game_id": "ncaab:99"}
+
+    def rout(e, seed="ok|1"):
+        got = v24.matchup_facts(dict(leg), v24.Voice(seed), game, "Oklahoma", "Jackson St", "Oklahoma", "Jackson St", False,
+                                "1", "2", "ncaab", "home", "away", [], theirs, "", e=e)
+        return next((x for x in got if x.startswith("🥊")), "")
+    for seed in ("ok|1", "ok|2", "ok|3"):
+        said = rout(E, seed)
+        assert "rated above Oklahoma" in said and "3 times this year" in said, said      # it says what it counts
+        assert "83-57 by Memphis and 86-66 by Tulsa" in said and "the last two" in said, said
+        assert not cc.knocks_us(said, leg), said                                         # never read as a knock on us
+    plain = rout(None)                                                                   # no ratings: nothing is cut -
+    assert "7 times" in plain and "rated above" not in plain, plain                      # the plain count IS the count
+    try:
+        v24.ROUT_SAYS = False
+        assert "rated above" not in rout(E) and "3 times" in rout(E)                    # the switch: the old words
+    finally:
+        v24.ROUT_SAYS = True
+    # the page's check, on the card as it posted
+    old_tf = cc.team_facts
+    cc.team_facts = lambda games, lg_, which: {"tid": "2", "season": theirs, "reg": theirs} if which == "them" else None
+    try:
+        posted = "🥊 3 times this year Jackson St got blown out on the road, the last two 83-57 by Memphis and 86-66 by Tulsa."
+        new, why = cc.rout_count(posted, leg, {})
+        assert new == ("🥊 Forget the teams rated above Oklahoma - Jackson St still got blown out on the road 3 times this year, "
+                       "the last two 83-57 by Memphis and 86-66 by Tulsa."), new
+        assert cc.Q_ROUT in why and "says 3, the games say 7" in why, why
+        assert cc.rout_count(new, leg, {}) == (new, "") and not cc.knocks_us(new, leg)   # the rewrite stands
+        other = "🥊 Jackson St got run on the road 3 times already this year - the last two 83-57 by Memphis and 86-66 by Tulsa."
+        new2, why2 = cc.rout_count(other, leg, {})
+        assert new2.startswith("🥊 Forget the teams rated above Oklahoma - Jackson St still got blown out on the road 3 times this year,") \
+            and cc.Q_ROUT in why2, new2
+        true7 = "🥊 7 times this year Jackson St got blown out on the road, the last two 83-41 by Texas and 86-66 by Tulsa."
+        assert cc.rout_count(true7, leg, {}) == (true7, "")                              # the true count: untouched
+        over = "🥊 8 times this year Jackson St got blown out on the road, the last two 83-41 by Texas and 86-66 by Tulsa."
+        assert cc.rout_count(over, leg, {})[0] == "" and cc.Q_ROUT_BAD in cc.rout_count(over, leg, {})[1]   # more than the files hold
+        said9 = new.replace("3 times", "9 times")
+        assert cc.rout_count(said9, leg, {})[0] == ""                                    # a qualified count past the files goes too
+        pro = dict(leg, league="nhl")
+        assert cc.rout_count("🥊 Twice this year the Senators got blown out on the road: 7-2 by the Blues and 6-2 by the Sharks.",
+                             pro, {})[0] == ""                                           # (a pro league has no rating filter: a count
+        #                                                                                   under the files' is just wrong - it goes)
+        line = "📋 Oklahoma sits 7-4 so far."
+        assert cc.rout_count(line, leg, {}) == (line, "")                                # another line: never touched
+        cc.team_facts = lambda games, lg_, which: {"unseen": True}
+        assert cc.rout_count(posted, leg, {}) == (posted, "")                            # a team we don't fully see: no call
+    finally:
+        cc.team_facts = old_tf
+
+
+def test_daily_1217_the_day_audit_never_calls_the_college_max_play_a_thin_edge():
+    """12/17 (yesterday's picks): the day audit flagged the 💎 Marshall -141 2u - the college hoops max play, 2u BY ITS
+    RULE (a favorite that passes the Lock's test on its weighed read; its own read is the close) - as "2.0u on a thin
+    edge (under 3%) - should be ½u" on every run. A false flag hides a real one (the 11/11 nba_fav fix, again)."""
+    import sports_audit
+    leg = {"team": "Marshall", "opp": "Old Dominion", "odds": -141, "dec": 1.7092, "market": "ml", "league": "ncaab",
+           "side": "home", "game_id": "ncaab:1", "edge_own": -0.0129, "p": 0.579}
+    pk = {"kind": "play", "date": "2026-12-16", "status": "won", "lean": False, "units": 2.0, "tier": "value",
+          "ncaab_max": {"need": 0.5851, "own": 0.5775, "p": 0.579, "read": 0.5975}, "legs": [leg]}
+    assert sports.thin_edge(leg) and sports.units_for(pk) == 2.0
+    assert sports_audit.audit_day([pk], {}, "2026-12-16", hist={})["flags"] == []
+    bare = {k: v for k, v in pk.items() if k != "ncaab_max"}
+    assert any("should be ½u" in f for f in sports_audit.audit_day([bare], {}, "2026-12-16", hist={})["flags"])   # the check still works
+
+
+def test_daily_1217_the_star_back_side_is_a_spread_lead_and_the_stack_does_not_read_it():
+    """12/17 daily studies S3 / S3b (the ½u spread stack play on its own replay - every college hoops spread side
+    today's code would have seen, 2021-22 -> 12/16): the built 11/4 "star's 2nd game back" rank weight holds (the side
+    across it covered 145-94, the two unseen seasons 43-23) but IN THE STACK it does not clear - the change 39-22, 10-9
+    in the clean half. Two tracker LEADS from the 12/18 games off stamps the board already carries; the stack, the
+    rank weight and every pick stay as they are."""
+    import sports_leads as sl
+    assert sl.DAILY_1217_FROM == "2026-12-18" and sports.NCAAB_STAR_BACK_W == 0.03
+
+    def side(day="2026-12-19", **kw):
+        return {"league": "ncaab", "market": "spread", "side": "home", "home": True, "team": "A", "opp": "B", "game_id": "ncaab:1",
+                "start": f"{day}T02:00Z", "odds": -110, "line": -3.5, "reasons": [], **kw}
+    plain = side()
+    across = side(opp_star_back=True)
+    inpool = side(opp_star_back=True, spread_stack=0.03, spread_stack_n=1)
+    play = side(opp_star_back=True, spread_stack=0.05, spread_stack_n=2)
+    own = side(star_back=True)
+    assert sl.daily_1217_tags(plain, sports) == [] and sl.daily_1217_tags(own, sports) == []
+    assert sl.daily_1217_tags(across, sports) == [sl.NCAAB_STAR_BACK_SPREAD_TAG]
+    assert sl.daily_1217_tags(inpool, sports) == [sl.NCAAB_STAR_BACK_SPREAD_TAG, sl.NCAAB_STAR_BACK_STACK_TAG]
+    assert sl.daily_1217_tags(play, sports) == [sl.NCAAB_STAR_BACK_SPREAD_TAG]          # a play already: the first tag only
+    assert sl.daily_1217_tags(side(day="2026-12-17", opp_star_back=True), sports) == []  # before the 12/18 games: nothing
+    assert sl.daily_1217_tags(dict(across, market="ml", odds=120), sports) == []         # a spread lead only
+    assert sl.daily_1217_tags(dict(across, league="nba"), sports) == []
+    assert sl.NCAAB_STAR_BACK_SPREAD_TAG in sl.spread_tags(across, sports)                # the tracker's spread path reaches it
+    # the board reads none of it: the stack is the same with and without the stamp, the rank weight is as built
+    assert sports.ncaab_spread_stack(across) == sports.ncaab_spread_stack(plain) == (0.0, 0)
+    assert sports.ncaab_spread_stack(own) == (0.0, 0)
+    assert sports.ncaab_star_back_spread_w(across) == 0.03 and sports.ncaab_star_back_spread_w(own) == -0.03
+    assert not sports.ncaab_stack_side(across, sports.NCAAB_STACK_PLAY_MIN)
+
+
 if __name__ == "__main__":
     os.environ.pop("ODDS_API_KEY", None)                 # (11/2: tests never spend the owner's Odds API credits)
     import sports_http as _sh

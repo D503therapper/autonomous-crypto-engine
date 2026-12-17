@@ -1248,6 +1248,37 @@ def daily_1215_tags(c, sports):
         return []
 
 
+DAILY_1217_FROM = "2026-12-18"   # 12/17 daily studies (results/studies/daily_1217/ S3 / S3b - the ½u spread stack play on its
+#   own replay, funnel7.py: every college hoops spread side the board today's code would have seen, 2021-22 -> 12/16):
+#   logs from the 12/18 games. LEADS - stamps the board already carries (opp_star_back / spread_stack), never read by it.
+#   THE STAR'S 2ND GAME BACK (built 11/4 as a -3 dog weight, -0.03 on the favorite and +/-0.03 on the spread RANK - never
+#   in the ½u stack: "add it when b5 is re-run", 11/11). The side ACROSS it covered 145-94 (60.7%), +15.5% (2021-25
+#   102-71 / the two seasons the 11/4 study never saw 43-23, 6 of 6 seasons up, a point worse than the close 57.8%, a
+#   random set as good 1 of 2,000) - the built weight holds. IN THE STACK at +/-0.03 it would add 30-16 (stack
+#   +0.02..+0.04) and drop 6-9: the change 39-22, but 10-9 in the clean half (2025-26 + this season) and the pool
+#   +8.6% -> +9.5% (the clean half +9.1% -> +9.0%) - under the bar, NOT in the stack.
+NCAAB_STAR_BACK_SPREAD_TAG = "college hoops spread side across a top scorer's 2nd game back (the rank weight's cover record)"
+#   Judge at 50 graded: 57%+ covered = it goes in the ½u stack at +0.03 / -0.03 (the replay is in hand); under 50% = the
+#   five checks for taking the rank weight off.
+NCAAB_STAR_BACK_STACK_TAG = "college hoops spread side across a top scorer's 2nd game back, stack +0.02..+0.04 (a stack play with the weight in)"
+#   the plays the weight would add (about 9 a season) - their own record, read with the tag above.
+
+
+def daily_1217_tags(c, sports):
+    """12/17 daily studies: two spread LEADS off stamps the board already carries - never read by the board."""
+    try:
+        if (sports.pt_day(c) or "") < DAILY_1217_FROM or c.get("league") != "ncaab" or c.get("market") != "spread":
+            return []
+        if not c.get("opp_star_back") or c.get("star_back"):
+            return []
+        t = [NCAAB_STAR_BACK_SPREAD_TAG]
+        if 0.02 - 1e-9 <= (c.get("spread_stack") or 0) < 0.05 - 1e-9:
+            t.append(NCAAB_STAR_BACK_STACK_TAG)
+        return t
+    except Exception:                                        # noqa: BLE001 - a lead never breaks the board
+        return []
+
+
 SPREAD_REACH = True              # 📒 12/14: spread_tags calls the 12/4 / 12/5 / 12/6 / 12/14 tag functions (False = as before)
 DAILY_1214_FROM = "2026-12-15"   # 12/14 daily studies (results/studies/daily_1214/ S1 / S2): logs from the 12/15 games.
 #   LEADS only - stamps the board already carries (opp_top_out, dog_ctx, hurt, top_sat_last), never read by the board.
@@ -2419,6 +2450,7 @@ def spread_tags(c, sports):
         t += daily_1206_tags(c, sports)                      # 12/6 DAILY: the spread side the card's threes edge would sell (a LEAD)
         t += daily_1214_tags(c, sports)                      # 12/14 DAILY: the spread side across a top scorer who sat a game his team WON (the stack fact's weak half)
         t += daily_1215_tags(c, sports)                      # 12/15 DAILY: the spread side across an NBA back-to-back that opened with a day game (a LEAD)
+    t += daily_1217_tags(c, sports)                          # 12/17 DAILY: the spread side across a top scorer's 2nd game back (the stack's judge)
     return t
 
 

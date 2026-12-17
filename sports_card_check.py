@@ -1417,6 +1417,69 @@ def last_meeting(line, leg, games):
     return ""
 
 
+Q_ROUT = "a blowout count the rating filter cut, said as the plain count (the line now says what it counts)"
+Q_ROUT_BAD = "a blowout count the game files don't back"
+ROUT_CHECK = True
+_ROUT_A = re.compile(r"^🥊 (.+?) got run (in their own building|on the road) (twice|\d+ times) already this year - (.+)$")
+_ROUT_B = re.compile(r"^🥊 (Twice|\d+ times) this year (.+?) got blown out (in their own building|on the road)([,:]) (.+)$")
+_ROUT_Q = re.compile(r"^🥊 [^-]*rated above [^-]* - .+? still got (?:run|blown out) (in their own building|on the road) "
+                     r"(twice|\d+ times) this year")
+
+
+def rout_count(line, leg, games):
+    """🥊 12/17 board check (the Oklahoma -26.5 card: "3 times this year Jackson St got blown out on the road, the last
+    two 83-57 by Memphis and 86-66 by Tulsa." - Jackson St lost by 20+ on the road SEVEN times; the pool leaves out
+    the four by teams rated above Oklahoma - the Oakland rule - and said the three left as the plain count). The
+    count of a "got run / got blown out {in their own building | on the road} N times this year" line against the game
+    files: N over what the files hold = the line goes; N UNDER it on a line that doesn't say what it counts = a
+    filtered count said bare - in college it is rewritten to say so ("Forget the teams rated above <us> - ..."),
+    elsewhere it goes; a line that already says it stands while N is no more than the files hold.
+    -> (the line as it may stand or '', what was caught or '')."""
+    t = str(line or "")
+    if not ROUT_CHECK or not t.startswith("🥊"):
+        return line, ""
+    a, b, q = _ROUT_A.match(t), _ROUT_B.match(t), _ROUT_Q.match(t)
+    if not (a or b or q):
+        return line, ""
+    try:
+        import sports_breakdown_v24 as v
+        ft = team_facts(games, leg, "them")
+        if not ft or ft.get("unseen") or not ft.get("tid") or not ft.get("season"):
+            return line, ""                                  # (no games of theirs on file: nothing to check it against)
+        lg, oid = leg.get("league"), ft["tid"]
+        if q:
+            where, n_s = q.group(1), q.group(2)
+        elif a:
+            them, where, n_s, named = a.groups()
+        else:
+            n_s, them, where, sep, named = b.groups()
+        n = 2 if n_s.lower() == "twice" else int(n_s.split()[0])
+        at = "home" if "building" in where else "away"
+        big = v.BIG_L.get(lg, 15)
+
+        def cnt(gs):
+            return sum(1 for x in gs or [] if x.get(at) == oid and not v._neutral(x) and v._line(x, oid).startswith("L")
+                       and -v._margin(x, oid) >= big)
+        have = {cnt(ft.get("season")), cnt(ft.get("reg"))}
+        if n in have:
+            return line, ""
+        if n > max(have):
+            return "", f"{Q_ROUT_BAD}: says {n}, the games say {max(have)}"
+        if q:
+            return line, ""                                  # it says what it counts, and the files hold that many
+        if lg not in v.SCHEDULE_FAIR:
+            return "", f"{Q_ROUT_BAD}: says {n}, the games say {max(have)}"
+        us = leg.get("team") or ""
+        if not us:
+            return "", Q_ROUT
+        them = them[0].lower() + them[1:] if them.lower().startswith("the ") else them
+        sep = "," if n > 2 else ":"
+        return f"🥊 Forget the teams rated above {us} - {them} still got blown out {where} {n_s.lower()} this year{sep} {named}", \
+            f"{Q_ROUT}: says {n}, the games say {max(have)}"
+    except Exception:                                        # noqa: BLE001 - the check never breaks a card
+        return line, ""
+
+
 def derived(line, leg, games):
     """Every derived-fact check on one line: '' or the first reason it can't stand."""
     for fn in (stats, played_last_night, rest_talk, road_trip, last_meeting):
@@ -1559,6 +1622,10 @@ def check(pk, leg, lines, games=None, why="", where="render"):
             fw = facts(new, leg, games)
             if fw:
                 new, w = "", "; ".join(y for y in (w, "a fact the game files don't back: " + fw) if y)
+        if new:                                             # 🥊 12/17: a blowout count says what it counts
+            new, rw = rout_count(new, leg, games)
+            if rw:
+                w = "; ".join(y for y in (w, rw) if y)
         if new:
             pw = who_plays(new, leg, games, where) or played_anyway(new, leg, games)
             if pw:
@@ -1722,6 +1789,10 @@ def check_one(pk, leg, line, games=None, where="render"):
         fw = facts(new, leg, games)
         if fw:
             new, w = "", add("a fact the game files don't back: " + fw)
+    if new:                                                  # 🥊 12/17: a blowout count says what it counts
+        new, rw = rout_count(new, leg, games)
+        if rw:
+            w = add(rw)
     if new:
         pw = who_plays(new, leg, games, where) or played_anyway(new, leg, games)
         if pw:
