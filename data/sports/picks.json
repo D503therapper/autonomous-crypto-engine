@@ -46906,6 +46906,12 @@
     ],
     "day_game_me": false,
     "dec": 2.54,
+    "decider": {
+     "h": "17-0",
+     "s": "38-7",
+     "type": "blowout",
+     "win": "home"
+    },
     "depth_gap": 0,
     "dog_ctx": {
      "cw5": 0,
@@ -46954,6 +46960,10 @@
     "fbs_game": true,
     "fired_on": null,
     "first_timer": false,
+    "flow": {
+     "a": "0,0,7,0",
+     "h": "7,10,14,7"
+    },
     "form_state": [
      7.0,
      3,
@@ -47056,10 +47066,12 @@
      "Edward Fonua": "out"
     },
     "rested_vs_b2b": false,
-    "result": null,
+    "result": "lost",
     "revenge": false,
     "road_opener": false,
+    "score": "South Alabama 7 @ Fresno St 38",
     "season_games": null,
+    "settled": "2026-12-17T03:49Z",
     "side": "away",
     "sold": [],
     "spare": [
@@ -47088,12 +47100,14 @@
   ],
   "long_1u": true,
   "p_hit": 0.3947,
-  "pnl": 0.0,
+  "pnl": -100.0,
   "posted": "2026-12-16T16:00Z",
   "round": 1,
+  "settled": "2026-12-17T03:49Z",
   "stake": 100.0,
-  "status": "open",
-  "tier": "value"
+  "status": "lost",
+  "tier": "value",
+  "units": 1.0
  },
  {
   "american": -141,
