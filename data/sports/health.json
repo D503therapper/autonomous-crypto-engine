@@ -1,21 +1,15 @@
 {
- "at": "2026-12-17T15:55Z",
- "fixes": [
-  "simulator overdue (9h) - started sports_sims.yml"
- ],
- "problems": [
-  "live tennis scores: tennis Ristic vs Alexandrova: no points for 994s",
-  "live tennis points: none of 1 live matches has points + server on the 1-second route",
-  "simulator last ran 9h ago - restarted"
- ],
+ "at": "2026-12-17T16:58Z",
+ "fixes": [],
+ "problems": [],
  "ok": [
-  "live watcher fresh (91s)",
+  "live watcher fresh (176s)",
   "every finished pick graded",
   "scores route up (200)",
   "question box answers",
-  "card audit: 1 live cards, 1 lines - nothing false, outdated or senseless",
-  "double check: 0 injury / starter / price claims on 0 live cards - 0 confirmed by a second source, 0 single-sourced, 0 waiting on a game-day word",
-  "card quality: 100/100 on 1 live cards (bad lines the write-up put on them: 0, thin cards: 0, fact lines a card: 0.0, unit cards under the floor: 0)",
+  "card audit: 2 live cards, 10 lines - nothing false, outdated or senseless",
+  "double check: 2 injury / starter / price claims on 1 live cards - 1 confirmed by a second source, 1 single-sourced, 0 waiting on a game-day word \u00b7 single: Oklahoma card (2026-12-17): D. Brennan out - only Covers says so",
+  "card quality: 100/100 on 2 live cards (bad lines the write-up put on them: 0, thin cards: 0, fact lines a card: 3.5, unit cards under the floor: 0)",
   "slate check: all 30 of today's games named, priced and looked at",
   "no failed workflows",
   "alerts: engine key works",
@@ -23,12 +17,19 @@
   "all 1 backup sources answering",
   "every live bet today saved",
   "every upcoming game has its real teams",
-  "studies ran 1h ago",
-  "engine ran 3 min ago",
+  "studies ran 2h ago",
+  "simulator ran 1h ago",
+  "engine ran 0 min ago",
   "pacer running",
-  "tennis slate on time"
+  "tennis slate on time",
+  "main board up"
  ],
  "history": [
+  {
+   "at": "2026-12-17T16:58Z",
+   "fixes": [],
+   "problems": []
+  },
   {
    "at": "2026-12-17T15:55Z",
    "fixes": [
@@ -515,15 +516,6 @@
    "problems": [
     "card audit: SHORT CARD - Charleston (2026-12-14): a short card: 4 fact lines on a unit play, the floor is 6 - the engine holds no more facts for this side (a new season, a team we don't fully see, or a side with little going for it but the price)",
     "studies last ran 9h ago - restarted"
-   ]
-  },
-  {
-   "at": "2026-12-14T21:14Z",
-   "fixes": [
-    "live board 7 min stale with games on - sports-live.yml already running"
-   ],
-   "problems": [
-    "card audit: SHORT CARD - Charleston (2026-12-14): a short card: 4 fact lines on a unit play, the floor is 6 - the engine holds no more facts for this side (a new season, a team we don't fully see, or a side with little going for it but the price)"
    ]
   }
  ]
