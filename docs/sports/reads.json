@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-17T00:50Z",
+ "updated": "2026-12-17T01:00Z",
  "games": [
   {
    "id": "ncaab:401921101",
@@ -71,8 +71,8 @@
    "away": "Norfolk St",
    "home": "Columbia",
    "h1": null,
-   "why": "started",
-   "done": false,
+   "why": "final",
+   "done": true,
    "board": null,
    "lean": null
   },
@@ -86,8 +86,8 @@
    "away": "West Georgia",
    "home": "Georgia",
    "h1": null,
-   "why": "started",
-   "done": false,
+   "why": "final",
+   "done": true,
    "board": null,
    "lean": null
   },
@@ -743,129 +743,6 @@
    "lean": null
   },
   {
-   "id": "nba:401910128",
-   "league": "nba",
-   "emoji": "\ud83c\udfc0",
-   "h1": {
-    "team": "Rockets",
-    "p": 0.743,
-    "tie": 0.029,
-    "name": "1st half"
-   },
-   "sport": "NBA",
-   "season": "regular season",
-   "start": "2026-12-17T01:30Z",
-   "away": "Bucks",
-   "home": "Rockets",
-   "why": "coin_flip",
-   "board": null,
-   "lean": {
-    "team": "Rockets",
-    "opp": "Bucks",
-    "market": "spread",
-    "line": -16.5,
-    "odds": -108,
-    "p": 0.501,
-    "win_p": 0.854,
-    "reasons": [
-     "the stronger team",
-     "sharp money moving this way"
-    ]
-   }
-  },
-  {
-   "id": "ncaab:401911950",
-   "league": "ncaab",
-   "emoji": "\ud83c\udfc0",
-   "h1": {
-    "team": "Louisiana Tech",
-    "p": 0.538,
-    "tie": 0.043,
-    "name": "1st half"
-   },
-   "sport": "College Basketball",
-   "season": "regular season",
-   "start": "2026-12-17T01:30Z",
-   "away": "Louisiana Tech",
-   "home": "Troy",
-   "why": "tight",
-   "board": null,
-   "lean": {
-    "team": "Louisiana Tech",
-    "opp": "Troy",
-    "market": "ml",
-    "line": null,
-    "odds": -164,
-    "p": 0.591,
-    "win_p": 0.591,
-    "reasons": [
-     "the stronger team",
-     "sharp money moving this way",
-     "wins inside - the glass / few 3s (beat its price 3 of 3 seasons)"
-    ]
-   }
-  },
-  {
-   "id": "ncaab:401921069",
-   "league": "ncaab",
-   "emoji": "\ud83c\udfc0",
-   "h1": {
-    "team": "Texas St",
-    "p": 0.73,
-    "tie": 0.035,
-    "name": "1st half"
-   },
-   "sport": "College Basketball",
-   "season": "regular season",
-   "start": "2026-12-17T01:30Z",
-   "away": "San Francisco",
-   "home": "Texas St",
-   "why": "coin_flip",
-   "board": null,
-   "lean": {
-    "team": "Texas St",
-    "opp": "San Francisco",
-    "market": "spread",
-    "line": -8.5,
-    "odds": -105,
-    "p": 0.508,
-    "win_p": 0.812,
-    "reasons": [
-     "the stronger team",
-     "opponent's body clock is off",
-     "their top scorer Gustav Knudsen (13.4 a game) missed their last game - the books under-price that (4 of 4 seasons)"
-    ]
-   }
-  },
-  {
-   "id": "ncaab:401916310",
-   "league": "ncaab",
-   "emoji": "\ud83c\udfc0",
-   "h1": {
-    "team": "Minnesota",
-    "p": 0.945,
-    "tie": 0.011,
-    "name": "1st half"
-   },
-   "sport": "College Basketball",
-   "season": "regular season",
-   "start": "2026-12-17T01:30Z",
-   "away": "Texas Southern",
-   "home": "Minnesota",
-   "why": "coin_flip",
-   "board": null,
-   "lean": {
-    "team": "Texas Southern",
-    "opp": "Minnesota",
-    "market": "spread",
-    "line": 30.5,
-    "odds": -105,
-    "p": 0.53,
-    "win_p": 0.017,
-    "reasons": []
-   }
-  },
-  {
    "id": "nhl:401892944",
    "league": "nhl",
    "emoji": "\ud83c\udfd2",
@@ -1051,7 +928,7 @@
    "emoji": "\ud83c\udfc0",
    "h1": {
     "team": "Timberwolves",
-    "p": 0.491,
+    "p": 0.482,
     "tie": 0.037,
     "name": "1st half"
    },
@@ -1063,15 +940,15 @@
    "why": "coin_flip",
    "board": null,
    "lean": {
-    "team": "Timberwolves",
-    "opp": "Lakers",
+    "team": "Lakers",
+    "opp": "Timberwolves",
     "market": "ml",
     "line": null,
     "odds": -111,
-    "p": 0.514,
-    "win_p": 0.514,
+    "p": 0.517,
+    "win_p": 0.517,
     "reasons": [
-     "the stronger team",
+     "sharp money moving this way",
      "wins inside - the glass / few 3s (beat its price 3 of 3 seasons)"
     ]
    }
