@@ -46115,3 +46115,26 @@ $NKLA: No data found, symbol may be delisted
 [2026-12-17 20:05 UTC] stocks/trend     equity $430.10 (-14.0%) 3 open  market DOWN
 [2026-12-17 20:05 UTC] stocks/hold_spy  equity $470.44 (-5.9%) 1 open  market DOWN
    social heat top: BTC 37 (37/0/0), TAO 35 (35/0/0), ETH 32 (32/0/0), SOL 29 (29/0/0), ENA 21 (21/0/0)
+   footprint: ARB: footprint 3/4 (drift+hikes+rising_lows) 48h +9.8%, 2 volume hikes, 29% quiet hours @ 0.106885
+   dex screen: PASS JOB@solana liq $184,820
+   dex screen: REJECT RBLX@solana liq $100,660 - freeze authority; mint authority; balance_mutable_authority; transfer hook; top-10 holders 62%; lp holders unknown
+   dex screen: REJECT SI@solana liq $473,356 - transfer_fee_upgradable; lp holders unknown
+   social: reddit/CryptoMoonShots HTTP 403  (retry in 120 min)
+   social: reddit/SatoshiStreetBets HTTP 403  (retry in 120 min)
+   social: reddit/CryptoCurrency HTTP 403  (retry in 120 min)
+   social: reddit/memecoins HTTP 403  (retry in 120 min)
+   dex screen: REJECT USDS@ethereum liq $50,017,086 - goplus partial data: is_honeypot/cannot_sell_all unknown; goplus partial data: is_mintable/hidden_owner/can_take_back_ownership/owner_change_balance/transfer_pausable/is_blacklisted/selfdestruct unknown; is_proxy; top-10 holders 91%
+   dex screen: REJECT ZRO@base liq $194,421 - pool age unknown
+   dex screen: REJECT BP@solana liq $1,888,388 - freeze authority; mint authority; top-10 holders 96%
+   dex screen: REJECT TWO@solana liq $143,401 - lp holders unknown; rugcheck lp locked 36% < 95%
+   dex scanner: 2,683 pools (solana 1,773 / base 477 / ethereum 433), refresh cycle 114s (hot 110s), 2945 calls (110 feed, 429s 0, failed 0), 85,050 refreshed (14609 no pair), +64 added / -67 dropped (dead 59, stale 8, cap 0), movers 0 + warming 0 -> queued 0, screened 0 (passed 0), bought 0
+[2026-12-17 21:05 UTC] crypto/early_mover equity $0.00 (-100.0%) 0 open  market DOWN
+[2026-12-17 21:05 UTC] crypto/mover     equity $63.45 (-87.3%) 2 open  market DOWN
+[2026-12-17 21:05 UTC] crypto/announce  equity $480.79 (-3.8%) 0 open  market DOWN
+[2026-12-17 21:05 UTC] crypto/chaser    equity $500.00 (+0.0%) 0 open  market DOWN
+[2026-12-17 21:05 UTC] crypto/social_heat equity $262.82 (-47.4%) 2 open  market DOWN
+[2026-12-17 21:05 UTC] crypto/breakout10 equity $385.19 (-23.0%) 0 open  market DOWN
+[2026-12-17 21:05 UTC] crypto/momentum  equity $418.69 (-16.3%) 0 open  market DOWN
+[2026-12-17 21:05 UTC] crypto/breakout  equity $477.30 (-4.5%) 0 open  market DOWN
+[2026-12-17 21:05 UTC] crypto/hold_btc  equity $296.66 (-40.7%) 1 open  market DOWN
+   social heat top: SOL 37 (37/0/0), TAO 35 (35/0/0), ETH 32 (32/0/0), BTC 29 (29/0/0), BCH 21 (21/0/0)
