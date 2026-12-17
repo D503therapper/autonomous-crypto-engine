@@ -47832,6 +47832,7 @@
     ],
     "day_game_me": false,
     "dec": 1.8849557522123894,
+    "decider": {},
     "def_first": false,
     "dog_ctx": {
      "cw5": 0,
@@ -47861,6 +47862,10 @@
     "fbs_game": null,
     "fired_on": null,
     "first_timer": false,
+    "flow": {
+     "a": "28,39",
+     "h": "41,44"
+    },
     "form_state": [
      -52.0,
      -2,
@@ -47938,7 +47943,7 @@
     "rep_off_wait": {},
     "rep_status": {},
     "rested_vs_b2b": false,
-    "result": null,
+    "result": "won",
     "revenge": false,
     "road_opener": false,
     "roster_cut": [
@@ -47947,7 +47952,9 @@
     ],
     "roster_new": 0.372,
     "roster_tin": 0.361,
+    "score": "UT Martin 67 @ Penn State 85",
     "season_games": null,
+    "settled": "2026-12-17T01:29Z",
     "side": "home",
     "sold": [
      "\ud83e\udded|8,10"
@@ -47986,16 +47993,18 @@
    }
   ],
   "p_hit": 0.4934,
-  "pnl": 0.0,
+  "pnl": 88.5,
   "posted": "2026-12-16T16:00Z",
   "round": 1,
+  "settled": "2026-12-17T01:29Z",
   "stack_play": {
    "line": -8.5,
    "n": 2,
    "stack": 0.05
   },
   "stake": 100.0,
-  "status": "open",
-  "tier": "value"
+  "status": "won",
+  "tier": "value",
+  "units": 0.5
  }
 ]
