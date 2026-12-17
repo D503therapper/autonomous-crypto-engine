@@ -25393,7 +25393,7 @@ def test_sizing_1117_the_college_hoops_dog_slot_is_2u_at_a_dog_read_of_5_stamped
     7 of 8 seasons - the 6+ band's twin, not the read-4 band's). The read that earns 2u is STAMPED on the pick when it
     posts (ncaab_play.two_at), so a play posted before the change keeps its units. END TO END through post_board."""
     assert sports.SIZE_1117_FROM == "2026-11-17" and sports.NCAAB_SLOT_2U_READ_1117 == 5 and sports.NCAAB_DOG_READ_2U == 6
-    assert sports.ncaab_slot_2u_read("2026-11-17") == 5 and sports.ncaab_slot_2u_read("2026-12-25") == 5
+    assert sports.ncaab_slot_2u_read("2026-11-17") == 5 and sports.ncaab_slot_2u_read("2026-12-17") == 5   # (12/18 on: no 2u - dogs_1217)
     assert sports.ncaab_slot_2u_read("2026-11-16") == 6 and sports.ncaab_slot_2u_read(None) == 6 and sports.ncaab_slot_2u_read("") == 6
     leg = {**_cand("g5", 140, 0.41, league="ncaab"), "dog_read": 5.0}
 
@@ -36213,6 +36213,104 @@ def test_daily_1216_a_bowl_sit_out_headline_is_named_on_a_bowl_pick_and_moves_no
         assert sn.bowl_news(news, "278", name="Fresno St", today=day) == []    # the switch
     finally:
         sn.BOWL_NEWS = True
+
+
+def test_dogs_1217_the_college_hoops_dog_read_earns_no_2u_from_the_12_18_games_and_a_posted_pick_keeps_its_units():
+    """12/17 FABLE - THE 2u DOGS (the owner, 12/17: "our 2-unit plays are just fucking getting killed ... and then like
+    the 1-unit fucking plays hit ... figure out what we're doing wrong and how we can improve these reads on these
+    underdogs"; results/studies/dogs_1217/): the 2u tier is not the leak (live 16-14, +11.5u since 10/25; hockey's 2u
+    11-7) - its college hoops half is. The slot's 2u at a read of 5+ and the 🔍 hoops gap play's 2u at 6+ stood on a DOSE
+    (a bigger read wins more against its price) that is not there on today's code: read 4 43-39 at +12.6 points over the
+    close, read 5+ 33-34 at +9.1; this season - the only stretch nothing was fit on - read 4 10-2, read 5+ 5-10; live
+    14-6 under a read of 5, 2-7 at 5+. FROM THE 12/18 GAMES every slot dog at 4+ is 1u (the road dog at 3 stays ½u) and
+    the hoops gap play is 1u flat. Stamped at the post - a posted pick keeps its units. END TO END through post_board."""
+    assert sports.DOGS_1217_FROM == "2026-12-18" and sports.NCAAB_NO_2U_READ == 99
+    assert sports.dogs_1217("2026-12-18") and sports.dogs_1217("2027-01-05") and not sports.dogs_1217("2026-12-17")
+    assert not sports.dogs_1217(None) and not sports.dogs_1217("")
+    # ... the stamp a slot dog gets, by its Pacific game day: 6 before 11/17, 5 to 12/17, "no read" from 12/18
+    assert sports.ncaab_slot_2u_read("2026-11-16") == 6 and sports.ncaab_slot_2u_read("2026-12-17") == 5
+    assert sports.ncaab_slot_2u_read("2026-12-18") == sports.ncaab_slot_2u_read("2027-02-01") == 99
+    leg = {**_cand("g5", 140, 0.41, league="ncaab"), "dog_read": 5.0}
+
+    def pk(read, two_at, date="2026-12-18", slot="dog", road3=None):
+        t = {"slot": slot, "dog_read": read, "two_at": two_at}
+        if road3:
+            t["road3"] = True
+        return {"date": date, "kind": "play", "status": "open", "ncaab_play": t, "legs": [{**leg, "dog_read": read}]}
+    # ... a slot dog stamped from 12/18: 1u at ANY read of 4+ - never 2u, never under the 1u a read of 4 carries
+    for rd in (4.0, 4.9, 5.0, 6.0, 7.0, 8.0, 12.0):
+        assert sports.ncaab_play_units(pk(rd, 99)) == sports.units_for(pk(rd, 99)) == 1.0 == sports.NCAAB_PLAY_DOG_UNITS, rd
+    assert sports.ncaab_play_units(pk(3.0, 99, road3=True)) == 0.5                # the road dog at a read of 3 stays ½u
+    assert sports.ncaab_play_units(pk(9.0, 99, slot="fav")) == 0.5                # the favorite slot is untouched
+    # ... A POSTED PICK KEEPS ITS UNITS: the stamp it posted with decides, whatever its date says and whatever the
+    # constant says afterwards (Pacific +107 of 12/15 at a read of 7 stays 2u in the record)
+    assert sports.ncaab_play_units(pk(7.0, 5, date="2026-12-15")) == sports.units_for(pk(7.0, 5, date="2026-12-15")) == 2.0
+    assert sports.ncaab_play_units(pk(5.0, 5, date="2026-12-19")) == 2.0 and sports.ncaab_play_units(pk(6.0, 6, date="2026-12-19")) == 2.0
+    # ... the 🔍 hoops gap play: 2u at a read of 6+ for a pick dated before 12/18 (Bowling Green +110 of 12/16 keeps
+    # its 2u), 1u flat from 12/18; college football's is 1u as ever
+    gap = lambda d, rd, lg="ncaab": {"date": d, "kind": "play", "gap": 0.2, "legs": [{**leg, "league": lg, "dog_read": rd}]}   # noqa: E731
+    assert sports.gap_units(gap("2026-12-16", 6.0)) == sports.units_for(gap("2026-12-16", 6.0)) == 2.0
+    assert sports.gap_units(gap("2026-12-17", 8.0)) == 2.0 and sports.gap_units(gap("2026-12-17", 5.5)) == 1.0
+    assert sports.gap_units(gap("2026-12-18", 6.0)) == sports.units_for(gap("2026-12-18", 6.0)) == 1.0
+    assert sports.gap_units(gap("2027-01-10", 9.0)) == 1.0 and sports.gap_units(gap("2026-12-18", 4.0)) == 1.0
+    assert sports.gap_units(gap("2026-12-18", 9.0, "ncaaf")) == sports.GAP_UNITS == 1.0
+    # ... nothing else moved: the gate, the read, the road gate, hockey's / football's 2u, the 💎s, the ⭐'s raise
+    assert (sports.NCAAB_DOG_READ_GATE, sports.NCAAB_ROAD_DOG_GATE_1117, sports.NCAAB_ROAD_DOG_UNITS_1117) == (4, 3, 0.5)
+    assert (sports.NCAAB_PLAY_DOG_UNITS, sports.NCAAB_PLAY_DOG_UNITS_2U, sports.NCAAB_SLOT_2U_READ_1117, sports.NCAAB_DOG_READ_2U) == (1.0, 2.0, 5, 6)
+    assert (sports.DOG_SHORT_UNITS, sports.DOG_LONG_UNITS, sports.DOG_PLAY_SHORT_UNITS_1117, sports.NCAAB_MAX_PLAY_UNITS) == (2.0, 0.5, 2.0, 2.0)
+    assert sports.max_play_units("2026-12-18") == 2.0 and sports.BEST_UNITS_1117 == 2.0 and sports.STUDY_CAP == 6
+    hockey = {"date": "2026-12-18", "kind": "dog", "status": "open", "legs": [{**_cand("h1", 124, 0.44, league="nhl"), "dog_score": 6.5}]}
+    assert sports.units_for(hockey) == 2.0
+    # ... the owner's switch: None = the 11/17 / 11/4 sizes again for a pick posted after
+    keep = sports.DOGS_1217_FROM
+    try:
+        sports.DOGS_1217_FROM = None
+        assert sports.ncaab_slot_2u_read("2026-12-18") == 5 and sports.gap_units(gap("2026-12-18", 6.0)) == 2.0
+        assert sports.ncaab_play_units(pk(6.0, 99)) == 1.0                         # (a pick stamped under the rule keeps its 1u)
+    finally:
+        sports.DOGS_1217_FROM = keep
+    # END TO END - post_board on a 12/19 board: reads 7.0 and 4.5 both post at 1u, stamped 99
+    games, _ = fake_league("ncaab", days=150)
+    for x in games.values():
+        x["stype"] = "2"
+    model = {"params": {}, "log": []}
+    sm.tune_all(games, model)
+    now = datetime(2026, 12, 19, 16, 30, tzinfo=timezone.utc)
+    day = now.astimezone(sports.PT).date()
+    for i in range(2):
+        gid = f"ncaab:dz{i}"
+        games[gid] = {**games["ncaab:1"], "id": gid, "status": "pre", "home": str(2 * i), "away": str(2 * i + 1),
+                      "home_name": f"H{i}", "away_name": f"A{i}", "home_score": "", "away_score": "",
+                      "start": "2026-12-20T00:00Z", "ml_home": "-190", "ml_away": "160", "ml_home_open": "-190",
+                      "ml_away_open": "160", "spread_home": "-4.5", "spread_home_odds": "-110", "spread_away_odds": "-110"}
+    reads = {"ncaab:dz0": 7.0, "ncaab:dz1": 4.5}
+    keep_f = sd.fetch_injuries
+    real_dog = sports.ncaab_play_dog
+    keep_fn = (sports.ncaab_play_dog, sports.ncaab_play_fav, sports.floor_plays, sports.plays, sports.dog_plays, sports.gap_plays)
+
+    def dressed(c):
+        if not (c.get("game_id", "").startswith("ncaab:dz") and c.get("market") == "ml" and c.get("odds", 0) > 0):
+            return None
+        c.update(dog_read=reads[c["game_id"]], dog_read_parts={"games_ok": True}, games_in=6, opp_games_in=6, ncaab_skid=0,
+                 reasons=c.get("reasons") or ["the glass"])
+        for k in sports.NCAAB_DOG_FADES:
+            c[k] = False
+        return real_dog(c)
+    try:
+        sd.fetch_injuries = lambda lg: {str(t): [] for t in range(16)}
+        sports.ncaab_play_dog = dressed
+        sports.ncaab_play_fav = lambda c: None
+        sports.floor_plays = lambda cands, avoid, filtered=True: []
+        sports.plays = sports.dog_plays = sports.gap_plays = lambda cands, avoid: []
+        picks = []
+        sports.post_board(games, model, picks, now, day, force=True)
+        dogs = sorted([p for p in picks if (p.get("ncaab_play") or {}).get("slot") == "dog"], key=lambda p: p["legs"][0]["game_id"])
+        assert [(p["legs"][0]["game_id"], p["ncaab_play"]["dog_read"], p["ncaab_play"].get("two_at"), sports.units_for(p)) for p in dogs] == \
+            [("ncaab:dz0", 7.0, 99, 1.0), ("ncaab:dz1", 4.5, 99, 1.0)], ([(p["kind"], p.get("ncaab_play")) for p in picks], sports.LAST_PICK_CHECK)
+        assert all(sports.units_for(p) <= 1.0 for p in picks if p["legs"][0].get("league") == "ncaab" and p["legs"][0].get("odds", 0) >= 100)
+    finally:
+        sd.fetch_injuries = keep_f
+        sports.ncaab_play_dog, sports.ncaab_play_fav, sports.floor_plays, sports.plays, sports.dog_plays, sports.gap_plays = keep_fn
 
 
 if __name__ == "__main__":

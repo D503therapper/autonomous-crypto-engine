@@ -9009,9 +9009,50 @@ NCAAB_SLOT_2U_READ_1117 = 5         # basketball today pick was a lock. We shoul
 #                                     stamped on the pick at the post (ncaab_play.two_at).
 
 
+DOGS_1217_FROM = "2026-12-18"       # 🐶 12/17 FABLE - THE 2u DOGS (the owner, 12/17: "our 2-unit plays are just fucking getting
+NCAAB_NO_2U_READ = 99               # killed ... it grades these best picks or great picks with 2 units, and then we get smoked
+#                                     on the 2-unit plays, and then like the 1-unit fucking plays hit ... figure out what we're
+#                                     doing wrong and how we can improve these reads on these underdogs"; results/studies/
+#                                     dogs_1217/, SPORTS_FINDINGS "12/17 - THE 2u DOGS"): THE COLLEGE HOOPS DOG READ EARNS NO
+#                                     2u - A SLOT DOG AT A READ OF 5+ AND A 🔍 HOOPS GAP PLAY AT 6+ ARE 1u for a game on /
+#                                     after DOGS_1217_FROM (None = the 11/17 / 11/4 sizes again - the owner's call). The 2u
+#                                     tier as a whole is NOT the leak (live since 10/25 16-14, +11.5u on 61u; hockey's 2u
+#                                     11-7, +12.0u; the replay's 2u tier without college hoops 168-136, +21.8%, both halves
+#                                     and this season) - the hoops half of it is: live the slot / gap plays at a read of 5+
+#                                     2-7, -7.2u while the read-3 / read-4 ones went 14-6, +10.4u (Fisher 2.3%). The size
+#                                     stood on a DOSE - "a read of 5+ wins more against its price than a read of 4" - found
+#                                     on 45 plays (26-19). On the board today's code builds (R3, 2023-10 -> 12/15, the slot
+#                                     as live): read 4 43-39, +12.6 points of win chance over the no-vig close; read 5+
+#                                     33-34, +9.1 - the dose before this season +5.7 points (z +0.6, a random draw of read-4
+#                                     plays as good 105 of 2,000 - at the line), THIS SEASON, the only stretch nothing was
+#                                     fit on, -47 points (read 4 10-2, read 5+ 5-10, z -2.5), everything together -3.5
+#                                     (z -0.4, a random draw of read-4 plays as good as the 5+ ones 1,681 of 2,000), 5+
+#                                     better than 4 in 2 of 4 seasons; a quarter of Kelly on the low end of the 5+ band's win
+#                                     rate is 1.0u at one standard error and 0 at 1.5 (read 4: 2.7u / 1.6u). The read is a
+#                                     GATE that works (every slot play 105-102, +21.6%, 4 of 4 seasons), not a ladder: one
+#                                     bet, one size. The slot at 1u flat: +12.5u a year for a worst stretch of -9.8u against
+#                                     today's +16.5u / -12.8u - the 4u a year is 67 more units bet at the same edge (more
+#                                     money by betting more, not a better bet - the owner's 11/17 rule for a size). A posted
+#                                     pick keeps its units (the slot's stamp ncaab_play.two_at; the gap play by its date).
+#                                     THE JUDGE: the live read-5+ slot / gap plays from 11/17 on, read at 40 graded - winning
+#                                     more against their closing prices than the read-4 plays over the same stretch = the
+#                                     five checks for 2u again; the Monday review reads it off picks.json. NOT WIRED, THE
+#                                     OWNER'S OPTION: every slot dog at a read of 4+ at 2u (+23.4u a year on the replay,
+#                                     worst stretch -17.6u, x1.38 - but its later half is 10-12 before this season's 10-2).
+
+
+def dogs_1217(day):
+    """🐶 (12/17) is this Pacific game day on / after DOGS_1217_FROM - the college hoops dog read earns no 2u from it?"""
+    return bool(DOGS_1217_FROM and (day or "") >= DOGS_1217_FROM)
+
+
 def ncaab_slot_2u_read(day):
-    """The dog read at which a college hoops DOG SLOT play is 2u, by the pick's Pacific game day: NCAAB_SLOT_2U_READ_1117
-    (5) from SIZE_1117_FROM, NCAAB_DOG_READ_2U (6) before / with the switch off."""
+    """The dog read at which a college hoops DOG SLOT play is 2u, by the pick's Pacific game day: NCAAB_NO_2U_READ (99 -
+    no read earns 2u, every slot dog at 4+ is 1u) from DOGS_1217_FROM (12/17 FABLE - THE 2u DOGS), NCAAB_SLOT_2U_READ_1117
+    (5) from SIZE_1117_FROM, NCAAB_DOG_READ_2U (6) before / with the switches off. STAMPED on the pick at the post
+    (ncaab_play.two_at), so a posted play keeps its units."""
+    if dogs_1217(day):
+        return NCAAB_NO_2U_READ
     return NCAAB_SLOT_2U_READ_1117 if SIZE_1117_FROM and (day or "") >= SIZE_1117_FROM else NCAAB_DOG_READ_2U
 
 
@@ -9110,9 +9151,12 @@ NCAAB_GAP_UNITS_2U = 2.0            # need to be doing this with college basketb
 
 def gap_units(pk):
     """🔍 the gap play's units: college football flat GAP_UNITS; college hoops GAP_UNITS, NCAAB_GAP_UNITS_2U when the
-    leg's dog read is NCAAB_DOG_READ_2U+ (the s7 ladder - sized by the whole read, never by the gap alone)."""
+    leg's dog read is NCAAB_DOG_READ_2U+ (the s7 ladder - sized by the whole read, never by the gap alone) - for a pick
+    dated before DOGS_1217_FROM; from it the hoops gap play is GAP_UNITS flat (12/17 FABLE: the read's dose is not there)."""
     leg = (pk.get("legs") or [{}])[0]
     if leg.get("league") == "ncaab" and (leg.get("dog_read") or 0) >= NCAAB_DOG_READ_2U:
+        if dogs_1217(pk.get("date")):                        # 🐶 12/17 FABLE - THE 2u DOGS: the hoops dog read earns no 2u
+            return GAP_UNITS                                 # for a pick dated 12/18 on (a pick dated before keeps its 2u)
         return NCAAB_GAP_UNITS_2U
     return GAP_UNITS
 
@@ -11454,7 +11498,7 @@ def post_board(games, model, picks, now, day, force=False):
                 pk["ncaab_play"] = {"slot": leg.get("ncaab_slot"), "read": leg.get("ncaab_read"), "edge": leg.get("ncaab_edge"),
                                   "score": leg.get("ncaab_score"), "fired": list(leg.get("ncaab_fired") or []),
                                   "dog_read": leg.get("dog_read")}   # a dog 1u / 2u at a read of 6+ (ncaab_play_units)
-                if leg.get("ncaab_slot") == "dog":           # 💰 11/17 sizing: 2u at a read of 5+ from the 11/17 games -
+                if leg.get("ncaab_slot") == "dog":           # 💰 11/17 sizing: 2u at a read of 5+ (12/18 on: no 2u - 12/17 FABLE) -
                     pk["ncaab_play"]["two_at"] = ncaab_slot_2u_read(iso)   # stamped, so a posted play keeps its units
                     if ncaab_road3(leg):                     # 🐶 11/17: a true road dog in on the road gate of 3 - ½u, stamped
                         pk["ncaab_play"]["road3"] = True

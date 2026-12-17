@@ -1,25 +1,25 @@
 {
  "all": {
-  "n": 205,
-  "beat": 76,
-  "same": 80,
+  "n": 209,
+  "beat": 79,
+  "same": 81,
   "worse": 49,
-  "avg_pts": 0.38
+  "avg_pts": 0.41
  },
  "unit_plays": {
-  "n": 205,
-  "beat": 76,
-  "same": 80,
+  "n": 209,
+  "beat": 79,
+  "same": 81,
   "worse": 49,
-  "avg_pts": 0.38
+  "avg_pts": 0.41
  },
  "by_kind": {
   "dog": {
-   "n": 44,
-   "beat": 12,
+   "n": 45,
+   "beat": 13,
    "same": 21,
    "worse": 11,
-   "avg_pts": 0.08
+   "avg_pts": 0.2
   },
   "lock": {
    "n": 18,
@@ -29,9 +29,9 @@
    "avg_pts": 1.01
   },
   "play": {
-   "n": 142,
-   "beat": 54,
-   "same": 54,
+   "n": 145,
+   "beat": 56,
+   "same": 55,
    "worse": 34,
    "avg_pts": 0.4
   },
@@ -59,18 +59,18 @@
    "avg_pts": 1.0
   },
   "ncaab": {
-   "n": 46,
-   "beat": 19,
-   "same": 14,
+   "n": 49,
+   "beat": 21,
+   "same": 15,
    "worse": 13,
-   "avg_pts": 0.29
+   "avg_pts": 0.3
   },
   "ncaaf": {
-   "n": 44,
-   "beat": 9,
+   "n": 45,
+   "beat": 10,
    "same": 24,
    "worse": 11,
-   "avg_pts": 0.06
+   "avg_pts": 0.17
   },
   "nfl": {
    "n": 17,
@@ -118,10 +118,10 @@
   }
  },
  "spreads_moved": {
-  "n": 13,
-  "beat": 10,
+  "n": 14,
+  "beat": 11,
   "worse": 3,
-  "avg_line_pts": 0.85,
+  "avg_line_pts": 0.86,
   "picks": [
    {
     "date": "2026-11-20",
@@ -291,6 +291,19 @@
     "line_pts": 3.0,
     "units": 0.5,
     "result": "lost"
+   },
+   {
+    "date": "2026-12-16",
+    "kind": "play",
+    "league": "ncaab",
+    "team": "Penn State",
+    "line": -8.5,
+    "odds": -113,
+    "close_line": -9.5,
+    "close": -107,
+    "line_pts": 1.0,
+    "units": 0.5,
+    "result": "won"
    }
   ]
  },
@@ -3162,6 +3175,62 @@
    "odds": 158,
    "close": 158,
    "pts": 0.0,
+   "units": 0.5,
+   "result": "lost"
+  },
+  {
+   "date": "2026-12-16",
+   "kind": "dog",
+   "lean": false,
+   "league": "ncaaf",
+   "team": "South Alabama",
+   "market": "ml",
+   "line": null,
+   "odds": 154,
+   "close": 124,
+   "pts": 5.3,
+   "units": 1.0,
+   "result": "lost"
+  },
+  {
+   "date": "2026-12-16",
+   "kind": "play",
+   "lean": false,
+   "league": "ncaab",
+   "team": "Marshall",
+   "market": "ml",
+   "line": null,
+   "odds": -141,
+   "close": -141,
+   "pts": 0.0,
+   "units": 2.0,
+   "result": "won"
+  },
+  {
+   "date": "2026-12-16",
+   "kind": "play",
+   "lean": false,
+   "league": "ncaab",
+   "team": "Bowling Green",
+   "market": "ml",
+   "line": null,
+   "odds": 110,
+   "close": 106,
+   "pts": 0.9,
+   "units": 2.0,
+   "result": "lost"
+  },
+  {
+   "date": "2026-12-16",
+   "kind": "play",
+   "lean": false,
+   "league": "ncaab",
+   "team": "Wright St",
+   "market": "spread",
+   "line": -17.5,
+   "odds": -114,
+   "close": -115,
+   "pts": 0.2,
    "units": 0.5,
    "result": "lost"
   }
