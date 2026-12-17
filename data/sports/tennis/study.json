@@ -1,6 +1,6 @@
 {
- "matches": 73286,
- "rated": 57340,
+ "matches": 73287,
+ "rated": 57341,
  "weights": [
   0.001,
   0.868,
@@ -203,8 +203,8 @@
    }
   },
   "wta": {
-   "rated": 30995,
-   "fit": 28995,
+   "rated": 30996,
+   "fit": 28996,
    "graded": 2000,
    "own_weights": true,
    "weights": [
@@ -223,12 +223,12 @@
     ]
    },
    "acc": 0.642,
-   "logloss": 0.6238,
+   "logloss": 0.6239,
    "acc_elo": 0.642,
-   "logloss_elo": 0.6239,
+   "logloss_elo": 0.6241,
    "life": {
     "base": {
-     "logloss": 0.6238,
+     "logloss": 0.6239,
      "acc": 0.642
     },
     "graded": 2000,
@@ -239,19 +239,19 @@
      "20-21": -0.01169,
      "22-23": -0.0104,
      "24-25": -0.01662,
-     "26-27": -0.01885,
+     "26-27": -0.01886,
      "28-29": -0.02632,
-     "30-31": -0.03784,
+     "30-31": -0.03785,
      "32-33": -0.04369,
-     "34-35": -0.04076,
+     "34-35": -0.04077,
      "36-37": -0.02638,
-     "38+": -0.05697
+     "38+": -0.05698
     },
     "curve_sides": {
      "16-17": 591,
      "18-19": 2779,
      "20-21": 6319,
-     "22-23": 9090,
+     "22-23": 9092,
      "24-25": 10325,
      "26-27": 9838,
      "28-29": 8205,
@@ -266,22 +266,22 @@
      "experience": {
       "n": 2000,
       "active": 2000,
-      "logloss": 0.6213,
-      "acc": 0.644,
-      "gain_mnats": 2.454,
-      "z": 1.42,
+      "logloss": 0.6215,
+      "acc": 0.6435,
+      "gain_mnats": 2.39,
+      "z": 1.38,
       "weights": {
-       "exp": -0.0776,
-       "big": 0.1863
+       "exp": -0.0777,
+       "big": 0.1864
       }
      },
      "age": {
       "n": 2000,
       "active": 2000,
-      "logloss": 0.6229,
+      "logloss": 0.623,
       "acc": 0.6515,
-      "gain_mnats": 0.859,
-      "z": 1.1,
+      "gain_mnats": 0.864,
+      "z": 1.11,
       "weights": {
        "age_gap": -0.0595,
        "age_curve": 0.069,
@@ -293,7 +293,7 @@
      "young_vs_aging": {
       "n": 2000,
       "active": 175,
-      "logloss": 0.6234,
+      "logloss": 0.6235,
       "acc": 0.6425,
       "gain_mnats": 0.351,
       "z": 2.36,
@@ -305,62 +305,62 @@
      "last_match": {
       "n": 2000,
       "active": 1930,
-      "logloss": 0.6235,
-      "acc": 0.6405,
-      "gain_mnats": 0.228,
+      "logloss": 0.6237,
+      "acc": 0.64,
+      "gain_mnats": 0.233,
       "z": 0.23,
       "weights": {
-       "last_sets": -0.0275,
-       "last_dist": 0.0673,
-       "last_long": -0.1357,
-       "rest": -0.1428
+       "last_sets": -0.0279,
+       "last_dist": 0.0674,
+       "last_long": -0.1358,
+       "rest": -0.1429
       }
      },
      "streaks": {
       "n": 2000,
-      "active": 629,
-      "logloss": 0.6236,
+      "active": 628,
+      "logloss": 0.6237,
       "acc": 0.643,
-      "gain_mnats": 0.133,
-      "z": 0.29,
+      "gain_mnats": 0.142,
+      "z": 0.31,
       "weights": {
-       "lost2": -0.0992,
-       "won3": 0.0123
+       "lost2": -0.099,
+       "won3": 0.0124
       }
      },
      "first_set": {
       "n": 2000,
       "active": 1974,
-      "logloss": 0.6235,
+      "logloss": 0.6236,
       "acc": 0.642,
-      "gain_mnats": 0.244,
+      "gain_mnats": 0.243,
       "z": 0.52,
       "weights": {
-       "fs_rate": 0.2488,
-       "f2_rate": 0.1717
+       "fs_rate": 0.2491,
+       "f2_rate": 0.1711
       }
      },
      "injury": {
       "n": 2000,
-      "active": 1699,
-      "logloss": 0.6232,
+      "active": 1700,
+      "logloss": 0.6234,
       "acc": 0.646,
-      "gain_mnats": 0.526,
-      "z": 0.9,
+      "gain_mnats": 0.531,
+      "z": 0.91,
       "weights": {
-       "inj_recent": -0.1782,
+       "inj_recent": -0.1781,
        "inj_12m": 0.1885
       }
      },
      "travel": {
       "n": 2000,
       "active": 36,
-      "logloss": 0.6239,
+      "logloss": 0.624,
       "acc": 0.6425,
       "gain_mnats": -0.11,
-      "z": -0.63,
+      "z": -0.64,
       "weights": {
-       "travel": -0.1173
+       "travel": -0.1174
       }
      }
     },
@@ -373,8 +373,8 @@
   }
  },
  "acc": 0.6438,
- "logloss": 0.6267,
+ "logloss": 0.6268,
  "acc_elo": 0.6428,
- "logloss_elo": 0.6274,
- "updated": "2026-12-17T14:24Z"
+ "logloss_elo": 0.6275,
+ "updated": "2026-12-17T15:30Z"
 }
