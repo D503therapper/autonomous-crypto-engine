@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-17T02:10Z",
+ "updated": "2026-12-17T02:14Z",
  "games": [
   {
    "id": "ncaab:401921101",
@@ -280,8 +280,8 @@
    "away": "Charleston So",
    "home": "North Florida",
    "h1": null,
-   "why": "started",
-   "done": false,
+   "why": "final",
+   "done": true,
    "board": null,
    "lean": null
   },
@@ -355,8 +355,8 @@
    "away": "Jacksonville",
    "home": "Florida St",
    "h1": null,
-   "why": "started",
-   "done": false,
+   "why": "final",
+   "done": true,
    "board": null,
    "lean": null
   },
@@ -489,7 +489,7 @@
    "home": "Marshall",
    "h1": null,
    "why": "on_board",
-   "done": false,
+   "done": true,
    "board": "play",
    "lean": {
     "team": "Marshall",
@@ -502,7 +502,7 @@
     "reasons": [
      "wins inside - the glass / few 3s (beat its price 3 of 3 seasons)"
     ],
-    "result": null
+    "result": "won"
    }
   },
   {
@@ -968,6 +968,21 @@
    "lean": null
   },
   {
+   "id": "nhl:401892944",
+   "league": "nhl",
+   "emoji": "\ud83c\udfd2",
+   "sport": "NHL",
+   "season": "regular season",
+   "start": "2026-12-17T02:00Z",
+   "away": "Canucks",
+   "home": "Ducks",
+   "h1": null,
+   "why": "started",
+   "done": false,
+   "board": null,
+   "lean": null
+  },
+  {
    "id": "nhl:401892943",
    "league": "nhl",
    "emoji": "\ud83c\udfd2",
@@ -1051,6 +1066,21 @@
    "start": "2026-12-17T02:00Z",
    "away": "Utah Valley",
    "home": "Boise St",
+   "h1": null,
+   "why": "started",
+   "done": false,
+   "board": null,
+   "lean": null
+  },
+  {
+   "id": "ncaab:401906873",
+   "league": "ncaab",
+   "emoji": "\ud83c\udfc0",
+   "sport": "College Basketball",
+   "season": "regular season",
+   "start": "2026-12-17T02:10Z",
+   "away": "Memphis",
+   "home": "Texas",
    "h1": null,
    "why": "started",
    "done": false,
