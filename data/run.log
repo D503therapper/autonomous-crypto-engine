@@ -46068,3 +46068,50 @@ $NKLA: No data found, symbol may be delisted
 [2026-12-17 19:06 UTC] stocks/trend     equity $429.10 (-14.2%) 3 open  market DOWN
 [2026-12-17 19:06 UTC] stocks/hold_spy  equity $469.26 (-6.1%) 1 open  market DOWN
    social heat top: BTC 40 (40/0/0), ETH 37 (37/0/0), SOL 35 (35/0/0), TAO 27 (27/0/0), ENA 24 (24/0/0)
+   footprint: ARB: footprint 3/4 (drift+hikes+rising_lows) 48h +9.4%, 2 volume hikes, 31% quiet hours @ 0.106808
+   dex screen: REJECT VELVET@base liq $7,697 - liquidity $7,697 < $100,000; 24h volume $354 < $100,000
+   dex screen: REJECT AERO@base liq $2,338,731 - is_mintable; top-10 holders 92%
+   dex screen: REJECT CRVUSD@ethereum liq $7,252,313 - goplus partial data: cannot_sell_all unknown; is_mintable; top-10 holders 81%
+   dex screen: REJECT CLAUDIA@solana liq $515,962 - lp holders unknown; rugcheck lp locked 64% < 95%
+   social: reddit/CryptoMoonShots HTTP 403  (retry in 60 min)
+   social: reddit/SatoshiStreetBets HTTP 403  (retry in 60 min)
+   social: reddit/CryptoCurrency HTTP 403  (retry in 60 min)
+   social: reddit/memecoins HTTP 403  (retry in 60 min)
+   dex screen: REJECT GHO@ethereum liq $307,275 - 24h volume $77,043 < $100,000
+   dex screen: REJECT ELSA@base liq $667,370 - top-10 holders 89%; lp locked 0% < 95%
+   dex screen: REJECT ELSA@base liq $31,426,725 - goplus partial data: is_honeypot/cannot_sell_all unknown; goplus partial data: is_mintable/hidden_owner/can_take_back_ownership/owner_change_balance/transfer_pausable/is_blacklisted/selfdestruct unknown; is_proxy; buy tax unknown; sell tax unknown; top-10 holders 47%; lp holders unknown
+   dex screen: REJECT ELSA@base liq $27,937,911 - goplus partial data: is_honeypot/cannot_sell_all unknown; goplus partial data: is_mintable/hidden_owner/can_take_back_ownership/owner_change_balance/transfer_pausable/is_blacklisted/selfdestruct unknown; is_proxy; buy tax unknown; sell tax unknown; top-10 holders 47%; lp holders unknown
+   dex screen: REJECT CARDS@solana liq $2,702,579 - top-10 holders 72%
+   dex screen: PASS CATE@solana liq $1,191,260
+   dex screen: REJECT PAXG@ethereum liq $1,979,596 - goplus partial data: is_mintable/hidden_owner/can_take_back_ownership/owner_change_balance/transfer_pausable/is_blacklisted/selfdestruct unknown; honeypot_with_same_creator; is_proxy
+   dex screen: REJECT SURPLUS@base liq $1,053,549 - transfer_pausable; is_mintable; top-10 holders 86%
+   dex scanner: 2,686 pools (solana 1,781 / base 473 / ethereum 432), refresh cycle 115s (hot 112s), 2931 calls (108 feed, 429s 0, failed 0), 84,686 refreshed (14591 no pair), +104 added / -245 dropped (dead 219, stale 26, cap 0), movers 0 + warming 0 -> queued 0, screened 0 (passed 0), bought 0
+[2026-12-17 20:05 UTC] crypto/early_mover equity $0.00 (-100.0%) 0 open  market DOWN
+[2026-12-17 20:05 UTC] crypto/mover     equity $63.46 (-87.3%) 2 open  market DOWN
+[2026-12-17 20:05 UTC] crypto/announce  equity $480.79 (-3.8%) 0 open  market DOWN
+[2026-12-17 20:05 UTC] crypto/chaser    equity $500.00 (+0.0%) 0 open  market DOWN
+[2026-12-17 20:05 UTC] crypto/social_heat equity $262.53 (-47.5%) 2 open  market DOWN
+[2026-12-17 20:05 UTC] crypto/breakout10 equity $385.19 (-23.0%) 0 open  market DOWN
+[2026-12-17 20:05 UTC] crypto/momentum  equity $418.69 (-16.3%) 0 open  market DOWN
+[2026-12-17 20:05 UTC] crypto/breakout  equity $477.30 (-4.5%) 0 open  market DOWN
+[2026-12-17 20:05 UTC] crypto/hold_btc  equity $295.43 (-40.9%) 1 open  market DOWN
+$SAVA: No data found, symbol may be delisted
+$BITF: possibly delisted; no price data found  (period=407d)
+$NKLA: No data found, symbol may be delisted
+
+3 Failed downloads:
+['SAVA', 'NKLA']: No data found, symbol may be delisted
+['BITF']: possibly delisted; no price data found  (period=407d)
+[2026-12-17 20:05 UTC] stocks/rsi2      equity $445.81 (-10.8%) 3 open  market DOWN
+   rsi2 closest to a buy (needs RSI2 < 25 and above its 200-day avg): XLP 0 BUY, EFA 1, AAPL 2 BUY, LLY 2 BUY
+[2026-12-17 20:05 UTC] stocks/breakout52 equity $424.73 (-15.1%) 1 open  market DOWN
+   breakout52: SPY above its 200-day average: NO (no buys); 81 names with data; at a 52-week high: none
+[2026-12-17 20:05 UTC] stocks/tqqq200   equity $500.00 (+0.0%) 0 open  market UP
+   tqqq200: TQQQ last close 45.44 vs its 200-day average 65.23: BELOW (cash)
+[2026-12-17 20:05 UTC] stocks/dual_momentum equity $439.27 (-12.1%) 2 open  market DOWN
+[2026-12-17 20:05 UTC] stocks/trend_ensemble equity $490.72 (-1.9%) 0 open  market DOWN
+[2026-12-17 20:05 UTC] stocks/rotation10 equity $443.59 (-11.3%) 0 open  market DOWN
+[2026-12-17 20:05 UTC] stocks/momentum  equity $478.81 (-4.2%) 0 open  market DOWN
+[2026-12-17 20:05 UTC] stocks/trend     equity $430.10 (-14.0%) 3 open  market DOWN
+[2026-12-17 20:05 UTC] stocks/hold_spy  equity $470.44 (-5.9%) 1 open  market DOWN
+   social heat top: BTC 37 (37/0/0), TAO 35 (35/0/0), ETH 32 (32/0/0), SOL 29 (29/0/0), ENA 21 (21/0/0)
