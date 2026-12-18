@@ -1,0 +1,24 @@
+# One-off: what Yahoo returns for a few stock symbols (tools/stock_probe.py); results in results/stock_probe.txt.
+name: stock_probe
+on:
+  workflow_dispatch:
+    inputs:
+      syms: { description: "symbols", default: "ROKU SPY" }
+permissions:
+  contents: write
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.11" }
+      - run: pip install -q -r requirements.txt || pip install -q yfinance
+      - run: mkdir -p results && python -u tools/stock_probe.py ${{ github.event.inputs.syms }} | tee results/stock_probe.txt
+      - run: |
+          git config user.name "paper-trader-bot"
+          git config user.email "paper-trader-bot@users.noreply.github.com"
+          git add results/stock_probe.txt
+          git commit -m "stock probe $(date -u +%FT%TZ)" || exit 0
+          for i in 1 2 3; do git pull --rebase -q -X theirs && git push && break; sleep 5; done

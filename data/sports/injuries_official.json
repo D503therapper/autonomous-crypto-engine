@@ -1,40 +1,5 @@
 {
  "_why": "Official availability reports the ESPN feed doesn't carry (10/2: ESPN's college feed listed 3 teams). One entry per game day (Pacific); each team: the source and every player [name, position, status]. Read by sports_data.fetch_injuries - a team listed here counts as COVERED.",
- "2026-12-11": {
-  "ncaaf": {
-   "147": {
-    "team": "Montana St",
-    "src": "https://www.bozemandailychronicle.com/sports/montana_state/montana-state-bobcats-mercer-bears-fcs-playoffs-1st-look/article_e0c43a48-5923-5c96-9496-794f4c841822.html [team news - head coach Brent Vigen's injury update, Mon Dec 7, for the FCS quarterfinal vs Mercer; season-ending outs from https://www.bozemandailychronicle.com/sports/montana_state/montana-state-bobcats-football-fcs-playoffs-injuries/article_6b35e3ac-233f-5e6a-9dfa-366ae0d47345.html, the playoff-week injury story] (verified from the page: right game, Mercer at Montana St, Fri Dec 11 6:00 PM PT; 'otherwise the Bobcats left the Harvard game unscathed'; no official report for FCS playoff games; read Thu Dec 10 6:00 AM PT)",
-    "players": [
-     [
-      "Brian Harris",
-      "CB",
-      "Questionable"
-     ],
-     [
-      "Dylan Rollins",
-      "OL",
-      "Questionable"
-     ],
-     [
-      "Dominic Solano",
-      "DE",
-      "Out"
-     ],
-     [
-      "Colson Coon",
-      "RB",
-      "Out"
-     ],
-     [
-      "Taco Dowler",
-      "WR",
-      "Out"
-     ]
-    ]
-   }
-  }
- },
  "2026-12-12": {
   "ncaaf": {
    "233": {
@@ -726,6 +691,32 @@
       "Probable"
      ]
     ]
+   },
+   "233": {
+    "team": "South Dakota",
+    "src": "https://og.com/learn/coyotes-at-jackrabbits-prediction-fcs-semifinal [team news - OG.com FCS semifinal preview for Dec 19 2026 'What is the latest team news?': RB Charles Pierre Jr. missed the quarterfinal, his third straight game, status for Saturday unresolved -> Questionable; no other Coyote named out; read Fri Dec 18 6:30 AM PT] (verified from the page)",
+    "players": [
+     [
+      "Charles Pierre Jr.",
+      "RB",
+      "Questionable"
+     ]
+    ]
+   },
+   "2571": {
+    "team": "S Dakota St",
+    "src": "https://og.com/learn/coyotes-at-jackrabbits-prediction-fcs-semifinal + https://gojacks.com/news/2026/12/16/football-sdsu-usd-ready-for-semifinal-showdown-rematch [team news - OG.com semifinal preview (Dec 19 2026) team news: QB Chase Mason healthier, the only Jackrabbits QB to throw in the quarterfinal; SDSU game notes Dec 16: LB Dontay Johnson back since Dec 5; no Jackrabbit named out; read Fri Dec 18 6:30 AM PT] (verified from the page)",
+    "players": []
+   },
+   "147": {
+    "team": "Montana St",
+    "src": "https://www.vegasodds.com/ncaaf/picks/stephen-f-austin-vs-montana-state/ + https://sports.yahoo.com/college-football/articles/fcs-semifinals-stephen-f-austin-002942915.html [team news - VegasOdds semifinal preview (Dec 16-17 2026) 'Injuries and Team News': neither team has a major injury reported; Yahoo preview Dec 18 names the starters (MSU QB Justin Lamson, S Caden Dowler; SFA WR Bugs Mortimer) with no one out; read Fri Dec 18 6:30 AM PT] (verified from the page)",
+    "players": []
+   },
+   "2617": {
+    "team": "SF Austin",
+    "src": "https://www.vegasodds.com/ncaaf/picks/stephen-f-austin-vs-montana-state/ + https://sports.yahoo.com/college-football/articles/fcs-semifinals-stephen-f-austin-002942915.html [team news - VegasOdds semifinal preview (Dec 16-17 2026) 'Injuries and Team News': neither team has a major injury reported; Yahoo preview Dec 18 names the starters (MSU QB Justin Lamson, S Caden Dowler; SFA WR Bugs Mortimer) with no one out; read Fri Dec 18 6:30 AM PT] (verified from the page)",
+    "players": []
    }
   }
  }
