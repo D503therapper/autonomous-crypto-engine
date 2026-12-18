@@ -1,6 +1,36 @@
 {
- "updated": "2026-12-18T16:02Z",
+ "updated": "2026-12-18T16:10Z",
  "games": [
+  {
+   "id": "ncaab:401920755",
+   "league": "ncaab",
+   "emoji": "\ud83c\udfc0",
+   "sport": "College Basketball",
+   "season": "regular season",
+   "start": "2026-12-18T16:00Z",
+   "away": "PSU Shenango",
+   "home": "Youngstown St",
+   "h1": null,
+   "why": "started",
+   "done": false,
+   "board": null,
+   "lean": null
+  },
+  {
+   "id": "ncaaf:401874405",
+   "league": "ncaaf",
+   "emoji": "\ud83c\udfc8",
+   "sport": "College Football",
+   "season": "playoffs",
+   "start": "2026-12-18T16:00Z",
+   "away": "UConn",
+   "home": "FAU",
+   "h1": null,
+   "why": "started",
+   "done": false,
+   "board": null,
+   "lean": null
+  },
   {
    "id": "ncaab:401925825",
    "league": "ncaab",
@@ -55,7 +85,7 @@
     "opp": "Blackhawks",
     "market": "spread",
     "line": -1.5,
-    "odds": -130,
+    "odds": -135,
     "p": 0.612,
     "win_p": 0.793,
     "reasons": [
@@ -194,8 +224,8 @@
    "emoji": "\ud83c\udfc0",
    "h1": {
     "team": "Florida",
-    "p": 0.797,
-    "tie": 0.029,
+    "p": 0.792,
+    "tie": 0.03,
     "name": "1st half"
    },
    "sport": "College Basketball",
@@ -206,15 +236,17 @@
    "why": "coin_flip",
    "board": null,
    "lean": {
-    "team": "Grand Canyon",
-    "opp": "Florida",
+    "team": "Florida",
+    "opp": "Grand Canyon",
     "market": "spread",
-    "line": 11.5,
+    "line": -10.5,
     "odds": -116,
-    "p": 0.502,
-    "win_p": 0.122,
+    "p": 0.5,
+    "win_p": 0.875,
     "reasons": [
-     "sharp money moving this way"
+     "the stronger team",
+     "rolling off a blowout win",
+     "opponent's body clock is off"
     ]
    }
   },
@@ -314,8 +346,8 @@
    "emoji": "\ud83c\udfc0",
    "h1": {
     "team": "Davidson",
-    "p": 0.597,
-    "tie": 0.042,
+    "p": 0.611,
+    "tie": 0.041,
     "name": "1st half"
    },
    "sport": "College Basketball",
@@ -330,9 +362,9 @@
     "opp": "Drake",
     "market": "ml",
     "line": null,
-    "odds": -185,
-    "p": 0.655,
-    "win_p": 0.655,
+    "odds": -199,
+    "p": 0.672,
+    "win_p": 0.672,
     "reasons": [
      "the stronger team"
     ]
@@ -1106,7 +1138,7 @@
    "emoji": "\ud83c\udfc0",
    "h1": {
     "team": "Pelicans",
-    "p": 0.62,
+    "p": 0.626,
     "tie": 0.034,
     "name": "1st half"
    },
@@ -1124,7 +1156,7 @@
     "line": -8.5,
     "odds": -105,
     "p": 0.5,
-    "win_p": 0.702,
+    "win_p": 0.71,
     "reasons": [
      "the stronger team"
     ]
