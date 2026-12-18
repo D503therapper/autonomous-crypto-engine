@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-18T02:42Z",
+ "updated": "2026-12-18T02:53Z",
  "games": [
   {
    "id": "ncaab:401921179",
@@ -101,8 +101,8 @@
    "away": "Kings",
    "home": "Penguins",
    "h1": null,
-   "why": "started",
-   "done": false,
+   "why": "final",
+   "done": true,
    "board": null,
    "lean": null
   },
@@ -837,8 +837,8 @@
    "emoji": "\ud83c\udfd2",
    "h1": {
     "team": "Penguins",
-    "p": 0.428,
-    "tie": 0.294,
+    "p": 0.412,
+    "tie": 0.296,
     "name": "1st period"
    },
    "sport": "NHL",
@@ -846,7 +846,7 @@
    "start": "2026-12-19T00:00Z",
    "away": "Kraken",
    "home": "Penguins",
-   "why": "tight",
+   "why": "no_value",
    "board": null,
    "lean": {
     "team": "Penguins",
@@ -854,10 +854,9 @@
     "market": "ml",
     "line": null,
     "odds": -185,
-    "p": 0.657,
-    "win_p": 0.657,
+    "p": 0.626,
+    "win_p": 0.626,
     "reasons": [
-     "opponent on a back-to-back",
      "the stronger team"
     ]
    }
