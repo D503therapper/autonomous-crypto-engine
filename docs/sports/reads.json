@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-18T20:48Z",
+ "updated": "2026-12-18T20:58Z",
  "games": [
   {
    "id": "ncaab:401920755",
@@ -101,8 +101,8 @@
    "away": "Piedmont",
    "home": "Charleston So",
    "h1": null,
-   "why": "started",
-   "done": false,
+   "why": "final",
+   "done": true,
    "board": null,
    "lean": null
   },
@@ -120,38 +120,6 @@
    "done": false,
    "board": null,
    "lean": null
-  },
-  {
-   "id": "ncaab:401911463",
-   "league": "ncaab",
-   "emoji": "\ud83c\udfc0",
-   "h1": {
-    "team": "Nevada",
-    "p": 0.622,
-    "tie": 0.041,
-    "name": "1st half"
-   },
-   "sport": "College Basketball",
-   "season": "regular season",
-   "start": "2026-12-18T21:30Z",
-   "away": "Colorado St",
-   "home": "Nevada",
-   "why": "tight",
-   "board": null,
-   "lean": {
-    "team": "Nevada",
-    "opp": "Colorado St",
-    "market": "ml",
-    "line": null,
-    "odds": -205,
-    "p": 0.686,
-    "win_p": 0.686,
-    "reasons": [
-     "the stronger team",
-     "rolling off a blowout win",
-     "sharp money moving this way"
-    ]
-   }
   },
   {
    "id": "ncaab:401916294",
@@ -551,8 +519,8 @@
    "emoji": "\ud83c\udfd2",
    "h1": {
     "team": "Flyers",
-    "p": 0.416,
-    "tie": 0.295,
+    "p": 0.413,
+    "tie": 0.296,
     "name": "1st period"
    },
    "sport": "NHL",
@@ -567,9 +535,9 @@
     "opp": "Red Wings",
     "market": "ml",
     "line": null,
-    "odds": -166,
-    "p": 0.634,
-    "win_p": 0.634,
+    "odds": -162,
+    "p": 0.628,
+    "win_p": 0.628,
     "reasons": [
      "opponent on a back-to-back",
      "the stronger team"
