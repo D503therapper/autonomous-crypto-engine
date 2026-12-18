@@ -3069,6 +3069,7 @@ def dog_spots(c):
     sc += nhl_sloppy_pts(c)        # 🏒 11/23 daily S4: the hockey dog that gives the puck away on the road -1 (NHL_SLOPPY_FROM)
     sc += nba_second_night_pts(c)  # 🗓️ 12/1 daily S1: the NBA dog on its own second night, the 8 AM price -1 (NBA_SECOND_NIGHT_FROM)
     sc += top_sat_pts(c)           # 🪑 12/2 daily S1 / S8: the NBA / hockey dog whose top-minutes man sat its last game -1 (TOP_SAT_FROM)
+    sc += nhl_b2b_win_pts(c)       # 🌙 12/18 daily S4: the hockey dog on its second night off a 3+ goal win, the favorite rested -1 (NHL_B2B_WIN_FROM)
     if nfl_vs_bye(c):
         sc -= NFL_VS_BYE_PTS       # 11/15 TEN STUDIES S1: the NFL dog on a normal week FACING a team off its bye -18.8% on
         #                            234 at the close 2006-26 (train -15.1% / held -23.5%, 15 of 21 seasons down)
@@ -6541,6 +6542,44 @@ DAILY_1202_LEADS_FROM = "2026-12-03"  # question one step earlier - what the 8 A
 #   171.0). "9999" = off.
 
 
+NHL_B2B_WIN_FROM = "2026-12-19"       # 🌙 12/18 DAILY STUDIES - S4 / f4 (sports_sched.first_night; results/studies/daily_1218/ s_today.py
+NHL_B2B_WIN_GOALS = 3                 # s4, s_follow.py): THE SECOND NIGHT AFTER A COMFORTABLE WIN. Asked by the 12/18 board (the
+NHL_B2B_WIN_PTS = 1                   # Avalanche +100 Dog against the Hurricanes, shut out 1-0 the night before): the engine reads a
+DAILY_1218_LEADS_FROM = "2026-12-19"  # back-to-back as one fact and had never read WHAT HAPPENED the first night. Every hockey game
+B2B_LOSS_POINTS = 15                  # 2018-19 -> 12/4/2026 with one team on its second night and the other rested, ESPN's close: the
+#   tired DOG +100..+350 as a whole won 374 of 1,167 where the close expected 442.8 (-18.7% - the built -3); the one that
+#   WON THE FIRST NIGHT BY 3+ GOALS won 56 of 223 where the close expected 87.7 (z -4.4), -39.3% (2018-22 -36.6% / 2023-26
+#   -42.4%, ESPN's open -46.1% on 103, 9 of 9 seasons under its price, a price-matched random set as bad 0 of 2,000, a
+#   random 223 of the tired dogs themselves as bad 3 of 2,000; in the 2u band +100..+150 38 of 137 against 59.8). A step
+#   at 3 (won by 1 -17.3%, by 2 +1.6% on 98, by 3 -35.9% on 147, by 4+ -45.7% on 76); not the built hot dog (NOT on a 3+
+#   game win streak 40 of 165 against 63.9); home and road alike. Every price pooled the team on its second night off a
+#   3+ goal win won 150 of 395 against 185.4 (z -3.7) and the puck line across it +16.4% on 397. About 400 cells were
+#   read that day (the family bar |z| 3.9) - this one clears it. A WEIGHT, never a gate, a hold or a size: a hockey
+#   moneyline DOG on / after this Pacific day, on its second night against a rested favorite, that won the night before
+#   by NHL_B2B_WIN_GOALS+ reads NHL_B2B_WIN_PTS less on its dog score (nhl_b2b_win_pts in dog_spots, on top of the
+#   built -3, inside STUDY_CAP) - HALF the usual hockey weight on purpose (against its own control it is z -2.8, not
+#   replayed on the board, and the -3 already keeps most of these dogs off it). No favorite read, spread, total or size
+#   moves; a posted pick is untouched; unread (no final first game on file, both teams on a second night) = 0. Tracker
+#   tag sports_leads.NHL_B2B_WIN_DOG_TAG judges it at 30 graded: over +5% = off (None here), -25% or worse = the five
+#   checks for the full 2. DAILY_1218_LEADS_FROM: four LEADS off the same stamps, never read by the board - the rested
+#   hockey small favorite -150..-101 across such a team (95 of 153 against 81.6), the rested hockey dog against a
+#   favorite on its second night that LOST the first by 3+ (33 of 93 against 38.4 - the Dog's / the 💎's own spot), the
+#   NBA dog on its second night off a 15+ point LOSS (70 of 176 against 59.4) and the rested NBA side in the bet bands
+#   across a team on its second night off a 15+ loss (39 of 127 against 54.5). None = no stamp / no read.
+
+
+def nhl_b2b_win_pts(c):
+    """🌙 (12/18) what a 3+ goal win the night before takes off a hockey moneyline DOG on its second night against a
+    rested favorite: -NHL_B2B_WIN_PTS; 0 for a favorite, a spread, another league, a smaller win / a loss, an unread
+    game or a game before NHL_B2B_WIN_FROM."""
+    if c.get("league") != "nhl" or c.get("market", "ml") != "ml" or (c.get("odds") or 0) < 100:
+        return 0
+    if not NHL_B2B_WIN_FROM or (pt_day(c) or "") < NHL_B2B_WIN_FROM:
+        return 0
+    m = c.get("first_night_m")
+    return -NHL_B2B_WIN_PTS if isinstance(m, int) and not isinstance(m, bool) and m >= NHL_B2B_WIN_GOALS else 0
+
+
 def top_sat_pts(c):
     """🪑 (12/2) what a top-minutes man who sat its last game takes off an NBA / hockey moneyline DOG's score:
     -TOP_SAT_PTS[league]; 0 for a favorite, a spread, a team whose three all played, an unread team or a game before
@@ -6587,6 +6626,10 @@ def mark_sched(games, cands):
                 x = ss.top_sat_last(games, lg, g[side], start)
                 if x is not None:
                     c["top_sat_last"] = x
+            if (NHL_B2B_WIN_FROM and day >= NHL_B2B_WIN_FROM) or (DAILY_1218_LEADS_FROM and day >= DAILY_1218_LEADS_FROM):
+                x = ss.first_night(games, lg, g, side)            # 🌙 12/18: the first night's margin on a back-to-back
+                if x:
+                    c.update(x)
             if lg == "nhl" and DAILY_1202_LEADS_FROM and day >= DAILY_1202_LEADS_FROM:   # (the tracker only)
                 x = ss.was_fav_last(games, lg, g, side)
                 if x is not None:

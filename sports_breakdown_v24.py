@@ -3109,7 +3109,7 @@ def deep_facts(leg, v, g, us, them, tid, oid, lg, s_ours, s_theirs, r_ours, r_th
         n = COVER_GAMES.get(lg)
         if n and "cover" not in low:
             cu, ct = covers(s_ours, tid, n), covers(s_theirs, oid, n)
-            if cu and cu[0] * 10 >= n * 6:
+            if cu and cu[0] * 10 >= n * 6 and not _covers_fade(leg):     # (12/18: never beside "their covers cool off")
                 say("cover", [f"🎟️ {us} covered the spread in {cu[0]} of their last {n} games.",
                               f"🎟️ {cu[0]} covers in the last {n} for {us}. They been better than the book thinks.",
                               f"🎟️ {us} beat the spread {cu[0]} times in their last {n}."])
@@ -3141,6 +3141,16 @@ OUTSHOT_MIN = 15       # hockey: we outshot teams by this many over the last 10 
 NO_OUR_NUMBER = True   # 🚫 11/19 (the owner: "we can't say that we're better at pricing the lines than the fucking line
 #                        makers"): no line says our fair price or that the book has it wrong (sports_owner_lingo.PRICE_CLAIM)
 CARD_MAX = 9           # the owner's range is 6-9 fact lines: past it the weakest lines ride along as spares
+def _covers_fade(leg):
+    """🎟️ 12/18: is this a card whose leg carries the hot-ATS reason (their covers "come back down")? Then OUR covers
+    are no fact for it - a card never argues both ways about the same thing (sports_card_sell.COVERS_FROM / covers_on / ats_fade)."""
+    try:
+        import sports_card_sell as _cs
+        return _cs.covers_on(leg) and _cs.ats_fade(leg)
+    except Exception:                                     # noqa: BLE001
+        return False
+
+
 ROUT_SAYS = True       # 🥊 12/17: the "got blown out on the road N times" count says what it counts when the rating filter
 #                        (SCHEDULE_FAIR - blowouts by teams rated above us are left out) cut games from it. False = bare.
 STAR_ONE = True        # one 💯 scorer line a card, the last resort of the refill - never two, never the price math
@@ -3602,7 +3612,7 @@ def fill_facts(leg, v, g, us, them, tid, oid, lg, s_ours, s_theirs, r_ours, r_th
     # every "we're winning" fact was empty and the two facts the files did hold for the bet had no line): a SPREAD
     # play's own facts - our covers running, and a record of theirs built on non-D1 schools.
     try:
-        if leg.get("market") == "spread" and "cover" not in low and "spread" not in low:
+        if leg.get("market") == "spread" and "cover" not in low and "spread" not in low and not _covers_fade(leg):
             lined = [x for x in s_ours or [] if _fnum(x.get("spread_home")) is not None
                      and str(x.get("home_score") or "") != "" and str(x.get("away_score") or "") != ""]
             run, last = 0, None

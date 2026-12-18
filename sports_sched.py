@@ -185,6 +185,33 @@ def second_night(games, lg, team, start):
     return None if h is None else 0 < h <= sports_form.B2B_HOURS
 
 
+def first_night(games, lg, g, side):
+    """🌙 12/18 (the back-to-back by what happened the first night): when exactly ONE of the two teams is on the second
+    night of a back-to-back (its last game started inside sports_form.B2B_HOURS) and that first game is a final
+    regular-season game with a winner -> {"first_night_m": margin} for the side that is ON its second night (its own
+    margin the night before: +3 = won by 3) or {"opp_first_night_m": margin} for the rested side across (THEIR margin).
+    None = both / neither on a second night, or unread - never a guess."""
+    other = "away" if side == "home" else "home"
+    start = str((g or {}).get("start") or "")
+    if len(start) < 16 or not g.get(side) or not g.get(other):
+        return None
+    me, th = second_night(games, lg, g[side], start), second_night(games, lg, g[other], start)
+    if me is None or th is None or me == th:
+        return None
+    t = g[side] if me else g[other]
+    p = last_game(games, lg, t, start)
+    if not p or p.get("status") != "final" or str(p.get("stype") or "2") != "2":
+        return None
+    try:
+        hs, as_ = int(float(p["home_score"])), int(float(p["away_score"]))
+    except (KeyError, TypeError, ValueError):
+        return None
+    if hs == as_:
+        return None
+    m = (hs - as_) if str(p.get("home")) == str(t) else (as_ - hs)
+    return {"first_night_m": m} if me else {"opp_first_night_m": m}
+
+
 NIGHT_FROM_H = 17        # ☀️ 12/15: a game that started at 5 PM or later on its own building's clock is a night game
 
 
