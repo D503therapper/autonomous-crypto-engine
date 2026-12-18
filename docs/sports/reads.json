@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-18T04:17Z",
+ "updated": "2026-12-18T04:27Z",
  "games": [
   {
    "id": "ncaab:401921179",
@@ -296,8 +296,8 @@
    "away": "49ers",
    "home": "Chargers",
    "h1": null,
-   "why": "started",
-   "done": false,
+   "why": "final",
+   "done": true,
    "board": null,
    "lean": null
   },
@@ -1727,18 +1727,19 @@
    "start": "2026-12-19T01:30Z",
    "away": "Alabama St",
    "home": "Air Force",
-   "why": "tight",
+   "why": "coin_flip",
    "board": null,
    "lean": {
-    "team": "Over",
-    "opp": "Alabama St @ Air Force",
-    "market": "total",
-    "line": 155.5,
-    "odds": -110,
-    "p": 0.593,
-    "win_p": 0.593,
+    "team": "Alabama St",
+    "opp": "Air Force",
+    "market": "spread",
+    "line": 8.5,
+    "odds": -109,
+    "p": 0.501,
+    "win_p": 0.161,
     "reasons": [
-     "the engine's scoring read"
+     "off a tune-up against a school that isn't Division I while Air Force just played a real game - teams in that spot beat the spread in 8 of 9 seasons",
+     "Air Force haven't played in 8 days, we played 2 days ago - a home team off a week-plus hosting a team in rhythm lost -14% against the number (8 of 8 seasons)"
     ]
    }
   },
