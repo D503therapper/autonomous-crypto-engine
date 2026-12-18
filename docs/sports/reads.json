@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-18T04:41Z",
+ "updated": "2026-12-18T04:47Z",
  "games": [
   {
    "id": "ncaab:401921179",
@@ -386,8 +386,8 @@
    "away": "Hurricanes",
    "home": "Mammoth",
    "h1": null,
-   "why": "started",
-   "done": false,
+   "why": "final",
+   "done": true,
    "board": null,
    "lean": null
   },
@@ -1749,7 +1749,7 @@
    "emoji": "\ud83c\udfd2",
    "h1": {
     "team": "Hurricanes",
-    "p": 0.371,
+    "p": 0.352,
     "tie": 0.299,
     "name": "1st period"
    },
@@ -1758,7 +1758,7 @@
    "start": "2026-12-19T02:00Z",
    "away": "Hurricanes",
    "home": "Avalanche",
-   "why": "no_value",
+   "why": "tight",
    "board": null,
    "lean": {
     "team": "Avalanche",
@@ -1766,9 +1766,11 @@
     "market": "spread",
     "line": 1.5,
     "odds": -238,
-    "p": 0.673,
-    "win_p": 0.456,
-    "reasons": []
+    "p": 0.708,
+    "win_p": 0.495,
+    "reasons": [
+     "opponent on a back-to-back"
+    ]
    }
   },
   {
