@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-18T15:25Z",
+ "updated": "2026-12-18T15:34Z",
  "games": [
   {
    "id": "ncaab:401925825",
@@ -982,8 +982,8 @@
    "emoji": "\ud83c\udfc0",
    "h1": {
     "team": "Heat",
-    "p": 0.67,
-    "tie": 0.033,
+    "p": 0.674,
+    "tie": 0.032,
     "name": "1st half"
    },
    "sport": "NBA",
@@ -1000,7 +1000,7 @@
     "line": -11.5,
     "odds": -108,
     "p": 0.5,
-    "win_p": 0.768,
+    "win_p": 0.773,
     "reasons": [
      "the stronger team"
     ]
@@ -1794,12 +1794,44 @@
    }
   },
   {
+   "id": "ncaab:401921675",
+   "league": "ncaab",
+   "emoji": "\ud83c\udfc0",
+   "h1": {
+    "team": "Michigan St",
+    "p": 0.575,
+    "tie": 0.042,
+    "name": "1st half"
+   },
+   "sport": "College Basketball",
+   "season": "regular season",
+   "start": "2026-12-19T22:00Z",
+   "away": "Gonzaga",
+   "home": "Michigan St",
+   "why": "tight",
+   "board": null,
+   "lean": {
+    "team": "Michigan St",
+    "opp": "Gonzaga",
+    "market": "ml",
+    "line": null,
+    "odds": -159,
+    "p": 0.626,
+    "win_p": 0.626,
+    "reasons": [
+     "the stronger team",
+     "rolling off a blowout win",
+     "wins inside - the glass / few 3s (beat its price 3 of 3 seasons)"
+    ]
+   }
+  },
+  {
    "id": "nfl:401873125",
    "league": "nfl",
    "emoji": "\ud83c\udfc8",
    "h1": {
     "team": "Seahawks",
-    "p": 0.775,
+    "p": 0.773,
     "tie": 0.028,
     "name": "1st half"
    },
@@ -1817,11 +1849,42 @@
     "line": -11.5,
     "odds": -108,
     "p": 0.509,
-    "win_p": 0.866,
+    "win_p": 0.865,
     "reasons": [
      "the stronger team",
      "sharp money moving this way",
      "better QB play lately"
+    ]
+   }
+  },
+  {
+   "id": "ncaab:401909747",
+   "league": "ncaab",
+   "emoji": "\ud83c\udfc0",
+   "h1": {
+    "team": "Arizona",
+    "p": 0.729,
+    "tie": 0.035,
+    "name": "1st half"
+   },
+   "sport": "College Basketball",
+   "season": "regular season",
+   "start": "2026-12-19T23:30Z",
+   "away": "Arkansas",
+   "home": "Arizona",
+   "why": "coin_flip",
+   "board": null,
+   "lean": {
+    "team": "Arizona",
+    "opp": "Arkansas",
+    "market": "spread",
+    "line": -8.5,
+    "odds": -110,
+    "p": 0.501,
+    "win_p": 0.811,
+    "reasons": [
+     "the stronger team",
+     "opponent's body clock is off"
     ]
    }
   },
