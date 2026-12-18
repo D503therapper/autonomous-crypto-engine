@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-18T02:36Z",
+ "updated": "2026-12-18T02:40Z",
  "games": [
   {
    "id": "ncaab:401921179",
@@ -176,8 +176,8 @@
    "away": "Red Wings",
    "home": "Capitals",
    "h1": null,
-   "why": "started",
-   "done": false,
+   "why": "final",
+   "done": true,
    "board": null,
    "lean": null
   },
@@ -923,8 +923,8 @@
    "emoji": "\ud83c\udfd2",
    "h1": {
     "team": "Flyers",
-    "p": 0.405,
-    "tie": 0.297,
+    "p": 0.421,
+    "tie": 0.295,
     "name": "1st period"
    },
    "sport": "NHL",
@@ -935,14 +935,17 @@
    "why": "no_value",
    "board": null,
    "lean": {
-    "team": "Red Wings",
-    "opp": "Flyers",
-    "market": "spread",
-    "line": 1.5,
-    "odds": -170,
-    "p": 0.612,
-    "win_p": 0.395,
-    "reasons": []
+    "team": "Flyers",
+    "opp": "Red Wings",
+    "market": "ml",
+    "line": null,
+    "odds": -175,
+    "p": 0.643,
+    "win_p": 0.643,
+    "reasons": [
+     "opponent on a back-to-back",
+     "the stronger team"
+    ]
    }
   },
   {
