@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-18T22:18Z",
+ "updated": "2026-12-18T22:55Z",
  "games": [
   {
    "id": "ncaab:401920755",
@@ -152,93 +152,46 @@
    "lean": null
   },
   {
-   "id": "ncaab:401911353",
+   "id": "ncaab:401916294",
    "league": "ncaab",
    "emoji": "\ud83c\udfc0",
-   "h1": {
-    "team": "Florida",
-    "p": 0.807,
-    "tie": 0.029,
-    "name": "1st half"
-   },
    "sport": "College Basketball",
    "season": "regular season",
-   "start": "2026-12-18T23:00Z",
-   "away": "Grand Canyon",
-   "home": "Florida",
-   "why": "coin_flip",
+   "start": "2026-12-18T22:30Z",
+   "away": "Missouri",
+   "home": "Indiana",
+   "h1": null,
+   "why": "started",
+   "done": false,
    "board": null,
-   "lean": {
-    "team": "Grand Canyon",
-    "opp": "Florida",
-    "market": "spread",
-    "line": 11.5,
-    "odds": -105,
-    "p": 0.502,
-    "win_p": 0.113,
-    "reasons": [
-     "sharp money moving this way"
-    ]
-   }
+   "lean": null
   },
   {
    "id": "ncaab:401911284",
    "league": "ncaab",
    "emoji": "\ud83c\udfc0",
-   "h1": {
-    "team": "Niagara",
-    "p": 0.554,
-    "tie": 0.043,
-    "name": "1st half"
-   },
    "sport": "College Basketball",
    "season": "regular season",
    "start": "2026-12-18T23:30Z",
    "away": "Binghamton",
    "home": "Niagara",
+   "h1": null,
    "why": "on_board",
+   "done": false,
    "board": "play",
    "lean": {
     "team": "Niagara",
     "opp": "Binghamton",
     "market": "ml",
     "line": null,
-    "odds": -158,
-    "p": 0.6,
-    "win_p": 0.6,
+    "odds": -142,
+    "p": 0.576,
+    "win_p": 0.576,
     "reasons": [
      "the stronger team",
-     "sharp money moving this way",
      "the other side has beaten its spreads by 4.0 more a game this season - the market chases that too far (8 of 8 seasons)"
-    ]
-   }
-  },
-  {
-   "id": "ncaab:401926837",
-   "league": "ncaab",
-   "emoji": "\ud83c\udfc0",
-   "h1": {
-    "team": "Stony Brook",
-    "p": 0.871,
-    "tie": 0.022,
-    "name": "1st half"
-   },
-   "sport": "College Basketball",
-   "season": "regular season",
-   "start": "2026-12-18T23:30Z",
-   "away": "New Haven",
-   "home": "Stony Brook",
-   "why": "coin_flip",
-   "board": null,
-   "lean": {
-    "team": "New Haven",
-    "opp": "Stony Brook",
-    "market": "spread",
-    "line": 15.5,
-    "odds": -109,
-    "p": 0.507,
-    "win_p": 0.06,
-    "reasons": []
+    ],
+    "result": null
    }
   },
   {
@@ -279,8 +232,8 @@
    "emoji": "\ud83c\udfc0",
    "h1": {
     "team": "Davidson",
-    "p": 0.611,
-    "tie": 0.041,
+    "p": 0.59,
+    "tie": 0.042,
     "name": "1st half"
    },
    "sport": "College Basketball",
@@ -295,9 +248,9 @@
     "opp": "Drake",
     "market": "ml",
     "line": null,
-    "odds": -199,
-    "p": 0.672,
-    "win_p": 0.672,
+    "odds": -177,
+    "p": 0.645,
+    "win_p": 0.645,
     "reasons": [
      "the stronger team"
     ]
@@ -462,7 +415,7 @@
    "emoji": "\ud83c\udfc0",
    "h1": {
     "team": "Charleston",
-    "p": 0.818,
+    "p": 0.823,
     "tie": 0.027,
     "name": "1st half"
    },
@@ -478,9 +431,9 @@
     "opp": "Charleston",
     "market": "spread",
     "line": 12.5,
-    "odds": -113,
+    "odds": -110,
     "p": 0.506,
-    "win_p": 0.103,
+    "win_p": 0.099,
     "reasons": []
    }
   },
@@ -490,7 +443,7 @@
    "emoji": "\ud83c\udfd2",
    "h1": {
     "team": "Predators",
-    "p": 0.364,
+    "p": 0.368,
     "tie": 0.299,
     "name": "1st period"
    },
@@ -506,9 +459,9 @@
     "opp": "Predators",
     "market": "spread",
     "line": 1.5,
-    "odds": -258,
-    "p": 0.686,
-    "win_p": 0.471,
+    "odds": -245,
+    "p": 0.679,
+    "win_p": 0.462,
     "reasons": []
    }
   },
@@ -580,7 +533,7 @@
    "emoji": "\ud83c\udfc0",
    "h1": {
     "team": "Valparaiso",
-    "p": 0.831,
+    "p": 0.828,
     "tie": 0.026,
     "name": "1st half"
    },
@@ -595,10 +548,10 @@
     "team": "SIUE",
     "opp": "Valparaiso",
     "market": "spread",
-    "line": 12.5,
-    "odds": -110,
-    "p": 0.505,
-    "win_p": 0.092,
+    "line": 11.5,
+    "odds": -106,
+    "p": 0.503,
+    "win_p": 0.094,
     "reasons": [
      "off a tune-up against a school that isn't Division I while Valparaiso just played a real game - teams in that spot beat the spread in 8 of 9 seasons"
     ]
@@ -641,7 +594,7 @@
    "emoji": "\ud83c\udfc0",
    "h1": {
     "team": "Warriors",
-    "p": 0.533,
+    "p": 0.539,
     "tie": 0.036,
     "name": "1st half"
    },
@@ -657,9 +610,9 @@
     "opp": "Raptors",
     "market": "ml",
     "line": null,
-    "odds": -147,
-    "p": 0.581,
-    "win_p": 0.581,
+    "odds": -153,
+    "p": 0.591,
+    "win_p": 0.591,
     "reasons": [
      "sharp money moving this way",
      "wins inside - the glass / few 3s (beat its price 3 of 3 seasons)"
@@ -963,8 +916,8 @@
     "team": "Heat",
     "opp": "Clippers",
     "market": "spread",
-    "line": -9.5,
-    "odds": -117,
+    "line": -10.5,
+    "odds": -104,
     "p": 0.5,
     "win_p": 0.752,
     "reasons": [
@@ -1008,8 +961,8 @@
    "emoji": "\ud83c\udfc0",
    "h1": {
     "team": "LSU",
-    "p": 0.693,
-    "tie": 0.037,
+    "p": 0.686,
+    "tie": 0.038,
     "name": "1st half"
    },
    "sport": "College Basketball",
@@ -1026,7 +979,7 @@
     "line": 7.5,
     "odds": -113,
     "p": 0.511,
-    "win_p": 0.231,
+    "win_p": 0.239,
     "reasons": [
      "sharp money moving this way",
      "rolling off a blowout win",
@@ -1100,7 +1053,7 @@
    "emoji": "\ud83c\udfc0",
    "h1": {
     "team": "Timberwolves",
-    "p": 0.511,
+    "p": 0.517,
     "tie": 0.037,
     "name": "1st half"
    },
@@ -1109,16 +1062,16 @@
    "start": "2026-12-19T01:00Z",
    "away": "Lakers",
    "home": "Timberwolves",
-   "why": "coin_flip",
+   "why": "tight",
    "board": null,
    "lean": {
     "team": "Timberwolves",
     "opp": "Lakers",
     "market": "ml",
     "line": null,
-    "odds": -125,
-    "p": 0.544,
-    "win_p": 0.544,
+    "odds": -130,
+    "p": 0.553,
+    "win_p": 0.553,
     "reasons": [
      "sharp money moving this way",
      "wins inside - the glass / few 3s (beat its price 3 of 3 seasons)"
