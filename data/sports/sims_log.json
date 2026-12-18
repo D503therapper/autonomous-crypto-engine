@@ -1,5 +1,36 @@
 [
  {
+  "at": "2026-12-18T22:22Z",
+  "games": 135274,
+  "sim": {
+   "ok": true,
+   "proven": [],
+   "suspects": [],
+   "tested": 120,
+   "tested_total": 38286,
+   "cell_tests": 2160,
+   "expected_by_luck": 0.502,
+   "new_suspects": [],
+   "new_proven": [],
+   "new_killed": [],
+   "best": {
+    "mlb": "mlb|disp=3.5|form=0.0|gain=1.0|hfa=learned|pace=1.0|park=1|regress=0.4|rest=1",
+    "nba": "nba|disp=1.12|form=0.5|gain=0.5|hfa=team|pace=1.0|park=1|regress=0.4|rest=1",
+    "ncaab": "ncaab|disp=1.12|form=0.25|gain=0.75|hfa=learned|pace=0.5|park=0|regress=0.1|rest=1",
+    "ncaaf": "ncaaf|disp=1.12|form=0.25|gain=0.75|hfa=learned|keys=1|pace=1.0|park=1|regress=0.1|rest=1",
+    "nfl": "nfl|disp=1.12|form=0.0|gain=1.0|hfa=learned|keys=1|pace=1.0|park=1|regress=0.4|rest=1",
+    "nhl": "nhl|disp=10.0|form=0.5|gain=0.5|hfa=learned|pace=0.33|park=0|regress=0.1|rest=1"
+   },
+   "secs": 244.3
+  },
+  "today": {
+   "ok": true,
+   "games": 355,
+   "secs": 12.3
+  },
+  "secs": 260
+ },
+ {
   "at": "2026-12-18T17:52Z",
   "games": 135274,
   "sim": {
@@ -1827,36 +1858,5 @@
    "secs": 11.5
   },
   "secs": 245
- },
- {
-  "at": "2026-12-02T15:16Z",
-  "games": 134256,
-  "sim": {
-   "ok": true,
-   "proven": [],
-   "suspects": [],
-   "tested": 120,
-   "tested_total": 31086,
-   "cell_tests": 2160,
-   "expected_by_luck": 0.502,
-   "new_suspects": [],
-   "new_proven": [],
-   "new_killed": [],
-   "best": {
-    "mlb": "mlb|disp=3.5|form=0.0|gain=1.0|hfa=learned|pace=1.0|park=1|regress=0.4|rest=1",
-    "nba": "nba|disp=1.12|form=0.5|gain=0.5|hfa=team|pace=1.0|park=1|regress=0.4|rest=1",
-    "ncaab": "ncaab|disp=1.12|form=0.25|gain=0.75|hfa=learned|pace=0.5|park=0|regress=0.1|rest=1",
-    "ncaaf": "ncaaf|disp=1.12|form=0.25|gain=0.75|hfa=learned|keys=1|pace=1.0|park=1|regress=0.1|rest=1",
-    "nfl": "nfl|disp=1.12|form=0.0|gain=1.0|hfa=learned|keys=1|pace=1.0|park=1|regress=0.4|rest=1",
-    "nhl": "nhl|disp=10.0|form=0.5|gain=0.5|hfa=learned|pace=0.33|park=0|regress=0.1|rest=1"
-   },
-   "secs": 159.4
-  },
-  "today": {
-   "ok": true,
-   "games": 326,
-   "secs": 7.9
-  },
-  "secs": 169
  }
 ]
