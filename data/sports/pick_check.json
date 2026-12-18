@@ -1,11 +1,51 @@
 {
- "day": "2026-12-17",
+ "day": "2026-12-18",
  "picks": {
-  "play|ncaab:401906812|home|spread": {
-   "key": "play|ncaab:401906812|home|spread",
+  "dog|nhl:401892959|home|ml": {
+   "key": "dog|nhl:401892959|home|ml",
+   "kind": "dog",
+   "team": "Avalanche",
+   "odds": 100,
+   "league": "nhl",
+   "units": 2.0,
+   "lean": false,
+   "held": false,
+   "why": "",
+   "checks": {
+    "game": "pass",
+    "read": "pass",
+    "price_fresh": "pass",
+    "injuries": "pass",
+    "price_2nd": "pass",
+    "card": "pass"
+   }
+  },
+  "play|ncaab:401911284|home|ml": {
+   "key": "play|ncaab:401911284|home|ml",
+   "kind": "ncaabmax",
+   "team": "Niagara",
+   "odds": -142,
+   "league": "ncaab",
+   "units": 2.0,
+   "lean": false,
+   "held": false,
+   "why": "",
+   "checks": {
+    "game": "pass",
+    "read": "pass",
+    "price_fresh": "pass",
+    "injuries": "pass",
+    "college_games": "pass",
+    "d1": "pass",
+    "price_2nd": "pass",
+    "card": "pass"
+   }
+  },
+  "play|ncaab:401925777|away|spread": {
+   "key": "play|ncaab:401925777|away|spread",
    "kind": "stackplay",
-   "team": "Oklahoma",
-   "odds": -108,
+   "team": "Drake",
+   "odds": -105,
    "league": "ncaab",
    "units": 0.5,
    "lean": false,
@@ -19,12 +59,11 @@
     "college_games": "pass",
     "d1": "pass",
     "stack": "pass",
-    "reasons": "pass: 'the stronger team' with the read at 48%, rated +354.4 raw (taken off)",
-    "price_2nd": "pass",
+    "price_2nd": "warn: no second source lists this game",
     "card": "pass"
    }
   }
  },
- "updated": "2026-12-17T16:00Z",
+ "updated": "2026-12-18T16:00Z",
  "held": []
 }
