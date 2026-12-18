@@ -1,9 +1,11 @@
 {
- "at": "2026-12-18T19:19Z",
+ "at": "2026-12-18T20:51Z",
  "fixes": [],
- "problems": [],
+ "problems": [
+  "workflow failed: health 2026-12-18T19:58 https://github.com/D503therapper/autonomous-crypto-engine/actions/runs/50377001578"
+ ],
  "ok": [
-  "live watcher fresh (14s)",
+  "live watcher fresh (9s)",
   "every finished pick graded",
   "scores route up (200)",
   "question box answers",
@@ -11,20 +13,26 @@
   "double check: 6 injury / starter / price claims on 3 live cards - 2 confirmed by a second source, 4 single-sourced, 0 waiting on a game-day word \u00b7 single: Avalanche card (2026-12-18): Logan O'Connor out - only ESPN says so; Avalanche card (2026-12-18): Mackenzie Blackwood out - only ESPN says so; Avalanche card (2026-12-18): Trent Miner out - only ESPN says so; Drake card (2026-12-18): the price -105 - no second source lists this game",
   "card quality: 100/100 on 5 live cards (bad lines the write-up put on them: 0, thin cards: 0, fact lines a card: 3.8, unit cards under the floor: 0)",
   "slate check: all 64 of today's games named, priced and looked at",
-  "no failed workflows",
   "alerts: engine key works",
   "tennis live prices: 0 live lines, 0 fresh",
-  "all 4 backup sources answering",
+  "all 6 backup sources answering",
   "every live bet today saved",
   "every upcoming game has its real teams",
-  "studies ran 2h ago",
-  "simulator ran 1h ago",
-  "engine ran 6 min ago",
+  "studies ran 3h ago",
+  "simulator ran 3h ago",
+  "engine ran 12 min ago",
   "pacer running",
   "tennis slate on time",
   "main board up"
  ],
  "history": [
+  {
+   "at": "2026-12-18T20:51Z",
+   "fixes": [],
+   "problems": [
+    "workflow failed: health 2026-12-18T19:58 https://github.com/D503therapper/autonomous-crypto-engine/actions/runs/50377001578"
+   ]
+  },
   {
    "at": "2026-12-18T19:19Z",
    "fixes": [],
@@ -476,17 +484,6 @@
    "at": "2026-12-16T05:35Z",
    "fixes": [],
    "problems": []
-  },
-  {
-   "at": "2026-12-16T04:49Z",
-   "fixes": [
-    "studies overdue (9h) - started sports_studies.yml",
-    "simulator overdue (9h) - started sports_sims.yml"
-   ],
-   "problems": [
-    "studies last ran 9h ago - restarted",
-    "simulator last ran 9h ago - restarted"
-   ]
   }
  ]
 }
