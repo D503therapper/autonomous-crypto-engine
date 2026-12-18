@@ -75,6 +75,29 @@ def moon_alerts(positions, send=None):
                  f"(paper value ${pos.get('qty', 0) * px:,.0f}). Contract: {pos.get('addr', '')}", "high")
 
 
+DEAD_DAYS = 5      # a holding with no new bar for this many days while the benchmark trades = it stopped trading
+
+
+def close_dead_holdings(pf, data, bench, days=DEAD_DAYS):
+    """2026-12-18: breakout52 bought ROKU 11-04; Fox's takeover closed 11-06 and Nasdaq stopped trading it 11-09.
+    Yahoo kept serving the old bars (the long window ended 11-09, a 10-day ask came back empty), so the account
+    held a dead stock at its last price for six weeks - a slot and its cash locked, nothing could sell it.
+    A stock holding whose newest bar is `days`+ days older than the benchmark's newest bar is closed at its last
+    traded price (a cash takeover pays about that; the trade says why). No bars at all = left alone (a feed miss)."""
+    b = data.get(bench) or []
+    if not b:
+        return []
+    cutoff, done = b[-1]["t"] - days * 86_400_000, []
+    for c in list(pf.positions):
+        cs = data.get(c) or []
+        if cs and cs[-1]["t"] < cutoff and not pf.positions[c].get("park"):
+            last = ts(cs[-1]["t"])[:10]
+            pf.sell(b[-1]["t"], c, 1.0, cs[-1]["c"], f"stopped trading after {last} (delisted / taken over) - "
+                                                      f"closed at its last price")
+            done.append(c)
+    return done
+
+
 def acct_dir(mname, sname):
     return f"data/{mname}/{sname}"
 
@@ -152,6 +175,8 @@ def full_cycle(mname, client):
             ok = regime_ok(bench_closes, bpd, getattr(st, "regime_days", None))
         pf = load_pf(mname, st.name)
         n_before, was_halted = len(pf.trades), pf.halted
+        if mname != "crypto":
+            close_dead_holdings(pf, data, m["benchmark"])
         coins = {s: data[s] for s in st.universe if s in data}
         step(pf, social.tag(coins) if getattr(st, "needs_coin", False) else coins, st, ok, runners=mname == "crypto")
         if st is EARLY:                                # keep the official listing hunter fully invested

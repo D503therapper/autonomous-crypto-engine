@@ -195,10 +195,30 @@ def test_minute_push_never_cancels_a_site_rebuild():
         os.chdir(cwd)
 
 
+def test_dead_stock_holding_is_closed_at_its_last_price():
+    """ROKU (2026-12-18): taken over, bars stopped 11-09, held at its last price for six weeks."""
+    from engine import Portfolio
+    day = 86_400_000
+    pf = Portfolio(500.0, fee=0.0, slippage=0.0)
+    pf.buy(0, "ROKU", 80.0, 160.0, 0.0)
+    pf.buy(0, "AAPL", 80.0, 100.0, 0.0)
+    t0 = 1_800_000_000_000
+    data = {"SPY": [{"t": t0 + 30 * day, "c": 700.0}],
+            "ROKU": [{"t": t0, "c": 162.0}],                 # last bar 30 days before SPY's
+            "AAPL": [{"t": t0 + 29 * day, "c": 110.0}]}      # a day behind: still trading
+    assert run_live.close_dead_holdings(pf, data, "SPY") == ["ROKU"]
+    assert "ROKU" not in pf.positions and "AAPL" in pf.positions
+    t = pf.trades[-1]
+    assert t["side"] == "SELL" and abs(t["price"] - 162.0) < 1e-6 and "stopped trading" in t["reason"]
+    assert run_live.close_dead_holdings(pf, {"SPY": data["SPY"]}, "SPY") == []   # no bars at all: a feed miss, kept
+    assert run_live.close_dead_holdings(pf, {"AAPL": data["AAPL"]}, "SPY") == []  # no benchmark: never guess
+
+
 if __name__ == "__main__":
     for f in (test_watchdog_fires_when_loop_stalls, test_watchdog_quiet_while_ticking, test_hung_git_is_bounded,
               test_git_unjam_clears_stale_lock_and_rebase, test_flush_log_copies_only_new_lines,
               test_force_sync_publishes_our_paths_without_a_merge, test_sync_error_published_with_the_dashboard,
-              test_run_log_rotates_under_the_github_limit, test_minute_push_never_cancels_a_site_rebuild):
+              test_run_log_rotates_under_the_github_limit, test_minute_push_never_cancels_a_site_rebuild,
+              test_dead_stock_holding_is_closed_at_its_last_price):
         f()
         print("ok", f.__name__)
