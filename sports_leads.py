@@ -578,6 +578,7 @@ def tags(c, sports):
     t += daily_1206_tags(c, sports)                          # 12/6 daily studies: the side the card's threes edge would sell - two LEADS
     t += daily_1214_tags(c, sports)                          # 12/14 daily studies: the top scorer who sat, by the result without him + the hockey hold's judge - LEADS
     t += daily_1215_tags(c, sports)                          # 12/15 daily studies: the NBA back-to-back that opened with a day game (a LEAD)
+    t += daily_1218_tags(c, sports)                          # 12/18 daily studies: the back-to-back by the first night (the built hockey -1's record) + four LEADS
     t += daily_1119_tags(c, sports)                          # 11/19 daily studies: the NHL dog off a wire-to-wire win vs
     #                                                          a team that never led, the hoops two-scorer dog (two LEADS)
     return t + sharp
@@ -1244,6 +1245,60 @@ def daily_1215_tags(c, sports):
         if mk == "ml" and 100 <= o <= 350 and c.get("b2b_first") == "day":
             return [NBA_DAY_SECOND_DOG_TAG]
         return []
+    except Exception:                                        # noqa: BLE001 - a lead never breaks the board
+        return []
+
+
+DAILY_1218_FROM = "2026-12-19"   # 12/18 daily studies (results/studies/daily_1218/ S4 / f4 - the back-to-back by what happened
+#   the first night; sports_sched.first_night -> first_night_m / opp_first_night_m, stamped by sports.mark_sched): logs from
+#   the 12/19 games. One BUILT weight's judge + four LEADS the board never reads. Every hockey / NBA game 2018-19 ->
+#   12/4/2026 with one team on its second night and the other rested, ESPN's close.
+NHL_B2B_WIN_DOG_TAG = "NHL dog on its second night off a 3+ goal win, the favorite rested (the -1's judge)"
+#   the BUILT weight's record (sports.NHL_B2B_WIN_FROM / nhl_b2b_win_pts): 56 of 223 where the close expected 87.7
+#   (z -4.4), -39.3% (2018-22 -36.6% / 2023-26 -42.4%, the open -46.1%, 9 of 9 seasons under, placebo 0 of 2,000; 3 of
+#   2,000 against the tired dogs themselves). Judge at 30 graded: over +5% = the weight comes off; -25% or worse = the
+#   five checks for the full 2.
+NHL_VS_B2B_WIN_FAV_TAG = "NHL rested small fav -150..-101 vs a team on its second night off a 3+ goal win (lead)"
+#   95 of 153 against 81.6 (z +2.2), +10.7% (+8.4% / +13.4%, the open +17.8%; 34 of 2,000 against every rested small
+#   favorite across a tired team). Judge at 40: +8% or better = the five checks for a +1 point on the favorite's read.
+NHL_VS_B2B_LOSS_DOG_TAG = "NHL rested dog vs a favorite on its second night off a 3+ goal loss (fade) (lead)"
+#   the hockey Dog's / the 💎's own spot, the one cell of it that runs under: 33 of 93 against 38.4, -16.8% (-18.9% /
+#   -13.7%; 92 of 2,000 against every rested dog across a tired favorite, which is +3.0% on 544). Judge at 30: -10% or
+#   worse = the five checks for a -1 (the max play's read first).
+NBA_B2B_LOSS_DOG_TAG = "NBA dog on its second night off a 15+ point loss, the favorite rested (lead)"
+#   70 of 176 against 59.4 (z +1.7), +13.9% (+13.5% / +14.7%); every price the team on its second night off a 15+ loss
+#   136 of 269 against 115.4 (z +2.7; 3 of 2,000 against every tired team). The built -1 on an NBA dog's second night
+#   (12/1, the 8 AM price) still reads on it. Judge at 40: +10% or better = the five checks for taking the -1 back there.
+NBA_VS_B2B_LOSS_TAG = "NBA rested dog / small fav vs a team on its second night off a 15+ point loss (fade) (lead)"
+#   the dog 21 of 78 against 28.4 (-29.7%), the small favorite -150..-101 18 of 49 against 26.1 (-33.7%) - both halves
+#   down. Judge at 40: -12% or worse = the five checks for a -1 on the dog / a point on the favorite.
+
+
+def daily_1218_tags(c, sports):
+    """12/18 daily studies: the back-to-back by what happened the first night - the built hockey weight's own record +
+    four LEADS (sports.mark_sched's first_night_m / opp_first_night_m stamps); the leads are never read by the board."""
+    try:
+        if (sports.pt_day(c) or "") < DAILY_1218_FROM or c.get("market", "ml") != "ml":
+            return []
+        lg, o = c.get("league"), c.get("odds") or 0
+        me, th = c.get("first_night_m"), c.get("opp_first_night_m")
+        me = me if isinstance(me, int) and not isinstance(me, bool) else None
+        th = th if isinstance(th, int) and not isinstance(th, bool) else None
+        t = []
+        if lg == "nhl":
+            if 100 <= o <= 350 and me is not None and me >= sports.NHL_B2B_WIN_GOALS:
+                t.append(NHL_B2B_WIN_DOG_TAG)
+            if -150 <= o <= -101 and th is not None and th >= sports.NHL_B2B_WIN_GOALS:
+                t.append(NHL_VS_B2B_WIN_FAV_TAG)
+            if 100 <= o <= 350 and th is not None and th <= -sports.NHL_B2B_WIN_GOALS:
+                t.append(NHL_VS_B2B_LOSS_DOG_TAG)
+        elif lg == "nba":
+            big = sports.B2B_LOSS_POINTS
+            if 100 <= o <= 350 and me is not None and me <= -big:
+                t.append(NBA_B2B_LOSS_DOG_TAG)
+            if (100 <= o <= 350 or -150 <= o <= -101) and th is not None and th <= -big:
+                t.append(NBA_VS_B2B_LOSS_TAG)
+        return t
     except Exception:                                        # noqa: BLE001 - a lead never breaks the board
         return []
 

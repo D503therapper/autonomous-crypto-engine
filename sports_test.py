@@ -36436,6 +36436,170 @@ def test_daily_1217_the_star_back_side_is_a_spread_lead_and_the_stack_does_not_r
     assert not sports.ncaab_stack_side(across, sports.NCAAB_STACK_PLAY_MIN)
 
 
+
+def test_daily_1218_board_check_a_card_whose_reason_is_their_covers_cooling_off_never_sells_our_covers():
+    """12/18 board check: the 💎 Niagara -142 card said "Binghamton beat the spread in 6 of their 10 games this year.
+    Nobody keeps that up." under the pick and "🎟️ Niagara beat the spread 5 times in their last 8." in the body; the
+    Drake +3.5 card the same (their 8 of 12 "comes back down", our 5 of 8 is "better than the book thinks"). Every
+    number true - and the card argues both ways about the same thing. From the 12/19 games a card whose leg carries
+    the hot-ATS reason never sells OUR covers (the pool and the page's check), and "Nobody keeps that up" is said only
+    of a real run (7 of 10). The cards already up stay as they posted. Words only - never a pick."""
+    import sports_card_sell as cs
+    import sports_card_check as cc
+    import sports_breakdown_v24 as v24
+    assert cs.COVERS_FROM == "2026-12-19T10:00Z" and cs.ATS_HOT_SURE == 0.7
+    new = {"league": "ncaab", "market": "ml", "team": "Niagara", "opp": "Binghamton", "start": "2026-12-20T00:00Z",
+           "ats_gap": -4.0, "reasons": ["the stronger team"]}
+    old = dict(new, start="2026-12-18T23:30Z")                 # the card that posted 12/18: left as it is
+    by_reason = dict(new, ats_gap=None, reasons=["the other side has beaten its spreads by 4.0 more a game this season"])
+    plain = dict(new, ats_gap=-1.0)                            # no hot-ATS reason on the leg
+    assert cs.ats_fade(new) and cs.ats_fade(by_reason) and not cs.ats_fade(plain) and not cs.ats_fade({})
+    assert cs.covers_on(new) and not cs.covers_on(old) and not cs.covers_on({})
+    assert v24._covers_fade(new) and v24._covers_fade(by_reason) and not v24._covers_fade(old) and not v24._covers_fade(plain)
+    ours = ("🎟️ Niagara beat the spread 5 times in their last 8.", "🎟️ 5 covers in the last 8 for Niagara. They been better than the book thinks.",
+            "🎟️ Niagara covered the spread in 5 of their last 8 games.", "🎟️ 3 straight covers for Niagara. Last time out, laying 2.5 against Rider, they won by 5.")
+    for x in ours:
+        assert cc.covers_fight(x, new) == ("", cc.Q_COVERS), x
+        assert cc.covers_fight(x, old) == (x, "") and cc.covers_fight(x, plain) == (x, "")      # posted / no such reason
+    theirs = "🎟️ Binghamton failed to cover in 5 of their last 8 games."
+    assert cc.covers_fight(theirs, new) == (theirs, "")                                           # THEIR misses stand
+    assert cc.covers_fight("🧭 Binghamton covered in 8 of 12 this year. That kind of run comes back down.", new)[1] == ""
+    st = {"ours": [], "theirs": [], "men": [], "ours_w": 0.0, "theirs_w": 0.0, "inj_ok": True}
+    cx = {"lean": False, "thin": False, "market": "ml"}
+    assert cc.coherent_line(ours[0], new, cx, st) == ("", cc.Q_COVERS) and cc.coherent_line(ours[0], old, cx, st) == (ours[0], "")
+
+    def g(i, cover):                                           # Binghamton ("B") on the road getting 5.5: lose by 3 = a cover
+        return {"id": f"ncaab:c{i}", "league": "ncaab", "start": f"2026-11-{i + 1:02d}T00:00Z", "status": "final", "stype": "2",
+                "home": f"H{i}", "away": "B", "home_name": f"H{i}", "away_name": "Binghamton", "neutral": "0",
+                "home_score": "70", "away_score": "67" if cover else "55", "spread_home": "-5.5"}
+
+    def hot(k, n, leg):
+        gt = [g(i, i < k) for i in range(n)]
+        made = cs.sched_lines("ncaab", "Niagara", "Binghamton", gt, gt, "N", "B", None, None, leg, s_theirs=gt)
+        return next((m[1] for m in made if m[0] == "ats_hot"), None)
+    six, eight = hot(6, 10, new), hot(8, 10, new)
+    assert six and all("Nobody keeps that up" not in w for w in six) and len(six) == 2, six     # 6 of 10: said plain
+    assert any("Nobody keeps that up" in w for w in eight) and len(eight) == 3, eight            # 8 of 10: a real run
+    assert any("Nobody keeps that up" in w for w in hot(7, 10, new))                             # 7 of 10 is the line
+    assert any("Nobody keeps that up" in w for w in hot(6, 10, old))                             # before the date: as built
+    keep = cs.COVERS_FROM
+    try:
+        cs.COVERS_FROM = None                                                                    # the switch
+        assert cc.covers_fight(ours[0], new) == (ours[0], "") and not v24._covers_fade(new)
+        assert any("Nobody keeps that up" in w for w in hot(6, 10, new))
+    finally:
+        cs.COVERS_FROM = keep
+
+
+def test_daily_1218_the_hockey_dog_on_its_second_night_off_a_three_goal_win_reads_one_less_from_the_12_19_games():
+    """12/18 daily studies S4 / f4: every hockey game 2018-19 -> 12/4/2026 with one team on its second night and the
+    other rested - the tired DOG that WON the first night by 3+ goals won 56 of 223 where the close expected 87.7
+    (z -4.4), -39.3% (both halves, the open -46.1%, 9 of 9 seasons under its price, placebo 0 of 2,000; 3 of 2,000
+    against the tired dogs themselves, who are -18.7% - the built -3). From the 12/19 games that dog reads 1 less on
+    its dog score: a weight on top of the -3, inside the cap, never a gate, a hold or a size; a favorite, a spread,
+    another league, a smaller win, a loss and an unread game read nothing."""
+    import sports_leads as sl
+    import sports_sched as ss
+    assert sports.NHL_B2B_WIN_FROM == "2026-12-19" and sports.NHL_B2B_WIN_GOALS == 3 and sports.NHL_B2B_WIN_PTS == 1
+    assert sports.NHL_B2B_WIN_PTS <= sports.STUDY_CAP and sl.DAILY_1218_FROM == "2026-12-19"
+    tip = "2026-12-20T02:00Z"
+
+    def gm(i, start, home, away, hs, as_, status="final", lg="nhl", stype="2"):
+        return {"id": f"{lg}:{i}", "league": lg, "start": start, "status": status, "stype": stype, "home": home, "away": away,
+                "home_name": home, "away_name": away, "home_score": str(hs), "away_score": str(as_), "neutral": "0"}
+
+    def slate(first_hs, first_as, lg="nhl", rested_last="2026-12-17T00:00Z", **kw):
+        """T won / lost at X the night before (25 hours back) and visits R, who last played 3 days ago."""
+        return {f"{lg}:1": gm(1, "2026-12-19T01:00Z", "X", "T", first_hs, first_as, lg=lg, **kw),
+                f"{lg}:2": gm(2, rested_last, "R", "Y", 3, 2, lg=lg),
+                f"{lg}:t": gm("t", tip, "R", "T", "", "", status="pre", lg=lg)}
+    ss._IDX.clear()
+    games = slate(1, 4)                                        # T won 4-1 last night
+    assert ss.first_night(games, "nhl", games["nhl:t"], "away") == {"first_night_m": 3}
+    assert ss.first_night(games, "nhl", games["nhl:t"], "home") == {"opp_first_night_m": 3}
+    for hs, as_, m in ((2, 4, 2), (4, 1, -3), (0, 1, 1)):
+        ss._IDX.clear()
+        gs = slate(hs, as_)
+        assert ss.first_night(gs, "nhl", gs["nhl:t"], "away") == {"first_night_m": m}
+    ss._IDX.clear()
+    both = slate(1, 4, rested_last="2026-12-19T02:00Z")        # both on a second night: nobody is rested - unread
+    assert ss.first_night(both, "nhl", both["nhl:t"], "away") is None and ss.first_night(both, "nhl", both["nhl:t"], "home") is None
+    ss._IDX.clear()
+    notfinal = slate(1, 4, status="live")                      # the first game isn't final on file yet: unread
+    assert ss.first_night(notfinal, "nhl", notfinal["nhl:t"], "away") is None
+    ss._IDX.clear()
+    pre = slate(1, 4, stype="1")                               # a preseason game is no first night
+    assert ss.first_night(pre, "nhl", pre["nhl:t"], "away") is None
+    ss._IDX.clear()
+    rested = {k: v for k, v in slate(1, 4).items() if k != "nhl:1"}
+    assert ss.first_night(rested, "nhl", rested["nhl:t"], "away") is None      # no game on file for T: unread
+
+    def side(lg, s, odds, **kw):
+        return {"league": lg, "market": "ml", "side": s, "home": s == "home", "team": "T" if s == "away" else "R",
+                "game_id": f"{lg}:t", "opp": "R" if s == "away" else "T", "start": tip, "odds": odds, "dog_ctx": {}, **kw}
+    dog, plain = side("nhl", "away", 130, first_night_m=3, tired_vs_rested=True), side("nhl", "away", 130, tired_vs_rested=True)
+    assert sports.nhl_b2b_win_pts(dog) == -1 and sports.dog_spots(dog) == sports.dog_spots(plain) - 1    # on top of the -3
+    assert sports.dog_spots(plain) == sports.dog_spots(side("nhl", "away", 130)) - 3
+    assert sports.nhl_b2b_win_pts({**dog, "first_night_m": 5}) == -1                 # a weight, not a dose
+    for m in (2, 1, -1, -4, None, True):
+        assert sports.nhl_b2b_win_pts({**dog, "first_night_m": m}) == 0, m
+    assert sports.nhl_b2b_win_pts({**dog, "odds": -120}) == 0                      # never a favorite read
+    assert sports.nhl_b2b_win_pts({**dog, "market": "spread"}) == 0
+    assert sports.nhl_b2b_win_pts({**dog, "league": "nba"}) == 0
+    assert sports.nhl_b2b_win_pts({**dog, "start": "2026-12-19T03:00Z"}) == 0      # the 12/18 Pacific games: as posted
+    assert sports.nhl_b2b_win_pts(side("nhl", "home", 130, opp_first_night_m=3)) == 0   # the rested side across reads nothing
+    assert sl.daily_1218_tags(dog, sports) == [sl.NHL_B2B_WIN_DOG_TAG] and sl.NHL_B2B_WIN_DOG_TAG in sl.tags(dog, sports)
+    assert sl.daily_1218_tags(plain, sports) == [] and sl.daily_1218_tags({**dog, "odds": 400}, sports) == []
+    assert sl.daily_1218_tags({**dog, "start": "2026-12-19T03:00Z"}, sports) == []
+    # mark_sched stamps both sides from the 12/19 games - and nothing when the switches are off
+    ss._IDX.clear()
+    a, b = side("nhl", "away", 130), side("nhl", "home", -150)
+    sports.mark_sched(games, [a, b])
+    assert a.get("first_night_m") == 3 and b.get("opp_first_night_m") == 3 and "opp_first_night_m" not in a
+    assert sports.nhl_b2b_win_pts(a) == -1 and sports.nhl_b2b_win_pts(b) == 0
+    keep = (sports.NHL_B2B_WIN_FROM, sports.DAILY_1218_LEADS_FROM)
+    try:
+        sports.NHL_B2B_WIN_FROM = sports.DAILY_1218_LEADS_FROM = None
+        off = side("nhl", "away", 130)
+        sports.mark_sched(games, [off])
+        assert "first_night_m" not in off and sports.nhl_b2b_win_pts(dog) == 0
+    finally:
+        sports.NHL_B2B_WIN_FROM, sports.DAILY_1218_LEADS_FROM = keep
+        ss._IDX.clear()
+
+
+def test_daily_1218_the_first_night_leads_log_and_move_nothing():
+    """12/18 daily studies S4 / f4: four LEADS off the same stamps - the rested hockey small favorite across a team on
+    its second night off a 3+ goal win (95 of 153 against 81.6), the rested hockey dog against a favorite on its
+    second night off a 3+ goal LOSS (33 of 93 against 38.4 - the Dog's own spot), the NBA dog on its second night off
+    a 15+ point loss (70 of 176 against 59.4) and the rested NBA side across one (39 of 127 against 54.5). The tracker
+    logs them; no read, score or size moves."""
+    import sports_leads as sl
+    tip = "2026-12-20T02:00Z"
+
+    def side(lg, odds, **kw):
+        return {"league": lg, "market": "ml", "side": "home", "home": True, "team": "R", "game_id": f"{lg}:t", "opp": "T",
+                "start": tip, "odds": odds, "dog_ctx": {}, **kw}
+    assert sports.DAILY_1218_LEADS_FROM == "2026-12-19" and sports.B2B_LOSS_POINTS == 15
+    fav = side("nhl", -130, opp_first_night_m=3)
+    assert sl.daily_1218_tags(fav, sports) == [sl.NHL_VS_B2B_WIN_FAV_TAG] and sl.NHL_VS_B2B_WIN_FAV_TAG in sl.tags(fav, sports)
+    assert sl.daily_1218_tags({**fav, "odds": -170}, sports) == [] and sl.daily_1218_tags({**fav, "opp_first_night_m": 2}, sports) == []
+    dog = side("nhl", 120, opp_first_night_m=-3)
+    assert sl.daily_1218_tags(dog, sports) == [sl.NHL_VS_B2B_LOSS_DOG_TAG]
+    assert sl.daily_1218_tags({**dog, "opp_first_night_m": -2}, sports) == []
+    assert sports.dog_spots(dog) == sports.dog_spots(side("nhl", 120)) and sports.nhl_b2b_win_pts(dog) == 0    # a lead moves nothing
+    nd = side("nba", 150, first_night_m=-15)
+    assert sl.daily_1218_tags(nd, sports) == [sl.NBA_B2B_LOSS_DOG_TAG] and sl.daily_1218_tags({**nd, "first_night_m": -14}, sports) == []
+    assert sports.dog_spots(nd) == sports.dog_spots(side("nba", 150))
+    for o in (150, -130):
+        x = side("nba", o, opp_first_night_m=-20)
+        assert sl.daily_1218_tags(x, sports) == [sl.NBA_VS_B2B_LOSS_TAG], o
+    assert sl.daily_1218_tags(side("nba", -200, opp_first_night_m=-20), sports) == []
+    assert sl.daily_1218_tags({**nd, "market": "spread"}, sports) == []
+    assert sl.daily_1218_tags({**nd, "start": "2026-12-19T03:00Z"}, sports) == []                    # the 12/18 games: no log
+    assert sl.daily_1218_tags(side("nhl", 120, opp_first_night_m=True), sports) == []                  # a flag is not a margin
+
+
 if __name__ == "__main__":
     os.environ.pop("ODDS_API_KEY", None)                 # (11/2: tests never spend the owner's Odds API credits)
     import sports_http as _sh

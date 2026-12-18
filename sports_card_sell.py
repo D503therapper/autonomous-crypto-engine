@@ -553,13 +553,15 @@ def sched_lines(lg, us, them, gu, gt, tid, oid, fin, nond1, leg, backed=False, g
         out.append(("sched_fav", [f"🧭 {them} went off as {an} {by:g}-point favorite against {nm} this year and {res}.",
                                   f"🧭 Favored by {by:g} against {nm} this year, {them} {res}."], False, 7.4 + sh / 20))
     # 4. the hot-ATS side across (sports.mark_ncaab_ats_gap - the leg carries the reason): the count, as a fact
-    if (leg.get("ats_gap") is not None and leg["ats_gap"] <= -ATS_GAP) or "beaten its spreads" in " ".join(
-            str(x) for x in leg.get("reasons") or []):
+    if ats_fade(leg):
         k, n = covers(s_theirs if s_theirs is not None else gt, oid)
         if n >= 5 and k >= 0.6 * n:
-            out.append(("ats_hot", [f"🧭 {them} beat the spread in {k} of their {n} games this year. Nobody keeps that up.",
-                                    f"🧭 {k} of {n} against the spread this year for {them}. Runs like that cool off.",
-                                    f"🧭 {them} covered in {k} of {n} this year. That kind of run comes back down."], True, 8.6))
+            ways = [f"🧭 {them} beat the spread in {k} of their {n} games this year. Nobody keeps that up.",
+                    f"🧭 {k} of {n} against the spread this year for {them}. Runs like that cool off.",
+                    f"🧭 {them} covered in {k} of {n} this year. That kind of run comes back down."]
+            if covers_on(leg) and k < ATS_HOT_SURE * n:      # (12/18: "6 of 10 ... Nobody keeps that up" - plenty do)
+                ways = ways[1:]
+            out.append(("ats_hot", ways, True, 8.6))
     # 5. the top-25 team on the road in Nov-Dec (sports.mark_ncaab_ranked_road): their road games, said as they are
     if leg.get("vs_ranked_road") and g is not None and str(g.get("neutral")) not in ("1", "True", "true"):
         won, n = road_games(s_theirs if s_theirs is not None else gt, oid)
@@ -573,6 +575,33 @@ def sched_lines(lg, us, them, gu, gt, tid, oid, fin, nond1, leg, backed=False, g
 
 
 ATS_GAP = 3.0                # (sports.NCAAB_ATS_GAP - the hot-ATS weight fires at this gap in cover margin)
+COVERS_FROM = "2026-12-19T10:00Z"   # 🎟️ 12/18 (the board check - the 💎 Niagara -142 card: "Binghamton beat the spread in 6 of
+#   their 10 games this year. Nobody keeps that up." under the pick and "🎟️ Niagara beat the spread 5 times in their last 8."
+#   two lines down; the Drake +3.5 card the same - their 8 of 12 "comes back down", our 5 of 8 is "better than the book
+#   thinks"): a card whose leg carries the hot-ATS reason argues that covers come back down, so it never sells OUR covers
+#   (the pool: sports_breakdown_v24._covers_fade; the page, every render: sports_card_check.covers_fight), and "Nobody keeps
+#   that up" is said only of a real run (ATS_HOT_SURE of the games - 7 of 10). For a game that starts on / after this
+#   time - the 12/19 Pacific games (the cards already up are left as they posted; None = off).
+ATS_HOT_SURE = 0.7
+
+
+def covers_on(leg):
+    """Is the 12/18 covers rule on for this leg's game (COVERS_FROM; a leg with no start = off)?"""
+    return bool(COVERS_FROM) and str((leg or {}).get("start") or "") >= COVERS_FROM
+
+
+def ats_fade(leg):
+    """Does this leg carry the hot-ATS reason (sports.mark_ncaab_ats_gap - the side across has beaten its spreads by
+    ATS_GAP+ more a game, or the reason is on the leg)?"""
+    leg = leg or {}
+    try:
+        if leg.get("ats_gap") is not None and float(leg["ats_gap"]) <= -ATS_GAP:
+            return True
+    except (TypeError, ValueError):
+        pass
+    return "beaten its spreads" in " ".join(str(x) for x in leg.get("reasons") or [])
+
+
 _WON_OF = re.compile(r"won (\d+) of (?:its |their )?(\d+)")
 
 

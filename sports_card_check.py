@@ -2823,6 +2823,32 @@ def side_first(line, leg, lean=False):
     return f"{lead}{head}: {body}"
 
 
+Q_COVERS = "sells our covers on a card whose reason is that covers come back down"
+_OUR_COVERS = re.compile(r"\b(?:cover(?:s|ed)?|beat the spread)\b", re.I)
+_NO_COVER = re.compile(r"\b(?:fail(?:ed)? to cover|didn't cover|did not cover|no covers?)\b", re.I)
+
+
+def covers_fight(line, leg):
+    """🎟️ 12/18 (the 💎 Niagara -142 card: "Binghamton beat the spread in 6 of their 10 games this year. Nobody keeps
+    that up." under the pick and "🎟️ Niagara beat the spread 5 times in their last 8." in the body): a card whose leg
+    carries the hot-ATS reason says covers come back down - a 🎟️ line selling OUR covers fights it. For the games
+    from the 12/19 Pacific day (sports_card_sell.COVERS_FROM - the cards already up stay as they posted).
+    -> (the line or '', why)."""
+    t = str(line or "")
+    if not t.startswith("🎟️"):
+        return t, ""
+    try:
+        import sports_card_sell as cs
+        if not cs.covers_on(leg) or not cs.ats_fade(leg):
+            return t, ""
+    except Exception:                                        # noqa: BLE001
+        return t, ""
+    us, opp = str(leg.get("team") or ""), str(leg.get("opp") or "")
+    if not us or _first(us, opp, t) < 0 or _NO_COVER.search(t) or not _OUR_COVERS.search(t):
+        return t, ""
+    return "", Q_COVERS
+
+
 def coherent_line(line, leg, cx, st):
     """One breakdown line against the whole card (st = card_state): (the line as it may stand or '', why)."""
     t = str(line or "")
@@ -2842,6 +2868,9 @@ def coherent_line(line, leg, cx, st):
     new, w2 = fights(t, leg, st["ours_w"])
     if w2:
         return new, "; ".join(y for y in (w, w2) if y)
+    new, w3 = covers_fight(t, leg)
+    if w3:
+        return new, "; ".join(y for y in (w, w3) if y)
     return t, w
 
 
