@@ -3923,7 +3923,8 @@
    }
   ],
   "skipped": {
-   "line moved / no closing price": 15
+   "line moved / no closing price": 15,
+   "not closed yet": 3
   },
   "summary": {
    "all": {
@@ -4132,45 +4133,45 @@
   "all": {
    "cells": {
     "ml|reverse move": {
-     "edge_new": 0.0106,
+     "edge_new": 0.0107,
      "edge_old": -0.0093,
      "from": "2023-10-08",
-     "n_new": 3963,
+     "n_new": 3970,
      "n_old": 3663,
      "proven": false,
-     "roi_new": -0.0839,
+     "roi_new": -0.0837,
      "roi_old": -0.1041,
-     "to": "2026-12-17",
+     "to": "2026-12-18",
      "watch_only": false,
-     "win": 0.342,
+     "win": 0.3421,
      "z": 0.21,
-     "z_profit": -5.59
+     "z_profit": -5.58
     },
     "ml|reverse move + big-bettor money": {
-     "edge_new": -0.001,
+     "edge_new": -0.0005,
      "edge_old": -0.0189,
      "from": "2023-10-08",
-     "n_new": 1204,
+     "n_new": 1205,
      "n_old": 1072,
      "proven": false,
-     "roi_new": -0.1219,
+     "roi_new": -0.1207,
      "roi_old": -0.1888,
-     "to": "2026-12-17",
+     "to": "2026-12-18",
      "watch_only": false,
-     "win": 0.326,
-     "z": -1.03,
-     "z_profit": -5.04
+     "win": 0.3263,
+     "z": -1.0,
+     "z_profit": -5.02
     },
     "spread|reverse move": {
      "edge_new": 0.0204,
      "edge_old": 0.0235,
      "from": "2023-10-06",
-     "n_new": 1343,
+     "n_new": 1345,
      "n_old": 1641,
      "proven": false,
      "roi_new": -0.0046,
      "roi_old": 0.0005,
-     "to": "2026-12-17",
+     "to": "2026-12-18",
      "watch_only": false,
      "win": 0.5221,
      "z": 2.41,
@@ -4232,19 +4233,19 @@
   "nba": {
    "cells": {
     "ml|reverse move": {
-     "edge_new": 0.0311,
-     "edge_old": 0.0109,
+     "edge_new": 0.0324,
+     "edge_old": 0.0106,
      "from": "2024-01-02",
      "n_new": 606,
-     "n_old": 562,
+     "n_old": 563,
      "proven": false,
-     "roi_new": 0.0236,
-     "roi_old": 0.0034,
-     "to": "2026-12-17",
+     "roi_new": 0.0276,
+     "roi_old": 0.0016,
+     "to": "2026-12-18",
      "watch_only": false,
-     "win": 0.3442,
-     "z": 1.6,
-     "z_profit": 0.3
+     "win": 0.3447,
+     "z": 1.64,
+     "z_profit": 0.33
     },
     "ml|reverse move + big-bettor money": {
      "edge_new": 0.0013,
@@ -4263,18 +4264,18 @@
     },
     "spread|reverse move": {
      "edge_new": 0.056,
-     "edge_old": -0.0062,
+     "edge_old": -0.005,
      "from": "2024-01-03",
      "n_new": 338,
-     "n_old": 399,
+     "n_old": 400,
      "proven": false,
-     "roi_new": 0.062,
-     "roi_old": -0.056,
-     "to": "2026-12-17",
+     "roi_new": 0.0622,
+     "roi_old": -0.0536,
+     "to": "2026-12-18",
      "watch_only": false,
-     "win": 0.5224,
-     "z": 1.21,
-     "z_profit": -0.05
+     "win": 0.523,
+     "z": 1.25,
+     "z_profit": -0.02
     },
     "spread|reverse move + big-bettor money": {
      "edge_new": 0.0835,
@@ -4297,49 +4298,49 @@
   "ncaab": {
    "cells": {
     "ml|reverse move": {
-     "edge_new": 0.0003,
-     "edge_old": -0.0207,
+     "edge_new": 0.0005,
+     "edge_old": -0.0212,
      "from": "2024-11-04",
      "n_new": 1818,
-     "n_old": 1340,
+     "n_old": 1344,
      "proven": false,
-     "roi_new": -0.1691,
-     "roi_old": -0.2223,
-     "to": "2026-12-17",
+     "roi_new": -0.1679,
+     "roi_old": -0.2246,
+     "to": "2026-12-18",
      "watch_only": false,
      "win": 0.266,
-     "z": -1.18,
-     "z_profit": -6.81
+     "z": -1.2,
+     "z_profit": -6.82
     },
     "ml|reverse move + big-bettor money": {
-     "edge_new": -0.0174,
-     "edge_old": -0.0522,
+     "edge_new": -0.016,
+     "edge_old": -0.0523,
      "from": "2024-11-05",
      "n_new": 475,
-     "n_old": 380,
+     "n_old": 381,
      "proven": false,
-     "roi_new": -0.269,
-     "roi_old": -0.4728,
-     "to": "2026-12-17",
+     "roi_new": -0.2643,
+     "roi_old": -0.4742,
+     "to": "2026-12-18",
      "watch_only": false,
-     "win": 0.2316,
-     "z": -2.53,
-     "z_profit": -7.71
+     "win": 0.2325,
+     "z": -2.47,
+     "z_profit": -7.67
     },
     "spread|reverse move": {
-     "edge_new": 0.0109,
+     "edge_new": 0.0102,
      "edge_old": 0.0296,
      "from": "2024-11-04",
-     "n_new": 824,
+     "n_new": 825,
      "n_old": 1192,
      "proven": false,
-     "roi_new": -0.0226,
+     "roi_new": -0.0238,
      "roi_old": 0.0123,
-     "to": "2026-12-17",
+     "to": "2026-12-18",
      "watch_only": false,
-     "win": 0.5218,
-     "z": 1.97,
-     "z_profit": -0.09
+     "win": 0.5216,
+     "z": 1.95,
+     "z_profit": -0.12
     },
     "spread|reverse move + big-bettor money": {
      "edge_new": 0.0423,
@@ -4495,16 +4496,16 @@
      "edge_new": 0.0451,
      "edge_old": 0.0235,
      "from": "2024-10-04",
-     "n_new": 463,
+     "n_new": 465,
      "n_old": 476,
      "proven": false,
-     "roi_new": 0.0548,
+     "roi_new": 0.0555,
      "roi_old": 0.0042,
-     "to": "2026-12-16",
+     "to": "2026-12-18",
      "watch_only": false,
      "win": 0.4601,
-     "z": 2.12,
-     "z_profit": 0.79
+     "z": 2.13,
+     "z_profit": 0.8
     },
     "ml|reverse move + big-bettor money": {
      "edge_new": 0.0492,
