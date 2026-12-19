@@ -1,13 +1,9 @@
 {
- "at": "2026-12-19T14:44Z",
- "fixes": [
-  "simulator overdue (9h) - started sports_sims.yml"
- ],
- "problems": [
-  "simulator last ran 9h ago - restarted"
- ],
+ "at": "2026-12-19T15:09Z",
+ "fixes": [],
+ "problems": [],
  "ok": [
-  "live watcher fresh (7s)",
+  "live watcher fresh (186s)",
   "every finished pick graded",
   "scores route up (200)",
   "question box answers",
@@ -20,12 +16,18 @@
   "all 1 backup sources answering",
   "every live bet today saved",
   "every upcoming game has its real teams",
-  "studies ran 0h ago",
-  "engine ran 22 min ago",
+  "studies ran 1h ago",
+  "simulator ran 0h ago",
+  "engine ran 47 min ago",
   "pacer running",
   "tennis slate on time"
  ],
  "history": [
+  {
+   "at": "2026-12-19T15:09Z",
+   "fixes": [],
+   "problems": []
+  },
   {
    "at": "2026-12-19T14:44Z",
    "fixes": [
@@ -440,13 +442,6 @@
    "at": "2026-12-17T03:34Z",
    "fixes": [],
    "problems": []
-  },
-  {
-   "at": "2026-12-17T02:20Z",
-   "fixes": [],
-   "problems": [
-    "sources down (the backups took over): betrivers:nba:1028754370 HTTP 404"
-   ]
   }
  ]
 }
