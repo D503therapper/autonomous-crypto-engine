@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-19T19:28Z",
+ "updated": "2026-12-19T19:46Z",
  "games": [
   {
    "id": "nhl:401892961",
@@ -11,8 +11,8 @@
    "away": "Bruins",
    "home": "Devils",
    "h1": null,
-   "why": "started",
-   "done": false,
+   "why": "final",
+   "done": true,
    "board": null,
    "lean": null
   },
@@ -466,6 +466,36 @@
    "lean": null
   },
   {
+   "id": "ncaab:401917174",
+   "league": "ncaab",
+   "emoji": "\ud83c\udfc0",
+   "sport": "College Basketball",
+   "season": "regular season",
+   "start": "2026-12-19T19:30Z",
+   "away": "Lafayette",
+   "home": "Penn State",
+   "h1": null,
+   "why": "started",
+   "done": false,
+   "board": null,
+   "lean": null
+  },
+  {
+   "id": "ncaab:401929203",
+   "league": "ncaab",
+   "emoji": "\ud83c\udfc0",
+   "sport": "College Basketball",
+   "season": "regular season",
+   "start": "2026-12-19T19:30Z",
+   "away": "Texas Southern",
+   "home": "Texas St",
+   "h1": null,
+   "why": "started",
+   "done": false,
+   "board": null,
+   "lean": null
+  },
+  {
    "id": "ncaab:401911954",
    "league": "ncaab",
    "emoji": "\ud83c\udfc0",
@@ -591,7 +621,7 @@
    "emoji": "\ud83c\udfd2",
    "h1": {
     "team": "Oilers",
-    "p": 0.359,
+    "p": 0.353,
     "tie": 0.299,
     "name": "1st period"
    },
@@ -608,8 +638,8 @@
     "market": "spread",
     "line": 1.5,
     "odds": -245,
-    "p": 0.702,
-    "win_p": 0.483,
+    "p": 0.712,
+    "win_p": 0.494,
     "reasons": [
      "sharp money moving this way"
     ]
@@ -1054,7 +1084,7 @@
    "emoji": "\ud83c\udfc0",
    "h1": {
     "team": "Texas A&M-CC",
-    "p": 0.492,
+    "p": 0.497,
     "tie": 0.044,
     "name": "1st half"
    },
@@ -1068,11 +1098,11 @@
    "lean": {
     "team": "Texas A&M-CC",
     "opp": "Lamar",
-    "market": "spread",
-    "line": -1.5,
-    "odds": 105,
-    "p": 0.52,
-    "win_p": 0.518,
+    "market": "ml",
+    "line": null,
+    "odds": -116,
+    "p": 0.525,
+    "win_p": 0.525,
     "reasons": [
      "the stronger team"
     ]
@@ -1297,7 +1327,7 @@
    "emoji": "\ud83c\udfc8",
    "h1": {
     "team": "Seahawks",
-    "p": 0.774,
+    "p": 0.777,
     "tie": 0.028,
     "name": "1st half"
    },
@@ -1315,7 +1345,7 @@
     "line": -11.5,
     "odds": -108,
     "p": 0.509,
-    "win_p": 0.865,
+    "win_p": 0.868,
     "reasons": [
      "the stronger team",
      "sharp money moving this way",
@@ -1969,7 +1999,7 @@
    "emoji": "\ud83c\udfc0",
    "h1": {
     "team": "Mavericks",
-    "p": 0.6,
+    "p": 0.591,
     "tie": 0.035,
     "name": "1st half"
    },
@@ -1985,9 +2015,9 @@
     "opp": "Bulls",
     "market": "ml",
     "line": null,
-    "odds": -253,
-    "p": 0.674,
-    "win_p": 0.674,
+    "odds": -238,
+    "p": 0.662,
+    "win_p": 0.662,
     "reasons": [
      "the stronger team",
      "opponent on a back-to-back",
@@ -2127,7 +2157,7 @@
    "emoji": "\ud83c\udfc8",
    "h1": {
     "team": "Bills",
-    "p": 0.533,
+    "p": 0.534,
     "tie": 0.039,
     "name": "1st half"
    },
@@ -2585,7 +2615,7 @@
    "emoji": "\ud83c\udfd2",
    "h1": {
     "team": "Flyers",
-    "p": 0.36,
+    "p": 0.376,
     "tie": 0.299,
     "name": "1st period"
    },
@@ -2594,7 +2624,7 @@
    "start": "2026-12-20T18:00Z",
    "away": "Flyers",
    "home": "Bruins",
-   "why": "no_value",
+   "why": "tight",
    "board": null,
    "lean": {
     "team": "Flyers",
@@ -2602,9 +2632,11 @@
     "market": "spread",
     "line": 1.5,
     "odds": -250,
-    "p": 0.735,
-    "win_p": 0.524,
-    "reasons": []
+    "p": 0.761,
+    "win_p": 0.56,
+    "reasons": [
+     "opponent on a back-to-back"
+    ]
    }
   },
   {
@@ -2925,7 +2957,7 @@
     "market": "spread",
     "line": 1.5,
     "odds": -198,
-    "p": 0.64,
+    "p": 0.641,
     "win_p": 0.422,
     "reasons": []
    }
