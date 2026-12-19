@@ -1,17 +1,17 @@
 {
  "all": {
-  "n": 209,
-  "beat": 79,
+  "n": 211,
+  "beat": 81,
   "same": 81,
   "worse": 49,
-  "avg_pts": 0.41
+  "avg_pts": 0.44
  },
  "unit_plays": {
-  "n": 209,
-  "beat": 79,
+  "n": 211,
+  "beat": 81,
   "same": 81,
   "worse": 49,
-  "avg_pts": 0.41
+  "avg_pts": 0.44
  },
  "by_kind": {
   "dog": {
@@ -29,11 +29,11 @@
    "avg_pts": 1.01
   },
   "play": {
-   "n": 145,
-   "beat": 56,
+   "n": 147,
+   "beat": 58,
    "same": 55,
    "worse": 34,
-   "avg_pts": 0.4
+   "avg_pts": 0.44
   },
   "solo": {
    "n": 1,
@@ -59,11 +59,11 @@
    "avg_pts": 1.0
   },
   "ncaab": {
-   "n": 49,
-   "beat": 21,
+   "n": 51,
+   "beat": 23,
    "same": 15,
    "worse": 13,
-   "avg_pts": 0.3
+   "avg_pts": 0.43
   },
   "ncaaf": {
    "n": 45,
@@ -3244,6 +3244,34 @@
    "odds": -114,
    "close": -115,
    "pts": 0.2,
+   "units": 0.5,
+   "result": "lost"
+  },
+  {
+   "date": "2026-12-18",
+   "kind": "play",
+   "lean": false,
+   "league": "ncaab",
+   "team": "Niagara",
+   "market": "ml",
+   "line": null,
+   "odds": -142,
+   "close": -177,
+   "pts": 5.2,
+   "units": 2.0,
+   "result": "lost"
+  },
+  {
+   "date": "2026-12-18",
+   "kind": "play",
+   "lean": false,
+   "league": "ncaab",
+   "team": "Drake",
+   "market": "spread",
+   "line": 3.5,
+   "odds": -105,
+   "close": -114,
+   "pts": 2.1,
    "units": 0.5,
    "result": "lost"
   }
