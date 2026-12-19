@@ -1,25 +1,25 @@
 {
  "all": {
-  "n": 211,
+  "n": 212,
   "beat": 81,
   "same": 81,
-  "worse": 49,
-  "avg_pts": 0.44
+  "worse": 50,
+  "avg_pts": 0.43
  },
  "unit_plays": {
-  "n": 211,
+  "n": 212,
   "beat": 81,
   "same": 81,
-  "worse": 49,
-  "avg_pts": 0.44
+  "worse": 50,
+  "avg_pts": 0.43
  },
  "by_kind": {
   "dog": {
-   "n": 45,
+   "n": 46,
    "beat": 13,
    "same": 21,
-   "worse": 11,
-   "avg_pts": 0.2
+   "worse": 12,
+   "avg_pts": 0.17
   },
   "lock": {
    "n": 18,
@@ -80,11 +80,11 @@
    "avg_pts": 0.56
   },
   "nhl": {
-   "n": 69,
+   "n": 70,
    "beat": 24,
    "same": 29,
-   "worse": 16,
-   "avg_pts": 0.36
+   "worse": 17,
+   "avg_pts": 0.33
   }
  },
  "lock_by_size": {
@@ -3245,6 +3245,20 @@
    "close": -115,
    "pts": 0.2,
    "units": 0.5,
+   "result": "lost"
+  },
+  {
+   "date": "2026-12-18",
+   "kind": "dog",
+   "lean": false,
+   "league": "nhl",
+   "team": "Avalanche",
+   "market": "ml",
+   "line": null,
+   "odds": 100,
+   "close": 105,
+   "pts": -1.2,
+   "units": 2.0,
    "result": "lost"
   },
   {
