@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-19T02:22Z",
+ "updated": "2026-12-19T02:27Z",
  "games": [
   {
    "id": "ncaab:401920755",
@@ -607,8 +607,8 @@
    "away": "Miss Valley St",
    "home": "Tulane",
    "h1": null,
-   "why": "started",
-   "done": false,
+   "why": "final",
+   "done": true,
    "board": null,
    "lean": null
   },
@@ -908,124 +908,6 @@
    "done": false,
    "board": null,
    "lean": null
-  },
-  {
-   "id": "ncaab:401917577",
-   "league": "ncaab",
-   "emoji": "\ud83c\udfc0",
-   "h1": {
-    "team": "Saint Mary's",
-    "p": 0.92,
-    "tie": 0.015,
-    "name": "1st half"
-   },
-   "sport": "College Basketball",
-   "season": "regular season",
-   "start": "2026-12-19T03:00Z",
-   "away": "Iona",
-   "home": "Saint Mary's",
-   "why": "coin_flip",
-   "board": null,
-   "lean": {
-    "team": "Iona",
-    "opp": "Saint Mary's",
-    "market": "spread",
-    "line": 21.5,
-    "odds": -116,
-    "p": 0.509,
-    "win_p": 0.028,
-    "reasons": [
-     "sharp money moving this way"
-    ]
-   }
-  },
-  {
-   "id": "nhl:401892960",
-   "league": "nhl",
-   "emoji": "\ud83c\udfd2",
-   "h1": {
-    "team": "Golden Knights",
-    "p": 0.405,
-    "tie": 0.297,
-    "name": "1st period"
-   },
-   "sport": "NHL",
-   "season": "regular season",
-   "start": "2026-12-19T03:00Z",
-   "away": "Islanders",
-   "home": "Golden Knights",
-   "why": "no_value",
-   "board": null,
-   "lean": {
-    "team": "Islanders",
-    "opp": "Golden Knights",
-    "market": "spread",
-    "line": 1.5,
-    "odds": -175,
-    "p": 0.613,
-    "win_p": 0.395,
-    "reasons": []
-   }
-  },
-  {
-   "id": "ncaab:401929626",
-   "league": "ncaab",
-   "emoji": "\ud83c\udfc0",
-   "h1": {
-    "team": "New Mexico",
-    "p": 0.597,
-    "tie": 0.042,
-    "name": "1st half"
-   },
-   "sport": "College Basketball",
-   "season": "regular season",
-   "start": "2026-12-19T03:00Z",
-   "away": "New Mexico",
-   "home": "UC Irvine",
-   "why": "tight",
-   "board": null,
-   "lean": {
-    "team": "New Mexico",
-    "opp": "UC Irvine",
-    "market": "ml",
-    "line": null,
-    "odds": -210,
-    "p": 0.657,
-    "win_p": 0.657,
-    "reasons": [
-     "the stronger team",
-     "rolling off a blowout win",
-     "the turnover matchup is ours by 5.9 a 100 possessions (what each team forces against what it gives away) - the dog on the wrong end of that lost -17% to its price (5 of 5 seasons)"
-    ]
-   }
-  },
-  {
-   "id": "ncaab:401911477",
-   "league": "ncaab",
-   "emoji": "\ud83c\udfc0",
-   "h1": {
-    "team": "Stanford",
-    "p": 0.807,
-    "tie": 0.029,
-    "name": "1st half"
-   },
-   "sport": "College Basketball",
-   "season": "regular season",
-   "start": "2026-12-19T03:00Z",
-   "away": "San Jos\u00e9 St",
-   "home": "Stanford",
-   "why": "coin_flip",
-   "board": null,
-   "lean": {
-    "team": "San Jos\u00e9 St",
-    "opp": "Stanford",
-    "market": "spread",
-    "line": 11.5,
-    "odds": -110,
-    "p": 0.513,
-    "win_p": 0.113,
-    "reasons": []
-   }
   },
   {
    "id": "ncaab:401917578",
