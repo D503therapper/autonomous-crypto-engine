@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-19T23:24Z",
+ "updated": "2026-12-19T23:26Z",
  "games": [
   {
    "id": "nhl:401892961",
@@ -908,8 +908,8 @@
    "away": "Alabama A&M",
    "home": "Tennessee St",
    "h1": null,
-   "why": "started",
-   "done": false,
+   "why": "final",
+   "done": true,
    "board": null,
    "lean": null
   },
@@ -967,8 +967,8 @@
    "away": "LSU N Orleans",
    "home": "Hou Christian",
    "h1": null,
-   "why": "started",
-   "done": false,
+   "why": "final",
+   "done": true,
    "board": null,
    "lean": null
   },
@@ -1301,244 +1301,59 @@
    }
   },
   {
-   "id": "nhl:401892965",
-   "league": "nhl",
-   "emoji": "\ud83c\udfd2",
-   "h1": {
-    "team": "Capitals",
-    "p": 0.423,
-    "tie": 0.294,
-    "name": "1st period"
-   },
-   "sport": "NHL",
-   "season": "regular season",
-   "start": "2026-12-20T00:00Z",
-   "away": "Blues",
-   "home": "Capitals",
-   "why": "no_value",
-   "board": null,
-   "lean": {
-    "team": "Capitals",
-    "opp": "Blues",
-    "market": "ml",
-    "line": null,
-    "odds": -205,
-    "p": 0.648,
-    "win_p": 0.648,
-    "reasons": [
-     "sharp money moving this way",
-     "the stronger team"
-    ]
-   }
-  },
-  {
-   "id": "nhl:401892967",
-   "league": "nhl",
-   "emoji": "\ud83c\udfd2",
-   "h1": {
-    "team": "Wild",
-    "p": 0.399,
-    "tie": 0.297,
-    "name": "1st period"
-   },
-   "sport": "NHL",
-   "season": "regular season",
-   "start": "2026-12-20T00:00Z",
-   "away": "Canadiens",
-   "home": "Wild",
-   "why": "no_value",
-   "board": null,
-   "lean": {
-    "team": "Canadiens",
-    "opp": "Wild",
-    "market": "spread",
-    "line": 1.5,
-    "odds": -185,
-    "p": 0.624,
-    "win_p": 0.405,
-    "reasons": []
-   }
-  },
-  {
-   "id": "nhl:401892966",
-   "league": "nhl",
-   "emoji": "\ud83c\udfd2",
-   "h1": {
-    "team": "Kings",
-    "p": 0.358,
-    "tie": 0.299,
-    "name": "1st period"
-   },
-   "sport": "NHL",
-   "season": "regular season",
-   "start": "2026-12-20T00:00Z",
-   "away": "Kings",
-   "home": "Blue Jackets",
-   "why": "no_value",
-   "board": null,
-   "lean": {
-    "team": "Blue Jackets",
-    "opp": "Kings",
-    "market": "spread",
-    "line": 1.5,
-    "odds": -278,
-    "p": 0.698,
-    "win_p": 0.484,
-    "reasons": []
-   }
-  },
-  {
    "id": "nhl:401892964",
    "league": "nhl",
    "emoji": "\ud83c\udfd2",
-   "h1": {
-    "team": "Lightning",
-    "p": 0.38,
-    "tie": 0.299,
-    "name": "1st period"
-   },
    "sport": "NHL",
    "season": "regular season",
    "start": "2026-12-20T00:00Z",
    "away": "Lightning",
    "home": "Maple Leafs",
+   "h1": null,
    "why": "on_board",
+   "done": false,
    "board": "play",
    "lean": {
-    "team": "Maple Leafs",
-    "opp": "Lightning",
-    "market": "spread",
-    "line": 1.5,
-    "odds": -225,
-    "p": 0.655,
-    "win_p": 0.437,
-    "reasons": [
-     "sharp money moving this way"
-    ]
-   }
-  },
-  {
-   "id": "nba:401910146",
-   "league": "nba",
-   "emoji": "\ud83c\udfc0",
-   "h1": {
-    "team": "Hawks",
-    "p": 0.534,
-    "tie": 0.036,
-    "name": "1st half"
-   },
-   "sport": "NBA",
-   "season": "regular season",
-   "start": "2026-12-20T00:00Z",
-   "away": "Magic",
-   "home": "Hawks",
-   "why": "tight",
-   "board": null,
-   "lean": {
-    "team": "Hawks",
-    "opp": "Magic",
+    "team": "Lightning",
+    "opp": "Maple Leafs",
     "market": "ml",
     "line": null,
-    "odds": -160,
-    "p": 0.579,
-    "win_p": 0.579,
+    "odds": -148,
+    "p": 0.59,
+    "win_p": 0.59,
     "reasons": [
      "the stronger team",
-     "opponent on a back-to-back",
-     "wins inside - the glass / few 3s (beat its price 3 of 3 seasons)"
-    ]
-   }
-  },
-  {
-   "id": "ncaab:401918964",
-   "league": "ncaab",
-   "emoji": "\ud83c\udfc0",
-   "h1": {
-    "team": "Ole Miss",
-    "p": 0.666,
-    "tie": 0.039,
-    "name": "1st half"
-   },
-   "sport": "College Basketball",
-   "season": "regular season",
-   "start": "2026-12-20T00:00Z",
-   "away": "NC State",
-   "home": "Ole Miss",
-   "why": "tight",
-   "board": null,
-   "lean": {
-    "team": "Ole Miss",
-    "opp": "NC State",
-    "market": "ml",
-    "line": null,
-    "odds": -260,
-    "p": 0.739,
-    "win_p": 0.739,
-    "reasons": [
-     "the stronger team",
-     "rolling off a blowout win",
-     "opponent's body clock is off"
-    ]
-   }
-  },
-  {
-   "id": "ncaab:401921761",
-   "league": "ncaab",
-   "emoji": "\ud83c\udfc0",
-   "h1": {
-    "team": "Utah",
-    "p": 0.62,
-    "tie": 0.041,
-    "name": "1st half"
-   },
-   "sport": "College Basketball",
-   "season": "regular season",
-   "start": "2026-12-20T00:00Z",
-   "away": "Sam Houston",
-   "home": "Utah",
-   "why": "tight",
-   "board": null,
-   "lean": {
-    "team": "Utah",
-    "opp": "Sam Houston",
-    "market": "ml",
-    "line": null,
-    "odds": -218,
-    "p": 0.683,
-    "win_p": 0.683,
-    "reasons": [
-     "altitude edge",
-     "opponent's body clock is off",
-     "the other side has beaten its spreads by 12.8 more a game this season - the market chases that too far (8 of 8 seasons)"
-    ]
+     "opponent drama: family/personal"
+    ],
+    "result": null
    }
   },
   {
    "id": "nhl:401892968",
    "league": "nhl",
    "emoji": "\ud83c\udfd2",
-   "h1": {
-    "team": "Stars",
-    "p": 0.389,
-    "tie": 0.298,
-    "name": "1st period"
-   },
    "sport": "NHL",
    "season": "regular season",
    "start": "2026-12-20T00:00Z",
    "away": "Stars",
    "home": "Jets",
+   "h1": null,
    "why": "on_board",
+   "done": false,
    "board": "play",
    "lean": {
-    "team": "Jets",
-    "opp": "Stars",
-    "market": "spread",
-    "line": 1.5,
-    "odds": -218,
-    "p": 0.637,
-    "win_p": 0.418,
-    "reasons": []
+    "team": "Stars",
+    "opp": "Jets",
+    "market": "ml",
+    "line": null,
+    "odds": -142,
+    "p": 0.58,
+    "win_p": 0.58,
+    "reasons": [
+     "the stronger team",
+     "sharp money moving this way"
+    ],
+    "result": null
    }
   },
   {
