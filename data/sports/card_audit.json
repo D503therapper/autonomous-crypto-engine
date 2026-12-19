@@ -1,36 +1,56 @@
 {
- "at": "2026-12-18T18:22Z",
- "bad_cards": 0,
- "by_class": {},
- "cards": 5,
+ "at": "2026-12-19T18:01Z",
+ "bad_cards": 1,
+ "by_class": {
+  "short": 1
+ },
+ "cards": 8,
  "double_check": {
-  "cards": 3,
-  "claims": 6,
-  "confirmed": 2,
+  "cards": 7,
+  "claims": 10,
+  "confirmed": 7,
   "disagree": [],
   "single": [
-   "Avalanche card (2026-12-18): Logan O'Connor out - only ESPN says so",
-   "Avalanche card (2026-12-18): Mackenzie Blackwood out - only ESPN says so",
-   "Avalanche card (2026-12-18): Trent Miner out - only ESPN says so",
-   "Drake card (2026-12-18): the price -105 - no second source lists this game"
+   "Ohio State card (2026-12-19): Parker Jr. out - only one source says so",
+   "Ohio State card (2026-12-19): Council Jr. out - only one source says so",
+   "Ohio State card (2026-12-19): G. Mordini out - only Covers says so"
   ],
   "unconfirmed": [],
   "waiting": []
  },
- "lines": 31,
- "problems": [],
+ "lines": 53,
+ "problems": [
+  {
+   "class": "short",
+   "date": "2026-12-19",
+   "kind": "play",
+   "league": "ncaab",
+   "line": "",
+   "team": "Lindenwood",
+   "why": "a short card: 4 fact lines on a unit play, the floor is 6 - the engine holds no more facts for this side (a new season, a team we don't fully see, or a side with little going for it but the price)"
+  }
+ ],
  "quality": {
-  "avg_facts": 3.8,
-  "cards": 5,
-  "cards_that_say_why": 3,
-  "matchup_lines": 2,
+  "avg_facts": 4.5,
+  "cards": 8,
+  "cards_that_say_why": 6,
+  "matchup_lines": 11,
   "no_why": [],
-  "reason_lines": 5,
+  "reason_lines": 9,
   "score": 100,
-  "short": [],
+  "short": [
+   {
+    "date": "2026-12-19",
+    "facts": 4,
+    "floor": 6,
+    "league": "ncaab",
+    "team": "Lindenwood",
+    "why": "the engine holds no more facts for this side (a new season, a team we don't fully see, or a side with little going for it but the price)"
+   }
+  ],
   "shown": {},
   "thin": 0,
-  "under_floor": 0,
+  "under_floor": 1,
   "worst": [],
   "written": {}
  },

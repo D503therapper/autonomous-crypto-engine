@@ -1,16 +1,18 @@
 {
- "at": "2026-12-18T18:27Z",
+ "at": "2026-12-19T18:14Z",
  "fixes": [],
- "problems": [],
+ "problems": [
+  "live tennis points: none of 1 live matches has points + server on the 1-second route",
+  "card audit: SHORT CARD - Lindenwood (2026-12-19): a short card: 4 fact lines on a unit play, the floor is 6 - the engine holds no more facts for this side (a new season, a team we don't fully see, or a side with little going for it but the price)"
+ ],
  "ok": [
-  "live watcher fresh (14s)",
+  "live watcher fresh (4s)",
   "every finished pick graded",
   "scores route up (200)",
   "question box answers",
-  "card audit: 5 live cards, 31 lines - nothing false, outdated or senseless",
-  "double check: 6 injury / starter / price claims on 3 live cards - 2 confirmed by a second source, 4 single-sourced, 0 waiting on a game-day word \u00b7 single: Avalanche card (2026-12-18): Logan O'Connor out - only ESPN says so; Avalanche card (2026-12-18): Mackenzie Blackwood out - only ESPN says so; Avalanche card (2026-12-18): Trent Miner out - only ESPN says so; Drake card (2026-12-18): the price -105 - no second source lists this game",
-  "card quality: 100/100 on 5 live cards (bad lines the write-up put on them: 0, thin cards: 0, fact lines a card: 3.8, unit cards under the floor: 0)",
-  "slate check: all 64 of today's games named, priced and looked at",
+  "double check: 10 injury / starter / price claims on 7 live cards - 7 confirmed by a second source, 3 single-sourced, 0 waiting on a game-day word \u00b7 single: Ohio State card (2026-12-19): Parker Jr. out - only one source says so; Ohio State card (2026-12-19): Council Jr. out - only one source says so; Ohio State card (2026-12-19): G. Mordini out - only Covers says so",
+  "card quality: 100/100 on 8 live cards (bad lines the write-up put on them: 0, thin cards: 0, fact lines a card: 4.5, unit cards under the floor: 1)",
+  "slate check: all 109 of today's games named, priced and looked at",
   "no failed workflows",
   "alerts: engine key works",
   "tennis live prices: 0 live lines, 0 fresh",
@@ -19,12 +21,186 @@
   "every upcoming game has its real teams",
   "studies ran 1h ago",
   "simulator ran 1h ago",
-  "engine ran 17 min ago",
+  "engine ran 25 min ago",
   "pacer running",
   "tennis slate on time",
   "main board up"
  ],
  "history": [
+  {
+   "at": "2026-12-19T18:14Z",
+   "fixes": [],
+   "problems": [
+    "live tennis points: none of 1 live matches has points + server on the 1-second route",
+    "card audit: SHORT CARD - Lindenwood (2026-12-19): a short card: 4 fact lines on a unit play, the floor is 6 - the engine holds no more facts for this side (a new season, a team we don't fully see, or a side with little going for it but the price)"
+   ]
+  },
+  {
+   "at": "2026-12-19T17:28Z",
+   "fixes": [],
+   "problems": [
+    "card audit: SHORT CARD - Lindenwood (2026-12-19): a short card: 4 fact lines on a unit play, the floor is 6 - the engine holds no more facts for this side (a new season, a team we don't fully see, or a side with little going for it but the price)"
+   ]
+  },
+  {
+   "at": "2026-12-19T16:42Z",
+   "fixes": [],
+   "problems": [
+    "live tennis points: none of 1 live matches has points + server on the 1-second route",
+    "card audit: SHORT CARD - Lindenwood (2026-12-19): a short card: 4 fact lines on a unit play, the floor is 6 - the engine holds no more facts for this side (a new season, a team we don't fully see, or a side with little going for it but the price)"
+   ]
+  },
+  {
+   "at": "2026-12-19T15:09Z",
+   "fixes": [],
+   "problems": []
+  },
+  {
+   "at": "2026-12-19T14:44Z",
+   "fixes": [
+    "simulator overdue (9h) - started sports_sims.yml"
+   ],
+   "problems": [
+    "simulator last ran 9h ago - restarted"
+   ]
+  },
+  {
+   "at": "2026-12-19T14:23Z",
+   "fixes": [
+    "studies overdue (10h) - started sports_studies.yml"
+   ],
+   "problems": [
+    "studies last ran 10h ago - restarted"
+   ]
+  },
+  {
+   "at": "2026-12-19T13:37Z",
+   "fixes": [],
+   "problems": []
+  },
+  {
+   "at": "2026-12-19T12:51Z",
+   "fixes": [],
+   "problems": []
+  },
+  {
+   "at": "2026-12-19T11:20Z",
+   "fixes": [],
+   "problems": []
+  },
+  {
+   "at": "2026-12-19T10:34Z",
+   "fixes": [],
+   "problems": []
+  },
+  {
+   "at": "2026-12-19T09:01Z",
+   "fixes": [],
+   "problems": []
+  },
+  {
+   "at": "2026-12-19T08:42Z",
+   "fixes": [],
+   "problems": []
+  },
+  {
+   "at": "2026-12-19T08:15Z",
+   "fixes": [],
+   "problems": []
+  },
+  {
+   "at": "2026-12-19T07:29Z",
+   "fixes": [],
+   "problems": []
+  },
+  {
+   "at": "2026-12-19T06:43Z",
+   "fixes": [],
+   "problems": []
+  },
+  {
+   "at": "2026-12-19T05:57Z",
+   "fixes": [],
+   "problems": []
+  },
+  {
+   "at": "2026-12-19T05:11Z",
+   "fixes": [],
+   "problems": []
+  },
+  {
+   "at": "2026-12-19T04:25Z",
+   "fixes": [],
+   "problems": []
+  },
+  {
+   "at": "2026-12-19T02:51Z",
+   "fixes": [],
+   "problems": [
+    "sources down (the backups took over): betrivers:nhl:1028410705 HTTP 404"
+   ]
+  },
+  {
+   "at": "2026-12-19T02:43Z",
+   "fixes": [],
+   "problems": [
+    "sources down (the backups took over): betrivers:nhl:1028410705 HTTP 404"
+   ]
+  },
+  {
+   "at": "2026-12-19T01:15Z",
+   "fixes": [],
+   "problems": []
+  },
+  {
+   "at": "2026-12-19T01:13Z",
+   "fixes": [],
+   "problems": []
+  },
+  {
+   "at": "2026-12-18T23:40Z",
+   "fixes": [],
+   "problems": []
+  },
+  {
+   "at": "2026-12-18T23:09Z",
+   "fixes": [],
+   "problems": []
+  },
+  {
+   "at": "2026-12-18T23:06Z",
+   "fixes": [],
+   "problems": []
+  },
+  {
+   "at": "2026-12-18T23:04Z",
+   "fixes": [],
+   "problems": []
+  },
+  {
+   "at": "2026-12-18T21:31Z",
+   "fixes": [],
+   "problems": [
+    "workflow failed: health 2026-12-18T19:58 https://github.com/D503therapper/autonomous-crypto-engine/actions/runs/50377001578"
+   ]
+  },
+  {
+   "at": "2026-12-18T20:51Z",
+   "fixes": [],
+   "problems": [
+    "workflow failed: health 2026-12-18T19:58 https://github.com/D503therapper/autonomous-crypto-engine/actions/runs/50377001578"
+   ]
+  },
+  {
+   "at": "2026-12-18T19:19Z",
+   "fixes": [],
+   "problems": []
+  },
+  {
+   "at": "2026-12-18T19:13Z",
+   "fixes": [],
+   "problems": []
+  },
   {
    "at": "2026-12-18T18:27Z",
    "fixes": [],
@@ -276,215 +452,6 @@
   },
   {
    "at": "2026-12-17T05:52Z",
-   "fixes": [],
-   "problems": []
-  },
-  {
-   "at": "2026-12-17T05:26Z",
-   "fixes": [],
-   "problems": []
-  },
-  {
-   "at": "2026-12-17T03:54Z",
-   "fixes": [],
-   "problems": []
-  },
-  {
-   "at": "2026-12-17T03:34Z",
-   "fixes": [],
-   "problems": []
-  },
-  {
-   "at": "2026-12-17T02:20Z",
-   "fixes": [],
-   "problems": [
-    "sources down (the backups took over): betrivers:nba:1028754370 HTTP 404"
-   ]
-  },
-  {
-   "at": "2026-12-17T02:17Z",
-   "fixes": [],
-   "problems": [
-    "sources down (the backups took over): betrivers:nba:1028754370 HTTP 404"
-   ]
-  },
-  {
-   "at": "2026-12-17T00:43Z",
-   "fixes": [],
-   "problems": [
-    "card audit: SHORT CARD - Bowling Green (2026-12-16): a short card: 5 fact lines on a unit play, the floor is 6 - the engine holds no more facts for this side (a new season, a team we don't fully see, or a side with little going for it but the price)"
-   ]
-  },
-  {
-   "at": "2026-12-16T23:12Z",
-   "fixes": [],
-   "problems": [
-    "card audit: SHORT CARD - Bowling Green (2026-12-16): a short card: 5 fact lines on a unit play, the floor is 6 - the engine holds no more facts for this side (a new season, a team we don't fully see, or a side with little going for it but the price)"
-   ]
-  },
-  {
-   "at": "2026-12-16T22:48Z",
-   "fixes": [],
-   "problems": [
-    "card audit: SHORT CARD - Bowling Green (2026-12-16): a short card: 5 fact lines on a unit play, the floor is 6 - the engine holds no more facts for this side (a new season, a team we don't fully see, or a side with little going for it but the price)"
-   ]
-  },
-  {
-   "at": "2026-12-16T22:26Z",
-   "fixes": [],
-   "problems": [
-    "card audit: SHORT CARD - Bowling Green (2026-12-16): a short card: 5 fact lines on a unit play, the floor is 6 - the engine holds no more facts for this side (a new season, a team we don't fully see, or a side with little going for it but the price)"
-   ]
-  },
-  {
-   "at": "2026-12-16T21:40Z",
-   "fixes": [],
-   "problems": [
-    "card audit: SHORT CARD - Bowling Green (2026-12-16): a short card: 5 fact lines on a unit play, the floor is 6 - the engine holds no more facts for this side (a new season, a team we don't fully see, or a side with little going for it but the price)"
-   ]
-  },
-  {
-   "at": "2026-12-16T20:54Z",
-   "fixes": [
-    "studies overdue (9h) - started sports_studies.yml"
-   ],
-   "problems": [
-    "live tennis points: none of 1 live matches has points + server on the 1-second route",
-    "card audit: SHORT CARD - Bowling Green (2026-12-16): a short card: 5 fact lines on a unit play, the floor is 6 - the engine holds no more facts for this side (a new season, a team we don't fully see, or a side with little going for it but the price)",
-    "studies last ran 9h ago - restarted"
-   ]
-  },
-  {
-   "at": "2026-12-16T20:07Z",
-   "fixes": [],
-   "problems": [
-    "live tennis scores: tennis Timofeeva vs Minnen: no points for 746s",
-    "live tennis points: none of 1 live matches has points + server on the 1-second route",
-    "card audit: SHORT CARD - Bowling Green (2026-12-16): a short card: 5 fact lines on a unit play, the floor is 6 - the engine holds no more facts for this side (a new season, a team we don't fully see, or a side with little going for it but the price)"
-   ]
-  },
-  {
-   "at": "2026-12-16T18:36Z",
-   "fixes": [],
-   "problems": [
-    "live tennis scores: tennis Boulard vs Pigato: no points for 1139s",
-    "live tennis points: none of 1 live matches has points + server on the 1-second route",
-    "card audit: SHORT CARD - Bowling Green (2026-12-16): a short card: 5 fact lines on a unit play, the floor is 6 - the engine holds no more facts for this side (a new season, a team we don't fully see, or a side with little going for it but the price)"
-   ]
-  },
-  {
-   "at": "2026-12-16T17:49Z",
-   "fixes": [],
-   "problems": [
-    "card audit: SHORT CARD - Bowling Green (2026-12-16): a short card: 5 fact lines on a unit play, the floor is 6 - the engine holds no more facts for this side (a new season, a team we don't fully see, or a side with little going for it but the price)"
-   ]
-  },
-  {
-   "at": "2026-12-16T17:03Z",
-   "fixes": [],
-   "problems": [
-    "card audit: SHORT CARD - Bowling Green (2026-12-16): a short card: 5 fact lines on a unit play, the floor is 6 - the engine holds no more facts for this side (a new season, a team we don't fully see, or a side with little going for it but the price)"
-   ]
-  },
-  {
-   "at": "2026-12-16T15:31Z",
-   "fixes": [],
-   "problems": [
-    "live tennis scores: tennis Jacquemot vs Tormo: no points for 2673s",
-    "live tennis points: none of 1 live matches has points + server on the 1-second route"
-   ]
-  },
-  {
-   "at": "2026-12-16T14:56Z",
-   "fixes": [],
-   "problems": [
-    "live tennis scores: tennis Jacquemot vs Tormo: no points for 614s",
-    "live tennis points: none of 1 live matches has points + server on the 1-second route"
-   ]
-  },
-  {
-   "at": "2026-12-16T14:45Z",
-   "fixes": [],
-   "problems": [
-    "live tennis points: none of 1 live matches has points + server on the 1-second route"
-   ]
-  },
-  {
-   "at": "2026-12-16T14:00Z",
-   "fixes": [],
-   "problems": [
-    "live tennis points: none of 1 live matches has points + server on the 1-second route"
-   ]
-  },
-  {
-   "at": "2026-12-16T12:28Z",
-   "fixes": [],
-   "problems": [
-    "live tennis scores: tennis Avdeeva vs Zhang Shuai: no points for 1617s",
-    "live tennis points: none of 1 live matches has points + server on the 1-second route"
-   ]
-  },
-  {
-   "at": "2026-12-16T11:46Z",
-   "fixes": [],
-   "problems": [
-    "live tennis scores: tennis Valdmannova vs Smith: no points for 209s",
-    "live tennis points: none of 1 live matches has points + server on the 1-second route"
-   ]
-  },
-  {
-   "at": "2026-12-16T10:11Z",
-   "fixes": [],
-   "problems": [
-    "live tennis scores: tennis Valdmannova vs Smith: no points for 2628s",
-    "live tennis points: none of 1 live matches has points + server on the 1-second route"
-   ]
-  },
-  {
-   "at": "2026-12-16T09:25Z",
-   "fixes": [],
-   "problems": [
-    "live tennis points: none of 1 live matches has points + server on the 1-second route"
-   ]
-  },
-  {
-   "at": "2026-12-16T07:53Z",
-   "fixes": [],
-   "problems": []
-  },
-  {
-   "at": "2026-12-16T07:06Z",
-   "fixes": [],
-   "problems": []
-  },
-  {
-   "at": "2026-12-16T06:21Z",
-   "fixes": [],
-   "problems": []
-  },
-  {
-   "at": "2026-12-16T05:35Z",
-   "fixes": [],
-   "problems": []
-  },
-  {
-   "at": "2026-12-16T04:49Z",
-   "fixes": [
-    "studies overdue (9h) - started sports_studies.yml",
-    "simulator overdue (9h) - started sports_sims.yml"
-   ],
-   "problems": [
-    "studies last ran 9h ago - restarted",
-    "simulator last ran 9h ago - restarted"
-   ]
-  },
-  {
-   "at": "2026-12-16T03:17Z",
-   "fixes": [],
-   "problems": []
-  },
-  {
-   "at": "2026-12-16T03:14Z",
    "fixes": [],
    "problems": []
   }

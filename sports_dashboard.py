@@ -798,6 +798,7 @@ def pct_ok(text):
 
 
 _LATEST = re.compile(r"^📅 [^:]+: (.*)$")
+LATEST_WORDS_OK = True     # 📅 12/19: latest_ok judges only the old "W 4-1 vs" format; False = the old cut again
 _RES = re.compile(r" ([WLT]) \d+-\d+ (?:vs|@) ")
 
 
@@ -810,6 +811,13 @@ def latest_ok(line):
         return True
     parts = m.group(1).split(" · ")
     res = [(_RES.search(x) or [None, None])[1] for x in parts]
+    if LATEST_WORDS_OK and not any(res):                 # 📅 12/19 board check: a last-game line said in WORDS ("Coastal
+        return True                                      # got a 90-77 win over GA Southern · Troy took a 73-70 loss to
+    #   Louisiana Tech") carries no "W 90-77 vs" token, so this 9/30 rule read it as "not a win" and the page cut it on
+    #   every render, silently - 24 true lines for our side on posted cards, 20 since the 11/19 sweep put the pool in words
+    #   (the file counted them toward the floor, the page showed a line fewer; on the Coastal card it was the only line
+    #   that said the favorite lost its last game - a reason the dog read carries). The pool writes it only for OUR win
+    #   and THEIR loss; the card check (knocks_us / for_us / said_twice) judges it like any other line.
     return res[0] == "W" and (len(res) < 2 or res[1] == "L")
 
 

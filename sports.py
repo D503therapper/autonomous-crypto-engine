@@ -202,6 +202,31 @@ HOLD_MEMORY_H = 72                   # The hockey "2+ out" no-units hold (hurt) 
 #   the board_ran pattern: a test or a preview that does not save the model writes nothing). None = off.
 
 
+HOLD_CLEAN_SPAN_FROM = "2026-12-20"   # ⏳ 12/19 daily studies (the board check): THE TWO CLEAN READS MUST BE 90 MINUTES APART.
+HOLD_CLEAN_SPAN_MIN = 90              # The 12/19 Lightning -148 half a unit: held 12/17 ("2 players out"), clean at the 16:00
+#   UTC board (kept one read, as the 12/3 rule wants), clean again at 16:41 - the live watcher's grader, 41 minutes on, a
+#   second job reading the same feed - and it posted; at 17:57 the feed listed Yanni Gourde and Emil Lilleberg (a man who
+#   has not played since before 12/8 - he was never back) and the card's own update line named the #1 goalie Andrei
+#   Vasilevskiy: the hold was back 76 minutes after the post. Eight sides came "off the report" in that one 16:00 read.
+#   Two reads 41 minutes apart by two jobs are one look at a quiet feed, not two. From the games of this Pacific day the
+#   second clean read clears a hold only when it comes HOLD_CLEAN_SPAN_MIN minutes or more after the first clean one
+#   (the memory keeps "clean_at"); sooner = still held, the same men named. A hold kept a little longer, never a pick
+#   changed: a posted pick is untouched, no read / price / size moves, a man in a box score since still clears it at
+#   once, and a side that really got its men back posts on the first run 90 minutes on. None = any second read clears.
+
+
+def hold_clean_short(rec, now, iso):
+    """⏳ 12/19: is this second clean read too soon after the first one (under HOLD_CLEAN_SPAN_MIN minutes) to clear the
+    hold? A memory with no "clean_at" (written before the rule) = no."""
+    if not HOLD_CLEAN_SPAN_FROM or (iso or "") < HOLD_CLEAN_SPAN_FROM or not rec.get("clean_at"):
+        return False
+    try:
+        first = datetime.strptime(rec["clean_at"][:16], "%Y-%m-%dT%H:%M").replace(tzinfo=timezone.utc)
+    except (TypeError, ValueError):
+        return False
+    return (now - first).total_seconds() < HOLD_CLEAN_SPAN_MIN * 60
+
+
 def hold_played_since(league, team_id, men, since):
     """Has one of `men` been in a box score of this team's that started after `since` ("YYYY-MM-DDTHH:MMZ")? Then he
     is back and the remembered hold is old news. Can't read the boxes = no."""
@@ -246,11 +271,18 @@ def hold_memory(cands, model, now, iso):
         except (KeyError, TypeError, ValueError):
             age = 1e9
         lg, tid = key.split("|", 1)
-        if age > HOLD_MEMORY_H or rec.get("clean") or \
-                hold_played_since(lg, tid, rec.get("men") or [], rec.get("at") or ""):
+        played = hold_played_since(lg, tid, rec.get("men") or [], rec.get("at") or "")
+        if rec.get("clean") and not played and age <= HOLD_MEMORY_H and hold_clean_short(rec, now, iso):
+            kept.append(key)                                 # ⏳ 12/19: the second clean read came too soon after the
+            for c in cs:                                     # first - two reads of the same quiet feed are one read
+                c["hurt"] = list(rec["men"])
+                c["hurt_kept"] = True
+            continue
+        if age > HOLD_MEMORY_H or rec.get("clean") or played:
             seen.pop(key, None)                              # two clean reads in a row / old news / he played: cleared
             continue
         rec["clean"] = 1
+        rec["clean_at"] = stamp
         kept.append(key)
         for c in cs:
             c["hurt"] = list(rec["men"])
@@ -1508,6 +1540,7 @@ def candidates(games, model, now=None, day=None, injuries=None):
     mark_last(games, out)                             # 🏈 12/4 daily S4 / S8: the win that didn't cover, the loss that covered, the upset victim (tracker leads)
     mark_building(games, out)                         # 🏟️ 12/5 daily S4 / S1: the college hoops weak building (a fav weight + a spread rank weight) + the early league game (leads)
     mark_1205(games, out, elo)                        # 🪫 12/5 daily S2 / S6 / S7: the NBA short night, the NFL cross-conference game, the game after the best (tracker leads)
+    mark_h1_lean(games, out)                          # 🕐 12/19 daily S1: the first-half moneyline's lean on a college hoops dog (a tracker lead)
     mark_1206(games, out)                             # 👌 12/6 daily S2: the side the card's threes edge would sell (a tracker lead)
     mark_1215(games, out)                             # ☀️ 12/15 daily S2 / S3: the NBA back-to-back that opened with a day game (tracker leads)
     mark_ncaab_ranked_road(games, out, elo.get("ncaab"))   # 🏀 11/3 FABLE: the top-25 team on the road in Nov-Dec (fade)
@@ -6638,6 +6671,48 @@ def mark_sched(games, cands):
                 if x is True:
                     c["longest_price"] = True
         except Exception:                                    # noqa: BLE001 - a weight never breaks the board
+            continue
+
+
+H1_LEAN_LEADS_FROM = "2026-12-20"     # 🕐 12/19 DAILY STUDIES - S1 (sports_h1_lean; results/studies/daily_1219/s1_h1_ml.py): THE
+#   FIRST-HALF MONEYLINE'S LEAN, the re-read the 11/28 study dated for 12/19. 11/28: the college hoops dog +100..+350
+#   the book's first-half moneyline likes MORE than its own full-game price says (the top two fifths of the lean inside
+#   its price bin and floor) -1.7% on 5,403, the rest -11.1% on 6,904 (both halves, a price-matched placebo 0 of 2,000
+#   each way) - "real, not bettable at 8 AM": ESPN's file shows the first-half price near the tip. The hourly pre-tip log
+#   (Action Network's consensus, 11/3 on) says the price IS up at the 8 AM board on 87% of college games (1,167 of
+#   1,341), and on this season's dogs the 11/28 cut reads the same way without proving anything: likes it more 50 of
+#   138 against 46.6 expected (+4.2%), the rest 155 of 406 against 147.8 (-1.0%); three hours before the tip 60 of 157
+#   against 53.3 / 157 of 432 against 157.1; a price-matched set as good 328-703 of 2,000. NO WEIGHT - a TRACKER LEAD
+#   from the games of this Pacific day: mark_h1_lean stamps h1_likes (True / False) on a college hoops moneyline dog
+#   off the log's newest row; sports_leads.daily_1219_tags logs both sides of the cut; the board never reads it.
+#   Judge at 100 graded on the "more" line: 8+ points of ROI over the "less" line = the five checks for a +1 on the
+#   college dog read (the slot's own rows first). None = no stamp.
+
+
+def mark_h1_lean(games, cands):
+    """🕐 12/19 (the tracker only): h1_likes on a college hoops moneyline dog +100..+350 - does the book's first-half
+    moneyline like it more than its full-game price says (sports_h1_lean.likes, the hourly log's newest row)? Unread
+    (no row, no first-half price, a quiet log) = no stamp. Never read by the board."""
+    if not H1_LEAN_LEADS_FROM:
+        return
+    try:
+        import sports_h1_lean as hl
+        rows = hl.latest()
+    except Exception:                                        # noqa: BLE001 - a lead never breaks the board
+        return
+    for c in cands:
+        try:
+            if c.get("league") != "ncaab" or c.get("market") != "ml" or not 100 <= (c.get("odds") or 0) <= 350 \
+                    or c.get("side") not in ("home", "away") or (pt_day(c) or "") < H1_LEAN_LEADS_FROM:
+                continue
+            row = rows.get(c.get("game_id"))
+            if not row:
+                continue
+            g = (games or {}).get(c.get("game_id")) or {}
+            x = hl.likes(row, c["side"], bool(c.get("neutral")) or str(g.get("neutral")) == "1")
+            if x is not None:
+                c["h1_likes"] = bool(x)
+        except Exception:                                    # noqa: BLE001
             continue
 
 

@@ -1,13 +1,13 @@
 {
- "day": "2026-12-18",
+ "day": "2026-12-19",
  "picks": {
-  "dog|nhl:401892959|home|ml": {
-   "key": "dog|nhl:401892959|home|ml",
-   "kind": "dog",
-   "team": "Avalanche",
-   "odds": 100,
+  "play|nhl:401892968|away|ml": {
+   "key": "play|nhl:401892968|away|ml",
+   "kind": "play",
+   "team": "Stars",
+   "odds": -142,
    "league": "nhl",
-   "units": 2.0,
+   "units": 0.5,
    "lean": false,
    "held": false,
    "why": "",
@@ -20,13 +20,13 @@
     "card": "pass"
    }
   },
-  "play|ncaab:401911284|home|ml": {
-   "key": "play|ncaab:401911284|home|ml",
-   "kind": "ncaabmax",
-   "team": "Niagara",
-   "odds": -142,
+  "play|ncaab:401921015|away|ml": {
+   "key": "play|ncaab:401921015|away|ml",
+   "kind": "ncaabplay",
+   "team": "Lindenwood",
+   "odds": 206,
    "league": "ncaab",
-   "units": 2.0,
+   "units": 1.0,
    "lean": false,
    "held": false,
    "why": "",
@@ -41,11 +41,32 @@
     "card": "pass"
    }
   },
-  "play|ncaab:401925777|away|spread": {
-   "key": "play|ncaab:401925777|away|spread",
+  "play|ncaab:401911952|away|ml": {
+   "key": "play|ncaab:401911952|away|ml",
+   "kind": "ncaabplay",
+   "team": "Coastal",
+   "odds": 102,
+   "league": "ncaab",
+   "units": 1.0,
+   "lean": false,
+   "held": false,
+   "why": "",
+   "checks": {
+    "game": "pass",
+    "read": "pass",
+    "price_fresh": "pass",
+    "injuries": "pass",
+    "college_games": "pass",
+    "d1": "pass",
+    "price_2nd": "pass",
+    "card": "pass"
+   }
+  },
+  "play|ncaab:401911954|home|spread": {
+   "key": "play|ncaab:401911954|home|spread",
    "kind": "stackplay",
-   "team": "Drake",
-   "odds": -105,
+   "team": "Southern Miss",
+   "odds": -116,
    "league": "ncaab",
    "units": 0.5,
    "lean": false,
@@ -59,11 +80,55 @@
     "college_games": "pass",
     "d1": "pass",
     "stack": "pass",
-    "price_2nd": "warn: no second source lists this game",
+    "price_2nd": "pass",
+    "card": "pass"
+   }
+  },
+  "play|ncaab:401920573|away|spread": {
+   "key": "play|ncaab:401920573|away|spread",
+   "kind": "stackplay",
+   "team": "Xavier",
+   "odds": -108,
+   "league": "ncaab",
+   "units": 0.5,
+   "lean": false,
+   "held": false,
+   "why": "",
+   "checks": {
+    "game": "pass",
+    "read": "pass",
+    "price_fresh": "pass",
+    "injuries": "pass",
+    "college_games": "pass",
+    "d1": "pass",
+    "stack": "pass",
+    "price_2nd": "pass",
+    "card": "fixed: 1 line(s) rewritten or dropped"
+   }
+  },
+  "play|ncaab:401909793|home|spread": {
+   "key": "play|ncaab:401909793|home|spread",
+   "kind": "stackplay",
+   "team": "Ohio State",
+   "odds": -110,
+   "league": "ncaab",
+   "units": 0.5,
+   "lean": false,
+   "held": false,
+   "why": "",
+   "checks": {
+    "game": "pass",
+    "read": "pass",
+    "price_fresh": "pass",
+    "injuries": "pass",
+    "college_games": "pass",
+    "d1": "pass",
+    "stack": "pass",
+    "price_2nd": "pass",
     "card": "pass"
    }
   }
  },
- "updated": "2026-12-18T16:00Z",
+ "updated": "2026-12-19T16:00Z",
  "held": []
 }

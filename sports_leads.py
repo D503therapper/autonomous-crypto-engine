@@ -579,6 +579,7 @@ def tags(c, sports):
     t += daily_1214_tags(c, sports)                          # 12/14 daily studies: the top scorer who sat, by the result without him + the hockey hold's judge - LEADS
     t += daily_1215_tags(c, sports)                          # 12/15 daily studies: the NBA back-to-back that opened with a day game (a LEAD)
     t += daily_1218_tags(c, sports)                          # 12/18 daily studies: the back-to-back by the first night (the built hockey -1's record) + four LEADS
+    t += daily_1219_tags(c, sports)                          # 12/19 daily studies: the first-half moneyline's lean on a college hoops dog (two LEADS)
     t += daily_1119_tags(c, sports)                          # 11/19 daily studies: the NHL dog off a wire-to-wire win vs
     #                                                          a team that never led, the hoops two-scorer dog (two LEADS)
     return t + sharp
@@ -1245,6 +1246,51 @@ def daily_1215_tags(c, sports):
         if mk == "ml" and 100 <= o <= 350 and c.get("b2b_first") == "day":
             return [NBA_DAY_SECOND_DOG_TAG]
         return []
+    except Exception:                                        # noqa: BLE001 - a lead never breaks the board
+        return []
+
+
+H1_LIKES_DOG_TAG = "college hoops dog the first-half moneyline likes more than its price, the 8 AM look (lead)"
+#   12/19 daily studies S1 (sports_h1_lean; sports.mark_h1_lean's h1_likes stamp; results/studies/daily_1219/): the
+#   11/28 read - -1.7% on 5,403 against -11.1% on 6,904 for the rest - on a price that is up when the board posts (87%
+#   of college games on the hourly log). This season on the board row: 50 of 138 against 46.6 expected (+4.2%).
+H1_LIKES_LESS_DOG_TAG = "college hoops dog the first-half moneyline likes less than its price, the 8 AM look (the lead's control)"
+#   155 of 406 against 147.8 (-1.0%) on the same rows. Judge the pair at 100 graded on the "more" line: 8+ points of
+#   ROI over this line = the five checks for a +1 on the college dog read (the slot's own rows first); level or under
+#   = dead. Never read by the board.
+
+
+STACK_AGAINST_DOG = -0.02
+STACK_AGAINST_DOG_TAG = "college hoops dog whose own spread stack is -0.02 or worse (fade) (lead)"
+#   12/19 daily studies S4 (results/studies/daily_1219/s4_slot_dog_by_stack.py - the 12/17 dog rows, the board today's
+#   code builds, 2023-10 -> 12/16/2026, the close): the built spread fades sitting on the DOG's own side. 674 of 2,119
+#   where the close expected 748.2 (z -3.4), -14.2% against -6.0% for every dog; a price-matched set as bad 0 of 2,000 -
+#   but it is the first half alone (to 6/30/25 -20.6%; 7/25 -> 10/26 -4.1%, this season -5.3% - the base). Not a weight.
+#   Judge at 150 graded: -12% or worse = the five checks for a -1 on the college dog read.
+STACK_AGAINST_READ_DOG_TAG = "college hoops dog at a read of 4+ whose own spread stack is -0.02 or worse (fade) (lead)"
+#   the dogs the slot takes: 3 of 21 where the close expected 8.7 (the slot as live 10-25, -36.1%: 6-21 / 2-2 / 2-2)
+#   against 56-53, +25.7% for every read-4+ dog with a stack on the row. 21 bets. Judge at 20 graded: under 30% won =
+#   the five checks for keeping such a dog out of the slot's 1u (a -1 on its read); 40%+ = dead.
+
+
+def daily_1219_tags(c, sports):
+    """12/19 daily studies S1: the first-half moneyline's lean on a college hoops moneyline dog +100..+350 - both sides
+    of the 11/28 cut (sports.mark_h1_lean's h1_likes stamp) - and S4, the dog whose own spread stack is against it (the
+    spread_stack / dog_read stamps the board already carries). LEADS: logged, never read by the board."""
+    try:
+        if not sports.H1_LEAN_LEADS_FROM or (sports.pt_day(c) or "") < sports.H1_LEAN_LEADS_FROM:
+            return []
+        if c.get("league") != "ncaab" or c.get("market", "ml") != "ml" or not 100 <= (c.get("odds") or 0) <= 350:
+            return []
+        x = c.get("h1_likes")
+        t = [H1_LIKES_DOG_TAG] if x is True else [H1_LIKES_LESS_DOG_TAG] if x is False else []
+        stk = c.get("spread_stack")
+        if isinstance(stk, (int, float)) and not isinstance(stk, bool) and stk <= STACK_AGAINST_DOG:
+            t.append(STACK_AGAINST_DOG_TAG)
+            rd = c.get("dog_read")
+            if isinstance(rd, (int, float)) and not isinstance(rd, bool) and rd >= 4:
+                t.append(STACK_AGAINST_READ_DOG_TAG)
+        return t
     except Exception:                                        # noqa: BLE001 - a lead never breaks the board
         return []
 

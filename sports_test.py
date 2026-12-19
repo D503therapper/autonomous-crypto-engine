@@ -36600,6 +36600,197 @@ def test_daily_1218_the_first_night_leads_log_and_move_nothing():
     assert sl.daily_1218_tags(side("nhl", 120, opp_first_night_m=True), sports) == []                  # a flag is not a margin
 
 
+def test_daily_1219_board_check_a_last_game_line_said_in_words_is_never_cut_by_the_page():
+    """12/19 board check (the Coastal +102 card): "📅 Last outing: Coastal got a 90-77 win over GA Southern · Troy took
+    a 73-70 loss to Louisiana Tech." was in the file and never on the page. The page's 9/30 rule for the old "📅
+    Latest: X W 4-1 vs Y · Z L 1-3 @ Q" line (latest_ok) read any 📅 line with a colon, found no "W n-n vs" token in the
+    words and cut it - silently, on every render: 24 true lines for our side, 20 since the 11/19 sweep put the pool in
+    words (on the Coastal card the only line that said the favorite lost its last game). latest_ok judges only the old
+    format now; a line in words goes on to the card check like any other."""
+    import sports_dashboard as dash
+    assert dash.LATEST_WORDS_OK is True
+    words = ["📅 Last outing: Coastal got a 90-77 win over GA Southern · Troy took a 73-70 loss to Louisiana Tech.",
+             "📅 Fresh off: Niagara got a 96-70 win over Mansfield (a non-D1 school) · Binghamton took a 74-57 loss to Delaware St.",
+             "📅 Last time out: Chiefs got a 17-10 win over the Rams · Bengals took a 27-10 loss to the Browns.",
+             "📅 Last time out: Coastal took a 90-77 win over GA Southern, Troy took a 73-70 loss to Louisiana Tech."]
+    for x in words:
+        assert dash.latest_ok(x), x
+    # the old format keeps its rule: our win and their loss stay, our loss / their win go
+    assert dash.latest_ok("📅 Latest: Kings W 4-1 vs Avalanche · Ducks L 1-3 @ Sharks")
+    assert not dash.latest_ok("📅 Latest: Kings L 1-5 vs Avalanche · Ducks L 1-3 @ Sharks")
+    assert not dash.latest_ok("📅 Latest: Kings W 4-1 vs Avalanche · Ducks W 3-1 @ Sharks")
+    assert dash.latest_ok("🔥 Coastal is rolling — 3 wins in a row, 7-6 on the year.")
+    keep = dash.LATEST_WORDS_OK
+    try:
+        dash.LATEST_WORDS_OK = False                       # the switch: the old cut again
+        assert not dash.latest_ok(words[0])
+    finally:
+        dash.LATEST_WORDS_OK = keep
+
+
+def test_daily_1219_the_two_clean_reads_of_an_injury_hold_must_be_90_minutes_apart():
+    """12/19 board check (the Lightning -148 half a unit): held 12/17 ("2 players out"), clean at the 16:00 UTC board
+    (kept one read - the 12/3 rule), clean again at 16:41 on the live watcher's grader - and it posted; at 17:57 the
+    feed listed Gourde and Lilleberg (a man who had not played since before 12/8) and the card's update named the #1
+    goalie. Two reads 41 minutes apart are one look at a quiet feed. From the 12/20 games the second clean read clears
+    a hold only 90+ minutes after the first clean one; a man in a box score since still clears it at once; a posted
+    pick is never touched."""
+    from datetime import datetime, timedelta, timezone
+    assert sports.HOLD_CLEAN_SPAN_FROM == "2026-12-20" and sports.HOLD_CLEAN_SPAN_MIN == 90
+    t0 = datetime(2026, 12, 20, 16, 0, tzinfo=timezone.utc)
+
+    def cand(hurt=(), team="20"):
+        return {"league": "nhl", "team_id": team, "team": "Lightning", "market": "ml", "hurt": list(hurt), "game_id": "nhl:g"}
+    keep = sports.hold_played_since
+    try:
+        sports.hold_played_since = lambda lg, tid, men, since: False
+        model = {}
+        sports.hold_memory([cand(["Yanni Gourde", "Emil Lilleberg"])], model, t0 - timedelta(hours=40), "2026-12-20")
+        c1 = [cand()]                                      # the board: the first clean read - held, as since 12/4
+        assert sports.hold_memory(c1, model, t0, "2026-12-20") == ["nhl|20"] and c1[0]["hurt_kept"]
+        assert model["hold_seen"]["nhl|20"]["clean_at"] == "2026-12-20T16:00Z"
+        c2 = [cand()]                                      # 41 minutes on (the 12/19 Lightning): still held, the men named
+        assert sports.hold_memory(c2, model, t0 + timedelta(minutes=41), "2026-12-20") == ["nhl|20"]
+        assert c2[0]["hurt"] == ["Yanni Gourde", "Emil Lilleberg"] and c2[0]["hurt_kept"]
+        c3 = [cand()]                                      # 53 minutes on: still held
+        assert sports.hold_memory(c3, model, t0 + timedelta(minutes=53), "2026-12-20") == ["nhl|20"]
+        back = [cand(["Yanni Gourde", "Emil Lilleberg"])]  # 117 minutes on the men are back on the feed: a plain hold
+        assert sports.hold_memory(back, model, t0 + timedelta(minutes=117), "2026-12-20") == [] and back[0]["hurt"]
+        assert model["hold_seen"]["nhl|20"]["clean"] == 0
+        # a side that really got its men back: clean at the board, clean 95 minutes on = cleared
+        model = {}
+        sports.hold_memory([cand(["a", "b"])], model, t0 - timedelta(hours=20), "2026-12-20")
+        assert sports.hold_memory([cand()], model, t0, "2026-12-20") == ["nhl|20"]
+        c4 = [cand()]
+        assert sports.hold_memory(c4, model, t0 + timedelta(minutes=95), "2026-12-20") == [] and not c4[0]["hurt"]
+        assert "nhl|20" not in model["hold_seen"]
+        # a man in a box score since clears it at once, however soon
+        model = {}
+        sports.hold_memory([cand(["a", "b"])], model, t0 - timedelta(hours=20), "2026-12-20")
+        sports.hold_memory([cand()], model, t0, "2026-12-20")
+        sports.hold_played_since = lambda lg, tid, men, since: True
+        c5 = [cand()]
+        assert sports.hold_memory(c5, model, t0 + timedelta(minutes=30), "2026-12-20") == [] and not c5[0]["hurt"]
+        sports.hold_played_since = lambda lg, tid, men, since: False
+        # before the date the second read clears as it did (the 12/3 rule's own test); the switch off = the same
+        model = {}
+        d0 = t0 - timedelta(days=2)
+        sports.hold_memory([cand(["a", "b"])], model, d0 - timedelta(hours=20), "2026-12-18")
+        sports.hold_memory([cand()], model, d0, "2026-12-18")
+        assert sports.hold_memory([cand()], model, d0 + timedelta(minutes=41), "2026-12-18") == []
+        keep_from = sports.HOLD_CLEAN_SPAN_FROM
+        try:
+            sports.HOLD_CLEAN_SPAN_FROM = None
+            model = {}
+            sports.hold_memory([cand(["a", "b"])], model, t0 - timedelta(hours=20), "2026-12-20")
+            sports.hold_memory([cand()], model, t0, "2026-12-20")
+            assert sports.hold_memory([cand()], model, t0 + timedelta(minutes=41), "2026-12-20") == []
+        finally:
+            sports.HOLD_CLEAN_SPAN_FROM = keep_from
+    finally:
+        sports.hold_played_since = keep
+
+
+def test_daily_1219_board_check_the_refill_says_our_last_division_i_win_when_the_last_game_was_a_tune_up():
+    """12/19 board check (the Lindenwood +206 1u card - 4 fact lines, the floor is 6): the last game was a 104-48 win
+    over Westminster MO, a non-D1 school, and the card said that; its last REAL game - a 67-61 win over N Illinois -
+    was in no pool. The refill says our last game against a Division I team when we won it and the card has not said
+    its score; never a loss, never when the last game was a D1 game; the page's check keeps the line."""
+    import sports_breakdown_v24 as v24
+    assert v24.D1_LAST is True and dict(v24.FILL_ORDER)["fill_d1last"] < dict(v24.FILL_ORDER)["fill_pts"]
+    keep = dict(v24._D1)
+    try:
+        def fg(i, day, hid, hn, aid, an, hs, as_):
+            return {"id": f"ncaab:{i}", "league": "ncaab", "start": f"2026-12-{day:02d}T00:00Z", "status": "final", "stype": "2",
+                    "home": hid, "away": aid, "home_name": hn, "away_name": an, "home_score": str(hs), "away_score": str(as_),
+                    "spread_home": "", "neutral": "0"}
+        ours = [fg(1, 5, "L", "Lindenwood", "O", "Omaha", 71, 84), fg(2, 12, "L", "Lindenwood", "N", "N Illinois", 67, 61),
+                fg(3, 16, "L", "Lindenwood", "w", "Westminster MO", 104, 48)]
+        theirs = [fg(4, 12, "S", "SE Missouri", "K", "Kansas City", 67, 66)]
+        v24._D1.clear()
+        v24._D1.update({"key": "t", "set": {"L", "O", "N", "K", "S"}})
+        g = {"id": "ncaab:x", "start": "2026-12-19T20:00Z", "home": "K", "away": "L", "home_name": "Kansas City", "away_name": "Lindenwood"}
+        leg = {"league": "ncaab", "market": "ml", "odds": 206, "side": "away", "team": "Lindenwood", "opp": "Kansas City"}
+
+        def fill(o, said=""):
+            return v24.fill_facts(leg, v24.Voice("ncaab:x|2026-12-19|away", set()), g, "Lindenwood", "Kansas City", "L", "K",
+                                  "ncaab", o, theirs, o, theirs, said, None, o + theirs, None)
+        got = [x for x in fill(ours) if "against a D1 team" in x]
+        assert len(got) == 1 and "67-61 win over N Illinois" in got[0] and got[0].startswith("📅") and "Westminster" not in got[0]
+        assert not v24.knocks_us(got[0], "Lindenwood")
+        assert not [x for x in fill(ours, "Lindenwood got a 67-61 win over N Illinois") if "against a D1 team" in x]   # said already
+        assert not [x for x in fill(ours[:2]) if "against a D1 team" in x]          # the last game WAS a D1 game: the 📅 line's job
+        lost = [ours[1], ours[0], ours[2]]                                          # the last D1 game a loss: no line
+        lost = [dict(lost[0], start="2026-12-05T00:00Z"), dict(lost[1], start="2026-12-12T00:00Z"), lost[2]]
+        assert not [x for x in fill(lost) if "against a D1 team" in x]
+        keep_sw = v24.D1_LAST
+        try:
+            v24.D1_LAST = False
+            assert not [x for x in fill(ours) if "against a D1 team" in x]
+        finally:
+            v24.D1_LAST = keep_sw
+    finally:
+        v24._D1.clear()
+        v24._D1.update(keep)
+
+
+def test_daily_1219_the_first_half_moneylines_lean_and_the_stack_against_a_dog_are_leads_and_move_nothing():
+    """12/19 daily studies S1 / S4: (1) the 11/28 read's own re-read - the book's first-half moneyline is up at the
+    8 AM board on 87% of college hoops games on the hourly log, and the dog it likes more than its full-game price
+    says ran 50 of 138 against 46.6 this season (the rest 155 of 406 against 147.8): both sides of the 11/28 cut go on
+    the tracker (sports_h1_lean, sports.mark_h1_lean -> h1_likes); (2) a college hoops dog whose own spread stack is
+    -0.02 or worse ran 674 of 2,119 against 748.2 - the first half of the rows alone - and 3 of 21 at a read of 4+:
+    two leads off stamps the board already carries. Nothing reads them: no dog score, read or size moves."""
+    import gzip
+    import json
+    import sports_h1_lean as hl
+    import sports_leads as sl
+    assert sports.H1_LEAN_LEADS_FROM == "2026-12-20" and hl.K == 0.678 and hl.CUTS["4|road"] == -0.0109
+    row = {"g": "ncaab:1", "t": "2026-12-20T16:02Z", "s": "2026-12-21T00:00Z", "st": "scheduled",
+           "fg": {"ml": [-180, 150]}, "h1": {"ml": [-135, 110]}}
+    x = hl.lean(row, "away")
+    assert x is not None and abs(x + hl.lean(row, "home")) < 1e-9 and x > 0          # the first half likes the dog more
+    assert hl.likes(row, "away") is True and hl.likes(row, "home") is None             # only a dog +100..+350 is read
+    assert hl.likes({**row, "h1": {"ml": [-200, 160]}}, "away") is False
+    assert hl.likes({**row, "h1": {}}, "away") is None and hl.likes({**row, "fg": {"ml": [-900, 600]}}, "away") is None
+    path = os.path.join(tempfile.mkdtemp(), "h1.jsonl.gz")
+    old = {**row, "g": "ncaab:2", "t": "2026-12-20T09:00Z"}                           # 7 hours stale against the newest row
+    live = {**row, "g": "ncaab:3", "st": "inprogress"}
+    with gzip.open(path, "wt") as f:
+        for r in (row, old, live):
+            f.write(json.dumps(r) + "\n")
+    got = hl.latest(path)
+    assert set(got) == {"ncaab:1"}
+    keep = hl.latest
+    try:
+        hl.latest = lambda path=None: got
+
+        def side(**kw):
+            return {"league": "ncaab", "market": "ml", "side": "away", "home": False, "team": "D", "opp": "F", "game_id": "ncaab:1",
+                    "start": "2026-12-21T00:00Z", "odds": 150, "dog_ctx": {}, **kw}
+        c = side()
+        base = sports.dog_spots(side())
+        sports.mark_h1_lean({}, [c])
+        assert c["h1_likes"] is True and sports.dog_spots(c) == base                     # a stamp, never a read
+        assert sl.daily_1219_tags(c, sports) == [sl.H1_LIKES_DOG_TAG] and sl.H1_LIKES_DOG_TAG in sl.tags(c, sports)
+        assert sl.daily_1219_tags({**c, "h1_likes": False}, sports) == [sl.H1_LIKES_LESS_DOG_TAG]
+        for bad in (side(game_id="ncaab:9"), side(odds=-150), side(market="spread"), side(league="nba"),
+                    side(start="2026-12-19T23:00Z")):                                   # no row / not a dog / the 12/19 games
+            sports.mark_h1_lean({}, [bad])
+            assert "h1_likes" not in bad, bad
+        assert sl.daily_1219_tags(side(h1_likes=True, start="2026-12-19T23:00Z"), sports) == []
+        # S4: the dog's own spread stack against it
+        d = side(spread_stack=-0.02, dog_read=4.0)
+        assert sl.daily_1219_tags(d, sports) == [sl.STACK_AGAINST_DOG_TAG, sl.STACK_AGAINST_READ_DOG_TAG]
+        assert sl.daily_1219_tags(side(spread_stack=-0.03, dog_read=3.0), sports) == [sl.STACK_AGAINST_DOG_TAG]
+        assert sl.daily_1219_tags(side(spread_stack=-0.01, dog_read=6.0), sports) == []
+        assert sl.daily_1219_tags(side(spread_stack=0.05, dog_read=4.0), sports) == []     # today's two slot dogs: no tag
+        assert sl.daily_1219_tags(side(spread_stack=-0.05, odds=-130), sports) == []
+        assert sports.dog_spots(d) == sports.dog_spots(side(dog_read=4.0))                  # a lead moves nothing
+    finally:
+        hl.latest = keep
+
+
 if __name__ == "__main__":
     os.environ.pop("ODDS_API_KEY", None)                 # (11/2: tests never spend the owner's Odds API credits)
     import sports_http as _sh

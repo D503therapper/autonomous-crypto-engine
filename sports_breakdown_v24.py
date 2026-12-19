@@ -3442,6 +3442,13 @@ def lead_rank(x):
     return next((i for i, em in enumerate(LEAD_RANK) if t.startswith(em)), len(LEAD_RANK))
 
 
+D1_LAST = True      # 📅 12/19 board check (the Lindenwood +206 1u card posted with 4 fact lines, the floor is 6): a college
+#   hoops team whose LAST game was a non-D1 tune-up had its last game said as the tune-up ("a 104-48 win over Westminster
+#   MO (a no-name non-D1 school)") and its last REAL game - a 67-61 win over N Illinois as a 6.5-point dog - was in no
+#   pool. The refill (a card under its floor only) says our last game against a Division I team when we WON it and the
+#   card hasn't said its score: a real game with its score, never filler, never a loss. False = no such line.
+
+
 def fill_facts(leg, v, g, us, them, tid, oid, lg, s_ours, s_theirs, r_ours, r_theirs, said, own=None, fin=None, e=None):
     """🧱 The refill (11/18): real facts FOR our side the card hasn't said, best first - used only while a card sits under
     its floor. Each is a number from the box scores / the game files / the price; a fact already on the card (its
@@ -3652,6 +3659,17 @@ def fill_facts(leg, v, g, us, them, tid, oid, lg, s_ours, s_theirs, r_ours, r_th
                                                 f"📋 {them} got {'both' if n_ == 2 else f'all {n_}'} of their wins off non-Division I schools - {_and(nm_[:3])}."], fact=True))
     except Exception:                                     # noqa: BLE001
         pass
+    try:                                                  # 📅 12/19 board check (D1_LAST): our last REAL game, when the last
+        if D1_LAST and lg == "ncaab" and s_ours and non_d1(lg, _opp_id(s_ours[-1], tid)):   # one was a tune-up and we WON it
+            rl = _real(s_ours, tid, lg)
+            if rl and _line(rl[-1], tid).startswith("W"):
+                sc = _last_parts(rl[-1], tid, False)[2]
+                if sc not in low and "-".join(reversed(sc.split("-"))) not in low:
+                    a = _said(rl[-1], tid, False)
+                    out.append(say("fill_d1last", [f"📅 {_pos(us)} last game against a D1 team was a {a}.",
+                                                     f"📅 A {a} - that was {_pos(us)} last game against a D1 team."], fact=True))
+    except Exception:                                     # noqa: BLE001
+        pass
     try:                                                  # 9. the deep refill (deep_facts), each fact in its place
         deep = {} if not DEEP_FILL else deep_facts(leg, v, g, us, them, tid, oid, lg, s_ours, s_theirs, r_ours, r_theirs, said, fin, e)
     except Exception:                                     # noqa: BLE001
@@ -3675,7 +3693,7 @@ FILL_ORDER = (   # the refill, best first: a name with numbers, then how the two
     ("fill_year", 4.5), ("fill_d", 4.7), ("fill_o", 4.7), ("deep_win", 5.0), ("deep_big", 3.5), ("deep_close", 5.5),
     ("deep_romp", 3.7), ("deep_depth", 4.2),
     ("deep_start", 6.5), ("fill_l10", 6.0), ("deep_cover", 8.0),
-    ("fill_cov", 1.2), ("fill_nond1", 1.3),
+    ("fill_cov", 1.2), ("fill_nond1", 1.3), ("fill_d1last", 1.4),
     ("fill_price", 9.0), ("fill_need", 10.0))
 
 
