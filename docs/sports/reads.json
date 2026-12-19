@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-19T20:16Z",
+ "updated": "2026-12-19T20:19Z",
  "games": [
   {
    "id": "nhl:401892961",
@@ -190,8 +190,8 @@
    "away": "Murray St",
    "home": "Indiana St",
    "h1": null,
-   "why": "started",
-   "done": false,
+   "why": "final",
+   "done": true,
    "board": null,
    "lean": null
   },
@@ -205,8 +205,8 @@
    "away": "Rhode Island",
    "home": "Northeastern",
    "h1": null,
-   "why": "started",
-   "done": false,
+   "why": "final",
+   "done": true,
    "board": null,
    "lean": null
   },
@@ -2014,7 +2014,7 @@
    "emoji": "\ud83c\udfc8",
    "h1": {
     "team": "Montana St",
-    "p": 0.657,
+    "p": 0.639,
     "tie": 0.031,
     "name": "1st half"
    },
@@ -2023,20 +2023,18 @@
    "start": "2026-12-20T01:00Z",
    "away": "SF Austin",
    "home": "Montana St",
-   "why": "no_value",
+   "why": "coin_flip",
    "board": null,
    "lean": {
-    "team": "Montana St",
-    "opp": "SF Austin",
-    "market": "ml",
-    "line": null,
-    "odds": -292,
-    "p": 0.708,
-    "win_p": 0.708,
+    "team": "SF Austin",
+    "opp": "Montana St",
+    "market": "spread",
+    "line": 7.5,
+    "odds": -118,
+    "p": 0.505,
+    "win_p": 0.287,
     "reasons": [
-     "the stronger team",
-     "altitude edge",
-     "opponent's body clock is off"
+     "sharp money moving this way"
     ]
    }
   },
@@ -2262,8 +2260,8 @@
    "emoji": "\ud83c\udfc0",
    "h1": {
     "team": "Nuggets",
-    "p": 0.625,
-    "tie": 0.034,
+    "p": 0.599,
+    "tie": 0.035,
     "name": "1st half"
    },
    "sport": "NBA",
@@ -2271,16 +2269,16 @@
    "start": "2026-12-20T02:00Z",
    "away": "Lakers",
    "home": "Nuggets",
-   "why": "coin_flip",
+   "why": "no_value",
    "board": null,
    "lean": {
     "team": "Nuggets",
     "opp": "Lakers",
-    "market": "spread",
-    "line": -7.5,
-    "odds": -111,
-    "p": 0.5,
-    "win_p": 0.709,
+    "market": "ml",
+    "line": null,
+    "odds": -264,
+    "p": 0.673,
+    "win_p": 0.673,
     "reasons": [
      "sharp money moving this way",
      "opponent on a back-to-back",
