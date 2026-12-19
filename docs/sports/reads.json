@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-19T22:54Z",
+ "updated": "2026-12-19T22:58Z",
  "games": [
   {
    "id": "nhl:401892961",
@@ -743,8 +743,8 @@
    "away": "SMU",
    "home": "UNLV",
    "h1": null,
-   "why": "started",
-   "done": false,
+   "why": "final",
+   "done": true,
    "board": null,
    "lean": null
   },
@@ -1153,6 +1153,21 @@
    "lean": null
   },
   {
+   "id": "ncaab:401909768",
+   "league": "ncaab",
+   "emoji": "\ud83c\udfc0",
+   "sport": "College Basketball",
+   "season": "regular season",
+   "start": "2026-12-19T22:30Z",
+   "away": "Colorado",
+   "home": "Purdue",
+   "h1": null,
+   "why": "started",
+   "done": false,
+   "board": null,
+   "lean": null
+  },
+  {
    "id": "ncaab:401911956",
    "league": "ncaab",
    "emoji": "\ud83c\udfc0",
@@ -1183,65 +1198,31 @@
    "lean": null
   },
   {
-   "id": "ncaab:401909747",
-   "league": "ncaab",
-   "emoji": "\ud83c\udfc0",
-   "h1": {
-    "team": "Arizona",
-    "p": 0.687,
-    "tie": 0.038,
-    "name": "1st half"
-   },
-   "sport": "College Basketball",
-   "season": "regular season",
-   "start": "2026-12-19T23:30Z",
-   "away": "Arkansas",
-   "home": "Arizona",
-   "why": "coin_flip",
-   "board": null,
-   "lean": {
-    "team": "Arizona",
-    "opp": "Arkansas",
-    "market": "spread",
-    "line": -6.5,
-    "odds": -112,
-    "p": 0.526,
-    "win_p": 0.763,
-    "reasons": [
-     "the stronger team",
-     "opponent's body clock is off"
-    ]
-   }
-  },
-  {
    "id": "ncaab:401920573",
    "league": "ncaab",
    "emoji": "\ud83c\udfc0",
-   "h1": {
-    "team": "Marquette",
-    "p": 0.668,
-    "tie": 0.039,
-    "name": "1st half"
-   },
    "sport": "College Basketball",
    "season": "regular season",
    "start": "2026-12-19T23:30Z",
    "away": "Xavier",
    "home": "Marquette",
+   "h1": null,
    "why": "on_board",
+   "done": false,
    "board": "play",
    "lean": {
-    "team": "Marquette",
-    "opp": "Xavier",
-    "market": "ml",
-    "line": null,
-    "odds": -280,
-    "p": 0.741,
-    "win_p": 0.741,
+    "team": "Xavier",
+    "opp": "Marquette",
+    "market": "spread",
+    "line": 6.5,
+    "odds": -108,
+    "p": 0.503,
+    "win_p": 0.503,
     "reasons": [
-     "the stronger team",
-     "opponent's body clock is off"
-    ]
+     "rolling off a blowout win",
+     "the other side has beaten its spreads by 6.7 more a game this season - the market chases that too far (8 of 8 seasons)"
+    ],
+    "result": null
    }
   },
   {
