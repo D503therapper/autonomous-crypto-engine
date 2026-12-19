@@ -48606,6 +48606,7 @@
     ],
     "day_game_me": false,
     "dec": 1.704225352112676,
+    "decider": {},
     "def_first": false,
     "dog_ctx": {
      "cw5": 1,
@@ -48639,6 +48640,10 @@
     "fbs_game": null,
     "fired_on": null,
     "first_timer": false,
+    "flow": {
+     "a": "53,38",
+     "h": "50,32"
+    },
     "form_state": [
      26.0,
      4,
@@ -48718,7 +48723,7 @@
     "rep_off_wait": {},
     "rep_status": {},
     "rested_vs_b2b": false,
-    "result": null,
+    "result": "lost",
     "resume_dog": false,
     "revenge": false,
     "road_opener": false,
@@ -48728,7 +48733,9 @@
     ],
     "roster_new": 0.426,
     "roster_tin": 0.522,
+    "score": "Binghamton 91 @ Niagara 82",
     "season_games": null,
+    "settled": "2026-12-19T01:26Z",
     "side": "home",
     "sold": [
      "\ud83e\udded|6,10"
@@ -48774,12 +48781,14 @@
    "read": 0.5887
   },
   "p_hit": 0.5755,
-  "pnl": 0.0,
+  "pnl": -100.0,
   "posted": "2026-12-18T16:00Z",
   "round": 1,
+  "settled": "2026-12-19T01:26Z",
   "stake": 100.0,
-  "status": "open",
-  "tier": "value"
+  "status": "lost",
+  "tier": "value",
+  "units": 2.0
  },
  {
   "american": -105,
