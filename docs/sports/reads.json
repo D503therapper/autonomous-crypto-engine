@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-19T21:20Z",
+ "updated": "2026-12-19T21:25Z",
  "games": [
   {
    "id": "nhl:401892961",
@@ -475,8 +475,8 @@
    "away": "Lafayette",
    "home": "Penn State",
    "h1": null,
-   "why": "started",
-   "done": false,
+   "why": "final",
+   "done": true,
    "board": null,
    "lean": null
   },
@@ -928,162 +928,6 @@
    }
   },
   {
-   "id": "ncaab:401921675",
-   "league": "ncaab",
-   "emoji": "\ud83c\udfc0",
-   "h1": {
-    "team": "Michigan St",
-    "p": 0.491,
-    "tie": 0.044,
-    "name": "1st half"
-   },
-   "sport": "College Basketball",
-   "season": "regular season",
-   "start": "2026-12-19T22:00Z",
-   "away": "Gonzaga",
-   "home": "Michigan St",
-   "why": "coin_flip",
-   "board": null,
-   "lean": {
-    "team": "Michigan St",
-    "opp": "Gonzaga",
-    "market": "spread",
-    "line": 1.5,
-    "odds": -121,
-    "p": 0.541,
-    "win_p": 0.518,
-    "reasons": [
-     "the stronger team",
-     "rolling off a blowout win"
-    ]
-   }
-  },
-  {
-   "id": "ncaab:401924995",
-   "league": "ncaab",
-   "emoji": "\ud83c\udfc0",
-   "h1": {
-    "team": "Incarnate Word",
-    "p": 0.605,
-    "tie": 0.041,
-    "name": "1st half"
-   },
-   "sport": "College Basketball",
-   "season": "regular season",
-   "start": "2026-12-19T22:00Z",
-   "away": "Nicholls",
-   "home": "Incarnate Word",
-   "why": "tight",
-   "board": null,
-   "lean": {
-    "team": "Incarnate Word",
-    "opp": "Nicholls",
-    "market": "ml",
-    "line": null,
-    "odds": -202,
-    "p": 0.664,
-    "win_p": 0.664,
-    "reasons": [
-     "out-rebounding people by -1.5 a game to their -8.8 - the books don't price the glass (5 of 5 seasons)",
-     "Nicholls have come up 6.0 points a game short of their number on the road this year (6 road games) - that road dog lost 8 of 8 seasons"
-    ]
-   }
-  },
-  {
-   "id": "ncaab:401920714",
-   "league": "ncaab",
-   "emoji": "\ud83c\udfc0",
-   "h1": {
-    "team": "Lipscomb",
-    "p": 0.6,
-    "tie": 0.042,
-    "name": "1st half"
-   },
-   "sport": "College Basketball",
-   "season": "regular season",
-   "start": "2026-12-19T22:00Z",
-   "away": "SE Missouri",
-   "home": "Lipscomb",
-   "why": "tight",
-   "board": null,
-   "lean": {
-    "team": "Lipscomb",
-    "opp": "SE Missouri",
-    "market": "ml",
-    "line": null,
-    "odds": -195,
-    "p": 0.659,
-    "win_p": 0.659,
-    "reasons": [
-     "the stronger team",
-     "SE Missouri have come up 7.6 points a game short of their number on the road this year (7 road games) - that road dog lost 8 of 8 seasons"
-    ]
-   }
-  },
-  {
-   "id": "nfl:401873125",
-   "league": "nfl",
-   "emoji": "\ud83c\udfc8",
-   "h1": {
-    "team": "Seahawks",
-    "p": 0.778,
-    "tie": 0.028,
-    "name": "1st half"
-   },
-   "sport": "NFL",
-   "season": "regular season",
-   "start": "2026-12-19T22:00Z",
-   "away": "Seahawks",
-   "home": "Eagles",
-   "why": "coin_flip",
-   "board": null,
-   "lean": {
-    "team": "Seahawks",
-    "opp": "Eagles",
-    "market": "spread",
-    "line": -11.5,
-    "odds": -108,
-    "p": 0.509,
-    "win_p": 0.869,
-    "reasons": [
-     "the stronger team",
-     "sharp money moving this way",
-     "better QB play lately"
-    ]
-   }
-  },
-  {
-   "id": "ncaab:401911829",
-   "league": "ncaab",
-   "emoji": "\ud83c\udfc0",
-   "h1": {
-    "team": "Samford",
-    "p": 0.604,
-    "tie": 0.041,
-    "name": "1st half"
-   },
-   "sport": "College Basketball",
-   "season": "regular season",
-   "start": "2026-12-19T22:00Z",
-   "away": "Wofford",
-   "home": "Samford",
-   "why": "no_value",
-   "board": null,
-   "lean": {
-    "team": "Samford",
-    "opp": "Wofford",
-    "market": "ml",
-    "line": null,
-    "odds": -192,
-    "p": 0.664,
-    "win_p": 0.664,
-    "reasons": [
-     "the stronger team",
-     "opponent's body clock is off"
-    ]
-   }
-  },
-  {
    "id": "ncaab:401909768",
    "league": "ncaab",
    "emoji": "\ud83c\udfc0",
@@ -1152,7 +996,7 @@
    "emoji": "\ud83c\udfc0",
    "h1": {
     "team": "SF Austin",
-    "p": 0.484,
+    "p": 0.493,
     "tie": 0.044,
     "name": "1st half"
    },
@@ -1168,9 +1012,9 @@
     "opp": "UT Rio Grande",
     "market": "ml",
     "line": null,
-    "odds": -121,
-    "p": 0.507,
-    "win_p": 0.507,
+    "odds": -127,
+    "p": 0.519,
+    "win_p": 0.519,
     "reasons": [
      "the stronger team",
      "a small favorite away from home in Nov-Dec - those lose to their price (8 of 8 seasons)"
