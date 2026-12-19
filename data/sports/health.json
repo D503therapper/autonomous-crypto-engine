@@ -1,28 +1,40 @@
 {
- "at": "2026-12-19T15:09Z",
+ "at": "2026-12-19T16:42Z",
  "fixes": [],
- "problems": [],
+ "problems": [
+  "live tennis points: none of 1 live matches has points + server on the 1-second route",
+  "card audit: SHORT CARD - Lindenwood (2026-12-19): a short card: 4 fact lines on a unit play, the floor is 6 - the engine holds no more facts for this side (a new season, a team we don't fully see, or a side with little going for it but the price)"
+ ],
  "ok": [
-  "live watcher fresh (186s)",
+  "live watcher fresh (7s)",
   "every finished pick graded",
   "scores route up (200)",
   "question box answers",
-  "card audit: 2 live cards, 5 lines - nothing false, outdated or senseless",
-  "double check: 0 injury / starter / price claims on 0 live cards - 0 confirmed by a second source, 0 single-sourced, 0 waiting on a game-day word",
-  "card quality: 100/100 on 2 live cards (bad lines the write-up put on them: 0, thin cards: 0, fact lines a card: 0.0, unit cards under the floor: 0)",
+  "double check: 9 injury / starter / price claims on 6 live cards - 6 confirmed by a second source, 3 single-sourced, 0 waiting on a game-day word \u00b7 single: Ohio State card (2026-12-19): Parker Jr. out - only one source says so; Ohio State card (2026-12-19): Council Jr. out - only one source says so; Ohio State card (2026-12-19): G. Mordini out - only Covers says so",
+  "card quality: 100/100 on 8 live cards (bad lines the write-up put on them: 0, thin cards: 0, fact lines a card: 4.4, unit cards under the floor: 1)",
+  "slate check: all 109 of today's games named, priced and looked at",
   "no failed workflows",
   "alerts: engine key works",
   "tennis live prices: 0 live lines, 0 fresh",
   "all 1 backup sources answering",
   "every live bet today saved",
   "every upcoming game has its real teams",
-  "studies ran 1h ago",
-  "simulator ran 0h ago",
-  "engine ran 47 min ago",
+  "studies ran 2h ago",
+  "simulator ran 2h ago",
+  "engine ran 62 min ago",
   "pacer running",
-  "tennis slate on time"
+  "tennis slate on time",
+  "main board up"
  ],
  "history": [
+  {
+   "at": "2026-12-19T16:42Z",
+   "fixes": [],
+   "problems": [
+    "live tennis points: none of 1 live matches has points + server on the 1-second route",
+    "card audit: SHORT CARD - Lindenwood (2026-12-19): a short card: 4 fact lines on a unit play, the floor is 6 - the engine holds no more facts for this side (a new season, a team we don't fully see, or a side with little going for it but the price)"
+   ]
+  },
   {
    "at": "2026-12-19T15:09Z",
    "fixes": [],
@@ -435,11 +447,6 @@
   },
   {
    "at": "2026-12-17T03:54Z",
-   "fixes": [],
-   "problems": []
-  },
-  {
-   "at": "2026-12-17T03:34Z",
    "fixes": [],
    "problems": []
   }
