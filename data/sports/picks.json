@@ -49273,6 +49273,15 @@
     ],
     "day_game_me": false,
     "dec": 3.06,
+    "decider": {
+     "k": "",
+     "n": 1,
+     "p": null,
+     "s": "80-75",
+     "type": "ot",
+     "win": "home",
+     "y": null
+    },
     "def_first": false,
     "dog_bad": [],
     "dog_ctx": {
@@ -49307,6 +49316,10 @@
     "fbs_game": null,
     "fired_on": null,
     "first_timer": false,
+    "flow": {
+     "a": "32,35,8",
+     "h": "43,24,13"
+    },
     "form_state": [
      56.0,
      3,
@@ -49395,7 +49408,7 @@
     "rep_off_wait": {},
     "rep_status": {},
     "rested_vs_b2b": false,
-    "result": null,
+    "result": "lost",
     "resume_dog": false,
     "revenge": false,
     "road_cm": 5.7,
@@ -49407,7 +49420,9 @@
     ],
     "roster_new": 0.576,
     "roster_tin": 0.41,
+    "score": "Lindenwood 75 @ Kansas City 80",
     "season_games": null,
+    "settled": "2026-12-19T22:21Z",
     "side": "away",
     "sold": [],
     "spare": [],
@@ -49455,12 +49470,14 @@
    "two_at": 99
   },
   "p_hit": 0.285,
-  "pnl": 0.0,
+  "pnl": -100.0,
   "posted": "2026-12-19T16:00Z",
   "round": 1,
+  "settled": "2026-12-19T22:21Z",
   "stake": 100.0,
-  "status": "open",
-  "tier": "value"
+  "status": "lost",
+  "tier": "value",
+  "units": 1.0
  },
  {
   "american": 102,
