@@ -1,30 +1,35 @@
 {
- "at": "2026-12-18T23:40Z",
+ "at": "2026-12-19T01:13Z",
  "fixes": [],
  "problems": [],
  "ok": [
-  "live watcher fresh (4s)",
+  "live watcher fresh (15s)",
   "every finished pick graded",
   "scores route up (200)",
   "question box answers",
-  "card audit: 6 live cards, 35 lines - nothing false, outdated or senseless",
+  "card audit: 5 live cards, 27 lines - nothing false, outdated or senseless",
   "double check: 6 injury / starter / price claims on 3 live cards - 2 confirmed by a second source, 4 single-sourced, 0 waiting on a game-day word \u00b7 single: Avalanche card (2026-12-18): Logan O'Connor out - only ESPN says so; Avalanche card (2026-12-18): Mackenzie Blackwood out - only ESPN says so; Avalanche card (2026-12-18): Trent Miner out - only ESPN says so; Drake card (2026-12-18): the price -105 - no second source lists this game",
-  "card quality: 100/100 on 6 live cards (bad lines the write-up put on them: 0, thin cards: 0, fact lines a card: 3.2, unit cards under the floor: 0)",
+  "card quality: 100/100 on 5 live cards (bad lines the write-up put on them: 0, thin cards: 0, fact lines a card: 2.6, unit cards under the floor: 0)",
   "slate check: all 64 of today's games named, priced and looked at",
   "no failed workflows",
   "alerts: engine key works",
   "tennis live prices: 0 live lines, 0 fresh",
-  "all 4 backup sources answering",
+  "all 9 backup sources answering",
   "every live bet today saved",
   "every upcoming game has its real teams",
-  "studies ran 2h ago",
-  "simulator ran 1h ago",
-  "engine ran 47 min ago",
+  "studies ran 3h ago",
+  "simulator ran 3h ago",
+  "engine ran 10 min ago",
   "pacer running",
   "tennis slate on time",
   "main board up"
  ],
  "history": [
+  {
+   "at": "2026-12-19T01:13Z",
+   "fixes": [],
+   "problems": []
+  },
   {
    "at": "2026-12-18T23:40Z",
    "fixes": [],
@@ -473,14 +478,6 @@
    "fixes": [],
    "problems": [
     "live tennis scores: tennis Valdmannova vs Smith: no points for 209s",
-    "live tennis points: none of 1 live matches has points + server on the 1-second route"
-   ]
-  },
-  {
-   "at": "2026-12-16T10:11Z",
-   "fixes": [],
-   "problems": [
-    "live tennis scores: tennis Valdmannova vs Smith: no points for 2628s",
     "live tennis points: none of 1 live matches has points + server on the 1-second route"
    ]
   }
