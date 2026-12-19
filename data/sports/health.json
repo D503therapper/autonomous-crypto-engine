@@ -1,30 +1,38 @@
 {
- "at": "2026-12-19T01:15Z",
+ "at": "2026-12-19T02:43Z",
  "fixes": [],
- "problems": [],
+ "problems": [
+  "sources down (the backups took over): betrivers:nhl:1028410705 HTTP 404"
+ ],
  "ok": [
-  "live watcher fresh (220s)",
+  "live watcher fresh (14s)",
   "every finished pick graded",
   "scores route up (200)",
   "question box answers",
-  "card audit: 5 live cards, 27 lines - nothing false, outdated or senseless",
-  "double check: 6 injury / starter / price claims on 3 live cards - 2 confirmed by a second source, 4 single-sourced, 0 waiting on a game-day word \u00b7 single: Avalanche card (2026-12-18): Logan O'Connor out - only ESPN says so; Avalanche card (2026-12-18): Mackenzie Blackwood out - only ESPN says so; Avalanche card (2026-12-18): Trent Miner out - only ESPN says so; Drake card (2026-12-18): the price -105 - no second source lists this game",
-  "card quality: 100/100 on 5 live cards (bad lines the write-up put on them: 0, thin cards: 0, fact lines a card: 2.6, unit cards under the floor: 0)",
+  "card audit: 2 live cards, 5 lines - nothing false, outdated or senseless",
+  "double check: 4 injury / starter / price claims on 1 live cards - 1 confirmed by a second source, 3 single-sourced, 0 waiting on a game-day word \u00b7 single: Avalanche card (2026-12-18): Logan O'Connor out - only ESPN says so; Avalanche card (2026-12-18): Mackenzie Blackwood out - only ESPN says so; Avalanche card (2026-12-18): Trent Miner out - only ESPN says so",
+  "card quality: 100/100 on 2 live cards (bad lines the write-up put on them: 0, thin cards: 0, fact lines a card: 0.0, unit cards under the floor: 0)",
   "slate check: all 64 of today's games named, priced and looked at",
   "no failed workflows",
   "alerts: engine key works",
   "tennis live prices: 0 live lines, 0 fresh",
-  "all 9 backup sources answering",
   "every live bet today saved",
   "every upcoming game has its real teams",
-  "studies ran 3h ago",
-  "simulator ran 3h ago",
-  "engine ran 12 min ago",
+  "studies ran 5h ago",
+  "simulator ran 4h ago",
+  "engine ran 23 min ago",
   "pacer running",
   "tennis slate on time",
   "main board up"
  ],
  "history": [
+  {
+   "at": "2026-12-19T02:43Z",
+   "fixes": [],
+   "problems": [
+    "sources down (the backups took over): betrivers:nhl:1028410705 HTTP 404"
+   ]
+  },
   {
    "at": "2026-12-19T01:15Z",
    "fixes": [],
@@ -467,14 +475,6 @@
    "at": "2026-12-16T14:00Z",
    "fixes": [],
    "problems": [
-    "live tennis points: none of 1 live matches has points + server on the 1-second route"
-   ]
-  },
-  {
-   "at": "2026-12-16T12:28Z",
-   "fixes": [],
-   "problems": [
-    "live tennis scores: tennis Avdeeva vs Zhang Shuai: no points for 1617s",
     "live tennis points: none of 1 live matches has points + server on the 1-second route"
    ]
   }
