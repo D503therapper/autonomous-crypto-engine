@@ -50203,6 +50203,7 @@
     ],
     "day_game_me": false,
     "dec": 1.9090909090909092,
+    "decider": {},
     "def_first": false,
     "dog_ctx": {
      "cw5": 0,
@@ -50240,6 +50241,10 @@
     "fbs_game": null,
     "fired_on": null,
     "first_timer": false,
+    "flow": {
+     "a": "40,50",
+     "h": "34,48"
+    },
     "form_state": [
      23.0,
      1,
@@ -50334,7 +50339,7 @@
      "G. Mordini": "out"
     },
     "rested_vs_b2b": false,
-    "result": null,
+    "result": "lost",
     "revenge": false,
     "road_opener": false,
     "roster_cut": [
@@ -50343,7 +50348,9 @@
     ],
     "roster_new": 0.194,
     "roster_tin": 0.41,
+    "score": "Kansas 90 @ Ohio State 82",
     "season_games": null,
+    "settled": "2026-12-19T19:20Z",
     "side": "home",
     "sold": [
      "\ud83d\udc4c|1,76,272,28"
@@ -50381,17 +50388,19 @@
    }
   ],
   "p_hit": 0.494,
-  "pnl": 0.0,
+  "pnl": -100.0,
   "posted": "2026-12-19T16:00Z",
   "round": 1,
+  "settled": "2026-12-19T19:20Z",
   "stack_play": {
    "line": 6.5,
    "n": 2,
    "stack": 0.05
   },
   "stake": 100.0,
-  "status": "open",
-  "tier": "value"
+  "status": "lost",
+  "tier": "value",
+  "units": 0.5
  },
  {
   "american": -148,
