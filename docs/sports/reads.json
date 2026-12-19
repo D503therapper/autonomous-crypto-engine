@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-19T21:27Z",
+ "updated": "2026-12-19T21:29Z",
  "games": [
   {
    "id": "nhl:401892961",
@@ -1196,8 +1196,8 @@
     "market": "spread",
     "line": -6.5,
     "odds": -112,
-    "p": 0.527,
-    "win_p": 0.764,
+    "p": 0.526,
+    "win_p": 0.763,
     "reasons": [
      "the stronger team",
      "opponent's body clock is off"
@@ -1500,7 +1500,7 @@
     "line": 7.5,
     "odds": -110,
     "p": 0.503,
-    "win_p": 0.3,
+    "win_p": 0.301,
     "reasons": []
    }
   },
@@ -1623,7 +1623,7 @@
     "line": 7.5,
     "odds": -111,
     "p": 0.505,
-    "win_p": 0.287,
+    "win_p": 0.288,
     "reasons": [
      "sharp money moving this way"
     ]
@@ -1745,7 +1745,7 @@
     "market": "spread",
     "line": -11.5,
     "odds": -107,
-    "p": 0.522,
+    "p": 0.521,
     "win_p": 0.889,
     "reasons": [
      "the stronger team",
@@ -1776,7 +1776,7 @@
     "market": "spread",
     "line": 12.5,
     "odds": -118,
-    "p": 0.512,
+    "p": 0.513,
     "win_p": 0.111,
     "reasons": [
      "opponent's body clock is off",
@@ -1838,7 +1838,7 @@
     "market": "spread",
     "line": 7.5,
     "odds": -106,
-    "p": 0.51,
+    "p": 0.509,
     "win_p": 0.216,
     "reasons": [
      "the other side has beaten its spreads by 5.0 more a game this season - the market chases that too far (8 of 8 seasons)"
@@ -1932,7 +1932,7 @@
     "market": "spread",
     "line": 7.5,
     "odds": -104,
-    "p": 0.543,
+    "p": 0.542,
     "win_p": 0.225,
     "reasons": [
      "opponent's body clock is off"
@@ -2020,8 +2020,8 @@
     "market": "ml",
     "line": null,
     "odds": -184,
-    "p": 0.597,
-    "win_p": 0.597,
+    "p": 0.596,
+    "win_p": 0.596,
     "reasons": [
      "the stronger team"
     ]
@@ -2061,7 +2061,7 @@
    "emoji": "\ud83c\udfc8",
    "h1": {
     "team": "Colts",
-    "p": 0.534,
+    "p": 0.535,
     "tie": 0.039,
     "name": "1st half"
    },
@@ -2077,9 +2077,9 @@
     "opp": "Titans",
     "market": "ml",
     "line": null,
-    "odds": -116,
-    "p": 0.564,
-    "win_p": 0.564,
+    "odds": -117,
+    "p": 0.566,
+    "win_p": 0.566,
     "reasons": [
      "the stronger team",
      "sharp money moving this way",
@@ -2125,7 +2125,7 @@
    "emoji": "\ud83c\udfc8",
    "h1": {
     "team": "Commanders",
-    "p": 0.614,
+    "p": 0.612,
     "tie": 0.037,
     "name": "1st half"
    },
@@ -2141,9 +2141,9 @@
     "opp": "Falcons",
     "market": "ml",
     "line": null,
-    "odds": -255,
-    "p": 0.691,
-    "win_p": 0.691,
+    "odds": -250,
+    "p": 0.688,
+    "win_p": 0.688,
     "reasons": [
      "the stronger team",
      "cold-weather edge"
@@ -2172,11 +2172,41 @@
     "opp": "Bruins",
     "market": "spread",
     "line": 1.5,
-    "odds": -250,
+    "odds": -265,
     "p": 0.761,
     "win_p": 0.56,
     "reasons": [
      "opponent on a back-to-back"
+    ]
+   }
+  },
+  {
+   "id": "ncaab:401909703",
+   "league": "ncaab",
+   "emoji": "\ud83c\udfc0",
+   "h1": {
+    "team": "Houston",
+    "p": 0.795,
+    "tie": 0.03,
+    "name": "1st half"
+   },
+   "sport": "College Basketball",
+   "season": "regular season",
+   "start": "2026-12-20T18:00Z",
+   "away": "Houston",
+   "home": "Florida St",
+   "why": "coin_flip",
+   "board": null,
+   "lean": {
+    "team": "Florida St",
+    "opp": "Houston",
+    "market": "spread",
+    "line": 11.5,
+    "odds": -105,
+    "p": 0.526,
+    "win_p": 0.122,
+    "reasons": [
+     "opponent's body clock is off"
     ]
    }
   },
@@ -2186,7 +2216,7 @@
    "emoji": "\ud83c\udfc8",
    "h1": {
     "team": "Texans",
-    "p": 0.527,
+    "p": 0.529,
     "tie": 0.039,
     "name": "1st half"
    },
@@ -2202,12 +2232,42 @@
     "opp": "Jaguars",
     "market": "ml",
     "line": null,
-    "odds": -202,
-    "p": 0.568,
-    "win_p": 0.568,
+    "odds": -204,
+    "p": 0.571,
+    "win_p": 0.571,
     "reasons": [
      "sharp money moving this way",
      "opponent drama: suspension"
+    ]
+   }
+  },
+  {
+   "id": "ncaab:401919045",
+   "league": "ncaab",
+   "emoji": "\ud83c\udfc0",
+   "h1": {
+    "team": "Oklahoma St",
+    "p": 0.858,
+    "tie": 0.023,
+    "name": "1st half"
+   },
+   "sport": "College Basketball",
+   "season": "regular season",
+   "start": "2026-12-20T18:00Z",
+   "away": "Northwestern",
+   "home": "Oklahoma St",
+   "why": "coin_flip",
+   "board": null,
+   "lean": {
+    "team": "Northwestern",
+    "opp": "Oklahoma St",
+    "market": "spread",
+    "line": 14.5,
+    "odds": -110,
+    "p": 0.503,
+    "win_p": 0.068,
+    "reasons": [
+     "the other side has beaten its spreads by 9.0 more a game this season - the market chases that too far (8 of 8 seasons)"
     ]
    }
   },
@@ -2277,7 +2337,7 @@
    "emoji": "\ud83c\udfc8",
    "h1": {
     "team": "Jets",
-    "p": 0.589,
+    "p": 0.59,
     "tie": 0.038,
     "name": "1st half"
    },
@@ -2294,8 +2354,8 @@
     "market": "ml",
     "line": null,
     "odds": -236,
-    "p": 0.642,
-    "win_p": 0.642,
+    "p": 0.643,
+    "win_p": 0.643,
     "reasons": [
      "sharp money moving this way",
      "opponent drama: suspension"
@@ -2324,9 +2384,9 @@
     "opp": "Raiders",
     "market": "ml",
     "line": null,
-    "odds": -298,
-    "p": 0.75,
-    "win_p": 0.75,
+    "odds": -297,
+    "p": 0.749,
+    "win_p": 0.749,
     "reasons": [
      "the stronger team",
      "sharp money moving this way"
@@ -2532,6 +2592,37 @@
    }
   },
   {
+   "id": "ncaab:401913533",
+   "league": "ncaab",
+   "emoji": "\ud83c\udfc0",
+   "h1": {
+    "team": "Illinois",
+    "p": 0.901,
+    "tie": 0.018,
+    "name": "1st half"
+   },
+   "sport": "College Basketball",
+   "season": "regular season",
+   "start": "2026-12-21T00:30Z",
+   "away": "Illinois",
+   "home": "Missouri",
+   "why": "coin_flip",
+   "board": null,
+   "lean": {
+    "team": "Missouri",
+    "opp": "Illinois",
+    "market": "spread",
+    "line": 21.5,
+    "odds": -118,
+    "p": 0.522,
+    "win_p": 0.038,
+    "reasons": [
+     "sharp money moving this way",
+     "their top scorer Andrej Stojakovic (22.7 a game) missed their last game - the books under-price that (4 of 4 seasons)"
+    ]
+   }
+  },
+  {
    "id": "nhl:401892977",
    "league": "nhl",
    "emoji": "\ud83c\udfd2",
@@ -2584,7 +2675,7 @@
     "opp": "Lions",
     "market": "ml",
     "line": null,
-    "odds": -198,
+    "odds": -199,
     "p": 0.61,
     "win_p": 0.61,
     "reasons": [
