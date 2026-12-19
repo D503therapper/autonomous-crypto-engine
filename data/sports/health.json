@@ -1,9 +1,13 @@
 {
- "at": "2026-12-19T13:37Z",
- "fixes": [],
- "problems": [],
+ "at": "2026-12-19T14:23Z",
+ "fixes": [
+  "studies overdue (10h) - started sports_studies.yml"
+ ],
+ "problems": [
+  "studies last ran 10h ago - restarted"
+ ],
  "ok": [
-  "live watcher fresh (4s)",
+  "live watcher fresh (13s)",
   "every finished pick graded",
   "scores route up (200)",
   "question box answers",
@@ -16,13 +20,21 @@
   "all 1 backup sources answering",
   "every live bet today saved",
   "every upcoming game has its real teams",
-  "studies ran 9h ago",
-  "simulator ran 8h ago",
-  "engine ran 44 min ago",
+  "simulator ran 9h ago",
+  "engine ran 1 min ago",
   "pacer running",
   "tennis slate on time"
  ],
  "history": [
+  {
+   "at": "2026-12-19T14:23Z",
+   "fixes": [
+    "studies overdue (10h) - started sports_studies.yml"
+   ],
+   "problems": [
+    "studies last ran 10h ago - restarted"
+   ]
+  },
   {
    "at": "2026-12-19T13:37Z",
    "fixes": [],
@@ -432,13 +444,6 @@
    "fixes": [],
    "problems": [
     "sources down (the backups took over): betrivers:nba:1028754370 HTTP 404"
-   ]
-  },
-  {
-   "at": "2026-12-17T00:43Z",
-   "fixes": [],
-   "problems": [
-    "card audit: SHORT CARD - Bowling Green (2026-12-16): a short card: 5 fact lines on a unit play, the floor is 6 - the engine holds no more facts for this side (a new season, a team we don't fully see, or a side with little going for it but the price)"
    ]
   }
  ]
