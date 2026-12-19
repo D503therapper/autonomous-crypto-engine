@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-19T23:13Z",
+ "updated": "2026-12-19T23:17Z",
  "games": [
   {
    "id": "nhl:401892961",
@@ -728,8 +728,8 @@
    "away": "Mammoth",
    "home": "Oilers",
    "h1": null,
-   "why": "started",
-   "done": false,
+   "why": "final",
+   "done": true,
    "board": null,
    "lean": null
   },
@@ -2576,8 +2576,8 @@
    "emoji": "\ud83c\udfd2",
    "h1": {
     "team": "Oilers",
-    "p": 0.386,
-    "tie": 0.298,
+    "p": 0.368,
+    "tie": 0.299,
     "name": "1st period"
    },
    "sport": "NHL",
@@ -2585,7 +2585,7 @@
    "start": "2026-12-21T00:00Z",
    "away": "Ducks",
    "home": "Oilers",
-   "why": "no_value",
+   "why": "tight",
    "board": null,
    "lean": {
     "team": "Ducks",
@@ -2593,9 +2593,11 @@
     "market": "spread",
     "line": 1.5,
     "odds": -198,
-    "p": 0.651,
-    "win_p": 0.433,
-    "reasons": []
+    "p": 0.684,
+    "win_p": 0.465,
+    "reasons": [
+     "opponent on a back-to-back"
+    ]
    }
   },
   {
