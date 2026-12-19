@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-19T23:32Z",
+ "updated": "2026-12-19T23:34Z",
  "games": [
   {
    "id": "nhl:401892961",
@@ -952,8 +952,8 @@
    "away": "Jacksonville",
    "home": "USC",
    "h1": null,
-   "why": "started",
-   "done": false,
+   "why": "final",
+   "done": true,
    "board": null,
    "lean": null
   },
@@ -1273,6 +1273,21 @@
    "lean": null
   },
   {
+   "id": "ncaab:401909747",
+   "league": "ncaab",
+   "emoji": "\ud83c\udfc0",
+   "sport": "College Basketball",
+   "season": "regular season",
+   "start": "2026-12-19T23:30Z",
+   "away": "Arkansas",
+   "home": "Arizona",
+   "h1": null,
+   "why": "started",
+   "done": false,
+   "board": null,
+   "lean": null
+  },
+  {
    "id": "ncaab:401920573",
    "league": "ncaab",
    "emoji": "\ud83c\udfc0",
@@ -1422,8 +1437,8 @@
    "emoji": "\ud83c\udfc0",
    "h1": {
     "team": "Mavericks",
-    "p": 0.587,
-    "tie": 0.035,
+    "p": 0.57,
+    "tie": 0.036,
     "name": "1st half"
    },
    "sport": "NBA",
@@ -1431,16 +1446,16 @@
    "start": "2026-12-20T01:00Z",
    "away": "Bulls",
    "home": "Mavericks",
-   "why": "tight",
+   "why": "no_value",
    "board": null,
    "lean": {
     "team": "Mavericks",
     "opp": "Bulls",
     "market": "ml",
     "line": null,
-    "odds": -230,
-    "p": 0.655,
-    "win_p": 0.655,
+    "odds": -205,
+    "p": 0.631,
+    "win_p": 0.631,
     "reasons": [
      "the stronger team",
      "opponent on a back-to-back",
