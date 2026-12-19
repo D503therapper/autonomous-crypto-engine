@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-19T01:20Z",
+ "updated": "2026-12-19T01:27Z",
  "games": [
   {
    "id": "ncaab:401920755",
@@ -207,7 +207,7 @@
    "home": "Niagara",
    "h1": null,
    "why": "on_board",
-   "done": false,
+   "done": true,
    "board": "play",
    "lean": {
     "team": "Niagara",
@@ -221,7 +221,7 @@
      "the stronger team",
      "the other side has beaten its spreads by 4.0 more a game this season - the market chases that too far (8 of 8 seasons)"
     ],
-    "result": null
+    "result": "lost"
    }
   },
   {
@@ -826,89 +826,27 @@
    "id": "nhl:401892959",
    "league": "nhl",
    "emoji": "\ud83c\udfd2",
-   "h1": {
-    "team": "Hurricanes",
-    "p": 0.353,
-    "tie": 0.299,
-    "name": "1st period"
-   },
    "sport": "NHL",
    "season": "regular season",
    "start": "2026-12-19T02:00Z",
    "away": "Hurricanes",
    "home": "Avalanche",
+   "h1": null,
    "why": "on_board",
+   "done": false,
    "board": "dog",
    "lean": {
     "team": "Avalanche",
     "opp": "Hurricanes",
-    "market": "spread",
-    "line": 1.5,
-    "odds": -238,
-    "p": 0.707,
-    "win_p": 0.495,
-    "reasons": [
-     "opponent on a back-to-back"
-    ]
-   }
-  },
-  {
-   "id": "ncaab:401922035",
-   "league": "ncaab",
-   "emoji": "\ud83c\udfc0",
-   "h1": {
-    "team": "Pepperdine",
-    "p": 0.523,
-    "tie": 0.043,
-    "name": "1st half"
-   },
-   "sport": "College Basketball",
-   "season": "regular season",
-   "start": "2026-12-19T02:00Z",
-   "away": "Pepperdine",
-   "home": "Montana",
-   "why": "no_value",
-   "board": null,
-   "lean": {
-    "team": "Pepperdine",
-    "opp": "Montana",
     "market": "ml",
     "line": null,
-    "odds": -152,
-    "p": 0.561,
-    "win_p": 0.561,
+    "odds": 100,
+    "p": 0.506,
+    "win_p": 0.506,
     "reasons": [
-     "the stronger team",
-     "out-rebounding people by +11.8 a game to their -5.5 - the books don't price the glass (5 of 5 seasons)"
-    ]
-   }
-  },
-  {
-   "id": "ncaab:401925952",
-   "league": "ncaab",
-   "emoji": "\ud83c\udfc0",
-   "h1": {
-    "team": "Santa Barbara",
-    "p": 0.904,
-    "tie": 0.017,
-    "name": "1st half"
-   },
-   "sport": "College Basketball",
-   "season": "regular season",
-   "start": "2026-12-19T02:00Z",
-   "away": "Weber St",
-   "home": "Santa Barbara",
-   "why": "coin_flip",
-   "board": null,
-   "lean": {
-    "team": "Weber St",
-    "opp": "Santa Barbara",
-    "market": "spread",
-    "line": 19.5,
-    "odds": -110,
-    "p": 0.51,
-    "win_p": 0.038,
-    "reasons": []
+     "opponent on a back-to-back"
+    ],
+    "result": null
    }
   },
   {
