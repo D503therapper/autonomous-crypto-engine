@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-19T20:54Z",
+ "updated": "2026-12-19T20:59Z",
  "games": [
   {
    "id": "nhl:401892961",
@@ -370,8 +370,8 @@
    "away": "MD Eastern",
    "home": "Hampton",
    "h1": null,
-   "why": "started",
-   "done": false,
+   "why": "final",
+   "done": true,
    "board": null,
    "lean": null
   },
@@ -445,8 +445,8 @@
    "away": "West Florida",
    "home": "West Georgia",
    "h1": null,
-   "why": "started",
-   "done": false,
+   "why": "final",
+   "done": true,
    "board": null,
    "lean": null
   },
@@ -460,8 +460,8 @@
    "away": "Wright St",
    "home": "Temple",
    "h1": null,
-   "why": "started",
-   "done": false,
+   "why": "final",
+   "done": true,
    "board": null,
    "lean": null
   },
@@ -767,243 +767,29 @@
    "id": "ncaab:401911952",
    "league": "ncaab",
    "emoji": "\ud83c\udfc0",
-   "h1": {
-    "team": "Troy",
-    "p": 0.503,
-    "tie": 0.044,
-    "name": "1st half"
-   },
    "sport": "College Basketball",
    "season": "regular season",
    "start": "2026-12-19T21:30Z",
    "away": "Coastal",
    "home": "Troy",
+   "h1": null,
    "why": "on_board",
+   "done": false,
    "board": "play",
    "lean": {
-    "team": "Troy",
-    "opp": "Coastal",
+    "team": "Coastal",
+    "opp": "Troy",
     "market": "ml",
     "line": null,
-    "odds": -123,
-    "p": 0.533,
-    "win_p": 0.533,
+    "odds": 102,
+    "p": 0.467,
+    "win_p": 0.467,
     "reasons": [
-     "opponent's body clock is off"
-    ]
-   }
-  },
-  {
-   "id": "ncaab:401920883",
-   "league": "ncaab",
-   "emoji": "\ud83c\udfc0",
-   "h1": {
-    "team": "USC",
-    "p": 0.948,
-    "tie": 0.011,
-    "name": "1st half"
-   },
-   "sport": "College Basketball",
-   "season": "regular season",
-   "start": "2026-12-19T21:30Z",
-   "away": "Jacksonville",
-   "home": "USC",
-   "why": "coin_flip",
-   "board": null,
-   "lean": {
-    "team": "USC",
-    "opp": "Jacksonville",
-    "market": "spread",
-    "line": -27.5,
-    "odds": -107,
-    "p": 0.508,
-    "win_p": 0.987,
-    "reasons": [
-     "the stronger team",
-     "sharp money moving this way",
-     "opponent's body clock is off"
-    ]
-   }
-  },
-  {
-   "id": "ncaab:401924958",
-   "league": "ncaab",
-   "emoji": "\ud83c\udfc0",
-   "h1": {
-    "team": "Hou Christian",
-    "p": 0.691,
-    "tie": 0.037,
-    "name": "1st half"
-   },
-   "sport": "College Basketball",
-   "season": "regular season",
-   "start": "2026-12-19T21:30Z",
-   "away": "LSU N Orleans",
-   "home": "Hou Christian",
-   "why": "coin_flip",
-   "board": null,
-   "lean": {
-    "team": "Hou Christian",
-    "opp": "LSU N Orleans",
-    "market": "spread",
-    "line": -6.5,
-    "odds": -113,
-    "p": 0.517,
-    "win_p": 0.768,
-    "reasons": [
-     "the stronger team",
-     "rolling off a blowout win"
-    ]
-   }
-  },
-  {
-   "id": "ncaab:401925017",
-   "league": "ncaab",
-   "emoji": "\ud83c\udfc0",
-   "h1": {
-    "team": "Texas A&M-CC",
-    "p": 0.497,
-    "tie": 0.044,
-    "name": "1st half"
-   },
-   "sport": "College Basketball",
-   "season": "regular season",
-   "start": "2026-12-19T21:30Z",
-   "away": "Lamar",
-   "home": "Texas A&M-CC",
-   "why": "coin_flip",
-   "board": null,
-   "lean": {
-    "team": "Texas A&M-CC",
-    "opp": "Lamar",
-    "market": "ml",
-    "line": null,
-    "odds": -116,
-    "p": 0.525,
-    "win_p": 0.525,
-    "reasons": [
-     "the stronger team"
-    ]
-   }
-  },
-  {
-   "id": "ncaab:401925035",
-   "league": "ncaab",
-   "emoji": "\ud83c\udfc0",
-   "h1": {
-    "team": "McNeese",
-    "p": 0.723,
-    "tie": 0.035,
-    "name": "1st half"
-   },
-   "sport": "College Basketball",
-   "season": "regular season",
-   "start": "2026-12-19T21:30Z",
-   "away": "McNeese",
-   "home": "N'Western St",
-   "why": "coin_flip",
-   "board": null,
-   "lean": {
-    "team": "McNeese",
-    "opp": "N'Western St",
-    "market": "spread",
-    "line": -8.5,
-    "odds": -109,
-    "p": 0.509,
-    "win_p": 0.805,
-    "reasons": [
-     "the stronger team"
-    ]
-   }
-  },
-  {
-   "id": "ncaab:401920969",
-   "league": "ncaab",
-   "emoji": "\ud83c\udfc0",
-   "h1": {
-    "team": "UNC Asheville",
-    "p": 0.646,
-    "tie": 0.04,
-    "name": "1st half"
-   },
-   "sport": "College Basketball",
-   "season": "regular season",
-   "start": "2026-12-19T21:30Z",
-   "away": "Morehead St",
-   "home": "UNC Asheville",
-   "why": "no_value",
-   "board": null,
-   "lean": {
-    "team": "UNC Asheville",
-    "opp": "Morehead St",
-    "market": "ml",
-    "line": null,
-    "odds": -249,
-    "p": 0.715,
-    "win_p": 0.715,
-    "reasons": []
-   }
-  },
-  {
-   "id": "ncaab:401920353",
-   "league": "ncaab",
-   "emoji": "\ud83c\udfc0",
-   "h1": {
-    "team": "Fresno St",
-    "p": 0.666,
-    "tie": 0.039,
-    "name": "1st half"
-   },
-   "sport": "College Basketball",
-   "season": "regular season",
-   "start": "2026-12-19T21:30Z",
-   "away": "Sacramento St",
-   "home": "Fresno St",
-   "why": "tight",
-   "board": null,
-   "lean": {
-    "team": "Fresno St",
-    "opp": "Sacramento St",
-    "market": "ml",
-    "line": null,
-    "odds": -267,
-    "p": 0.739,
-    "win_p": 0.739,
-    "reasons": [
-     "the stronger team"
-    ]
-   }
-  },
-  {
-   "id": "ncaab:401920407",
-   "league": "ncaab",
-   "emoji": "\ud83c\udfc0",
-   "h1": {
-    "team": "Virginia Tech",
-    "p": 0.529,
-    "tie": 0.043,
-    "name": "1st half"
-   },
-   "sport": "College Basketball",
-   "season": "regular season",
-   "start": "2026-12-19T21:30Z",
-   "away": "Virginia Tech",
-   "home": "UCF",
-   "why": "tight",
-   "board": null,
-   "lean": {
-    "team": "Virginia Tech",
-    "opp": "UCF",
-    "market": "ml",
-    "line": null,
-    "odds": -149,
-    "p": 0.577,
-    "win_p": 0.577,
-    "reasons": [
-     "the stronger team",
-     "rolling off a blowout win",
-     "wins inside - the glass / few 3s (beat its price 3 of 3 seasons)"
-    ]
+     "their top scorer Donovan Oday (18.6 a game) missed their last game - the books under-price that (4 of 4 seasons)",
+     "out-rebounding people by +6.0 a game to their -7.8 - the books don't price the glass (5 of 5 seasons)",
+     "1 thing the studies like on this dog and nothing against it - that kind of dog paid +14.5% on 337"
+    ],
+    "result": null
    }
   },
   {
