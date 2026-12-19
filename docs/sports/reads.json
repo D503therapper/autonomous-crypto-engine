@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-19T21:44Z",
+ "updated": "2026-12-19T21:56Z",
  "games": [
   {
    "id": "nhl:401892961",
@@ -596,7 +596,7 @@
    "home": "Southern Miss",
    "h1": null,
    "why": "on_board",
-   "done": false,
+   "done": true,
    "board": "play",
    "lean": {
     "team": "Southern Miss",
@@ -611,7 +611,7 @@
      "opponent's body clock is off",
      "off a tune-up against a school that isn't Division I while James Madison just played a real game - teams in that spot beat the spread in 8 of 9 seasons"
     ],
-    "result": null
+    "result": "lost"
    }
   },
   {
@@ -668,8 +668,8 @@
    "away": "Rice",
    "home": "Denver",
    "h1": null,
-   "why": "started",
-   "done": false,
+   "why": "final",
+   "done": true,
    "board": null,
    "lean": null
   },
@@ -1063,100 +1063,6 @@
    "lean": null
   },
   {
-   "id": "ncaab:401909768",
-   "league": "ncaab",
-   "emoji": "\ud83c\udfc0",
-   "h1": {
-    "team": "Purdue",
-    "p": 0.668,
-    "tie": 0.039,
-    "name": "1st half"
-   },
-   "sport": "College Basketball",
-   "season": "regular season",
-   "start": "2026-12-19T22:30Z",
-   "away": "Colorado",
-   "home": "Purdue",
-   "why": "tight",
-   "board": null,
-   "lean": {
-    "team": "Purdue",
-    "opp": "Colorado",
-    "market": "ml",
-    "line": null,
-    "odds": -279,
-    "p": 0.742,
-    "win_p": 0.742,
-    "reasons": [
-     "the stronger team",
-     "sharp money moving this way",
-     "opponent's body clock is off"
-    ]
-   }
-  },
-  {
-   "id": "ncaab:401911956",
-   "league": "ncaab",
-   "emoji": "\ud83c\udfc0",
-   "h1": {
-    "team": "Old Dominion",
-    "p": 0.483,
-    "tie": 0.044,
-    "name": "1st half"
-   },
-   "sport": "College Basketball",
-   "season": "regular season",
-   "start": "2026-12-19T22:30Z",
-   "away": "Old Dominion",
-   "home": "South Alabama",
-   "why": "coin_flip",
-   "board": null,
-   "lean": {
-    "team": "South Alabama",
-    "opp": "Old Dominion",
-    "market": "spread",
-    "line": 1.5,
-    "odds": -112,
-    "p": 0.513,
-    "win_p": 0.494,
-    "reasons": [
-     "opponent's body clock is off",
-     "the other side has beaten its spreads by 7.5 more a game this season - the market chases that too far (8 of 8 seasons)"
-    ]
-   }
-  },
-  {
-   "id": "ncaab:401925092",
-   "league": "ncaab",
-   "emoji": "\ud83c\udfc0",
-   "h1": {
-    "team": "SF Austin",
-    "p": 0.493,
-    "tie": 0.044,
-    "name": "1st half"
-   },
-   "sport": "College Basketball",
-   "season": "regular season",
-   "start": "2026-12-19T22:30Z",
-   "away": "SF Austin",
-   "home": "UT Rio Grande",
-   "why": "coin_flip",
-   "board": null,
-   "lean": {
-    "team": "SF Austin",
-    "opp": "UT Rio Grande",
-    "market": "ml",
-    "line": null,
-    "odds": -127,
-    "p": 0.519,
-    "win_p": 0.519,
-    "reasons": [
-     "the stronger team",
-     "a small favorite away from home in Nov-Dec - those lose to their price (8 of 8 seasons)"
-    ]
-   }
-  },
-  {
    "id": "ncaab:401911193",
    "league": "ncaab",
    "emoji": "\ud83c\udfc0",
@@ -1282,7 +1188,7 @@
    "emoji": "\ud83c\udfc0",
    "h1": {
     "team": "Trail Blazers",
-    "p": 0.557,
+    "p": 0.558,
     "tie": 0.036,
     "name": "1st half"
    },
@@ -1299,8 +1205,8 @@
     "market": "ml",
     "line": null,
     "odds": -173,
-    "p": 0.618,
-    "win_p": 0.618,
+    "p": 0.619,
+    "win_p": 0.619,
     "reasons": [
      "the stronger team",
      "opponent on a back-to-back",
@@ -1617,8 +1523,8 @@
    "emoji": "\ud83c\udfc8",
    "h1": {
     "team": "Miami",
-    "p": 0.628,
-    "tie": 0.032,
+    "p": 0.635,
+    "tie": 0.031,
     "name": "1st half"
    },
    "sport": "College Football",
@@ -1632,10 +1538,10 @@
     "team": "Texas Tech",
     "opp": "Miami",
     "market": "spread",
-    "line": 7.5,
-    "odds": -110,
-    "p": 0.503,
-    "win_p": 0.301,
+    "line": 8.5,
+    "odds": -115,
+    "p": 0.505,
+    "win_p": 0.292,
     "reasons": []
    }
   },
@@ -1740,7 +1646,7 @@
    "emoji": "\ud83c\udfc8",
    "h1": {
     "team": "Montana St",
-    "p": 0.639,
+    "p": 0.645,
     "tie": 0.031,
     "name": "1st half"
    },
@@ -1755,10 +1661,10 @@
     "team": "SF Austin",
     "opp": "Montana St",
     "market": "spread",
-    "line": 8.5,
-    "odds": -116,
-    "p": 0.506,
-    "win_p": 0.288,
+    "line": 7.5,
+    "odds": -107,
+    "p": 0.505,
+    "win_p": 0.28,
     "reasons": [
      "sharp money moving this way"
     ]
@@ -2018,8 +1924,8 @@
    "emoji": "\ud83c\udfc0",
    "h1": {
     "team": "BYU",
-    "p": 0.628,
-    "tie": 0.041,
+    "p": 0.633,
+    "tie": 0.04,
     "name": "1st half"
    },
    "sport": "College Basketball",
@@ -2034,9 +1940,9 @@
     "opp": "San Diego St",
     "market": "ml",
     "line": null,
-    "odds": -246,
-    "p": 0.703,
-    "win_p": 0.703,
+    "odds": -255,
+    "p": 0.71,
+    "win_p": 0.71,
     "reasons": [
      "sharp money moving this way",
      "wins inside - the glass / few 3s (beat its price 3 of 3 seasons)",
