@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-19T03:07Z",
+ "updated": "2026-12-19T03:09Z",
  "games": [
   {
    "id": "ncaab:401920755",
@@ -592,8 +592,8 @@
    "away": "Magic",
    "home": "Nets",
    "h1": null,
-   "why": "started",
-   "done": false,
+   "why": "final",
+   "done": true,
    "board": null,
    "lean": null
   },
@@ -933,6 +933,21 @@
    "start": "2026-12-19T03:00Z",
    "away": "Iona",
    "home": "Saint Mary's",
+   "h1": null,
+   "why": "started",
+   "done": false,
+   "board": null,
+   "lean": null
+  },
+  {
+   "id": "nhl:401892960",
+   "league": "nhl",
+   "emoji": "\ud83c\udfd2",
+   "sport": "NHL",
+   "season": "regular season",
+   "start": "2026-12-19T03:00Z",
+   "away": "Islanders",
+   "home": "Golden Knights",
    "h1": null,
    "why": "started",
    "done": false,
@@ -3329,7 +3344,7 @@
    "emoji": "\ud83c\udfc0",
    "h1": {
     "team": "Hawks",
-    "p": 0.54,
+    "p": 0.555,
     "tie": 0.036,
     "name": "1st half"
    },
@@ -3346,10 +3361,11 @@
     "market": "ml",
     "line": null,
     "odds": -166,
-    "p": 0.587,
-    "win_p": 0.587,
+    "p": 0.609,
+    "win_p": 0.609,
     "reasons": [
      "the stronger team",
+     "opponent on a back-to-back",
      "wins inside - the glass / few 3s (beat its price 3 of 3 seasons)"
     ]
    }
