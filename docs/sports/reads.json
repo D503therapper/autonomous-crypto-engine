@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-19T22:41Z",
+ "updated": "2026-12-19T22:54Z",
  "games": [
   {
    "id": "nhl:401892961",
@@ -713,8 +713,8 @@
    "away": "George Mason",
    "home": "Towson",
    "h1": null,
-   "why": "started",
-   "done": false,
+   "why": "final",
+   "done": true,
    "board": null,
    "lean": null
   },
@@ -758,8 +758,8 @@
    "away": "West Virginia",
    "home": "Wake Forest",
    "h1": null,
-   "why": "started",
-   "done": false,
+   "why": "final",
+   "done": true,
    "board": null,
    "lean": null
   },
@@ -833,8 +833,8 @@
    "away": "St Joseph BKN",
    "home": "Yale",
    "h1": null,
-   "why": "started",
-   "done": false,
+   "why": "final",
+   "done": true,
    "board": null,
    "lean": null
   },
@@ -1153,6 +1153,36 @@
    "lean": null
   },
   {
+   "id": "ncaab:401911956",
+   "league": "ncaab",
+   "emoji": "\ud83c\udfc0",
+   "sport": "College Basketball",
+   "season": "regular season",
+   "start": "2026-12-19T22:30Z",
+   "away": "Old Dominion",
+   "home": "South Alabama",
+   "h1": null,
+   "why": "started",
+   "done": false,
+   "board": null,
+   "lean": null
+  },
+  {
+   "id": "ncaab:401925092",
+   "league": "ncaab",
+   "emoji": "\ud83c\udfc0",
+   "sport": "College Basketball",
+   "season": "regular season",
+   "start": "2026-12-19T22:30Z",
+   "away": "SF Austin",
+   "home": "UT Rio Grande",
+   "h1": null,
+   "why": "started",
+   "done": false,
+   "board": null,
+   "lean": null
+  },
+  {
    "id": "ncaab:401909747",
    "league": "ncaab",
    "emoji": "\ud83c\udfc0",
@@ -1220,7 +1250,7 @@
    "emoji": "\ud83c\udfd2",
    "h1": {
     "team": "Capitals",
-    "p": 0.409,
+    "p": 0.412,
     "tie": 0.296,
     "name": "1st period"
    },
@@ -1229,16 +1259,16 @@
    "start": "2026-12-20T00:00Z",
    "away": "Blues",
    "home": "Capitals",
-   "why": "tight",
+   "why": "no_value",
    "board": null,
    "lean": {
     "team": "Capitals",
     "opp": "Blues",
     "market": "ml",
     "line": null,
-    "odds": -180,
-    "p": 0.62,
-    "win_p": 0.62,
+    "odds": -185,
+    "p": 0.626,
+    "win_p": 0.626,
     "reasons": [
      "sharp money moving this way",
      "the stronger team"
@@ -1337,7 +1367,7 @@
    "emoji": "\ud83c\udfc0",
    "h1": {
     "team": "Hawks",
-    "p": 0.545,
+    "p": 0.54,
     "tie": 0.036,
     "name": "1st half"
    },
@@ -1353,9 +1383,9 @@
     "opp": "Magic",
     "market": "ml",
     "line": null,
-    "odds": -172,
-    "p": 0.595,
-    "win_p": 0.595,
+    "odds": -166,
+    "p": 0.587,
+    "win_p": 0.587,
     "reasons": [
      "the stronger team",
      "opponent on a back-to-back",
@@ -1677,7 +1707,7 @@
    "emoji": "\ud83c\udfc8",
    "h1": {
     "team": "Bills",
-    "p": 0.533,
+    "p": 0.536,
     "tie": 0.039,
     "name": "1st half"
    },
