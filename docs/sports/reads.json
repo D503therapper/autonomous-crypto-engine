@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-19T18:54Z",
+ "updated": "2026-12-19T19:00Z",
  "games": [
   {
    "id": "nhl:401892961",
@@ -85,8 +85,8 @@
    "away": "Mercyhurst",
    "home": "St Bonaventure",
    "h1": null,
-   "why": "started",
-   "done": false,
+   "why": "final",
+   "done": true,
    "board": null,
    "lean": null
   },
@@ -269,102 +269,6 @@
    "done": false,
    "board": null,
    "lean": null
-  },
-  {
-   "id": "ncaab:401917174",
-   "league": "ncaab",
-   "emoji": "\ud83c\udfc0",
-   "h1": {
-    "team": "Penn State",
-    "p": 0.856,
-    "tie": 0.023,
-    "name": "1st half"
-   },
-   "sport": "College Basketball",
-   "season": "regular season",
-   "start": "2026-12-19T19:30Z",
-   "away": "Lafayette",
-   "home": "Penn State",
-   "why": "coin_flip",
-   "board": null,
-   "lean": {
-    "team": "Penn State",
-    "opp": "Lafayette",
-    "market": "spread",
-    "line": -14.5,
-    "odds": -107,
-    "p": 0.506,
-    "win_p": 0.93,
-    "reasons": [
-     "the stronger team",
-     "rolling off a blowout win",
-     "the other side has beaten its spreads by 3.5 more a game this season - the market chases that too far (8 of 8 seasons)"
-    ]
-   }
-  },
-  {
-   "id": "ncaab:401912714",
-   "league": "ncaab",
-   "emoji": "\ud83c\udfc0",
-   "h1": {
-    "team": "Kentucky",
-    "p": 0.497,
-    "tie": 0.044,
-    "name": "1st half"
-   },
-   "sport": "College Basketball",
-   "season": "regular season",
-   "start": "2026-12-19T19:30Z",
-   "away": "North Carolina",
-   "home": "Kentucky",
-   "why": "coin_flip",
-   "board": null,
-   "lean": {
-    "team": "Kentucky",
-    "opp": "North Carolina",
-    "market": "ml",
-    "line": null,
-    "odds": -121,
-    "p": 0.525,
-    "win_p": 0.525,
-    "reasons": [
-     "the other side has beaten its spreads by 6.3 more a game this season - the market chases that too far (8 of 8 seasons)",
-     "a small favorite away from home in Nov-Dec - those lose to their price (8 of 8 seasons)",
-     "our efficiency ratings have this one a lot closer than the price - favorites like that lost to their price 8 of 8 seasons"
-    ]
-   }
-  },
-  {
-   "id": "ncaab:401929203",
-   "league": "ncaab",
-   "emoji": "\ud83c\udfc0",
-   "h1": {
-    "team": "Texas St",
-    "p": 0.916,
-    "tie": 0.016,
-    "name": "1st half"
-   },
-   "sport": "College Basketball",
-   "season": "regular season",
-   "start": "2026-12-19T19:30Z",
-   "away": "Texas Southern",
-   "home": "Texas St",
-   "why": "coin_flip",
-   "board": null,
-   "lean": {
-    "team": "Texas St",
-    "opp": "Texas Southern",
-    "market": "spread",
-    "line": -20.5,
-    "odds": -111,
-    "p": 0.514,
-    "win_p": 0.971,
-    "reasons": [
-     "the stronger team",
-     "sharp money moving this way",
-     "out-rebounding people by +5.3 a game to their -7.3 - the books don't price the glass (5 of 5 seasons)"
-    ]
-   }
   },
   {
    "id": "ncaab:401917957",
@@ -681,7 +585,7 @@
    "emoji": "\ud83c\udfc8",
    "h1": {
     "team": "Texas",
-    "p": 0.766,
+    "p": 0.769,
     "tie": 0.025,
     "name": "1st half"
    },
@@ -699,7 +603,7 @@
     "line": 18.5,
     "odds": -115,
     "p": 0.518,
-    "win_p": 0.149,
+    "win_p": 0.145,
     "reasons": [
      "sharp money moving this way",
      "better QB play lately"
@@ -1128,7 +1032,7 @@
     "opp": "Jacksonville",
     "market": "spread",
     "line": -27.5,
-    "odds": -111,
+    "odds": -107,
     "p": 0.508,
     "win_p": 0.987,
     "reasons": [
