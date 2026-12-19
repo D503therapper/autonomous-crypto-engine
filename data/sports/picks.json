@@ -49772,6 +49772,12 @@
     ],
     "day_game_me": false,
     "dec": 1.8620689655172413,
+    "decider": {
+     "h": "41-24",
+     "s": "83-55",
+     "type": "blowout",
+     "win": "away"
+    },
     "def_first": false,
     "dog_ctx": {
      "cw5": 0,
@@ -49795,6 +49801,10 @@
     "fbs_game": null,
     "fired_on": null,
     "first_timer": false,
+    "flow": {
+     "a": "41,42",
+     "h": "24,31"
+    },
     "form_state": [
      27.0,
      1,
@@ -49875,7 +49885,7 @@
     "rep_off_wait": {},
     "rep_status": {},
     "rested_vs_b2b": false,
-    "result": null,
+    "result": "lost",
     "revenge": false,
     "road_opener": false,
     "roster_cut": [
@@ -49884,7 +49894,9 @@
     ],
     "roster_new": 0.402,
     "roster_tin": 0.3,
+    "score": "James Madison 83 @ Southern Miss 55",
     "season_games": null,
+    "settled": "2026-12-19T21:54Z",
     "side": "home",
     "sold": [],
     "spare": [],
@@ -49918,17 +49930,19 @@
    }
   ],
   "p_hit": 0.4984,
-  "pnl": 0.0,
+  "pnl": -100.0,
   "posted": "2026-12-19T16:00Z",
   "round": 1,
+  "settled": "2026-12-19T21:54Z",
   "stack_play": {
    "line": 3.5,
    "n": 3,
    "stack": 0.07
   },
   "stake": 100.0,
-  "status": "open",
-  "tier": "value"
+  "status": "lost",
+  "tier": "value",
+  "units": 0.5
  },
  {
   "american": -108,
