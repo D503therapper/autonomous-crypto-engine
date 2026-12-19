@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-19T01:18Z",
+ "updated": "2026-12-19T01:20Z",
  "games": [
   {
    "id": "ncaab:401920755",
@@ -658,6 +658,21 @@
    "lean": null
   },
   {
+   "id": "nba:401910134",
+   "league": "nba",
+   "emoji": "\ud83c\udfc0",
+   "sport": "NBA",
+   "season": "regular season",
+   "start": "2026-12-19T01:00Z",
+   "away": "Clippers",
+   "home": "Heat",
+   "h1": null,
+   "why": "started",
+   "done": false,
+   "board": null,
+   "lean": null
+  },
+  {
    "id": "nhl:401892958",
    "league": "nhl",
    "emoji": "\ud83c\udfd2",
@@ -711,6 +726,21 @@
    "start": "2026-12-19T01:00Z",
    "away": "Kings",
    "home": "Pelicans",
+   "h1": null,
+   "why": "started",
+   "done": false,
+   "board": null,
+   "lean": null
+  },
+  {
+   "id": "nba:401910142",
+   "league": "nba",
+   "emoji": "\ud83c\udfc0",
+   "sport": "NBA",
+   "season": "regular season",
+   "start": "2026-12-19T01:00Z",
+   "away": "Lakers",
+   "home": "Timberwolves",
    "h1": null,
    "why": "started",
    "done": false,
@@ -1154,7 +1184,7 @@
    "emoji": "\ud83c\udfc0",
    "h1": {
     "team": "Kansas",
-    "p": 0.673,
+    "p": 0.686,
     "tie": 0.038,
     "name": "1st half"
    },
@@ -1163,19 +1193,20 @@
    "start": "2026-12-19T17:00Z",
    "away": "Kansas",
    "home": "Ohio State",
-   "why": "tight",
+   "why": "coin_flip",
    "board": null,
    "lean": {
-    "team": "Kansas",
-    "opp": "Ohio State",
-    "market": "ml",
-    "line": null,
-    "odds": -289,
-    "p": 0.759,
-    "win_p": 0.759,
+    "team": "Ohio State",
+    "opp": "Kansas",
+    "market": "spread",
+    "line": 7.5,
+    "odds": -111,
+    "p": 0.511,
+    "win_p": 0.237,
     "reasons": [
-     "the stronger team",
-     "wins inside - the glass / few 3s (beat its price 3 of 3 seasons)"
+     "rolling off a blowout win",
+     "opponent's body clock is off",
+     "the other side has beaten its spreads by 5.5 more a game this season - the market chases that too far (8 of 8 seasons)"
     ]
    }
   },
@@ -1921,8 +1952,8 @@
    "emoji": "\ud83c\udfc0",
    "h1": {
     "team": "Butler",
-    "p": 0.733,
-    "tie": 0.035,
+    "p": 0.739,
+    "tie": 0.034,
     "name": "1st half"
    },
    "sport": "College Basketball",
@@ -1937,9 +1968,9 @@
     "opp": "Butler",
     "market": "spread",
     "line": 9.5,
-    "odds": -110,
+    "odds": -114,
     "p": 0.509,
-    "win_p": 0.185,
+    "win_p": 0.179,
     "reasons": [
      "their top scorer Jalen Jackson (17.0 a game) missed their last game - the books under-price that (4 of 4 seasons)",
      "the other side has beaten its spreads by 3.9 more a game this season - the market chases that too far (8 of 8 seasons)"
@@ -2166,7 +2197,7 @@
    "emoji": "\ud83c\udfc0",
    "h1": {
     "team": "SMU",
-    "p": 0.679,
+    "p": 0.684,
     "tie": 0.038,
     "name": "1st half"
    },
@@ -2175,19 +2206,17 @@
    "start": "2026-12-19T20:30Z",
    "away": "SMU",
    "home": "UNLV",
-   "why": "tight",
+   "why": "coin_flip",
    "board": null,
    "lean": {
-    "team": "SMU",
-    "opp": "UNLV",
-    "market": "ml",
-    "line": null,
-    "odds": -295,
-    "p": 0.757,
-    "win_p": 0.757,
-    "reasons": [
-     "the stronger team"
-    ]
+    "team": "UNLV",
+    "opp": "SMU",
+    "market": "spread",
+    "line": 6.5,
+    "odds": -107,
+    "p": 0.504,
+    "win_p": 0.239,
+    "reasons": []
    }
   },
   {
@@ -2445,7 +2474,7 @@
    "emoji": "\ud83c\udfc0",
    "h1": {
     "team": "Fresno St",
-    "p": 0.686,
+    "p": 0.677,
     "tie": 0.038,
     "name": "1st half"
    },
@@ -2454,16 +2483,16 @@
    "start": "2026-12-19T21:30Z",
    "away": "Sacramento St",
    "home": "Fresno St",
-   "why": "coin_flip",
+   "why": "tight",
    "board": null,
    "lean": {
     "team": "Fresno St",
     "opp": "Sacramento St",
-    "market": "spread",
-    "line": -7.5,
-    "odds": -106,
-    "p": 0.511,
-    "win_p": 0.763,
+    "market": "ml",
+    "line": null,
+    "odds": -286,
+    "p": 0.752,
+    "win_p": 0.752,
     "reasons": [
      "the stronger team"
     ]
@@ -2773,9 +2802,9 @@
     "team": "Xavier",
     "opp": "Marquette",
     "market": "spread",
-    "line": 6.5,
-    "odds": -105,
-    "p": 0.501,
+    "line": 7.5,
+    "odds": -113,
+    "p": 0.503,
     "win_p": 0.243,
     "reasons": [
      "rolling off a blowout win",
@@ -2833,7 +2862,7 @@
     "opp": "Wild",
     "market": "spread",
     "line": 1.5,
-    "odds": -218,
+    "odds": -205,
     "p": 0.652,
     "win_p": 0.434,
     "reasons": []
