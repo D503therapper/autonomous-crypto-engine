@@ -3,17 +3,17 @@
  "groups": {
   "all": {
    "extra_edge": 0.0,
-   "hit": 0.531,
-   "n": 290,
+   "hit": 0.529,
+   "n": 291,
    "said": 0.478,
    "verdict": "hitting at or above what we said"
   },
   "ctx:game:conf": {
    "extra_edge": 0.0,
-   "hit": 0.453,
-   "n": 106,
-   "said": 0.449,
-   "verdict": "hitting at or above what we said (report only: forward-only tag)"
+   "hit": 0.449,
+   "n": 107,
+   "said": 0.45,
+   "verdict": "a little below what we said - within noise (report only: forward-only tag)"
   },
   "ctx:game:div": {
    "extra_edge": 0.0,
@@ -206,8 +206,8 @@
   },
   "drama:none": {
    "extra_edge": 0.0,
-   "hit": 0.547,
-   "n": 265,
+   "hit": 0.545,
+   "n": 266,
    "said": 0.477,
    "verdict": "hitting at or above what we said"
   },
@@ -248,9 +248,9 @@
   },
   "label:parlay leg": {
    "extra_edge": 0.0,
-   "hit": 0.562,
-   "n": 194,
-   "said": 0.47,
+   "hit": 0.559,
+   "n": 195,
+   "said": 0.471,
    "verdict": "hitting at or above what we said"
   },
   "label:value": {
@@ -276,9 +276,9 @@
   },
   "league:ncaab": {
    "extra_edge": 0.0,
-   "hit": 0.565,
-   "n": 69,
-   "said": 0.467,
+   "hit": 0.557,
+   "n": 70,
+   "said": 0.468,
    "verdict": "hitting at or above what we said"
   },
   "league:ncaaf": {
@@ -318,10 +318,10 @@
   },
   "market:spread": {
    "extra_edge": 0.0,
-   "hit": 0.526,
-   "n": 38,
+   "hit": 0.513,
+   "n": 39,
    "said": 0.504,
-   "verdict": "only 38 graded - report only"
+   "verdict": "only 39 graded - report only"
   },
   "price:+101..+179": {
    "extra_edge": 0.0,
@@ -339,9 +339,9 @@
   },
   "price:-149..-101": {
    "extra_edge": 0.0,
-   "hit": 0.684,
-   "n": 98,
-   "said": 0.546,
+   "hit": 0.677,
+   "n": 99,
+   "said": 0.545,
    "verdict": "hitting at or above what we said"
   },
   "price:pick'em": {
@@ -360,8 +360,8 @@
   },
   "source:pregame": {
    "extra_edge": 0.0,
-   "hit": 0.532,
-   "n": 263,
+   "hit": 0.53,
+   "n": 264,
    "said": 0.468,
    "verdict": "hitting at or above what we said"
   },
@@ -451,5 +451,5 @@
   }
  },
  "live_without_p": 13,
- "updated": "2026-12-19T21:15Z"
+ "updated": "2026-12-19T22:23Z"
 }
