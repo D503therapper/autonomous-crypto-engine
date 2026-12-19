@@ -48373,6 +48373,15 @@
     ],
     "day_game_me": false,
     "dec": 2.0,
+    "decider": {
+     "k": "",
+     "n": 1,
+     "p": "Shayne Gostisbehere",
+     "s": "4-3",
+     "type": "ot",
+     "win": "away",
+     "y": null
+    },
     "dog_ctx": {
      "cw5": 0,
      "hits_top": false,
@@ -48406,6 +48415,10 @@
     "fbs_game": null,
     "fired_on": null,
     "first_timer": false,
+    "flow": {
+     "a": "0,1,2,1",
+     "h": "0,2,1,0"
+    },
     "form_state": [
      2.0,
      1,
@@ -48513,10 +48526,12 @@
      "Trent Miner": "out"
     },
     "rested_vs_b2b": true,
-    "result": null,
+    "result": "lost",
     "revenge": false,
     "road_opener": false,
+    "score": "Hurricanes 4 @ Avalanche 3",
     "season_games": null,
+    "settled": "2026-12-19T05:02Z",
     "shelled": false,
     "side": "home",
     "sold": [],
@@ -48551,12 +48566,14 @@
    }
   ],
   "p_hit": 0.5063,
-  "pnl": 0.0,
+  "pnl": -100.0,
   "posted": "2026-12-18T16:00Z",
   "round": 1,
+  "settled": "2026-12-19T05:02Z",
   "stake": 100.0,
-  "status": "open",
-  "tier": "lean"
+  "status": "lost",
+  "tier": "lean",
+  "units": 2.0
  },
  {
   "american": -142,
