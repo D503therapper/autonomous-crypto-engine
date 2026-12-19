@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-19T20:02Z",
+ "updated": "2026-12-19T20:06Z",
  "games": [
   {
    "id": "nhl:401892961",
@@ -175,8 +175,8 @@
    "away": "Monmouth",
    "home": "Penn",
    "h1": null,
-   "why": "started",
-   "done": false,
+   "why": "final",
+   "done": true,
    "board": null,
    "lean": null
   },
@@ -250,8 +250,8 @@
    "away": "Tennessee Tech",
    "home": "The Citadel",
    "h1": null,
-   "why": "started",
-   "done": false,
+   "why": "final",
+   "done": true,
    "board": null,
    "lean": null
   },
@@ -511,6 +511,66 @@
    "lean": null
   },
   {
+   "id": "ncaab:401917957",
+   "league": "ncaab",
+   "emoji": "\ud83c\udfc0",
+   "sport": "College Basketball",
+   "season": "regular season",
+   "start": "2026-12-19T20:00Z",
+   "away": "Bellarmine",
+   "home": "Austin Peay",
+   "h1": null,
+   "why": "started",
+   "done": false,
+   "board": null,
+   "lean": null
+  },
+  {
+   "id": "ncaab:401926738",
+   "league": "ncaab",
+   "emoji": "\ud83c\udfc0",
+   "sport": "College Basketball",
+   "season": "regular season",
+   "start": "2026-12-19T20:00Z",
+   "away": "Champ Chrstn",
+   "home": "UT Martin",
+   "h1": null,
+   "why": "started",
+   "done": false,
+   "board": null,
+   "lean": null
+  },
+  {
+   "id": "ncaab:401920919",
+   "league": "ncaab",
+   "emoji": "\ud83c\udfc0",
+   "sport": "College Basketball",
+   "season": "regular season",
+   "start": "2026-12-19T20:00Z",
+   "away": "E Illinois",
+   "home": "N Illinois",
+   "h1": null,
+   "why": "started",
+   "done": false,
+   "board": null,
+   "lean": null
+  },
+  {
+   "id": "ncaab:401911953",
+   "league": "ncaab",
+   "emoji": "\ud83c\udfc0",
+   "sport": "College Basketball",
+   "season": "regular season",
+   "start": "2026-12-19T20:00Z",
+   "away": "GA Southern",
+   "home": "Arkansas St",
+   "h1": null,
+   "why": "started",
+   "done": false,
+   "board": null,
+   "lean": null
+  },
+  {
    "id": "ncaab:401911954",
    "league": "ncaab",
    "emoji": "\ud83c\udfc0",
@@ -567,6 +627,51 @@
     ],
     "result": null
    }
+  },
+  {
+   "id": "ncaab:401922052",
+   "league": "ncaab",
+   "emoji": "\ud83c\udfc0",
+   "sport": "College Basketball",
+   "season": "regular season",
+   "start": "2026-12-19T20:00Z",
+   "away": "Morgan St",
+   "home": "Longwood",
+   "h1": null,
+   "why": "started",
+   "done": false,
+   "board": null,
+   "lean": null
+  },
+  {
+   "id": "ncaab:401921102",
+   "league": "ncaab",
+   "emoji": "\ud83c\udfc0",
+   "sport": "College Basketball",
+   "season": "regular season",
+   "start": "2026-12-19T20:00Z",
+   "away": "Rice",
+   "home": "Denver",
+   "h1": null,
+   "why": "started",
+   "done": false,
+   "board": null,
+   "lean": null
+  },
+  {
+   "id": "ncaab:401920207",
+   "league": "ncaab",
+   "emoji": "\ud83c\udfc0",
+   "sport": "College Basketball",
+   "season": "regular season",
+   "start": "2026-12-19T20:00Z",
+   "away": "VCU",
+   "home": "Mississippi St",
+   "h1": null,
+   "why": "started",
+   "done": false,
+   "board": null,
+   "lean": null
   },
   {
    "id": "ncaab:401909735",
@@ -1189,7 +1294,7 @@
    "emoji": "\ud83c\udfc8",
    "h1": {
     "team": "Seahawks",
-    "p": 0.777,
+    "p": 0.772,
     "tie": 0.028,
     "name": "1st half"
    },
@@ -1207,7 +1312,7 @@
     "line": -11.5,
     "odds": -108,
     "p": 0.509,
-    "win_p": 0.868,
+    "win_p": 0.863,
     "reasons": [
      "the stronger team",
      "sharp money moving this way",
@@ -2172,8 +2277,8 @@
    "emoji": "\ud83c\udfc0",
    "h1": {
     "team": "Nuggets",
-    "p": 0.57,
-    "tie": 0.036,
+    "p": 0.625,
+    "tie": 0.034,
     "name": "1st half"
    },
    "sport": "NBA",
@@ -2181,16 +2286,16 @@
    "start": "2026-12-20T02:00Z",
    "away": "Lakers",
    "home": "Nuggets",
-   "why": "no_value",
+   "why": "coin_flip",
    "board": null,
    "lean": {
     "team": "Nuggets",
     "opp": "Lakers",
-    "market": "ml",
-    "line": null,
-    "odds": -215,
-    "p": 0.631,
-    "win_p": 0.631,
+    "market": "spread",
+    "line": -7.5,
+    "odds": -111,
+    "p": 0.5,
+    "win_p": 0.709,
     "reasons": [
      "sharp money moving this way",
      "opponent on a back-to-back",
