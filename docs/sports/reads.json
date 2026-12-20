@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-20T20:12Z",
+ "updated": "2026-12-20T20:18Z",
  "games": [
   {
    "id": "nhl:401891811",
@@ -231,8 +231,8 @@
    "away": "Houston",
    "home": "Florida St",
    "h1": null,
-   "why": "started",
-   "done": false,
+   "why": "final",
+   "done": true,
    "board": null,
    "lean": null
   },
@@ -514,6 +514,21 @@
    "start": "2026-12-20T20:00Z",
    "away": "UT Southern",
    "home": "MTSU",
+   "h1": null,
+   "why": "started",
+   "done": false,
+   "board": null,
+   "lean": null
+  },
+  {
+   "id": "nba:401910149",
+   "league": "nba",
+   "emoji": "\ud83c\udfc0",
+   "sport": "NBA",
+   "season": "regular season",
+   "start": "2026-12-20T20:00Z",
+   "away": "Wizards",
+   "home": "Nets",
    "h1": null,
    "why": "started",
    "done": false,
@@ -1258,8 +1273,8 @@
    "emoji": "\ud83c\udfd2",
    "h1": {
     "team": "Avalanche",
-    "p": 0.494,
-    "tie": 0.281,
+    "p": 0.505,
+    "tie": 0.278,
     "name": "1st period"
    },
    "sport": "NHL",
@@ -1274,9 +1289,9 @@
     "opp": "Kraken",
     "market": "spread",
     "line": -1.5,
-    "odds": -130,
-    "p": 0.578,
-    "win_p": 0.77,
+    "odds": -142,
+    "p": 0.601,
+    "win_p": 0.786,
     "reasons": [
      "the stronger team",
      "sharp money moving this way"
