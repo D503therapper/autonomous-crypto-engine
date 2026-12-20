@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-20T22:00Z",
+ "updated": "2026-12-20T22:10Z",
  "games": [
   {
    "id": "nhl:401891811",
@@ -470,8 +470,8 @@
    "away": "Jackson St",
    "home": "Saint Louis",
    "h1": null,
-   "why": "started",
-   "done": false,
+   "why": "final",
+   "done": true,
    "board": null,
    "lean": null
   },
@@ -729,6 +729,21 @@
    "lean": null
   },
   {
+   "id": "nhl:401892971",
+   "league": "nhl",
+   "emoji": "\ud83c\udfd2",
+   "sport": "NHL",
+   "season": "regular season",
+   "start": "2026-12-20T22:00Z",
+   "away": "Lightning",
+   "home": "Red Wings",
+   "h1": null,
+   "why": "started",
+   "done": false,
+   "board": null,
+   "lean": null
+  },
+  {
    "id": "ncaab:401920163",
    "league": "ncaab",
    "emoji": "\ud83c\udfc0",
@@ -763,7 +778,7 @@
    "emoji": "\ud83c\udfc0",
    "h1": {
     "team": "Colorado St",
-    "p": 0.62,
+    "p": 0.612,
     "tie": 0.041,
     "name": "1st half"
    },
@@ -779,9 +794,9 @@
     "opp": "FAU",
     "market": "ml",
     "line": null,
-    "odds": -229,
-    "p": 0.685,
-    "win_p": 0.685,
+    "odds": -219,
+    "p": 0.676,
+    "win_p": 0.676,
     "reasons": [
      "the stronger team"
     ]
