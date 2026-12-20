@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-20T02:39Z",
+ "updated": "2026-12-20T02:49Z",
  "games": [
   {
    "id": "nhl:401892961",
@@ -1340,8 +1340,8 @@
    "away": "Canadiens",
    "home": "Wild",
    "h1": null,
-   "why": "started",
-   "done": false,
+   "why": "final",
+   "done": true,
    "board": null,
    "lean": null
   },
@@ -1459,7 +1459,7 @@
    "home": "Jets",
    "h1": null,
    "why": "on_board",
-   "done": false,
+   "done": true,
    "board": "play",
    "lean": {
     "team": "Stars",
@@ -1473,7 +1473,7 @@
      "the stronger team",
      "sharp money moving this way"
     ],
-    "result": null
+    "result": "lost"
    }
   },
   {
@@ -2834,7 +2834,7 @@
    "emoji": "\ud83c\udfd2",
    "h1": {
     "team": "Stars",
-    "p": 0.379,
+    "p": 0.38,
     "tie": 0.299,
     "name": "1st period"
    },
@@ -2851,8 +2851,8 @@
     "market": "spread",
     "line": 1.5,
     "odds": -230,
-    "p": 0.657,
-    "win_p": 0.439,
+    "p": 0.655,
+    "win_p": 0.437,
     "reasons": []
    }
   },
