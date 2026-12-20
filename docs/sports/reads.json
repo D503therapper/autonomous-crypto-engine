@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-20T23:20Z",
+ "updated": "2026-12-20T23:34Z",
  "games": [
   {
    "id": "nhl:401891811",
@@ -604,8 +604,8 @@
    "away": "Marist",
    "home": "Tennessee",
    "h1": null,
-   "why": "started",
-   "done": false,
+   "why": "final",
+   "done": true,
    "board": null,
    "lean": null
   },
@@ -649,8 +649,8 @@
    "away": "Suns",
    "home": "Grizzlies",
    "h1": null,
-   "why": "started",
-   "done": false,
+   "why": "final",
+   "done": true,
    "board": null,
    "lean": null
   },
@@ -817,6 +817,36 @@
    }
   },
   {
+   "id": "nba:401910152",
+   "league": "nba",
+   "emoji": "\ud83c\udfc0",
+   "sport": "NBA",
+   "season": "regular season",
+   "start": "2026-12-20T23:00Z",
+   "away": "Jazz",
+   "home": "Cavaliers",
+   "h1": null,
+   "why": "started",
+   "done": false,
+   "board": null,
+   "lean": null
+  },
+  {
+   "id": "nba:401910153",
+   "league": "nba",
+   "emoji": "\ud83c\udfc0",
+   "sport": "NBA",
+   "season": "regular season",
+   "start": "2026-12-20T23:00Z",
+   "away": "Kings",
+   "home": "Heat",
+   "h1": null,
+   "why": "started",
+   "done": false,
+   "board": null,
+   "lean": null
+  },
+  {
    "id": "nhl:401892972",
    "league": "nhl",
    "emoji": "\ud83c\udfd2",
@@ -850,210 +880,27 @@
    "id": "nhl:401892976",
    "league": "nhl",
    "emoji": "\ud83c\udfd2",
-   "h1": {
-    "team": "Oilers",
-    "p": 0.363,
-    "tie": 0.299,
-    "name": "1st period"
-   },
    "sport": "NHL",
    "season": "regular season",
    "start": "2026-12-21T00:00Z",
    "away": "Ducks",
    "home": "Oilers",
+   "h1": null,
    "why": "on_board",
+   "done": false,
    "board": "play",
    "lean": {
     "team": "Ducks",
     "opp": "Oilers",
-    "market": "spread",
-    "line": 1.5,
-    "odds": -205,
-    "p": 0.693,
+    "market": "ml",
+    "line": null,
+    "odds": 120,
+    "p": 0.474,
     "win_p": 0.474,
     "reasons": [
      "opponent on a back-to-back"
-    ]
-   }
-  },
-  {
-   "id": "ncaab:401929397",
-   "league": "ncaab",
-   "emoji": "\ud83c\udfc0",
-   "h1": {
-    "team": "Kent State",
-    "p": 0.774,
-    "tie": 0.031,
-    "name": "1st half"
-   },
-   "sport": "College Basketball",
-   "season": "regular season",
-   "start": "2026-12-21T00:00Z",
-   "away": "Omaha",
-   "home": "Kent State",
-   "why": "coin_flip",
-   "board": null,
-   "lean": {
-    "team": "Kent State",
-    "opp": "Omaha",
-    "market": "spread",
-    "line": -9.5,
-    "odds": -115,
-    "p": 0.501,
-    "win_p": 0.858,
-    "reasons": [
-     "the stronger team",
-     "sharp money moving this way"
-    ]
-   }
-  },
-  {
-   "id": "nhl:401892974",
-   "league": "nhl",
-   "emoji": "\ud83c\udfd2",
-   "h1": {
-    "team": "Devils",
-    "p": 0.391,
-    "tie": 0.298,
-    "name": "1st period"
-   },
-   "sport": "NHL",
-   "season": "regular season",
-   "start": "2026-12-21T00:00Z",
-   "away": "Predators",
-   "home": "Devils",
-   "why": "no_value",
-   "board": null,
-   "lean": {
-    "team": "Predators",
-    "opp": "Devils",
-    "market": "spread",
-    "line": 1.5,
-    "odds": -185,
-    "p": 0.641,
-    "win_p": 0.423,
-    "reasons": []
-   }
-  },
-  {
-   "id": "nhl:401892975",
-   "league": "nhl",
-   "emoji": "\ud83c\udfd2",
-   "h1": {
-    "team": "Rangers",
-    "p": 0.351,
-    "tie": 0.299,
-    "name": "1st period"
-   },
-   "sport": "NHL",
-   "season": "regular season",
-   "start": "2026-12-21T00:00Z",
-   "away": "Rangers",
-   "home": "Islanders",
-   "why": "tight",
-   "board": null,
-   "lean": {
-    "team": "Rangers",
-    "opp": "Islanders",
-    "market": "spread",
-    "line": 1.5,
-    "odds": -250,
-    "p": 0.718,
-    "win_p": 0.501,
-    "reasons": [
-     "sharp money moving this way"
-    ]
-   }
-  },
-  {
-   "id": "ncaab:401917582",
-   "league": "ncaab",
-   "emoji": "\ud83c\udfc0",
-   "h1": {
-    "team": "Arizona St",
-    "p": 0.834,
-    "tie": 0.026,
-    "name": "1st half"
-   },
-   "sport": "College Basketball",
-   "season": "regular season",
-   "start": "2026-12-21T00:00Z",
-   "away": "San Diego",
-   "home": "Arizona St",
-   "why": "coin_flip",
-   "board": null,
-   "lean": {
-    "team": "San Diego",
-    "opp": "Arizona St",
-    "market": "spread",
-    "line": 13.5,
-    "odds": -108,
-    "p": 0.536,
-    "win_p": 0.089,
-    "reasons": [
-     "rolling off a blowout win"
-    ]
-   }
-  },
-  {
-   "id": "nba:401910155",
-   "league": "nba",
-   "emoji": "\ud83c\udfc0",
-   "h1": {
-    "team": "Spurs",
-    "p": 0.683,
-    "tie": 0.032,
-    "name": "1st half"
-   },
-   "sport": "NBA",
-   "season": "regular season",
-   "start": "2026-12-21T00:00Z",
-   "away": "Spurs",
-   "home": "Pelicans",
-   "why": "coin_flip",
-   "board": null,
-   "lean": {
-    "team": "Spurs",
-    "opp": "Pelicans",
-    "market": "spread",
-    "line": -10.5,
-    "odds": -108,
-    "p": 0.5,
-    "win_p": 0.782,
-    "reasons": [
-     "the stronger team",
-     "they just lost Trey Murphy III (33.6 minutes a night) to another team - a team short a rotation man falls short of its number for about 10 games"
-    ]
-   }
-  },
-  {
-   "id": "nba:401910154",
-   "league": "nba",
-   "emoji": "\ud83c\udfc0",
-   "h1": {
-    "team": "Hawks",
-    "p": 0.484,
-    "tie": 0.037,
-    "name": "1st half"
-   },
-   "sport": "NBA",
-   "season": "regular season",
-   "start": "2026-12-21T00:00Z",
-   "away": "Thunder",
-   "home": "Hawks",
-   "why": "coin_flip",
-   "board": null,
-   "lean": {
-    "team": "Thunder",
-    "opp": "Hawks",
-    "market": "ml",
-    "line": null,
-    "odds": -110,
-    "p": 0.505,
-    "win_p": 0.505,
-    "reasons": [
-     "opponent on a back-to-back"
-    ]
+    ],
+    "result": null
    }
   },
   {
@@ -1062,8 +909,8 @@
    "emoji": "\ud83c\udfc0",
    "h1": {
     "team": "Illinois",
-    "p": 0.897,
-    "tie": 0.018,
+    "p": 0.89,
+    "tie": 0.019,
     "name": "1st half"
    },
    "sport": "College Basketball",
@@ -1077,10 +924,10 @@
     "team": "Missouri",
     "opp": "Illinois",
     "market": "spread",
-    "line": 19.5,
-    "odds": -109,
-    "p": 0.525,
-    "win_p": 0.04,
+    "line": 18.5,
+    "odds": -105,
+    "p": 0.519,
+    "win_p": 0.044,
     "reasons": [
      "sharp money moving this way",
      "their top scorer Andrej Stojakovic (22.7 a game) missed their last game - the books under-price that (4 of 4 seasons)"
@@ -1145,7 +992,8 @@
     "win_p": 0.733,
     "reasons": [
      "the stronger team",
-     "sharp money moving this way"
+     "sharp money moving this way",
+     "rolling off a blowout win"
     ]
    }
   },
@@ -1155,7 +1003,7 @@
    "emoji": "\ud83c\udfc0",
    "h1": {
     "team": "Warriors",
-    "p": 0.546,
+    "p": 0.573,
     "tie": 0.036,
     "name": "1st half"
    },
@@ -1164,16 +1012,16 @@
    "start": "2026-12-21T01:00Z",
    "away": "Warriors",
    "home": "Bucks",
-   "why": "no_value",
+   "why": "tight",
    "board": null,
    "lean": {
     "team": "Warriors",
     "opp": "Bucks",
     "market": "ml",
     "line": null,
-    "odds": -161,
-    "p": 0.602,
-    "win_p": 0.602,
+    "odds": -192,
+    "p": 0.642,
+    "win_p": 0.642,
     "reasons": [
      "the stronger team",
      "wins inside - the glass / few 3s (beat its price 3 of 3 seasons)"
@@ -1186,7 +1034,7 @@
    "emoji": "\ud83c\udfc8",
    "h1": {
     "team": "Vikings",
-    "p": 0.545,
+    "p": 0.546,
     "tie": 0.038,
     "name": "1st half"
    },
@@ -1202,9 +1050,9 @@
     "opp": "Lions",
     "market": "ml",
     "line": null,
-    "odds": -181,
-    "p": 0.594,
-    "win_p": 0.594,
+    "odds": -183,
+    "p": 0.596,
+    "win_p": 0.596,
     "reasons": [
      "sharp money moving this way",
      "better rested",
