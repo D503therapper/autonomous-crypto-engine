@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-20T20:37Z",
+ "updated": "2026-12-20T20:40Z",
  "games": [
   {
    "id": "nhl:401891811",
@@ -160,7 +160,7 @@
    "home": "Bryant",
    "h1": null,
    "why": "on_board",
-   "done": false,
+   "done": true,
    "board": "play",
    "lean": {
     "team": "Bryant",
@@ -173,7 +173,7 @@
     "reasons": [
      "the other side has beaten its spreads by 7.7 more a game this season - the market chases that too far (8 of 8 seasons)"
     ],
-    "result": null
+    "result": "won"
    }
   },
   {
@@ -216,8 +216,8 @@
    "away": "Flyers",
    "home": "Bruins",
    "h1": null,
-   "why": "started",
-   "done": false,
+   "why": "final",
+   "done": true,
    "board": null,
    "lean": null
   },
@@ -1518,7 +1518,7 @@
    "emoji": "\ud83c\udfd2",
    "h1": {
     "team": "Blue Jackets",
-    "p": 0.36,
+    "p": 0.361,
     "tie": 0.299,
     "name": "1st period"
    },
@@ -1535,8 +1535,8 @@
     "market": "spread",
     "line": 1.5,
     "odds": -238,
-    "p": 0.693,
-    "win_p": 0.479,
+    "p": 0.692,
+    "win_p": 0.478,
     "reasons": []
    }
   },
