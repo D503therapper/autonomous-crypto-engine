@@ -52246,6 +52246,12 @@
     ],
     "day_game_me": false,
     "dec": 1.8849557522123894,
+    "decider": {
+     "n": 2,
+     "s": "99-94",
+     "type": "ot",
+     "win": "home"
+    },
     "def_first": false,
     "dog_ctx": {
      "cw5": 0,
@@ -52264,6 +52270,10 @@
     "fbs_game": null,
     "fired_on": null,
     "first_timer": false,
+    "flow": {
+     "a": "34,37,6,17",
+     "h": "41,30,6,22"
+    },
     "form_state": [
      -17.0,
      -3,
@@ -52341,7 +52351,7 @@
     "rep_off_wait": {},
     "rep_status": {},
     "rested_vs_b2b": false,
-    "result": null,
+    "result": "won",
     "revenge": false,
     "road_opener": false,
     "roster_cut": [
@@ -52350,7 +52360,9 @@
     ],
     "roster_new": 0.301,
     "roster_tin": 0.365,
+    "score": "Delaware 94 @ Bryant 99",
     "season_games": null,
+    "settled": "2026-12-20T20:38Z",
     "side": "home",
     "sold": [
      "\ud83d\udc4c|28,1,63,225",
@@ -52387,17 +52399,19 @@
    }
   ],
   "p_hit": 0.4744,
-  "pnl": 0.0,
+  "pnl": 88.5,
   "posted": "2026-12-20T16:00Z",
   "round": 1,
+  "settled": "2026-12-20T20:38Z",
   "stack_play": {
    "line": 2.5,
    "n": 2,
    "stack": 0.05
   },
   "stake": 100.0,
-  "status": "open",
-  "tier": "value"
+  "status": "won",
+  "tier": "value",
+  "units": 0.5
  },
  {
   "american": 324,
