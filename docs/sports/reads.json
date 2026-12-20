@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-20T01:41Z",
+ "updated": "2026-12-20T02:02Z",
  "games": [
   {
    "id": "nhl:401892961",
@@ -1413,8 +1413,8 @@
    "away": "Montreat",
    "home": "Elon",
    "h1": null,
-   "why": "started",
-   "done": false,
+   "why": "final",
+   "done": true,
    "board": null,
    "lean": null
   },
@@ -1443,8 +1443,8 @@
    "away": "Sam Houston",
    "home": "Utah",
    "h1": null,
-   "why": "started",
-   "done": false,
+   "why": "final",
+   "done": true,
    "board": null,
    "lean": null
   },
@@ -1649,7 +1649,7 @@
    "emoji": "\ud83c\udfc0",
    "h1": {
     "team": "Baylor",
-    "p": 0.697,
+    "p": 0.691,
     "tie": 0.037,
     "name": "1st half"
    },
@@ -1665,9 +1665,9 @@
     "opp": "Baylor",
     "market": "spread",
     "line": 7.5,
-    "odds": -104,
+    "odds": -112,
     "p": 0.543,
-    "win_p": 0.225,
+    "win_p": 0.231,
     "reasons": [
      "opponent's body clock is off"
     ]
@@ -1679,8 +1679,8 @@
    "emoji": "\ud83c\udfd2",
    "h1": {
     "team": "Sharks",
-    "p": 0.401,
-    "tie": 0.297,
+    "p": 0.406,
+    "tie": 0.296,
     "name": "1st period"
    },
    "sport": "NHL",
@@ -1691,14 +1691,17 @@
    "why": "no_value",
    "board": null,
    "lean": {
-    "team": "Canucks",
-    "opp": "Sharks",
-    "market": "spread",
-    "line": 1.5,
+    "team": "Sharks",
+    "opp": "Canucks",
+    "market": "ml",
+    "line": null,
     "odds": -170,
-    "p": 0.614,
-    "win_p": 0.396,
-    "reasons": []
+    "p": 0.622,
+    "win_p": 0.622,
+    "reasons": [
+     "the stronger team",
+     "sharp money moving this way"
+    ]
    }
   },
   {
