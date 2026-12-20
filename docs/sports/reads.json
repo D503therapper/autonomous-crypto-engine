@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-20T00:13Z",
+ "updated": "2026-12-20T00:19Z",
  "games": [
   {
    "id": "nhl:401892961",
@@ -1177,8 +1177,8 @@
    "away": "Old Dominion",
    "home": "South Alabama",
    "h1": null,
-   "why": "started",
-   "done": false,
+   "why": "final",
+   "done": true,
    "board": null,
    "lean": null
   },
@@ -1324,6 +1324,21 @@
    "start": "2026-12-20T00:00Z",
    "away": "Blues",
    "home": "Capitals",
+   "h1": null,
+   "why": "started",
+   "done": false,
+   "board": null,
+   "lean": null
+  },
+  {
+   "id": "nhl:401892967",
+   "league": "nhl",
+   "emoji": "\ud83c\udfd2",
+   "sport": "NHL",
+   "season": "regular season",
+   "start": "2026-12-20T00:00Z",
+   "away": "Canadiens",
+   "home": "Wild",
    "h1": null,
    "why": "started",
    "done": false,
@@ -1530,7 +1545,7 @@
    "emoji": "\ud83c\udfc8",
    "h1": {
     "team": "Montana St",
-    "p": 0.646,
+    "p": 0.655,
     "tie": 0.031,
     "name": "1st half"
    },
@@ -1545,13 +1560,11 @@
     "team": "SF Austin",
     "opp": "Montana St",
     "market": "spread",
-    "line": 8.5,
-    "odds": -109,
-    "p": 0.506,
-    "win_p": 0.28,
-    "reasons": [
-     "sharp money moving this way"
-    ]
+    "line": 9.5,
+    "odds": -114,
+    "p": 0.507,
+    "win_p": 0.269,
+    "reasons": []
    }
   },
   {
