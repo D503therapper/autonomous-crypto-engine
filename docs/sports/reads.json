@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-20T18:52Z",
+ "updated": "2026-12-20T18:57Z",
  "games": [
   {
    "id": "nhl:401891811",
@@ -27,7 +27,7 @@
    "home": "Rutgers",
    "h1": null,
    "why": "on_board",
-   "done": false,
+   "done": true,
    "board": "play",
    "lean": {
     "team": "Army",
@@ -41,7 +41,7 @@
      "sharp money moving this way",
      "the other side has beaten its spreads by 4.4 more a game this season - the market chases that too far (8 of 8 seasons)"
     ],
-    "result": null
+    "result": "lost"
    }
   },
   {
@@ -69,8 +69,8 @@
    "away": "New Haven",
    "home": "Boston College",
    "h1": null,
-   "why": "started",
-   "done": false,
+   "why": "final",
+   "done": true,
    "board": null,
    "lean": null
   },
@@ -420,7 +420,7 @@
    "emoji": "\ud83c\udfc0",
    "h1": {
     "team": "Nets",
-    "p": 0.505,
+    "p": 0.501,
     "tie": 0.037,
     "name": "1st half"
    },
@@ -436,9 +436,9 @@
     "opp": "Wizards",
     "market": "ml",
     "line": null,
-    "odds": -135,
-    "p": 0.535,
-    "win_p": 0.535,
+    "odds": -130,
+    "p": 0.529,
+    "win_p": 0.529,
     "reasons": [
      "the stronger team"
     ]
@@ -1259,8 +1259,8 @@
     "team": "Celtics",
     "opp": "Pistons",
     "market": "spread",
-    "line": -8.5,
-    "odds": -116,
+    "line": -9.5,
+    "odds": -103,
     "p": 0.5,
     "win_p": 0.732,
     "reasons": [
