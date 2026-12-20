@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-20T20:43Z",
+ "updated": "2026-12-20T20:51Z",
  "games": [
   {
    "id": "nhl:401891811",
@@ -186,8 +186,8 @@
    "away": "Dolphins",
    "home": "Packers",
    "h1": null,
-   "why": "started",
-   "done": false,
+   "why": "final",
+   "done": true,
    "board": null,
    "lean": null
   },
@@ -350,8 +350,8 @@
    "away": "Bethany (WV)",
    "home": "Youngstown St",
    "h1": null,
-   "why": "started",
-   "done": false,
+   "why": "final",
+   "done": true,
    "board": null,
    "lean": null
   },
@@ -365,8 +365,8 @@
    "away": "C Connecticut",
    "home": "Fordham",
    "h1": null,
-   "why": "started",
-   "done": false,
+   "why": "final",
+   "done": true,
    "board": null,
    "lean": null
   },
@@ -395,8 +395,8 @@
    "away": "Idaho St",
    "home": "N Dakota St",
    "h1": null,
-   "why": "started",
-   "done": false,
+   "why": "final",
+   "done": true,
    "board": null,
    "lean": null
   },
@@ -536,6 +536,21 @@
    "lean": null
   },
   {
+   "id": "nba:401910150",
+   "league": "nba",
+   "emoji": "\ud83c\udfc0",
+   "sport": "NBA",
+   "season": "regular season",
+   "start": "2026-12-20T20:30Z",
+   "away": "Rockets",
+   "home": "Raptors",
+   "h1": null,
+   "why": "started",
+   "done": false,
+   "board": null,
+   "lean": null
+  },
+  {
    "id": "ncaab:401925835",
    "league": "ncaab",
    "emoji": "\ud83c\udfc0",
@@ -565,64 +580,32 @@
    }
   },
   {
-   "id": "nfl:401873137",
-   "league": "nfl",
-   "emoji": "\ud83c\udfc8",
-   "h1": {
-    "team": "Broncos",
-    "p": 0.665,
-    "tie": 0.035,
-    "name": "1st half"
-   },
-   "sport": "NFL",
-   "season": "regular season",
-   "start": "2026-12-20T21:25Z",
-   "away": "Broncos",
-   "home": "Raiders",
-   "why": "tight",
-   "board": null,
-   "lean": {
-    "team": "Broncos",
-    "opp": "Raiders",
-    "market": "ml",
-    "line": null,
-    "odds": -284,
-    "p": 0.74,
-    "win_p": 0.74,
-    "reasons": [
-     "the stronger team",
-     "sharp money moving this way"
-    ]
-   }
-  },
-  {
    "id": "nfl:401873136",
    "league": "nfl",
    "emoji": "\ud83c\udfc8",
-   "h1": {
-    "team": "Rams",
-    "p": 0.574,
-    "tie": 0.038,
-    "name": "1st half"
-   },
    "sport": "NFL",
    "season": "regular season",
    "start": "2026-12-20T21:25Z",
    "away": "Cowboys",
    "home": "Rams",
+   "h1": null,
    "why": "on_board",
+   "done": false,
    "board": "dog",
    "lean": {
-    "team": "Rams",
-    "opp": "Cowboys",
+    "team": "Cowboys",
+    "opp": "Rams",
     "market": "ml",
     "line": null,
-    "odds": -221,
-    "p": 0.636,
-    "win_p": 0.636,
+    "odds": 181,
+    "p": 0.352,
+    "win_p": 0.352,
     "reasons": [
-     "the stronger team"
-    ]
+     "better rested",
+     "better QB play lately",
+     "opponent the more banged-up side: 3 regulars out to 1 for us"
+    ],
+    "result": null
    }
   },
   {
@@ -1147,8 +1130,8 @@
    "emoji": "\ud83c\udfd2",
    "h1": {
     "team": "Avalanche",
-    "p": 0.505,
-    "tie": 0.278,
+    "p": 0.509,
+    "tie": 0.277,
     "name": "1st period"
    },
    "sport": "NHL",
@@ -1164,8 +1147,8 @@
     "market": "spread",
     "line": -1.5,
     "odds": -142,
-    "p": 0.601,
-    "win_p": 0.786,
+    "p": 0.61,
+    "win_p": 0.792,
     "reasons": [
      "the stronger team",
      "sharp money moving this way"
