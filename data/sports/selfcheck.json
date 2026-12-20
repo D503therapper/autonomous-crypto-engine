@@ -3,17 +3,17 @@
  "groups": {
   "all": {
    "extra_edge": 0.0,
-   "hit": 0.529,
-   "n": 293,
+   "hit": 0.527,
+   "n": 294,
    "said": 0.477,
    "verdict": "hitting at or above what we said"
   },
   "ctx:game:conf": {
    "extra_edge": 0.0,
-   "hit": 0.454,
-   "n": 108,
+   "hit": 0.45,
+   "n": 109,
    "said": 0.45,
-   "verdict": "hitting at or above what we said (report only: forward-only tag)"
+   "verdict": "a little below what we said - within noise (report only: forward-only tag)"
   },
   "ctx:game:div": {
    "extra_edge": 0.0,
@@ -206,8 +206,8 @@
   },
   "drama:none": {
    "extra_edge": 0.0,
-   "hit": 0.545,
-   "n": 268,
+   "hit": 0.543,
+   "n": 269,
    "said": 0.477,
    "verdict": "hitting at or above what we said"
   },
@@ -248,8 +248,8 @@
   },
   "label:parlay leg": {
    "extra_edge": 0.0,
-   "hit": 0.558,
-   "n": 197,
+   "hit": 0.556,
+   "n": 198,
    "said": 0.47,
    "verdict": "hitting at or above what we said"
   },
@@ -276,9 +276,9 @@
   },
   "league:ncaab": {
    "extra_edge": 0.0,
-   "hit": 0.556,
-   "n": 72,
-   "said": 0.465,
+   "hit": 0.548,
+   "n": 73,
+   "said": 0.466,
    "verdict": "hitting at or above what we said"
   },
   "league:ncaaf": {
@@ -318,10 +318,10 @@
   },
   "market:spread": {
    "extra_edge": 0.0,
-   "hit": 0.513,
-   "n": 39,
+   "hit": 0.5,
+   "n": 40,
    "said": 0.504,
-   "verdict": "only 39 graded - report only"
+   "verdict": "a little below what we said - within noise"
   },
   "price:+101..+179": {
    "extra_edge": 0.0,
@@ -339,8 +339,8 @@
   },
   "price:-149..-101": {
    "extra_edge": 0.0,
-   "hit": 0.677,
-   "n": 99,
+   "hit": 0.67,
+   "n": 100,
    "said": 0.545,
    "verdict": "hitting at or above what we said"
   },
@@ -360,9 +360,9 @@
   },
   "source:pregame": {
    "extra_edge": 0.0,
-   "hit": 0.53,
-   "n": 266,
-   "said": 0.467,
+   "hit": 0.528,
+   "n": 267,
+   "said": 0.468,
    "verdict": "hitting at or above what we said"
   },
   "talk:ours:contract year": {
@@ -451,5 +451,5 @@
   }
  },
  "live_without_p": 13,
- "updated": "2026-12-20T00:42Z"
+ "updated": "2026-12-20T02:33Z"
 }
