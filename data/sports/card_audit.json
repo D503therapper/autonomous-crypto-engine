@@ -1,11 +1,11 @@
 {
- "at": "2026-12-20T17:03Z",
- "bad_cards": 4,
+ "at": "2026-12-20T17:58Z",
+ "bad_cards": 3,
  "by_class": {
   "false": 1,
-  "short": 3
+  "short": 2
  },
- "cards": 9,
+ "cards": 8,
  "double_check": {
   "cards": 7,
   "claims": 18,
@@ -29,7 +29,7 @@
   ],
   "waiting": []
  },
- "lines": 59,
+ "lines": 54,
  "problems": [
   {
    "class": "false",
@@ -55,26 +55,17 @@
    "kind": "play",
    "league": "ncaab",
    "line": "",
-   "team": "Army",
-   "why": "a short card: 3 fact lines on a unit play, the floor is 6 - the engine holds no more facts for this side (a new season, a team we don't fully see, or a side with little going for it but the price)"
-  },
-  {
-   "class": "short",
-   "date": "2026-12-20",
-   "kind": "play",
-   "league": "ncaab",
-   "line": "",
    "team": "Bryant",
    "why": "a short card: 3 fact lines on a unit play, the floor is 6 - the engine holds no more facts for this side (a new season, a team we don't fully see, or a side with little going for it but the price)"
   }
  ],
  "quality": {
-  "avg_facts": 3.9,
-  "cards": 9,
-  "cards_that_say_why": 7,
+  "avg_facts": 4.0,
+  "cards": 8,
+  "cards_that_say_why": 6,
   "matchup_lines": 10,
   "no_why": [],
-  "reason_lines": 8,
+  "reason_lines": 7,
   "score": 100,
   "short": [
    {
@@ -90,21 +81,13 @@
     "facts": 3,
     "floor": 6,
     "league": "ncaab",
-    "team": "Army",
-    "why": "the engine holds no more facts for this side (a new season, a team we don't fully see, or a side with little going for it but the price)"
-   },
-   {
-    "date": "2026-12-20",
-    "facts": 3,
-    "floor": 6,
-    "league": "ncaab",
     "team": "Bryant",
     "why": "the engine holds no more facts for this side (a new season, a team we don't fully see, or a side with little going for it but the price)"
    }
   ],
   "shown": {},
   "thin": 0,
-  "under_floor": 3,
+  "under_floor": 2,
   "worst": [],
   "written": {}
  },
