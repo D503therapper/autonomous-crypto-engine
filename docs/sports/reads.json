@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-20T22:50Z",
+ "updated": "2026-12-20T23:20Z",
  "games": [
   {
    "id": "nhl:401891811",
@@ -545,8 +545,8 @@
    "away": "Rockets",
    "home": "Raptors",
    "h1": null,
-   "why": "started",
-   "done": false,
+   "why": "final",
+   "done": true,
    "board": null,
    "lean": null
   },
@@ -561,7 +561,7 @@
    "home": "North Texas",
    "h1": null,
    "why": "on_board",
-   "done": false,
+   "done": true,
    "board": "play",
    "lean": {
     "team": "North Texas",
@@ -576,7 +576,7 @@
      "opponent's body clock is off",
      "their top scorer Daniel Perez-Rouzan (12.1 a game) missed their last game - the books under-price that (4 of 4 seasons)"
     ],
-    "result": null
+    "result": "lost"
    }
   },
   {
@@ -589,8 +589,8 @@
    "away": "FDU",
    "home": "Nebraska",
    "h1": null,
-   "why": "started",
-   "done": false,
+   "why": "final",
+   "done": true,
    "board": null,
    "lean": null
   },
@@ -619,8 +619,8 @@
    "away": "N Kentucky",
    "home": "Harvard",
    "h1": null,
-   "why": "started",
-   "done": false,
+   "why": "final",
+   "done": true,
    "board": null,
    "lean": null
   },
@@ -794,8 +794,8 @@
    "sport": "College Basketball",
    "season": "regular season",
    "start": "2026-12-20T23:00Z",
-   "away": "Colorado St",
-   "home": "FAU",
+   "away": "FAU",
+   "home": "Colorado St",
    "h1": null,
    "why": "on_board",
    "done": false,
@@ -815,6 +815,36 @@
     ],
     "result": null
    }
+  },
+  {
+   "id": "nhl:401892972",
+   "league": "nhl",
+   "emoji": "\ud83c\udfd2",
+   "sport": "NHL",
+   "season": "regular season",
+   "start": "2026-12-20T23:00Z",
+   "away": "Kings",
+   "home": "Sabres",
+   "h1": null,
+   "why": "started",
+   "done": false,
+   "board": null,
+   "lean": null
+  },
+  {
+   "id": "ncaab:401925884",
+   "league": "ncaab",
+   "emoji": "\ud83c\udfc0",
+   "sport": "College Basketball",
+   "season": "regular season",
+   "start": "2026-12-20T23:00Z",
+   "away": "North Dakota",
+   "home": "Montana St",
+   "h1": null,
+   "why": "started",
+   "done": false,
+   "board": null,
+   "lean": null
   },
   {
    "id": "nhl:401892976",
@@ -852,7 +882,7 @@
    "emoji": "\ud83c\udfc0",
    "h1": {
     "team": "Kent State",
-    "p": 0.775,
+    "p": 0.774,
     "tie": 0.031,
     "name": "1st half"
    },
@@ -910,8 +940,8 @@
    "league": "nhl",
    "emoji": "\ud83c\udfd2",
    "h1": {
-    "team": "Islanders",
-    "p": 0.359,
+    "team": "Rangers",
+    "p": 0.351,
     "tie": 0.299,
     "name": "1st period"
    },
@@ -927,9 +957,9 @@
     "opp": "Islanders",
     "market": "spread",
     "line": 1.5,
-    "odds": -238,
-    "p": 0.702,
-    "win_p": 0.484,
+    "odds": -250,
+    "p": 0.718,
+    "win_p": 0.501,
     "reasons": [
      "sharp money moving this way"
     ]
@@ -1001,8 +1031,8 @@
    "league": "nba",
    "emoji": "\ud83c\udfc0",
    "h1": {
-    "team": "Thunder",
-    "p": 0.485,
+    "team": "Hawks",
+    "p": 0.484,
     "tie": 0.037,
     "name": "1st half"
    },
@@ -1018,9 +1048,9 @@
     "opp": "Hawks",
     "market": "ml",
     "line": null,
-    "odds": -114,
-    "p": 0.511,
-    "win_p": 0.511,
+    "odds": -110,
+    "p": 0.505,
+    "win_p": 0.505,
     "reasons": [
      "opponent on a back-to-back"
     ]
@@ -1251,7 +1281,7 @@
    "emoji": "\ud83c\udfc0",
    "h1": {
     "team": "Pacers",
-    "p": 0.568,
+    "p": 0.567,
     "tie": 0.036,
     "name": "1st half"
    },
@@ -1673,7 +1703,7 @@
    "emoji": "\ud83c\udfc0",
    "h1": {
     "team": "Pitt",
-    "p": 0.931,
+    "p": 0.93,
     "tie": 0.013,
     "name": "1st half"
    },
@@ -1792,7 +1822,7 @@
    "emoji": "\ud83c\udfc0",
    "h1": {
     "team": "Kansas St",
-    "p": 0.891,
+    "p": 0.89,
     "tie": 0.019,
     "name": "1st half"
    },

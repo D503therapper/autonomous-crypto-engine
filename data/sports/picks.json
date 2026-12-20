@@ -51621,7 +51621,7 @@
     "g_role_opp": null,
     "game_id": "ncaab:401923266",
     "games_in": 12,
-    "home": true,
+    "home": false,
     "hot_deep": false,
     "hot_key": false,
     "hrs_me": null,
@@ -51644,7 +51644,7 @@
     "lost_last": false,
     "market": "ml",
     "men_side": {
-     "J. Ghoreishi": "away"
+     "J. Ghoreishi": "home"
     },
     "mkt_trend": null,
     "n1_sat": null,
@@ -51717,7 +51717,8 @@
     "roster_new": 0.311,
     "roster_tin": 0.376,
     "season_games": null,
-    "side": "home",
+    "side": "away",
+    "side_moved": "home->away",
     "sold": [],
     "spare": [],
     "spread_stack": 0.02,
@@ -51822,6 +51823,7 @@
     ],
     "day_game_me": false,
     "dec": 1.900900900900901,
+    "decider": {},
     "def_first": true,
     "dog_ctx": {
      "cw5": 0,
@@ -51857,6 +51859,10 @@
     "fbs_game": null,
     "fired_on": null,
     "first_timer": false,
+    "flow": {
+     "a": "34,32",
+     "h": "29,33"
+    },
     "form_state": [
      7.0,
      1,
@@ -51942,7 +51948,7 @@
     "rep_off_wait": {},
     "rep_status": {},
     "rested_vs_b2b": false,
-    "result": null,
+    "result": "lost",
     "revenge": false,
     "road_opener": false,
     "roster_cut": [
@@ -51951,7 +51957,9 @@
     ],
     "roster_new": 0.337,
     "roster_tin": 0.245,
+    "score": "Bethune 66 @ North Texas 62",
     "season_games": null,
+    "settled": "2026-12-20T23:09Z",
     "side": "home",
     "sold": [
      "\ud83e\ude91|12.1"
@@ -51992,17 +52000,19 @@
    }
   ],
   "p_hit": 0.5288,
-  "pnl": 0.0,
+  "pnl": -100.0,
   "posted": "2026-12-20T16:00Z",
   "round": 1,
+  "settled": "2026-12-20T23:09Z",
   "stack_play": {
    "line": -10.5,
    "n": 2,
    "stack": 0.05
   },
   "stake": 100.0,
-  "status": "open",
-  "tier": "value"
+  "status": "lost",
+  "tier": "value",
+  "units": 0.5
  },
  {
   "american": -112,
