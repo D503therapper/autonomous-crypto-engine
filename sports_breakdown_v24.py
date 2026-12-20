@@ -1287,7 +1287,8 @@ def breakdown(leg, games, elo, injuries, used=None):
 
     # talk our talk when the other side's been bad (only when the numbers back it up)
     r_theirs_all = r_theirs
-    r_theirs = _fair_games(r_theirs, oid, tid, e, lg)                 # (11/15: college - games vs teams not rated above us)
+    r_theirs, _trash_d1 = trash_games(r_theirs, oid, tid, e, lg)      # (11/15: college - games vs teams not rated above us;
+    #                                                                    🗑️ 12/20: and never a non-D1 tune-up)
     if r_theirs:
         w = sum(1 for x in r_theirs if _line(x, oid).startswith("W"))
         rating_them = e.r.get(oid, 1500.0) if e is not None else 1500.0
@@ -1303,7 +1304,12 @@ def breakdown(leg, games, elo, injuries, used=None):
         if better and losing and not _ours_worse and ((w / len(r_theirs) < 0.35) or n_cold >= 3 or rating_them < 1420):
             #   played - trash talk only when the engine's ratings, which count the schedule, have us better)
             rec = _record(r_theirs, oid)
-            if len(r_theirs) != len(r_theirs_all):       # (11/16 EVERY FACT TRUE: the record of the FAIR games is never
+            if _trash_d1:                                # (🗑️ 12/20 TRASH_D1: tune-ups left out - the line says D1)
+                out.append(v.say("trash", [
+                    f"🗑️ Take away the teams rated above {us} and {them} are still {rec} against D1 teams. Straight ass.",
+                    f"🗑️ {them} are {rec} against D1 teams that ain't rated above {us}. Trash right now.",
+                    f"🗑️ {rec} for {them} against every D1 team not rated above {us}. They been ass."]))
+            elif len(r_theirs) != len(r_theirs_all):     # (11/16 EVERY FACT TRUE: the record of the FAIR games is never
                 out.append(v.say("trash", [               #  shown as their season record - the line says what it counts)
                     f"🗑️ Take away the teams rated above {us} and {them} are still {rec}. Straight ass.",
                     f"🗑️ {them} are {rec} against teams that ain't rated above {us}. Trash right now.",
@@ -2131,6 +2137,24 @@ SHAPEABLE = "📣🧯🤒🪤😤🚀🏔🥶🌧🌬🦓🪑🚨🌍"   # the t
 HOT_MIN = 3                      # (10/29) a "heater" / "rolling" line needs 3+ straight wins - the 10/29 Blue Jackets card
 #                                  called two teams on 2 straight "rolling"; at 2 the record line says the last score instead
 FLOOR_UNIT, FLOOR_LEAN = 6, 5    # (10/25, the owner) fact lines a unit pick / a lean posts with, when the facts exist
+
+
+TRASH_D1 = True              # 🗑️ 12/20 board check (the North Texas -10.5 card: "🗑️ Bethune is 1-2 against teams that ain't rated
+#   above North Texas. Trash right now." - the 1 was an 88-64 win over Stillman, a non-D1 school; against D1 teams not
+#   rated above North Texas Bethune were 0-2, and two games are no record to talk trash on). The 12/5 RATED_ONLY fix
+#   stopped an unrated school reading as "above" us - which put the tune-up INTO the fair games. From here the trash
+#   talk's record counts Division I games only in college hoops (_real) and the line says "D1 teams" when a tune-up was
+#   left out; under 3 such games = no line, as before. False = the tune-ups count again.
+
+
+def trash_games(games_, tid, our_id, e, lg):
+    """The games THEIR record for the 🗑️ trash-talk line is counted on: the fair games (never a team rated above us in
+    college - 11/15) and, in college hoops, Division I games only (TRASH_D1). Returns (games, a tune-up was left out)."""
+    fair = _fair_games(games_, tid, our_id, e, lg)
+    if not TRASH_D1:
+        return fair, False
+    d1 = _real(fair, tid, lg)
+    return d1, len(d1) != len(fair)
 
 
 def _real(gs, tid, lg):

@@ -6035,6 +6035,19 @@ def ncaab_spread_stack(c):
     return round(sum(parts), 3), sum(1 for x in parts if x)
 
 
+def ncaab_stack_pair(c):
+    """🏀 12/20 daily studies S1 (a tracker lead's read - nothing on the board uses it): is this college hoops side's
+    study stack +0.05 on THE REGRESSION PAIR ALONE - across the hot-ATS side (+0.03) and across a team lucky from three
+    (+0.02), no other weight for or against? Both halves say the other team has been running hot."""
+    if c.get("league") != "ncaab":
+        return False
+    sp = dict(c, market="spread")
+    w, n = ncaab_spread_stack(sp)
+    gap = sp.get("ats_gap")
+    return bool(n == 2 and abs(w - (NCAAB_ATS_GAP_W + NCAAB_ACROSS_TP_W)) < 1e-9 and gap is not None
+                and gap <= -NCAAB_ATS_GAP and _ncaab_across(sp)[0] > 0)
+
+
 def mark_ncaab_spread_stack(cands):
     """spread_stack / spread_stack_n on every college hoops moneyline / spread side (after every college hoops mark)."""
     for c in cands:
@@ -12109,6 +12122,26 @@ WATCH_STATUS = ("pre", "live", "in")   # 🚑 11/18 (the owner: "Deni is out, ca
 #   are watched until the game ENDS - a man ruled out at the tip still makes the card while people watch it live
 
 
+GOALIE_YDAY_OK = True   # 🥅 12/20 board check (the ⭐ Ducks +120 2u card: "🥅 Oilers used Tristan Jarry yesterday afternoon -
+#   Devon Levi (projected, not confirmed) gets this one." - then the goalie page confirmed Levi and the card said
+#   "🔄 Update: Devon Levi is the Oilers goalie now, not Tristan Jarry." and LOST the 🥅 line: the watch reads every
+#   goalie a 🥅 line names as the man the card said starts, and Jarry was only ever named as the man who played the
+#   first game of the back-to-back). A goalie the card names ONLY as yesterday's man is no claim about tonight - no
+#   "now, not" update, his line stays, and the page says the other man "confirmed in net". False = as before.
+_GOALIE_YDAY = r"(?:last night|yesterday(?: afternoon)?|earlier today)"
+
+
+def goalie_said_yday(body, nm):
+    """Is this goalie on the card ONLY as the man who was in net for the first game of a back-to-back (the 11/19 🥅
+    line: "X was in net for T last night, so it's Y ...", "T used X last night - Y ... gets this one.", "X played last
+    night for T; Y ... is the next man up.")? One mention, in that shape = yes."""
+    if not GOALIE_YDAY_OK or not nm or str(body).count(nm) != 1:
+        return False
+    import re
+    n = re.escape(nm)
+    return bool(re.search(rf"{n} was in net for [^.;]*?{_GOALIE_YDAY}|used {n} {_GOALIE_YDAY}|{n} played {_GOALIE_YDAY}", str(body)))
+
+
 def fresh_card_facts(games, legs, injuries):
     """🔄 THE CARD KEEPS UP WITH THE NEWS (11/12 - Victor: "One of the write ups has bad information ... outdated
     information", the owner: "Skattebo is playing" / "JJ is playing as well"). A card is written when it posts and its
@@ -12320,6 +12353,8 @@ def fresh_card_facts(games, legs, injuries):
                         confirmed_.append(nm)
                         fresh.append(f"✅ Update: {nm} is confirmed in net for the {g[side_ + '_name']}.")
                     if nm in body and now_.get(side_) and _nm_key(now_[side_])[0] != _nm_key(nm)[0]:
+                        if goalie_said_yday(body, nm):       # 🥅 12/20: the card named him as YESTERDAY's goalie - no change
+                            continue
                         if nm not in stale:
                             stale.append(nm)
                         try:                                 # (11/13: a goalie nobody has confirmed yet - the page's

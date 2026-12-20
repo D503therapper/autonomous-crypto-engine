@@ -846,6 +846,9 @@ def _confirmed_now(line, leg):
         return line
     for rx, rep in _PROJ:
         t = rx.sub(rep, t)
+    for n in leg["confirmed"]:                               # 🥅 12/20: the back-to-back line's tag ("Y (projected, not
+        for tag in ("projected, not confirmed", "expected in net, not confirmed"):   # confirmed) gets this one")
+            t = t.replace(f"{n} ({tag})", f"{n} (confirmed in net)")
     return t
 
 
@@ -867,7 +870,7 @@ def fresh_lines(leg, secs):
     now (when it still has anyone); the update lines go on top. Only the facts move - never the pick or its units."""
     gone_ = set(leg.get("stale_lines") or [])                # (11/17: a "full squad" line the report no longer backs)
     secs = [_confirmed_now(x, leg) for x in secs or [] if x not in gone_]
-    said_in = [n for n in leg.get("confirmed") or [] if any(n in str(x) and " is in for " in str(x) for x in secs)]
+    said_in = [n for n in leg.get("confirmed") or [] if any(n in str(x) and (" is in for " in str(x) or f"{n} (confirmed in net)" in str(x)) for x in secs)]
     fresh_ = [x for x in leg.get("fresh") or [] if not (x.startswith("✅ Update:") and any(n in x for n in said_in))]
     #   (the "✅ X is confirmed" update is dropped when his own line already says he's in - never said twice)
     if not leg.get("stale"):

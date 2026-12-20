@@ -655,11 +655,31 @@ def _rs(r):
     return f"{r[0]}-{r[1]}" + (f"-{r[2]}" if r[2] else "")
 
 
+HEAD_OFF = True       # 🥊 12/20 board check (the Steelers -144 Lock: "🥊 Give me Steelers: 33-10. That's what the Jaguars did to
+#   the Ravens inside their last 5." - a true line; the "Give me Steelers:" the side-first rule put in front made the
+#   Steelers the nearest name before the score, and the standing audit called it FALSE every hour: "a 33-10 score for
+#   Steelers that isn't in their last 6 games"). The pick's own head ("Give me X:", "X the side:", "We on X:",
+#   "Riding X:" ...) names our side and states no fact - the fact check reads the line without it. False = as before.
+
+
+def no_head(line, us):
+    """The line without the side-first head the page put in front of it (side_first): "🥊 Give me Steelers: 33-10. ..."
+    -> "🥊 33-10. ...". Only a plain pick head comes off - anything else stands."""
+    t = str(line or "")
+    if not HEAD_OFF or not us:
+        return t
+    m = re.match(r"^(\W*\s*)([^:\d]{1,45}): (?=\S)", t)
+    if m and us in m.group(2) and _PICK_TAIL.search(m.group(2).strip().replace(us, "\x00")):
+        rest = t[m.end():]
+        return m.group(1) + rest[:1].upper() + rest[1:]
+    return t
+
+
 def facts(line, leg, games):
     """'' when every checkable fact in the line matches the game files, else why it doesn't."""
     if not FACT_CHECK or not games:
         return ""
-    t = str(line or "")
+    t = no_head(line, (leg or {}).get("team") or "")
     if not t.strip() or BOTTOM.match(t) and not REC.search(t):
         return ""
     if t.lstrip().startswith(("🚑", "🔄", "🧯", "🤒", "📣", "🌟")):   # (who's out / the news - checked elsewhere)
@@ -1480,6 +1500,39 @@ def rout_count(line, leg, games):
         return line, ""
 
 
+Q_TRASH_D1 = "a record 'against teams not rated above us' that counts a non-D1 tune-up"
+TRASH_D1_CHECK = True
+_TRASH_REC = re.compile(r"\b(\d+)-(\d+)\b")
+
+
+def trash_count(line, leg, games):
+    """🗑️ 12/20 board check (the North Texas -10.5 card: "🗑️ Bethune is 1-2 against teams that ain't rated above North
+    Texas. Trash right now." - the 1 was a win over Stillman, a non-D1 school; Bethune had not beaten a Division I
+    team). A college hoops 🗑️ line that gives THEIR record "against teams not rated above us": the wins / losses it
+    says can never be more than their wins / losses against Division I teams on file - more = it counts a tune-up, and
+    the line goes (the pool counts D1 games from 12/20 - sports_breakdown_v24.TRASH_D1). Can't tell = it stands.
+    -> (the line or '', what was caught or '')."""
+    t = str(line or "")
+    if not TRASH_D1_CHECK or (leg or {}).get("league") != "ncaab" or not t.startswith("🗑") or "rated above" not in t:
+        return line, ""
+    try:
+        import sports_breakdown_v24 as v
+        m = _TRASH_REC.search(t)
+        ft = team_facts(games, leg, "them")
+        d1 = d1_set(games)
+        if not m or d1 is None or not ft or ft.get("unseen") or not ft.get("tid") or not ft.get("season"):
+            return line, ""
+        oid = ft["tid"]
+        gs = d1_only(games, ft["season"], oid, leg)
+        w = sum(1 for x in gs if v._line(x, oid).startswith("W"))
+        l = sum(1 for x in gs if v._line(x, oid).startswith("L"))
+        if int(m.group(1)) > w or int(m.group(2)) > l:
+            return "", f"{Q_TRASH_D1}: says {m.group(1)}-{m.group(2)}, against D1 teams they are {w}-{l} in all"
+    except Exception:                                        # noqa: BLE001 - the check never breaks a card
+        return line, ""
+    return line, ""
+
+
 def derived(line, leg, games):
     """Every derived-fact check on one line: '' or the first reason it can't stand."""
     for fn in (stats, played_last_night, rest_talk, road_trip, last_meeting):
@@ -1626,6 +1679,10 @@ def check(pk, leg, lines, games=None, why="", where="render"):
             new, rw = rout_count(new, leg, games)
             if rw:
                 w = "; ".join(y for y in (w, rw) if y)
+        if new:                                             # 🗑️ 12/20: a trash record never counts a tune-up
+            new, tw = trash_count(new, leg, games)
+            if tw:
+                w = "; ".join(y for y in (w, tw) if y)
         if new:
             pw = who_plays(new, leg, games, where) or played_anyway(new, leg, games)
             if pw:
@@ -1793,6 +1850,10 @@ def check_one(pk, leg, line, games=None, where="render"):
         new, rw = rout_count(new, leg, games)
         if rw:
             w = add(rw)
+    if new:                                                  # 🗑️ 12/20: a trash record never counts a tune-up
+        new, tw = trash_count(new, leg, games)
+        if tw:
+            w = add(tw)
     if new:
         pw = who_plays(new, leg, games, where) or played_anyway(new, leg, games)
         if pw:
