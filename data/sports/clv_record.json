@@ -1,17 +1,17 @@
 {
  "all": {
-  "n": 212,
-  "beat": 81,
-  "same": 81,
-  "worse": 50,
-  "avg_pts": 0.43
+  "n": 218,
+  "beat": 84,
+  "same": 82,
+  "worse": 52,
+  "avg_pts": 0.42
  },
  "unit_plays": {
-  "n": 212,
-  "beat": 81,
-  "same": 81,
-  "worse": 50,
-  "avg_pts": 0.43
+  "n": 218,
+  "beat": 84,
+  "same": 82,
+  "worse": 52,
+  "avg_pts": 0.42
  },
  "by_kind": {
   "dog": {
@@ -29,11 +29,11 @@
    "avg_pts": 1.01
   },
   "play": {
-   "n": 147,
-   "beat": 58,
-   "same": 55,
-   "worse": 34,
-   "avg_pts": 0.44
+   "n": 153,
+   "beat": 61,
+   "same": 56,
+   "worse": 36,
+   "avg_pts": 0.43
   },
   "solo": {
    "n": 1,
@@ -59,11 +59,11 @@
    "avg_pts": 1.0
   },
   "ncaab": {
-   "n": 51,
-   "beat": 23,
-   "same": 15,
-   "worse": 13,
-   "avg_pts": 0.43
+   "n": 55,
+   "beat": 25,
+   "same": 16,
+   "worse": 14,
+   "avg_pts": 0.44
   },
   "ncaaf": {
    "n": 45,
@@ -80,11 +80,11 @@
    "avg_pts": 0.56
   },
   "nhl": {
-   "n": 70,
-   "beat": 24,
+   "n": 72,
+   "beat": 25,
    "same": 29,
-   "worse": 17,
-   "avg_pts": 0.33
+   "worse": 18,
+   "avg_pts": 0.31
   }
  },
  "lock_by_size": {
@@ -3301,6 +3301,90 @@
    "pts": 2.1,
    "units": 0.5,
    "result": "lost"
+  },
+  {
+   "date": "2026-12-19",
+   "kind": "play",
+   "lean": false,
+   "league": "nhl",
+   "team": "Stars",
+   "market": "ml",
+   "line": null,
+   "odds": -142,
+   "close": -148,
+   "pts": 1.0,
+   "units": 0.5,
+   "result": "lost"
+  },
+  {
+   "date": "2026-12-19",
+   "kind": "play",
+   "lean": false,
+   "league": "ncaab",
+   "team": "Lindenwood",
+   "market": "ml",
+   "line": null,
+   "odds": 206,
+   "close": 191,
+   "pts": 1.7,
+   "units": 1.0,
+   "result": "lost"
+  },
+  {
+   "date": "2026-12-19",
+   "kind": "play",
+   "lean": false,
+   "league": "ncaab",
+   "team": "Coastal",
+   "market": "ml",
+   "line": null,
+   "odds": 102,
+   "close": 102,
+   "pts": 0.0,
+   "units": 1.0,
+   "result": "won"
+  },
+  {
+   "date": "2026-12-19",
+   "kind": "play",
+   "lean": false,
+   "league": "ncaab",
+   "team": "Southern Miss",
+   "market": "spread",
+   "line": 3.5,
+   "odds": -116,
+   "close": -114,
+   "pts": -0.4,
+   "units": 0.5,
+   "result": "lost"
+  },
+  {
+   "date": "2026-12-19",
+   "kind": "play",
+   "lean": false,
+   "league": "ncaab",
+   "team": "Xavier",
+   "market": "spread",
+   "line": 6.5,
+   "odds": -108,
+   "close": -114,
+   "pts": 1.3,
+   "units": 0.5,
+   "result": "lost"
+  },
+  {
+   "date": "2026-12-19",
+   "kind": "play",
+   "lean": false,
+   "league": "nhl",
+   "team": "Lightning",
+   "market": "ml",
+   "line": null,
+   "odds": -148,
+   "close": -135,
+   "pts": -2.2,
+   "units": 0.5,
+   "result": "won"
   }
  ]
 }

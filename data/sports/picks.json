@@ -48973,7 +48973,8 @@
   "legs": [
    {
     "added_outs": [
-     "Tyler Seguin"
+     "Tyler Seguin",
+     "Tyler Myers"
     ],
     "ats_run": 0,
     "b2b_me": false,
@@ -49020,6 +49021,7 @@
     ],
     "day_game_me": false,
     "dec": 1.704225352112676,
+    "decider": {},
     "dog_ctx": {
      "cw5": 0,
      "hits_top": false,
@@ -49045,6 +49047,10 @@
     "fbs_game": null,
     "fired_on": null,
     "first_timer": false,
+    "flow": {
+     "a": "1,0,1",
+     "h": "1,2,1"
+    },
     "form_state": [
      -4.0,
      -2,
@@ -49053,7 +49059,8 @@
      0
     ],
     "fresh": [
-     "\ud83d\udd04 Update: Tyler Seguin is out for the Stars too."
+     "\ud83d\udd04 Update: Tyler Seguin is out for the Stars too.",
+     "\ud83d\udd04 Update: Tyler Myers is out for the Stars too."
     ],
     "g_role_me": null,
     "g_role_opp": null,
@@ -49128,10 +49135,12 @@
     "rep_off_wait": {},
     "rep_status": {},
     "rested_vs_b2b": false,
-    "result": null,
+    "result": "lost",
     "revenge": false,
     "road_opener": false,
+    "score": "Stars 2 @ Jets 4",
     "season_games": null,
+    "settled": "2026-12-20T02:47Z",
     "shelled": false,
     "side": "away",
     "sold": [],
@@ -49165,12 +49174,14 @@
    }
   ],
   "p_hit": 0.5805,
-  "pnl": 0.0,
+  "pnl": -100.0,
   "posted": "2026-12-19T16:00Z",
   "round": 1,
+  "settled": "2026-12-20T02:47Z",
   "stake": 100.0,
-  "status": "open",
-  "tier": "value"
+  "status": "lost",
+  "tier": "value",
+  "units": 0.5
  },
  {
   "american": 206,
@@ -49215,6 +49226,15 @@
     ],
     "day_game_me": false,
     "dec": 3.06,
+    "decider": {
+     "k": "",
+     "n": 1,
+     "p": null,
+     "s": "80-75",
+     "type": "ot",
+     "win": "home",
+     "y": null
+    },
     "def_first": false,
     "dog_bad": [],
     "dog_ctx": {
@@ -49249,6 +49269,10 @@
     "fbs_game": null,
     "fired_on": null,
     "first_timer": false,
+    "flow": {
+     "a": "32,35,8",
+     "h": "43,24,13"
+    },
     "form_state": [
      56.0,
      3,
@@ -49337,7 +49361,7 @@
     "rep_off_wait": {},
     "rep_status": {},
     "rested_vs_b2b": false,
-    "result": null,
+    "result": "lost",
     "resume_dog": false,
     "revenge": false,
     "road_cm": 5.7,
@@ -49349,7 +49373,9 @@
     ],
     "roster_new": 0.576,
     "roster_tin": 0.41,
+    "score": "Lindenwood 75 @ Kansas City 80",
     "season_games": null,
+    "settled": "2026-12-19T22:21Z",
     "side": "away",
     "sold": [],
     "spare": [],
@@ -49397,12 +49423,14 @@
    "two_at": 99
   },
   "p_hit": 0.285,
-  "pnl": 0.0,
+  "pnl": -100.0,
   "posted": "2026-12-19T16:00Z",
   "round": 1,
+  "settled": "2026-12-19T22:21Z",
   "stake": 100.0,
-  "status": "open",
-  "tier": "value"
+  "status": "lost",
+  "tier": "value",
+  "units": 1.0
  },
  {
   "american": 102,
@@ -49455,6 +49483,7 @@
     ],
     "day_game_me": false,
     "dec": 2.02,
+    "decider": {},
     "def_first": false,
     "dog_bad": [],
     "dog_ctx": {
@@ -49502,6 +49531,10 @@
     "fbs_game": null,
     "fired_on": null,
     "first_timer": false,
+    "flow": {
+     "a": "33,53",
+     "h": "40,31"
+    },
     "form_state": [
      13.0,
      4,
@@ -49596,7 +49629,7 @@
     "rep_off_wait": {},
     "rep_status": {},
     "rested_vs_b2b": false,
-    "result": null,
+    "result": "won",
     "resume_dog": false,
     "revenge": false,
     "road_cm": 0.83,
@@ -49608,7 +49641,9 @@
     ],
     "roster_new": 0.112,
     "roster_tin": 0.618,
+    "score": "Coastal 86 @ Troy 71",
     "season_games": null,
+    "settled": "2026-12-19T23:37Z",
     "side": "away",
     "sold": [
      "\ud83e\uddf2|10,1",
@@ -49657,12 +49692,14 @@
    "two_at": 99
   },
   "p_hit": 0.467,
-  "pnl": 0.0,
+  "pnl": 102.0,
   "posted": "2026-12-19T16:00Z",
   "round": 1,
+  "settled": "2026-12-19T23:37Z",
   "stake": 100.0,
-  "status": "open",
-  "tier": "value"
+  "status": "won",
+  "tier": "value",
+  "units": 1.0
  },
  {
   "american": -116,
@@ -49714,6 +49751,12 @@
     ],
     "day_game_me": false,
     "dec": 1.8620689655172413,
+    "decider": {
+     "h": "41-24",
+     "s": "83-55",
+     "type": "blowout",
+     "win": "away"
+    },
     "def_first": false,
     "dog_ctx": {
      "cw5": 0,
@@ -49737,6 +49780,10 @@
     "fbs_game": null,
     "fired_on": null,
     "first_timer": false,
+    "flow": {
+     "a": "41,42",
+     "h": "24,31"
+    },
     "form_state": [
      27.0,
      1,
@@ -49817,7 +49864,7 @@
     "rep_off_wait": {},
     "rep_status": {},
     "rested_vs_b2b": false,
-    "result": null,
+    "result": "lost",
     "revenge": false,
     "road_opener": false,
     "roster_cut": [
@@ -49826,7 +49873,9 @@
     ],
     "roster_new": 0.402,
     "roster_tin": 0.3,
+    "score": "James Madison 83 @ Southern Miss 55",
     "season_games": null,
+    "settled": "2026-12-19T21:54Z",
     "side": "home",
     "sold": [],
     "spare": [],
@@ -49860,17 +49909,19 @@
    }
   ],
   "p_hit": 0.4984,
-  "pnl": 0.0,
+  "pnl": -100.0,
   "posted": "2026-12-19T16:00Z",
   "round": 1,
+  "settled": "2026-12-19T21:54Z",
   "stack_play": {
    "line": 3.5,
    "n": 3,
    "stack": 0.07
   },
   "stake": 100.0,
-  "status": "open",
-  "tier": "value"
+  "status": "lost",
+  "tier": "value",
+  "units": 0.5
  },
  {
   "american": -108,
@@ -49925,6 +49976,7 @@
     ],
     "day_game_me": false,
     "dec": 1.925925925925926,
+    "decider": {},
     "def_first": false,
     "dog_ctx": {
      "cw5": 0,
@@ -49952,6 +50004,10 @@
     "fbs_game": null,
     "fired_on": null,
     "first_timer": false,
+    "flow": {
+     "a": "19,34",
+     "h": "40,35"
+    },
     "form_state": [
      19.0,
      2,
@@ -50029,7 +50085,7 @@
     "rep_off_wait": {},
     "rep_status": {},
     "rested_vs_b2b": false,
-    "result": null,
+    "result": "lost",
     "revenge": false,
     "road_opener": false,
     "roster_cut": [
@@ -50038,7 +50094,9 @@
     ],
     "roster_new": 0.11,
     "roster_tin": 0.561,
+    "score": "Xavier 53 @ Marquette 75",
     "season_games": null,
+    "settled": "2026-12-20T01:35Z",
     "side": "away",
     "sold": [
      "\ud83d\udc4c|41,5,34"
@@ -50077,17 +50135,19 @@
    }
   ],
   "p_hit": 0.5035,
-  "pnl": 0.0,
+  "pnl": -100.0,
   "posted": "2026-12-19T16:00Z",
   "round": 1,
+  "settled": "2026-12-20T01:35Z",
   "stack_play": {
    "line": 6.5,
    "n": 2,
    "stack": 0.05
   },
   "stake": 100.0,
-  "status": "open",
-  "tier": "value"
+  "status": "lost",
+  "tier": "value",
+  "units": 0.5
  },
  {
   "american": -110,
@@ -50410,6 +50470,11 @@
     ],
     "day_game_me": false,
     "dec": 1.6756756756756757,
+    "decider": {
+     "s": "5-1",
+     "type": "blowout",
+     "win": "away"
+    },
     "dog_ctx": {
      "cw5": 0,
      "hits_top": true,
@@ -50447,6 +50512,10 @@
     "fbs_game": null,
     "fired_on": null,
     "first_timer": false,
+    "flow": {
+     "a": "2,1,2",
+     "h": "0,1,0"
+    },
     "form_state": [
      1.0,
      1,
@@ -50531,10 +50600,12 @@
     "rep_off_wait": {},
     "rep_status": {},
     "rested_vs_b2b": false,
-    "result": null,
+    "result": "won",
     "revenge": false,
     "road_opener": false,
+    "score": "Lightning 5 @ Maple Leafs 1",
     "season_games": null,
+    "settled": "2026-12-20T02:50Z",
     "shelled": false,
     "side": "away",
     "sold": [],
@@ -50576,11 +50647,13 @@
   ],
   "midday": true,
   "p_hit": 0.59,
-  "pnl": 0.0,
+  "pnl": 67.57,
   "posted": "2026-12-19T16:41Z",
   "round": 1,
+  "settled": "2026-12-20T02:50Z",
   "stake": 100.0,
-  "status": "open",
-  "tier": "value"
+  "status": "won",
+  "tier": "value",
+  "units": 0.5
  }
 ]
