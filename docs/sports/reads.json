@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-20T00:44Z",
+ "updated": "2026-12-20T00:58Z",
  "games": [
   {
    "id": "nhl:401892961",
@@ -1132,8 +1132,8 @@
    "away": "Seahawks",
    "home": "Eagles",
    "h1": null,
-   "why": "started",
-   "done": false,
+   "why": "final",
+   "done": true,
    "board": null,
    "lean": null
   },
@@ -1162,8 +1162,8 @@
    "away": "Colorado",
    "home": "Purdue",
    "h1": null,
-   "why": "started",
-   "done": false,
+   "why": "final",
+   "done": true,
    "board": null,
    "lean": null
   },
@@ -1192,8 +1192,8 @@
    "away": "SF Austin",
    "home": "UT Rio Grande",
    "h1": null,
-   "why": "started",
-   "done": false,
+   "why": "final",
+   "done": true,
    "board": null,
    "lean": null
   },
@@ -1207,8 +1207,8 @@
    "away": "Dayton",
    "home": "Liberty",
    "h1": null,
-   "why": "started",
-   "done": false,
+   "why": "final",
+   "done": true,
    "board": null,
    "lean": null
   },
@@ -1477,6 +1477,21 @@
    }
   },
   {
+   "id": "ncaaf:401874298",
+   "league": "ncaaf",
+   "emoji": "\ud83c\udfc8",
+   "sport": "College Football",
+   "season": "playoffs",
+   "start": "2026-12-20T00:30Z",
+   "away": "Texas Tech",
+   "home": "Miami",
+   "h1": null,
+   "why": "started",
+   "done": false,
+   "board": null,
+   "lean": null
+  },
+  {
    "id": "ncaab:401917579",
    "league": "ncaab",
    "emoji": "\ud83c\udfc0",
@@ -1490,99 +1505,6 @@
    "done": false,
    "board": null,
    "lean": null
-  },
-  {
-   "id": "nfl:401873126",
-   "league": "nfl",
-   "emoji": "\ud83c\udfc8",
-   "h1": {
-    "team": "Bills",
-    "p": 0.535,
-    "tie": 0.039,
-    "name": "1st half"
-   },
-   "sport": "NFL",
-   "season": "regular season",
-   "start": "2026-12-20T01:20Z",
-   "away": "Bears",
-   "home": "Bills",
-   "why": "tight",
-   "board": null,
-   "lean": {
-    "team": "Under",
-    "opp": "Bears @ Bills",
-    "market": "total",
-    "line": 56.0,
-    "odds": -110,
-    "p": 0.593,
-    "win_p": 0.593,
-    "reasons": [
-     "the engine's scoring read"
-    ]
-   }
-  },
-  {
-   "id": "ncaab:401920466",
-   "league": "ncaab",
-   "emoji": "\ud83c\udfc0",
-   "h1": {
-    "team": "St John's",
-    "p": 0.807,
-    "tie": 0.029,
-    "name": "1st half"
-   },
-   "sport": "College Basketball",
-   "season": "regular season",
-   "start": "2026-12-20T01:30Z",
-   "away": "DePaul",
-   "home": "St John's",
-   "why": "coin_flip",
-   "board": null,
-   "lean": {
-    "team": "St John's",
-    "opp": "DePaul",
-    "market": "spread",
-    "line": -11.5,
-    "odds": -107,
-    "p": 0.521,
-    "win_p": 0.889,
-    "reasons": [
-     "the stronger team",
-     "opponent's body clock is off"
-    ]
-   }
-  },
-  {
-   "id": "ncaab:401925870",
-   "league": "ncaab",
-   "emoji": "\ud83c\udfc0",
-   "h1": {
-    "team": "Utah State",
-    "p": 0.803,
-    "tie": 0.029,
-    "name": "1st half"
-   },
-   "sport": "College Basketball",
-   "season": "regular season",
-   "start": "2026-12-20T01:30Z",
-   "away": "Utah State",
-   "home": "Tulsa",
-   "why": "coin_flip",
-   "board": null,
-   "lean": {
-    "team": "Tulsa",
-    "opp": "Utah State",
-    "market": "spread",
-    "line": 11.5,
-    "odds": -112,
-    "p": 0.507,
-    "win_p": 0.12,
-    "reasons": [
-     "opponent's body clock is off",
-     "sharp money moving this way",
-     "the other side has beaten its spreads by 13.5 more a game this season - the market chases that too far (8 of 8 seasons)"
-    ]
-   }
   },
   {
    "id": "ncaab:401917581",
@@ -1651,7 +1573,7 @@
    "emoji": "\ud83c\udfc0",
    "h1": {
     "team": "Nuggets",
-    "p": 0.599,
+    "p": 0.6,
     "tie": 0.035,
     "name": "1st half"
    },
@@ -1672,8 +1594,7 @@
     "win_p": 0.673,
     "reasons": [
      "sharp money moving this way",
-     "opponent on a back-to-back",
-     "altitude edge"
+     "opponent on a back-to-back"
     ]
    }
   },
