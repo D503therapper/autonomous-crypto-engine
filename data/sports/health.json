@@ -1,9 +1,9 @@
 {
- "at": "2026-12-20T03:04Z",
+ "at": "2026-12-20T03:42Z",
  "fixes": [],
  "problems": [],
  "ok": [
-  "live watcher fresh (13s)",
+  "live watcher fresh (4s)",
   "every finished pick graded",
   "scores route up (200)",
   "question box answers",
@@ -17,14 +17,19 @@
   "all 8 backup sources answering",
   "every live bet today saved",
   "every upcoming game has its real teams",
-  "studies ran 6h ago",
-  "simulator ran 5h ago",
-  "engine ran 44 min ago",
+  "studies ran 7h ago",
+  "simulator ran 6h ago",
+  "engine ran 16 min ago",
   "pacer running",
   "tennis slate on time",
   "main board up"
  ],
  "history": [
+  {
+   "at": "2026-12-20T03:42Z",
+   "fixes": [],
+   "problems": []
+  },
   {
    "at": "2026-12-20T03:04Z",
    "fixes": [],
@@ -429,17 +434,6 @@
    "at": "2026-12-17T16:58Z",
    "fixes": [],
    "problems": []
-  },
-  {
-   "at": "2026-12-17T15:55Z",
-   "fixes": [
-    "simulator overdue (9h) - started sports_sims.yml"
-   ],
-   "problems": [
-    "live tennis scores: tennis Ristic vs Alexandrova: no points for 994s",
-    "live tennis points: none of 1 live matches has points + server on the 1-second route",
-    "simulator last ran 9h ago - restarted"
-   ]
   }
  ]
 }
