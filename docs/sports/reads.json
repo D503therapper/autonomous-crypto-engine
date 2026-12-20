@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-19T23:56Z",
+ "updated": "2026-12-20T00:06Z",
  "games": [
   {
    "id": "nhl:401892961",
@@ -818,8 +818,8 @@
    "away": "South Dakota",
    "home": "S Dakota St",
    "h1": null,
-   "why": "started",
-   "done": false,
+   "why": "final",
+   "done": true,
    "board": null,
    "lean": null
   },
@@ -1087,8 +1087,8 @@
    "away": "Holy Cross",
    "home": "TCU",
    "h1": null,
-   "why": "started",
-   "done": false,
+   "why": "final",
+   "done": true,
    "board": null,
    "lean": null
   },
@@ -1344,6 +1344,36 @@
    }
   },
   {
+   "id": "ncaab:401921146",
+   "league": "ncaab",
+   "emoji": "\ud83c\udfc0",
+   "sport": "College Basketball",
+   "season": "regular season",
+   "start": "2026-12-20T00:00Z",
+   "away": "Montreat",
+   "home": "Elon",
+   "h1": null,
+   "why": "started",
+   "done": false,
+   "board": null,
+   "lean": null
+  },
+  {
+   "id": "ncaab:401921761",
+   "league": "ncaab",
+   "emoji": "\ud83c\udfc0",
+   "sport": "College Basketball",
+   "season": "regular season",
+   "start": "2026-12-20T00:00Z",
+   "away": "Sam Houston",
+   "home": "Utah",
+   "h1": null,
+   "why": "started",
+   "done": false,
+   "board": null,
+   "lean": null
+  },
+  {
    "id": "nhl:401892968",
    "league": "nhl",
    "emoji": "\ud83c\udfd2",
@@ -1533,7 +1563,7 @@
    "emoji": "\ud83c\udfc8",
    "h1": {
     "team": "Bills",
-    "p": 0.536,
+    "p": 0.535,
     "tie": 0.039,
     "name": "1st half"
    },
