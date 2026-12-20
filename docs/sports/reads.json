@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-20T21:30Z",
+ "updated": "2026-12-20T21:41Z",
  "games": [
   {
    "id": "nhl:401891811",
@@ -292,7 +292,7 @@
    "home": "Steelers",
    "h1": null,
    "why": "on_board",
-   "done": false,
+   "done": true,
    "board": "lock",
    "lean": {
     "team": "Steelers",
@@ -307,7 +307,7 @@
      "opponent missing key players: WR Devontez Walker (their read -1)",
      "opponent the more banged-up side: 2 regulars out to 0 for us"
     ],
-    "result": null
+    "result": "push"
    }
   },
   {
@@ -670,6 +670,21 @@
    "lean": null
   },
   {
+   "id": "nfl:401873137",
+   "league": "nfl",
+   "emoji": "\ud83c\udfc8",
+   "sport": "NFL",
+   "season": "regular season",
+   "start": "2026-12-20T21:25Z",
+   "away": "Broncos",
+   "home": "Raiders",
+   "h1": null,
+   "why": "started",
+   "done": false,
+   "board": null,
+   "lean": null
+  },
+  {
    "id": "nfl:401873136",
    "league": "nfl",
    "emoji": "\ud83c\udfc8",
@@ -697,6 +712,21 @@
     ],
     "result": null
    }
+  },
+  {
+   "id": "ncaab:401925920",
+   "league": "ncaab",
+   "emoji": "\ud83c\udfc0",
+   "sport": "College Basketball",
+   "season": "regular season",
+   "start": "2026-12-20T21:30Z",
+   "away": "Portland St",
+   "home": "Oregon",
+   "h1": null,
+   "why": "started",
+   "done": false,
+   "board": null,
+   "lean": null
   },
   {
    "id": "ncaab:401920163",
@@ -928,15 +958,16 @@
    "why": "coin_flip",
    "board": null,
    "lean": {
-    "team": "Omaha",
-    "opp": "Kent State",
+    "team": "Kent State",
+    "opp": "Omaha",
     "market": "spread",
-    "line": 10.5,
-    "odds": -110,
-    "p": 0.505,
-    "win_p": 0.143,
+    "line": -9.5,
+    "odds": -115,
+    "p": 0.5,
+    "win_p": 0.858,
     "reasons": [
-     "opponent's body clock is off"
+     "the stronger team",
+     "sharp money moving this way"
     ]
    }
   },
@@ -1022,7 +1053,7 @@
     "line": 13.5,
     "odds": -108,
     "p": 0.528,
-    "win_p": 0.088,
+    "win_p": 0.089,
     "reasons": [
      "rolling off a blowout win"
     ]
@@ -1142,7 +1173,7 @@
     "opp": "Kraken",
     "market": "spread",
     "line": -1.5,
-    "odds": -142,
+    "odds": -148,
     "p": 0.622,
     "win_p": 0.8,
     "reasons": [
@@ -1219,8 +1250,8 @@
    "emoji": "\ud83c\udfc8",
    "h1": {
     "team": "Vikings",
-    "p": 0.545,
-    "tie": 0.038,
+    "p": 0.543,
+    "tie": 0.039,
     "name": "1st half"
    },
    "sport": "NFL",
@@ -1235,9 +1266,9 @@
     "opp": "Lions",
     "market": "ml",
     "line": null,
-    "odds": -182,
-    "p": 0.594,
-    "win_p": 0.594,
+    "odds": -179,
+    "p": 0.591,
+    "win_p": 0.591,
     "reasons": [
      "sharp money moving this way",
      "better rested",
@@ -1764,7 +1795,7 @@
    "emoji": "\ud83c\udfc0",
    "h1": {
     "team": "Cornell",
-    "p": 0.487,
+    "p": 0.488,
     "tie": 0.044,
     "name": "1st half"
    },
@@ -1814,7 +1845,7 @@
     "line": 15.5,
     "odds": -112,
     "p": 0.52,
-    "win_p": 0.064,
+    "win_p": 0.065,
     "reasons": []
    }
   },
