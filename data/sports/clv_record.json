@@ -1,17 +1,17 @@
 {
  "all": {
-  "n": 216,
-  "beat": 83,
+  "n": 218,
+  "beat": 84,
   "same": 82,
-  "worse": 51,
-  "avg_pts": 0.43
+  "worse": 52,
+  "avg_pts": 0.42
  },
  "unit_plays": {
-  "n": 216,
-  "beat": 83,
+  "n": 218,
+  "beat": 84,
   "same": 82,
-  "worse": 51,
-  "avg_pts": 0.43
+  "worse": 52,
+  "avg_pts": 0.42
  },
  "by_kind": {
   "dog": {
@@ -29,11 +29,11 @@
    "avg_pts": 1.01
   },
   "play": {
-   "n": 151,
-   "beat": 60,
+   "n": 153,
+   "beat": 61,
    "same": 56,
-   "worse": 35,
-   "avg_pts": 0.45
+   "worse": 36,
+   "avg_pts": 0.43
   },
   "solo": {
    "n": 1,
@@ -80,11 +80,11 @@
    "avg_pts": 0.56
   },
   "nhl": {
-   "n": 70,
-   "beat": 24,
+   "n": 72,
+   "beat": 25,
    "same": 29,
-   "worse": 17,
-   "avg_pts": 0.33
+   "worse": 18,
+   "avg_pts": 0.31
   }
  },
  "lock_by_size": {
@@ -3306,6 +3306,20 @@
    "date": "2026-12-19",
    "kind": "play",
    "lean": false,
+   "league": "nhl",
+   "team": "Stars",
+   "market": "ml",
+   "line": null,
+   "odds": -142,
+   "close": -148,
+   "pts": 1.0,
+   "units": 0.5,
+   "result": "lost"
+  },
+  {
+   "date": "2026-12-19",
+   "kind": "play",
+   "lean": false,
    "league": "ncaab",
    "team": "Lindenwood",
    "market": "ml",
@@ -3357,6 +3371,20 @@
    "pts": 1.3,
    "units": 0.5,
    "result": "lost"
+  },
+  {
+   "date": "2026-12-19",
+   "kind": "play",
+   "lean": false,
+   "league": "nhl",
+   "team": "Lightning",
+   "market": "ml",
+   "line": null,
+   "odds": -148,
+   "close": -135,
+   "pts": -2.2,
+   "units": 0.5,
+   "result": "won"
   }
  ]
 }
