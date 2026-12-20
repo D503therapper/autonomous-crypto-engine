@@ -1,15 +1,15 @@
 {
- "at": "2026-12-20T00:39Z",
+ "at": "2026-12-20T01:28Z",
  "fixes": [],
  "problems": [],
  "ok": [
-  "live watcher fresh (95s)",
+  "live watcher fresh (234s)",
   "every finished pick graded",
   "scores route up (200)",
   "question box answers",
-  "card audit: 3 live cards, 18 lines - nothing false, outdated or senseless",
-  "double check: 4 injury / starter / price claims on 4 live cards - 4 confirmed by a second source, 0 single-sourced, 0 waiting on a game-day word",
-  "card quality: 100/100 on 3 live cards (bad lines the write-up put on them: 0, thin cards: 0, fact lines a card: 4.3, unit cards under the floor: 0)",
+  "card audit: 2 live cards, 6 lines - nothing false, outdated or senseless",
+  "double check: 3 injury / starter / price claims on 3 live cards - 3 confirmed by a second source, 0 single-sourced, 0 waiting on a game-day word",
+  "card quality: 100/100 on 2 live cards (bad lines the write-up put on them: 0, thin cards: 0, fact lines a card: 0.0, unit cards under the floor: 0)",
   "slate check: all 109 of today's games named, priced and looked at",
   "no failed workflows",
   "alerts: engine key works",
@@ -17,14 +17,19 @@
   "all 7 backup sources answering",
   "every live bet today saved",
   "every upcoming game has its real teams",
-  "studies ran 3h ago",
-  "simulator ran 3h ago",
-  "engine ran 8 min ago",
+  "studies ran 4h ago",
+  "simulator ran 4h ago",
+  "engine ran 14 min ago",
   "pacer running",
   "tennis slate on time",
   "main board up"
  ],
  "history": [
+  {
+   "at": "2026-12-20T01:28Z",
+   "fixes": [],
+   "problems": []
+  },
   {
    "at": "2026-12-20T00:39Z",
    "fixes": [],
@@ -439,14 +444,6 @@
    "problems": [
     "live tennis points: none of 1 live matches has points + server on the 1-second route",
     "studies last ran 10h ago - restarted"
-   ]
-  },
-  {
-   "at": "2026-12-17T13:37Z",
-   "fixes": [],
-   "problems": [
-    "live tennis scores: tennis Lim vs Kucmova: no points for 2657s",
-    "live tennis points: none of 1 live matches has points + server on the 1-second route"
    ]
   }
  ]
