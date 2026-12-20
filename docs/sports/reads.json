@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-20T21:41Z",
+ "updated": "2026-12-20T21:57Z",
  "games": [
   {
    "id": "nhl:401891811",
@@ -515,8 +515,8 @@
    "away": "UT Southern",
    "home": "MTSU",
    "h1": null,
-   "why": "started",
-   "done": false,
+   "why": "final",
+   "done": true,
    "board": null,
    "lean": null
   },
@@ -793,8 +793,8 @@
    "emoji": "\ud83c\udfc0",
    "h1": {
     "team": "Cavaliers",
-    "p": 0.615,
-    "tie": 0.035,
+    "p": 0.62,
+    "tie": 0.034,
     "name": "1st half"
    },
    "sport": "NBA",
@@ -802,16 +802,16 @@
    "start": "2026-12-20T23:00Z",
    "away": "Jazz",
    "home": "Cavaliers",
-   "why": "no_value",
+   "why": "coin_flip",
    "board": null,
    "lean": {
     "team": "Cavaliers",
     "opp": "Jazz",
-    "market": "ml",
-    "line": null,
-    "odds": -298,
-    "p": 0.695,
-    "win_p": 0.695,
+    "market": "spread",
+    "line": -8.5,
+    "odds": -105,
+    "p": 0.5,
+    "win_p": 0.702,
     "reasons": [
      "the stronger team"
     ]
@@ -823,7 +823,7 @@
    "emoji": "\ud83c\udfc0",
    "h1": {
     "team": "Heat",
-    "p": 0.716,
+    "p": 0.721,
     "tie": 0.03,
     "name": "1st half"
    },
@@ -838,10 +838,10 @@
     "team": "Heat",
     "opp": "Kings",
     "market": "spread",
-    "line": -13.5,
-    "odds": -115,
+    "line": -14.5,
+    "odds": -108,
     "p": 0.501,
-    "win_p": 0.824,
+    "win_p": 0.829,
     "reasons": [
      "the stronger team",
      "sharp money moving this way"
@@ -1142,7 +1142,7 @@
     "opp": "Illinois",
     "market": "spread",
     "line": 19.5,
-    "odds": -115,
+    "odds": -109,
     "p": 0.522,
     "win_p": 0.04,
     "reasons": [
