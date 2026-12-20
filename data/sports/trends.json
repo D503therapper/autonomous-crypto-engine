@@ -408,6 +408,24 @@
   },
   {
    "families": [
+    "rate"
+   ],
+   "league": "nhl",
+   "outcome": "fav_ml",
+   "price_said": 88.3,
+   "record": "108-42",
+   "season": 2026,
+   "side": 1,
+   "situation": "saturday",
+   "streak": 1,
+   "strength": 3.29,
+   "trend": "favorites win",
+   "upcoming": [],
+   "upcoming_names": [],
+   "verdict": "coin flip"
+  },
+  {
+   "families": [
     "streak"
    ],
    "league": "nhl",
@@ -446,24 +464,6 @@
     "Maple Leafs @ Red Wings",
     "Golden Knights @ Ducks"
    ],
-   "verdict": "coin flip"
-  },
-  {
-   "families": [
-    "rate"
-   ],
-   "league": "nhl",
-   "outcome": "fav_ml",
-   "price_said": 87.7,
-   "record": "107-42",
-   "season": 2026,
-   "side": 1,
-   "situation": "saturday",
-   "streak": 0,
-   "strength": 3.24,
-   "trend": "favorites win",
-   "upcoming": [],
-   "upcoming_names": [],
    "verdict": "coin flip"
   },
   {
@@ -2436,8 +2436,8 @@
    "hit": 0.6908,
    "hit_new": 0.6936,
    "hit_old": 0.6881,
-   "n": 248076,
-   "n_new": 124038,
+   "n": 248077,
+   "n_new": 124039,
    "n_old": 124038,
    "said": 0.6823,
    "status": "watch only",
@@ -3294,51 +3294,51 @@
   },
   "nhl|all": {
    "edge": 0.0117,
-   "edge_new": 0.0161,
-   "edge_old": 0.0072,
+   "edge_new": 0.0163,
+   "edge_old": 0.0071,
    "from": "2018-10-06",
    "hit": 0.5939,
-   "hit_new": 0.6024,
-   "hit_old": 0.5854,
-   "n": 11081,
+   "hit_new": 0.6026,
+   "hit_old": 0.5853,
+   "n": 11082,
    "n_new": 5541,
-   "n_old": 5540,
+   "n_old": 5541,
    "said": 0.5822,
    "status": "watch only",
    "to": "2026-12-19",
-   "z": 2.55
+   "z": 2.56
   },
   "nhl|rate": {
-   "edge": 0.01,
+   "edge": 0.0101,
    "edge_new": 0.0188,
-   "edge_old": 0.0013,
+   "edge_old": 0.0014,
    "from": "2018-10-06",
-   "hit": 0.6185,
+   "hit": 0.6186,
    "hit_new": 0.632,
-   "hit_old": 0.6051,
-   "n": 5749,
+   "hit_old": 0.6052,
+   "n": 5750,
    "n_new": 2875,
-   "n_old": 2874,
+   "n_old": 2875,
    "said": 0.6085,
    "status": "watch only",
    "to": "2026-12-19",
-   "z": 1.61
+   "z": 1.62
   },
   "nhl|rate|fav_ml": {
-   "edge": 0.0179,
+   "edge": 0.018,
    "edge_new": 0.0266,
-   "edge_old": 0.0091,
+   "edge_old": 0.0094,
    "from": "2018-10-06",
-   "hit": 0.6508,
+   "hit": 0.6509,
    "hit_new": 0.6631,
-   "hit_old": 0.6385,
-   "n": 3763,
+   "hit_old": 0.6387,
+   "n": 3764,
    "n_new": 1882,
-   "n_old": 1881,
+   "n_old": 1882,
    "said": 0.6329,
    "status": "watch only",
    "to": "2026-12-19",
-   "z": 2.31
+   "z": 2.32
   },
   "nhl|rate|home": {
    "edge": -0.0056,
@@ -3444,8 +3444,8 @@
    "hit": 0.7113,
    "hit_new": 0.7145,
    "hit_old": 0.708,
-   "n": 173632,
-   "n_new": 86816,
+   "n": 173633,
+   "n_new": 86817,
    "n_old": 86816,
    "said": 0.7017,
    "status": "watch only",
@@ -3476,9 +3476,9 @@
    "hit": 0.7385,
    "hit_new": 0.7404,
    "hit_old": 0.7365,
-   "n": 121659,
+   "n": 121660,
    "n_new": 60830,
-   "n_old": 60829,
+   "n_old": 60830,
    "said": 0.7289,
    "status": "watch only",
    "to": "2026-12-19",
@@ -3603,7 +3603,7 @@
   "ncaab": 147800,
   "ncaaf": 32079,
   "nfl": 6039,
-  "nhl": 11081
+  "nhl": 11082
  },
  "proven": [
   "ncaab|rate|fav_cover",
@@ -3616,5 +3616,5 @@
   "streak": 5,
   "z": 1.64
  },
- "updated": "2026-12-20T05:45Z"
+ "updated": "2026-12-20T06:52Z"
 }
