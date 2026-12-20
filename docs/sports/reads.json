@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-20T01:33Z",
+ "updated": "2026-12-20T01:36Z",
  "games": [
   {
    "id": "nhl:401892961",
@@ -1298,7 +1298,7 @@
    "home": "Marquette",
    "h1": null,
    "why": "on_board",
-   "done": false,
+   "done": true,
    "board": "play",
    "lean": {
     "team": "Xavier",
@@ -1312,7 +1312,7 @@
      "rolling off a blowout win",
      "the other side has beaten its spreads by 6.7 more a game this season - the market chases that too far (8 of 8 seasons)"
     ],
-    "result": null
+    "result": "lost"
    }
   },
   {
@@ -1590,6 +1590,21 @@
    "start": "2026-12-20T01:20Z",
    "away": "Bears",
    "home": "Bills",
+   "h1": null,
+   "why": "started",
+   "done": false,
+   "board": null,
+   "lean": null
+  },
+  {
+   "id": "ncaab:401920466",
+   "league": "ncaab",
+   "emoji": "\ud83c\udfc0",
+   "sport": "College Basketball",
+   "season": "regular season",
+   "start": "2026-12-20T01:30Z",
+   "away": "DePaul",
+   "home": "St John's",
    "h1": null,
    "why": "started",
    "done": false,
