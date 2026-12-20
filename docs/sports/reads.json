@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-20T02:58Z",
+ "updated": "2026-12-20T03:07Z",
  "games": [
   {
    "id": "nhl:401892961",
@@ -1355,8 +1355,8 @@
    "away": "Kings",
    "home": "Blue Jackets",
    "h1": null,
-   "why": "started",
-   "done": false,
+   "why": "final",
+   "done": true,
    "board": null,
    "lean": null
   },
@@ -1531,8 +1531,8 @@
    "away": "C Arkansas",
    "home": "Oral Roberts",
    "h1": null,
-   "why": "started",
-   "done": false,
+   "why": "final",
+   "done": true,
    "board": null,
    "lean": null
   },
@@ -1576,8 +1576,8 @@
    "away": "Wyoming",
    "home": "Portland",
    "h1": null,
-   "why": "started",
-   "done": false,
+   "why": "final",
+   "done": true,
    "board": null,
    "lean": null
   },
@@ -1665,6 +1665,66 @@
    "start": "2026-12-20T02:00Z",
    "away": "Utah State",
    "home": "Tulsa",
+   "h1": null,
+   "why": "started",
+   "done": false,
+   "board": null,
+   "lean": null
+  },
+  {
+   "id": "ncaab:401921677",
+   "league": "ncaab",
+   "emoji": "\ud83c\udfc0",
+   "sport": "College Basketball",
+   "season": "regular season",
+   "start": "2026-12-20T03:00Z",
+   "away": "BYU",
+   "home": "San Diego St",
+   "h1": null,
+   "why": "started",
+   "done": false,
+   "board": null,
+   "lean": null
+  },
+  {
+   "id": "ncaab:401909756",
+   "league": "ncaab",
+   "emoji": "\ud83c\udfc0",
+   "sport": "College Basketball",
+   "season": "regular season",
+   "start": "2026-12-20T03:00Z",
+   "away": "Baylor",
+   "home": "Washington",
+   "h1": null,
+   "why": "started",
+   "done": false,
+   "board": null,
+   "lean": null
+  },
+  {
+   "id": "ncaab:401920302",
+   "league": "ncaab",
+   "emoji": "\ud83c\udfc0",
+   "sport": "College Basketball",
+   "season": "regular season",
+   "start": "2026-12-20T03:00Z",
+   "away": "La Sierra",
+   "home": "CSU Northridge",
+   "h1": null,
+   "why": "started",
+   "done": false,
+   "board": null,
+   "lean": null
+  },
+  {
+   "id": "nhl:401892969",
+   "league": "nhl",
+   "emoji": "\ud83c\udfd2",
+   "sport": "NHL",
+   "season": "regular season",
+   "start": "2026-12-20T03:00Z",
+   "away": "Sharks",
+   "home": "Canucks",
    "h1": null,
    "why": "started",
    "done": false,
@@ -2986,8 +3046,8 @@
    "emoji": "\ud83c\udfd2",
    "h1": {
     "team": "Sabres",
-    "p": 0.396,
-    "tie": 0.297,
+    "p": 0.413,
+    "tie": 0.296,
     "name": "1st period"
    },
    "sport": "NHL",
@@ -2998,14 +3058,17 @@
    "why": "no_value",
    "board": null,
    "lean": {
-    "team": "Kings",
-    "opp": "Sabres",
-    "market": "spread",
-    "line": 1.5,
-    "odds": -185,
-    "p": 0.631,
-    "win_p": 0.412,
-    "reasons": []
+    "team": "Sabres",
+    "opp": "Kings",
+    "market": "ml",
+    "line": null,
+    "odds": -162,
+    "p": 0.628,
+    "win_p": 0.628,
+    "reasons": [
+     "the stronger team",
+     "opponent on a back-to-back"
+    ]
    }
   },
   {
