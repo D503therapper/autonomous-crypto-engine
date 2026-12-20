@@ -1,12 +1,11 @@
 {
- "at": "2026-12-20T23:07Z",
- "fixes": [
-  "live board 15 min stale with games on - sports-live.yml already running"
- ],
+ "at": "2026-12-20T23:20Z",
+ "fixes": [],
  "problems": [
   "card audit: SHORT CARD - FAU (2026-12-20): a short card: 2 fact lines on a unit play, the floor is 6 - the engine holds no more facts for this side (a new season, a team we don't fully see, or a side with little going for it but the price)"
  ],
  "ok": [
+  "live watcher fresh (108s)",
   "every finished pick graded",
   "scores route up (200)",
   "question box answers",
@@ -16,17 +15,24 @@
   "no failed workflows",
   "alerts: engine key works",
   "tennis live prices: 0 live lines, 0 fresh",
-  "all 7 backup sources answering",
+  "all 6 backup sources answering",
   "every live bet today saved",
   "every upcoming game has its real teams",
   "studies ran 2h ago",
   "simulator ran 1h ago",
-  "engine ran 33 min ago",
+  "engine ran 45 min ago",
   "pacer running",
   "tennis slate on time",
   "main board up"
  ],
  "history": [
+  {
+   "at": "2026-12-20T23:20Z",
+   "fixes": [],
+   "problems": [
+    "card audit: SHORT CARD - FAU (2026-12-20): a short card: 2 fact lines on a unit play, the floor is 6 - the engine holds no more facts for this side (a new season, a team we don't fully see, or a side with little going for it but the price)"
+   ]
+  },
   {
    "at": "2026-12-20T23:07Z",
    "fixes": [
@@ -474,13 +480,6 @@
     "live tennis scores: tennis Lim vs Zhang Shuai: no points for 2134s",
     "live tennis points: none of 1 live matches has points + server on the 1-second route",
     "studies last ran 9h ago - restarted"
-   ]
-  },
-  {
-   "at": "2026-12-18T13:05Z",
-   "fixes": [],
-   "problems": [
-    "live tennis points: none of 1 live matches has points + server on the 1-second route"
    ]
   }
  ]
