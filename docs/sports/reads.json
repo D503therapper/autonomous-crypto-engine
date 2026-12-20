@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-20T02:49Z",
+ "updated": "2026-12-20T02:51Z",
  "games": [
   {
    "id": "nhl:401892961",
@@ -1371,7 +1371,7 @@
    "home": "Maple Leafs",
    "h1": null,
    "why": "on_board",
-   "done": false,
+   "done": true,
    "board": "play",
    "lean": {
     "team": "Lightning",
@@ -1385,7 +1385,7 @@
      "the stronger team",
      "opponent drama: family/personal"
     ],
-    "result": null
+    "result": "won"
    }
   },
   {
@@ -2805,8 +2805,8 @@
    "league": "nhl",
    "emoji": "\ud83c\udfd2",
    "h1": {
-    "team": "Lightning",
-    "p": 0.368,
+    "team": "Red Wings",
+    "p": 0.351,
     "tie": 0.299,
     "name": "1st period"
    },
@@ -2815,7 +2815,7 @@
    "start": "2026-12-20T22:00Z",
    "away": "Lightning",
    "home": "Red Wings",
-   "why": "no_value",
+   "why": "tight",
    "board": null,
    "lean": {
     "team": "Red Wings",
@@ -2823,9 +2823,11 @@
     "market": "spread",
     "line": 1.5,
     "odds": -238,
-    "p": 0.678,
-    "win_p": 0.462,
-    "reasons": []
+    "p": 0.713,
+    "win_p": 0.502,
+    "reasons": [
+     "opponent on a back-to-back"
+    ]
    }
   },
   {
