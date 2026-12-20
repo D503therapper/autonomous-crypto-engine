@@ -52482,6 +52482,7 @@
     ],
     "day_game_me": false,
     "dec": 4.24,
+    "decider": {},
     "def_first": false,
     "dog_bad": [],
     "dog_ctx": {
@@ -52533,6 +52534,10 @@
     "fbs_game": null,
     "fired_on": null,
     "first_timer": false,
+    "flow": {
+     "a": "34,40",
+     "h": "48,48"
+    },
     "form_state": [
      4.0,
      5,
@@ -52619,7 +52624,7 @@
     "rep_off_wait": {},
     "rep_status": {},
     "rested_vs_b2b": false,
-    "result": null,
+    "result": "lost",
     "resume_dog": false,
     "revenge": false,
     "road_cm": -1.83,
@@ -52631,7 +52636,9 @@
     ],
     "roster_new": 0.491,
     "roster_tin": 0.211,
+    "score": "Utah Tech 74 @ Fullerton 96",
     "season_games": null,
+    "settled": "2026-12-20T23:53Z",
     "side": "away",
     "sold": [],
     "spare": [
@@ -52682,11 +52689,13 @@
    "two_at": 99
   },
   "p_hit": 0.1942,
-  "pnl": 0.0,
+  "pnl": -100.0,
   "posted": "2026-12-20T20:20Z",
   "round": 1,
+  "settled": "2026-12-20T23:53Z",
   "stake": 100.0,
-  "status": "open",
-  "tier": "value"
+  "status": "lost",
+  "tier": "value",
+  "units": 1.0
  }
 ]
