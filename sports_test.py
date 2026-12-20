@@ -32841,7 +32841,10 @@ def test_sweep_1128_a_likely_goalie_is_never_said_as_the_goalie_on_the_update_li
         sports_goalies.confirmed = lambda gid, side, now=None: None
         for status in ("likely", "expected", "confirmed", None):
             hl = {"game_id": "nhl:1", "league": "nhl", "team": "Flames", "opp": "Rangers", "side": "away",
-                  "breakdown": ["🥅 Dylan Garand played last night for Rangers; Joonas Korpisalo (projected, not confirmed) is the next man up."]}
+                  "breakdown": ["🥅 Rangers' goalie Dylan Garand (projected, not confirmed) has a .905 save % over his last 5."]}
+            #   (12/20: the fixture named Garand only as LAST NIGHT's man with Korpisalo "the next man up" - the card had
+            #    said Korpisalo all along, and from 12/20 that is no goalie change (sports.goalie_said_yday). The 11/28
+            #    rule is tested on a card that named Garand as the starter.)
             sports_goalies.starter = (lambda gid, side, now=None, st=status:
                                       {"name": "Joonas Korpisalo", "status": st} if side == "home" and st else None)
             sports.fresh_card_facts({"nhl:1": g}, [hl], {"nhl": None})
@@ -36789,6 +36792,192 @@ def test_daily_1219_the_first_half_moneylines_lean_and_the_stack_against_a_dog_a
         assert sports.dog_spots(d) == sports.dog_spots(side(dog_read=4.0))                  # a lead moves nothing
     finally:
         hl.latest = keep
+
+
+def test_daily_1220_board_check_a_trash_record_never_counts_a_non_d1_tune_up():
+    """12/20 board check (the North Texas -10.5 ½u card): "🗑️ Bethune is 1-2 against teams that ain't rated above North
+    Texas. Trash right now." - the 1 was an 88-64 win over Stillman, a non-D1 school; Bethune had not beaten a Division
+    I team. The 12/5 fix stopped an unrated school reading as "above" us, which put the tune-up INTO the fair games.
+    The trash talk's record counts D1 games only in college hoops and the line says so (the pool: trash_games /
+    TRASH_D1); the page cuts an older line whose record holds more wins / losses than they have against D1 teams
+    (sports_card_check.trash_count). Words only - no pick, price or size."""
+    import inspect
+    import sports_breakdown_v24 as v24
+    import sports_card_check as cc
+    assert v24.TRASH_D1 is True and cc.TRASH_D1_CHECK is True
+    rows = {}
+
+    def g(i, day, home, away, hs, as_, mo=11, status="final"):
+        names = {"B": "Bethune", "S": "Stillman", "F": "Furman", "M": "Marshall", "I": "Iowa", "N": "North Texas"}
+        rows[f"ncaab:{i}"] = {"id": f"ncaab:{i}", "league": "ncaab", "start": f"2026-{mo:02d}-{day:02d}T00:00Z", "status": status,
+                              "home": home, "away": away, "home_name": names[home], "away_name": names[away],
+                              "home_score": str(hs), "away_score": str(as_), "stype": "2", "neutral": "0", "spread_home": ""}
+        return rows[f"ncaab:{i}"]
+    theirs = [g(1, 3, "B", "F", 70, 79), g(2, 16, "B", "S", 88, 64), g(3, 6, "M", "B", 86, 74, mo=12), g(4, 18, "I", "B", 66, 58, mo=12)]
+    g(5, 20, "N", "B", "", "", mo=12, status="pre")
+
+    class E:
+        r = {"N": 1500.0, "B": 1300.0, "F": 1450.0, "M": 1480.0, "I": 1700.0}
+    keep = dict(v24._D1)
+    keep_cc = dict(cc._D1S)
+    try:
+        v24._D1.clear()
+        v24._D1.update({"key": "t", "set": {"B", "F", "M", "I", "N"}})
+        got, cut = v24.trash_games(theirs, "B", "N", E, "ncaab")
+        assert [x["id"] for x in got] == ["ncaab:1", "ncaab:3"] and cut is True          # Iowa (rated above us) and Stillman (non-D1) out
+        assert v24._record(got, "B").startswith("0-2")
+        v24.TRASH_D1 = False
+        try:
+            old, cut0 = v24.trash_games(theirs, "B", "N", E, "ncaab")
+            assert len(old) == 3 and cut0 is False and v24._record(old, "B").startswith("1-2")   # the 12/20 card's "1-2"
+        finally:
+            v24.TRASH_D1 = True
+        nfl, cut1 = v24.trash_games(theirs, "B", "N", E, "nfl")
+        assert len(nfl) == 4 and cut1 is False                                              # every other league: as is
+        src = inspect.getsource(v24.breakdown)
+        assert "trash_games(r_theirs, oid, tid, e, lg)" in src and "against D1 teams that ain't rated above {us}" in src
+        # the page: an older line that counts the tune-up goes; a D1 count stands; another league / line is untouched
+        leg = {"game_id": "ncaab:5", "side": "home", "team": "North Texas", "opp": "Bethune", "league": "ncaab", "market": "spread"}
+        cc.reset()
+        cc._D1S.clear()
+        cc._D1S.update({"key": (id(rows), len(rows)), "set": {"B", "F", "M", "I", "N"}})
+        bad = "🗑️ Bethune is 1-2 against teams that ain't rated above North Texas. Trash right now."
+        out, why = cc.trash_count(bad, leg, rows)
+        assert out == "" and cc.Q_TRASH_D1 in why and "0-3" in why, (out, why)
+        ok = "🗑️ Bethune are 0-2 against D1 teams that ain't rated above North Texas. Trash right now."
+        assert cc.trash_count(ok, leg, rows) == (ok, "")
+        assert cc.trash_count(bad, dict(leg, league="ncaaf"), rows) == (bad, "")
+        assert cc.trash_count("🏟️ 6-1 at home for North Texas.", leg, rows)[1] == ""
+        assert "trash_count(new, leg, games)" in inspect.getsource(cc.check) and "trash_count(new, leg, games)" in inspect.getsource(cc.check_one)
+        cc.TRASH_D1_CHECK = False
+        try:
+            assert cc.trash_count(bad, leg, rows) == (bad, "")
+        finally:
+            cc.TRASH_D1_CHECK = True
+    finally:
+        v24._D1.clear()
+        v24._D1.update(keep)
+        cc._D1S.clear()
+        cc._D1S.update(keep_cc)
+
+
+def test_daily_1220_board_check_the_fact_check_reads_a_line_without_the_pick_head():
+    """12/20 board check (the Steelers -144 Lock): the line under the pick - "🥊 Give me Steelers: 33-10. That's what the
+    Jaguars did to the Ravens inside their last 5." - is true, and the standing audit called it FALSE every hour ("a
+    33-10 score for Steelers that isn't in their last 6 games"): the "Give me Steelers:" the side-first rule put in
+    front made the Steelers the nearest name before the score. The fact check reads the line without the pick's own
+    head; a head that states a fact ("Steelers at home: ...") is no pick head and stays; a wrong score is still caught."""
+    import sports_card_check as cc
+    assert cc.HEAD_OFF is True
+    rows = {}
+
+    def g(i, day, home, away, hs, as_, status="final"):
+        names = {"P": "Steelers", "R": "Ravens", "J": "Jaguars", "T": "Texans", "C": "Chargers"}
+        rows[f"nfl:{i}"] = {"id": f"nfl:{i}", "league": "nfl", "start": f"2026-{day}T18:00Z", "status": status, "home": home, "away": away,
+                            "home_name": names[home], "away_name": names[away], "home_score": str(hs), "away_score": str(as_),
+                            "stype": "2", "neutral": "0"}
+    g(1, "11-06", "R", "J", 10, 33)
+    g(2, "11-17", "R", "C", 20, 23)
+    g(3, "11-29", "T", "R", 26, 23)
+    g(4, "12-06", "P", "T", 13, 10)
+    g(5, "12-14", "J", "P", 27, 9)
+    g(6, "12-20", "P", "R", "", "", status="pre")
+    leg = {"game_id": "nfl:6", "side": "home", "team": "Steelers", "opp": "Ravens", "league": "nfl", "market": "ml", "odds": -144}
+    body = "🥊 33-10. That's what the Jaguars did to the Ravens inside their last 5."
+    for head in ("Give me Steelers", "Steelers the side", "We on Steelers", "Riding Steelers"):
+        lead = f"🥊 {head}: {body[2:]}"
+        assert cc.no_head(lead, "Steelers") == body, (head, cc.no_head(lead, "Steelers"))
+        assert cc.facts(lead, leg, rows) == "", (head, cc.facts(lead, leg, rows))
+    assert cc.facts(body, leg, rows) == ""
+    wrong = "🥊 Give me Steelers: 34-10. That's what the Jaguars did to the Ravens inside their last 5."
+    assert "34-10 score for Ravens" in cc.facts(wrong, leg, rows)                           # still caught, on the right team
+    keep = "🏟️ Steelers at home: 1-0 this year."
+    assert cc.no_head(keep, "Steelers") == keep and cc.no_head("📅 The Ravens: 0-3 lately.", "Steelers") == "📅 The Ravens: 0-3 lately."
+    cc.HEAD_OFF = False
+    try:
+        assert "33-10 score for Steelers" in cc.facts("🥊 Give me Steelers: " + body[2:], leg, rows)   # the 12/20 audit's false flag
+    finally:
+        cc.HEAD_OFF = True
+
+
+def test_daily_1220_board_check_a_goalie_named_as_yesterdays_man_is_no_change_of_goalie():
+    """12/20 board check (the ⭐ Ducks +120 2u card): "🥅 Oilers used Tristan Jarry yesterday afternoon - Devon Levi
+    (projected, not confirmed) gets this one." - the goalie page then confirmed Levi and the card said "🔄 Update:
+    Devon Levi is the Oilers goalie now, not Tristan Jarry." and lost the 🥅 line: the watch read every goalie a 🥅
+    line names as the man the card said starts. A goalie the card names ONLY as yesterday's man is no claim about
+    tonight (sports.goalie_said_yday, inside fresh_card_facts) and the page says the other man "confirmed in net" -
+    once, never beside a second ✅ line. Words only."""
+    import inspect
+    import sports_dashboard as dash
+    assert sports.GOALIE_YDAY_OK is True
+    ways = ("🥅 Oilers used Tristan Jarry yesterday afternoon - Devon Levi (projected, not confirmed) gets this one.",
+            "🥅 Tristan Jarry was in net for Oilers last night, so it's Devon Levi (expected in net, not confirmed) tonight.",
+            "🥅 Tristan Jarry played last night for Oilers; Devon Levi (projected, not confirmed) is the next man up.",
+            "🥅 Oilers used Tristan Jarry earlier today - Devon Levi (projected, not confirmed) gets this one.")
+    for b in ways:
+        assert sports.goalie_said_yday(b, "Tristan Jarry") is True, b
+        assert sports.goalie_said_yday(b, "Devon Levi") is False, b                         # the man said to start IS checked
+        leg = {"confirmed": ["Devon Levi"], "fresh": ["✅ Update: Devon Levi is confirmed in net for the Oilers."]}
+        out = dash.fresh_lines(leg, [b])
+        assert len(out) == 1 and "Devon Levi (confirmed in net)" in out[0] and "not confirmed" not in out[0], out
+        assert "Tristan Jarry" in out[0]                                                    # the line stays, said once
+    both = ways[0] + " 🧱 Tristan Jarry has a .921 save % over his last 5."
+    assert sports.goalie_said_yday(both, "Tristan Jarry") is False                          # named as a starter elsewhere: checked
+    assert sports.goalie_said_yday("🥅 Goalie edge is ours: Tristan Jarry (projected, not confirmed) has .921.", "Tristan Jarry") is False
+    assert "if goalie_said_yday(body, nm):" in inspect.getsource(sports.fresh_card_facts)
+    # through the watch itself: the page says the man the card said - no update, nothing stale
+    import sports_goalies
+    g = {"id": "nhl:1", "league": "nhl", "status": "pre", "home": "8", "away": "27", "home_name": "Oilers",
+         "away_name": "Ducks", "start": "2099-11-29T00:00Z"}
+    keep = (sports.sp.CACHE.get("nhl"), sports.sp.starter_for, sports_goalies.starter, sports_goalies.confirmed)
+    try:
+        sports.sp.CACHE["nhl"] = [{"gid": "b", "start": "2099-11-27T20:30Z", "team": "8", "player": "Tristan Jarry", "role": "G"}]
+        sports.sp.starter_for = lambda r, g_, s_: {"away": "Lukas Dostal", "home": "Devon Levi"}[s_]
+        sports_goalies.confirmed = lambda gid, side, now=None: None
+        sports_goalies.starter = lambda gid, side, now=None: {"name": "Devon Levi", "status": "confirmed"} if side == "home" else None
+        hl = {"game_id": "nhl:1", "league": "nhl", "team": "Ducks", "opp": "Oilers", "side": "away", "breakdown": [ways[0]]}
+        sports.fresh_card_facts({"nhl:1": g}, [hl], {"nhl": None})
+        assert not hl.get("fresh") and "Tristan Jarry" not in (hl.get("stale") or []), hl
+    finally:
+        sports.sp.CACHE["nhl"], sports.sp.starter_for, sports_goalies.starter, sports_goalies.confirmed = keep
+        if keep[0] is None:
+            sports.sp.CACHE.pop("nhl", None)
+    # a line about a goalie nobody confirmed is left as written
+    leg = {"confirmed": [], "fresh": []}
+    assert dash.fresh_lines(leg, [ways[0]]) == [ways[0]]
+    sports.GOALIE_YDAY_OK = False
+    try:
+        assert sports.goalie_said_yday(ways[0], "Tristan Jarry") is False
+    finally:
+        sports.GOALIE_YDAY_OK = True
+
+
+def test_daily_1220_the_regression_pair_is_a_stack_lead_and_moves_nothing():
+    """12/20 daily studies S1: the ½u spread stack play by what its stack is made of. The pair alone - across the
+    hot-ATS side (+0.03) + across a team lucky from three (+0.02), exactly +0.05 - covered 313-251 (55.5%) on the
+    12/17 rows, inside a random draw of the pool (409 of 2,000): not one fact counted twice. It is the thinnest
+    make-up and the January watch lives in it (Jan 16-31 62-78) - a cut drawn after the table, so a tracker LEAD from
+    the 12/21 games and nothing else: the stack, the rank and every play as they were."""
+    import sports_leads as sl
+    assert sl.DAILY_1220_FROM == "2026-12-21" and "regression pair alone" in sl.STACK_PAIR_TAG and sl.STACK_PAIR_TAG.endswith("(lead)")
+    base = {"league": "ncaab", "market": "spread", "start": "2026-12-22T00:00Z", "date": "2026-12-21", "line": 6.5, "odds": -110}
+    pair = dict(base, ats_gap=-5.4, opp_tp_net=0.071, tp_net=-0.02)
+    assert sports.ncaab_spread_stack(pair) == (0.05, 2) and sports.ncaab_stack_pair(pair) is True
+    assert sl.daily_1220_tags(pair, sports) == [sl.STACK_PAIR_TAG]
+    assert sl.STACK_PAIR_TAG in sl.spread_tags(pair, sports) if hasattr(sl, "spread_tags") else True
+    not_pair = (dict(pair, reb_gap=7.0),                                   # a third weight: +0.07
+                dict(base, ats_gap=-5.4, reb_gap=7.0),                     # hot-ATS + the glass: +0.05, not the pair
+                dict(base, opp_top_out=True, opp_tp_net=0.071),            # the man who sat + three: +0.05, not the pair
+                dict(base, ats_gap=-5.4),                                  # one weight: no play
+                dict(pair, ats_gap=5.4),                                   # the hot side itself
+                dict(pair, league="nba"))
+    for c in not_pair:
+        assert sports.ncaab_stack_pair(c) is False and sl.daily_1220_tags(c, sports) == [], c
+    assert sl.daily_1220_tags(dict(pair, start="2026-12-20T23:00Z", date="2026-12-20"), sports) == []      # before the day
+    assert sl.daily_1220_tags(dict(pair, market="ml"), sports) == []                                          # a spread tag only
+    before = sports.ncaab_spread_stack(pair)
+    sl.daily_1220_tags(pair, sports)
+    assert sports.ncaab_spread_stack(pair) == before and "stack_pair" not in pair                            # a log, never a stamp the board reads
 
 
 if __name__ == "__main__":

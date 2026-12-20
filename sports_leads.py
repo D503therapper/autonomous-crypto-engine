@@ -1349,6 +1349,34 @@ def daily_1218_tags(c, sports):
         return []
 
 
+DAILY_1220_FROM = "2026-12-21"   # 12/20 daily studies (results/studies/daily_1220/ S1 - the ½u spread stack play by what its
+#   stack is made of; the 12/17 rows, 2021-22 -> 12/16/2026, the close): logs from the 12/21 games. A LEAD - off stamps
+#   the board already carries (ats_gap, opp_tp_net, spread_stack), never read by it. The 12/19 board lost three stack
+#   plays, two of them - and two of the 12/20 board's - the same two weights and nothing else: across the hot-ATS side
+#   (+0.03) + across a team lucky from three (+0.02) = exactly the +0.05 a play needs; both say "they have been running
+#   hot" about the same opponent. THE PAIR ALONE IS NOT ONE FACT COUNTED TWICE: 313-251 (55.5%), +6.0% (2021-25 55.0% /
+#   2025-27 57.4%, 5 of 6 seasons up, inside a random draw of the pool 409 of 2,000) against 56.9% for the pool - but it
+#   is the thinnest make-up (a point worse than the close 52.2%) and the 12/17 January watch lives in it: January
+#   116-120 (49.2%) - Jan 1-15 54-42, JAN 16-31 62-78 (44.3%; 44.0% / 45.2% in the halves, 4 of 5 seasons down, a
+#   random draw of the pool as bad 1 of 2,000) - against 133-100 for the rest of the pool that month and 192-127
+#   (60.2%) for the pair in February-March. A cut of a cut drawn after the table (50 cells), so nothing moves.
+STACK_PAIR_TAG = "college hoops stack side made of the regression pair alone: across hot-ATS + across lucky-from-three (lead)"
+#   Judge at 40 graded: under 50% covered = the five checks for asking the pair a third weight (a play at +0.06 when the
+#   stack is only these two); 55%+ = dead, the pair is the pool. Read its Jan 16-31 rows apart on 2/1 (lt_first prints
+#   the months): under 45% on 15+ = the same five checks for that stretch alone.
+
+
+def daily_1220_tags(c, sports):
+    """12/20 daily studies S1: the college hoops spread side whose study stack is +0.05 on the regression pair alone
+    (sports.ncaab_stack_pair). A LEAD: logged, never read by the board."""
+    try:
+        if (sports.pt_day(c) or "") < DAILY_1220_FROM or c.get("league") != "ncaab" or c.get("market") != "spread":
+            return []
+        return [STACK_PAIR_TAG] if sports.ncaab_stack_pair(c) else []
+    except Exception:                                        # noqa: BLE001 - a lead never breaks the board
+        return []
+
+
 DAILY_1217_FROM = "2026-12-18"   # 12/17 daily studies (results/studies/daily_1217/ S3 / S3b - the ½u spread stack play on its
 #   own replay, funnel7.py: every college hoops spread side the board today's code would have seen, 2021-22 -> 12/16):
 #   logs from the 12/18 games. LEADS - stamps the board already carries (opp_star_back / spread_stack), never read by it.
@@ -2552,6 +2580,7 @@ def spread_tags(c, sports):
         t += daily_1214_tags(c, sports)                      # 12/14 DAILY: the spread side across a top scorer who sat a game his team WON (the stack fact's weak half)
         t += daily_1215_tags(c, sports)                      # 12/15 DAILY: the spread side across an NBA back-to-back that opened with a day game (a LEAD)
     t += daily_1217_tags(c, sports)                          # 12/17 DAILY: the spread side across a top scorer's 2nd game back (the stack's judge)
+    t += daily_1220_tags(c, sports)                          # 12/20 DAILY: the stack side made of the regression pair alone (a LEAD)
     return t
 
 
