@@ -50855,9 +50855,18 @@
      false,
      1
     ],
+    "fresh": [
+     "\ud83d\udd04 Update: Keyon Martin is active for the Ravens - he's not out.",
+     "\ud83d\udd04 Update: Nate Wiggins is active for the Ravens - he's not out."
+    ],
     "g_role_me": null,
     "g_role_opp": null,
     "game_id": "nfl:401873128",
+    "gameday": {
+     "Jack Sawyer": "inactive",
+     "Keyon Martin": "active",
+     "Nate Wiggins": "active"
+    },
     "games_in": null,
     "home": true,
     "hot_key": false,
@@ -50865,6 +50874,10 @@
     "hrs_opp": null,
     "hurt": [],
     "hurt_weighed": [],
+    "inj_now": {
+     "away": "\ud83d\ude91 Ravens out: CB Keyon Martin (starter), CB Nate Wiggins (starting corner) \u00b7 questionable: LB Mike Green (starting linebacker).",
+     "home": ""
+    },
     "inj_ok": true,
     "inj_src": {
      "Devontez Walker": [
@@ -50961,16 +50974,18 @@
      "opponent missing key players: WR Devontez Walker (their read -1)",
      "opponent the more banged-up side: 2 regulars out to 0 for us"
     ],
+    "rep_off_wait": {},
     "rep_status": {
      "Devontez Walker": "out",
      "Donte Kent": "out",
      "Jack Sawyer": "out",
-     "Keyon Martin": "out",
-     "Nate Wiggins": "out",
+     "Keyon Martin": "in",
+     "Nate Wiggins": "in",
      "Sean Murphy-Bunting": "out",
      "Trey Hendrickson": "out"
     },
     "rested_vs_b2b": false,
+    "result": null,
     "revenge": false,
     "road_opener": false,
     "season_games": null,
@@ -50985,6 +51000,10 @@
      "\ud83d\udeaa 28+ points allowed in 3 of the last 5 for Ravens. That defense is giving it away.",
      "\ud83d\udcca Ravens this season: 27 points a game allowed, 23 scored. They get outscored.",
      "\ud83e\uddfe Ravens haven't beaten a team with a winning record this year - 5 tries, 5 losses."
+    ],
+    "stale": [
+     "Keyon Martin",
+     "Nate Wiggins"
     ],
     "start": "2026-12-20T18:00Z",
     "stype": "2",
@@ -51230,6 +51249,7 @@
      "Warren McClendon Jr.": "out"
     },
     "rested_vs_b2b": false,
+    "result": null,
     "revenge": false,
     "road_opener": false,
     "season_games": null,
@@ -51441,6 +51461,7 @@
      "Troy Terry": "out"
     },
     "rested_vs_b2b": true,
+    "result": null,
     "revenge": false,
     "road_opener": false,
     "season_games": null,
@@ -51652,6 +51673,7 @@
      "J. Ghoreishi": "out"
     },
     "rested_vs_b2b": false,
+    "result": null,
     "resume_dog": false,
     "revenge": false,
     "road_opener": false,
@@ -51885,6 +51907,7 @@
     "reb_gap": 7.06,
     "rep_status": {},
     "rested_vs_b2b": false,
+    "result": null,
     "revenge": false,
     "road_opener": false,
     "roster_cut": [
@@ -52079,8 +52102,10 @@
      "the other side has beaten its spreads by 4.4 more a game this season - the market chases that too far (8 of 8 seasons)"
     ],
     "reb_gap": -0.19,
+    "rep_off_wait": {},
     "rep_status": {},
     "rested_vs_b2b": false,
+    "result": null,
     "revenge": false,
     "road_cm": 3.33,
     "road_games": 6,
@@ -52270,8 +52295,10 @@
      "the other side has beaten its spreads by 7.7 more a game this season - the market chases that too far (8 of 8 seasons)"
     ],
     "reb_gap": -5.33,
+    "rep_off_wait": {},
     "rep_status": {},
     "rested_vs_b2b": false,
+    "result": null,
     "revenge": false,
     "road_opener": false,
     "roster_cut": [
