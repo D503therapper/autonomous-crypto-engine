@@ -1,11 +1,10 @@
 {
- "at": "2026-12-20T17:58Z",
- "bad_cards": 3,
+ "at": "2026-12-20T18:18Z",
+ "bad_cards": 1,
  "by_class": {
-  "false": 1,
-  "short": 2
+  "short": 1
  },
- "cards": 8,
+ "cards": 6,
  "double_check": {
   "cards": 7,
   "claims": 18,
@@ -29,17 +28,8 @@
   ],
   "waiting": []
  },
- "lines": 54,
+ "lines": 37,
  "problems": [
-  {
-   "class": "false",
-   "date": "2026-12-20",
-   "kind": "lock",
-   "league": "nfl",
-   "line": "🥊 Give me Steelers: 33-10. That's what the Jaguars did to the Ravens inside their last 5.",
-   "team": "Steelers",
-   "why": "a 33-10 score for Steelers that isn't in their last 6 games"
-  },
   {
    "class": "short",
    "date": "2026-12-20",
@@ -48,24 +38,15 @@
    "line": "",
    "team": "FAU",
    "why": "a short card: 2 fact lines on a unit play, the floor is 6 - the engine holds no more facts for this side (a new season, a team we don't fully see, or a side with little going for it but the price)"
-  },
-  {
-   "class": "short",
-   "date": "2026-12-20",
-   "kind": "play",
-   "league": "ncaab",
-   "line": "",
-   "team": "Bryant",
-   "why": "a short card: 3 fact lines on a unit play, the floor is 6 - the engine holds no more facts for this side (a new season, a team we don't fully see, or a side with little going for it but the price)"
   }
  ],
  "quality": {
-  "avg_facts": 4.0,
-  "cards": 8,
-  "cards_that_say_why": 6,
-  "matchup_lines": 10,
+  "avg_facts": 3.5,
+  "cards": 6,
+  "cards_that_say_why": 4,
+  "matchup_lines": 5,
   "no_why": [],
-  "reason_lines": 7,
+  "reason_lines": 5,
   "score": 100,
   "short": [
    {
@@ -75,19 +56,11 @@
     "league": "ncaab",
     "team": "FAU",
     "why": "the engine holds no more facts for this side (a new season, a team we don't fully see, or a side with little going for it but the price)"
-   },
-   {
-    "date": "2026-12-20",
-    "facts": 3,
-    "floor": 6,
-    "league": "ncaab",
-    "team": "Bryant",
-    "why": "the engine holds no more facts for this side (a new season, a team we don't fully see, or a side with little going for it but the price)"
    }
   ],
   "shown": {},
   "thin": 0,
-  "under_floor": 2,
+  "under_floor": 1,
   "worst": [],
   "written": {}
  },
