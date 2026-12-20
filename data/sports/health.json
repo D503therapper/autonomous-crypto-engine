@@ -1,13 +1,15 @@
 {
- "at": "2026-12-20T13:50Z",
+ "at": "2026-12-20T15:22Z",
  "fixes": [
-  "studies overdue (9h) - started sports_studies.yml"
+  "simulator overdue (10h) - started sports_sims.yml"
  ],
  "problems": [
-  "studies last ran 9h ago - restarted"
+  "live tennis scores: tennis Garland vs Alexandrova: no points for 282s",
+  "live tennis points: none of 1 live matches has points + server on the 1-second route",
+  "simulator last ran 10h ago - restarted"
  ],
  "ok": [
-  "live watcher fresh (21s)",
+  "live watcher fresh (124s)",
   "every finished pick graded",
   "scores route up (200)",
   "question box answers",
@@ -17,15 +19,26 @@
   "no failed workflows",
   "alerts: engine key works",
   "tennis live prices: 0 live lines, 0 fresh",
-  "all 2 backup sources answering",
+  "all 3 backup sources answering",
   "every live bet today saved",
   "every upcoming game has its real teams",
-  "simulator ran 8h ago",
-  "engine ran 16 min ago",
+  "studies ran 2h ago",
+  "engine ran 4 min ago",
   "pacer running",
   "tennis slate on time"
  ],
  "history": [
+  {
+   "at": "2026-12-20T15:22Z",
+   "fixes": [
+    "simulator overdue (10h) - started sports_sims.yml"
+   ],
+   "problems": [
+    "live tennis scores: tennis Garland vs Alexandrova: no points for 282s",
+    "live tennis points: none of 1 live matches has points + server on the 1-second route",
+    "simulator last ran 10h ago - restarted"
+   ]
+  },
   {
    "at": "2026-12-20T13:50Z",
    "fixes": [
@@ -432,11 +445,6 @@
   },
   {
    "at": "2026-12-18T04:39Z",
-   "fixes": [],
-   "problems": []
-  },
-  {
-   "at": "2026-12-18T03:51Z",
    "fixes": [],
    "problems": []
   }
