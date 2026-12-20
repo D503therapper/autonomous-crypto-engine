@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-20T19:51Z",
+ "updated": "2026-12-20T19:58Z",
  "games": [
   {
    "id": "nhl:401891811",
@@ -261,8 +261,8 @@
    "away": "Manhattan",
    "home": "New Hampshire",
    "h1": null,
-   "why": "started",
-   "done": false,
+   "why": "final",
+   "done": true,
    "board": null,
    "lean": null
   },
@@ -461,37 +461,6 @@
    "lean": null
   },
   {
-   "id": "nba:401910150",
-   "league": "nba",
-   "emoji": "\ud83c\udfc0",
-   "h1": {
-    "team": "Rockets",
-    "p": 0.646,
-    "tie": 0.034,
-    "name": "1st half"
-   },
-   "sport": "NBA",
-   "season": "regular season",
-   "start": "2026-12-20T20:30Z",
-   "away": "Rockets",
-   "home": "Raptors",
-   "why": "coin_flip",
-   "board": null,
-   "lean": {
-    "team": "Rockets",
-    "opp": "Raptors",
-    "market": "spread",
-    "line": -8.5,
-    "odds": -114,
-    "p": 0.5,
-    "win_p": 0.735,
-    "reasons": [
-     "the stronger team",
-     "rolling off a blowout win"
-    ]
-   }
-  },
-  {
    "id": "ncaab:401925835",
    "league": "ncaab",
    "emoji": "\ud83c\udfc0",
@@ -669,8 +638,8 @@
     "market": "ml",
     "line": null,
     "odds": -295,
-    "p": 0.745,
-    "win_p": 0.745,
+    "p": 0.744,
+    "win_p": 0.744,
     "reasons": [
      "the stronger team",
      "sharp money moving this way"
@@ -1291,7 +1260,7 @@
    "emoji": "\ud83c\udfc0",
    "h1": {
     "team": "Warriors",
-    "p": 0.541,
+    "p": 0.546,
     "tie": 0.036,
     "name": "1st half"
    },
@@ -1307,9 +1276,9 @@
     "opp": "Bucks",
     "market": "ml",
     "line": null,
-    "odds": -155,
-    "p": 0.594,
-    "win_p": 0.594,
+    "odds": -161,
+    "p": 0.602,
+    "win_p": 0.602,
     "reasons": [
      "the stronger team",
      "wins inside - the glass / few 3s (beat its price 3 of 3 seasons)"
