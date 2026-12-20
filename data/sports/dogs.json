@@ -1361,19 +1361,19 @@
  "ncaab": {
   "cells": {
    "+100-139|all": {
-    "n_new": 3221,
+    "n_new": 3224,
     "n_old": 3284,
     "proven": false,
-    "roi_new": -0.0339,
+    "roi_new": -0.0334,
     "roi_old": -0.016,
     "trap": false,
-    "vs_fair": 0.0074,
+    "vs_fair": 0.0075,
     "win_rate": 0.449,
-    "z": -1.85,
-    "z_fair": 1.2
+    "z": -1.83,
+    "z_fair": 1.22
    },
    "+100-139|away": {
-    "n_new": 1837,
+    "n_new": 1839,
     "n_old": 1854,
     "proven": false,
     "roi_new": -0.0467,
@@ -1382,25 +1382,25 @@
     "vs_fair": 0.0042,
     "win_rate": 0.444,
     "z": -1.85,
-    "z_fair": 0.51
+    "z_fair": 0.52
    },
    "+100-139|away from dog": {
-    "n_new": 1630,
+    "n_new": 1632,
     "n_old": 0,
     "proven": false,
-    "roi_new": -0.0223,
+    "roi_new": -0.0208,
     "roi_old": 0.0,
     "trap": false,
-    "vs_fair": 0.0093,
-    "win_rate": 0.451,
-    "z": -0.83,
-    "z_fair": 0.75
+    "vs_fair": 0.01,
+    "win_rate": 0.452,
+    "z": -0.78,
+    "z_fair": 0.81
    },
    "+100-139|away|even rest": {
-    "n_new": 1790,
+    "n_new": 1792,
     "n_old": 1824,
     "proven": false,
-    "roi_new": -0.0461,
+    "roi_new": -0.046,
     "roi_old": -0.0143,
     "trap": false,
     "vs_fair": 0.0056,
@@ -1433,28 +1433,28 @@
     "z_fair": 0.17
    },
    "+100-139|home": {
-    "n_new": 1384,
+    "n_new": 1385,
     "n_old": 1430,
     "proven": false,
-    "roi_new": -0.0167,
+    "roi_new": -0.0158,
     "roi_old": -0.0114,
+    "trap": false,
+    "vs_fair": 0.0118,
+    "win_rate": 0.455,
+    "z": -0.66,
+    "z_fair": 1.25
+   },
+   "+100-139|home|even rest": {
+    "n_new": 1355,
+    "n_old": 1414,
+    "proven": false,
+    "roi_new": -0.0218,
+    "roi_old": -0.0067,
     "trap": false,
     "vs_fair": 0.0116,
     "win_rate": 0.455,
-    "z": -0.69,
-    "z_fair": 1.23
-   },
-   "+100-139|home|even rest": {
-    "n_new": 1354,
-    "n_old": 1414,
-    "proven": false,
-    "roi_new": -0.0228,
-    "roi_old": -0.0067,
-    "trap": false,
-    "vs_fair": 0.0114,
-    "win_rate": 0.455,
-    "z": -0.71,
-    "z_fair": 1.2
+    "z": -0.68,
+    "z_fair": 1.22
    },
    "+100-139|home|on b2b": {
     "n_new": 9,
@@ -1481,35 +1481,35 @@
     "z_fair": 1.63
    },
    "+100-139|toward dog": {
-    "n_new": 993,
+    "n_new": 994,
     "n_old": 0,
     "proven": false,
-    "roi_new": -0.0179,
+    "roi_new": -0.0189,
     "roi_old": 0.0,
     "trap": false,
-    "vs_fair": 0.0119,
+    "vs_fair": 0.0114,
     "win_rate": 0.453,
-    "z": -0.52,
-    "z_fair": 0.75
+    "z": -0.55,
+    "z_fair": 0.73
    },
    "+140-179|all": {
-    "n_new": 2357,
-    "n_old": 2377,
+    "n_new": 2356,
+    "n_old": 2379,
     "proven": false,
-    "roi_new": -0.0568,
-    "roi_old": -0.0416,
+    "roi_new": -0.0563,
+    "roi_old": -0.0414,
     "trap": false,
-    "vs_fair": -0.0033,
+    "vs_fair": -0.0032,
     "win_rate": 0.372,
-    "z": -2.73,
-    "z_fair": -0.47
+    "z": -2.71,
+    "z_fair": -0.45
    },
    "+140-179|away": {
-    "n_new": 1558,
-    "n_old": 1481,
+    "n_new": 1557,
+    "n_old": 1482,
     "proven": false,
-    "roi_new": -0.0698,
-    "roi_old": -0.0801,
+    "roi_new": -0.0708,
+    "roi_old": -0.0791,
     "trap": false,
     "vs_fair": -0.0133,
     "win_rate": 0.362,
@@ -1517,23 +1517,23 @@
     "z_fair": -1.53
    },
    "+140-179|away from dog": {
-    "n_new": 1227,
+    "n_new": 1228,
     "n_old": 0,
     "proven": false,
-    "roi_new": -0.0624,
+    "roi_new": -0.0611,
     "roi_old": 0.0,
     "trap": false,
-    "vs_fair": -0.008,
+    "vs_fair": -0.0074,
     "win_rate": 0.368,
-    "z": -1.78,
-    "z_fair": -0.58
+    "z": -1.74,
+    "z_fair": -0.54
    },
    "+140-179|away|even rest": {
-    "n_new": 1506,
-    "n_old": 1448,
+    "n_new": 1505,
+    "n_old": 1449,
     "proven": false,
-    "roi_new": -0.0647,
-    "roi_old": -0.0815,
+    "roi_new": -0.0657,
+    "roi_old": -0.0804,
     "trap": false,
     "vs_fair": -0.0127,
     "win_rate": 0.362,
@@ -1566,27 +1566,27 @@
    },
    "+140-179|home": {
     "n_new": 799,
-    "n_old": 896,
+    "n_old": 897,
     "proven": false,
-    "roi_new": -0.0314,
-    "roi_old": 0.0221,
+    "roi_new": -0.0281,
+    "roi_old": 0.0209,
     "trap": false,
-    "vs_fair": 0.0146,
+    "vs_fair": 0.015,
     "win_rate": 0.391,
-    "z": -0.1,
-    "z_fair": 1.23
+    "z": -0.07,
+    "z_fair": 1.27
    },
    "+140-179|home|even rest": {
     "n_new": 785,
-    "n_old": 885,
+    "n_old": 886,
     "proven": false,
-    "roi_new": -0.0206,
-    "roi_old": 0.0264,
+    "roi_new": -0.0173,
+    "roi_old": 0.0252,
     "trap": false,
-    "vs_fair": 0.0175,
-    "win_rate": 0.393,
-    "z": 0.14,
-    "z_fair": 1.47
+    "vs_fair": 0.0179,
+    "win_rate": 0.394,
+    "z": 0.17,
+    "z_fair": 1.5
    },
    "+140-179|home|on b2b": {
     "n_new": 4,
@@ -1758,27 +1758,27 @@
    },
    "+240-399|all": {
     "n_new": 2813,
-    "n_old": 2776,
+    "n_old": 2777,
     "proven": false,
     "roi_new": -0.0946,
-    "roi_old": -0.1009,
+    "roi_old": -0.1012,
     "trap": true,
     "vs_fair": -0.015,
-    "win_rate": 0.227,
-    "z": -4.35,
-    "z_fair": -2.68
+    "win_rate": 0.226,
+    "z": -4.36,
+    "z_fair": -2.69
    },
    "+240-399|away": {
     "n_new": 2115,
-    "n_old": 2046,
+    "n_old": 2047,
     "proven": false,
     "roi_new": -0.0887,
-    "roi_old": -0.0836,
+    "roi_old": -0.084,
     "trap": true,
     "vs_fair": -0.0109,
     "win_rate": 0.23,
-    "z": -3.3,
-    "z_fair": -1.67
+    "z": -3.31,
+    "z_fair": -1.68
    },
    "+240-399|away from dog": {
     "n_new": 1491,
@@ -1794,15 +1794,15 @@
    },
    "+240-399|away|even rest": {
     "n_new": 2039,
-    "n_old": 1978,
+    "n_old": 1979,
     "proven": false,
     "roi_new": -0.0849,
-    "roi_old": -0.0833,
+    "roi_old": -0.0837,
     "trap": false,
-    "vs_fair": -0.0102,
-    "win_rate": 0.231,
-    "z": -3.16,
-    "z_fair": -1.54
+    "vs_fair": -0.0103,
+    "win_rate": 0.23,
+    "z": -3.17,
+    "z_fair": -1.55
    },
    "+240-399|away|on b2b": {
     "n_new": 74,
@@ -1877,35 +1877,35 @@
     "z_fair": 1.28
    },
    "+240-399|toward dog": {
-    "n_new": 836,
+    "n_new": 837,
     "n_old": 0,
     "proven": false,
-    "roi_new": -0.0746,
+    "roi_new": -0.0757,
     "roi_old": 0.0,
     "trap": false,
-    "vs_fair": -0.0105,
-    "win_rate": 0.23,
-    "z": -1.26,
-    "z_fair": -0.72
+    "vs_fair": -0.0108,
+    "win_rate": 0.229,
+    "z": -1.28,
+    "z_fair": -0.74
    },
    "all|all": {
-    "n_new": 10616,
-    "n_old": 10615,
+    "n_new": 10618,
+    "n_old": 10618,
     "proven": false,
-    "roi_new": -0.0658,
+    "roi_new": -0.0655,
     "roi_old": -0.061,
     "trap": true,
-    "vs_fair": -0.0058,
+    "vs_fair": -0.0057,
     "win_rate": 0.342,
-    "z": -6.79,
-    "z_fair": -1.81
+    "z": -6.78,
+    "z_fair": -1.79
    },
    "all|away": {
-    "n_new": 7088,
-    "n_old": 6919,
+    "n_new": 7089,
+    "n_old": 6921,
     "proven": false,
-    "roi_new": -0.0744,
-    "roi_old": -0.0699,
+    "roi_new": -0.0746,
+    "roi_old": -0.0698,
     "trap": true,
     "vs_fair": -0.0089,
     "win_rate": 0.33,
@@ -1913,40 +1913,40 @@
     "z_fair": -2.28
    },
    "all|away from dog": {
-    "n_new": 5546,
+    "n_new": 5549,
     "n_old": 0,
     "proven": false,
-    "roi_new": -0.0417,
+    "roi_new": -0.0409,
     "roi_old": 0.0,
     "trap": false,
-    "vs_fair": 0.0011,
+    "vs_fair": 0.0014,
     "win_rate": 0.347,
-    "z": -2.26,
-    "z_fair": 0.17
+    "z": -2.22,
+    "z_fair": 0.22
    },
    "all|even rest": {
-    "n_new": 10309,
-    "n_old": 10409,
+    "n_new": 10311,
+    "n_old": 10412,
     "proven": false,
-    "roi_new": -0.0652,
+    "roi_new": -0.0649,
     "roi_old": -0.0605,
     "trap": true,
-    "vs_fair": -0.0055,
+    "vs_fair": -0.0054,
     "win_rate": 0.343,
-    "z": -6.65,
-    "z_fair": -1.69
+    "z": -6.64,
+    "z_fair": -1.68
    },
    "all|home": {
-    "n_new": 3528,
-    "n_old": 3696,
+    "n_new": 3529,
+    "n_old": 3697,
     "proven": false,
-    "roi_new": -0.0484,
-    "roi_old": -0.0443,
+    "roi_new": -0.0473,
+    "roi_old": -0.0446,
     "trap": false,
-    "vs_fair": 0.0002,
-    "win_rate": 0.365,
-    "z": -3.0,
-    "z_fair": 0.04
+    "vs_fair": 0.0004,
+    "win_rate": 0.366,
+    "z": -2.97,
+    "z_fair": 0.07
    },
    "all|on b2b": {
     "n_new": 247,
@@ -1973,39 +1973,39 @@
     "z_fair": 0.78
    },
    "all|toward dog": {
-    "n_new": 3164,
+    "n_new": 3166,
     "n_old": 0,
     "proven": false,
-    "roi_new": -0.067,
+    "roi_new": -0.0676,
     "roi_old": 0.0,
     "trap": false,
-    "vs_fair": -0.0066,
+    "vs_fair": -0.0068,
     "win_rate": 0.341,
-    "z": -2.77,
-    "z_fair": -0.79
+    "z": -2.79,
+    "z_fair": -0.82
    }
   },
-  "dogs": 21231,
+  "dogs": 21236,
   "price": {
-   "games": 31857,
-   "ll_book": 0.51936,
-   "ll_fixed": 0.51849,
+   "games": 31873,
+   "ll_book": 0.51939,
+   "ll_fixed": 0.51852,
    "proven": true,
    "shifts": {
-    "0": -0.0884,
+    "0": -0.0891,
     "1": -0.0995,
-    "2": -0.0081,
-    "3": 0.05,
-    "4": 0.0022,
+    "2": -0.0072,
+    "3": 0.0495,
+    "4": 0.0021,
     "5": 0.0429,
-    "6": 0.0656,
-    "7": 0.1623
+    "6": 0.0659,
+    "7": 0.1612
    },
    "table": {
     "0%-20%": {
      "book_said": 0.138,
-     "games": 1182,
-     "really_won": 0.118
+     "games": 1183,
+     "really_won": 0.117
     },
     "20%-30%": {
      "book_said": 0.255,
@@ -2014,17 +2014,17 @@
     },
     "30%-40%": {
      "book_said": 0.355,
-     "games": 2540,
+     "games": 2541,
      "really_won": 0.352
     },
     "40%-50%": {
      "book_said": 0.449,
-     "games": 3515,
-     "really_won": 0.463
+     "games": 3518,
+     "really_won": 0.462
     },
     "50%-60%": {
      "book_said": 0.552,
-     "games": 4669,
+     "games": 4671,
      "really_won": 0.553
     },
     "60%-70%": {
@@ -2034,12 +2034,12 @@
     },
     "70%-80%": {
      "book_said": 0.748,
-     "games": 4826,
+     "games": 4827,
      "really_won": 0.762
     },
     "80%-100%": {
      "book_said": 0.892,
-     "games": 8334,
+     "games": 8342,
      "really_won": 0.919
     }
    }
@@ -2527,52 +2527,52 @@
  "nfl": {
   "cells": {
    "+100-139|all": {
-    "n_new": 339,
+    "n_new": 341,
     "n_old": 275,
     "proven": false,
-    "roi_new": -0.1042,
+    "roi_new": -0.1094,
     "roi_old": 0.0369,
     "trap": false,
-    "vs_fair": 0.0006,
-    "win_rate": 0.44,
-    "z": -0.93,
-    "z_fair": 0.03
+    "vs_fair": -0.0009,
+    "win_rate": 0.438,
+    "z": -1.01,
+    "z_fair": -0.05
    },
    "+100-139|away": {
-    "n_new": 179,
+    "n_new": 181,
     "n_old": 147,
     "proven": false,
-    "roi_new": -0.1038,
+    "roi_new": -0.1137,
     "roi_old": 0.1129,
     "trap": false,
-    "vs_fair": 0.0154,
-    "win_rate": 0.454,
-    "z": -0.1,
-    "z_fair": 0.56
+    "vs_fair": 0.0125,
+    "win_rate": 0.451,
+    "z": -0.2,
+    "z_fair": 0.46
    },
    "+100-139|away from dog": {
-    "n_new": 210,
+    "n_new": 211,
     "n_old": 0,
     "proven": false,
-    "roi_new": -0.1344,
+    "roi_new": -0.1385,
     "roi_old": 0.0,
     "trap": false,
-    "vs_fair": -0.0408,
-    "win_rate": 0.395,
-    "z": -1.81,
-    "z_fair": -1.21
+    "vs_fair": -0.0427,
+    "win_rate": 0.393,
+    "z": -1.87,
+    "z_fair": -1.27
    },
    "+100-139|away|even rest": {
-    "n_new": 179,
+    "n_new": 181,
     "n_old": 147,
     "proven": false,
-    "roi_new": -0.1038,
+    "roi_new": -0.1137,
     "roi_old": 0.1129,
     "trap": false,
-    "vs_fair": 0.0154,
-    "win_rate": 0.454,
-    "z": -0.1,
-    "z_fair": 0.56
+    "vs_fair": 0.0125,
+    "win_rate": 0.451,
+    "z": -0.2,
+    "z_fair": 0.46
    },
    "+100-139|home": {
     "n_new": 160,
@@ -2599,88 +2599,88 @@
     "z_fair": -0.56
    },
    "+100-139|toward dog": {
-    "n_new": 87,
+    "n_new": 88,
     "n_old": 0,
     "proven": false,
-    "roi_new": -0.0492,
+    "roi_new": -0.06,
     "roi_old": 0.0,
     "trap": false,
-    "vs_fair": 0.0007,
-    "win_rate": 0.437,
-    "z": -0.42,
-    "z_fair": 0.01
+    "vs_fair": -0.0044,
+    "win_rate": 0.432,
+    "z": -0.52,
+    "z_fair": -0.08
    },
    "+140-179|all": {
-    "n_new": 236,
-    "n_old": 264,
+    "n_new": 235,
+    "n_old": 267,
     "proven": false,
-    "roi_new": -0.0972,
-    "roi_old": 0.1402,
+    "roi_new": -0.1037,
+    "roi_old": 0.157,
     "trap": false,
-    "vs_fair": 0.0252,
-    "win_rate": 0.402,
-    "z": 0.5,
-    "z_fair": 1.15
+    "vs_fair": 0.0277,
+    "win_rate": 0.404,
+    "z": 0.62,
+    "z_fair": 1.26
    },
    "+140-179|away": {
-    "n_new": 144,
-    "n_old": 159,
+    "n_new": 143,
+    "n_old": 161,
     "proven": false,
-    "roi_new": -0.0518,
-    "roi_old": 0.1006,
+    "roi_new": -0.0626,
+    "roi_old": 0.1191,
     "trap": false,
-    "vs_fair": 0.0254,
-    "win_rate": 0.403,
-    "z": 0.39,
-    "z_fair": 0.9
+    "vs_fair": 0.0274,
+    "win_rate": 0.405,
+    "z": 0.47,
+    "z_fair": 0.97
    },
    "+140-179|away from dog": {
-    "n_new": 122,
+    "n_new": 124,
     "n_old": 0,
     "proven": false,
-    "roi_new": -0.1111,
+    "roi_new": -0.0812,
     "roi_old": 0.0,
     "trap": false,
-    "vs_fair": -0.0268,
-    "win_rate": 0.352,
-    "z": -1.01,
-    "z_fair": -0.62
+    "vs_fair": -0.0159,
+    "win_rate": 0.363,
+    "z": -0.74,
+    "z_fair": -0.37
    },
    "+140-179|away|even rest": {
-    "n_new": 144,
-    "n_old": 159,
+    "n_new": 143,
+    "n_old": 161,
     "proven": false,
-    "roi_new": -0.0518,
-    "roi_old": 0.1006,
+    "roi_new": -0.0626,
+    "roi_old": 0.1191,
     "trap": false,
-    "vs_fair": 0.0254,
-    "win_rate": 0.403,
-    "z": 0.39,
-    "z_fair": 0.9
+    "vs_fair": 0.0274,
+    "win_rate": 0.405,
+    "z": 0.47,
+    "z_fair": 0.97
    },
    "+140-179|home": {
     "n_new": 92,
-    "n_old": 105,
+    "n_old": 106,
     "proven": false,
-    "roi_new": -0.1684,
-    "roi_old": 0.2003,
+    "roi_new": -0.1675,
+    "roi_old": 0.2144,
     "trap": false,
-    "vs_fair": 0.025,
-    "win_rate": 0.401,
-    "z": 0.31,
-    "z_fair": 0.71
+    "vs_fair": 0.0282,
+    "win_rate": 0.404,
+    "z": 0.41,
+    "z_fair": 0.8
    },
    "+140-179|home|even rest": {
     "n_new": 92,
-    "n_old": 105,
+    "n_old": 106,
     "proven": false,
-    "roi_new": -0.1684,
-    "roi_old": 0.2003,
+    "roi_new": -0.1675,
+    "roi_old": 0.2144,
     "trap": false,
-    "vs_fair": 0.025,
-    "win_rate": 0.401,
-    "z": 0.31,
-    "z_fair": 0.71
+    "vs_fair": 0.0282,
+    "win_rate": 0.404,
+    "z": 0.41,
+    "z_fair": 0.8
    },
    "+140-179|toward dog": {
     "n_new": 76,
@@ -2695,52 +2695,52 @@
     "z_fair": -0.9
    },
    "+180-239|all": {
-    "n_new": 211,
+    "n_new": 212,
     "n_old": 201,
     "proven": false,
-    "roi_new": -0.1013,
+    "roi_new": -0.0897,
     "roi_old": 0.017,
     "trap": false,
-    "vs_fair": -0.0003,
-    "win_rate": 0.316,
-    "z": -0.63,
-    "z_fair": -0.01
+    "vs_fair": 0.0015,
+    "win_rate": 0.317,
+    "z": -0.54,
+    "z_fair": 0.06
    },
    "+180-239|away": {
-    "n_new": 132,
+    "n_new": 133,
     "n_old": 123,
     "proven": false,
-    "roi_new": -0.1089,
+    "roi_new": -0.0902,
     "roi_old": 0.195,
     "trap": false,
-    "vs_fair": 0.0258,
-    "win_rate": 0.341,
-    "z": 0.42,
-    "z_fair": 0.87
+    "vs_fair": 0.0285,
+    "win_rate": 0.344,
+    "z": 0.52,
+    "z_fair": 0.96
    },
    "+180-239|away from dog": {
-    "n_new": 148,
+    "n_new": 149,
     "n_old": 0,
     "proven": false,
-    "roi_new": -0.0636,
+    "roi_new": -0.0473,
     "roi_old": 0.0,
     "trap": false,
-    "vs_fair": -0.0059,
-    "win_rate": 0.311,
-    "z": -0.55,
-    "z_fair": -0.16
+    "vs_fair": -0.0011,
+    "win_rate": 0.315,
+    "z": -0.41,
+    "z_fair": -0.03
    },
    "+180-239|away|even rest": {
-    "n_new": 132,
+    "n_new": 133,
     "n_old": 123,
     "proven": false,
-    "roi_new": -0.1089,
+    "roi_new": -0.0902,
     "roi_old": 0.195,
     "trap": false,
-    "vs_fair": 0.0258,
-    "win_rate": 0.341,
-    "z": 0.42,
-    "z_fair": 0.87
+    "vs_fair": 0.0285,
+    "win_rate": 0.344,
+    "z": 0.52,
+    "z_fair": 0.96
    },
    "+180-239|home": {
     "n_new": 79,
@@ -2779,52 +2779,52 @@
     "z_fair": -0.46
    },
    "+240-399|all": {
-    "n_new": 249,
+    "n_new": 250,
     "n_old": 295,
     "proven": false,
-    "roi_new": -0.0531,
+    "roi_new": -0.043,
     "roi_old": -0.1562,
     "trap": false,
-    "vs_fair": -0.02,
-    "win_rate": 0.222,
-    "z": -1.51,
-    "z_fair": -1.12
+    "vs_fair": -0.0187,
+    "win_rate": 0.224,
+    "z": -1.45,
+    "z_fair": -1.04
    },
    "+240-399|away": {
-    "n_new": 163,
+    "n_new": 164,
     "n_old": 206,
     "proven": false,
-    "roi_new": -0.0171,
+    "roi_new": -0.002,
     "roi_old": -0.1328,
     "trap": false,
-    "vs_fair": -0.0131,
-    "win_rate": 0.228,
-    "z": -0.92,
-    "z_fair": -0.6
+    "vs_fair": -0.0111,
+    "win_rate": 0.23,
+    "z": -0.84,
+    "z_fair": -0.51
    },
    "+240-399|away from dog": {
-    "n_new": 191,
+    "n_new": 192,
     "n_old": 0,
     "proven": false,
-    "roi_new": 0.0698,
+    "roi_new": 0.0822,
     "roi_old": 0.0,
     "trap": false,
-    "vs_fair": 0.0211,
-    "win_rate": 0.262,
-    "z": 0.53,
-    "z_fair": 0.66
+    "vs_fair": 0.0247,
+    "win_rate": 0.266,
+    "z": 0.63,
+    "z_fair": 0.77
    },
    "+240-399|away|even rest": {
-    "n_new": 163,
+    "n_new": 164,
     "n_old": 206,
     "proven": false,
-    "roi_new": -0.0171,
+    "roi_new": -0.002,
     "roi_old": -0.1328,
     "trap": false,
-    "vs_fair": -0.0131,
-    "win_rate": 0.228,
-    "z": -0.92,
-    "z_fair": -0.6
+    "vs_fair": -0.0111,
+    "win_rate": 0.23,
+    "z": -0.84,
+    "z_fair": -0.51
    },
    "+240-399|home": {
     "n_new": 86,
@@ -2863,83 +2863,83 @@
     "z_fair": -0.59
    },
    "all|all": {
-    "n_new": 1035,
-    "n_old": 1035,
+    "n_new": 1038,
+    "n_old": 1038,
     "proven": false,
-    "roi_new": -0.0897,
-    "roi_old": 0.0044,
+    "roi_new": -0.0881,
+    "roi_old": 0.0091,
     "trap": false,
-    "vs_fair": 0.0009,
-    "win_rate": 0.349,
-    "z": -1.42,
-    "z_fair": 0.09
+    "vs_fair": 0.0018,
+    "win_rate": 0.35,
+    "z": -1.31,
+    "z_fair": 0.18
    },
    "all|away": {
-    "n_new": 618,
-    "n_old": 635,
+    "n_new": 621,
+    "n_old": 637,
     "proven": false,
-    "roi_new": -0.0699,
-    "roi_old": 0.046,
+    "roi_new": -0.0674,
+    "roi_old": 0.0509,
     "trap": false,
-    "vs_fair": 0.0115,
-    "win_rate": 0.352,
-    "z": -0.28,
-    "z_fair": 0.87
+    "vs_fair": 0.0124,
+    "win_rate": 0.353,
+    "z": -0.19,
+    "z_fair": 0.94
    },
    "all|away from dog": {
-    "n_new": 671,
+    "n_new": 676,
     "n_old": 0,
     "proven": false,
-    "roi_new": -0.0564,
+    "roi_new": -0.0452,
     "roi_old": 0.0,
     "trap": false,
-    "vs_fair": -0.013,
-    "win_rate": 0.331,
-    "z": -1.03,
-    "z_fair": -0.72
+    "vs_fair": -0.0095,
+    "win_rate": 0.334,
+    "z": -0.83,
+    "z_fair": -0.53
    },
    "all|even rest": {
-    "n_new": 1035,
-    "n_old": 1035,
+    "n_new": 1038,
+    "n_old": 1038,
     "proven": false,
-    "roi_new": -0.0897,
-    "roi_old": 0.0044,
+    "roi_new": -0.0881,
+    "roi_old": 0.0091,
     "trap": false,
-    "vs_fair": 0.0009,
-    "win_rate": 0.349,
-    "z": -1.42,
-    "z_fair": 0.09
+    "vs_fair": 0.0018,
+    "win_rate": 0.35,
+    "z": -1.31,
+    "z_fair": 0.18
    },
    "all|home": {
     "n_new": 417,
-    "n_old": 400,
+    "n_old": 401,
     "proven": false,
-    "roi_new": -0.1191,
-    "roi_old": -0.0617,
+    "roi_new": -0.1189,
+    "roi_old": -0.0574,
     "trap": false,
-    "vs_fair": -0.0153,
-    "win_rate": 0.344,
-    "z": -1.99,
-    "z_fair": -0.94
+    "vs_fair": -0.0145,
+    "win_rate": 0.345,
+    "z": -1.94,
+    "z_fair": -0.89
    },
    "all|toward dog": {
-    "n_new": 230,
+    "n_new": 231,
     "n_old": 0,
     "proven": false,
-    "roi_new": -0.1154,
+    "roi_new": -0.1193,
     "roi_old": 0.0,
     "trap": false,
-    "vs_fair": -0.0275,
-    "win_rate": 0.348,
-    "z": -1.4,
-    "z_fair": -0.89
+    "vs_fair": -0.0293,
+    "win_rate": 0.346,
+    "z": -1.45,
+    "z_fair": -0.95
    }
   },
-  "dogs": 2070,
+  "dogs": 2076,
   "price": {
-   "games": 2412,
-   "ll_book": 0.59887,
-   "ll_fixed": 0.59996,
+   "games": 2419,
+   "ll_book": 0.60087,
+   "ll_fixed": 0.60184,
    "proven": false,
    "shifts": {},
    "table": {
@@ -2955,8 +2955,8 @@
     },
     "30%-40%": {
      "book_said": 0.355,
-     "games": 304,
-     "really_won": 0.362
+     "games": 305,
+     "really_won": 0.364
     },
     "40%-50%": {
      "book_said": 0.446,
@@ -2965,23 +2965,23 @@
     },
     "50%-60%": {
      "book_said": 0.557,
-     "games": 411,
-     "really_won": 0.54
+     "games": 413,
+     "really_won": 0.542
     },
     "60%-70%": {
      "book_said": 0.646,
-     "games": 462,
-     "really_won": 0.617
+     "games": 463,
+     "really_won": 0.616
     },
     "70%-80%": {
-     "book_said": 0.749,
-     "games": 414,
-     "really_won": 0.761
+     "book_said": 0.748,
+     "games": 416,
+     "really_won": 0.757
     },
     "80%-100%": {
      "book_said": 0.85,
-     "games": 194,
-     "really_won": 0.871
+     "games": 195,
+     "really_won": 0.872
     }
    }
   },
@@ -3617,15 +3617,15 @@
   },
   "dogs": 9256,
   "price": {
-   "games": 10623,
-   "ll_book": 0.66254,
-   "ll_fixed": 0.66237,
+   "games": 10624,
+   "ll_book": 0.66256,
+   "ll_fixed": 0.66238,
    "proven": true,
    "shifts": {
     "1": 0.0028,
     "2": -0.0473,
     "3": -0.044,
-    "4": -0.021,
+    "4": -0.0215,
     "5": -0.0157,
     "6": 0.1567,
     "7": 0.0322
@@ -3648,7 +3648,7 @@
     },
     "50%-60%": {
      "book_said": 0.55,
-     "games": 3747,
+     "games": 3748,
      "really_won": 0.544
     },
     "60%-70%": {
