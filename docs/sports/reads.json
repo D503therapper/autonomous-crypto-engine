@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-20T22:21Z",
+ "updated": "2026-12-20T22:37Z",
  "games": [
   {
    "id": "nhl:401891811",
@@ -530,8 +530,8 @@
    "away": "Wizards",
    "home": "Nets",
    "h1": null,
-   "why": "started",
-   "done": false,
+   "why": "final",
+   "done": true,
    "board": null,
    "lean": null
   },
@@ -791,153 +791,29 @@
    "id": "ncaab:401923266",
    "league": "ncaab",
    "emoji": "\ud83c\udfc0",
-   "h1": {
-    "team": "Colorado St",
-    "p": 0.612,
-    "tie": 0.041,
-    "name": "1st half"
-   },
    "sport": "College Basketball",
    "season": "regular season",
    "start": "2026-12-20T23:00Z",
    "away": "Colorado St",
    "home": "FAU",
+   "h1": null,
    "why": "on_board",
+   "done": false,
    "board": "play",
    "lean": {
-    "team": "Colorado St",
-    "opp": "FAU",
+    "team": "FAU",
+    "opp": "Colorado St",
     "market": "ml",
     "line": null,
-    "odds": -219,
-    "p": 0.676,
-    "win_p": 0.676,
+    "odds": 187,
+    "p": 0.316,
+    "win_p": 0.316,
     "reasons": [
-     "the stronger team"
-    ]
-   }
-  },
-  {
-   "id": "nba:401910152",
-   "league": "nba",
-   "emoji": "\ud83c\udfc0",
-   "h1": {
-    "team": "Cavaliers",
-    "p": 0.62,
-    "tie": 0.034,
-    "name": "1st half"
-   },
-   "sport": "NBA",
-   "season": "regular season",
-   "start": "2026-12-20T23:00Z",
-   "away": "Jazz",
-   "home": "Cavaliers",
-   "why": "coin_flip",
-   "board": null,
-   "lean": {
-    "team": "Cavaliers",
-    "opp": "Jazz",
-    "market": "spread",
-    "line": -8.5,
-    "odds": -105,
-    "p": 0.5,
-    "win_p": 0.702,
-    "reasons": [
-     "the stronger team"
-    ]
-   }
-  },
-  {
-   "id": "nba:401910153",
-   "league": "nba",
-   "emoji": "\ud83c\udfc0",
-   "h1": {
-    "team": "Heat",
-    "p": 0.721,
-    "tie": 0.03,
-    "name": "1st half"
-   },
-   "sport": "NBA",
-   "season": "regular season",
-   "start": "2026-12-20T23:00Z",
-   "away": "Kings",
-   "home": "Heat",
-   "why": "coin_flip",
-   "board": null,
-   "lean": {
-    "team": "Heat",
-    "opp": "Kings",
-    "market": "spread",
-    "line": -14.5,
-    "odds": -108,
-    "p": 0.501,
-    "win_p": 0.829,
-    "reasons": [
-     "the stronger team",
-     "sharp money moving this way"
-    ]
-   }
-  },
-  {
-   "id": "nhl:401892972",
-   "league": "nhl",
-   "emoji": "\ud83c\udfd2",
-   "h1": {
-    "team": "Sabres",
-    "p": 0.416,
-    "tie": 0.295,
-    "name": "1st period"
-   },
-   "sport": "NHL",
-   "season": "regular season",
-   "start": "2026-12-20T23:00Z",
-   "away": "Kings",
-   "home": "Sabres",
-   "why": "no_value",
-   "board": null,
-   "lean": {
-    "team": "Sabres",
-    "opp": "Kings",
-    "market": "ml",
-    "line": null,
-    "odds": -166,
-    "p": 0.634,
-    "win_p": 0.634,
-    "reasons": [
-     "the stronger team",
-     "opponent on a back-to-back"
-    ]
-   }
-  },
-  {
-   "id": "ncaab:401925884",
-   "league": "ncaab",
-   "emoji": "\ud83c\udfc0",
-   "h1": {
-    "team": "Montana St",
-    "p": 0.788,
-    "tie": 0.03,
-    "name": "1st half"
-   },
-   "sport": "College Basketball",
-   "season": "regular season",
-   "start": "2026-12-20T23:00Z",
-   "away": "North Dakota",
-   "home": "Montana St",
-   "why": "coin_flip",
-   "board": null,
-   "lean": {
-    "team": "North Dakota",
-    "opp": "Montana St",
-    "market": "spread",
-    "line": 10.5,
-    "odds": -105,
-    "p": 0.525,
-    "win_p": 0.13,
-    "reasons": [
-     "sharp money moving this way",
-     "Montana St haven't played in 9 days, we played 3 days ago - a home team off a week-plus hosting a team in rhythm lost -14% against the number (8 of 8 seasons)"
-    ]
+     "out-rebounding people by +8.1 a game to their -1.3 - the books don't price the glass (5 of 5 seasons)",
+     "1 thing the studies like on this dog and nothing against it - that kind of dog paid +14.5% on 337",
+     "the dog read is 4 (the study angles add 4 points) - dogs reading 4+ beat their price every season 2018-25"
+    ],
+    "result": null
    }
   },
   {
@@ -1113,7 +989,7 @@
     "line": -10.5,
     "odds": -108,
     "p": 0.5,
-    "win_p": 0.782,
+    "win_p": 0.781,
     "reasons": [
      "the stronger team",
      "they just lost Trey Murphy III (33.6 minutes a night) to another team - a team short a rotation man falls short of its number for about 10 games"
@@ -1280,8 +1156,8 @@
    "emoji": "\ud83c\udfc8",
    "h1": {
     "team": "Vikings",
-    "p": 0.543,
-    "tie": 0.039,
+    "p": 0.545,
+    "tie": 0.038,
     "name": "1st half"
    },
    "sport": "NFL",
@@ -1296,9 +1172,9 @@
     "opp": "Lions",
     "market": "ml",
     "line": null,
-    "odds": -179,
-    "p": 0.591,
-    "win_p": 0.591,
+    "odds": -181,
+    "p": 0.594,
+    "win_p": 0.594,
     "reasons": [
      "sharp money moving this way",
      "better rested",
