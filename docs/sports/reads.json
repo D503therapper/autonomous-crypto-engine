@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-20T00:06Z",
+ "updated": "2026-12-20T00:13Z",
  "games": [
   {
    "id": "nhl:401892961",
@@ -1102,8 +1102,8 @@
    "away": "Nicholls",
    "home": "Incarnate Word",
    "h1": null,
-   "why": "started",
-   "done": false,
+   "why": "final",
+   "done": true,
    "board": null,
    "lean": null
   },
@@ -1147,8 +1147,8 @@
    "away": "Wofford",
    "home": "Samford",
    "h1": null,
-   "why": "started",
-   "done": false,
+   "why": "final",
+   "done": true,
    "board": null,
    "lean": null
   },
@@ -1316,6 +1316,36 @@
    }
   },
   {
+   "id": "nhl:401892965",
+   "league": "nhl",
+   "emoji": "\ud83c\udfd2",
+   "sport": "NHL",
+   "season": "regular season",
+   "start": "2026-12-20T00:00Z",
+   "away": "Blues",
+   "home": "Capitals",
+   "h1": null,
+   "why": "started",
+   "done": false,
+   "board": null,
+   "lean": null
+  },
+  {
+   "id": "nhl:401892966",
+   "league": "nhl",
+   "emoji": "\ud83c\udfd2",
+   "sport": "NHL",
+   "season": "regular season",
+   "start": "2026-12-20T00:00Z",
+   "away": "Kings",
+   "home": "Blue Jackets",
+   "h1": null,
+   "why": "started",
+   "done": false,
+   "board": null,
+   "lean": null
+  },
+  {
    "id": "nhl:401892964",
    "league": "nhl",
    "emoji": "\ud83c\udfd2",
@@ -1344,6 +1374,21 @@
    }
   },
   {
+   "id": "nba:401910146",
+   "league": "nba",
+   "emoji": "\ud83c\udfc0",
+   "sport": "NBA",
+   "season": "regular season",
+   "start": "2026-12-20T00:00Z",
+   "away": "Magic",
+   "home": "Hawks",
+   "h1": null,
+   "why": "started",
+   "done": false,
+   "board": null,
+   "lean": null
+  },
+  {
    "id": "ncaab:401921146",
    "league": "ncaab",
    "emoji": "\ud83c\udfc0",
@@ -1352,6 +1397,21 @@
    "start": "2026-12-20T00:00Z",
    "away": "Montreat",
    "home": "Elon",
+   "h1": null,
+   "why": "started",
+   "done": false,
+   "board": null,
+   "lean": null
+  },
+  {
+   "id": "ncaab:401918964",
+   "league": "ncaab",
+   "emoji": "\ud83c\udfc0",
+   "sport": "College Basketball",
+   "season": "regular season",
+   "start": "2026-12-20T00:00Z",
+   "away": "NC State",
+   "home": "Ole Miss",
    "h1": null,
    "why": "started",
    "done": false,
@@ -1532,8 +1592,8 @@
    "emoji": "\ud83c\udfc0",
    "h1": {
     "team": "Wyoming",
-    "p": 0.752,
-    "tie": 0.033,
+    "p": 0.746,
+    "tie": 0.034,
     "name": "1st half"
    },
    "sport": "College Basketball",
@@ -1548,9 +1608,9 @@
     "opp": "Wyoming",
     "market": "spread",
     "line": 9.5,
-    "odds": -108,
+    "odds": -112,
     "p": 0.511,
-    "win_p": 0.165,
+    "win_p": 0.171,
     "reasons": [
      "opponent's body clock is off",
      "the other side has beaten its spreads by 3.2 more a game this season - the market chases that too far (8 of 8 seasons)"
