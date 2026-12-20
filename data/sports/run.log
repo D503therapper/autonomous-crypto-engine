@@ -1,47 +1,3 @@
-ACTIVE nba tuesday: road team wins 20-13 (prices said 14.9) (7 straight) -> coin flip · next: Raptors @ Wizards, Pistons @ Thunder, Mavericks @ Warriors
-ACTIVE mlb monday: over 146-116 (6 straight) -> coin flip
-ACTIVE nfl big favorite: favorites win 64-18 (prices said 62.9) (8 straight) -> coin flip · next: Seahawks @ Eagles, Falcons @ Commanders, Dolphins @ Packers
-ACTIVE ncaab monday: home team wins 184-50 (prices said 181.6) (7 straight) -> coin flip · next: UMass Boston @ UMass, LSU N Orleans @ Incarnate Word, Toccoa Falls @ Winthrop
-ACTIVE ncaab wednesday: favorites win 242-70 (prices said 237.3) (6 straight) -> coin flip
-totals study: {'nfl': (0.5417, True), 'ncaaf': (0.5033, False), 'nba': (0.5252, True), 'ncaab': (0.524, False), 'mlb': (0.4862, False), 'nhl': (0.482, False)}
-public splits: 99 upcoming games
-self-check: 289 graded picks - we said 48%, they hit 53% (hitting at or above what we said)
-  drama:none: 264 graded, said 48%, hit 55% - hitting at or above what we said
-  source:pregame: 262 graded, said 47%, hit 53% - hitting at or above what we said
-  market:ml: 252 graded, said 47%, hit 53% - hitting at or above what we said
-  label:parlay leg: 193 graded, said 47%, hit 56% - hitting at or above what we said
-  price:+101..+179: 160 graded, said 46%, hit 46% - a little below what we said - within noise
-  ctx:game:conf: 106 graded, said 45%, hit 45% - hitting at or above what we said (report only: forward-only tag)
-  price:-149..-101: 97 graded, said 55%, hit 69% - hitting at or above what we said
-  ctx:game:nonconf: 96 graded, said 47%, hit 59% - hitting at or above what we said (report only: forward-only tag)
-  league:nhl: 79 graded, said 48%, hit 56% - hitting at or above what we said
-  league:ncaab: 68 graded, said 47%, hit 57% - hitting at or above what we said
-  league:ncaaf: 52 graded, said 45%, hit 38% - a little below what we said - within noise
-  label:dog: 48 graded, said 42%, hit 40% - a little below what we said - within noise
-  ctx:game:div: 44 graded, said 49%, hit 50% - hitting at or above what we said (report only: forward-only tag)
-  ctx:us:trip1000: 38 graded, said 46%, hit 47% - only 38 graded - report only (report only: forward-only tag)
-  market:spread: 37 graded, said 50%, hit 54% - only 37 graded - report only
-  ctx:them:trip1000: 35 graded, said 45%, hit 69% - only 35 graded - report only (report only: forward-only tag)
-  league:nfl: 32 graded, said 54%, hit 59% - only 32 graded - report only
-  ctx:us:road3in6: 30 graded, said 46%, hit 77% - only 30 graded - report only (report only: forward-only tag)
-  ctx:them:week3000: 28 graded, said 46%, hit 46% - only 28 graded - report only (report only: forward-only tag)
-  label:live: 27 graded, said 57%, hit 52% - only 27 graded - report only
-  league:nba: 27 graded, said 40%, hit 37% - only 27 graded - report only
-  source:live: 27 graded, said 57%, hit 52% - only 27 graded - report only
-  price:+180+: 24 graded, said 32%, hit 33% - only 24 graded - report only
-  ctx:game:rival: 23 graded, said 52%, hit 44% - only 23 graded - report only (report only: forward-only tag)
-  ctx:us:week3000: 22 graded, said 44%, hit 59% - only 22 graded - report only (report only: forward-only tag)
-  league:mlb: 21 graded, said 54%, hit 86% - only 21 graded - report only
-  ctx:them:east1000: 20 graded, said 45%, hit 55% - only 20 graded - report only (report only: forward-only tag)
-  ctx:us:west1000: 20 graded, said 47%, hit 55% - only 20 graded - report only (report only: forward-only tag)
-  label:lock: 20 graded, said 57%, hit 55% - only 20 graded - report only
-  ctx:us:east1000: 18 graded, said 46%, hit 39% - only 18 graded - report only (report only: forward-only tag)
-  ctx:them:road3in6: 17 graded, said 43%, hit 35% - only 17 graded - report only (report only: forward-only tag)
-  drama:theirs: 17 graded, said 48%, hit 41% - only 17 graded - report only
-  ctx:them:west1000: 15 graded, said 45%, hit 87% - only 15 graded - report only (report only: forward-only tag)
-  league:tennis: 10 graded, said 52%, hit 40% - only 10 graded - report only
-  ctx:them:trip2000: 9 graded, said 49%, hit 67% - only 9 graded - report only (report only: forward-only tag)
-  drama:ours: 9 graded, said 50%, hit 22% - only 9 graded - report only
   ctx:us:trip2000: 8 graded, said 54%, hit 50% - only 8 graded - report only (report only: forward-only tag)
   price:pick'em: 8 graded, said 51%, hit 75% - only 8 graded - report only
   ctx:them:hotseat: 7 graded, said 49%, hit 43% - only 7 graded - report only (report only: forward-only tag)
@@ -2995,6 +2951,50 @@ tennis first-set lines: 0 first-set winner markets seen (0 matches with any set 
 tennis odds: no new prices this run - the last prices stay (odds api: odds api sports list: HTTP Error 401: Unauthorized)
 1H line log: 0 rows (0 with a 1st-half line) from 105 AN games
 source check (4.6s): plain requests answered by 245 of 248 sources - quiet: espn_depth_ncaaf, rotowire_ncaab, rotowire_ncaaf
+CARD CHECK (render) 2026-12-20: Steelers -144: said twice on the card: 🥊 33-10. That's what the Jaguars did to the Ravens inside their last 5.
+CARD CHECK (render) 2026-12-20: North Texas -111: a record 'against teams not rated above us' that counts a non-D1 tune-up: says 1-2, against D1 teams they are 0-10 in all: 🗑️ Bethune is 1-2 against teams that ain't rated above North Texas. Trash right now.
+CARD AUDIT: SHORT on the FAU card (2026-12-20): a short card: 2 fact lines on a unit play, the floor is 6 - the engine holds no more facts for this side (a new season, a team we don't fully see, or a side with little going for it but the price) - ""
+sync: 135410 games stored, 52 calls, 0 failed, 8s
+odds history: 0 games got odds, 55 calls, 0 failed, 5s
+player stats: 0 box scores added, 0 to fetch, 0 failed, 1s
+weather: 38 games got weather, 0 new stadiums located, 43s
+4th-down rates: 32 NFL teams
+news: 0 new drama tags
+goalies: 9 games on the page, 8 matched, 8 confirmed
+qb depth charts: {'ncaaf': 0} read, 0s
+nfl starters (snap counts): 0 teams read
+nba rosters: 30 teams as of 2026-12-20, 0 failed, 0 moves
+beat the close: unit plays 84 of 218 better than the close, avg +0.4 pts
+public splits: 94 upcoming games
+   ncaab web injuries: only 5 rows - not used
+   ncaab injury page: 39 stale rows dropped (a note dated before a game the player played since)
+   ncaab injury page: 365 schools (182 players), 365 matched, 0 unmatched
+   ncaaf web injuries: only 5 rows - not used
+   ncaaf injury page: 225 stale rows dropped (a note dated before a game the player played since)
+   ncaaf injury page: 138 schools (588 players), 138 matched, 0 unmatched
+   ncaaf web injuries: only 5 rows - not used
+   ncaaf injury page: 225 stale rows dropped (a note dated before a game the player played since)
+   ncaaf injury page: 138 schools (588 players), 138 matched, 0 unmatched
+   ncaab web injuries: only 5 rows - not used
+   ncaab injury page: 39 stale rows dropped (a note dated before a game the player played since)
+   ncaab injury page: 365 schools (182 players), 365 matched, 0 unmatched
+   no units on Missouri: missing J. Carey, A. Boateng
+   no units on Lightning: missing Yanni Gourde, Emil Lilleberg
+   no units on Stars: missing Mikko Rantanen, Tyler Seguin, Radek Faksa, Tyler Myers
+   no units on Sabres: missing Jason Zucker, Mattias Samuelsson
+   no units on Devils: missing Brett Pesce, Cody Glass
+   🏒 units stay on Ducks: missing Jeff Malott, Troy Terry, Tim Washe - none of them a top ice-time man, a top scorer or the #1 goalie (weighed, never a block - 12/15)
+   🏀 NBA floor: no play - Wizards +101: waiting on Anthony Davis (F) questionable; Raptors +262: past +199 (a ½u NBA dog stops there); Suns +160: waiting on Dillon Brooks (F) questionable; Jazz +242: past +199 (a ½u NBA dog stops there); Kings +504: past +350; Pelicans +340: past +199 (a ½u NBA dog stops there); Pistons +291: waiting on Neemias Queta (C) questionable; Bucks +131: waiting on De'Anthony Melton (G) questionable, Stephen Curry (G) questionable; Clippers +168: waiting on Braden Smith (G) questionable, Brandon Ingram (F) questionable
+tennis sync: 74224 matches stored, 18 calls, 0 failed
+tennis study ATP: 26345 rated matches, acc 0.6455 (surface ratings alone 0.6435), loss 0.6296 vs 0.6308, own weights [-0.004, 0.826, 0.073, 0.158, 0.42, 0.05, 0.049]
+tennis study ATP life factors vs current loss 0.6296: experience 0.6289 (+0.69 mnats, z 0.8), age 0.6283 (+1.33 mnats, z 0.94), young_vs_aging 0.6293 (+0.34 mnats, z 0.84), last_match 0.6265 (+3.06 mnats, z 2.16), streaks 0.6299 (-0.27 mnats, z -0.26), first_set 0.6289 (+0.66 mnats, z 0.99), injury 0.6306 (-1.03 mnats, z -1.59), travel 0.6296 (+0.02 mnats, z 0.43) -> KEPT last_match · 2000/2000 graded matches have both ages
+tennis study WTA: 31005 rated matches, acc 0.643 (surface ratings alone 0.643), loss 0.6236 vs 0.6237, own weights [0.005, 0.905, 0.001, -0.076, 0.296, 0.024, -0.198]
+tennis study WTA life factors vs current loss 0.6236: experience 0.6213 (+2.26 mnats, z 1.3), age 0.6228 (+0.82 mnats, z 1.04), young_vs_aging 0.6232 (+0.35 mnats, z 2.35), last_match 0.6233 (+0.24 mnats, z 0.24), streaks 0.6234 (+0.14 mnats, z 0.3), first_set 0.6233 (+0.23 mnats, z 0.5), injury 0.6231 (+0.49 mnats, z 0.84), travel 0.6237 (-0.11 mnats, z -0.64) -> KEPT young_vs_aging · 2000/2000 graded matches have both ages
+tennis odds: THE ODDS API FAILED (odds api sports list: HTTP Error 401: Unauthorized)
+tennis first-set lines: 0 first-set winner markets seen (0 matches with any set market)
+tennis odds: no new prices this run - the last prices stay (odds api: odds api sports list: HTTP Error 401: Unauthorized)
+1H line log: 27 rows (27 with a 1st-half line) from 105 AN games
+source check (2.0s): plain requests answered by 245 of 248 sources - quiet: espn_depth_ncaaf, rotowire_ncaab, rotowire_ncaaf
 CARD CHECK (render) 2026-12-20: Steelers -144: said twice on the card: 🥊 33-10. That's what the Jaguars did to the Ravens inside their last 5.
 CARD CHECK (render) 2026-12-20: North Texas -111: a record 'against teams not rated above us' that counts a non-D1 tune-up: says 1-2, against D1 teams they are 0-10 in all: 🗑️ Bethune is 1-2 against teams that ain't rated above North Texas. Trash right now.
 CARD AUDIT: SHORT on the FAU card (2026-12-20): a short card: 2 fact lines on a unit play, the floor is 6 - the engine holds no more facts for this side (a new season, a team we don't fully see, or a side with little going for it but the price) - ""
