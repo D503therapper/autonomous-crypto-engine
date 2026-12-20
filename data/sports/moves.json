@@ -4067,7 +4067,8 @@
    }
   ],
   "skipped": {
-   "line moved / no closing price": 16
+   "line moved / no closing price": 16,
+   "not closed yet": 7
   },
   "summary": {
    "all": {
@@ -7944,18 +7945,18 @@
    "cells": {
     "ml|fade|any size|all": {
      "edge_new": -0.0324,
-     "edge_old": -0.0115,
+     "edge_old": -0.0112,
      "from": "2023-10-10",
      "n_new": 2169,
-     "n_old": 2168,
+     "n_old": 2169,
      "proven": false,
-     "roi_new": -0.1138,
-     "roi_old": -0.071,
+     "roi_new": -0.1134,
+     "roi_old": -0.0702,
      "to": "2026-12-20",
      "watch_only": false,
-     "win": 0.4367,
-     "z": -2.98,
-     "z_profit": -5.63
+     "win": 0.4368,
+     "z": -2.96,
+     "z_profit": -5.59
     },
     "ml|fade|any size|toward the dog": {
      "edge_new": -0.0428,
@@ -7974,33 +7975,33 @@
     },
     "ml|fade|any size|toward the favorite": {
      "edge_new": -0.0268,
-     "edge_old": -0.0115,
+     "edge_old": -0.011,
      "from": "2023-10-11",
      "n_new": 1409,
-     "n_old": 1437,
+     "n_old": 1438,
      "proven": false,
-     "roi_new": -0.112,
-     "roi_old": -0.0767,
+     "roi_new": -0.1115,
+     "roi_old": -0.0755,
      "to": "2026-12-20",
      "watch_only": false,
-     "win": 0.3791,
-     "z": -2.12,
-     "z_profit": -4.23
+     "win": 0.3793,
+     "z": -2.09,
+     "z_profit": -4.18
     },
     "ml|fade|large|all": {
-     "edge_new": 0.0008,
+     "edge_new": 0.0044,
      "edge_old": -0.0699,
      "from": "2023-10-17",
-     "n_new": 198,
+     "n_new": 199,
      "n_old": 99,
      "proven": false,
-     "roi_new": -0.0485,
+     "roi_new": -0.0359,
      "roi_old": -0.2277,
-     "to": "2026-12-18",
+     "to": "2026-12-20",
      "watch_only": true,
-     "win": 0.3805,
-     "z": -0.83,
-     "z_profit": -1.57
+     "win": 0.3826,
+     "z": -0.73,
+     "z_profit": -1.44
     },
     "ml|fade|large|toward the dog": {
      "edge_new": 0.0406,
@@ -8018,29 +8019,29 @@
      "z_profit": -0.95
     },
     "ml|fade|large|toward the favorite": {
-     "edge_new": -0.0063,
+     "edge_new": -0.002,
      "edge_old": -0.0438,
      "from": "2023-10-17",
-     "n_new": 168,
+     "n_new": 169,
      "n_old": 80,
      "proven": false,
-     "roi_new": -0.0627,
+     "roi_new": -0.0479,
      "roi_old": -0.197,
-     "to": "2026-12-18",
+     "to": "2026-12-20",
      "watch_only": true,
-     "win": 0.3548,
-     "z": -0.62,
-     "z_profit": -1.35
+     "win": 0.3574,
+     "z": -0.52,
+     "z_profit": -1.21
     },
     "ml|fade|medium|all": {
-     "edge_new": -0.0649,
-     "edge_old": -0.0035,
+     "edge_new": -0.0656,
+     "edge_old": -0.0028,
      "from": "2023-10-11",
-     "n_new": 1022,
-     "n_old": 962,
+     "n_new": 1021,
+     "n_old": 963,
      "proven": false,
-     "roi_new": -0.1843,
-     "roi_old": -0.0535,
+     "roi_new": -0.1861,
+     "roi_old": -0.0518,
      "to": "2026-12-20",
      "watch_only": false,
      "win": 0.4153,
@@ -8063,14 +8064,14 @@
      "z_profit": -3.49
     },
     "ml|fade|medium|toward the favorite": {
-     "edge_new": -0.0661,
-     "edge_old": 0.0052,
+     "edge_new": -0.0671,
+     "edge_old": 0.0061,
      "from": "2023-10-12",
-     "n_new": 685,
-     "n_old": 677,
+     "n_new": 684,
+     "n_old": 678,
      "proven": false,
-     "roi_new": -0.203,
-     "roi_old": -0.0398,
+     "roi_new": -0.2057,
+     "roi_old": -0.0373,
      "to": "2026-12-20",
      "watch_only": false,
      "win": 0.3656,
@@ -8124,18 +8125,18 @@
     },
     "ml|follow|any size|all": {
      "edge_new": 0.0324,
-     "edge_old": 0.0115,
+     "edge_old": 0.0112,
      "from": "2023-10-10",
      "n_new": 2169,
-     "n_old": 2168,
+     "n_old": 2169,
      "proven": false,
      "roi_new": 0.0175,
-     "roi_old": -0.02,
+     "roi_old": -0.0204,
      "to": "2026-12-20",
      "watch_only": false,
-     "win": 0.5633,
-     "z": 2.98,
-     "z_profit": -0.09
+     "win": 0.5632,
+     "z": 2.96,
+     "z_profit": -0.1
     },
     "ml|follow|any size|toward the dog": {
      "edge_new": 0.0428,
@@ -8154,33 +8155,33 @@
     },
     "ml|follow|any size|toward the favorite": {
      "edge_new": 0.0268,
-     "edge_old": 0.0115,
+     "edge_old": 0.011,
      "from": "2023-10-11",
      "n_new": 1409,
-     "n_old": 1437,
+     "n_old": 1438,
      "proven": false,
      "roi_new": 0.0004,
-     "roi_old": -0.0241,
+     "roi_old": -0.0248,
      "to": "2026-12-20",
      "watch_only": false,
-     "win": 0.6209,
-     "z": 2.12,
-     "z_profit": -0.81
+     "win": 0.6207,
+     "z": 2.09,
+     "z_profit": -0.84
     },
     "ml|follow|large|all": {
-     "edge_new": -0.0008,
+     "edge_new": -0.0044,
      "edge_old": 0.0699,
      "from": "2023-10-17",
-     "n_new": 198,
+     "n_new": 199,
      "n_old": 99,
      "proven": false,
-     "roi_new": -0.0437,
+     "roi_new": -0.0485,
      "roi_old": 0.0814,
-     "to": "2026-12-18",
+     "to": "2026-12-20",
      "watch_only": true,
-     "win": 0.6195,
-     "z": 0.83,
-     "z_profit": -0.04
+     "win": 0.6174,
+     "z": 0.73,
+     "z_profit": -0.11
     },
     "ml|follow|large|toward the dog": {
      "edge_new": -0.0406,
@@ -8198,29 +8199,29 @@
      "z_profit": 0.4
     },
     "ml|follow|large|toward the favorite": {
-     "edge_new": 0.0063,
+     "edge_new": 0.002,
      "edge_old": 0.0438,
      "from": "2023-10-17",
-     "n_new": 168,
+     "n_new": 169,
      "n_old": 80,
      "proven": false,
-     "roi_new": -0.0313,
+     "roi_new": -0.0371,
      "roi_old": 0.02,
-     "to": "2026-12-18",
+     "to": "2026-12-20",
      "watch_only": true,
-     "win": 0.6452,
-     "z": 0.62,
-     "z_profit": -0.31
+     "win": 0.6426,
+     "z": 0.52,
+     "z_profit": -0.39
     },
     "ml|follow|medium|all": {
-     "edge_new": 0.0649,
-     "edge_old": 0.0035,
+     "edge_new": 0.0656,
+     "edge_old": 0.0028,
      "from": "2023-10-11",
-     "n_new": 1022,
-     "n_old": 962,
+     "n_new": 1021,
+     "n_old": 963,
      "proven": false,
-     "roi_new": 0.0782,
-     "roi_old": -0.0349,
+     "roi_new": 0.0792,
+     "roi_old": -0.0359,
      "to": "2026-12-20",
      "watch_only": false,
      "win": 0.5847,
@@ -8243,14 +8244,14 @@
      "z_profit": 1.29
     },
     "ml|follow|medium|toward the favorite": {
-     "edge_new": 0.0661,
-     "edge_old": -0.0052,
+     "edge_new": 0.0671,
+     "edge_old": -0.0061,
      "from": "2023-10-12",
-     "n_new": 685,
-     "n_old": 677,
+     "n_new": 684,
+     "n_old": 678,
      "proven": false,
-     "roi_new": 0.0662,
-     "roi_old": -0.0522,
+     "roi_new": 0.0678,
+     "roi_old": -0.0536,
      "to": "2026-12-20",
      "watch_only": false,
      "win": 0.6344,
@@ -8303,7 +8304,7 @@
      "z_profit": -1.44
     }
    },
-   "moved_games": 4337,
+   "moved_games": 4338,
    "proven": []
   }
  }
