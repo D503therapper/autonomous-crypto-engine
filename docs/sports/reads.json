@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-20T21:23Z",
+ "updated": "2026-12-20T21:26Z",
  "games": [
   {
    "id": "nhl:401891811",
@@ -699,95 +699,32 @@
    }
   },
   {
-   "id": "nhl:401892971",
-   "league": "nhl",
-   "emoji": "\ud83c\udfd2",
-   "h1": {
-    "team": "Red Wings",
-    "p": 0.362,
-    "tie": 0.299,
-    "name": "1st period"
-   },
-   "sport": "NHL",
-   "season": "regular season",
-   "start": "2026-12-20T22:00Z",
-   "away": "Lightning",
-   "home": "Red Wings",
-   "why": "tight",
-   "board": null,
-   "lean": {
-    "team": "Red Wings",
-    "opp": "Lightning",
-    "market": "spread",
-    "line": 1.5,
-    "odds": -270,
-    "p": 0.733,
-    "win_p": 0.525,
-    "reasons": [
-     "sharp money moving this way",
-     "opponent on a back-to-back"
-    ]
-   }
-  },
-  {
-   "id": "nhl:401892973",
-   "league": "nhl",
-   "emoji": "\ud83c\udfd2",
-   "h1": {
-    "team": "Stars",
-    "p": 0.366,
-    "tie": 0.299,
-    "name": "1st period"
-   },
-   "sport": "NHL",
-   "season": "regular season",
-   "start": "2026-12-20T22:00Z",
-   "away": "Stars",
-   "home": "Jets",
-   "why": "no_value",
-   "board": null,
-   "lean": {
-    "team": "Jets",
-    "opp": "Stars",
-    "market": "spread",
-    "line": 1.5,
-    "odds": -258,
-    "p": 0.683,
-    "win_p": 0.467,
-    "reasons": [
-     "sharp money moving this way"
-    ]
-   }
-  },
-  {
    "id": "ncaab:401920163",
    "league": "ncaab",
    "emoji": "\ud83c\udfc0",
-   "h1": {
-    "team": "Fullerton",
-    "p": 0.726,
-    "tie": 0.035,
-    "name": "1st half"
-   },
    "sport": "College Basketball",
    "season": "regular season",
    "start": "2026-12-20T22:00Z",
    "away": "Utah Tech",
    "home": "Fullerton",
+   "h1": null,
    "why": "on_board",
+   "done": false,
    "board": "play",
    "lean": {
     "team": "Utah Tech",
     "opp": "Fullerton",
-    "market": "spread",
-    "line": 8.5,
-    "odds": -108,
-    "p": 0.506,
+    "market": "ml",
+    "line": null,
+    "odds": 324,
+    "p": 0.194,
     "win_p": 0.194,
     "reasons": [
      "out-rebounding people by +0.6 a game to their -8.0 - the books don't price the glass (5 of 5 seasons)",
-     "Fullerton haven't played in 8 days, we played 2 days ago - a home team off a week-plus hosting a team in rhythm lost -14% against the number (8 of 8 seasons)"
-    ]
+     "1 thing the studies like on this dog and nothing against it - that kind of dog paid +14.5% on 337",
+     "the dog read is 4 (the study angles add 4 points) - dogs reading 4+ beat their price every season 2018-25"
+    ],
+    "result": null
    }
   },
   {
@@ -856,8 +793,8 @@
    "emoji": "\ud83c\udfc0",
    "h1": {
     "team": "Heat",
-    "p": 0.711,
-    "tie": 0.031,
+    "p": 0.716,
+    "tie": 0.03,
     "name": "1st half"
    },
    "sport": "NBA",
@@ -874,7 +811,7 @@
     "line": -13.5,
     "odds": -115,
     "p": 0.501,
-    "win_p": 0.818,
+    "win_p": 0.824,
     "reasons": [
      "the stronger team",
      "sharp money moving this way"
