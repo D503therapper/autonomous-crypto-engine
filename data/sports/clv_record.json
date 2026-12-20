@@ -1,16 +1,16 @@
 {
  "all": {
-  "n": 218,
+  "n": 219,
   "beat": 84,
   "same": 82,
-  "worse": 52,
+  "worse": 53,
   "avg_pts": 0.42
  },
  "unit_plays": {
-  "n": 218,
+  "n": 219,
   "beat": 84,
   "same": 82,
-  "worse": 52,
+  "worse": 53,
   "avg_pts": 0.42
  },
  "by_kind": {
@@ -22,11 +22,11 @@
    "avg_pts": 0.17
   },
   "lock": {
-   "n": 18,
+   "n": 19,
    "beat": 10,
    "same": 4,
-   "worse": 4,
-   "avg_pts": 1.01
+   "worse": 5,
+   "avg_pts": 0.94
   },
   "play": {
    "n": 153,
@@ -73,11 +73,11 @@
    "avg_pts": 0.17
   },
   "nfl": {
-   "n": 17,
+   "n": 18,
    "beat": 8,
    "same": 5,
-   "worse": 4,
-   "avg_pts": 0.56
+   "worse": 5,
+   "avg_pts": 0.52
   },
   "nhl": {
    "n": 72,
@@ -89,11 +89,11 @@
  },
  "lock_by_size": {
   "\u00bdu": {
-   "n": 11,
+   "n": 12,
    "beat": 5,
    "same": 3,
-   "worse": 3,
-   "avg_pts": 0.53
+   "worse": 4,
+   "avg_pts": 0.46
   },
   "1-2u": {
    "n": 4,
@@ -3411,6 +3411,20 @@
    "pts": -2.2,
    "units": 0.5,
    "result": "won"
+  },
+  {
+   "date": "2026-12-20",
+   "kind": "lock",
+   "lean": false,
+   "league": "nfl",
+   "team": "Steelers",
+   "market": "ml",
+   "line": null,
+   "odds": -144,
+   "close": -142,
+   "pts": -0.3,
+   "units": 0.5,
+   "result": "push"
   }
  ]
 }
