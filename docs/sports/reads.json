@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-20T15:59Z",
+ "updated": "2026-12-20T16:01Z",
  "games": [
   {
    "id": "nhl:401891811",
@@ -31,8 +31,8 @@
    "start": "2026-12-20T17:00Z",
    "away": "Army",
    "home": "Rutgers",
-   "why": "coin_flip",
-   "board": null,
+   "why": "on_board",
+   "board": "play",
    "lean": {
     "team": "Army",
     "opp": "Rutgers",
@@ -83,7 +83,7 @@
    "emoji": "\ud83c\udfc0",
    "h1": {
     "team": "Siena",
-    "p": 0.574,
+    "p": 0.575,
     "tie": 0.042,
     "name": "1st half"
    },
@@ -100,8 +100,8 @@
     "market": "ml",
     "line": null,
     "odds": -182,
-    "p": 0.627,
-    "win_p": 0.627,
+    "p": 0.628,
+    "win_p": 0.628,
     "reasons": [
      "the stronger team",
      "sharp money moving this way",
@@ -115,7 +115,7 @@
    "emoji": "\ud83c\udfc8",
    "h1": {
     "team": "Bengals",
-    "p": 0.549,
+    "p": 0.546,
     "tie": 0.038,
     "name": "1st half"
    },
@@ -131,9 +131,9 @@
     "opp": "Panthers",
     "market": "ml",
     "line": null,
-    "odds": -173,
-    "p": 0.582,
-    "win_p": 0.582,
+    "odds": -167,
+    "p": 0.578,
+    "win_p": 0.578,
     "reasons": [
      "the stronger team"
     ]
@@ -176,7 +176,7 @@
    "emoji": "\ud83c\udfc8",
    "h1": {
     "team": "Giants",
-    "p": 0.496,
+    "p": 0.497,
     "tie": 0.039,
     "name": "1st half"
    },
@@ -192,9 +192,9 @@
     "opp": "Browns",
     "market": "ml",
     "line": null,
-    "odds": -143,
-    "p": 0.523,
-    "win_p": 0.523,
+    "odds": -147,
+    "p": 0.524,
+    "win_p": 0.524,
     "reasons": []
    }
   },
@@ -245,8 +245,8 @@
    "start": "2026-12-20T18:00Z",
    "away": "Delaware",
    "home": "Bryant",
-   "why": "no_value",
-   "board": null,
+   "why": "on_board",
+   "board": "play",
    "lean": {
     "team": "Delaware",
     "opp": "Bryant",
@@ -268,7 +268,7 @@
    "emoji": "\ud83c\udfc8",
    "h1": {
     "team": "Packers",
-    "p": 0.742,
+    "p": 0.74,
     "tie": 0.031,
     "name": "1st half"
    },
@@ -286,7 +286,7 @@
     "line": 13.5,
     "odds": -107,
     "p": 0.501,
-    "win_p": 0.136,
+    "win_p": 0.137,
     "reasons": [
      "sharp money moving this way"
     ]
@@ -314,7 +314,7 @@
     "opp": "Falcons",
     "market": "ml",
     "line": null,
-    "odds": -291,
+    "odds": -290,
     "p": 0.715,
     "win_p": 0.715,
     "reasons": [
@@ -339,17 +339,19 @@
    "start": "2026-12-20T18:00Z",
    "away": "Flyers",
    "home": "Bruins",
-   "why": "no_value",
+   "why": "tight",
    "board": null,
    "lean": {
-    "team": "Bruins",
-    "opp": "Flyers",
+    "team": "Flyers",
+    "opp": "Bruins",
     "market": "spread",
     "line": 1.5,
-    "odds": -285,
-    "p": 0.673,
-    "win_p": 0.457,
-    "reasons": []
+    "odds": -278,
+    "p": 0.752,
+    "win_p": 0.548,
+    "reasons": [
+     "opponent on a back-to-back"
+    ]
    }
   },
   {
@@ -358,7 +360,7 @@
    "emoji": "\ud83c\udfc0",
    "h1": {
     "team": "Houston",
-    "p": 0.815,
+    "p": 0.814,
     "tie": 0.028,
     "name": "1st half"
    },
@@ -367,7 +369,7 @@
    "start": "2026-12-20T18:00Z",
    "away": "Houston",
    "home": "Florida St",
-   "why": "coin_flip",
+   "why": "tight",
    "board": null,
    "lean": {
     "team": "Florida St",
@@ -375,8 +377,8 @@
     "market": "spread",
     "line": 12.5,
     "odds": -108,
-    "p": 0.539,
-    "win_p": 0.104,
+    "p": 0.596,
+    "win_p": 0.105,
     "reasons": [
      "opponent's body clock is off"
     ]
@@ -388,7 +390,7 @@
    "emoji": "\ud83c\udfc8",
    "h1": {
     "team": "Texans",
-    "p": 0.539,
+    "p": 0.531,
     "tie": 0.039,
     "name": "1st half"
    },
@@ -405,11 +407,10 @@
     "market": "ml",
     "line": null,
     "odds": -205,
-    "p": 0.585,
-    "win_p": 0.585,
+    "p": 0.573,
+    "win_p": 0.573,
     "reasons": [
      "sharp money moving this way",
-     "better QB play lately",
      "opponent drama: suspension"
     ]
    }
@@ -467,7 +468,7 @@
     "market": "spread",
     "line": 15.5,
     "odds": -115,
-    "p": 0.508,
+    "p": 0.537,
     "win_p": 0.064,
     "reasons": [
      "the other side has beaten its spreads by 9.0 more a game this season - the market chases that too far (8 of 8 seasons)"
@@ -480,7 +481,7 @@
    "emoji": "\ud83c\udfc8",
    "h1": {
     "team": "Steelers",
-    "p": 0.539,
+    "p": 0.542,
     "tie": 0.039,
     "name": "1st half"
    },
@@ -489,16 +490,16 @@
    "start": "2026-12-20T18:00Z",
    "away": "Ravens",
    "home": "Steelers",
-   "why": "tight",
-   "board": null,
+   "why": "on_board",
+   "board": "lock",
    "lean": {
     "team": "Steelers",
     "opp": "Ravens",
     "market": "ml",
     "line": null,
-    "odds": -143,
-    "p": 0.585,
-    "win_p": 0.585,
+    "odds": -144,
+    "p": 0.589,
+    "win_p": 0.589,
     "reasons": [
      "the stronger team"
     ]
@@ -527,8 +528,8 @@
     "market": "spread",
     "line": 6.5,
     "odds": -104,
-    "p": 0.501,
-    "win_p": 0.259,
+    "p": 0.5,
+    "win_p": 0.256,
     "reasons": [
      "opponent drama: family/personal"
     ]
@@ -585,9 +586,9 @@
     "team": "C Connecticut",
     "opp": "Fordham",
     "market": "spread",
-    "line": 18.5,
-    "odds": -113,
-    "p": 0.514,
+    "line": 19.5,
+    "odds": -108,
+    "p": 0.52,
     "win_p": 0.039,
     "reasons": []
    }
@@ -842,7 +843,7 @@
    "emoji": "\ud83c\udfc0",
    "h1": {
     "team": "UConn",
-    "p": 0.545,
+    "p": 0.544,
     "tie": 0.043,
     "name": "1st half"
    },
@@ -943,8 +944,8 @@
    "start": "2026-12-20T21:00Z",
    "away": "Bethune",
    "home": "North Texas",
-   "why": "coin_flip",
-   "board": null,
+   "why": "on_board",
+   "board": "play",
    "lean": {
     "team": "North Texas",
     "opp": "Bethune",
@@ -1043,8 +1044,8 @@
     "market": "ml",
     "line": null,
     "odds": -191,
-    "p": 0.617,
-    "win_p": 0.617,
+    "p": 0.618,
+    "win_p": 0.618,
     "reasons": [
      "the stronger team",
      "sharp money moving this way",
@@ -1089,7 +1090,7 @@
    "emoji": "\ud83c\udfc8",
    "h1": {
     "team": "Broncos",
-    "p": 0.67,
+    "p": 0.668,
     "tie": 0.035,
     "name": "1st half"
    },
@@ -1105,9 +1106,9 @@
     "opp": "Raiders",
     "market": "ml",
     "line": null,
-    "odds": -294,
-    "p": 0.746,
-    "win_p": 0.746,
+    "odds": -293,
+    "p": 0.744,
+    "win_p": 0.744,
     "reasons": [
      "the stronger team",
      "sharp money moving this way"
@@ -1120,7 +1121,7 @@
    "emoji": "\ud83c\udfc8",
    "h1": {
     "team": "Rams",
-    "p": 0.573,
+    "p": 0.571,
     "tie": 0.038,
     "name": "1st half"
    },
@@ -1129,16 +1130,16 @@
    "start": "2026-12-20T21:25Z",
    "away": "Cowboys",
    "home": "Rams",
-   "why": "tight",
-   "board": null,
+   "why": "on_board",
+   "board": "dog",
    "lean": {
     "team": "Rams",
     "opp": "Cowboys",
     "market": "ml",
     "line": null,
     "odds": -217,
-    "p": 0.634,
-    "win_p": 0.634,
+    "p": 0.631,
+    "win_p": 0.631,
     "reasons": [
      "the stronger team"
     ]
@@ -1151,7 +1152,7 @@
    "h1": {
     "team": "Oregon",
     "p": 0.846,
-    "tie": 0.025,
+    "tie": 0.024,
     "name": "1st half"
    },
    "sport": "College Basketball",
@@ -1167,7 +1168,7 @@
     "market": "spread",
     "line": 13.5,
     "odds": -105,
-    "p": 0.543,
+    "p": 0.529,
     "win_p": 0.079,
     "reasons": [
      "off a tune-up against a school that isn't Division I while Oregon just played a real game - teams in that spot beat the spread in 8 of 9 seasons",
@@ -1282,16 +1283,16 @@
    "start": "2026-12-20T23:00Z",
    "away": "Colorado St",
    "home": "FAU",
-   "why": "tight",
-   "board": null,
+   "why": "on_board",
+   "board": "play",
    "lean": {
     "team": "Colorado St",
     "opp": "FAU",
     "market": "ml",
     "line": null,
     "odds": -229,
-    "p": 0.685,
-    "win_p": 0.685,
+    "p": 0.686,
+    "win_p": 0.686,
     "reasons": [
      "the stronger team"
     ]
@@ -1320,8 +1321,8 @@
     "market": "ml",
     "line": null,
     "odds": -286,
-    "p": 0.687,
-    "win_p": 0.687,
+    "p": 0.688,
+    "win_p": 0.688,
     "reasons": [
      "the stronger team"
     ]
@@ -1333,7 +1334,7 @@
    "emoji": "\ud83c\udfc0",
    "h1": {
     "team": "Heat",
-    "p": 0.705,
+    "p": 0.706,
     "tie": 0.031,
     "name": "1st half"
    },
@@ -1434,8 +1435,8 @@
    "start": "2026-12-21T00:00Z",
    "away": "Ducks",
    "home": "Oilers",
-   "why": "tight",
-   "board": null,
+   "why": "on_board",
+   "board": "play",
    "lean": {
     "team": "Ducks",
     "opp": "Oilers",
@@ -1573,7 +1574,7 @@
    "emoji": "\ud83c\udfc0",
    "h1": {
     "team": "Spurs",
-    "p": 0.679,
+    "p": 0.678,
     "tie": 0.032,
     "name": "1st half"
    },
@@ -1651,7 +1652,7 @@
     "market": "spread",
     "line": 19.5,
     "odds": -105,
-    "p": 0.512,
+    "p": 0.527,
     "win_p": 0.04,
     "reasons": [
      "sharp money moving this way",
@@ -1696,7 +1697,7 @@
    "emoji": "\ud83c\udfc0",
    "h1": {
     "team": "Celtics",
-    "p": 0.621,
+    "p": 0.622,
     "tie": 0.034,
     "name": "1st half"
    },
@@ -1714,11 +1715,10 @@
     "line": -8.5,
     "odds": -105,
     "p": 0.5,
-    "win_p": 0.703,
+    "win_p": 0.704,
     "reasons": [
      "the stronger team",
-     "sharp money moving this way",
-     "rolling off a blowout win"
+     "sharp money moving this way"
     ]
    }
   },
@@ -1728,7 +1728,7 @@
    "emoji": "\ud83c\udfc0",
    "h1": {
     "team": "Warriors",
-    "p": 0.569,
+    "p": 0.57,
     "tie": 0.036,
     "name": "1st half"
    },
@@ -1759,7 +1759,7 @@
    "emoji": "\ud83c\udfc8",
    "h1": {
     "team": "Vikings",
-    "p": 0.548,
+    "p": 0.553,
     "tie": 0.038,
     "name": "1st half"
    },
@@ -1776,12 +1776,12 @@
     "market": "ml",
     "line": null,
     "odds": -188,
-    "p": 0.598,
-    "win_p": 0.598,
+    "p": 0.606,
+    "win_p": 0.606,
     "reasons": [
      "sharp money moving this way",
      "better rested",
-     "revenge game"
+     "opponent drama: suspension"
     ]
    }
   },
@@ -1808,8 +1808,8 @@
     "market": "spread",
     "line": 7.5,
     "odds": -108,
-    "p": 0.527,
-    "win_p": 0.221,
+    "p": 0.541,
+    "win_p": 0.222,
     "reasons": [
      "rolling off a blowout win",
      "opponent's body clock is off"
@@ -1916,7 +1916,7 @@
    "emoji": "\ud83c\udfc8",
    "h1": {
     "team": "App State",
-    "p": 0.615,
+    "p": 0.621,
     "tie": 0.032,
     "name": "1st half"
    },
@@ -1933,8 +1933,8 @@
     "market": "ml",
     "line": null,
     "odds": -270,
-    "p": 0.629,
-    "win_p": 0.629,
+    "p": 0.636,
+    "win_p": 0.636,
     "reasons": [
      "sharp money moving this way",
      "opponent's body clock is off"
@@ -2059,7 +2059,7 @@
    "emoji": "\ud83c\udfc8",
    "h1": {
     "team": "Chiefs",
-    "p": 0.661,
+    "p": 0.654,
     "tie": 0.035,
     "name": "1st half"
    },
@@ -2077,7 +2077,7 @@
     "line": 10.5,
     "odds": -109,
     "p": 0.514,
-    "win_p": 0.231,
+    "win_p": 0.239,
     "reasons": []
    }
   },
