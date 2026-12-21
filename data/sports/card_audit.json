@@ -1,10 +1,10 @@
 {
- "at": "2026-12-21T18:35Z",
+ "at": "2026-12-21T19:35Z",
  "bad_cards": 2,
  "by_class": {
   "short": 2
  },
- "cards": 5,
+ "cards": 4,
  "double_check": {
   "cards": 4,
   "claims": 11,
@@ -23,7 +23,7 @@
   "unconfirmed": [],
   "waiting": []
  },
- "lines": 33,
+ "lines": 24,
  "problems": [
   {
    "class": "short",
@@ -45,13 +45,13 @@
   }
  ],
  "quality": {
-  "avg_facts": 4.6,
-  "cards": 5,
-  "cards_that_say_why": 4,
-  "matchup_lines": 6,
+  "avg_facts": 4.0,
+  "cards": 4,
+  "cards_that_say_why": 3,
+  "matchup_lines": 5,
   "no_why": [],
-  "reason_lines": 9,
-  "score": 100,
+  "reason_lines": 7,
+  "score": 96,
   "short": [
    {
     "date": "2026-12-21",
@@ -73,8 +73,25 @@
   "shown": {},
   "thin": 0,
   "under_floor": 2,
-  "worst": [],
-  "written": {}
+  "worst": [
+   {
+    "date": "2026-12-21",
+    "facts": 6,
+    "league": "nba",
+    "score": 85,
+    "shown": [],
+    "team": "Knicks",
+    "written": [
+     [
+      "incoherent",
+      "💪 Knicks (15-13) vs Cavaliers (12-17) — the better team is on our side."
+     ]
+    ]
+   }
+  ],
+  "written": {
+   "incoherent": 1
+  }
  },
  "shown": true
 }
