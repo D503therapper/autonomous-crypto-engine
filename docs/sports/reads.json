@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-21T22:09Z",
+ "updated": "2026-12-21T22:11Z",
  "games": [
   {
    "id": "ncaaf:401874407",
@@ -1494,7 +1494,7 @@
    "emoji": "\ud83c\udfc0",
    "h1": {
     "team": "Texas A&M-CC",
-    "p": 0.484,
+    "p": 0.487,
     "tie": 0.044,
     "name": "1st half"
    },
@@ -1506,14 +1506,16 @@
    "why": "coin_flip",
    "board": null,
    "lean": {
-    "team": "SF Austin",
-    "opp": "Texas A&M-CC",
-    "market": "spread",
-    "line": 1.5,
-    "odds": 100,
+    "team": "Texas A&M-CC",
+    "opp": "SF Austin",
+    "market": "ml",
+    "line": null,
+    "odds": -110,
     "p": 0.511,
-    "win_p": 0.503,
-    "reasons": []
+    "win_p": 0.511,
+    "reasons": [
+     "their top scorer Erik Makke (17.9 a game) missed their last game - the books under-price that (4 of 4 seasons)"
+    ]
    }
   },
   {
@@ -1780,8 +1782,8 @@
     "team": "Lakers",
     "opp": "Pacers",
     "market": "spread",
-    "line": -10.5,
-    "odds": -105,
+    "line": -9.5,
+    "odds": -114,
     "p": 0.5,
     "win_p": 0.748,
     "reasons": [
