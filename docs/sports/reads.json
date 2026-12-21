@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-21T22:16Z",
+ "updated": "2026-12-21T22:23Z",
  "games": [
   {
    "id": "ncaaf:401874407",
@@ -503,7 +503,7 @@
     "market": "spread",
     "line": 27.5,
     "odds": -114,
-    "p": 0.539,
+    "p": 0.54,
     "win_p": 0.019,
     "reasons": [
      "off a tune-up against a school that isn't Division I while Virginia Tech just played a real game - teams in that spot beat the spread in 8 of 9 seasons"
@@ -1754,7 +1754,7 @@
     "market": "spread",
     "line": 1.5,
     "odds": -185,
-    "p": 0.615,
+    "p": 0.614,
     "win_p": 0.396,
     "reasons": [
      "sharp money moving this way"
@@ -1880,6 +1880,34 @@
     "odds": -110,
     "p": 0.532,
     "win_p": 0.152,
+    "reasons": []
+   }
+  },
+  {
+   "id": "ncaab:401921807",
+   "league": "ncaab",
+   "emoji": "\ud83c\udfc0",
+   "h1": {
+    "team": "Kentucky",
+    "p": 0.933,
+    "tie": 0.013,
+    "name": "1st half"
+   },
+   "sport": "College Basketball",
+   "season": "regular season",
+   "start": "2026-12-22T18:00Z",
+   "away": "Sacred Heart",
+   "home": "Kentucky",
+   "why": "coin_flip",
+   "board": null,
+   "lean": {
+    "team": "Sacred Heart",
+    "opp": "Kentucky",
+    "market": "spread",
+    "line": 29.5,
+    "odds": -111,
+    "p": 0.519,
+    "win_p": 0.022,
     "reasons": []
    }
   },
@@ -2025,9 +2053,39 @@
     "line": -9.0,
     "odds": -112,
     "p": 0.506,
-    "win_p": 0.829,
+    "win_p": 0.83,
     "reasons": [
      "the stronger team"
+    ]
+   }
+  },
+  {
+   "id": "ncaab:401929376",
+   "league": "ncaab",
+   "emoji": "\ud83c\udfc0",
+   "h1": {
+    "team": "Ole Miss",
+    "p": 0.932,
+    "tie": 0.013,
+    "name": "1st half"
+   },
+   "sport": "College Basketball",
+   "season": "regular season",
+   "start": "2026-12-22T21:00Z",
+   "away": "Southern Miss",
+   "home": "Ole Miss",
+   "why": "coin_flip",
+   "board": null,
+   "lean": {
+    "team": "Southern Miss",
+    "opp": "Ole Miss",
+    "market": "spread",
+    "line": 29.5,
+    "odds": -110,
+    "p": 0.538,
+    "win_p": 0.022,
+    "reasons": [
+     "the other side has beaten its spreads by 11.7 more a game this season - the market chases that too far (8 of 8 seasons)"
     ]
    }
   },
@@ -2064,6 +2122,38 @@
    }
   },
   {
+   "id": "ncaab:401926139",
+   "league": "ncaab",
+   "emoji": "\ud83c\udfc0",
+   "h1": {
+    "team": "UCLA",
+    "p": 0.934,
+    "tie": 0.013,
+    "name": "1st half"
+   },
+   "sport": "College Basketball",
+   "season": "regular season",
+   "start": "2026-12-22T21:00Z",
+   "away": "UC Riverside",
+   "home": "UCLA",
+   "why": "coin_flip",
+   "board": null,
+   "lean": {
+    "team": "UCLA",
+    "opp": "UC Riverside",
+    "market": "spread",
+    "line": -30.5,
+    "odds": -110,
+    "p": 0.501,
+    "win_p": 0.981,
+    "reasons": [
+     "the stronger team",
+     "rolling off a blowout win",
+     "out-rebounding people by +10.3 a game to their +3.1 - the books don't price the glass (5 of 5 seasons)"
+    ]
+   }
+  },
+  {
    "id": "ncaab:401917587",
    "league": "ncaab",
    "emoji": "\ud83c\udfc0",
@@ -2086,8 +2176,8 @@
     "market": "ml",
     "line": null,
     "odds": -126,
-    "p": 0.545,
-    "win_p": 0.545,
+    "p": 0.546,
+    "win_p": 0.546,
     "reasons": [
      "the stronger team"
     ]
@@ -2119,6 +2209,162 @@
     "p": 0.508,
     "win_p": 0.254,
     "reasons": []
+   }
+  },
+  {
+   "id": "ncaab:401911062",
+   "league": "ncaab",
+   "emoji": "\ud83c\udfc0",
+   "h1": {
+    "team": "Rhode Island",
+    "p": 0.692,
+    "tie": 0.037,
+    "name": "1st half"
+   },
+   "sport": "College Basketball",
+   "season": "regular season",
+   "start": "2026-12-22T23:00Z",
+   "away": "Buffalo",
+   "home": "Rhode Island",
+   "why": "tight",
+   "board": null,
+   "lean": {
+    "team": "Rhode Island",
+    "opp": "Buffalo",
+    "market": "ml",
+    "line": null,
+    "odds": -297,
+    "p": 0.77,
+    "win_p": 0.77,
+    "reasons": [
+     "the stronger team",
+     "wins inside - the glass / few 3s (beat its price 3 of 3 seasons)"
+    ]
+   }
+  },
+  {
+   "id": "ncaab:401921813",
+   "league": "ncaab",
+   "emoji": "\ud83c\udfc0",
+   "h1": {
+    "team": "LSU",
+    "p": 0.933,
+    "tie": 0.013,
+    "name": "1st half"
+   },
+   "sport": "College Basketball",
+   "season": "regular season",
+   "start": "2026-12-22T23:00Z",
+   "away": "Louisiana",
+   "home": "LSU",
+   "why": "coin_flip",
+   "board": null,
+   "lean": {
+    "team": "Louisiana",
+    "opp": "LSU",
+    "market": "spread",
+    "line": 28.5,
+    "odds": -110,
+    "p": 0.505,
+    "win_p": 0.022,
+    "reasons": [
+     "the other side has beaten its spreads by 11.4 more a game this season - the market chases that too far (8 of 8 seasons)"
+    ]
+   }
+  },
+  {
+   "id": "ncaab:401918063",
+   "league": "ncaab",
+   "emoji": "\ud83c\udfc0",
+   "h1": {
+    "team": "California",
+    "p": 0.879,
+    "tie": 0.021,
+    "name": "1st half"
+   },
+   "sport": "College Basketball",
+   "season": "regular season",
+   "start": "2026-12-22T23:00Z",
+   "away": "Northeastern",
+   "home": "California",
+   "why": "coin_flip",
+   "board": null,
+   "lean": {
+    "team": "California",
+    "opp": "Northeastern",
+    "market": "spread",
+    "line": -15.5,
+    "odds": -118,
+    "p": 0.526,
+    "win_p": 0.948,
+    "reasons": [
+     "the stronger team",
+     "opponent's body clock is off",
+     "rolling off a blowout win"
+    ]
+   }
+  },
+  {
+   "id": "ncaab:401925759",
+   "league": "ncaab",
+   "emoji": "\ud83c\udfc0",
+   "h1": {
+    "team": "Michigan St",
+    "p": 0.933,
+    "tie": 0.013,
+    "name": "1st half"
+   },
+   "sport": "College Basketball",
+   "season": "regular season",
+   "start": "2026-12-22T23:00Z",
+   "away": "Oakland",
+   "home": "Michigan St",
+   "why": "coin_flip",
+   "board": null,
+   "lean": {
+    "team": "Michigan St",
+    "opp": "Oakland",
+    "market": "spread",
+    "line": -26.5,
+    "odds": -120,
+    "p": 0.511,
+    "win_p": 0.98,
+    "reasons": [
+     "the stronger team",
+     "out-rebounding people by +9.2 a game to their -2.5 - the books don't price the glass (5 of 5 seasons)",
+     "they've lost 1 rotation man in the last three weeks - Camden Thompson (22 minutes a game)"
+    ]
+   }
+  },
+  {
+   "id": "ncaab:401917588",
+   "league": "ncaab",
+   "emoji": "\ud83c\udfc0",
+   "h1": {
+    "team": "Wyoming",
+    "p": 0.671,
+    "tie": 0.039,
+    "name": "1st half"
+   },
+   "sport": "College Basketball",
+   "season": "regular season",
+   "start": "2026-12-22T23:00Z",
+   "away": "Wyoming",
+   "home": "LMU",
+   "why": "tight",
+   "board": null,
+   "lean": {
+    "team": "Wyoming",
+    "opp": "LMU",
+    "market": "ml",
+    "line": null,
+    "odds": -282,
+    "p": 0.757,
+    "win_p": 0.757,
+    "reasons": [
+     "the stronger team",
+     "wins inside - the glass / few 3s (beat its price 3 of 3 seasons)"
+    ]
    }
   },
   {
@@ -2230,7 +2476,7 @@
     "market": "spread",
     "line": 1.5,
     "odds": -185,
-    "p": 0.615,
+    "p": 0.614,
     "win_p": 0.396,
     "reasons": []
    }
@@ -2257,8 +2503,8 @@
     "opp": "Devils",
     "market": "spread",
     "line": 1.5,
-    "odds": -185,
-    "p": 0.615,
+    "odds": -192,
+    "p": 0.614,
     "win_p": 0.396,
     "reasons": []
    }
@@ -2269,8 +2515,8 @@
    "emoji": "\ud83c\udfd2",
    "h1": {
     "team": "Red Wings",
-    "p": 0.401,
-    "tie": 0.297,
+    "p": 0.407,
+    "tie": 0.296,
     "name": "1st period"
    },
    "sport": "NHL",
@@ -2278,17 +2524,21 @@
    "start": "2026-12-23T00:00Z",
    "away": "Maple Leafs",
    "home": "Red Wings",
-   "why": "no_value",
+   "why": "tight",
    "board": null,
    "lean": {
-    "team": "Maple Leafs",
-    "opp": "Red Wings",
-    "market": "spread",
-    "line": 1.5,
-    "odds": -205,
-    "p": 0.62,
-    "win_p": 0.401,
-    "reasons": []
+    "team": "Red Wings",
+    "opp": "Maple Leafs",
+    "market": "ml",
+    "line": null,
+    "odds": -155,
+    "p": 0.617,
+    "win_p": 0.617,
+    "reasons": [
+     "sharp money moving this way",
+     "the stronger team",
+     "opponent drama: family/personal"
+    ]
    }
   },
   {
