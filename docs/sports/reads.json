@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-21T19:59Z",
+ "updated": "2026-12-21T20:04Z",
  "games": [
   {
    "id": "ncaaf:401874407",
@@ -131,8 +131,8 @@
    "away": "William Carey",
    "home": "Troy",
    "h1": null,
-   "why": "started",
-   "done": false,
+   "why": "final",
+   "done": true,
    "board": null,
    "lean": null
   },
@@ -263,6 +263,51 @@
    "start": "2026-12-21T19:30Z",
    "away": "W Michigan",
    "home": "Texas St",
+   "h1": null,
+   "why": "started",
+   "done": false,
+   "board": null,
+   "lean": null
+  },
+  {
+   "id": "ncaab:401909757",
+   "league": "ncaab",
+   "emoji": "\ud83c\udfc0",
+   "sport": "College Basketball",
+   "season": "regular season",
+   "start": "2026-12-21T20:00Z",
+   "away": "Ozarks (MO)",
+   "home": "Baylor",
+   "h1": null,
+   "why": "started",
+   "done": false,
+   "board": null,
+   "lean": null
+  },
+  {
+   "id": "ncaab:401928628",
+   "league": "ncaab",
+   "emoji": "\ud83c\udfc0",
+   "sport": "College Basketball",
+   "season": "regular season",
+   "start": "2026-12-21T20:00Z",
+   "away": "UIC",
+   "home": "Missouri St",
+   "h1": null,
+   "why": "started",
+   "done": false,
+   "board": null,
+   "lean": null
+  },
+  {
+   "id": "ncaab:401919027",
+   "league": "ncaab",
+   "emoji": "\ud83c\udfc0",
+   "sport": "College Basketball",
+   "season": "regular season",
+   "start": "2026-12-21T20:00Z",
+   "away": "UNC Asheville",
+   "home": "UAB",
    "h1": null,
    "why": "started",
    "done": false,
@@ -568,7 +613,7 @@
    "emoji": "\ud83c\udfc0",
    "h1": {
     "team": "Alabama",
-    "p": 0.507,
+    "p": 0.514,
     "tie": 0.043,
     "name": "1st half"
    },
@@ -584,12 +629,13 @@
     "opp": "Iowa",
     "market": "ml",
     "line": null,
-    "odds": -129,
-    "p": 0.539,
-    "win_p": 0.539,
+    "odds": -134,
+    "p": 0.548,
+    "win_p": 0.548,
     "reasons": [
      "the stronger team",
-     "a small favorite away from home in Nov-Dec - those lose to their price (8 of 8 seasons)"
+     "a small favorite away from home in Nov-Dec - those lose to their price (8 of 8 seasons)",
+     "our efficiency ratings have this one a lot closer than the price - favorites like that lost to their price 8 of 8 seasons"
     ]
    }
   },
