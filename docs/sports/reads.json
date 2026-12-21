@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-21T18:54Z",
+ "updated": "2026-12-21T19:03Z",
  "games": [
   {
    "id": "ncaaf:401874407",
@@ -41,8 +41,8 @@
    "away": "Carolina U",
    "home": "UNC Greensboro",
    "h1": null,
-   "why": "started",
-   "done": false,
+   "why": "final",
+   "done": true,
    "board": null,
    "lean": null
   },
@@ -71,8 +71,8 @@
    "away": "Toccoa Falls",
    "home": "Winthrop",
    "h1": null,
-   "why": "started",
-   "done": false,
+   "why": "final",
+   "done": true,
    "board": null,
    "lean": null
   },
@@ -137,6 +137,36 @@
    "lean": null
   },
   {
+   "id": "ncaab:401921112",
+   "league": "ncaab",
+   "emoji": "\ud83c\udfc0",
+   "sport": "College Basketball",
+   "season": "regular season",
+   "start": "2026-12-21T19:00Z",
+   "away": "IU Columbus",
+   "home": "Bellarmine",
+   "h1": null,
+   "why": "started",
+   "done": false,
+   "board": null,
+   "lean": null
+  },
+  {
+   "id": "ncaab:401919791",
+   "league": "ncaab",
+   "emoji": "\ud83c\udfc0",
+   "sport": "College Basketball",
+   "season": "regular season",
+   "start": "2026-12-21T19:00Z",
+   "away": "Le Moyne",
+   "home": "Notre Dame",
+   "h1": null,
+   "why": "started",
+   "done": false,
+   "board": null,
+   "lean": null
+  },
+  {
    "id": "ncaab:401920814",
    "league": "ncaab",
    "emoji": "\ud83c\udfc0",
@@ -165,32 +195,19 @@
    }
   },
   {
-   "id": "ncaaf:401874408",
-   "league": "ncaaf",
-   "emoji": "\ud83c\udfc8",
-   "h1": {
-    "team": "Texas St",
-    "p": 0.704,
-    "tie": 0.029,
-    "name": "1st half"
-   },
-   "sport": "College Football",
-   "season": "playoffs",
-   "start": "2026-12-21T19:30Z",
-   "away": "W Michigan",
-   "home": "Texas St",
-   "why": "coin_flip",
+   "id": "ncaab:401932195",
+   "league": "ncaab",
+   "emoji": "\ud83c\udfc0",
+   "sport": "College Basketball",
+   "season": "regular season",
+   "start": "2026-12-21T19:00Z",
+   "away": "Trinity Co Jax",
+   "home": "FIU",
+   "h1": null,
+   "why": "started",
+   "done": false,
    "board": null,
-   "lean": {
-    "team": "W Michigan",
-    "opp": "Texas St",
-    "market": "spread",
-    "line": 14.5,
-    "odds": -110,
-    "p": 0.514,
-    "win_p": 0.211,
-    "reasons": []
-   }
+   "lean": null
   },
   {
    "id": "ncaab:401911343",
@@ -1615,8 +1632,8 @@
    "emoji": "\ud83c\udfc0",
    "h1": {
     "team": "Illinois St",
-    "p": 0.707,
-    "tie": 0.036,
+    "p": 0.7,
+    "tie": 0.037,
     "name": "1st half"
    },
    "sport": "College Basketball",
@@ -1630,10 +1647,10 @@
     "team": "Belmont",
     "opp": "Illinois St",
     "market": "spread",
-    "line": 8.5,
-    "odds": -112,
-    "p": 0.541,
-    "win_p": 0.214,
+    "line": 7.5,
+    "odds": -110,
+    "p": 0.535,
+    "win_p": 0.223,
     "reasons": []
    }
   },
