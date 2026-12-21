@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-21T18:20Z",
+ "updated": "2026-12-21T18:26Z",
  "games": [
   {
    "id": "ncaaf:401874407",
@@ -137,154 +137,31 @@
    "lean": null
   },
   {
-   "id": "ncaab:401928392",
-   "league": "ncaab",
-   "emoji": "\ud83c\udfc0",
-   "h1": {
-    "team": "App State",
-    "p": 0.589,
-    "tie": 0.042,
-    "name": "1st half"
-   },
-   "sport": "College Basketball",
-   "season": "regular season",
-   "start": "2026-12-21T19:00Z",
-   "away": "App State",
-   "home": "Grambling",
-   "why": "tight",
-   "board": null,
-   "lean": {
-    "team": "App State",
-    "opp": "Grambling",
-    "market": "ml",
-    "line": null,
-    "odds": -195,
-    "p": 0.646,
-    "win_p": 0.646,
-    "reasons": [
-     "the stronger team",
-     "their top scorer Isaiah Miranda (15.8 a game) missed their last game - the books under-price that (4 of 4 seasons)"
-    ]
-   }
-  },
-  {
-   "id": "nhl:401892978",
-   "league": "nhl",
-   "emoji": "\ud83c\udfd2",
-   "h1": {
-    "team": "Capitals",
-    "p": 0.395,
-    "tie": 0.297,
-    "name": "1st period"
-   },
-   "sport": "NHL",
-   "season": "regular season",
-   "start": "2026-12-21T19:00Z",
-   "away": "Capitals",
-   "home": "Maple Leafs",
-   "why": "no_value",
-   "board": null,
-   "lean": {
-    "team": "Maple Leafs",
-    "opp": "Capitals",
-    "market": "spread",
-    "line": 1.5,
-    "odds": -198,
-    "p": 0.625,
-    "win_p": 0.406,
-    "reasons": []
-   }
-  },
-  {
-   "id": "ncaab:401919791",
-   "league": "ncaab",
-   "emoji": "\ud83c\udfc0",
-   "h1": {
-    "team": "Notre Dame",
-    "p": 0.941,
-    "tie": 0.012,
-    "name": "1st half"
-   },
-   "sport": "College Basketball",
-   "season": "regular season",
-   "start": "2026-12-21T19:00Z",
-   "away": "Le Moyne",
-   "home": "Notre Dame",
-   "why": "coin_flip",
-   "board": null,
-   "lean": {
-    "team": "Le Moyne",
-    "opp": "Notre Dame",
-    "market": "spread",
-    "line": 26.5,
-    "odds": -114,
-    "p": 0.528,
-    "win_p": 0.017,
-    "reasons": [
-     "Notre Dame haven't played in 9 days, we played 3 days ago - a home team off a week-plus hosting a team in rhythm lost -14% against the number (8 of 8 seasons)"
-    ]
-   }
-  },
-  {
-   "id": "ncaab:401923310",
-   "league": "ncaab",
-   "emoji": "\ud83c\udfc0",
-   "h1": {
-    "team": "Merrimack",
-    "p": 0.671,
-    "tie": 0.038,
-    "name": "1st half"
-   },
-   "sport": "College Basketball",
-   "season": "regular season",
-   "start": "2026-12-21T19:00Z",
-   "away": "Merrimack",
-   "home": "Maine",
-   "why": "tight",
-   "board": null,
-   "lean": {
-    "team": "Merrimack",
-    "opp": "Maine",
-    "market": "ml",
-    "line": null,
-    "odds": -287,
-    "p": 0.747,
-    "win_p": 0.747,
-    "reasons": [
-     "the stronger team",
-     "the turnover matchup is ours by 8.4 a 100 possessions (what each team forces against what it gives away) - the dog on the wrong end of that lost -17% to its price (5 of 5 seasons)"
-    ]
-   }
-  },
-  {
    "id": "ncaab:401920814",
    "league": "ncaab",
    "emoji": "\ud83c\udfc0",
-   "h1": {
-    "team": "Texas A&M",
-    "p": 0.939,
-    "tie": 0.012,
-    "name": "1st half"
-   },
    "sport": "College Basketball",
    "season": "regular season",
    "start": "2026-12-21T19:00Z",
    "away": "North Florida",
    "home": "Texas A&M",
+   "h1": null,
    "why": "on_board",
+   "done": false,
    "board": "play",
    "lean": {
     "team": "North Florida",
     "opp": "Texas A&M",
     "market": "spread",
-    "line": 31.5,
-    "odds": -112,
-    "p": 0.563,
-    "win_p": 0.018,
+    "line": 32.5,
+    "odds": -110,
+    "p": 0.569,
+    "win_p": 0.569,
     "reasons": [
      "sharp money moving this way",
      "their top scorer PJ Haggerty (20.1 a game) missed their last game - the books under-price that (4 of 4 seasons)"
-    ]
+    ],
+    "result": null
    }
   },
   {
@@ -568,7 +445,7 @@
     "opp": "Purdue",
     "market": "spread",
     "line": 22.5,
-    "odds": -107,
+    "odds": -114,
     "p": 0.514,
     "win_p": 0.022,
     "reasons": [
@@ -1370,7 +1247,7 @@
    "emoji": "\ud83c\udfc0",
    "h1": {
     "team": "Trail Blazers",
-    "p": 0.617,
+    "p": 0.618,
     "tie": 0.035,
     "name": "1st half"
    },
@@ -1402,7 +1279,7 @@
    "emoji": "\ud83c\udfc0",
    "h1": {
     "team": "Spurs",
-    "p": 0.638,
+    "p": 0.641,
     "tie": 0.034,
     "name": "1st half"
    },
@@ -1417,10 +1294,10 @@
     "team": "Spurs",
     "opp": "Bucks",
     "market": "spread",
-    "line": -8.5,
-    "odds": -114,
+    "line": -9.5,
+    "odds": -108,
     "p": 0.5,
-    "win_p": 0.726,
+    "win_p": 0.729,
     "reasons": [
      "the stronger team"
     ]
@@ -1464,7 +1341,7 @@
    "emoji": "\ud83c\udfc0",
    "h1": {
     "team": "Grizzlies",
-    "p": 0.566,
+    "p": 0.573,
     "tie": 0.036,
     "name": "1st half"
    },
@@ -1480,13 +1357,13 @@
     "opp": "Pelicans",
     "market": "ml",
     "line": null,
-    "odds": -183,
-    "p": 0.631,
-    "win_p": 0.631,
+    "odds": -191,
+    "p": 0.64,
+    "win_p": 0.64,
     "reasons": [
      "the stronger team",
-     "wins inside - the glass / few 3s (beat its price 3 of 3 seasons)",
-     "they just lost Trey Murphy III (33.6 minutes a night) to another team - a team short a rotation man falls short of its number for about 10 games"
+     "sharp money moving this way",
+     "wins inside - the glass / few 3s (beat its price 3 of 3 seasons)"
     ]
    }
   },
@@ -2011,8 +1888,8 @@
    "emoji": "\ud83c\udfd2",
    "h1": {
     "team": "Lightning",
-    "p": 0.436,
-    "tie": 0.292,
+    "p": 0.43,
+    "tie": 0.293,
     "name": "1st period"
    },
    "sport": "NHL",
@@ -2027,9 +1904,9 @@
     "opp": "Blues",
     "market": "ml",
     "line": null,
-    "odds": -233,
-    "p": 0.673,
-    "win_p": 0.673,
+    "odds": -218,
+    "p": 0.661,
+    "win_p": 0.661,
     "reasons": []
    }
   },
@@ -2123,8 +2000,8 @@
    "emoji": "\ud83c\udfd2",
    "h1": {
     "team": "Red Wings",
-    "p": 0.38,
-    "tie": 0.299,
+    "p": 0.385,
+    "tie": 0.298,
     "name": "1st period"
    },
    "sport": "NHL",
@@ -2140,8 +2017,8 @@
     "market": "spread",
     "line": 1.5,
     "odds": -205,
-    "p": 0.661,
-    "win_p": 0.442,
+    "p": 0.652,
+    "win_p": 0.433,
     "reasons": []
    }
   },
