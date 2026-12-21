@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-21T02:13Z",
+ "updated": "2026-12-21T02:28Z",
  "games": [
   {
    "id": "nhl:401891811",
@@ -973,8 +973,8 @@
    "away": "Spurs",
    "home": "Pelicans",
    "h1": null,
-   "why": "started",
-   "done": false,
+   "why": "final",
+   "done": true,
    "board": null,
    "lean": null
   },
@@ -988,8 +988,8 @@
    "away": "Thunder",
    "home": "Hawks",
    "h1": null,
-   "why": "started",
-   "done": false,
+   "why": "final",
+   "done": true,
    "board": null,
    "lean": null
   },
@@ -1082,70 +1082,6 @@
    "done": false,
    "board": null,
    "lean": null
-  },
-  {
-   "id": "nba:401910158",
-   "league": "nba",
-   "emoji": "\ud83c\udfc0",
-   "h1": {
-    "team": "Pacers",
-    "p": 0.571,
-    "tie": 0.036,
-    "name": "1st half"
-   },
-   "sport": "NBA",
-   "season": "regular season",
-   "start": "2026-12-21T03:00Z",
-   "away": "Pacers",
-   "home": "Clippers",
-   "why": "tight",
-   "board": null,
-   "lean": {
-    "team": "Pacers",
-    "opp": "Clippers",
-    "market": "ml",
-    "line": null,
-    "odds": -190,
-    "p": 0.629,
-    "win_p": 0.629,
-    "reasons": [
-     "the stronger team",
-     "sharp money moving this way",
-     "they just lost Rui Hachimura (30.4 minutes a night) to another team - a team short a rotation man falls short of its number for about 10 games"
-    ]
-   }
-  },
-  {
-   "id": "ncaab:401929008",
-   "league": "ncaab",
-   "emoji": "\ud83c\udfc0",
-   "h1": {
-    "team": "Hawai'i",
-    "p": 0.513,
-    "tie": 0.043,
-    "name": "1st half"
-   },
-   "sport": "College Basketball",
-   "season": "regular season",
-   "start": "2026-12-21T03:00Z",
-   "away": "UC Irvine",
-   "home": "Hawai'i",
-   "why": "coin_flip",
-   "board": null,
-   "lean": {
-    "team": "Hawai'i",
-    "opp": "UC Irvine",
-    "market": "ml",
-    "line": null,
-    "odds": -130,
-    "p": 0.546,
-    "win_p": 0.546,
-    "reasons": [
-     "sharp money moving this way",
-     "rolling off a blowout win",
-     "opponent's body clock is off"
-    ]
-   }
   },
   {
    "id": "ncaaf:401874407",
