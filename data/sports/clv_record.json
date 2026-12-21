@@ -1,39 +1,39 @@
 {
  "all": {
-  "n": 218,
-  "beat": 84,
-  "same": 82,
-  "worse": 52,
-  "avg_pts": 0.42
+  "n": 223,
+  "beat": 86,
+  "same": 83,
+  "worse": 54,
+  "avg_pts": 0.57
  },
  "unit_plays": {
-  "n": 218,
-  "beat": 84,
-  "same": 82,
-  "worse": 52,
-  "avg_pts": 0.42
+  "n": 223,
+  "beat": 86,
+  "same": 83,
+  "worse": 54,
+  "avg_pts": 0.57
  },
  "by_kind": {
   "dog": {
-   "n": 46,
+   "n": 47,
    "beat": 13,
    "same": 21,
-   "worse": 12,
-   "avg_pts": 0.17
+   "worse": 13,
+   "avg_pts": 0.15
   },
   "lock": {
-   "n": 18,
+   "n": 19,
    "beat": 10,
    "same": 4,
-   "worse": 4,
-   "avg_pts": 1.01
+   "worse": 5,
+   "avg_pts": 0.94
   },
   "play": {
-   "n": 153,
-   "beat": 61,
-   "same": 56,
+   "n": 156,
+   "beat": 63,
+   "same": 57,
    "worse": 36,
-   "avg_pts": 0.43
+   "avg_pts": 0.65
   },
   "solo": {
    "n": 1,
@@ -59,11 +59,11 @@
    "avg_pts": 1.0
   },
   "ncaab": {
-   "n": 55,
-   "beat": 25,
-   "same": 16,
+   "n": 57,
+   "beat": 26,
+   "same": 17,
    "worse": 14,
-   "avg_pts": 0.44
+   "avg_pts": 1.02
   },
   "ncaaf": {
    "n": 45,
@@ -73,27 +73,27 @@
    "avg_pts": 0.17
   },
   "nfl": {
-   "n": 17,
+   "n": 19,
    "beat": 8,
    "same": 5,
-   "worse": 4,
-   "avg_pts": 0.56
+   "worse": 6,
+   "avg_pts": 0.44
   },
   "nhl": {
-   "n": 72,
-   "beat": 25,
+   "n": 73,
+   "beat": 26,
    "same": 29,
    "worse": 18,
-   "avg_pts": 0.31
+   "avg_pts": 0.32
   }
  },
  "lock_by_size": {
   "\u00bdu": {
-   "n": 11,
+   "n": 12,
    "beat": 5,
    "same": 3,
-   "worse": 3,
-   "avg_pts": 0.53
+   "worse": 4,
+   "avg_pts": 0.46
   },
   "1-2u": {
    "n": 4,
@@ -118,10 +118,10 @@
   }
  },
  "spreads_moved": {
-  "n": 18,
+  "n": 19,
   "beat": 13,
-  "worse": 5,
-  "avg_line_pts": 0.61,
+  "worse": 6,
+  "avg_line_pts": 0.53,
   "picks": [
    {
     "date": "2026-11-20",
@@ -328,6 +328,19 @@
     "close_line": 5.5,
     "close": -106,
     "line_pts": 1.0,
+    "units": 0.5,
+    "result": "lost"
+   },
+   {
+    "date": "2026-12-20",
+    "kind": "play",
+    "league": "ncaab",
+    "team": "North Texas",
+    "line": -10.5,
+    "odds": -111,
+    "close_line": -9.5,
+    "close": -113,
+    "line_pts": -1.0,
     "units": 0.5,
     "result": "lost"
    },
@@ -3411,6 +3424,76 @@
    "pts": -2.2,
    "units": 0.5,
    "result": "won"
+  },
+  {
+   "date": "2026-12-20",
+   "kind": "dog",
+   "lean": false,
+   "league": "nfl",
+   "team": "Cowboys",
+   "market": "ml",
+   "line": null,
+   "odds": 181,
+   "close": 188,
+   "pts": -0.9,
+   "units": 0.5,
+   "result": "lost"
+  },
+  {
+   "date": "2026-12-20",
+   "kind": "lock",
+   "lean": false,
+   "league": "nfl",
+   "team": "Steelers",
+   "market": "ml",
+   "line": null,
+   "odds": -144,
+   "close": -142,
+   "pts": -0.3,
+   "units": 0.5,
+   "result": "push"
+  },
+  {
+   "date": "2026-12-20",
+   "kind": "play",
+   "lean": false,
+   "league": "nhl",
+   "team": "Ducks",
+   "market": "ml",
+   "line": null,
+   "odds": 120,
+   "close": 114,
+   "pts": 1.3,
+   "units": 2.0,
+   "result": "lost"
+  },
+  {
+   "date": "2026-12-20",
+   "kind": "play",
+   "lean": false,
+   "league": "ncaab",
+   "team": "FAU",
+   "market": "ml",
+   "line": null,
+   "odds": 187,
+   "close": -219,
+   "pts": 33.8,
+   "units": 1.0,
+   "result": "lost"
+  },
+  {
+   "date": "2026-12-20",
+   "kind": "play",
+   "lean": false,
+   "league": "ncaab",
+   "team": "Utah Tech",
+   "market": "ml",
+   "line": null,
+   "odds": 324,
+   "close": 324,
+   "pts": 0.0,
+   "units": 1.0,
+   "result": "lost"
   }
  ]
 }
