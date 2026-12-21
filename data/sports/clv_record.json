@@ -1,25 +1,25 @@
 {
  "all": {
-  "n": 219,
+  "n": 221,
   "beat": 84,
-  "same": 82,
-  "worse": 53,
-  "avg_pts": 0.42
+  "same": 83,
+  "worse": 54,
+  "avg_pts": 0.41
  },
  "unit_plays": {
-  "n": 219,
+  "n": 221,
   "beat": 84,
-  "same": 82,
-  "worse": 53,
-  "avg_pts": 0.42
+  "same": 83,
+  "worse": 54,
+  "avg_pts": 0.41
  },
  "by_kind": {
   "dog": {
-   "n": 46,
+   "n": 47,
    "beat": 13,
    "same": 21,
-   "worse": 12,
-   "avg_pts": 0.17
+   "worse": 13,
+   "avg_pts": 0.15
   },
   "lock": {
    "n": 19,
@@ -29,9 +29,9 @@
    "avg_pts": 0.94
   },
   "play": {
-   "n": 153,
+   "n": 154,
    "beat": 61,
-   "same": 56,
+   "same": 57,
    "worse": 36,
    "avg_pts": 0.43
   },
@@ -59,9 +59,9 @@
    "avg_pts": 1.0
   },
   "ncaab": {
-   "n": 55,
+   "n": 56,
    "beat": 25,
-   "same": 16,
+   "same": 17,
    "worse": 14,
    "avg_pts": 0.44
   },
@@ -73,11 +73,11 @@
    "avg_pts": 0.17
   },
   "nfl": {
-   "n": 18,
+   "n": 19,
    "beat": 8,
    "same": 5,
-   "worse": 5,
-   "avg_pts": 0.52
+   "worse": 6,
+   "avg_pts": 0.44
   },
   "nhl": {
    "n": 72,
@@ -3427,6 +3427,20 @@
   },
   {
    "date": "2026-12-20",
+   "kind": "dog",
+   "lean": false,
+   "league": "nfl",
+   "team": "Cowboys",
+   "market": "ml",
+   "line": null,
+   "odds": 181,
+   "close": 188,
+   "pts": -0.9,
+   "units": 0.5,
+   "result": "lost"
+  },
+  {
+   "date": "2026-12-20",
    "kind": "lock",
    "lean": false,
    "league": "nfl",
@@ -3438,6 +3452,20 @@
    "pts": -0.3,
    "units": 0.5,
    "result": "push"
+  },
+  {
+   "date": "2026-12-20",
+   "kind": "play",
+   "lean": false,
+   "league": "ncaab",
+   "team": "Utah Tech",
+   "market": "ml",
+   "line": null,
+   "odds": 324,
+   "close": 324,
+   "pts": 0.0,
+   "units": 1.0,
+   "result": "lost"
   }
  ]
 }
