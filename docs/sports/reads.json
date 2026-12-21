@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-21T16:54Z",
+ "updated": "2026-12-21T17:32Z",
  "games": [
   {
    "id": "ncaaf:401874407",
@@ -25,6 +25,51 @@
    "start": "2026-12-21T16:00Z",
    "away": "UMass Boston",
    "home": "UMass",
+   "h1": null,
+   "why": "started",
+   "done": false,
+   "board": null,
+   "lean": null
+  },
+  {
+   "id": "ncaab:401926185",
+   "league": "ncaab",
+   "emoji": "\ud83c\udfc0",
+   "sport": "College Basketball",
+   "season": "regular season",
+   "start": "2026-12-21T17:00Z",
+   "away": "Carolina U",
+   "home": "UNC Greensboro",
+   "h1": null,
+   "why": "started",
+   "done": false,
+   "board": null,
+   "lean": null
+  },
+  {
+   "id": "ncaab:401924996",
+   "league": "ncaab",
+   "emoji": "\ud83c\udfc0",
+   "sport": "College Basketball",
+   "season": "regular season",
+   "start": "2026-12-21T17:00Z",
+   "away": "LSU N Orleans",
+   "home": "Incarnate Word",
+   "h1": null,
+   "why": "started",
+   "done": false,
+   "board": null,
+   "lean": null
+  },
+  {
+   "id": "ncaab:401925715",
+   "league": "ncaab",
+   "emoji": "\ud83c\udfc0",
+   "sport": "College Basketball",
+   "season": "regular season",
+   "start": "2026-12-21T17:00Z",
+   "away": "Toccoa Falls",
+   "home": "Winthrop",
    "h1": null,
    "why": "started",
    "done": false,
@@ -68,8 +113,8 @@
    "emoji": "\ud83c\udfd2",
    "h1": {
     "team": "Capitals",
-    "p": 0.39,
-    "tie": 0.298,
+    "p": 0.395,
+    "tie": 0.297,
     "name": "1st period"
    },
    "sport": "NHL",
@@ -84,9 +129,9 @@
     "opp": "Capitals",
     "market": "spread",
     "line": 1.5,
-    "odds": -205,
-    "p": 0.636,
-    "win_p": 0.417,
+    "odds": -198,
+    "p": 0.625,
+    "win_p": 0.406,
     "reasons": []
    }
   },
@@ -111,9 +156,9 @@
     "team": "Le Moyne",
     "opp": "Notre Dame",
     "market": "spread",
-    "line": 27.5,
-    "odds": -116,
-    "p": 0.534,
+    "line": 26.5,
+    "odds": -114,
+    "p": 0.528,
     "win_p": 0.017,
     "reasons": [
      "Notre Dame haven't played in 9 days, we played 3 days ago - a home team off a week-plus hosting a team in rhythm lost -14% against the number (8 of 8 seasons)"
@@ -172,9 +217,9 @@
     "team": "North Florida",
     "opp": "Texas A&M",
     "market": "spread",
-    "line": 32.5,
-    "odds": -110,
-    "p": 0.569,
+    "line": 31.5,
+    "odds": -112,
+    "p": 0.563,
     "win_p": 0.018,
     "reasons": [
      "sharp money moving this way",
@@ -306,7 +351,7 @@
    "emoji": "\ud83c\udfc0",
    "h1": {
     "team": "UAB",
-    "p": 0.806,
+    "p": 0.803,
     "tie": 0.029,
     "name": "1st half"
    },
@@ -322,9 +367,9 @@
     "opp": "UNC Asheville",
     "market": "spread",
     "line": -10.5,
-    "odds": -117,
+    "odds": -111,
     "p": 0.515,
-    "win_p": 0.889,
+    "win_p": 0.885,
     "reasons": [
      "the stronger team",
      "opponent's body clock is off",
@@ -508,8 +553,8 @@
    "emoji": "\ud83c\udfc0",
    "h1": {
     "team": "Virginia Tech",
-    "p": 0.939,
-    "tie": 0.012,
+    "p": 0.932,
+    "tie": 0.013,
     "name": "1st half"
    },
    "sport": "College Basketball",
@@ -524,9 +569,9 @@
     "opp": "Virginia Tech",
     "market": "spread",
     "line": 27.5,
-    "odds": -104,
+    "odds": -109,
     "p": 0.539,
-    "win_p": 0.018,
+    "win_p": 0.021,
     "reasons": [
      "off a tune-up against a school that isn't Division I while Virginia Tech just played a real game - teams in that spot beat the spread in 8 of 9 seasons"
     ]
@@ -678,7 +723,7 @@
     "opp": "Blue Jackets",
     "market": "spread",
     "line": 1.5,
-    "odds": -285,
+    "odds": -270,
     "p": 0.669,
     "win_p": 0.452,
     "reasons": []
@@ -690,8 +735,8 @@
    "emoji": "\ud83c\udfd2",
    "h1": {
     "team": "Panthers",
-    "p": 0.419,
-    "tie": 0.295,
+    "p": 0.43,
+    "tie": 0.293,
     "name": "1st period"
    },
    "sport": "NHL",
@@ -706,10 +751,12 @@
     "opp": "Blues",
     "market": "ml",
     "line": null,
-    "odds": -198,
-    "p": 0.641,
-    "win_p": 0.641,
-    "reasons": []
+    "odds": -218,
+    "p": 0.661,
+    "win_p": 0.661,
+    "reasons": [
+     "sharp money moving this way"
+    ]
    }
   },
   {
@@ -809,7 +856,7 @@
    "emoji": "\ud83c\udfc0",
    "h1": {
     "team": "Monmouth",
-    "p": 0.495,
+    "p": 0.489,
     "tie": 0.044,
     "name": "1st half"
    },
@@ -825,9 +872,9 @@
     "opp": "Monmouth",
     "market": "spread",
     "line": 1.5,
-    "odds": -132,
+    "odds": -123,
     "p": 0.535,
-    "win_p": 0.489,
+    "win_p": 0.495,
     "reasons": [
      "off a tune-up against a school that isn't Division I while Monmouth just played a real game - teams in that spot beat the spread in 8 of 9 seasons",
      "out-rebounding people by +5.4 a game to their -2.8 - the books don't price the glass (5 of 5 seasons)"
@@ -1468,7 +1515,7 @@
     "opp": "New Mexico",
     "market": "spread",
     "line": 1.5,
-    "odds": -119,
+    "odds": -113,
     "p": 0.552,
     "win_p": 0.485,
     "reasons": [
@@ -1604,7 +1651,7 @@
    "emoji": "\ud83c\udfc8",
    "h1": {
     "team": "Chiefs",
-    "p": 0.665,
+    "p": 0.666,
     "tie": 0.035,
     "name": "1st half"
    },
@@ -1622,7 +1669,7 @@
     "line": 10.5,
     "odds": -109,
     "p": 0.529,
-    "win_p": 0.235,
+    "win_p": 0.234,
     "reasons": []
    }
   },
@@ -1632,7 +1679,7 @@
    "emoji": "\ud83c\udfc0",
    "h1": {
     "team": "Illinois St",
-    "p": 0.695,
+    "p": 0.702,
     "tie": 0.037,
     "name": "1st half"
    },
@@ -1650,7 +1697,7 @@
     "line": 7.5,
     "odds": -105,
     "p": 0.535,
-    "win_p": 0.228,
+    "win_p": 0.22,
     "reasons": []
    }
   },
