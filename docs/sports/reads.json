@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-21T05:18Z",
+ "updated": "2026-12-21T05:40Z",
  "games": [
   {
    "id": "nhl:401891811",
@@ -1108,8 +1108,8 @@
    "away": "Pacers",
    "home": "Clippers",
    "h1": null,
-   "why": "started",
-   "done": false,
+   "why": "final",
+   "done": true,
    "board": null,
    "lean": null
   },
@@ -2714,9 +2714,10 @@
     "line": -10.5,
     "odds": -111,
     "p": 0.5,
-    "win_p": 0.744,
+    "win_p": 0.745,
     "reasons": [
-     "the stronger team"
+     "the stronger team",
+     "opponent on a back-to-back"
     ]
    }
   },
@@ -2726,7 +2727,7 @@
    "emoji": "\ud83c\udfc0",
    "h1": {
     "team": "Nuggets",
-    "p": 0.656,
+    "p": 0.657,
     "tie": 0.033,
     "name": "1st half"
    },
@@ -2744,9 +2745,10 @@
     "line": -8.5,
     "odds": -110,
     "p": 0.5,
-    "win_p": 0.727,
+    "win_p": 0.749,
     "reasons": [
      "the stronger team",
+     "opponent on a back-to-back",
      "they just lost Rui Hachimura (30.4 minutes a night) to another team - a team short a rotation man falls short of its number for about 10 games"
     ]
    }
