@@ -36980,6 +36980,92 @@ def test_daily_1220_the_regression_pair_is_a_stack_lead_and_moves_nothing():
     assert sports.ncaab_spread_stack(pair) == before and "stack_pair" not in pair                            # a log, never a stamp the board reads
 
 
+def test_daily_1221_board_check_the_better_team_is_never_said_while_our_men_who_matter_sit():
+    """12/21 board check (the ⭐ Knicks +105 card): "💪 Knicks (15-13) vs Cavaliers (12-17) — the better team is on our
+    side" sat under a header with Jalen Brunson (their top scorer, 25 a game) and four more guards out. "The better
+    team / squad" said of OUR side fights its own card like "deep squad" does while our men who matter sit - the line
+    comes off (the card refills); with nobody who matters out it stands; a plain record line stands; their side's
+    name alone never trips it."""
+    import sports_card_check as cc
+    leg = {"team": "Knicks", "opp": "Cavaliers", "league": "nba"}
+    line = "💪 Knicks (15-13) vs Cavaliers (12-17) — the better team is on our side."
+    assert cc.BETTER_FIGHTS
+    assert cc.fights(line, leg, 4.0) == ("", cc.Q_FIGHTS)
+    for other in ("💪 15-13 against 12-17: Knicks been the better team.", "💪 Knicks 15-13, Cavaliers 12-17. Better squad on our side.",
+                  "💪 Knicks 15-13 against the Cavaliers' 12-17. Levels to this shit."):
+        assert cc.fights(other, leg, cc.HURT_CLEAR) == ("", cc.Q_FIGHTS), other
+    assert cc.fights(line, leg, 0.0) == (line, "")                       # nobody who matters out: the line stands
+    assert cc.fights(line, leg, 1.0) == (line, "")                       # one bench regular out is not "our men who matter"
+    plain = "💪 Records say it: Knicks 15-13, Cavaliers 12-17."
+    assert cc.fights(plain, leg, 4.0) == (plain, "")                     # the records with no claim are a fact
+    stat = "📊 This season: Knicks plus 3 a game on the scoreboard, Cavaliers minus 2."
+    assert cc.fights(stat, leg, 4.0) == (stat, "")
+    st = {"ours": ["Jalen Brunson"], "theirs": [], "men": ["Jalen Brunson"], "ours_w": 4.0, "theirs_w": 0.0, "inj_ok": False}
+    assert cc.coherent_line(line, leg, {"lean": False, "thin": False, "market": "ml"}, st) == ("", cc.Q_FIGHTS)
+    keep = cc.BETTER_FIGHTS
+    try:
+        cc.BETTER_FIGHTS = False
+        assert cc.fights(line, leg, 4.0) == (line, "")                   # the switch
+    finally:
+        cc.BETTER_FIGHTS = keep
+
+
+def test_daily_1221_a_pick_on_a_relisted_game_takes_no_close_off_the_other_teams_slot():
+    """12/21 look-back (FAU +187, 12/20): ESPN turned the neutral-site game round after the post and the prices STAYED
+    IN THEIR SLOTS - sync_sides moved the leg to follow FAU (side_moved) and the close record read the other team's
+    -219 as FAU's close: "beat the close by 33.8 points". A side-moved leg takes a close only when the price in its
+    new slot is still the same bet (a moneyline within 15 points of win chance, a spread within 6 of our number); a
+    pick'em re-listing keeps its close; a leg that never moved reads exactly as before."""
+    import sports_clv as c
+    g = {"start": "2026-12-20T23:00Z", "odds_time": "2026-12-20T22:41Z", "ml_home": 179, "ml_away": -219, "spread_home": 4.5,
+         "spread_home_odds": -103, "spread_away_odds": -117}
+    hist = {"g1": [("2026-12-20T14:18Z", 187, -229, 4.5, [-103, -117]), ("2026-12-20T22:41Z", 179, -219, 4.5, [-103, -117])]}
+    fau = {"game_id": "g1", "market": "ml", "side": "away", "odds": 187, "side_moved": "home->away"}
+    assert c.RELIST_TRUST and c.close_for(fau, g, hist) is None            # the slot holds Colorado St's price
+    assert c.close_for(fau, g, {}) is None                                 # the game file's own price the same
+    assert c.close_for(dict(fau, side_moved=None), g, hist) == -219        # a leg that never moved: as before
+    assert c.close_for({"game_id": "g1", "market": "ml", "side": "home", "odds": 187}, g, hist) == 179
+    pk = dict(fau, odds=100)                                               # a pick'em re-listing can't say - the close stays
+    assert c.close_for(pk, g, {"g1": [("2026-12-20T22:41Z", -112, -108, 0.5, [-110, -110])]}) == -108
+    sp = {"game_id": "g1", "market": "spread", "side": "away", "odds": -110, "line": 5.5, "side_moved": "home->away"}
+    assert c.spread_close(sp, g, hist) is None and c.spread_close(sp, g, {}) is None    # -4.5 in the slot against our +5.5
+    assert c.spread_close(dict(sp, line=-4.5), g, hist) == (-4.5, -117)                 # the same bet: it stands
+    assert c.spread_close(dict(sp, side_moved=None), g, hist) == (-4.5, -117)           # never moved: as before
+    picks = [{"date": "2026-12-20", "kind": "play", "status": "lost", "units": 1.0, "legs": [dict(fau, team="FAU", league="ncaab")]}]
+    st, journal = c.build(picks, {"g1": g}, hist)
+    assert st["picks"] == [] and journal[0]["close"] is None and journal[0]["beat_close_pts"] is None
+    keep = c.RELIST_TRUST
+    try:
+        c.RELIST_TRUST = False
+        assert c.close_for(fau, g, hist) == -219                           # the switch
+    finally:
+        c.RELIST_TRUST = keep
+
+
+def test_daily_1221_the_back_to_back_spot_by_the_dogs_own_top_scorers_is_two_leads_and_moves_nothing():
+    """12/21 daily studies S2 (the ⭐ Knicks +105: rested against a second-night favorite with their own top scorer
+    out): at the close the NBA dog missing its top scorer is at its price (588 of 1,723 against 588.5) and so is the
+    spot with one of its top men sitting (136 of 371 against 131.9) - no weight, no size. Two tracker LEADS from the
+    12/22 games off stamps the board already carries; the dog score and the read are untouched."""
+    import sports_leads as sl
+    assert sl.DAILY_1221_FROM == "2026-12-22" and sl.NBA_SPOT_SHORT_TAG.endswith("(lead)") and "control" in sl.NBA_SPOT_FULL_TAG
+    c = {"league": "nba", "market": "ml", "odds": 105, "start": "2026-12-23T00:00Z", "date": "2026-12-22", "rested_vs_b2b": True,
+         "absent": ["Jalen Brunson"], "dec": 2.05, "p": 0.47, "p_market": 0.467}
+    assert sl.daily_1221_tags(c, sports) == [sl.NBA_SPOT_SHORT_TAG]
+    assert sl.daily_1221_tags(dict(c, absent=[]), sports) == [sl.NBA_SPOT_FULL_TAG]
+    full = dict(c)
+    full.pop("absent")
+    assert sl.daily_1221_tags(full, sports) == [sl.NBA_SPOT_FULL_TAG]
+    for no in (dict(c, rested_vs_b2b=False), dict(c, league="nhl"), dict(c, market="spread"), dict(c, odds=-120), dict(c, odds=400),
+               dict(c, start="2026-12-22T00:00Z", date="2026-12-21")):          # not the spot / not the NBA / a favorite / before the day
+        assert sl.daily_1221_tags(no, sports) == [], no
+    before = dict(c)
+    sl.daily_1221_tags(c, sports)
+    assert c == before                                                           # a log, never a stamp the board reads
+    import inspect
+    assert "daily_1221_tags(c, sports)" in inspect.getsource(sl)
+
+
 if __name__ == "__main__":
     os.environ.pop("ODDS_API_KEY", None)                 # (11/2: tests never spend the owner's Odds API credits)
     import sports_http as _sh

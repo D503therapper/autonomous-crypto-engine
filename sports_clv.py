@@ -40,6 +40,30 @@ def _hist(path=None):
     return out
 
 
+RELIST_TRUST = True      # 🔀 12/21 daily look-back (FAU +187, 12/20 - ESPN turned the neutral-site game round after the post and
+RELIST_ML_GAP = 0.15     # the prices STAYED IN THEIR SLOTS: the record read the other team's -219 as FAU's close and wrote
+RELIST_SP_GAP = 6.0      # "beat the close by 33.8 points" on a dog that closed about +179): the standing rule - the close of
+#                          a pick on a re-listed game is not to be trusted until the prices went with their teams. A leg
+#                          whose side was moved to follow its team (sports.sync_sides -> side_moved) takes a close only when
+#                          the price in its NEW slot is still the same bet - a moneyline within 15 points of win chance of
+#                          the price we took, a spread within 6 points of our number; past that the slot holds the OTHER
+#                          team's price and there is no close (never a guess at which listing was right). False = as before.
+
+
+def relist_ok(leg, price=None, line=None):
+    """🔀 May this close stand for a pick on a re-listed game? (a leg that never moved: always)"""
+    if not RELIST_TRUST or not leg.get("side_moved"):
+        return True
+    try:
+        if price is not None and leg.get("market") == "ml":
+            return abs(1 / sd.decimal(price) - 1 / sd.decimal(leg["odds"])) <= RELIST_ML_GAP
+        if line is not None and leg.get("line") is not None:
+            return abs(float(line) - float(leg["line"])) <= RELIST_SP_GAP
+    except (TypeError, ValueError, ZeroDivisionError, KeyError):
+        return False
+    return True
+
+
 def close_for(leg, g, hist):
     """The closing price of this pick's side, or None when we can't trust one."""
     side, mk = leg.get("side"), leg.get("market")
@@ -48,9 +72,10 @@ def close_for(leg, g, hist):
         for t, h, a, _, _ in reversed(rows):
             v = sm._int(h if side == "home" else a)
             if v is not None:
-                return v
+                return v if relist_ok(leg, price=v) else None
         if g and (g.get("odds_time") or "9") <= (g.get("start") or ""):
-            return sm._int(g.get(f"ml_{side}"))
+            v = sm._int(g.get(f"ml_{side}"))
+            return v if v is None or relist_ok(leg, price=v) else None
         return None
     if mk == "spread":
         for t, h, a, sp, spo in reversed(rows):
@@ -77,10 +102,14 @@ def spread_close(leg, g, hist):
             line = float(sp) if side == "home" else -float(sp)
         except (TypeError, ValueError):
             continue
+        if not relist_ok(leg, line=line):
+            return None                                      # 🔀 12/21: the slot holds the other team's number
         return line, sm._int((spo or ["", ""])[0 if side == "home" else 1])
     if g and (g.get("odds_time") or "9") <= (g.get("start") or ""):
         try:
             line = float(g.get("spread_home")) if side == "home" else -float(g.get("spread_home"))
+            if not relist_ok(leg, line=line):
+                return None
         except (TypeError, ValueError):
             return None
         return line, sm._int(g.get(f"spread_{side}_odds"))
