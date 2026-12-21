@@ -1,29 +1,3 @@
-  (13 graded live bets were logged without a said chance - left out)
-extra edge now needed: none
-   ncaab web injuries: only 5 rows - not used
-   ncaab injury page: 21 stale rows dropped (a note dated before a game the player played since)
-   ncaab injury page: 365 schools (182 players), 365 matched, 0 unmatched
-   ncaaf web injuries: only 5 rows - not used
-   ncaaf injury page: 225 stale rows dropped (a note dated before a game the player played since)
-   ncaaf injury page: 138 schools (588 players), 138 matched, 0 unmatched
-   ncaaf web injuries: only 5 rows - not used
-   ncaaf injury page: 225 stale rows dropped (a note dated before a game the player played since)
-   ncaaf injury page: 138 schools (588 players), 138 matched, 0 unmatched
-   ncaab web injuries: only 5 rows - not used
-   ncaab injury page: 21 stale rows dropped (a note dated before a game the player played since)
-   ncaab injury page: 365 schools (182 players), 365 matched, 0 unmatched
-   no units on St John's: missing Z. Maronka, D. Freeman
-   no units on Clemson: missing H. Reynolds, Z. Foster, C. Welling, H. Huff
-   no units on Washington: missing M. Traore, W. Yates III
-   no units on Lightning: missing Yanni Gourde, Emil Lilleberg
-   🏒 units stay on Stars: missing Tyler Seguin, Radek Faksa, Tyler Myers - none of them a top ice-time man, a top scorer or the #1 goalie (weighed, never a block - 12/15)
-   🏒 units stay on Canucks: missing Jake DeBrusk, Elias Pettersson - none of them a top ice-time man, a top scorer or the #1 goalie (weighed, never a block - 12/15)
-   🏀 NBA floor: no play - Hornets +142: dog score -6.5 (the floor needs 0 or better); Magic +145: waiting on Wendell Carter Jr. (C) questionable; Bulls +197: waiting on Norman Powell (G) questionable, Jalen Smith (F) questionable, Tre Jones game-time decision; Lakers +217: waiting on Matisse Thybulle (G) questionable
-tennis sync: 74224 matches stored, 18 calls, 0 failed
-tennis study ATP: 26345 rated matches, acc 0.6455 (surface ratings alone 0.6435), loss 0.6296 vs 0.6308, own weights [-0.004, 0.826, 0.073, 0.158, 0.42, 0.05, 0.049]
-tennis study ATP life factors vs current loss 0.6296: experience 0.6289 (+0.69 mnats, z 0.8), age 0.6283 (+1.33 mnats, z 0.94), young_vs_aging 0.6293 (+0.34 mnats, z 0.84), last_match 0.6265 (+3.06 mnats, z 2.16), streaks 0.6299 (-0.27 mnats, z -0.26), first_set 0.6289 (+0.66 mnats, z 0.99), injury 0.6306 (-1.03 mnats, z -1.59), travel 0.6296 (+0.02 mnats, z 0.43) -> KEPT last_match · 2000/2000 graded matches have both ages
-tennis study WTA: 31004 rated matches, acc 0.643 (surface ratings alone 0.643), loss 0.6236 vs 0.6237, own weights [0.005, 0.905, 0.001, -0.075, 0.296, 0.024, -0.198]
-tennis study WTA life factors vs current loss 0.6236: experience 0.6214 (+2.20 mnats, z 1.27), age 0.6228 (+0.84 mnats, z 1.07), young_vs_aging 0.6233 (+0.35 mnats, z 2.35), last_match 0.6234 (+0.23 mnats, z 0.22), streaks 0.6235 (+0.14 mnats, z 0.29), first_set 0.6234 (+0.23 mnats, z 0.49), injury 0.6232 (+0.49 mnats, z 0.84), travel 0.6238 (-0.11 mnats, z -0.64) -> KEPT young_vs_aging · 2000/2000 graded matches have both ages
 tennis odds: THE ODDS API FAILED (odds api sports list: HTTP Error 401: Unauthorized)
 tennis first-set lines: 0 first-set winner markets seen (0 matches with any set market)
 tennis odds: no new prices this run - the last prices stay (odds api: odds api sports list: HTTP Error 401: Unauthorized)
@@ -2998,3 +2972,29 @@ tennis odds: no new prices this run - the last prices stay (odds api: odds api s
 source check (0.9s): plain requests answered by 245 of 248 sources - quiet: espn_depth_ncaaf, rotowire_ncaab, rotowire_ncaaf
 CARD CHECK (render) 2026-12-20: Ducks 120: our own men out inside the write-up (the 🚑 header says it once): 🔄 Update: Shakir Mukhamadullin is out for the Oilers too.
 CARD CHECK (render) 2026-12-20: North Texas -111: a record 'against teams not rated above us' that counts a non-D1 tune-up: says 1-2, against D1 teams they are 0-10 in all: 🗑️ Bethune is 1-2 against teams that ain't rated above North Texas. Trash right now.
+sync: 135410 games stored, 52 calls, 0 failed, 13s
+odds history: 0 games got odds, 55 calls, 0 failed, 5s
+player stats: 0 box scores added, 0 to fetch, 0 failed, 1s
+weather: 37 games got weather, 0 new stadiums located, 6s
+4th-down rates: 32 NFL teams
+news: 21 new drama tags
+goalies: 5 games on the page, 5 matched, 0 confirmed
+qb depth charts: {} read, 0s
+nfl starters (snap counts): 0 teams read
+nba rosters: 30 teams as of 2026-12-21, 0 failed, 1 moves: Blake Wesley 12->11
+beat the close: unit plays 86 of 223 better than the close, avg +0.6 pts
+public splits: 90 upcoming games
+   ncaaf web injuries: only 5 rows - not used
+   ncaaf injury page: 225 stale rows dropped (a note dated before a game the player played since)
+   ncaaf injury page: 138 schools (588 players), 138 matched, 0 unmatched
+⚠️ early play injury alert: John Alan Richter (QB) is out - Toledo 235 (ncaaf)
+tennis sync: 74224 matches stored, 18 calls, 0 failed
+tennis study ATP: 26345 rated matches, acc 0.6455 (surface ratings alone 0.6435), loss 0.6296 vs 0.6308, own weights [-0.004, 0.826, 0.073, 0.158, 0.42, 0.05, 0.049]
+tennis study ATP life factors vs current loss 0.6296: experience 0.6289 (+0.69 mnats, z 0.8), age 0.6283 (+1.33 mnats, z 0.94), young_vs_aging 0.6293 (+0.34 mnats, z 0.84), last_match 0.6265 (+3.06 mnats, z 2.16), streaks 0.6299 (-0.27 mnats, z -0.26), first_set 0.6289 (+0.66 mnats, z 0.99), injury 0.6306 (-1.03 mnats, z -1.59), travel 0.6296 (+0.02 mnats, z 0.43) -> KEPT last_match · 2000/2000 graded matches have both ages
+tennis study WTA: 31005 rated matches, acc 0.643 (surface ratings alone 0.643), loss 0.6236 vs 0.6237, own weights [0.005, 0.905, 0.001, -0.076, 0.296, 0.024, -0.198]
+tennis study WTA life factors vs current loss 0.6236: experience 0.6213 (+2.26 mnats, z 1.3), age 0.6228 (+0.82 mnats, z 1.04), young_vs_aging 0.6232 (+0.35 mnats, z 2.35), last_match 0.6233 (+0.24 mnats, z 0.24), streaks 0.6234 (+0.14 mnats, z 0.3), first_set 0.6233 (+0.23 mnats, z 0.5), injury 0.6231 (+0.49 mnats, z 0.84), travel 0.6237 (-0.11 mnats, z -0.64) -> KEPT young_vs_aging · 2000/2000 graded matches have both ages
+tennis odds: THE ODDS API FAILED (odds api sports list: HTTP Error 401: Unauthorized)
+tennis first-set lines: 0 first-set winner markets seen (0 matches with any set market)
+tennis odds: no new prices this run - the last prices stay (odds api: odds api sports list: HTTP Error 401: Unauthorized)
+1H line log: 56 rows (11 with a 1st-half line) from 142 AN games
+source check (2.1s): plain requests answered by 245 of 248 sources - quiet: espn_depth_ncaaf, rotowire_ncaab, rotowire_ncaaf
