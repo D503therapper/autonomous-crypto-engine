@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-21T21:37Z",
+ "updated": "2026-12-21T21:56Z",
  "games": [
   {
    "id": "ncaaf:401874407",
@@ -339,8 +339,8 @@
    "away": "UNC Asheville",
    "home": "UAB",
    "h1": null,
-   "why": "started",
-   "done": false,
+   "why": "final",
+   "done": true,
    "board": null,
    "lean": null
   },
@@ -388,38 +388,6 @@
    "done": false,
    "board": null,
    "lean": null
-  },
-  {
-   "id": "ncaab:401917583",
-   "league": "ncaab",
-   "emoji": "\ud83c\udfc0",
-   "h1": {
-    "team": "Boise St",
-    "p": 0.594,
-    "tie": 0.042,
-    "name": "1st half"
-   },
-   "sport": "College Basketball",
-   "season": "regular season",
-   "start": "2026-12-21T22:30Z",
-   "away": "Santa Clara",
-   "home": "Boise St",
-   "why": "tight",
-   "board": null,
-   "lean": {
-    "team": "Boise St",
-    "opp": "Santa Clara",
-    "market": "ml",
-    "line": null,
-    "odds": -187,
-    "p": 0.651,
-    "win_p": 0.651,
-    "reasons": [
-     "the stronger team",
-     "rolling off a blowout win",
-     "their top scorer Sash Gavalyugov (15.5 a game) missed their last game - the books under-price that (4 of 4 seasons)"
-    ]
-   }
   },
   {
    "id": "ncaab:401920347",
@@ -1037,7 +1005,7 @@
    "emoji": "\ud83c\udfc0",
    "h1": {
     "team": "Stetson",
-    "p": 0.484,
+    "p": 0.497,
     "tie": 0.044,
     "name": "1st half"
    },
@@ -1051,12 +1019,13 @@
    "lean": {
     "team": "Stetson",
     "opp": "Tarleton St",
-    "market": "spread",
-    "line": 1.5,
-    "odds": -125,
-    "p": 0.523,
-    "win_p": 0.508,
+    "market": "ml",
+    "line": null,
+    "odds": -120,
+    "p": 0.525,
+    "win_p": 0.525,
     "reasons": [
+     "sharp money moving this way",
      "opponent's body clock is off"
     ]
    }
@@ -1156,7 +1125,7 @@
    "emoji": "\ud83c\udfc0",
    "h1": {
     "team": "UT Rio Grande",
-    "p": 0.527,
+    "p": 0.52,
     "tie": 0.043,
     "name": "1st half"
    },
@@ -1172,9 +1141,9 @@
     "opp": "Lamar",
     "market": "ml",
     "line": null,
-    "odds": -133,
-    "p": 0.565,
-    "win_p": 0.565,
+    "odds": -127,
+    "p": 0.555,
+    "win_p": 0.555,
     "reasons": [
      "the stronger team"
     ]
@@ -1186,8 +1155,8 @@
    "emoji": "\ud83c\udfc0",
    "h1": {
     "team": "McNeese",
-    "p": 0.768,
-    "tie": 0.032,
+    "p": 0.776,
+    "tie": 0.031,
     "name": "1st half"
    },
    "sport": "College Basketball",
@@ -1201,10 +1170,10 @@
     "team": "McNeese",
     "opp": "East Texas A&M",
     "market": "spread",
-    "line": -10.5,
-    "odds": -105,
-    "p": 0.528,
-    "win_p": 0.853,
+    "line": -11.5,
+    "odds": -103,
+    "p": 0.522,
+    "win_p": 0.862,
     "reasons": [
      "the stronger team"
     ]
@@ -1268,7 +1237,7 @@
     "reasons": [
      "the stronger team",
      "sharp money moving this way",
-     "opponent on a back-to-back"
+     "they just lost Michael Porter Jr. (34.7 minutes a night) to another team - a team short a rotation man falls short of its number for about 10 games"
     ]
    }
   },
