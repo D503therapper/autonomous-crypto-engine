@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-21T21:56Z",
+ "updated": "2026-12-21T22:03Z",
  "games": [
   {
    "id": "ncaaf:401874407",
@@ -294,8 +294,8 @@
    "away": "Ozarks (MO)",
    "home": "Baylor",
    "h1": null,
-   "why": "started",
-   "done": false,
+   "why": "final",
+   "done": true,
    "board": null,
    "lean": null
   },
@@ -324,8 +324,8 @@
    "away": "UIC",
    "home": "Missouri St",
    "h1": null,
-   "why": "started",
-   "done": false,
+   "why": "final",
+   "done": true,
    "board": null,
    "lean": null
   },
@@ -383,6 +383,21 @@
    "start": "2026-12-21T21:00Z",
    "away": "VA Lynchburg",
    "home": "East Carolina",
+   "h1": null,
+   "why": "started",
+   "done": false,
+   "board": null,
+   "lean": null
+  },
+  {
+   "id": "ncaab:401929051",
+   "league": "ncaab",
+   "emoji": "\ud83c\udfc0",
+   "sport": "College Basketball",
+   "season": "regular season",
+   "start": "2026-12-21T22:00Z",
+   "away": "East West",
+   "home": "W Illinois",
    "h1": null,
    "why": "started",
    "done": false,
@@ -639,7 +654,7 @@
    "emoji": "\ud83c\udfd2",
    "h1": {
     "team": "Panthers",
-    "p": 0.43,
+    "p": 0.433,
     "tie": 0.293,
     "name": "1st period"
    },
@@ -655,9 +670,9 @@
     "opp": "Blues",
     "market": "ml",
     "line": null,
-    "odds": -218,
-    "p": 0.661,
-    "win_p": 0.661,
+    "odds": -225,
+    "p": 0.667,
+    "win_p": 0.667,
     "reasons": [
      "sharp money moving this way"
     ]
@@ -913,8 +928,8 @@
    "emoji": "\ud83c\udfc0",
    "h1": {
     "team": "Howard",
-    "p": 0.564,
-    "tie": 0.043,
+    "p": 0.577,
+    "tie": 0.042,
     "name": "1st half"
    },
    "sport": "College Basketball",
@@ -929,9 +944,9 @@
     "opp": "Omaha",
     "market": "ml",
     "line": null,
-    "odds": -160,
-    "p": 0.613,
-    "win_p": 0.613,
+    "odds": -174,
+    "p": 0.63,
+    "win_p": 0.63,
     "reasons": [
      "the stronger team",
      "the turnover matchup is ours by 5.2 a 100 possessions (what each team forces against what it gives away) - the dog on the wrong end of that lost -17% to its price (5 of 5 seasons)"
@@ -975,7 +990,7 @@
    "emoji": "\ud83c\udfc0",
    "h1": {
     "team": "Pepperdine",
-    "p": 0.86,
+    "p": 0.856,
     "tie": 0.023,
     "name": "1st half"
    },
@@ -993,7 +1008,7 @@
     "line": 14.5,
     "odds": -116,
     "p": 0.519,
-    "win_p": 0.068,
+    "win_p": 0.071,
     "reasons": [
      "sharp money moving this way"
     ]
