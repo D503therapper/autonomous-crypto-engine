@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-21T22:32Z",
+ "updated": "2026-12-21T22:44Z",
  "games": [
   {
    "id": "ncaaf:401874407",
@@ -420,6 +420,21 @@
    "lean": null
   },
   {
+   "id": "ncaab:401917583",
+   "league": "ncaab",
+   "emoji": "\ud83c\udfc0",
+   "sport": "College Basketball",
+   "season": "regular season",
+   "start": "2026-12-21T22:30Z",
+   "away": "Boise St",
+   "home": "Santa Clara",
+   "h1": null,
+   "why": "started",
+   "done": false,
+   "board": null,
+   "lean": null
+  },
+  {
    "id": "ncaab:401911216",
    "league": "ncaab",
    "emoji": "\ud83c\udfc0",
@@ -608,8 +623,8 @@
    "emoji": "\ud83c\udfc0",
    "h1": {
     "team": "Northern Iowa",
-    "p": 0.611,
-    "tie": 0.041,
+    "p": 0.6,
+    "tie": 0.042,
     "name": "1st half"
    },
    "sport": "College Basketball",
@@ -624,9 +639,9 @@
     "opp": "Bradley",
     "market": "ml",
     "line": null,
-    "odds": -201,
-    "p": 0.673,
-    "win_p": 0.673,
+    "odds": -188,
+    "p": 0.659,
+    "win_p": 0.659,
     "reasons": [
      "the stronger team",
      "Bradley have come up 6.2 points a game short of their number on the road this year (3 road games) - that road dog lost 8 of 8 seasons"
@@ -1265,8 +1280,8 @@
     "market": "ml",
     "line": null,
     "odds": -186,
-    "p": 0.635,
-    "win_p": 0.635,
+    "p": 0.634,
+    "win_p": 0.634,
     "reasons": [
      "the stronger team",
      "sharp money moving this way",
@@ -1496,7 +1511,7 @@
    "emoji": "\ud83c\udfc8",
    "h1": {
     "team": "Chiefs",
-    "p": 0.666,
+    "p": 0.667,
     "tie": 0.035,
     "name": "1st half"
    },
@@ -1514,7 +1529,7 @@
     "line": 10.5,
     "odds": -109,
     "p": 0.529,
-    "win_p": 0.234,
+    "win_p": 0.233,
     "reasons": []
    }
   },
@@ -1552,7 +1567,7 @@
    "emoji": "\ud83c\udfc0",
    "h1": {
     "team": "UTEP",
-    "p": 0.576,
+    "p": 0.569,
     "tie": 0.042,
     "name": "1st half"
    },
@@ -1568,9 +1583,9 @@
     "opp": "Kent State",
     "market": "ml",
     "line": null,
-    "odds": -172,
-    "p": 0.629,
-    "win_p": 0.629,
+    "odds": -165,
+    "p": 0.619,
+    "win_p": 0.619,
     "reasons": [
      "altitude edge",
      "opponent's body clock is off"
@@ -1707,7 +1722,7 @@
    "emoji": "\ud83c\udfc0",
    "h1": {
     "team": "Nuggets",
-    "p": 0.689,
+    "p": 0.692,
     "tie": 0.032,
     "name": "1st half"
    },
@@ -1725,7 +1740,7 @@
     "line": -11.5,
     "odds": -106,
     "p": 0.5,
-    "win_p": 0.79,
+    "win_p": 0.793,
     "reasons": [
      "the stronger team",
      "sharp money moving this way",
@@ -2509,6 +2524,65 @@
    }
   },
   {
+   "id": "ncaab:401919000",
+   "league": "ncaab",
+   "emoji": "\ud83c\udfc0",
+   "h1": {
+    "team": "South Florida",
+    "p": 0.492,
+    "tie": 0.044,
+    "name": "1st half"
+   },
+   "sport": "College Basketball",
+   "season": "regular season",
+   "start": "2026-12-23T00:00Z",
+   "away": "South Florida",
+   "home": "Charleston",
+   "why": "coin_flip",
+   "board": null,
+   "lean": {
+    "team": "South Florida",
+    "opp": "Charleston",
+    "market": "ml",
+    "line": null,
+    "odds": -127,
+    "p": 0.518,
+    "win_p": 0.518,
+    "reasons": [
+     "the stronger team",
+     "a small favorite away from home in Nov-Dec - those lose to their price (8 of 8 seasons)"
+    ]
+   }
+  },
+  {
+   "id": "ncaab:401924740",
+   "league": "ncaab",
+   "emoji": "\ud83c\udfc0",
+   "h1": {
+    "team": "Princeton",
+    "p": 0.483,
+    "tie": 0.044,
+    "name": "1st half"
+   },
+   "sport": "College Basketball",
+   "season": "regular season",
+   "start": "2026-12-23T00:00Z",
+   "away": "Temple",
+   "home": "Princeton",
+   "why": "coin_flip",
+   "board": null,
+   "lean": {
+    "team": "Princeton",
+    "opp": "Temple",
+    "market": "ml",
+    "line": null,
+    "odds": -111,
+    "p": 0.507,
+    "win_p": 0.507,
+    "reasons": []
+   }
+  },
+  {
    "id": "nhl:401892990",
    "league": "nhl",
    "emoji": "\ud83c\udfd2",
@@ -2688,6 +2762,38 @@
      "the stronger team",
      "wins inside - the glass / few 3s (beat its price 3 of 3 seasons)",
      "their top scorer Xzayvier Brown (15.1 a game) missed their last game - the books under-price that (4 of 4 seasons)"
+    ]
+   }
+  },
+  {
+   "id": "ncaab:401921745",
+   "league": "ncaab",
+   "emoji": "\ud83c\udfc0",
+   "h1": {
+    "team": "BYU",
+    "p": 0.931,
+    "tie": 0.013,
+    "name": "1st half"
+   },
+   "sport": "College Basketball",
+   "season": "regular season",
+   "start": "2026-12-23T02:00Z",
+   "away": "La Salle",
+   "home": "BYU",
+   "why": "coin_flip",
+   "board": null,
+   "lean": {
+    "team": "La Salle",
+    "opp": "BYU",
+    "market": "spread",
+    "line": 27.5,
+    "odds": -105,
+    "p": 0.547,
+    "win_p": 0.022,
+    "reasons": [
+     "off a tune-up against a school that isn't Division I while BYU just played a real game - teams in that spot beat the spread in 8 of 9 seasons",
+     "the other side has beaten its spreads by 5.6 more a game this season - the market chases that too far (8 of 8 seasons)",
+     "their Collin Chandler (28 minutes a game) has missed 4 straight - the books stop adjusting for a long absence (0 of 5 seasons at the base)"
     ]
    }
   },
