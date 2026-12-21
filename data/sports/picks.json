@@ -50771,6 +50771,7 @@
     ],
     "day_game_me": false,
     "dec": 2.81,
+    "decider": {},
     "depth_gap": -2,
     "dog_ctx": {
      "cw5": 0,
@@ -50824,6 +50825,10 @@
     "fbs_game": null,
     "fired_on": null,
     "first_timer": false,
+    "flow": {
+     "a": "0,13,0,10",
+     "h": "0,7,16,7"
+    },
     "form_state": [
      -26.0,
      -2,
@@ -50932,10 +50937,12 @@
      "Warren McClendon Jr.": "out"
     },
     "rested_vs_b2b": false,
-    "result": null,
+    "result": "lost",
     "revenge": false,
     "road_opener": false,
+    "score": "Cowboys 23 @ Rams 30",
     "season_games": null,
+    "settled": "2026-12-21T00:21Z",
     "side": "away",
     "sold": [],
     "spare": [
@@ -50965,12 +50972,14 @@
    }
   ],
   "p_hit": 0.352,
-  "pnl": 0.0,
+  "pnl": -100.0,
   "posted": "2026-12-20T16:00Z",
   "round": 1,
+  "settled": "2026-12-21T00:21Z",
   "stake": 100.0,
-  "status": "open",
-  "tier": "value"
+  "status": "lost",
+  "tier": "value",
+  "units": 0.5
  },
  {
   "american": -144,
