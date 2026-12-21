@@ -1,9 +1,13 @@
 {
- "at": "2026-12-21T13:00Z",
- "fixes": [],
- "problems": [],
+ "at": "2026-12-21T14:31Z",
+ "fixes": [
+  "studies overdue (9h) - started sports_studies.yml"
+ ],
+ "problems": [
+  "studies last ran 9h ago - restarted"
+ ],
  "ok": [
-  "live watcher fresh (108s)",
+  "live watcher fresh (87s)",
   "every finished pick graded",
   "scores route up (200)",
   "question box answers",
@@ -16,13 +20,21 @@
   "all 1 backup sources answering",
   "every live bet today saved",
   "every upcoming game has its real teams",
-  "studies ran 8h ago",
-  "simulator ran 7h ago",
-  "engine ran 24 min ago",
+  "simulator ran 8h ago",
+  "engine ran 21 min ago",
   "pacer running",
   "tennis slate on time"
  ],
  "history": [
+  {
+   "at": "2026-12-21T14:31Z",
+   "fixes": [
+    "studies overdue (9h) - started sports_studies.yml"
+   ],
+   "problems": [
+    "studies last ran 9h ago - restarted"
+   ]
+  },
   {
    "at": "2026-12-21T13:00Z",
    "fixes": [],
@@ -452,13 +464,6 @@
    "at": "2026-12-19T04:25Z",
    "fixes": [],
    "problems": []
-  },
-  {
-   "at": "2026-12-19T02:51Z",
-   "fixes": [],
-   "problems": [
-    "sources down (the backups took over): betrivers:nhl:1028410705 HTTP 404"
-   ]
   }
  ]
 }
