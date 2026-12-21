@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-21T22:48Z",
+ "updated": "2026-12-21T23:05Z",
  "games": [
   {
    "id": "ncaaf:401874407",
@@ -369,8 +369,8 @@
    "away": "San Francisco",
    "home": "Tulsa",
    "h1": null,
-   "why": "started",
-   "done": false,
+   "why": "final",
+   "done": true,
    "board": null,
    "lean": null
   },
@@ -435,34 +435,34 @@
    "lean": null
   },
   {
-   "id": "ncaab:401911216",
+   "id": "ncaab:401909781",
    "league": "ncaab",
    "emoji": "\ud83c\udfc0",
-   "h1": {
-    "team": "Utah State",
-    "p": 0.749,
-    "tie": 0.033,
-    "name": "1st half"
-   },
    "sport": "College Basketball",
    "season": "regular season",
-   "start": "2026-12-21T23:30Z",
-   "away": "Utah State",
-   "home": "G Washington",
-   "why": "coin_flip",
+   "start": "2026-12-21T23:00Z",
+   "away": "N Arizona",
+   "home": "Iowa State",
+   "h1": null,
+   "why": "started",
+   "done": false,
    "board": null,
-   "lean": {
-    "team": "G Washington",
-    "opp": "Utah State",
-    "market": "spread",
-    "line": 9.5,
-    "odds": -106,
-    "p": 0.506,
-    "win_p": 0.167,
-    "reasons": [
-     "the other side has beaten its spreads by 6.7 more a game this season - the market chases that too far (8 of 8 seasons)"
-    ]
-   }
+   "lean": null
+  },
+  {
+   "id": "ncaab:401920408",
+   "league": "ncaab",
+   "emoji": "\ud83c\udfc0",
+   "sport": "College Basketball",
+   "season": "regular season",
+   "start": "2026-12-21T23:00Z",
+   "away": "VMI",
+   "home": "Virginia Tech",
+   "h1": null,
+   "why": "started",
+   "done": false,
+   "board": null,
+   "lean": null
   },
   {
    "id": "nba:401910159",
@@ -714,7 +714,7 @@
    "emoji": "\ud83c\udfc0",
    "h1": {
     "team": "Monmouth",
-    "p": 0.49,
+    "p": 0.493,
     "tie": 0.044,
     "name": "1st half"
    },
@@ -730,9 +730,9 @@
     "opp": "Monmouth",
     "market": "spread",
     "line": 1.5,
-    "odds": -123,
+    "odds": -130,
     "p": 0.535,
-    "win_p": 0.495,
+    "win_p": 0.491,
     "reasons": [
      "off a tune-up against a school that isn't Division I while Monmouth just played a real game - teams in that spot beat the spread in 8 of 9 seasons",
      "out-rebounding people by +5.4 a game to their -2.8 - the books don't price the glass (5 of 5 seasons)"
@@ -793,7 +793,7 @@
     "opp": "Kings",
     "market": "spread",
     "line": -11.5,
-    "odds": -116,
+    "odds": -112,
     "p": 0.5,
     "win_p": 0.786,
     "reasons": [
@@ -898,7 +898,7 @@
    "emoji": "\ud83c\udfc0",
    "h1": {
     "team": "Queens",
-    "p": 0.665,
+    "p": 0.67,
     "tie": 0.039,
     "name": "1st half"
    },
@@ -914,9 +914,9 @@
     "opp": "West Georgia",
     "market": "ml",
     "line": null,
-    "odds": -268,
-    "p": 0.74,
-    "win_p": 0.74,
+    "odds": -277,
+    "p": 0.746,
+    "win_p": 0.746,
     "reasons": [
      "the stronger team",
      "rolling off a blowout win"
@@ -1139,8 +1139,8 @@
    "emoji": "\ud83c\udfc0",
    "h1": {
     "team": "N'Western St",
-    "p": 0.548,
-    "tie": 0.043,
+    "p": 0.573,
+    "tie": 0.042,
     "name": "1st half"
    },
    "sport": "College Basketball",
@@ -1155,9 +1155,9 @@
     "opp": "SE Louisiana",
     "market": "ml",
     "line": null,
-    "odds": -158,
-    "p": 0.592,
-    "win_p": 0.592,
+    "odds": -173,
+    "p": 0.624,
+    "win_p": 0.624,
     "reasons": [
      "sharp money moving this way"
     ]
@@ -1169,7 +1169,7 @@
    "emoji": "\ud83c\udfc0",
    "h1": {
     "team": "Trail Blazers",
-    "p": 0.657,
+    "p": 0.66,
     "tie": 0.033,
     "name": "1st half"
    },
@@ -1185,9 +1185,9 @@
     "opp": "Nets",
     "market": "spread",
     "line": -9.5,
-    "odds": -110,
+    "odds": -112,
     "p": 0.5,
-    "win_p": 0.746,
+    "win_p": 0.75,
     "reasons": [
      "the stronger team",
      "sharp money moving this way",
@@ -1263,7 +1263,7 @@
    "emoji": "\ud83c\udfc0",
    "h1": {
     "team": "Grizzlies",
-    "p": 0.569,
+    "p": 0.568,
     "tie": 0.036,
     "name": "1st half"
    },
@@ -1279,9 +1279,9 @@
     "opp": "Pelicans",
     "market": "ml",
     "line": null,
-    "odds": -186,
-    "p": 0.634,
-    "win_p": 0.634,
+    "odds": -185,
+    "p": 0.633,
+    "win_p": 0.633,
     "reasons": [
      "the stronger team",
      "sharp money moving this way",
