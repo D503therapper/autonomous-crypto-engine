@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-21T00:14Z",
+ "updated": "2026-12-21T00:22Z",
  "games": [
   {
    "id": "nhl:401891811",
@@ -695,7 +695,7 @@
    "home": "Rams",
    "h1": null,
    "why": "on_board",
-   "done": false,
+   "done": true,
    "board": "dog",
    "lean": {
     "team": "Cowboys",
@@ -710,7 +710,7 @@
      "better QB play lately",
      "opponent the more banged-up side: 3 regulars out to 1 for us"
     ],
-    "result": null
+    "result": "lost"
    }
   },
   {
@@ -1015,7 +1015,7 @@
     "opp": "Kraken",
     "market": "spread",
     "line": -1.5,
-    "odds": -148,
+    "odds": -155,
     "p": 0.622,
     "win_p": 0.8,
     "reasons": [
@@ -1062,8 +1062,8 @@
    "emoji": "\ud83c\udfc0",
    "h1": {
     "team": "Warriors",
-    "p": 0.621,
-    "tie": 0.035,
+    "p": 0.658,
+    "tie": 0.033,
     "name": "1st half"
    },
    "sport": "NBA",
@@ -1071,20 +1071,19 @@
    "start": "2026-12-21T01:00Z",
    "away": "Warriors",
    "home": "Bucks",
-   "why": "tight",
+   "why": "coin_flip",
    "board": null,
    "lean": {
     "team": "Warriors",
     "opp": "Bucks",
-    "market": "ml",
-    "line": null,
-    "odds": -267,
-    "p": 0.709,
-    "win_p": 0.709,
+    "market": "spread",
+    "line": -8.5,
+    "odds": -110,
+    "p": 0.5,
+    "win_p": 0.749,
     "reasons": [
      "the stronger team",
-     "sharp money moving this way",
-     "wins inside - the glass / few 3s (beat its price 3 of 3 seasons)"
+     "sharp money moving this way"
     ]
    }
   },
@@ -1094,7 +1093,7 @@
    "emoji": "\ud83c\udfc8",
    "h1": {
     "team": "Vikings",
-    "p": 0.549,
+    "p": 0.55,
     "tie": 0.038,
     "name": "1st half"
    },
@@ -1110,9 +1109,9 @@
     "opp": "Lions",
     "market": "ml",
     "line": null,
-    "odds": -189,
-    "p": 0.601,
-    "win_p": 0.601,
+    "odds": -190,
+    "p": 0.602,
+    "win_p": 0.602,
     "reasons": [
      "sharp money moving this way",
      "better rested",
