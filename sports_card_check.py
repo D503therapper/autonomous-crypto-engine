@@ -2578,6 +2578,12 @@ INJ_TALK = re.compile(r"short[- ]handed|banged[- ]up|missing bodies|trainer'?s r
 GONE_SAID = re.compile(r"\bout\b|\bwithout\b|\bmissing\b|won'?t suit up|not dressing|\bno\b|gotta play|gotta find|\blose\b|"
                        r"\bloses\b|\bgone\b|\bshelf\b|\bIR\b|injured|suspend|\bsat\b|sits\b|sidelined", re.I)
 DEEP_SAID = re.compile(r"deep squad|guys play real minutes|full strength|full squad|healthy|everybody available", re.I)
+BETTER_FIGHTS = True           # 💪 12/21 board check (the ⭐ Knicks +105 card - "Knicks (15-13) vs Cavaliers (12-17) — the better
+#   team is on our side" under a header that had Jalen Brunson, their top scorer at 25 a game, and four more guards out):
+#   "the better team / squad" said of OUR side is a claim about the team that plays tonight, so it fights its own card
+#   the same way "deep squad" / "full strength" does while our men who matter sit (ours_w >= HURT_CLEAR). The line
+#   comes off (the card refills from its spares); a plain record line with no claim stays. False = as before.
+BETTER_SAID = re.compile(r"\bbetter (?:team|squad)\b|\bLevels to this\b", re.I)
 _OUT_UPDATE = re.compile(r"^🔄 Update: (.+?) is (?:out|OUT now) for (?:the )?(.+?)(?: too)?\.$")
 _ROSTER = {}
 _KEYS = {}
@@ -2792,6 +2798,8 @@ def fights(line, leg, ours_w):
     while our own men who matter are out."""
     t = str(line or "")
     us = str(leg.get("team") or "")
+    if BETTER_FIGHTS and t.startswith("💪") and ours_w >= HURT_CLEAR and BETTER_SAID.search(t) and (not us or us in t):
+        return "", Q_FIGHTS                                  # (12/21: "the better team is on our side" with our top men out)
     if not t or ours_w < HURT_CLEAR or not DEEP_SAID.search(t) or (us and us not in t):
         return t, ""
     if t.startswith("🏀") and ": " in t:

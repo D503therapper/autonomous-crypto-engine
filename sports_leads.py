@@ -580,6 +580,7 @@ def tags(c, sports):
     t += daily_1215_tags(c, sports)                          # 12/15 daily studies: the NBA back-to-back that opened with a day game (a LEAD)
     t += daily_1218_tags(c, sports)                          # 12/18 daily studies: the back-to-back by the first night (the built hockey -1's record) + four LEADS
     t += daily_1219_tags(c, sports)                          # 12/19 daily studies: the first-half moneyline's lean on a college hoops dog (two LEADS)
+    t += daily_1221_tags(c, sports)                          # 12/21 DAILY: the NBA back-to-back spot by the dog's own top-3 scorers (LEADS)
     t += daily_1119_tags(c, sports)                          # 11/19 daily studies: the NHL dog off a wire-to-wire win vs
     #                                                          a team that never led, the hoops two-scorer dog (two LEADS)
     return t + sharp
@@ -1345,6 +1346,33 @@ def daily_1218_tags(c, sports):
             if (100 <= o <= 350 or -150 <= o <= -101) and th is not None and th <= -big:
                 t.append(NBA_VS_B2B_LOSS_TAG)
         return t
+    except Exception:                                        # noqa: BLE001 - a lead never breaks the board
+        return []
+
+
+DAILY_1221_FROM = "2026-12-22"   # 12/21 daily studies (results/studies/daily_1221/ S2 - the back-to-back spot by who plays for
+#   the dog tonight; the 12/5 rig, 2018-26, ESPN's close): logs from the 12/22 games. TWO LEADS off stamps the board
+#   already carries (rested_vs_b2b, absent), never read by it. The 12/21 ⭐ was the Knicks +105, rested against the
+#   Cavaliers on their second night, with Jalen Brunson (their top scorer) and three more guards out. AT THE CLOSE the
+#   NBA dog whose top scorer sits is at its price (588 of 1,723 against 588.5 expected) and so is the spot: the rested
+#   dog against a second-night favorite 252 of 663 against 241.5 - with all three of its top-minutes men playing 116 of
+#   292 against 109.6 (held +11.8%, the open +21.7% on 106), with one or more sitting 136 of 371 against 131.9 (held
+#   -12.9%, the open -10.2% on 130). Nothing past |z| 1 - no weight, no size; the split is the tracker's to read.
+NBA_SPOT_SHORT_TAG = "NBA dog rested against a second-night favorite, a top-3 scorer of its own out at the post (lead)"
+NBA_SPOT_FULL_TAG = "NBA dog rested against a second-night favorite, no top-3 scorer of its own out at the post (the lead's control)"
+#   Judge at 40 graded on the first line: -10% or worse while the control is above 0 = the five checks for taking the
+#   back-to-back spot's points back from a dog whose own top-3 scorer sits; above 0 = dead, the spot is the spot.
+
+
+def daily_1221_tags(c, sports):
+    """12/21 daily studies S2: the NBA dog on the back-to-back spot (rested, the favorite on its second night) by
+    whether one of its own top-3 scorers is out at the post (the leg's `absent`). LEADS: logged, never read by the board."""
+    try:
+        if (sports.pt_day(c) or "") < DAILY_1221_FROM or c.get("league") != "nba" or c.get("market") != "ml":
+            return []
+        if not (100 <= (c.get("odds") or 0) <= 350) or not c.get("rested_vs_b2b"):
+            return []
+        return [NBA_SPOT_SHORT_TAG if c.get("absent") else NBA_SPOT_FULL_TAG]
     except Exception:                                        # noqa: BLE001 - a lead never breaks the board
         return []
 
