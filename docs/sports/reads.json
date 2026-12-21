@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-21T20:09Z",
+ "updated": "2026-12-21T20:24Z",
  "games": [
   {
    "id": "ncaaf:401874407",
@@ -86,8 +86,8 @@
    "away": "Arlington Bapt",
    "home": "UT Arlington",
    "h1": null,
-   "why": "started",
-   "done": false,
+   "why": "final",
+   "done": true,
    "board": null,
    "lean": null
   },
@@ -270,6 +270,21 @@
    "lean": null
   },
   {
+   "id": "ncaab:401911343",
+   "league": "ncaab",
+   "emoji": "\ud83c\udfc0",
+   "sport": "College Basketball",
+   "season": "regular season",
+   "start": "2026-12-21T20:00Z",
+   "away": "E Kentucky",
+   "home": "Air Force",
+   "h1": null,
+   "why": "started",
+   "done": false,
+   "board": null,
+   "lean": null
+  },
+  {
    "id": "ncaab:401909757",
    "league": "ncaab",
    "emoji": "\ud83c\udfc0",
@@ -278,6 +293,21 @@
    "start": "2026-12-21T20:00Z",
    "away": "Ozarks (MO)",
    "home": "Baylor",
+   "h1": null,
+   "why": "started",
+   "done": false,
+   "board": null,
+   "lean": null
+  },
+  {
+   "id": "ncaab:401921016",
+   "league": "ncaab",
+   "emoji": "\ud83c\udfc0",
+   "sport": "College Basketball",
+   "season": "regular season",
+   "start": "2026-12-21T20:00Z",
+   "away": "SIUE",
+   "home": "Kansas City",
    "h1": null,
    "why": "started",
    "done": false,
@@ -630,8 +660,8 @@
     "market": "ml",
     "line": null,
     "odds": -134,
-    "p": 0.548,
-    "win_p": 0.548,
+    "p": 0.549,
+    "win_p": 0.549,
     "reasons": [
      "the stronger team",
      "a small favorite away from home in Nov-Dec - those lose to their price (8 of 8 seasons)",
@@ -1009,7 +1039,7 @@
    "emoji": "\ud83c\udfc0",
    "h1": {
     "team": "Pepperdine",
-    "p": 0.856,
+    "p": 0.86,
     "tie": 0.023,
     "name": "1st half"
    },
@@ -1027,7 +1057,7 @@
     "line": 14.5,
     "odds": -110,
     "p": 0.518,
-    "win_p": 0.071,
+    "win_p": 0.068,
     "reasons": [
      "sharp money moving this way"
     ]
@@ -1342,7 +1372,7 @@
    "emoji": "\ud83c\udfc0",
    "h1": {
     "team": "Grizzlies",
-    "p": 0.573,
+    "p": 0.568,
     "tie": 0.036,
     "name": "1st half"
    },
@@ -1358,9 +1388,9 @@
     "opp": "Pelicans",
     "market": "ml",
     "line": null,
-    "odds": -191,
-    "p": 0.64,
-    "win_p": 0.64,
+    "odds": -185,
+    "p": 0.633,
+    "win_p": 0.633,
     "reasons": [
      "the stronger team",
      "sharp money moving this way",
@@ -1452,7 +1482,7 @@
     "opp": "New Mexico",
     "market": "spread",
     "line": 1.5,
-    "odds": -113,
+    "odds": -108,
     "p": 0.552,
     "win_p": 0.485,
     "reasons": [
@@ -1826,6 +1856,65 @@
    }
   },
   {
+   "id": "ncaab:401918460",
+   "league": "ncaab",
+   "emoji": "\ud83c\udfc0",
+   "h1": {
+    "team": "William & Mary",
+    "p": 0.679,
+    "tie": 0.038,
+    "name": "1st half"
+   },
+   "sport": "College Basketball",
+   "season": "regular season",
+   "start": "2026-12-22T17:00Z",
+   "away": "Coastal",
+   "home": "William & Mary",
+   "why": "coin_flip",
+   "board": null,
+   "lean": {
+    "team": "Coastal",
+    "opp": "William & Mary",
+    "market": "spread",
+    "line": 7.5,
+    "odds": -114,
+    "p": 0.531,
+    "win_p": 0.246,
+    "reasons": [
+     "rolling off a blowout win",
+     "out-rebounding people by +6.9 a game to their -0.5 - the books don't price the glass (5 of 5 seasons)"
+    ]
+   }
+  },
+  {
+   "id": "ncaab:401919013",
+   "league": "ncaab",
+   "emoji": "\ud83c\udfc0",
+   "h1": {
+    "team": "Western KY",
+    "p": 0.765,
+    "tie": 0.032,
+    "name": "1st half"
+   },
+   "sport": "College Basketball",
+   "season": "regular season",
+   "start": "2026-12-22T17:00Z",
+   "away": "Western KY",
+   "home": "Tulane",
+   "why": "coin_flip",
+   "board": null,
+   "lean": {
+    "team": "Tulane",
+    "opp": "Western KY",
+    "market": "spread",
+    "line": 10.5,
+    "odds": -110,
+    "p": 0.532,
+    "win_p": 0.152,
+    "reasons": []
+   }
+  },
+  {
    "id": "ncaaf:401874409",
    "league": "ncaaf",
    "emoji": "\ud83c\udfc8",
@@ -1926,17 +2015,20 @@
    "start": "2026-12-23T00:00Z",
    "away": "Bruins",
    "home": "Islanders",
-   "why": "no_value",
+   "why": "tight",
    "board": null,
    "lean": {
-    "team": "Islanders",
-    "opp": "Bruins",
+    "team": "Bruins",
+    "opp": "Islanders",
     "market": "spread",
     "line": 1.5,
     "odds": -270,
-    "p": 0.702,
-    "win_p": 0.489,
-    "reasons": []
+    "p": 0.727,
+    "win_p": 0.512,
+    "reasons": [
+     "the stronger team",
+     "sharp money moving this way"
+    ]
    }
   },
   {
@@ -2029,7 +2121,7 @@
    "emoji": "\ud83c\udfd2",
    "h1": {
     "team": "Sabres",
-    "p": 0.367,
+    "p": 0.363,
     "tie": 0.299,
     "name": "1st period"
    },
@@ -2045,9 +2137,9 @@
     "opp": "Sabres",
     "market": "spread",
     "line": 1.5,
-    "odds": -230,
-    "p": 0.68,
-    "win_p": 0.464,
+    "odds": -245,
+    "p": 0.688,
+    "win_p": 0.473,
     "reasons": []
    }
   },
