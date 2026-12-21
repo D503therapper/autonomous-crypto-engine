@@ -23610,7 +23610,7 @@ def test_owner_1114_the_college_hoops_spread_stack_play_goes_three_a_night_from_
     assert sports.NCAAB_STACK_PLAY_MAX_DAY == 2 and sports.NCAAB_STACK_PLAY_MAX_3 == 3
     assert sports.NCAAB_STACK_PLAY_MAX_3_FROM == "2026-11-15"
     assert sports.ncaab_stack_play_cap("2026-11-12") == 2 and sports.ncaab_stack_play_cap("2026-11-14") == 2
-    assert sports.ncaab_stack_play_cap("2026-11-15") == 3 and sports.ncaab_stack_play_cap("2027-01-10") == 3
+    assert sports.ncaab_stack_play_cap("2026-11-15") == 3 and sports.ncaab_stack_play_cap("2026-12-21") == 3   # (6 from 12/22 - the 12/21 weekly review)
     src = open(sports.__file__).read()
     pb = src[src.index("def post_board("):]
     assert '("stackplay", ncaab_stack_plays, ncaab_stack_play_cap(iso))' in pb
@@ -37064,6 +37064,126 @@ def test_daily_1221_the_back_to_back_spot_by_the_dogs_own_top_scorers_is_two_lea
     assert c == before                                                           # a log, never a stamp the board reads
     import inspect
     assert "daily_1221_tags(c, sports)" in inspect.getsource(sl)
+
+
+def test_weekly_1221_a_stack_play_on_three_weights_is_1u_and_the_night_takes_six_from_the_12_22_games():
+    """12/21 - THE WEEKLY FABLE SIZING + EDGES REVIEW (results/studies/weekly_1221/s5_stack; the 12/17 and 12/20 dailies
+    left both questions to it, read together). On the stack play's own replay (2021-22 -> 12/16/2026, the close): a stack
+    play with 3+ weights firing covered 106-60 (63.9%; 62.4% / 67.3% in the clean half, 5 of 6 seasons, a point worse
+    +17.2%, a random draw of pool plays as good 56-62 of 2,000) against 678-535 for two; the sides the cap of 3 left out
+    covered 249-179 (58.2%, both halves, 6 of 6 seasons). From the 12/22 Pacific games a stack play posted NEW with 3+
+    weights is 1u - STAMPED at the post, so a posted pick keeps its units - and the night takes 6 (was 3, the owner's
+    11/14 number). The 1u has its own judge (30 graded under 52.4% = no new stamp). None in a constant = that half off."""
+    assert sports.NCAAB_STACK_PLAY_MAX_6_FROM == "2026-12-22" and sports.NCAAB_STACK_PLAY_MAX_6 == 6
+    assert sports.NCAAB_STACK_1U_FROM == "2026-12-22" and sports.NCAAB_STACK_1U_N == 3 and sports.NCAAB_STACK_1U_UNITS == 1.0
+    assert sports.NCAAB_STACK_1U_QUIT == (30, 0.524) and sports.NCAAB_STACK_PLAY_UNITS == 0.5
+    assert sports.ncaab_stack_play_cap("2026-12-21") == 3 and sports.ncaab_stack_play_cap("2026-12-22") == 6
+    assert sports.ncaab_stack_play_cap("2027-01-10") == 6 and sports.ncaab_stack_play_cap("2026-11-14") == 2
+    NEW, OLD = "2026-12-22", "2026-12-21"
+
+    def mk(day, n, **kw):
+        leg = {"league": "ncaab", "market": "spread", "line": -2.5, "odds": -110, "dec": 1.909, "side": "home", "p": 0.5,
+               "start": day + "T23:00Z", "game_id": "g", "team": "Team", "spread_stack": 0.07, "spread_stack_n": n,
+               "edge": 0.07, "p_market": 0.5238, "reasons": ["the glass"], "tier": "value"}
+        return {"date": day, "kind": "play", "status": "open", "lean": False, "dec": 1.909, "american": -110, "legs": [leg],
+                "stack_play": {"stack": 0.07, "n": n, "line": -2.5}, **kw}
+
+    # the stamp decides - never the date, never the count alone: a posted pick keeps its units
+    assert sports.units_for(mk(NEW, 3)) == 0.5 and sports.units_for(mk(NEW, 3, stack_1u=True)) == 1.0
+    assert sports.units_for(mk(NEW, 4, stack_1u=True)) == 1.0 and sports.units_for(mk(NEW, 2, stack_1u=True)) == 0.5
+    assert sports.units_for(mk(OLD, 3)) == 0.5 and not sports.stack_play_1u(mk(NEW, 3))
+    assert sports.stack_play_1u(mk(NEW, 3, stack_1u=True)) and not sports.stack_play_1u({"stack_1u": True, "kind": "play"})
+    # who takes the stamp at the post
+    leg = lambda n: mk(NEW, n)["legs"][0]                                           # noqa: E731
+    assert sports.ncaab_stack_1u_ok(leg(3), NEW, []) and sports.ncaab_stack_1u_ok(leg(5), NEW, [])
+    assert not sports.ncaab_stack_1u_ok(leg(2), NEW, []) and not sports.ncaab_stack_1u_ok(leg(3), OLD, [])
+    assert not sports.ncaab_stack_1u_ok({"spread_stack_n": None}, NEW, [])
+    # the sizing check and the day audit take the stamped size
+    assert sports.sizing_check([mk(NEW, 3, stack_1u=True)]) == [] and sports.sizing_check([mk(NEW, 2)]) == []
+    # the 1u's judge: 30 graded 1u stack plays under 52.4% covered = no new stamp; the ½u play still posts
+    graded = lambda w, l_: ([{**mk(NEW, 3, stack_1u=True), "status": "won", "units": 1.0}] * w            # noqa: E731
+                            + [{**mk(NEW, 3, stack_1u=True), "status": "lost", "units": 1.0}] * l_
+                            + [{**mk(NEW, 2), "status": "lost", "units": 0.5}] * 40)                      # (½u plays never count)
+    assert sports.ncaab_stack_1u_record(graded(15, 14)) == (15, 14)
+    assert not sports.ncaab_stack_1u_quit(graded(15, 14)) and sports.ncaab_stack_1u_quit(graded(15, 15))
+    assert not sports.ncaab_stack_1u_quit(graded(16, 14)) and not sports.ncaab_stack_1u_ok(leg(3), NEW, graded(15, 15))
+    # the switches
+    keep = sports.NCAAB_STACK_PLAY_MAX_6_FROM, sports.NCAAB_STACK_1U_FROM
+    try:
+        sports.NCAAB_STACK_PLAY_MAX_6_FROM = sports.NCAAB_STACK_1U_FROM = None
+        assert sports.ncaab_stack_play_cap("2027-01-10") == 3 and not sports.ncaab_stack_1u_ok(leg(3), NEW, [])
+        assert sports.units_for(mk(NEW, 3, stack_1u=True)) == 1.0                    # a stamped pick keeps its 1u
+    finally:
+        sports.NCAAB_STACK_PLAY_MAX_6_FROM, sports.NCAAB_STACK_1U_FROM = keep
+    # six on a night: the play's own picker ranks them (the stack, then the count), the cap takes the top six
+    seven = [{**leg(n), "game_id": g, "team": g, "spread_stack": st, "breakdown": [], "start": "2026-12-23T01:00Z"}
+             for g, st, n in (("a", 0.05, 2), ("b", 0.09, 4), ("c", 0.07, 3), ("d", 0.06, 2), ("e", 0.05, 3), ("f", 0.05, 2), ("h", 0.05, 2))]
+    got = [x["game_id"] for x in sports.ncaab_stack_plays(seven, ())]
+    assert got[:3] == ["b", "c", "d"] and got[3] == "e" and len(got[:sports.ncaab_stack_play_cap(NEW)]) == 6
+    # the post stamps it and prints the real size; the day audit never calls the 1u "a thin edge - should be ½u"
+    src = open(sports.__file__).read()
+    pb = src[src.index("def post_board("):]
+    i = pb.index('if kind == "stackplay":')
+    assert "ncaab_stack_1u_ok(leg, iso, picks)" in pb[i:i + 700] and 'pk["stack_1u"] = True' in pb[i:i + 700]
+    assert "sports.stack_play_1u(pk)" in open(os.path.join(os.path.dirname(os.path.abspath(sports.__file__)), "sports_audit.py")).read()
+    # a stack play never carries the ⭐, at any size
+    assert sports.best_pool([mk(NEW, 3, stack_1u=True)], NEW) == []
+
+
+def test_weekly_1221_the_hockey_dog_through_the_fallback_is_half_a_unit_and_the_star_never_raises_it():
+    """12/21 - THE WEEKLY FABLE SIZING + EDGES REVIEW (results/studies/weekly_1221/s6_fallback, s8_star_thin; the 12/18
+    daily's S1 - the Avalanche +100 2u ⭐ through the fallback lost): the 10/30 sizing put 2u on the hockey Dog at
+    +100..+150 as one cell. By the path: the GATED Dog / runner-up (score 6+) 138-117 +18.7% in every stretch; the
+    FALLBACK's pool (score 3..6, the own read 2+ over the market) 52-63 +0.2%, train -5.1%, 1 of 4 seasons up - an
+    ordinary dog - and every fallback Dog on the board rig carried the ⭐. From the 12/22 Pacific games a hockey Dog posted
+    NEW through the fallback under the gate at +100..+150 is ½u, stamped at the post, and the ⭐ never raises it. The
+    gated Dog keeps its 2u and the ⭐'s 2u on an NBA Dog of the Day stands (12/1)."""
+    assert sports.NHL_FALLBACK_HALF_FROM == "2026-12-22" and sports.NHL_FALLBACK_UNITS_1221 == 0.5
+    NEW, OLD = "2026-12-22", "2026-12-21"
+
+    def mk(day, odds=100, score=3.74, fallback=True, league="nhl", **kw):
+        leg = {**_cand("Avalanche", odds, 0.51, league=league), "team": "Avalanche", "dog_score": score,
+               "start": day + "T23:00Z"}
+        if fallback:
+            leg["dog_fallback"] = True
+        return {"date": day, "kind": "dog", "status": "open", "lean": False, "dec": leg["dec"], "american": odds, "legs": [leg], **kw}
+
+    fb = mk(NEW)
+    assert sports.units_for(fb) == 2.0                                               # not stamped yet: the Dog's size
+    assert sports.mark_fallback_1221([fb], NEW) == [fb] and fb["dog_fallback_half"] is True
+    assert sports.dog_fallback_half(fb) and sports.units_for(fb) == 0.5 and sports.sizing_check([fb]) == []
+    assert not sports.best_2u_ok(fb)                                                 # the ⭐ never raises it
+    star = sports.mark_best([fb], NEW)
+    assert star is fb and fb.get("best") and not fb.get("best_2u") and sports.units_for(fb) == 0.5
+    # the gated Dog (no fallback mark), a fallback at the gate's score, a posted pick, the day before: 2u, no stamp
+    for same in (mk(NEW, fallback=False, score=7.0), mk(NEW, score=6.0), mk(OLD), mk(NEW, units_posted=2.0),
+                 mk(NEW, owner_post=True), mk(NEW, max_play=True, score=3.74)):
+        assert sports.mark_fallback_1221([same], same["date"]) == [] and not same.get("dog_fallback_half"), same
+    gated = mk(NEW, fallback=False, score=7.0)
+    assert sports.units_for(gated) == 2.0 and sports.best_2u_ok(gated)
+    # past +150 the Dog was ½u already - no stamp, the same size; another league is never stamped
+    long_ = mk(NEW, odds=180)
+    assert sports.mark_fallback_1221([long_], NEW) == [] and sports.units_for(long_) == 0.5
+    nba = mk(NEW, odds=105, league="nba")
+    assert sports.mark_fallback_1221([nba], NEW) == [] and sports.best_2u_ok(nba)    # the NBA Dog's ⭐ 2u stands (12/1)
+    # a stamp on anything else is ignored: a Dog that moved past +150, a value play
+    assert not sports.dog_fallback_half({**mk(NEW, odds=160), "dog_fallback_half": True})
+    assert not sports.dog_fallback_half({**mk(NEW), "kind": "play", "dog_fallback_half": True})
+    # the switch
+    keep = sports.NHL_FALLBACK_HALF_FROM
+    try:
+        sports.NHL_FALLBACK_HALF_FROM = None
+        assert sports.mark_fallback_1221([mk(NEW)], NEW) == []
+        assert sports.units_for(fb) == 0.5                                           # a stamped pick keeps its ½u
+    finally:
+        sports.NHL_FALLBACK_HALF_FROM = keep
+    # make_board marks the path on the leg: the fallback Dog carries dog_fallback, a gated Dog never does
+    src = open(sports.__file__).read()
+    mb = src[src.index("def make_board("):src.index("def ladder(")]
+    assert 'dog["dog_fallback"] = True' in mb and 'dog.pop("dog_fallback", None)' in mb
+    assert mb.index('dog.pop("dog_fallback", None)') < mb.index("dog = best_hockey_dog(cands, taken)") < mb.index('dog["dog_fallback"] = True')
+    pb = src[src.index("def post_board("):]
+    assert pb.index("mark_max(new, picks, iso)") < pb.index("mark_fallback_1221(new, iso)") < pb.index("best = mark_best(picks, iso)")
 
 
 if __name__ == "__main__":

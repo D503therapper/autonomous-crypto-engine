@@ -2187,8 +2187,13 @@ def make_board(cands, lock_game=None, allow_lean=False, avoid=(), core=None, fix
                and c["edge"] >= (dog["edge"] if dog else 0) + BIG_DOG_EXTRA_EDGE]
         if big:
             dog = max(big, key=lambda c: (dog_score(c), c["edge"]))
+        if dog is not None:
+            dog.pop("dog_fallback", None)                    # (12/21: the gated Dog - never the fallback's size)
         if dog is None:
             dog = best_hockey_dog(cands, taken)
+            if dog is not None:
+                dog["dog_fallback"] = True                   # 🏒 12/21 WEEKLY REVIEW: the path rides on the leg - a Dog
+                #                                              through the fallback is ½u, never 2u (mark_fallback_1221)
     board["dog"] = _combo([dog]) if dog else None
 
     def ladder(start, n):
@@ -4013,7 +4018,8 @@ def _units_base(pk):
             if pk.get("ncaab_max"):
                 return ncaab_max_play_units(legs[0])               # 💎 (11/16: the college hoops max play, 2u; 1u before game 10)
             if pk.get("stack_play"):
-                return NCAAB_STACK_PLAY_UNITS                # 🏀 (11/11: the college hoops spread stack play, ½u)
+                return stack_play_units(pk)                  # 🏀 (11/11: the college hoops spread stack play, ½u; 12/21: 1u
+                #                                              when stamped stack_1u - 3+ weights firing)
             if pk.get("ncaab_play"):
                 return ncaab_play_units(pk)                  # 🏀 (11/4: the favorite slot ½u, the dog slot 1u / 2u at a read of 6+; 5+ from 11/17)
             if pk.get("nba_fav") and (pk.get("date") or "") >= NBA_FAV_FROM:
@@ -4064,6 +4070,8 @@ def dog_units(pk):
     if day >= SIZING_1031_FROM and lg != "nba":              # 💰 10/30 SIZING: by the price - 2u at +100..+150, ½u longer
         if lg in DOG_LEAGUES_OFF:                            # (never posted - no college hoops Dog; its old ½u if one is)
             return DOG_UNITS_BY.get(lg, DOG_UNITS)
+        if dog_fallback_half(pk):                            # 🏒 12/21 WEEKLY REVIEW: the hockey Dog through the fallback
+            return NHL_FALLBACK_UNITS_1221                   #    at +100..+150 is ½u (stamped at the post)
         if pk.get("long_1u") and lg in NCAAF_DOG_LONG_LEAGUES and (leg.get("odds") or 0) > DOG_SHORT_MAX:
             return NCAAF_DOG_LONG_UNITS_1117                 # 🐶 11/17: the college football Dog past +150 is 1u (stamped
             #                                                  at the post - mark_dogs_1117; the 8-season football board)
@@ -4162,6 +4170,52 @@ def mark_dogs_1117(new, iso):
             continue
         if ncaaf_dog_long_1u(legs[0], iso):
             pk["long_1u"] = True
+            out.append(pk)
+    return out
+
+
+NHL_FALLBACK_HALF_FROM = "2026-12-22"   # 🏒 12/21 - THE WEEKLY FABLE SIZING + EDGES REVIEW (results/studies/weekly_1221/ s6_fallback,
+NHL_FALLBACK_UNITS_1221 = 0.5           # s8_star_thin; the 12/18 daily's S1 left it to this review; the owner, 12/17: "our 2-unit
+#   plays are just fucking getting killed"). THE HOCKEY DOG OF THE DAY THROUGH THE FALLBACK IS ½u, NEVER 2u, AND THE ⭐ NEVER
+#   RAISES IT. The 10/30 sizing put 2u on the hockey Dog at +100..+150 as ONE cell. Split by the path it took (the board
+#   today's code builds, 2023-10 -> 12/15/2026, the close): the GATED Dog / runner-up (a dog score of 6+) is 138-117,
+#   +18.7% - train +13.1% / held +21.3% / this season 18-11, 4 of 4 seasons, a point worse than the close +16.1% - the 2u
+#   is earned there. The FALLBACK (best_hockey_dog: no gated dog anywhere, the best hockey dog at a score over 3 with its
+#   own read 2+ points over the no-vig market) posted 11 times and went 4-7; its whole POOL is 52-63, +0.2% (train -5.1% /
+#   held +16.4% / this season 5-8), 1 of 4 seasons up, a point worse -2.0% - an ordinary dog (a random 115 of every hockey
+#   dog +100..+150 does as well 902 times in 2,000; a random 115 of the gated Dogs runs as low 17 times in 2,000). A size
+#   is bigger only where the bigger-size cell won MORE in both halves (10/30) - this one never did. And every fallback Dog
+#   on the board rig carried the ⭐ (a thin day's only "2u"): it is the 2u a thin hockey day manufactured. The board with
+#   it at ½u: +58.8u a year -> +60.0u, the same worst stretch (-17.2u). FROM THE 12/22 PACIFIC GAMES a hockey Dog of the
+#   Day posted NEW through the fallback at a score under the Dog's gate, at +100..+150, is ½u (stamped pk["dog_fallback_half"]
+#   at the post - a posted pick keeps its units; past +150 it was ½u already), and the ⭐ on it carries that ½u (best_2u_ok).
+#   The fallback still posts on its own rules - a play every day. None = the 10/30 size again (the owner's call).
+
+
+def dog_fallback_half(pk):
+    """🏒 a hockey Dog of the Day carrying the 12/21 size: STAMPED dog_fallback_half when it posted, still a hockey
+    moneyline Dog at +100..+DOG_SHORT_MAX and not the 💎 max play - a stamp on anything else is ignored."""
+    leg = (pk.get("legs") or [{}])[0]
+    return bool(pk.get("kind") == "dog" and pk.get("dog_fallback_half") and not pk.get("max_play") and leg.get("league") == "nhl"
+                and leg.get("market", "ml") == "ml" and DOG_MIN <= (leg.get("odds") or 0) <= DOG_SHORT_MAX)
+
+
+def mark_fallback_1221(new, iso):
+    """🏒 (12/21) stamp the ½u on a hockey Dog of the Day posted in THIS run through the fallback (make_board marks the
+    leg dog_fallback) at a dog score under the Dog's gate, at +100..+150, a game on / after NHL_FALLBACK_HALF_FROM. Never
+    a pick already up, never the owner's own post, never a lean, never the 💎 max play. Returns the picks it stamped."""
+    out = []
+    if not (NHL_FALLBACK_HALF_FROM and (iso or "") >= NHL_FALLBACK_HALF_FROM):
+        return out
+    for pk in new or []:
+        legs = pk.get("legs") or []
+        if pk.get("kind") != "dog" or pk.get("lean") or pk.get("status") != "open" or len(legs) != 1 \
+                or pk.get("owner_post") or pk.get("units_posted") is not None or pk.get("max_play"):
+            continue
+        l = legs[0]
+        if l.get("league") == "nhl" and l.get("market", "ml") == "ml" and l.get("dog_fallback") \
+                and DOG_MIN <= (l.get("odds") or 0) <= DOG_SHORT_MAX and (l.get("dog_score") or 0) < NHL_DOG_GATE:
+            pk["dog_fallback_half"] = True
             out.append(pk)
     return out
 
@@ -4309,7 +4363,7 @@ def best_2u_ok(pk):
     if pk.get("kind") == "lock":
         return not (l.get("backup_lock") or l.get("near_price"))
     if pk.get("kind") == "dog":
-        return True
+        return not dog_fallback_half(pk)                     # 🏒 12/21: never on the hockey Dog through the fallback (½u)
     if best_2u_kinds(pk.get("date")):                        # ⭐ 12/1 FABLE: a 1u play under the ⭐ is still a 1u bet
         return False
     return (_units_base(pk) or 0) >= 1.0
@@ -8325,10 +8379,74 @@ NCAAB_STACK_PLAY_MAX_3 = 3                  # negative to 3"; his open 11/13 cal
 #   +2.7% on 67). The quit rule (100 graded, under 52.4% covered) still judges the whole play. "9999" = 2 a night again.
 
 
+NCAAB_STACK_PLAY_MAX_6_FROM = "2026-12-22"   # 🏀 12/21 - THE WEEKLY FABLE SIZING + EDGES REVIEW (results/studies/weekly_1221/
+NCAAB_STACK_PLAY_MAX_6 = 6                  # s5_stack; the 12/17 and 12/20 dailies left both questions to this review, read
+NCAAB_STACK_1U_FROM = "2026-12-22"          # TOGETHER - they pull on the same plays). The stack play's own replay (daily_1217/
+NCAAB_STACK_1U_N = 3                        # funnel7.py: every college hoops spread side today's code would have seen, 2021-22
+NCAAB_STACK_1U_UNITS = 1.0                  # -> 12/16/2026 at the close; A = to 2024-25, B = 2025-26 + this season, the half
+NCAAB_STACK_1U_QUIT = (30, 0.524)           # nothing was fit on): the pool 784-595, 56.9%, B 57.0%, 6 of 6 seasons.
+#   (1) A STACK PLAY WITH 3+ WEIGHTS FIRING IS 1u (was ½u): 106-60 (63.9%), +21.8% - A 73-44 (62.4%) / B 33-16 (67.3%), 5 of
+#   6 seasons up, a point worse than the close still +17.2%, a random same-size draw of pool plays as good 56-62 of 2,000
+#   - against 678-535 (55.9%; 56.1% / 55.0%) with two. It is the COUNT, not the stack's size: stack +0.06 or more on two
+#   weights is 53-52. Every 3+ play is already in the night's top three (the order takes the stack, then the count).
+#   The board: +35.3u on 476u -> +53.9u on 558u over five seasons and a bit, both halves up, 6 of 6 seasons, the worst
+#   stretch SMALLER (-10.0u -> -9.4u). The size is STAMPED on the pick when it posts (pk["stack_1u"]) - a posted pick keeps
+#   its units. ITS JUDGE: at 30 graded 1u stack plays under 52.4% covered = no new 1u stamp (ncaab_stack_1u_quit; the
+#   play's own judge - 100 graded under 52.4% - still reads every stack play). Said plainly: it was one of ~25 cuts the
+#   12/17 daily read; it clears the standing bar on each named check, not a bar that counts all 25 - the judge is why.
+#   (2) THE NIGHT'S CAP IS 6 (was 3 - the owner's 11/14 number; a SIZE decision made here under his 10/30 / 11/19 orders):
+#   the sides the cap of 3 left out covered 249-179 (58.2%), +11.2% - A 56.5% / B 65.1%, 6 of 6 seasons, a point worse
+#   +3.1%, a random 428 spread sides as good 0 of 2,000 - the same bet as the ones it kept (the two-weight plays in the
+#   top three: 429-357, 54.6%). The 4th-6th a night: 151-112 (57.4%), A +5.9% / B +22.7%, 5 of 6 seasons. Cap 6 at ½u
+#   flat: +48.1u on 607u against +35.3u on 476u, the worst stretch -11.0u against -10.0u (x1.10), a night never carries
+#   more than 3u of two-weight plays. NO CAP (the replay's best: +59.3u on 690u, up to 17 plays on one Saturday) is THE
+#   OWNER'S OPTION - most of its extra is the 9th-and-later side (60-29), a cell too good to size on.
+#   Both together: +66.3u on 690u, +12.5u a season against +6.7u, both halves up, 6 of 6 seasons, the worst stretch
+#   -8.8u (x0.88). None in a FROM constant = that half off (3 a night / ½u flat again - the owner's call).
+
+
 def ncaab_stack_play_cap(iso):
-    """How many ½u college hoops spread stack plays a night: NCAAB_STACK_PLAY_MAX_3 from NCAAB_STACK_PLAY_MAX_3_FROM
-    (the owner, 11/14), NCAAB_STACK_PLAY_MAX_DAY before."""
+    """How many college hoops spread stack plays a night: NCAAB_STACK_PLAY_MAX_6 from NCAAB_STACK_PLAY_MAX_6_FROM (the
+    12/21 weekly review), NCAAB_STACK_PLAY_MAX_3 from NCAAB_STACK_PLAY_MAX_3_FROM (the owner, 11/14),
+    NCAAB_STACK_PLAY_MAX_DAY before."""
+    if NCAAB_STACK_PLAY_MAX_6_FROM and iso >= NCAAB_STACK_PLAY_MAX_6_FROM and iso >= NCAAB_STACK_PLAY_MAX_3_FROM:
+        return NCAAB_STACK_PLAY_MAX_6
     return NCAAB_STACK_PLAY_MAX_3 if iso >= NCAAB_STACK_PLAY_MAX_3_FROM else NCAAB_STACK_PLAY_MAX_DAY
+
+
+def stack_play_1u(pk):
+    """🏀 a college hoops spread stack play carrying the 12/21 size: STAMPED stack_1u when it posted and still a stack
+    play with NCAAB_STACK_1U_N or more weights on its stamp - a stamp on anything else is ignored."""
+    sp = pk.get("stack_play")
+    return bool(pk.get("stack_1u") and isinstance(sp, dict) and (sp.get("n") or 0) >= NCAAB_STACK_1U_N)
+
+
+def stack_play_units(pk):
+    """The spread stack play's units: NCAAB_STACK_1U_UNITS when stamped stack_1u at the post, else NCAAB_STACK_PLAY_UNITS."""
+    return NCAAB_STACK_1U_UNITS if stack_play_1u(pk) else NCAAB_STACK_PLAY_UNITS
+
+
+def ncaab_stack_1u_record(picks):
+    """The 1u stack plays' own record (graded, pushes out) -> (won, lost)."""
+    w = l_ = 0
+    for p in picks or []:
+        if stack_play_1u(p) and p.get("status") in ("won", "lost"):
+            w, l_ = w + (p["status"] == "won"), l_ + (p["status"] == "lost")
+    return w, l_
+
+
+def ncaab_stack_1u_quit(picks):
+    """The 1u's judge: NCAAB_STACK_1U_QUIT[0]+ graded 1u stack plays and under NCAAB_STACK_1U_QUIT[1] covered = no new
+    1u stamp (the play goes up at ½u again)."""
+    w, l_ = ncaab_stack_1u_record(picks)
+    return w + l_ >= NCAAB_STACK_1U_QUIT[0] and w / (w + l_) < NCAAB_STACK_1U_QUIT[1]
+
+
+def ncaab_stack_1u_ok(leg, iso, picks=None):
+    """🏀 (12/21) does a stack play posted NEW for this Pacific day take the 1u stamp: NCAAB_STACK_1U_N or more weights
+    firing in its stack (spread_stack_n), a game on / after NCAAB_STACK_1U_FROM, its judge not tripped?"""
+    return bool(NCAAB_STACK_1U_FROM and (iso or "") >= NCAAB_STACK_1U_FROM and (leg.get("spread_stack_n") or 0) >= NCAAB_STACK_1U_N
+                and not ncaab_stack_1u_quit(picks))
 
 
 def ncaab_stack_play_quit(picks):
@@ -8352,7 +8470,8 @@ def ncaab_stack_play_ok(c):
 def ncaab_stack_plays(cands, avoid):
     """4. 🏀 (11/11) THE ½u COLLEGE HOOPS SPREAD PLAY's candidates: every side ncaab_stack_play_ok passes - never a trap,
     never a side missing players the engine doesn't weigh - the biggest stack first (then the most weights firing, then
-    the spread rank), one per game, never a game in `avoid`. post_board caps the night at ncaab_stack_play_cap (2; 3 from 11/15)."""
+    the spread rank), one per game, never a game in `avoid`. post_board caps the night at ncaab_stack_play_cap (2; 3 from 11/15;
+    6 from 12/22 - the 12/21 weekly review)."""
     pool = [c for c in cands if ncaab_stack_play_ok(c) and not c.get("trap") and not c.get("hurt")]
     out, seen = [], set(avoid)
     for c in sorted(pool, key=lambda c: (-(c.get("spread_stack") or 0), -(c.get("spread_stack_n") or 0), -rank_p(c))):
@@ -11049,7 +11168,7 @@ def sizing_check(new):
         elif k in ("play", "lock") and pk.get("ncaab_max") and (pk.get("date") or "") >= NCAAB_MAX_PLAY_FROM:
             want = (ncaab_max_play_units(l),) * 2                  # 💎 (11/16: the college hoops max play, 2u; 1u before game 10)
         elif k == "play" and pk.get("stack_play"):
-            want = (NCAAB_STACK_PLAY_UNITS,) * 2             # 🏀 (11/11: the college hoops spread stack play, ½u)
+            want = (stack_play_units(pk),) * 2               # 🏀 (11/11: the college hoops spread stack play, ½u; 1u stamped stack_1u - 12/21)
         elif k == "play":
             want = (ncaab_play_units(pk),) * 2 if pk.get("ncaab_play") else (gap_units(pk), gap_units(pk)) if pk.get("gap") \
                 else (NBA_FAV_UNITS, NBA_FAV_UNITS) if pk.get("nba_fav") \
@@ -11498,7 +11617,7 @@ def post_board(games, model, picks, now, day, force=False):
                             #                                                       board's fallback and fills AFTER the real
                             #                                                       plays - the slot plays count toward its 2)
                             ("stackplay", ncaab_stack_plays, ncaab_stack_play_cap(iso)),   # 🏀 11/11: the ½u college hoops
-                            #                                                       SPREAD play (the stack +0.05+), 2 a night (3 from 11/15)
+                            #                                                       SPREAD play (the stack +0.05+), 2 a night (3 from 11/15, 6 from 12/22)
                             ("nbafav", nba_fav_plays, MAX_PLAYS), ("nbafloor", nba_floor_plays, 1),
                             ("floor", floor_plays, FLOOR_MIN),
                             ("lean", viewer_leans, MAX_LEANS)):   # (10/24 audit: one dog_play a day, counted over the day's runs)
@@ -11598,9 +11717,11 @@ def post_board(games, model, picks, now, day, force=False):
             if kind == "stackplay":                          # 🏀 the college hoops spread stack (11/11): ½u, its own record
                 pk["stack_play"] = {"stack": leg.get("spread_stack"), "n": leg.get("spread_stack_n"), "line": leg.get("line")}
                 leg["tier"], pk["tier"] = "value", "value"
+                if ncaab_stack_1u_ok(leg, iso, picks):       # 🏀 12/21 WEEKLY REVIEW: 3+ weights firing = 1u, stamped
+                    pk["stack_1u"] = True                    #    at the post (a posted pick keeps its units)
                 r_ = ncaab_stack_play_record(picks)
                 print(f"   🏀 college hoops spread stack: {leg.get('team')} {leg.get('line'):+g} ({leg.get('odds')}) - stack "
-                      f"{leg.get('spread_stack') or 0:+.2f}, ½u; its record {r_['won']}-{r_['lost']} (judge at {NCAAB_STACK_PLAY_QUIT[0]})")
+                      f"{leg.get('spread_stack') or 0:+.2f} on {leg.get('spread_stack_n') or 0} weights, {units_for(pk):g}u; its record {r_['won']}-{r_['lost']} (judge at {NCAAB_STACK_PLAY_QUIT[0]})")
             if kind == "ncaabmax":                            # 💎 the college hoops max play (11/16): 2u, its own record
                 pk["ncaab_max"] = {"read": leg.get("w_p"), "p": leg.get("p"), "own": round((leg["edge_own"] + 1) / leg["dec"], 4),
                                   "need": round(1 / leg["dec"], 4)}
@@ -11675,6 +11796,9 @@ def post_board(games, model, picks, now, day, force=False):
     if mx is not None:                                       # b2b spot at a dog score of 8+ - 3u, a label on the Dog
         print(f"   💎 MAX PLAY: {mx['legs'][0].get('team')} {mx['legs'][0].get('odds')} - dog score "
               f"{mx['legs'][0].get('dog_score')}, rested vs a back-to-back favorite - {units_for(mx):g}u")
+    for f21 in mark_fallback_1221(new, iso):                  # 🏒 12/21: a hockey Dog through the fallback posted this run - ½u
+        print(f"   🏒 hockey Dog through the fallback {f21['legs'][0].get('team')} {f21['legs'][0].get('odds')} (dog score "
+              f"{f21['legs'][0].get('dog_score')}, under the gate of {NHL_DOG_GATE:g}): {units_for(f21):g}u (the 12/21 size - was 2u)")
     if opening and iso >= BEST_FROM:                          # ⭐ THE ENGINE'S BEST PICK (the owner, 11/4): the opening
         best = mark_best(picks, iso)                         # board's best unit play gets the star (1u at least)...
         if best is None and cands and iso < NO_FORCED_BEST_FROM:   # ...and (till 11/11) a day with no unit play at all posted the surest
