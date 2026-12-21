@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-21T09:56Z",
+ "updated": "2026-12-21T10:35Z",
  "games": [
   {
    "id": "ncaaf:401874407",
@@ -66,7 +66,7 @@
    "emoji": "\ud83c\udfc0",
    "h1": {
     "team": "App State",
-    "p": 0.578,
+    "p": 0.588,
     "tie": 0.042,
     "name": "1st half"
    },
@@ -82,9 +82,9 @@
     "opp": "Grambling",
     "market": "ml",
     "line": null,
-    "odds": -183,
-    "p": 0.632,
-    "win_p": 0.632,
+    "odds": -194,
+    "p": 0.645,
+    "win_p": 0.645,
     "reasons": [
      "the stronger team",
      "their top scorer Isaiah Miranda (15.8 a game) missed their last game - the books under-price that (4 of 4 seasons)"
@@ -332,8 +332,8 @@
    "emoji": "\ud83c\udfc0",
    "h1": {
     "team": "UAB",
-    "p": 0.815,
-    "tie": 0.028,
+    "p": 0.823,
+    "tie": 0.027,
     "name": "1st half"
    },
    "sport": "College Basketball",
@@ -350,7 +350,7 @@
     "line": 12.5,
     "odds": -116,
     "p": 0.511,
-    "win_p": 0.105,
+    "win_p": 0.098,
     "reasons": [
      "their top scorer Justyn Fernandez (15.2 a game) missed their last game - the books under-price that (4 of 4 seasons)"
     ]
@@ -409,7 +409,7 @@
    "emoji": "\ud83c\udfc0",
    "h1": {
     "team": "Boise St",
-    "p": 0.609,
+    "p": 0.603,
     "tie": 0.041,
     "name": "1st half"
    },
@@ -425,9 +425,9 @@
     "opp": "Santa Clara",
     "market": "ml",
     "line": null,
-    "odds": -205,
-    "p": 0.67,
-    "win_p": 0.67,
+    "odds": -197,
+    "p": 0.662,
+    "win_p": 0.662,
     "reasons": [
      "the stronger team",
      "rolling off a blowout win",
@@ -463,6 +463,34 @@
     "reasons": [
      "the other side has beaten its spreads by 4.6 more a game this season - the market chases that too far (8 of 8 seasons)"
     ]
+   }
+  },
+  {
+   "id": "ncaab:401909781",
+   "league": "ncaab",
+   "emoji": "\ud83c\udfc0",
+   "h1": {
+    "team": "Iowa State",
+    "p": 0.932,
+    "tie": 0.013,
+    "name": "1st half"
+   },
+   "sport": "College Basketball",
+   "season": "regular season",
+   "start": "2026-12-21T23:00Z",
+   "away": "N Arizona",
+   "home": "Iowa State",
+   "why": "coin_flip",
+   "board": null,
+   "lean": {
+    "team": "N Arizona",
+    "opp": "Iowa State",
+    "market": "spread",
+    "line": 28.5,
+    "odds": -110,
+    "p": 0.517,
+    "win_p": 0.022,
+    "reasons": []
    }
   },
   {
@@ -1237,8 +1265,8 @@
     "team": "Spurs",
     "opp": "Bucks",
     "market": "spread",
-    "line": -15.5,
-    "odds": -108,
+    "line": -14.5,
+    "odds": -115,
     "p": 0.5,
     "win_p": 0.847,
     "reasons": [
@@ -1764,6 +1792,264 @@
    }
   },
   {
+   "id": "nhl:401892983",
+   "league": "nhl",
+   "emoji": "\ud83c\udfd2",
+   "h1": {
+    "team": "Lightning",
+    "p": 0.436,
+    "tie": 0.292,
+    "name": "1st period"
+   },
+   "sport": "NHL",
+   "season": "regular season",
+   "start": "2026-12-23T00:00Z",
+   "away": "Blues",
+   "home": "Lightning",
+   "why": "no_value",
+   "board": null,
+   "lean": {
+    "team": "Lightning",
+    "opp": "Blues",
+    "market": "ml",
+    "line": null,
+    "odds": -233,
+    "p": 0.673,
+    "win_p": 0.673,
+    "reasons": [
+     "sharp money moving this way"
+    ]
+   }
+  },
+  {
+   "id": "nhl:401892984",
+   "league": "nhl",
+   "emoji": "\ud83c\udfd2",
+   "h1": {
+    "team": "Islanders",
+    "p": 0.359,
+    "tie": 0.299,
+    "name": "1st period"
+   },
+   "sport": "NHL",
+   "season": "regular season",
+   "start": "2026-12-23T00:00Z",
+   "away": "Bruins",
+   "home": "Islanders",
+   "why": "no_value",
+   "board": null,
+   "lean": {
+    "team": "Bruins",
+    "opp": "Islanders",
+    "market": "spread",
+    "line": 1.5,
+    "odds": -286,
+    "p": 0.702,
+    "win_p": 0.483,
+    "reasons": []
+   }
+  },
+  {
+   "id": "nhl:401892987",
+   "league": "nhl",
+   "emoji": "\ud83c\udfd2",
+   "h1": {
+    "team": "Canadiens",
+    "p": 0.392,
+    "tie": 0.298,
+    "name": "1st period"
+   },
+   "sport": "NHL",
+   "season": "regular season",
+   "start": "2026-12-23T00:00Z",
+   "away": "Canadiens",
+   "home": "Blue Jackets",
+   "why": "no_value",
+   "board": null,
+   "lean": {
+    "team": "Blue Jackets",
+    "opp": "Canadiens",
+    "market": "spread",
+    "line": 1.5,
+    "odds": -222,
+    "p": 0.632,
+    "win_p": 0.413,
+    "reasons": []
+   }
+  },
+  {
+   "id": "nhl:401892985",
+   "league": "nhl",
+   "emoji": "\ud83c\udfd2",
+   "h1": {
+    "team": "Devils",
+    "p": 0.396,
+    "tie": 0.297,
+    "name": "1st period"
+   },
+   "sport": "NHL",
+   "season": "regular season",
+   "start": "2026-12-23T00:00Z",
+   "away": "Devils",
+   "home": "Rangers",
+   "why": "no_value",
+   "board": null,
+   "lean": {
+    "team": "Rangers",
+    "opp": "Devils",
+    "market": "spread",
+    "line": 1.5,
+    "odds": -200,
+    "p": 0.624,
+    "win_p": 0.406,
+    "reasons": []
+   }
+  },
+  {
+   "id": "nhl:401892988",
+   "league": "nhl",
+   "emoji": "\ud83c\udfd2",
+   "h1": {
+    "team": "Red Wings",
+    "p": 0.37,
+    "tie": 0.299,
+    "name": "1st period"
+   },
+   "sport": "NHL",
+   "season": "regular season",
+   "start": "2026-12-23T00:00Z",
+   "away": "Maple Leafs",
+   "home": "Red Wings",
+   "why": "no_value",
+   "board": null,
+   "lean": {
+    "team": "Maple Leafs",
+    "opp": "Red Wings",
+    "market": "spread",
+    "line": 1.5,
+    "odds": -250,
+    "p": 0.68,
+    "win_p": 0.461,
+    "reasons": []
+   }
+  },
+  {
+   "id": "nhl:401892986",
+   "league": "nhl",
+   "emoji": "\ud83c\udfd2",
+   "h1": {
+    "team": "Sabres",
+    "p": 0.36,
+    "tie": 0.299,
+    "name": "1st period"
+   },
+   "sport": "NHL",
+   "season": "regular season",
+   "start": "2026-12-23T00:00Z",
+   "away": "Sabres",
+   "home": "Penguins",
+   "why": "no_value",
+   "board": null,
+   "lean": {
+    "team": "Penguins",
+    "opp": "Sabres",
+    "market": "spread",
+    "line": 1.5,
+    "odds": -278,
+    "p": 0.693,
+    "win_p": 0.478,
+    "reasons": []
+   }
+  },
+  {
+   "id": "nhl:401892990",
+   "league": "nhl",
+   "emoji": "\ud83c\udfd2",
+   "h1": {
+    "team": "Stars",
+    "p": 0.44,
+    "tie": 0.292,
+    "name": "1st period"
+   },
+   "sport": "NHL",
+   "season": "regular season",
+   "start": "2026-12-23T01:00Z",
+   "away": "Flames",
+   "home": "Stars",
+   "why": "no_value",
+   "board": null,
+   "lean": {
+    "team": "Stars",
+    "opp": "Flames",
+    "market": "ml",
+    "line": null,
+    "odds": -244,
+    "p": 0.68,
+    "win_p": 0.68,
+    "reasons": [
+     "the stronger team"
+    ]
+   }
+  },
+  {
+   "id": "nhl:401892989",
+   "league": "nhl",
+   "emoji": "\ud83c\udfd2",
+   "h1": {
+    "team": "Predators",
+    "p": 0.371,
+    "tie": 0.299,
+    "name": "1st period"
+   },
+   "sport": "NHL",
+   "season": "regular season",
+   "start": "2026-12-23T01:00Z",
+   "away": "Jets",
+   "home": "Predators",
+   "why": "no_value",
+   "board": null,
+   "lean": {
+    "team": "Jets",
+    "opp": "Predators",
+    "market": "spread",
+    "line": 1.5,
+    "odds": -244,
+    "p": 0.68,
+    "win_p": 0.461,
+    "reasons": []
+   }
+  },
+  {
+   "id": "nhl:401892991",
+   "league": "nhl",
+   "emoji": "\ud83c\udfd2",
+   "h1": {
+    "team": "Wild",
+    "p": 0.409,
+    "tie": 0.296,
+    "name": "1st period"
+   },
+   "sport": "NHL",
+   "season": "regular season",
+   "start": "2026-12-23T01:00Z",
+   "away": "Kings",
+   "home": "Wild",
+   "why": "no_value",
+   "board": null,
+   "lean": {
+    "team": "Wild",
+    "opp": "Kings",
+    "market": "ml",
+    "line": null,
+    "odds": -182,
+    "p": 0.621,
+    "win_p": 0.621,
+    "reasons": [
+     "the stronger team"
+    ]
+   }
+  },
+  {
    "id": "ncaaf:401874411",
    "league": "ncaaf",
    "emoji": "\ud83c\udfc8",
@@ -1790,6 +2076,64 @@
     "win_p": 0.683,
     "reasons": [
      "the stronger team",
+     "sharp money moving this way"
+    ]
+   }
+  },
+  {
+   "id": "nhl:401892993",
+   "league": "nhl",
+   "emoji": "\ud83c\udfd2",
+   "h1": {
+    "team": "Golden Knights",
+    "p": 0.371,
+    "tie": 0.299,
+    "name": "1st period"
+   },
+   "sport": "NHL",
+   "season": "regular season",
+   "start": "2026-12-23T02:30Z",
+   "away": "Golden Knights",
+   "home": "Ducks",
+   "why": "no_value",
+   "board": null,
+   "lean": {
+    "team": "Ducks",
+    "opp": "Golden Knights",
+    "market": "spread",
+    "line": 1.5,
+    "odds": -233,
+    "p": 0.672,
+    "win_p": 0.455,
+    "reasons": []
+   }
+  },
+  {
+   "id": "nhl:401892992",
+   "league": "nhl",
+   "emoji": "\ud83c\udfd2",
+   "h1": {
+    "team": "Sharks",
+    "p": 0.356,
+    "tie": 0.299,
+    "name": "1st period"
+   },
+   "sport": "NHL",
+   "season": "regular season",
+   "start": "2026-12-23T02:40Z",
+   "away": "Sharks",
+   "home": "Kraken",
+   "why": "tight",
+   "board": null,
+   "lean": {
+    "team": "Sharks",
+    "opp": "Kraken",
+    "market": "spread",
+    "line": 1.5,
+    "odds": -263,
+    "p": 0.727,
+    "win_p": 0.513,
+    "reasons": [
      "sharp money moving this way"
     ]
    }
