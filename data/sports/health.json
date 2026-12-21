@@ -1,30 +1,35 @@
 {
- "at": "2026-12-21T01:07Z",
+ "at": "2026-12-21T02:39Z",
  "fixes": [],
  "problems": [],
  "ok": [
-  "live watcher fresh (224s)",
+  "live watcher fresh (80s)",
   "every finished pick graded",
   "scores route up (200)",
   "question box answers",
   "card audit: 1 live cards, 1 lines - nothing false, outdated or senseless",
-  "double check: 4 injury / starter / price claims on 2 live cards - 1 confirmed by a second source, 3 single-sourced, 0 waiting on a game-day word \u00b7 single: Ducks card (2026-12-20): Troy Terry out - only ESPN says so; FAU card (2026-12-20): J. Ghoreishi out - only Covers says so; FAU card (2026-12-20): the price 187 - no second source lists this game",
+  "double check: 2 injury / starter / price claims on 1 live cards - 1 confirmed by a second source, 1 single-sourced, 0 waiting on a game-day word \u00b7 single: Ducks card (2026-12-20): Troy Terry out - only ESPN says so",
   "card quality: 100/100 on 1 live cards (bad lines the write-up put on them: 0, thin cards: 0, fact lines a card: 0.0, unit cards under the floor: 0)",
   "slate check: all 67 of today's games named, priced and looked at",
   "no failed workflows",
   "alerts: engine key works",
   "tennis live prices: 0 live lines, 0 fresh",
-  "all 7 backup sources answering",
+  "all 5 backup sources answering",
   "every live bet today saved",
   "every upcoming game has its real teams",
-  "studies ran 4h ago",
-  "simulator ran 3h ago",
-  "engine ran 23 min ago",
+  "studies ran 5h ago",
+  "simulator ran 5h ago",
+  "engine ran 18 min ago",
   "pacer running",
   "tennis slate on time",
   "main board up"
  ],
  "history": [
+  {
+   "at": "2026-12-21T02:39Z",
+   "fixes": [],
+   "problems": []
+  },
   {
    "at": "2026-12-21T01:07Z",
    "fixes": [],
@@ -462,16 +467,6 @@
    "at": "2026-12-18T16:55Z",
    "fixes": [],
    "problems": []
-  },
-  {
-   "at": "2026-12-18T16:09Z",
-   "fixes": [
-    "simulator overdue (10h) - started sports_sims.yml"
-   ],
-   "problems": [
-    "live tennis points: none of 1 live matches has points + server on the 1-second route",
-    "simulator last ran 10h ago - restarted"
-   ]
   }
  ]
 }
