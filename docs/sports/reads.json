@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-22T02:35Z",
+ "updated": "2026-12-22T02:40Z",
  "games": [
   {
    "id": "ncaaf:401874407",
@@ -564,8 +564,8 @@
    "away": "Blue Jackets",
    "home": "Flyers",
    "h1": null,
-   "why": "started",
-   "done": false,
+   "why": "final",
+   "done": true,
    "board": null,
    "lean": null
   },
@@ -950,8 +950,8 @@
    "away": "SE Louisiana",
    "home": "N'Western St",
    "h1": null,
-   "why": "started",
-   "done": false,
+   "why": "final",
+   "done": true,
    "board": null,
    "lean": null
   },
@@ -2002,8 +2002,8 @@
    "emoji": "\ud83c\udfd2",
    "h1": {
     "team": "Canadiens",
-    "p": 0.4,
-    "tie": 0.297,
+    "p": 0.432,
+    "tie": 0.293,
     "name": "1st period"
    },
    "sport": "NHL",
@@ -2011,17 +2011,21 @@
    "start": "2026-12-23T00:00Z",
    "away": "Canadiens",
    "home": "Blue Jackets",
-   "why": "no_value",
+   "why": "tight",
    "board": null,
    "lean": {
-    "team": "Blue Jackets",
-    "opp": "Canadiens",
-    "market": "spread",
-    "line": 1.5,
-    "odds": -185,
-    "p": 0.614,
-    "win_p": 0.396,
-    "reasons": []
+    "team": "Canadiens",
+    "opp": "Blue Jackets",
+    "market": "ml",
+    "line": null,
+    "odds": -162,
+    "p": 0.673,
+    "win_p": 0.673,
+    "reasons": [
+     "opponent on a back-to-back",
+     "the stronger team",
+     "proven spot: played yesterday (nba/nhl/ncaab)"
+    ]
    }
   },
   {
