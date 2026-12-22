@@ -53294,6 +53294,12 @@
     ],
     "day_game_me": false,
     "dec": 1.8771929824561404,
+    "decider": {
+     "d": 17,
+     "s": "98-92",
+     "type": "comeback",
+     "win": "home"
+    },
     "def_first": false,
     "dog_ctx": {
      "cw5": 0,
@@ -53312,6 +53318,10 @@
     "fbs_game": null,
     "fired_on": null,
     "first_timer": false,
+    "flow": {
+     "a": "52,40",
+     "h": "35,63"
+    },
     "form_state": [
      8.0,
      1,
@@ -53392,7 +53402,7 @@
     "rep_off_wait": {},
     "rep_status": {},
     "rested_vs_b2b": false,
-    "result": null,
+    "result": "won",
     "revenge": false,
     "road_opener": false,
     "roster_cut": [
@@ -53401,7 +53411,9 @@
     ],
     "roster_new": 0.199,
     "roster_tin": 0.384,
+    "score": "Queens 92 @ West Georgia 98",
     "season_games": null,
+    "settled": "2026-12-22T02:05Z",
     "side": "home",
     "sold": [
      "\ud83e\udded|9,15"
@@ -53437,17 +53449,19 @@
    }
   ],
   "p_hit": 0.4753,
-  "pnl": 0.0,
+  "pnl": 87.72,
   "posted": "2026-12-21T16:00Z",
   "round": 1,
+  "settled": "2026-12-22T02:05Z",
   "stack_play": {
    "line": 6.5,
    "n": 3,
    "stack": 0.07
   },
   "stake": 100.0,
-  "status": "open",
-  "tier": "value"
+  "status": "won",
+  "tier": "value",
+  "units": 0.5
  },
  {
   "american": -110,
