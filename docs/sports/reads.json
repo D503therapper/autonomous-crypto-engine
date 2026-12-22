@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-22T02:46Z",
+ "updated": "2026-12-22T02:49Z",
  "games": [
   {
    "id": "ncaaf:401874407",
@@ -579,8 +579,8 @@
    "away": "Blues",
    "home": "Panthers",
    "h1": null,
-   "why": "started",
-   "done": false,
+   "why": "final",
+   "done": true,
    "board": null,
    "lean": null
   },
@@ -1961,8 +1961,8 @@
    "emoji": "\ud83c\udfd2",
    "h1": {
     "team": "Lightning",
-    "p": 0.442,
-    "tie": 0.291,
+    "p": 0.495,
+    "tie": 0.28,
     "name": "1st period"
    },
    "sport": "NHL",
@@ -1970,7 +1970,7 @@
    "start": "2026-12-23T00:00Z",
    "away": "Blues",
    "home": "Lightning",
-   "why": "no_value",
+   "why": "tight",
    "board": null,
    "lean": {
     "team": "Lightning",
@@ -1978,9 +1978,12 @@
     "market": "ml",
     "line": null,
     "odds": -245,
-    "p": 0.684,
-    "win_p": 0.684,
-    "reasons": []
+    "p": 0.771,
+    "win_p": 0.771,
+    "reasons": [
+     "opponent on a back-to-back",
+     "proven spot: played yesterday (nba/nhl/ncaab)"
+    ]
    }
   },
   {
