@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-22T05:32Z",
+ "updated": "2026-12-22T05:43Z",
  "games": [
   {
    "id": "ncaaf:401874407",
@@ -1265,8 +1265,8 @@
    "away": "Hurricanes",
    "home": "Golden Knights",
    "h1": null,
-   "why": "started",
-   "done": false,
+   "why": "final",
+   "done": true,
    "board": null,
    "lean": null
   },
@@ -3393,7 +3393,7 @@
    "league": "nhl",
    "emoji": "\ud83c\udfd2",
    "h1": {
-    "team": "Golden Knights",
+    "team": "Ducks",
     "p": 0.368,
     "tie": 0.299,
     "name": "1st period"
@@ -3403,7 +3403,7 @@
    "start": "2026-12-23T02:30Z",
    "away": "Golden Knights",
    "home": "Ducks",
-   "why": "no_value",
+   "why": "tight",
    "board": null,
    "lean": {
     "team": "Ducks",
@@ -3411,9 +3411,12 @@
     "market": "spread",
     "line": 1.5,
     "odds": -245,
-    "p": 0.678,
-    "win_p": 0.462,
-    "reasons": []
+    "p": 0.742,
+    "win_p": 0.538,
+    "reasons": [
+     "opponent on a back-to-back",
+     "proven spot: played yesterday (nba/nhl/ncaab)"
+    ]
    }
   },
   {
