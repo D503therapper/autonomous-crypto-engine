@@ -2929,7 +2929,10 @@ def deep_facts(leg, v, g, us, them, tid, oid, lg, s_ours, s_theirs, r_ours, r_th
         cfg = LATE_PART.get(lg)
         if cfg and cfg[2] not in low and "4th" not in low and "third" not in low:
             what, n = cfg[2], cfg[3]
-            lu, lt = late_score(s_ours, tid, lg), late_score(s_theirs, oid, lg)
+            lu, lt = late_score(_form(s_ours, tid, lg), tid, lg), late_score(_form(s_theirs, oid, lg), oid, lg)   # (🏀 12/22: the
+            #   11/24 D1 rule reached the START of games (section 8) and not the CLOSE - the Norfolk St +6.5 card: "The second
+            #   half, last 5 games: 235 points for Norfolk St, 198 against", 115 of the 235 in two non-D1 tune-ups (Apprentice,
+            #   VA Lynchburg); on Division I games it is 178 to 221 and there is no line)
             if lg == "nba":
                 if lu and lu[2] * 10 >= lu[4] * LATE_MIN[lg] and lu[0] > lu[1]:
                     say("late", [f"⏱️ {us} won {what} in {lu[2]} of their last {lu[4]} games. They close.",
@@ -2942,7 +2945,7 @@ def deep_facts(leg, v, g, us, them, tid, oid, lg, s_ours, s_theirs, r_ours, r_th
             else:
                 unit = "goals" if nhl else "points"
                 if "half" in str(what) and one_half():      # (11/23, the Indiana St card: the two halves are the whole
-                    eu_, et_ = early_score(s_ours, tid, lg), early_score(s_theirs, oid, lg)   # scoreboard - one fact; the
+                    eu_, et_ = early_score(_form(s_ours, tid, lg), tid, lg), early_score(_form(s_theirs, oid, lg), oid, lg)   # scoreboard - one fact; the
                     if lu and eu_ and eu_[0] - eu_[1] >= START_MIN.get(lg, 99) and eu_[0] - eu_[1] > lu[0] - lu[1]:
                         lu = None                         #  better half is the one said)
                     if lt and et_ and et_[1] - et_[0] >= START_MIN.get(lg, 99) and et_[1] - et_[0] > lt[1] - lt[0]:

@@ -1120,7 +1120,7 @@ def sell_numbers(line, leg, games):
             return ""
         bad = cs.numbers_wrong(line, leg.get("team") or "", leg.get("opp") or "", leg.get("league"),
                                d1_only(games, fu["season"], fu["tid"], leg), d1_only(games, ft["season"], ft["tid"], leg),
-                               fu["tid"], ft["tid"])
+                               fu["tid"], ft["tid"], all_t=ft["season"])
     except Exception:                                        # noqa: BLE001 - the check never breaks a card
         return ""
     return f"{Q_BOX}: {bad}" if bad else ""
