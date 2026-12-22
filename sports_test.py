@@ -37186,6 +37186,98 @@ def test_weekly_1221_the_hockey_dog_through_the_fallback_is_half_a_unit_and_the_
     assert pb.index("mark_max(new, picks, iso)") < pb.index("mark_fallback_1221(new, iso)") < pb.index("best = mark_best(picks, iso)")
 
 
+def test_daily_1222_board_check_the_three_point_luck_weight_says_its_line_on_the_games_it_read():
+    """12/22 board check, the Northeastern +16.5 card (ONE fact line and no line that said why): the stack stood on two
+    weights - across the hot-ATS side (California 7 of 12 against the spread, under the 60% the count line asks) and
+    "across a team lucky from three". The WEIGHT reads every boxed game on purpose (120 for 327 against 102 for 326 - a
+    net of 5.4 points) and the CARD reads Division I games only (109 for 304 against 89 for 288 - 4.96, a hair under
+    the 5 the 12/12 NET line asks): the weight moved the pick and had no line. sports_card_sell.NET_ALL: when the D1
+    lines say nothing and the leg carries the weight, the same two counts are said on the games the weight read, the
+    line says so ("in all 13 games this year"), and every render re-derives it off every game. Words only."""
+    import inspect
+    import sports_card_sell as cs
+    import sports_breakdown
+    assert cs.NET_ALL is True and sports_breakdown.VERSION >= 100
+    base = {k: 300.0 for k in ("reb", "o_reb", "to", "o_to", "stl", "o_stl", "fgm", "o_fgm", "fga", "o_fga", "fta", "o_fta",
+                               "ftm", "o_ftm", "paint", "o_paint", "fast", "o_fast", "ast", "o_ast", "pf", "pa", "oreb", "o_oreb")}
+    every = dict(base, n=13, tpm=120.0, tpa=327.0, o_tpm=102.0, o_tpa=326.0)             # California, the Adams St game in
+    d1 = dict(base, n=12, tpm=109.0, tpa=304.0, o_tpm=89.0, o_tpa=288.0)                 # ... and without it
+    s_all = [{"id": f"ncaab:{i}"} for i in range(13)]
+    s_d1 = s_all[1:]
+    leg = {"league": "ncaab", "market": "spread", "team": "Northeastern", "opp": "California", "opp_tp_net": 0.054, "reasons": []}
+    # the D1 numbers fall short of every three_luck wording - the hole
+    assert [x for x in cs.hoops_lines("ncaab", "Northeastern", "California", d1, d1, None, leg, d1="1") if x[0] == "three_luck"] == []
+    keep = cs.profile
+    cs.profile = lambda lg, gs, tid, last=None, data=None: None if last else (every if len(gs or []) == 13 else d1)
+    try:
+        got = cs.net_all_line("California", leg, s_all, s_d1, "25")
+        assert len(got) == 1 and got[0][0] == "three_luck" and got[0][2] is True         # a reason-backed line
+        for w in got[0][1]:
+            assert "120 for 327" in w and "102 for 326" in w and "(37%)" in w and "(31%)" in w, w
+            assert "in all 13 games this year" in w and "D1" not in w, w                 # it says which games it counts
+            assert cs.is_sell(w) and cs.stat_of(w) == "three"
+            args = ("Northeastern", "California", "ncaab", s_d1, s_d1, "111", "25")
+            assert cs.numbers_wrong(w, *args, all_t=s_all) == "", w                      # every render: true off every game
+            assert cs.numbers_wrong(w.replace("120 for 327", "125 for 327"), *args, all_t=s_all) == "125"
+            assert cs.numbers_wrong(w.replace("all 13 games", "all 12 games"), *args, all_t=s_all) == "a count of games the files don't hold"
+            assert cs.numbers_wrong(w, *args, all_t=s_d1) == "a count of games the files don't hold"
+        assert cs.net_all_line("California", dict(leg, opp_tp_net=0.03), s_all, s_d1, "25") == []   # no weight on the leg: no line
+        assert cs.net_all_line("California", leg, s_d1, s_d1, "25") == []                # no tune-up on file: the D1 lines read the same games
+        every["o_tpm"] = 110.0                                                           # 36.7% against 33.7%: no 5-point gap
+        assert cs.net_all_line("California", leg, s_all, s_d1, "25") == []
+    finally:
+        cs.profile = keep
+    src = inspect.getsource(cs.sell_facts)
+    assert "NET_ALL and real and not any(m[0] == \"three_luck\" for m in made)" in src   # only when no D1 line said it
+    import sports_card_check as cc
+    assert "all_t=ft[\"season\"]" in inspect.getsource(cc.sell_numbers)
+
+
+def test_daily_1222_board_check_the_close_of_games_reads_division_i_games_only():
+    """12/22 board check, the Norfolk St +6.5 card: "⏱️ The second half, last 5 games: 235 points for Norfolk St, 198
+    against" - 115 of the 235 came in two non-D1 tune-ups (Apprentice 52-27, VA Lynchburg 63-34); on Division I games the
+    last five second halves are 178 to 221 and there is no line. The 11/24 rule (a college hoops team's halves read D1
+    games only) reached the START of games and not the CLOSE - the close pool read every game. Words only."""
+    import inspect
+    import sports_breakdown_v24 as v24
+
+    def g(i, day, h, a, hs, as_, lsh, lsa):
+        return {"id": f"ncaab:{i}", "league": "ncaab", "start": f"{day}T23:00Z", "status": "final", "home": h, "away": a,
+                "home_score": str(hs), "away_score": str(as_), "ls_home": lsh, "ls_away": lsa, "stype": "2", "neutral": "0"}
+    rows = [g(1, "2026-12-02", "S", "N", 89, 38, "39,50", "13,25"), g(2, "2026-12-05", "N", "F", 70, 59, "37,33", "25,34"),
+            g(3, "2026-12-06", "C", "N", 84, 72, "42,42", "37,35"), g(4, "2026-12-10", "N", "A", 92, 47, "40,52", "20,27"),
+            g(5, "2026-12-12", "H", "N", 86, 73, "39,47", "30,43"), g(6, "2026-12-16", "L", "N", 89, 77, "41,48", "35,42"),
+            g(7, "2026-12-19", "N", "V", 124, 72, "61,63", "38,34")]
+    keep = v24._D1.get("set")
+    try:
+        v24._D1["set"] = {"N", "S", "F", "C", "H", "L"}                                   # Apprentice (A) and VA Lynchburg (V) are not D1
+        assert v24.FORM_D1 is True
+        assert v24.late_score(rows, "N", "ncaab")[:2] == (235, 198)                      # every game: the card's line
+        f, a = v24.late_score(v24._form(rows, "N", "ncaab"), "N", "ncaab")[:2]
+        assert (f, a) == (178, 221) and f - a < v24.LATE_MIN["ncaab"]                    # D1 games: outscored, no line
+    finally:
+        v24._D1["set"] = keep
+    src = inspect.getsource(v24)
+    assert "late_score(s_ours, tid, lg)" not in src and "early_score(s_ours, tid, lg)" not in src   # no pool reads every game
+    assert src.count("late_score(_form(s_ours, tid, lg), tid, lg)") >= 2 and src.count("early_score(_form(s_ours, tid, lg), tid, lg)") >= 2
+
+
+def test_daily_1222_the_dog_starts_at_plus_100_and_the_pick_em_side_is_no_play():
+    """12/22 board check + S1: the Ducks were the 💎 max-play spot at +102 (rested, the Golden Knights inside the 29-hour
+    clock, a dog score of 12) until the price went to -102 / -118 before the 8 AM board - then no Dog (a Dog is plus
+    money), no Lock (never at -119..-101) and no value play (a favorite's price needs the Lock's 56%). Studied the same
+    day (results/studies/daily_1222/s1_pickem.py): the rested hockey side at -119..-101 against a team on a back-to-back
+    won 81 of 193 where the close expected 96.6 - the gap in the price bands is no missed winner, and NO gate moves.
+    Pinned so a later change to the Dog's floor / the value play's tier is a decision, never a drift."""
+    import sports
+    assert sports.DOG_MIN == 100 and sports.PLAYS_FAV_ONLY is True and sports.MAX_PLAY_SCORE == 8
+    base = {"league": "nhl", "market": "ml", "rested_vs_b2b": True, "dog_score": 12.04, "start": "2026-12-23T02:30Z",
+            "hrs_me": 50.5, "day_game_me": False, "game_id": "nhl:1", "side": "home"}
+    assert sports.max_play_leg(dict(base, odds=102)) is True                             # the preview: the max-play spot
+    assert sports.max_play_leg(dict(base, odds=-102)) is False                           # the 8 AM board: not a dog
+    assert sports.max_play_leg(dict(base, odds=102, rested_vs_b2b=False)) is False
+
+
 if __name__ == "__main__":
     os.environ.pop("ODDS_API_KEY", None)                 # (11/2: tests never spend the owner's Odds API credits)
     import sports_http as _sh

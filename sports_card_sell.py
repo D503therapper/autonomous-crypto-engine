@@ -842,6 +842,36 @@ NET_LUCK = True      # 👌 12/12 board check: the "across a team lucky from thr
 #                      neither half is loud by itself (hoops_lines' fourth three_luck wording). False = no such line.
 
 
+NET_ALL = True       # 👌 12/22 board check (the Northeastern +16.5 card - ONE fact line and no line that said why): its
+#   stack stood on two weights, across the hot-ATS side (0.03 - California 7 of 12 against the spread, under the 60% the
+#   count line needs) and "across a team lucky from three" (0.02). The WEIGHT reads every boxed game on purpose (the
+#   11/23 daily: sports_ncaab_box.three_net - California 120 for 327 against 102 for 326, a net of 5.4 points) and the
+#   CARD reads Division I games only: without the Adams St game the net is 4.96 - a hair under the 5 the 12/12 NET line
+#   asks - so the weight moved the pick and had no line. When the D1 lines say nothing and the leg carries the weight
+#   (opp_tp_net 5+ points), the same two counts are said ON THE GAMES THE WEIGHT READ, and the line says so ("in all 13
+#   games this year"). Re-derived on every render off every game (numbers_wrong, NET_ALL_SAID). False = no such line.
+NET_ALL_SAID = re.compile(r" in all (\d+) games this year")
+
+
+def net_all_line(them, leg, s_theirs, gt, oid):
+    """👌 12/22: the "across a team lucky from three" weight's own line on EVERY boxed game, for a card whose D1-only
+    numbers fell short of every three_luck wording -> [] or [(key, ways, reason, weight)]. Only when the leg carries the
+    weight, the team has a non-D1 game on file (else the D1 lines already read the same games) and the net is 5+."""
+    try:
+        if (leg.get("opp_tp_net") or 0) < 0.05 or len(s_theirs or []) <= len(gt or []):
+            return []
+        pa = profile("ncaab", s_theirs, oid)
+        t3, o3 = pct(pa, "tpm", "tpa"), pct(pa, "o_tpm", "o_tpa")
+        if t3 is None or o3 is None or pa.get("tpa", 0) < 60 or pa.get("o_tpa", 0) < 60 or t3 - o3 < 5:
+            return []
+    except Exception:                                     # noqa: BLE001 - a box file we can't read is no line
+        return []
+    m_, a_, om_, oa_, n = _r(pa["tpm"]), _r(pa["tpa"]), _r(pa["o_tpm"]), _r(pa["o_tpa"]), pa["n"]
+    return [("three_luck", [f"👌 {them} are {m_} for {a_} from three in all {n} games this year ({_r(t3)}%) while the teams across from 'em are {om_} for {oa_} ({_r(o3)}%). A gap like that from deep closes up.",
+                            f"👌 From three in all {n} games this year: {m_} for {a_} for {them} ({_r(t3)}%), {om_} for {oa_} for the other bench ({_r(o3)}%). Luck like that from deep don't hold all year."],
+             True, 8.0)]
+
+
 def hoops_lines(lg, us, them, pu, pt, pt5, leg, d1="", cmp_ok=True, note=""):
     """College hoops / NBA: the matchup on the floor off both teams' box scores. -> [(key, ways, reason?, weight)]
     `note`: what goes after a line that says THEIR numbers when those leave games out (fair_trim)."""
@@ -1336,6 +1366,8 @@ def sell_facts(leg, v, g, us, them, tid, oid, lg, s_ours, s_theirs, real=None, e
             made = hoops_lines(lg, us, them, pu, pt, pt5, leg, d1, False) if note else []
             made += [m for m in hoops_lines(lg, us, them, pu, ptc, None if note else pt5, leg, d1, cmp_ok, note)
                      if not (note and m[0] == "three_luck") and not any(m[0] == k for k, *_ in made)]
+            if lg == "ncaab" and NET_ALL and real and not any(m[0] == "three_luck" for m in made):
+                made += net_all_line(them, leg, s_theirs, gt, oid)   # 👌 12/22: the weight's own games when D1 falls short
             if lg == "ncaab" and SCHED_FACTS:             # 🧭 11/23: the schedule said as the schedule
                 parts = leg.get("dog_read_parts") or {}
                 made += sched_lines(lg, us, them, gu, gt, tid, oid, fin, nond1, leg,
@@ -1444,8 +1476,9 @@ def is_sell(line):
         and not str(stat_of(t) or "score").startswith("score")
 
 
-def numbers_wrong(line, us, them, lg, gu, gt, tid, oid):
-    """'' when every number in a sell line is what the box scores say for these two teams, else the first that isn't."""
+def numbers_wrong(line, us, them, lg, gu, gt, tid, oid, all_t=None):
+    """'' when every number in a sell line is what the box scores say for these two teams, else the first that isn't.
+    `all_t`: their every game of the season (non-D1 included) - what a 👌 "in all N games this year" line is read off."""
     if not is_sell(line):
         return ""
     try:
@@ -1455,6 +1488,17 @@ def numbers_wrong(line, us, them, lg, gu, gt, tid, oid):
     if not ps[0] and not ps[1]:
         return "box-score numbers for teams we hold no box scores on"
     t = str(line)
+    m = NET_ALL_SAID.search(t)
+    if m:                                                 # 👌 12/22: the weight's own games - every one on file
+        if all_t is None:
+            return ""                                     # (a caller without the full season can't say)
+        try:
+            pa = profile(lg, all_t, oid)
+        except Exception:                                 # noqa: BLE001
+            return ""
+        if not pa or int(m.group(1)) != pa["n"]:
+            return "a count of games the files don't hold"
+        ps = (None, pa, None)
     m = TRIM_SAID.search(t)
     if m:                                                 # 🏫 11/23: their numbers leave the named games out
         out_ = [x.strip() for x in re.split(r" and ", m.group(1)) if x.strip()]

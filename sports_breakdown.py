@@ -10,7 +10,10 @@ import sports_model as sm
 import sports_players as sp
 
 PT = ZoneInfo("America/Los_Angeles")
-VERSION = 99          # bump when the wording changes: posted plays get their breakdown rewritten (never the pick)
+VERSION = 100         # bump when the wording changes: posted plays get their breakdown rewritten (never the pick)
+#   (100 - 12/22 board check: the Northeastern +16.5 card's ONE fact line - the "lucky from three" stack weight says its
+#   count on the games it read, sports_card_sell.NET_ALL; the Norfolk St card's second half run up on two non-D1 tune-ups -
+#   the close-of-games pool reads D1 games only, sports_breakdown_v24 section 3)
 #   (95 - 12/12 board check, the SC Upstate +21.5 card: "🔥 4 straight W's for SC Upstate" - one of the four a win over
 #    S Wesleyan, a non-D1 school; against D1 teams it is 3. A college hoops streak - a heater, a skid, ours or theirs -
 #    counts the Division I games of the run only (sports_breakdown_v24.STREAK_D1 / _streak_d1); the page's check takes
