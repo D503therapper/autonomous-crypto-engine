@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-22T18:12Z",
+ "updated": "2026-12-22T18:41Z",
  "games": [
   {
    "id": "ncaab:401911387",
@@ -182,97 +182,19 @@
    "lean": null
   },
   {
-   "id": "ncaab:401918082",
-   "league": "ncaab",
-   "emoji": "\ud83c\udfc0",
-   "h1": {
-    "team": "Clemson",
-    "p": 0.842,
-    "tie": 0.025,
-    "name": "1st half"
-   },
-   "sport": "College Basketball",
-   "season": "regular season",
-   "start": "2026-12-22T19:00Z",
-   "away": "Colgate",
-   "home": "Clemson",
-   "why": "coin_flip",
+   "id": "ncaaf:401874409",
+   "league": "ncaaf",
+   "emoji": "\ud83c\udfc8",
+   "sport": "College Football",
+   "season": "playoffs",
+   "start": "2026-12-22T18:30Z",
+   "away": "Delaware",
+   "home": "Miami OH",
+   "h1": null,
+   "why": "started",
+   "done": false,
    "board": null,
-   "lean": {
-    "team": "Colgate",
-    "opp": "Clemson",
-    "market": "spread",
-    "line": 14.5,
-    "odds": -118,
-    "p": 0.52,
-    "win_p": 0.08,
-    "reasons": [
-     "rolling off a blowout win"
-    ]
-   }
-  },
-  {
-   "id": "ncaab:401921103",
-   "league": "ncaab",
-   "emoji": "\ud83c\udfc0",
-   "h1": {
-    "team": "Rice",
-    "p": 0.841,
-    "tie": 0.025,
-    "name": "1st half"
-   },
-   "sport": "College Basketball",
-   "season": "regular season",
-   "start": "2026-12-22T19:00Z",
-   "away": "Texas Southern",
-   "home": "Rice",
-   "why": "coin_flip",
-   "board": null,
-   "lean": {
-    "team": "Rice",
-    "opp": "Texas Southern",
-    "market": "spread",
-    "line": -13.5,
-    "odds": -103,
-    "p": 0.523,
-    "win_p": 0.919,
-    "reasons": [
-     "the stronger team",
-     "sharp money moving this way",
-     "out-rebounding people by +5.0 a game to their -7.0 - the books don't price the glass (5 of 5 seasons)"
-    ]
-   }
-  },
-  {
-   "id": "ncaab:401925778",
-   "league": "ncaab",
-   "emoji": "\ud83c\udfc0",
-   "h1": {
-    "team": "Davidson",
-    "p": 0.755,
-    "tie": 0.033,
-    "name": "1st half"
-   },
-   "sport": "College Basketball",
-   "season": "regular season",
-   "start": "2026-12-22T19:00Z",
-   "away": "UT Martin",
-   "home": "Davidson",
-   "why": "coin_flip",
-   "board": null,
-   "lean": {
-    "team": "Davidson",
-    "opp": "UT Martin",
-    "market": "spread",
-    "line": -8.5,
-    "odds": -115,
-    "p": 0.536,
-    "win_p": 0.838,
-    "reasons": [
-     "the stronger team",
-     "opponent's body clock is off"
-    ]
-   }
+   "lean": null
   },
   {
    "id": "ncaab:401925635",
@@ -660,9 +582,9 @@
     "team": "Toledo",
     "opp": "GA Southern",
     "market": "spread",
-    "line": 10.5,
-    "odds": -108,
-    "p": 0.508,
+    "line": 11.5,
+    "odds": -115,
+    "p": 0.509,
     "win_p": 0.254,
     "reasons": []
    }
@@ -1045,8 +967,8 @@
    "emoji": "\ud83c\udfc0",
    "h1": {
     "team": "Villanova",
-    "p": 0.505,
-    "tie": 0.043,
+    "p": 0.497,
+    "tie": 0.044,
     "name": "1st half"
    },
    "sport": "College Basketball",
@@ -1059,11 +981,11 @@
    "lean": {
     "team": "Villanova",
     "opp": "Providence",
-    "market": "ml",
-    "line": null,
-    "odds": -121,
-    "p": 0.535,
-    "win_p": 0.535,
+    "market": "spread",
+    "line": -1.5,
+    "odds": -105,
+    "p": 0.527,
+    "win_p": 0.525,
     "reasons": [
      "the stronger team"
     ]
@@ -1617,7 +1539,7 @@
    "emoji": "\ud83c\udfc0",
    "h1": {
     "team": "Boston College",
-    "p": 0.933,
+    "p": 0.936,
     "tie": 0.013,
     "name": "1st half"
    },
@@ -1635,7 +1557,7 @@
     "line": 23.5,
     "odds": -107,
     "p": 0.531,
-    "win_p": 0.019,
+    "win_p": 0.018,
     "reasons": []
    }
   },
@@ -1645,7 +1567,7 @@
    "emoji": "\ud83c\udfc0",
    "h1": {
     "team": "Princeton",
-    "p": 0.486,
+    "p": 0.488,
     "tie": 0.044,
     "name": "1st half"
    },
@@ -1659,11 +1581,11 @@
    "lean": {
     "team": "Princeton",
     "opp": "Temple",
-    "market": "spread",
-    "line": 1.5,
-    "odds": -121,
-    "p": 0.521,
-    "win_p": 0.51,
+    "market": "ml",
+    "line": null,
+    "odds": -114,
+    "p": 0.513,
+    "win_p": 0.513,
     "reasons": []
    }
   },
