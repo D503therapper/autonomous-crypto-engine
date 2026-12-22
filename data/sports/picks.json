@@ -52793,6 +52793,7 @@
     ],
     "day_game_me": false,
     "dec": 2.05,
+    "decider": {},
     "depth_gap": 4,
     "dog_ctx": {
      "cw5": 1,
@@ -52860,6 +52861,10 @@
     "fbs_game": null,
     "fired_on": null,
     "first_timer": false,
+    "flow": {
+     "a": "22,25,19,34",
+     "h": "31,22,22,32"
+    },
     "form_state": [
      -3.0,
      -1,
@@ -52981,11 +52986,13 @@
      "Nae'Qwan Tomlin": "out"
     },
     "rested_vs_b2b": true,
-    "result": null,
+    "result": "lost",
     "revenge": false,
     "road_opener": false,
+    "score": "Knicks 100 @ Cavaliers 107",
     "season_games": 28,
     "second_night": false,
+    "settled": "2026-12-22T02:28Z",
     "short_night": false,
     "side": "away",
     "sold": [],
@@ -53026,12 +53033,14 @@
    }
   ],
   "p_hit": 0.4718,
-  "pnl": 0.0,
+  "pnl": -100.0,
   "posted": "2026-12-21T16:00Z",
   "round": 1,
+  "settled": "2026-12-22T02:28Z",
   "stake": 100.0,
-  "status": "open",
-  "tier": "value"
+  "status": "lost",
+  "tier": "value",
+  "units": 2.0
  },
  {
   "american": -118,
