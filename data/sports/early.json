@@ -2988,6 +2988,58 @@
     "line": 148.5,
     "at": "2026-12-21T21:16Z"
    }
+  },
+  {
+   "game_id": "nba:401910166",
+   "league": "nba",
+   "market": "total",
+   "side": "over",
+   "line": 223.5,
+   "team": "Over 223.5",
+   "opp": "Bucks @ Spurs",
+   "odds": -106,
+   "start": "2026-12-22T01:00Z",
+   "spot": "nba_out_over",
+   "spots": [
+    "nba_out_over"
+   ],
+   "fades": [],
+   "read": 225.7,
+   "good_to": 224.5,
+   "out": [
+    "Devin Vassell",
+    "Tyler Herro",
+    "Victor Wembanyama"
+   ],
+   "out_listed": [
+    "Devin Vassell",
+    "Tyler Herro",
+    "Victor Wembanyama"
+   ],
+   "facts": [
+    "Spurs without Victor Wembanyama (32 minutes a night) and Devin Vassell (32 minutes a night)",
+    "Bucks without Tyler Herro (32 minutes a night)",
+    "7 of Bucks' last 10 games went over 223.5",
+    "NBA overs with three or more of the six top-minutes guys out are 267-182 since 2018, 3-1 since we started betting it",
+    "Good to 224.5 - don't take it past that, or worse than -115"
+   ],
+   "why": "\ud83c\udfc0 Three of the six guys who play the most in this one are out (Devin Vassell, Tyler Herro, Victor Wembanyama), and NBA overs are 267-182 since 2018 when that many of the main guys sit.",
+   "posted": "2026-12-21T22:15Z",
+   "result": "lost",
+   "units": 0.5,
+   "price_2nd": {
+    "ok": true,
+    "src": "actionnetwork",
+    "odds": -106,
+    "line": 223.5,
+    "at": "2026-12-21T22:15Z"
+   },
+   "back_wait": {},
+   "back": null,
+   "graded_at": "2026-12-22T03:21Z",
+   "score": "Bucks 103 @ Spurs 118",
+   "close": 223.5,
+   "clv": 0.0
   }
  ],
  "first_seen": {
@@ -4670,6 +4722,18 @@
    "ml_away": -155,
    "src": "betrivers",
    "at": "2026-12-20T11:06Z"
+  },
+  "ncaaf:401874299": {
+   "ml_home": -106,
+   "ml_away": -117,
+   "src": "betrivers",
+   "at": "2026-12-22T00:42Z"
+  },
+  "ncaaf:401874414": {
+   "ml_home": 155,
+   "ml_away": -195,
+   "src": "betrivers",
+   "at": "2026-12-22T11:30Z"
   }
  },
  "launched": "2026-09-30T12:56Z",
@@ -5160,14 +5224,5 @@
    "pulled_why": "11/16 Fable - why we lose (10/17: an early play a Fable audit says should come off gets pulled without asking): posted 11/15 on the hammered spot while Wyoming's REGULAR QB Tyler Hughes (9 of 10 starts) was OUT on the Mountain West's official report (Landon Sims started the 27-15 win at UTEP); the read stood on the raw college home-dog read 15.8 points over the price - under the 11/16 QB rule the regular out = the starting QB out = the market, and the play would not post. The hammered spot is 1-4 live."
   }
  ],
- "nba_out_seen": {
-  "nba:401910166": [
-   "2026-12-21T21:16Z",
-   [
-    "Devin Vassell",
-    "Tyler Herro",
-    "Victor Wembanyama"
-   ]
-  ]
- }
+ "nba_out_seen": {}
 }
