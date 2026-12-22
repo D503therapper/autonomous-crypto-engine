@@ -1,32 +1,132 @@
 {
- "at": "2026-12-22T15:18Z",
- "bad_cards": 0,
- "by_class": {},
- "cards": 2,
+ "at": "2026-12-22T16:02Z",
+ "bad_cards": 4,
+ "by_class": {
+  "no why": 1,
+  "short": 4
+ },
+ "cards": 9,
  "double_check": {
-  "cards": 0,
-  "claims": 0,
-  "confirmed": 0,
+  "cards": 7,
+  "claims": 7,
+  "confirmed": 6,
   "disagree": [],
-  "single": [],
+  "single": [
+   "ETSU card (2026-12-22): the price -108 - no second source lists this game"
+  ],
   "unconfirmed": [],
   "waiting": []
  },
- "lines": 5,
- "problems": [],
+ "lines": 53,
+ "problems": [
+  {
+   "class": "short",
+   "date": "2026-12-22",
+   "kind": "play",
+   "league": "ncaab",
+   "line": "",
+   "team": "Buffalo",
+   "why": "a short card: 4 fact lines on a unit play, the floor is 6 - the engine holds no more facts for this side (a new season, a team we don't fully see, or a side with little going for it but the price)"
+  },
+  {
+   "class": "short",
+   "date": "2026-12-22",
+   "kind": "play",
+   "league": "ncaab",
+   "line": "",
+   "team": "Louisiana",
+   "why": "a short card: 4 fact lines on a unit play, the floor is 6 - the engine holds no more facts for this side (a new season, a team we don't fully see, or a side with little going for it but the price)"
+  },
+  {
+   "class": "no why",
+   "date": "2026-12-22",
+   "kind": "play",
+   "league": "ncaab",
+   "line": "",
+   "team": "Northeastern",
+   "why": "a unit card with no line that says WHY we're on this side - no reason the pick carries and no matchup fact (the box scores / the game files held none for this side, or a pool is missing)"
+  },
+  {
+   "class": "short",
+   "date": "2026-12-22",
+   "kind": "play",
+   "league": "ncaab",
+   "line": "",
+   "team": "Northeastern",
+   "why": "a short card: 1 fact line on a unit play, the floor is 6 - the engine holds no more facts for this side (a new season, a team we don't fully see, or a side with little going for it but the price)"
+  },
+  {
+   "class": "short",
+   "date": "2026-12-22",
+   "kind": "play",
+   "league": "ncaab",
+   "line": "",
+   "team": "Norfolk St",
+   "why": "a short card: 5 fact lines on a unit play, the floor is 6 - the engine holds no more facts for this side (a new season, a team we don't fully see, or a side with little going for it but the price)"
+  }
+ ],
  "quality": {
-  "avg_facts": 0.0,
-  "cards": 2,
-  "cards_that_say_why": 0,
-  "matchup_lines": 0,
-  "no_why": [],
-  "reason_lines": 0,
-  "score": 100,
-  "short": [],
+  "avg_facts": 3.8,
+  "cards": 9,
+  "cards_that_say_why": 6,
+  "matchup_lines": 9,
+  "no_why": [
+   {
+    "date": "2026-12-22",
+    "league": "ncaab",
+    "team": "Northeastern"
+   }
+  ],
+  "reason_lines": 10,
+  "score": 98,
+  "short": [
+   {
+    "date": "2026-12-22",
+    "facts": 4,
+    "floor": 6,
+    "league": "ncaab",
+    "team": "Buffalo",
+    "why": "the engine holds no more facts for this side (a new season, a team we don't fully see, or a side with little going for it but the price)"
+   },
+   {
+    "date": "2026-12-22",
+    "facts": 4,
+    "floor": 6,
+    "league": "ncaab",
+    "team": "Louisiana",
+    "why": "the engine holds no more facts for this side (a new season, a team we don't fully see, or a side with little going for it but the price)"
+   },
+   {
+    "date": "2026-12-22",
+    "facts": 1,
+    "floor": 6,
+    "league": "ncaab",
+    "team": "Northeastern",
+    "why": "the engine holds no more facts for this side (a new season, a team we don't fully see, or a side with little going for it but the price)"
+   },
+   {
+    "date": "2026-12-22",
+    "facts": 5,
+    "floor": 6,
+    "league": "ncaab",
+    "team": "Norfolk St",
+    "why": "the engine holds no more facts for this side (a new season, a team we don't fully see, or a side with little going for it but the price)"
+   }
+  ],
   "shown": {},
-  "thin": 0,
-  "under_floor": 0,
-  "worst": [],
+  "thin": 1,
+  "under_floor": 4,
+  "worst": [
+   {
+    "date": "2026-12-22",
+    "facts": 1,
+    "league": "ncaab",
+    "score": 80,
+    "shown": [],
+    "team": "Northeastern",
+    "written": []
+   }
+  ],
   "written": {}
  },
  "shown": true
