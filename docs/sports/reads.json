@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-22T02:20Z",
+ "updated": "2026-12-22T02:29Z",
  "games": [
   {
    "id": "ncaaf:401874407",
@@ -729,7 +729,7 @@
    "home": "Cavaliers",
    "h1": null,
    "why": "on_board",
-   "done": false,
+   "done": true,
    "board": "dog",
    "lean": {
     "team": "Knicks",
@@ -743,7 +743,7 @@
      "opponent on a back-to-back",
      "sharp money moving this way"
     ],
-    "result": null
+    "result": "lost"
    }
   },
   {
@@ -1239,67 +1239,6 @@
    "done": false,
    "board": null,
    "lean": null
-  },
-  {
-   "id": "nhl:401892982",
-   "league": "nhl",
-   "emoji": "\ud83c\udfd2",
-   "h1": {
-    "team": "Hurricanes",
-    "p": 0.4,
-    "tie": 0.297,
-    "name": "1st period"
-   },
-   "sport": "NHL",
-   "season": "regular season",
-   "start": "2026-12-22T03:00Z",
-   "away": "Hurricanes",
-   "home": "Golden Knights",
-   "why": "no_value",
-   "board": null,
-   "lean": {
-    "team": "Golden Knights",
-    "opp": "Hurricanes",
-    "market": "spread",
-    "line": 1.5,
-    "odds": -192,
-    "p": 0.614,
-    "win_p": 0.396,
-    "reasons": [
-     "sharp money moving this way"
-    ]
-   }
-  },
-  {
-   "id": "nba:401910167",
-   "league": "nba",
-   "emoji": "\ud83c\udfc0",
-   "h1": {
-    "team": "Lakers",
-    "p": 0.655,
-    "tie": 0.033,
-    "name": "1st half"
-   },
-   "sport": "NBA",
-   "season": "regular season",
-   "start": "2026-12-22T03:00Z",
-   "away": "Pacers",
-   "home": "Lakers",
-   "why": "coin_flip",
-   "board": null,
-   "lean": {
-    "team": "Lakers",
-    "opp": "Pacers",
-    "market": "spread",
-    "line": -9.5,
-    "odds": -114,
-    "p": 0.5,
-    "win_p": 0.748,
-    "reasons": [
-     "the stronger team",
-     "opponent on a back-to-back"
-    ]
-   }
   },
   {
    "id": "nba:401910168",
