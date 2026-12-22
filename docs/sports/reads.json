@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-22T14:05Z",
+ "updated": "2026-12-22T14:14Z",
  "games": [
   {
    "id": "ncaab:401911387",
@@ -190,7 +190,7 @@
    "emoji": "\ud83c\udfc8",
    "h1": {
     "team": "Delaware",
-    "p": 0.514,
+    "p": 0.522,
     "tie": 0.034,
     "name": "1st half"
    },
@@ -202,14 +202,16 @@
    "why": "coin_flip",
    "board": null,
    "lean": {
-    "team": "Miami OH",
-    "opp": "Delaware",
-    "market": "spread",
-    "line": 2.5,
-    "odds": -108,
-    "p": 0.518,
-    "win_p": 0.462,
-    "reasons": []
+    "team": "Delaware",
+    "opp": "Miami OH",
+    "market": "ml",
+    "line": null,
+    "odds": -142,
+    "p": 0.519,
+    "win_p": 0.519,
+    "reasons": [
+     "college favorite off a loss - those lose to their price (8 of 9 seasons)"
+    ]
    }
   },
   {
@@ -218,8 +220,8 @@
    "emoji": "\ud83c\udfc0",
    "h1": {
     "team": "Clemson",
-    "p": 0.835,
-    "tie": 0.026,
+    "p": 0.842,
+    "tie": 0.025,
     "name": "1st half"
    },
    "sport": "College Basketball",
@@ -227,16 +229,16 @@
    "start": "2026-12-22T19:00Z",
    "away": "Colgate",
    "home": "Clemson",
-   "why": "coin_flip",
+   "why": "tight",
    "board": null,
    "lean": {
     "team": "Colgate",
     "opp": "Clemson",
     "market": "spread",
-    "line": 13.5,
-    "odds": -107,
-    "p": 0.547,
-    "win_p": 0.085,
+    "line": 14.5,
+    "odds": -113,
+    "p": 0.552,
+    "win_p": 0.08,
     "reasons": [
      "rolling off a blowout win"
     ]
@@ -448,7 +450,7 @@
     "opp": "Syracuse",
     "market": "spread",
     "line": 29.5,
-    "odds": -105,
+    "odds": -106,
     "p": 0.542,
     "win_p": 0.013,
     "reasons": []
@@ -578,7 +580,7 @@
    "emoji": "\ud83c\udfc0",
    "h1": {
     "team": "Stony Brook",
-    "p": 0.612,
+    "p": 0.618,
     "tie": 0.041,
     "name": "1st half"
    },
@@ -594,9 +596,9 @@
     "opp": "Brown",
     "market": "ml",
     "line": null,
-    "odds": -221,
-    "p": 0.673,
-    "win_p": 0.673,
+    "odds": -229,
+    "p": 0.68,
+    "win_p": 0.68,
     "reasons": [
      "the stronger team",
      "rolling off a blowout win",
@@ -642,7 +644,7 @@
    "emoji": "\ud83c\udfc0",
    "h1": {
     "team": "Long Beach St",
-    "p": 0.503,
+    "p": 0.511,
     "tie": 0.043,
     "name": "1st half"
    },
@@ -658,9 +660,9 @@
     "opp": "Portland",
     "market": "ml",
     "line": null,
-    "odds": -120,
-    "p": 0.533,
-    "win_p": 0.533,
+    "odds": -125,
+    "p": 0.543,
+    "win_p": 0.543,
     "reasons": [
      "the stronger team"
     ]
@@ -1572,8 +1574,8 @@
    "emoji": "\ud83c\udfc0",
    "h1": {
     "team": "Santa Barbara",
-    "p": 0.655,
-    "tie": 0.039,
+    "p": 0.623,
+    "tie": 0.041,
     "name": "1st half"
    },
    "sport": "College Basketball",
@@ -1581,16 +1583,16 @@
    "start": "2026-12-23T00:00Z",
    "away": "Santa Barbara",
    "home": "Fresno St",
-   "why": "tight",
+   "why": "no_value",
    "board": null,
    "lean": {
     "team": "Santa Barbara",
     "opp": "Fresno St",
     "market": "ml",
     "line": null,
-    "odds": -258,
-    "p": 0.726,
-    "win_p": 0.726,
+    "odds": -234,
+    "p": 0.687,
+    "win_p": 0.687,
     "reasons": [
      "the stronger team",
      "rolling off a blowout win",
@@ -2234,8 +2236,8 @@
    "emoji": "\ud83c\udfc0",
    "h1": {
     "team": "BYU",
-    "p": 0.94,
-    "tie": 0.012,
+    "p": 0.936,
+    "tie": 0.013,
     "name": "1st half"
    },
    "sport": "College Basketball",
@@ -2252,7 +2254,7 @@
     "line": 27.5,
     "odds": -105,
     "p": 0.541,
-    "win_p": 0.016,
+    "win_p": 0.018,
     "reasons": [
      "off a tune-up against a school that isn't Division I while BYU just played a real game - teams in that spot beat the spread in 8 of 9 seasons",
      "the other side has beaten its spreads by 5.6 more a game this season - the market chases that too far (8 of 8 seasons)",
