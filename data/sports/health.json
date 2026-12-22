@@ -1,9 +1,9 @@
 {
- "at": "2026-12-22T04:01Z",
+ "at": "2026-12-22T04:17Z",
  "fixes": [],
  "problems": [],
  "ok": [
-  "live watcher fresh (12s)",
+  "live watcher fresh (122s)",
   "every finished pick graded",
   "scores route up (200)",
   "question box answers",
@@ -14,17 +14,22 @@
   "no failed workflows",
   "alerts: engine key works",
   "tennis live prices: 0 live lines, 0 fresh",
-  "all 7 backup sources answering",
+  "all 5 backup sources answering",
   "every live bet today saved",
   "every upcoming game has its real teams",
   "studies ran 4h ago",
   "simulator ran 3h ago",
-  "engine ran 12 min ago",
+  "engine ran 28 min ago",
   "pacer running",
   "tennis slate on time",
   "main board up"
  ],
  "history": [
+  {
+   "at": "2026-12-22T04:17Z",
+   "fixes": [],
+   "problems": []
+  },
   {
    "at": "2026-12-22T04:01Z",
    "fixes": [],
@@ -475,15 +480,6 @@
    "at": "2026-12-19T15:09Z",
    "fixes": [],
    "problems": []
-  },
-  {
-   "at": "2026-12-19T14:44Z",
-   "fixes": [
-    "simulator overdue (9h) - started sports_sims.yml"
-   ],
-   "problems": [
-    "simulator last ran 9h ago - restarted"
-   ]
   }
  ]
 }
