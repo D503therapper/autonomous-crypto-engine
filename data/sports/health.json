@@ -1,28 +1,54 @@
 {
- "at": "2026-12-22T14:50Z",
- "fixes": [],
- "problems": [],
+ "at": "2026-12-22T16:22Z",
+ "fixes": [
+  "studies overdue (10h) - started sports_studies.yml",
+  "simulator overdue (9h) - started sports_sims.yml"
+ ],
+ "problems": [
+  "card audit: NO WHY on the Northeastern card (2026-12-22): a unit card with no line that says WHY we're on this side - no reason the pick carries and no matchup fact (the box scores / the game files held none for this sid",
+  "card audit: SHORT CARD - Buffalo (2026-12-22): a short card: 4 fact lines on a unit play, the floor is 6 - the engine holds no more facts for this side (a new season, a team we don't fully see, or a side with little going for it but the price)",
+  "card audit: SHORT CARD - Louisiana (2026-12-22): a short card: 4 fact lines on a unit play, the floor is 6 - the engine holds no more facts for this side (a new season, a team we don't fully see, or a side with little going for it but the price)",
+  "card audit: SHORT CARD - Northeastern (2026-12-22): a short card: 1 fact line on a unit play, the floor is 6 - the engine holds no more facts for this side (a new season, a team we don't fully see, or a side with little going for it but the price)",
+  "card audit: SHORT CARD - Norfolk St (2026-12-22): a short card: 5 fact lines on a unit play, the floor is 6 - the engine holds no more facts for this side (a new season, a team we don't fully see, or a side with little going for it but the price)",
+  "studies last ran 10h ago - restarted",
+  "simulator last ran 9h ago - restarted"
+ ],
  "ok": [
-  "live watcher fresh (8s)",
+  "live watcher fresh (90s)",
   "every finished pick graded",
   "scores route up (200)",
   "question box answers",
-  "card audit: 2 live cards, 5 lines - nothing false, outdated or senseless",
-  "double check: 0 injury / starter / price claims on 0 live cards - 0 confirmed by a second source, 0 single-sourced, 0 waiting on a game-day word",
-  "card quality: 100/100 on 2 live cards (bad lines the write-up put on them: 0, thin cards: 0, fact lines a card: 0.0, unit cards under the floor: 0)",
+  "double check: 7 injury / starter / price claims on 7 live cards - 6 confirmed by a second source, 1 single-sourced, 0 waiting on a game-day word \u00b7 single: ETSU card (2026-12-22): the price -108 - no second source lists this game",
+  "card quality: 98/100 on 9 live cards (bad lines the write-up put on them: 0, thin cards: 1, fact lines a card: 3.8, unit cards under the floor: 4)",
+  "slate check: all 104 of today's games named, priced and looked at",
   "no failed workflows",
   "alerts: engine key works",
   "tennis live prices: 0 live lines, 0 fresh",
   "all 1 backup sources answering",
   "every live bet today saved",
   "every upcoming game has its real teams",
-  "studies ran 8h ago",
-  "simulator ran 8h ago",
-  "engine ran 46 min ago",
+  "engine ran 39 min ago",
   "pacer running",
-  "tennis slate on time"
+  "tennis slate on time",
+  "main board up"
  ],
  "history": [
+  {
+   "at": "2026-12-22T16:22Z",
+   "fixes": [
+    "studies overdue (10h) - started sports_studies.yml",
+    "simulator overdue (9h) - started sports_sims.yml"
+   ],
+   "problems": [
+    "card audit: NO WHY on the Northeastern card (2026-12-22): a unit card with no line that says WHY we're on this side - no reason the pick carries and no matchup fact (the box scores / the game files held none for this sid",
+    "card audit: SHORT CARD - Buffalo (2026-12-22): a short card: 4 fact lines on a unit play, the floor is 6 - the engine holds no more facts for this side (a new season, a team we don't fully see, or a side with little going for it but the price)",
+    "card audit: SHORT CARD - Louisiana (2026-12-22): a short card: 4 fact lines on a unit play, the floor is 6 - the engine holds no more facts for this side (a new season, a team we don't fully see, or a side with little going for it but the price)",
+    "card audit: SHORT CARD - Northeastern (2026-12-22): a short card: 1 fact line on a unit play, the floor is 6 - the engine holds no more facts for this side (a new season, a team we don't fully see, or a side with little going for it but the price)",
+    "card audit: SHORT CARD - Norfolk St (2026-12-22): a short card: 5 fact lines on a unit play, the floor is 6 - the engine holds no more facts for this side (a new season, a team we don't fully see, or a side with little going for it but the price)",
+    "studies last ran 10h ago - restarted",
+    "simulator last ran 9h ago - restarted"
+   ]
+  },
   {
    "at": "2026-12-22T14:50Z",
    "fixes": [],
@@ -456,11 +482,6 @@
   },
   {
    "at": "2026-12-20T01:28Z",
-   "fixes": [],
-   "problems": []
-  },
-  {
-   "at": "2026-12-20T00:39Z",
    "fixes": [],
    "problems": []
   }
