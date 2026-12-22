@@ -514,6 +514,21 @@ EXAM_1116_FROM = "2026-11-16"            # 🧪 11/15 FABLE FULL ENGINE AUDIT (r
 #   line (exam_words). "9999" = the old scan.
 
 
+EXAM_OFF_FROM = "2026-12-23"             # ⏸️ 12/22 - THE FULL ENGINE AUDIT (results/studies/audit_1222/A_record): THE EXAM-SCAN
+#   PLAY IS PAUSED for posts from this UTC day. Every one of its graded plays with a close closed WORSE than we paid
+#   (3 of 3, -3.4 points of win chance on average, worth -12.8% at the no-vig close); it has never beaten a close; its
+#   own replay at the open was -0.4% on 106 (11/15) and the read it stands on - the raw own read over the price - is the
+#   leak the audit names first. The spots, the 🏀 opening-line play and the totals are untouched. None = on again (the
+#   owner's call: it needs a version that beats a close first).
+
+
+def exam_off(c, now=None):
+    """⏸️ Is this an exam-scan play (no spot, a side) the 12/22 audit pauses - a post on / after EXAM_OFF_FROM?"""
+    if c.get("spot") or c.get("market") == "total" or not EXAM_OFF_FROM:
+        return False
+    return (now or datetime.now(timezone.utc)).strftime("%Y-%m-%d") >= EXAM_OFF_FROM
+
+
 def exam_1116(now=None, posted=None):
     """🧪 Is this post under the 11/15 audit's exam-scan rules (posted on / after EXAM_1116_FROM - read like
     EXAM_FLAT_FROM, off the post's own stamp)?"""
@@ -630,6 +645,9 @@ def post(games, model, now=None, injuries=None, trap=None, path=None, ping=None,
             continue                                 # 🗣️ 11/11: the engine's main read fights it - one opinion a game
         if not exam_honest(c, games, model, injuries, now, voice):
             continue                                 # 🧪 11/15: a football exam dog needs the honest weighed read too
+        if exam_off(c, now):
+            print(f"   exam scan: {c.get('team')} {c.get('odds')} - the exam-scan play is paused (the 12/22 audit)", flush=True)
+            continue                                 # ⏸️ 12/22 FULL AUDIT: the exam-scan play is paused
         if exam_1116(now) and not c.get("spot"):
             exam_words(c, games, now)                # (11/15: it says why - the read in words + both last games)
         c.update(posted=now.strftime("%Y-%m-%dT%H:%MZ"), result=None)
@@ -718,6 +736,14 @@ def post(games, model, now=None, injuries=None, trap=None, path=None, ping=None,
             new.append(c)
     except Exception as e:                                   # noqa: BLE001 - never breaks the engine
         print(f"   nba out over failed: {str(e)[:120]}")
+    try:                                                     # 🌙 12/22 FULL AUDIT: the spread stack play, the night before
+        for c in stack_night(games, model, injuries, st, now, voice):
+            st["picks"].append(c)
+            have.add(c["game_id"])
+            new.append(c)
+        stack_night_8am(st, games, now)                      # (its judge: the number we took against the 8 AM number)
+    except Exception as e:                                   # noqa: BLE001 - never breaks the engine
+        print(f"   night-before stack failed: {str(e)[:120]}")
     for c in new:
         stamp_units(c)                                       # (10/25 sweep: the posted size, frozen)
     try:                                                     # 🔁 11/23 DOUBLE-CHECKED, EVERY SOURCE: each new play's
@@ -1234,6 +1260,10 @@ def grade(st, games, now=None):
         if p.get("market") == "total":                       # 🌍 a total: points vs the line we took
             d = (hs + as_ - p["line"]) * (-1 if p["side"] == "under" else 1)
             p["result"] = "won" if d > 0 else "lost" if d < 0 else "push"
+        elif p.get("market") == "spread":                    # 🌙 12/22: a spread - our margin plus the points we took
+            us, them = (hs, as_) if p["side"] == "home" else (as_, hs)
+            d = us - them + float(p["line"])
+            p["result"] = "won" if d > 0 else "lost" if d < 0 else "push"
         else:
             us, them = (hs, as_) if p["side"] == "home" else (as_, hs)
             p["result"] = "won" if us > them else "lost" if us < them else "push"
@@ -1255,6 +1285,8 @@ def close_of(p, g):
             return None, None
     if p.get("side") not in ("home", "away"):
         return None, None
+    if p.get("market") == "spread":                          # 🌙 12/22: (the closing number on our side, None)
+        return side_line(g, p["side"]), None
     other = "away" if p["side"] == "home" else "home"
     c, o = _int(g.get(f"ml_{p['side']}")), _int(g.get(f"ml_{other}"))
     return (c, o) if c and o else (None, None)
@@ -1270,6 +1302,10 @@ def clv(p, close, close_opp=None):
         if p.get("line") is None:
             return None
         return round((close - p["line"]) * (1 if p.get("side") == "over" else -1), 1)
+    if p.get("market") == "spread":                          # 🌙 12/22: points of the number - we hold more points than
+        if p.get("line") is None:                            #    the close gives = +
+            return None
+        return round(float(p["line"]) - float(close), 1)
     if p.get("odds") is None:
         return None
     if close_opp is not None and p.get("opp_odds") is not None:
@@ -1328,7 +1364,7 @@ def line_record(st, games=None):
         add("all", v, p["result"])
         add(p.get("spot") or "exam band", v, p["result"])
         m = p.get("moved")
-        if m is not None and p.get("market") != "total":
+        if m is not None and p.get("market", "ml") == "ml":
             add("money left 2+" if m <= -MONEY_LEFT_PTS else "money came 2+" if m >= MONEY_LEFT_PTS else "money flat",
                 v, p["result"])
     for d in out.values():
@@ -1496,6 +1532,10 @@ SPOTS = {   # key: (label, units, leagues)
     #                                                                              11/11: 4,600 ft+ floors, 499-342 +13.1%
     #                                                                              (alt_over_1111), same record; 11/12: 1u from the
     #                                                                              11/13 games (units() / ALT_1U_FROM)
+    "stack_night": ("🌙 College hoops spread - got the number the night before", 0.5, ("ncaab",)),   # 12/22 full audit
+    #                                                                              (stack_night): the board's spread stack
+    #                                                                              play at 8 PM PT the night before - ½u,
+    #                                                                              1u on 3+ weights (stamped on the row)
     "nba_out_over": ("🏀 NBA over, the main guys sitting", 0.5, ("nba",)),     # 11/12 (15 studies, sports_nba_out): 3+ of
     #                                                                              the six top-minutes men out - 354-254
     #                                                                              +11.0% on 615, 8 of 8 seasons; ½u, its
@@ -1713,8 +1753,8 @@ def no_pct(p):
     """The early row's why line with no win % in it (the owner, 10/7: "we don't need to see win percentages ever") -
     a line already saved with one gets its read sentence said in words, the fact after it kept."""
     why = p.get("why") or SPOTS.get(p.get("spot"), ("",))[0]
-    if not _PCT_RE.search(why):
-        return why
+    if not _PCT_RE.search(why) or p.get("spot") == "stack_night":   # (🌙 12/22: the night-before stack row's line is the
+        return why                                                   #  board's own card line - a shooting % is no win %)
     rest = why.split(". ", 1)[1] if ". " in why else ""
     if _PCT_RE.search(rest):
         rest = ""
@@ -2144,8 +2184,8 @@ def lead_weights(games, g, side, other, lg, own, mk):
     if lg == "nfl" and gap is not None:
         import sports_go4
         w += -LEAD_W["go4"] if gap <= sports_go4.GAP_LO else LEAD_W["go4"] if gap >= sports_go4.GAP_HI else 0.0
-    if lg == "ncaaf" and (mo.get("conservative") or mo.get("fast")):
-        w += LEAD_W["style"]
+    if lg == "ncaaf" and (mo.get("conservative") or mo.get("fast")) and not _style_off(g):
+        w += LEAD_W["style"]                                 # (🧾 12/22 audit: off with the board's -2 - the wrong way)
     try:
         wet = str(g.get("indoor")) != "1" and float(g.get("wx_rain") or 0) >= 0.5
     except (TypeError, ValueError):
@@ -2153,6 +2193,15 @@ def lead_weights(games, g, side, other, lg, own, mk):
     if lg == "ncaaf" and wet:
         w += LEAD_W["rain"]
     return round(w, 4)
+
+
+def _style_off(g):
+    """🏈 (12/22 audit) the college coaching-style weight is off for this game (sports.NCAAF_STYLE_OFF_FROM)?"""
+    try:
+        import sports
+        return bool(sports.NCAAF_STYLE_OFF_FROM and _pt_day_of(_t(g["start"])) >= sports.NCAAF_STYLE_OFF_FROM)
+    except Exception:                                        # noqa: BLE001 - unknown = the old rule
+        return False
 
 
 def week_start(now):
@@ -2431,6 +2480,246 @@ def spot_record(st):
     return out
 
 
+# ---------------------------------------------------------------- 🌙 THE SPREAD STACK PLAY, THE NIGHT BEFORE (12/22 audit)
+STACK_NIGHT_FROM = "2026-12-24"    # 🌙 12/22 - THE FULL ENGINE AUDIT, part C (results/studies/audit_1222/C_market c3 / c3b; the
+STACK_NIGHT_HOUR_PT = 20           # owner, 12/22: "Wire in whatever Fable finds, don't ask me" - his OK for an earlier post).
+STACK_NIGHT_JUDGE = (40, 0.3)      # THE ONE THING IN THE AUDIT THAT CLEARS: the college hoops spread stack play's number is
+STACK_NIGHT_FACTS = 4              # best the NIGHT BEFORE. The stack reads nothing about the line (the top scorer who sat,
+#   three-point luck, the hot-ATS gap, the glass, the tune-up, the deep team's second day) - all of it is known when the
+#   number first goes up - and the market then moves TO the stack's side: the pool's moneyline open -> close +1.44 no-vig
+#   points on 758 (t +9.3; halves +1.12 / +2.01; 4 of 4 seasons +0.94 / +1.30 / +2.00 / +2.06), every other side -0.05 on
+#   21,270, the mirror -1.36 on 858. On this season's tape, the spread itself: 8 PM the night before is +0.40 points
+#   better than 8 AM (42 of 48 games had a number up; 16 better / 5 worse), the 41 posted plays +0.41 against the number
+#   we took, a control of 3,579 sides 0.00 (a random 48 moved as far 6 of 2,000). A point on the pool is worth about 3
+#   points of ROI (the close +8.5%, half a point better +10.7%, a point better +13.9%, a point WORSE +1.7%).
+#   THE RULE: for a game on / after STACK_NIGHT_FROM (Pacific day), from STACK_NIGHT_HOUR_PT (8 PM PT) the night before
+#   until midnight, the SAME play the 8 AM board would post - sports.ncaab_stack_plays on the board's own rows for the
+#   game day: the stack +0.05, the price check, never a trap, never a side the injury rules hold or one still waiting on
+#   news, every pre-post pick check - goes up in the early box at the SAME size (½u; 1u on 3+ weights, sports.
+#   ncaab_stack_1u_ok), under the SAME cap a night (sports.ncaab_stack_play_cap - the night-before plays and the 8 AM
+#   board's count together; the board never doubles one: sports.EARLY_ONE_SIDE_FROM). NEVER on a game where either team
+#   played (or plays) the night before - its last box is not in, the read is not the 8 AM read: those wait for the 8 AM
+#   board as today. Never on a held side's first clean read (the hold memory is read, never written). The injury watch
+#   runs on the row like every early play; the pick, its number and its units never change once posted.
+#   THE JUDGE: every row is stamped with the 8 AM number of its game day (line_8am - the first run from 8 AM PT while
+#   the game has not started); at STACK_NIGHT_JUDGE[0] stamped rows the average must be STACK_NIGHT_JUDGE[1]+ points
+#   better than 8 AM, or the night post is off and the play goes back to the 8 AM board (stack_night_quit). Its W-L
+#   record is its own line (SPOTS "stack_night"); the spread stack play's 100-graded judge keeps reading the board's.
+#   WHAT IS THIN, said plainly: the spread's own clock is ONE season of tape (48 games, 41 live plays); the history
+#   that holds in both halves is the moneyline's path on the same sides. None in STACK_NIGHT_FROM = off.
+
+
+def side_line(g, side):
+    """The spread on `side` ("home" / "away") in a game's file right now - None without one."""
+    try:
+        v = float((g or {}).get("spread_home"))
+    except (TypeError, ValueError):
+        return None
+    return v if side == "home" else -v
+
+
+def _mk_word(p):
+    """The small market word beside an early row's team: 'ML', or a spread's number ('+4.5')."""
+    if p.get("market") == "spread" and p.get("line") is not None:
+        return f'{float(p["line"]):+g}'
+    return "ML"
+
+
+def _game_day(p):
+    try:
+        return _t(p["start"]).astimezone(PT).date().isoformat()
+    except (KeyError, TypeError, ValueError):
+        return ""
+
+
+def stack_night_count(rows, iso):
+    """How many night-before stack plays are up for this Pacific game day (a voided one never counts)."""
+    return sum(1 for p in rows or [] if p.get("spot") == "stack_night" and p.get("result") != "void" and _game_day(p) == iso)
+
+
+def stack_night_gain(p):
+    """Points our number beat the 8 AM number by (+ = we hold more points than 8 AM gave) - None without the stamp."""
+    if p.get("spot") != "stack_night" or p.get("line") is None or p.get("line_8am") is None:
+        return None
+    return round(float(p["line"]) - float(p["line_8am"]), 2)
+
+
+def stack_night_record(st):
+    """(rows with the 8 AM stamp, their average gain in points, better, worse) - the night post's judge."""
+    v = [x for x in (stack_night_gain(p) for p in st.get("picks") or []) if x is not None]
+    if not v:
+        return 0, 0.0, 0, 0
+    return len(v), round(sum(v) / len(v), 2), sum(x > 0 for x in v), sum(x < 0 for x in v)
+
+
+def stack_night_quit(st):
+    """The night post's judge: STACK_NIGHT_JUDGE[0]+ stamped rows averaging under STACK_NIGHT_JUDGE[1] points better
+    than the 8 AM number = no more night posts (the play goes back to the 8 AM board)."""
+    n, avg, _, _ = stack_night_record(st)
+    return n >= STACK_NIGHT_JUDGE[0] and avg < STACK_NIGHT_JUDGE[1]
+
+
+def played_night_before(games, g, day):
+    """Does either team of this game have ANOTHER game on the Pacific day before `day` (played or still to play)? Its
+    last box is not in the night before - the stack is not the 8 AM stack. Unknown teams = True (it waits)."""
+    prev = day - timedelta(days=1)
+    teams = {str(g.get("home") or ""), str(g.get("away") or "")} - {""}
+    if len(teams) != 2:
+        return True
+    for x in games.values():
+        if x.get("league") != g.get("league") or x.get("id") == g.get("id"):
+            continue
+        if not teams & {str(x.get("home") or ""), str(x.get("away") or "")}:
+            continue
+        try:
+            if _t(x["start"]).astimezone(PT).date() == prev and x.get("status") not in ("void", "postponed", "canceled", "cancelled"):
+                return True
+        except (KeyError, TypeError, ValueError):
+            return True
+    return False
+
+
+def stack_night_8am(st, games, now):
+    """Stamp each open night-before stack play with its game day's 8 AM number (line_8am / odds_8am / at_8am): the
+    first run from 8 AM PT on its Pacific game day while the game has not started. Facts for the judge - never the pick."""
+    local = now.astimezone(PT)
+    n = 0
+    for p in st.get("picks") or []:
+        if p.get("spot") != "stack_night" or p.get("result") or p.get("line_8am") is not None:
+            continue
+        g = games.get(p.get("game_id")) or {}
+        if _game_day(p) != local.date().isoformat() or local.hour < 8 or g.get("status") != "pre":
+            continue
+        ln = side_line(g, p.get("side"))
+        if ln is None:
+            continue
+        p["line_8am"], p["at_8am"] = ln, now.strftime("%Y-%m-%dT%H:%MZ")
+        o = _int(g.get(f"spread_{p['side']}_odds"))
+        if o:
+            p["odds_8am"] = o
+        n += 1
+        print(f"   🌙 night-before stack: {p.get('team')} posted {float(p['line']):+g}, the 8 AM number {ln:+g} "
+              f"({stack_night_gain(p):+g} pts)", flush=True)
+    if n:
+        k, avg, b, w = stack_night_record(st)
+        print(f"   🌙 night-before stack vs 8 AM: {avg:+.2f} pts on {k} (better {b} / worse {w}; judge at "
+              f"{STACK_NIGHT_JUDGE[0]}: under {STACK_NIGHT_JUDGE[1]:+g} = back to 8 AM)", flush=True)
+    return n
+
+
+def _stack_card(leg, games, model, injuries, st, elo=None):
+    """(the line under the pick, up to STACK_NIGHT_FACTS fact lines) for a night-before stack play - the board's own
+    card writer on the board's own leg; ('', []) when it can't write one (the row then says its spot, nothing made up)."""
+    try:
+        import sports
+        import sports_breakdown
+        import sports_model as sm_
+        used = {t for p in st.get("picks") or [] if not p.get("result") for t in p.get("bd_tags") or []}
+        leg["tier"] = "value"
+        if elo is not None and not elo:
+            elo.update(sm_.ratings(games, model))            # (built once a run, shared by the night's rows)
+        lines = sports_breakdown.breakdown(leg, games, elo if elo else sm_.ratings(games, model), injuries, used) or []
+        facts = [x for x in lines if isinstance(x, str) and "Bottom line" not in x and not x.startswith("⚠️")]
+        return str(leg.get("why_line") or ""), facts[:STACK_NIGHT_FACTS]
+    except Exception as e:                                   # noqa: BLE001 - the words never block the play
+        print(f"   night-before stack: no card for {leg.get('team')}: {str(e)[:80]}", flush=True)
+        return "", []
+
+
+def stack_night(games, model, injuries, st, now, cache=None, board_path=None):
+    """🌙 -> the NEW night-before college hoops spread stack plays (rows for the early box) - see STACK_NIGHT_FROM."""
+    if not STACK_NIGHT_FROM or not ON:
+        return []
+    local = now.astimezone(PT)
+    if local.hour < STACK_NIGHT_HOUR_PT:
+        return []
+    day = local.date() + timedelta(days=1)
+    iso = day.isoformat()
+    if iso < STACK_NIGHT_FROM or "stack_night" in SPOTS_OFF:
+        return []
+    import copy
+    import sports
+    if not sports.NCAAB_STACK_PLAY_ON or iso < sports.NCAAB_STACK_PLAY_FROM or iso in getattr(sports, "HOLD_DAYS", ()):
+        return []
+    try:
+        with open(board_path or BOARD_PATH) as f:
+            board = json.load(f)
+    except (OSError, ValueError, TypeError):
+        board = []
+    if sports.ncaab_stack_play_quit(board) or stack_night_quit(st):
+        return []
+    on_board = sum(1 for p in board if p.get("stack_play") and p.get("date") == iso and p.get("status") != "void")
+    room = sports.ncaab_stack_play_cap(iso) - stack_night_count(st.get("picks"), iso) - on_board
+    if room <= 0:
+        return []
+    injuries = dict(injuries or {})
+    if injuries.get("ncaab") is None:                        # (the early run reads the leagues its spots need - this
+        injuries["ncaab"] = sd.fetch_injuries("ncaab")       #  play needs college hoops' report like the 8 AM board)
+    cache = cache if cache is not None else {}
+    key = (day, "ncaab-inj")                                 # (a row built without college hoops' report is not the board's)
+    if key not in cache:
+        cache[key] = sports.candidates(games, model, now, day, injuries)
+    rows = [c for c in cache[key] if not any("(not in our data)" in w for w in c.get("waiting") or [])]
+    try:                                                     # (the board's own holds - read, never written)
+        sports.hold_memory(rows, {"hold_seen": copy.deepcopy((model or {}).get("hold_seen") or {})}, now, iso)
+        sports.susp_hold(rows)
+        gaps = sports.data_gaps(games, rows, now)
+        rows = [c for c in rows if not any((c["league"], (games.get(c["game_id"]) or {}).get(s_)) in gaps
+                                           for s_ in ("home", "away"))]
+    except Exception as e:                                   # noqa: BLE001 - a hold we can't read = no night post
+        print(f"   night-before stack: the board's holds could not be read ({str(e)[:80]}) - nothing posts tonight", flush=True)
+        return []
+    pool = [c for c in rows if not c.get("hurt") and not c.get("waiting")]
+    taken = {p.get("game_id") for p in st.get("picks") or [] if p.get("side") in ("home", "away") and p.get("result") != "void"} \
+        | set(board_sides(board_path))
+    out, elo = [], {}
+    for c in sports.ncaab_stack_plays(pool, taken):
+        if room <= 0:
+            break
+        g = games.get(c["game_id"]) or {}
+        try:
+            if g.get("status") != "pre" or _t(g["start"]).astimezone(PT).date() != day:
+                continue
+        except (KeyError, TypeError, ValueError):
+            continue
+        if played_night_before(games, g, day):
+            print(f"   🌙 night-before stack: {c.get('team')} {c.get('line'):+g} waits for 8 AM - a team in this game "
+                  f"plays the night before", flush=True)
+            continue
+        leg = copy.deepcopy(c)
+        try:
+            chk = sports.pick_checks({"kind": "early", "legs": [leg]}, games, injuries, now, unit=True)
+        except Exception as e:                               # noqa: BLE001
+            chk = [("checker", "fail", str(e)[:80])]
+        bad = [f"{n_} - {w_}" for n_, r_, w_ in chk if r_ == "fail"]
+        if bad:
+            print(f"   🌙 night-before stack held by the pick check: {c.get('team')} {c.get('line'):+g}: {'; '.join(bad)}", flush=True)
+            continue
+        one_u = sports.ncaab_stack_1u_ok(leg, iso, board)
+        why, facts = _stack_card(leg, games, model, injuries, st, elo)
+        row = {"game_id": c["game_id"], "league": "ncaab", "market": "spread", "side": c["side"], "line": float(c["line"]),
+               "team": c.get("team"), "opp": c.get("opp"), "odds": int(c["odds"]), "start": g["start"],
+               "spot": "stack_night", "spots": ["stack_night"], "fades": [],
+               "stack": c.get("spread_stack"), "stack_n": c.get("spread_stack_n"), "stack_1u": bool(one_u),
+               "units": sports.NCAAB_STACK_1U_UNITS if one_u else sports.NCAAB_STACK_PLAY_UNITS,
+               "bd_tags": list(leg.get("bd_tags") or []),
+               "posted": now.strftime("%Y-%m-%dT%H:%MZ"), "result": None}
+        if why:
+            row["why"] = why
+        if facts:
+            row["facts"] = facts
+        inj = (injuries or {}).get("ncaab")
+        if inj is not None:                                  # already out at post (priced in): the watch flags NEW outs
+            row["out_at_post"] = [r[0] for r in sd.team_key_out(inj, g.get(c["side"]), c.get("team"), "ncaab")]
+        out.append(row)
+        taken.add(c["game_id"])
+        room -= 1
+        print(f"   🌙 night-before stack: {c.get('team')} {float(c['line']):+g} ({c.get('odds')}) - stack "
+              f"{c.get('spread_stack') or 0:+.2f} on {c.get('spread_stack_n') or 0} weights, {row['units']:g}u, posted "
+              f"{local.strftime('%-I:%M %p')} PT for {iso} (the 8 AM number gets stamped tomorrow)", flush=True)
+    return out
+
+
 def now_line(p, games):
     """📈 Got it at -> now (the owner, 10/5: "put what we got in the early value plays for and what they move to now"):
     one line under an early card - the price we got, the price now, and what the move means. '' with no price now."""
@@ -2452,6 +2741,14 @@ def now_line(p, games):
                 f"👀 the number went {'down' if over else 'up'}" if tot != p["line"] else "")
         return (f"📈 Got it at {p['line']:g} ({am(p['odds'])}) ➜ now {tot:g} ({am(o)})"
                 + (f" · {call}" if call else " · hasn't moved"))
+    if p.get("market") == "spread":                          # 🌙 12/22: the number we took -> the number now
+        ln = side_line(g, p["side"])
+        if ln is None or p.get("line") is None:
+            return ""
+        if ln == p["line"]:
+            return f"📈 Got it at {p['line']:+g} ({am(p['odds'])}) ➜ still {ln:+g} · hasn't moved"
+        return (f"📈 Got it at {p['line']:+g} ({am(p['odds'])}) ➜ now {ln:+g} · "
+                + ("🔥 we beat the number" if p["line"] > ln else "👀 the number went the other way"))
     now_odds = _int(g.get(f"ml_{p['side']}"))
     if now_odds is None:
         return ""
@@ -2586,7 +2883,7 @@ def html(st, E, now=None, show_units=None, games=None, day=None):
         t = _t(p["start"]).astimezone(PT)
         o = p["odds"]
         tot = p.get("market") == "total"                     # 🌍 a total: 'Under 46.5 (-110)', the game below
-        return (f'<div class="evr"><div><b>{E(p["team"])}</b> <small>{"" if tot else "ML"}</small> '
+        return (f'<div class="evr"><div><b>{E(p["team"])}</b> <small>{"" if tot else _mk_word(p)}</small> '
                 f'<em>{"+" if o > 0 else ""}{o}</em>'
                 f'<span>{"" if tot else "vs "}{E(p["opp"])} · {E(p["league"].upper())}</span>'
                 + "".join(f'<span>{E(x)}</span>' for x in _cc_lines(p, [no_pct(p)] if p.get("spot") in SPOTS or p.get("why") else []))
@@ -2678,8 +2975,9 @@ def gameday_html(st, games, E, now=None, show_units=None, day=None):
         if p.get("result") and p.get("graded_at") and now - _t(p["graded_at"]) > timedelta(hours=GRADED_STAYS_H):
             continue
         g = games.get(p["game_id"]) or {}
+        sprd = p.get("market") == "spread"                   # 🌙 12/22: the night-before stack play - a spread row
         now_odds = _int(g.get(f"ml_{p['side']}")) if not p.get("result") and g.get("status") == "pre" \
-            and p.get("market") != "total" else None             # (a total: no price-move call)
+            and p.get("market") != "total" and not sprd else None   # (a total / a spread: no price-move call)
         mark = {"won": "✅", "lost": "❌", "push": "➖"}.get(p.get("result"), "")
         other = "away" if p.get("side") == "home" else "home"
         call = mark or label(p, now_odds, g.get(f"ml_{other}") if now_odds is not None else None)
@@ -2693,9 +2991,14 @@ def gameday_html(st, games, E, now=None, show_units=None, day=None):
                 over = p.get("side") == "over"               # (11/11: an over beats the number when it goes UP - the
                 call = ("🔥 we beat the number" if (tn > p["line"] if over else tn < p["line"])   # row read every total
                         else f"👀 the number went {'down' if over else 'up'}")                    # as an under)
+        if sprd:                                             # 🌙 the number we took -> the number now
+            sn = side_line(g, p["side"]) if not p.get("result") and g.get("status") == "pre" else None
+            price = f'<s>{p["line"]:+g} ({am(p["odds"])})</s>' + (f'<em>➜</em><b>{sn:+g}</b>' if sn is not None else "")
+            if not mark and sn is not None and sn != p["line"]:
+                call = "🔥 we beat the number" if p["line"] > sn else "👀 the number went the other way"
         gone = (f' data-gone="{int((_t(p["graded_at"]).timestamp() + GRADED_STAYS_H * 3600) * 1000)}"'
                 if p.get("result") and p.get("graded_at") else "")   # (10/10, the owner: Iowa's ✅ row sat on the page
-        (day_rows if same_day else rows).append(f'<div class="egr{" gn" if gone else ""}"{gone}><div class="egl"><b>{E(p["team"])}</b> <small>{"" if tot else "ML"}</small>'
+        (day_rows if same_day else rows).append(f'<div class="egr{" gn" if gone else ""}"{gone}><div class="egl"><b>{E(p["team"])}</b> <small>{"" if tot else _mk_word(p)}</small>'
                     f'<span>{"" if tot else "vs "}{E(p["opp"])} · {E(p["league"].upper())}</span>'
                     # (10/7, the owner: "I never saw any live score that whole game" - the row's time is the board's
                     #  live tag now: 🔴 LIVE + the score under it, FINAL / ✅ HIT the second it ends)
@@ -2704,9 +3007,12 @@ def gameday_html(st, games, E, now=None, show_units=None, day=None):
                        #   6 hours after the start; a graded row is final, like a graded card's leg)
                        f'<div class="lt egt"><span class="tm" data-start="{E(g.get("start") or p["start"])}" '
                        f'data-gid="{E(p["game_id"])}" data-side="{E(p.get("side", ""))}" '
-                       f'data-mk="{"total" if tot else "ml"}">Today · game starts at '
+                       f'data-mk="{"total" if tot else "spread" if sprd else "ml"}"'
+                       + (f' data-line="{float(p["line"]):g}"' if sprd else "") + '>Today · game starts at '
                        f'{_t(g.get("start") or p["start"]).astimezone(PT).strftime("%-I:%M %p").replace(":00 ", " ")} PT</span></div>')
-                    + (f'<span>{E(SPOTS[p["spot"]][0])}</span>' if p.get("spot") in SPOTS else
+                    + (f'<span>{E(SPOTS[p["spot"]][0])}</span>' if p.get("spot") in SPOTS
+                       and not (p.get("spot") == "stack_night" and p.get("why") and not p.get("result")) else   # (🌙 12/22: the
+                       #   night-before stack row says its own reason on game day too, never just the spot's name)
                        "".join(f'<span>{E(x)}</span>' for x in _cc_lines(p, [no_pct(p)])) if p.get("why") and not p.get("result")
                        else "")                              # (11/15 audit: the exam-scan play's own why line)
                     + "".join(f'<span>{E(x)}</span>' for x in _cc_lines(p, card_facts(p)) if not p.get("result"))   # ⛰️ 11/11

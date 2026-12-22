@@ -26241,7 +26241,8 @@ def test_owner_1116_the_nfl_bye_early_spot_is_half_a_unit_for_plays_posted_from_
     # no other spot's size moved, and the bye still names the play when it shares a side with another spot
     assert {k: v[1] for k, v in se.SPOTS.items() if k != "bye"} == {
         "hammered": 0.5, "mnf": 0.5, "eastwest": 0.5, "blowout": 0.5, "engine": 0.5, "best": 0.5, "euro_under": 0.5,
-        "alt_over": 1.0, "nba_out_over": 0.5, "nba_open": 0.5}
+        "alt_over": 1.0, "nba_out_over": 0.5, "nba_open": 0.5,
+        "stack_night": 0.5}                                                  # (🌙 12/22 audit: the night-before stack play - a new spot)
     assert se.units({"spot": "hammered", "posted": "2026-11-20T00:00Z"}) == 0.5 and se.units({"spot": "mnf", "posted": "2026-11-01T00:00Z"}) == 0.5
     src = open(se.__file__).read()
     assert "main = max(hit, key=lambda h: (SPOTS[h][1], -SPOT_ORDER.index(h)" in src and se.SPOT_ORDER[0] == "bye"
@@ -37275,6 +37276,457 @@ def test_daily_1222_the_dog_starts_at_plus_100_and_the_pick_em_side_is_no_play()
     assert sports.max_play_leg(dict(base, odds=102)) is True                             # the preview: the max-play spot
     assert sports.max_play_leg(dict(base, odds=-102)) is False                           # the 8 AM board: not a dog
     assert sports.max_play_leg(dict(base, odds=102, rested_vs_b2b=False)) is False
+
+
+def test_audit_1222_the_size_caps_are_stamped_at_the_post_and_a_posted_pick_keeps_its_units():
+    """12/22 - THE FULL ENGINE AUDIT (the owner: "Engine been getting killed and draining units ... we have to do better
+    and be more sharp" / "Wire in whatever Fable finds, don't ask me"; results/studies/audit_1222/). Since 10/25 the
+    engine is +0.2u on 219u; a board moneyline whose RAW OWN read sat 6c+ over its price went 4-22-1, -16.2u (the prices
+    expected 10.0 wins); every play at +200..+350 went 1-19 (it beat the close - a size cap, never a cut); a 2u play went
+    up on a price no second source listed. From the 12/23 games each is a size CAP stamped at the post: ½u / ½u / 1u."""
+    assert sports.AUDIT_1222_FROM == "2026-12-23"
+    assert sports.OWN_GAP_CAP_FROM == sports.LONG_DOG_CAP_FROM == sports.SOLO_PRICE_CAP_FROM == "2026-12-23"
+    assert (sports.OWN_GAP_CAP, sports.OWN_GAP_CAP_UNITS) == (0.06, 0.5)
+    assert (sports.LONG_DOG_CAP_ODDS, sports.LONG_DOG_CAP_UNITS, sports.LONG_DOG_CAP_JUDGE) == (200, 0.5, 40)
+    assert sports.SOLO_PRICE_CAP_UNITS == 1.0
+    NEW, OLD = "2026-12-23", "2026-12-22"
+
+    def slot(day, odds=120, own=0.0, **kw):                                            # a college hoops slot dog: 1u
+        leg = {**_cand("Dog U", odds, 0.5, league="ncaab"), "edge_own": own, "start": day + "T23:00Z", "ncaab_read": 0.6,
+               "dog_read": 4}
+        return {"date": day, "kind": "play", "status": "open", "lean": False, "dec": leg["dec"], "american": odds,
+                "legs": [leg], "ncaab_play": {"slot": "dog", "dog_read": 4, "two_at": 99}, **kw}
+
+    def dog(day, odds=120, own=0.0, score=7.0, **kw):                                 # a gated hockey Dog: 2u at +100..+150
+        leg = {**_cand("Ducks", odds, 0.5, league="nhl"), "edge_own": own, "start": day + "T23:00Z", "dog_score": score}
+        return {"date": day, "kind": "dog", "status": "open", "lean": False, "dec": leg["dec"], "american": odds, "legs": [leg], **kw}
+
+    # (1) the raw own read 6c+ over the price: ½u, stamped; under 6c: no stamp
+    a = slot(NEW, own=0.08)
+    assert sports.units_for(a) == 1.0 and sports.mark_audit_1222([a], NEW) == [a]
+    assert a["cap_1222"]["u"] == 0.5 and a["cap_1222"]["tags"] == ["own"] and a["cap_1222"]["was"] == 1.0
+    assert sports.units_for(a) == 0.5 and sports.sizing_check([a]) == []
+    b = slot(NEW, own=0.059)
+    assert sports.mark_audit_1222([b], NEW) == [] and "cap_1222" not in b and sports.units_for(b) == 1.0
+    d = dog(NEW, own=0.07)
+    assert sports.units_for(d) == 2.0 and sports.mark_audit_1222([d], NEW) == [d] and sports.units_for(d) == 0.5
+    # (2) a dog at +200 or longer: ½u (the slot dog at 1u, a 2u max play) - +199 is not
+    c = slot(NEW, odds=210)
+    assert sports.mark_audit_1222([c], NEW) == [c] and c["cap_1222"]["tags"] == ["long"] and sports.units_for(c) == 0.5
+    assert sports.mark_audit_1222([slot(NEW, odds=199)], NEW) == []
+    both = slot(NEW, odds=230, own=0.2)
+    sports.mark_audit_1222([both], NEW)
+    assert both["cap_1222"]["tags"] == ["long", "own"] and sports.units_for(both) == 0.5
+    # a ½u play is stamped (its record counts) but nothing was lowered - it is not in the returned list
+    half = {**slot(NEW, odds=240), "ncaab_play": {"slot": "dog", "dog_read": 3, "road3": True, "two_at": 99}}
+    if sports.units_for(half) == 0.5:
+        assert sports.mark_audit_1222([half], NEW) == [] and half["cap_1222"]["u"] == 0.5
+    # the ⭐ never raises a capped play: a Dog stamped best_2u stays at its cap
+    star = dog(NEW, own=0.09, best=True, best_2u=True)
+    sports.mark_audit_1222([star], NEW)
+    assert sports.units_for(star) == 0.5
+    # never before the date, never a pick already up, the owner's own post, a lean, a spread
+    for same in (slot(OLD, own=0.3), slot(NEW, own=0.3, units_posted=1.0), slot(NEW, own=0.3, owner_post=True, units=2.0),
+                 slot(NEW, own=0.3, lean=True), slot(NEW, own=0.3, status="won", units=1.0)):
+        assert sports.mark_audit_1222([same], same["date"]) == [] and "cap_1222" not in same, same
+    sp = slot(NEW, own=0.3)
+    sp["legs"][0]["market"] = "spread"
+    assert sports.mark_audit_1222([sp], NEW) == []
+    # a graded pick keeps the units it was graded at, whatever the stamp says
+    g = {**slot(NEW, own=0.2), "status": "won", "units": 1.0, "cap_1222": {"u": 0.5, "why": "x", "tags": ["own"]}}
+    assert sports.units_for(g) == 1.0
+    # (3) no second source lists the game: 1u at most - only when that source answered for the league
+    none = {"ok": None, "why": "no second source lists this game", "at": "x"}
+    p2 = dog(NEW)
+    assert sports.mark_solo_price(p2, p2["legs"][0], none, {"nhl": {"other": {}}}) is True
+    assert p2["cap_1222"]["u"] == 1.0 and p2["cap_1222"]["tags"] == ["solo"] and sports.units_for(p2) == 1.0
+    assert sports.sizing_check([p2]) == []
+    quiet = dog(NEW)
+    assert sports.mark_solo_price(quiet, quiet["legs"][0], none, {"nhl": {}}) is False and "cap_1222" not in quiet
+    for res in ({"ok": True}, {"ok": False, "why": "posted +120, the consensus has +110"},
+                {"ok": None, "why": "the second source has no moneyline on this game"}, None):
+        x = dog(NEW)
+        assert sports.mark_solo_price(x, x["legs"][0], res, {"nhl": {"o": {}}}) is False and "cap_1222" not in x
+    old = dog(OLD)
+    assert sports.mark_solo_price(old, old["legs"][0], none, {"nhl": {"o": {}}}) is False
+    keepcap = dog(NEW, own=0.07)
+    sports.mark_audit_1222([keepcap], NEW)
+    assert sports.mark_solo_price(keepcap, keepcap["legs"][0], none, {"nhl": {"o": {}}}) is False
+    assert keepcap["cap_1222"]["u"] == 0.5 and keepcap["cap_1222"]["tags"] == ["own", "solo"]   # the smaller cap stays
+    # the capped plays' own record (the judge the Monday review reads)
+    rec = sports.audit_cap_record([{**c, "status": "lost", "units": 0.5}, {**both, "status": "won", "units": 0.5},
+                                   {**a, "status": "won", "units": 0.5}], "long")
+    assert (rec["won"], rec["lost"]) == (1, 1)
+    # the switches: None = no new stamp; a stamped pick keeps its size
+    keep = sports.OWN_GAP_CAP_FROM, sports.LONG_DOG_CAP_FROM, sports.SOLO_PRICE_CAP_FROM
+    try:
+        sports.OWN_GAP_CAP_FROM = sports.LONG_DOG_CAP_FROM = sports.SOLO_PRICE_CAP_FROM = None
+        assert sports.mark_audit_1222([slot(NEW, odds=300, own=0.3)], NEW) == []
+        z = dog(NEW)
+        assert sports.mark_solo_price(z, z["legs"][0], none, {"nhl": {"o": {}}}) is False
+        assert sports.units_for(a) == 0.5
+    finally:
+        sports.OWN_GAP_CAP_FROM, sports.LONG_DOG_CAP_FROM, sports.SOLO_PRICE_CAP_FROM = keep
+    # the post stamps the caps before the ⭐ is chosen, the price cap right after the second look
+    src = open(sports.__file__).read()
+    pb = src[src.index("def post_board("):]
+    assert pb.index("mark_fallback_1221(new, iso)") < pb.index("mark_audit_1222(new, iso)") < pb.index("best = mark_best(picks, iso)")
+    rc = src[src.index("r2 = sports_verify.stamp(l, games, now, price_rows)"):]
+    assert "mark_solo_price(pk, l, r2, price_rows)" in rc[:300]
+
+
+def test_audit_1222_the_dead_weights_come_off_and_the_nba_money_left_weight_is_one_point():
+    """12/22 FULL AUDIT, part B (every dog-score part against the close on 51,792 replay sides): the NBA dog "off a 15+
+    win" -2 ran THE WRONG WAY (179-250 where the close expected 158.0; z -3.6 on the seasons it never saw); the NBA
+    "money ran away" -4 is noise at the close (494-929 against 494.6) - -1 with a tracker judge, not off (live it reads
+    open -> 8 AM, which no rig sees); the hot hockey dog -2 is not a fade (148-215 against 149.3; live 15-10); college
+    football's conservative / fast coach -2 ran the wrong way (53-55 against 39.7). From the 12/23 games."""
+    for k in ("NBA_OFF15_OFF_FROM", "NBA_DRIFT_SOFT_FROM", "NHL_HOT_DOG_OFF_FROM", "NCAAF_STYLE_OFF_FROM"):
+        assert getattr(sports, k) == "2026-12-23", k
+    assert sports.NBA_DRIFT_PTS_1222 == 1 and sports.NHL_HOT_DOG_W == 2 and sports.NBA_DOG_W == 2
+    NEW, OLD = "2026-12-24T03:00Z", "2026-12-23T03:00Z"                                 # the 12/23 and 12/22 Pacific days
+    nba = {"league": "nba", "market": "ml", "odds": 150, "dec": 2.5, "p_market": 0.40, "edge": 0.0, "edge_own": 0.0,
+           "dog_ctx": {}, "dog_more": {}}
+    # off a 15+ win: -2 before, nothing from 12/23
+    w15 = {**nba, "dog_more": {"last_margin": 18}}
+    assert sports.nba_dog_weights({**w15, "start": OLD}) == -2 and sports.nba_dog_weights({**w15, "start": NEW}) == 0
+    assert sports.nba_dog_weights(w15) == -2                                             # (no start = the old rule)
+    assert sports.dog_score({**w15, "start": NEW}) == sports.dog_score({**nba, "start": NEW})
+    # the other -2s still count on the new day
+    assert sports.nba_dog_weights({**nba, "start": NEW, "dog_more": {"last_pts": 131}}) == -2
+    # the money ran away: -4 before, -1 from 12/23 - hockey keeps its -4
+    left = {**nba, "drift": 0.03}
+    assert sports.dog_score({**left, "start": OLD}) == sports.dog_score({**nba, "start": OLD}) - 4
+    assert sports.dog_score({**left, "start": NEW}) == sports.dog_score({**nba, "start": NEW}) - 1
+    nhl = {"league": "nhl", "market": "ml", "odds": 160, "dec": 2.6, "p_market": 0.385, "edge": 0.0, "edge_own": 0.0,
+           "dog_ctx": {}, "dog_more": {}, "form_state": (2.0, 2, 150, True, 0), "start": NEW}
+    assert sports.dog_score({**nhl, "drift": 0.03}) == sports.dog_score(nhl) - 4
+    # the hot hockey dog: -2 before, nothing from 12/23 - hot_dog() still reads it (the tracker tag keeps logging)
+    hot = {**nhl, "form_state": (1.0, 3, 140, True, 0)}
+    assert sports.hot_dog(hot) and sports.dog_score(hot) == sports.dog_score(nhl)
+    assert sports.dog_score({**hot, "start": OLD}) == sports.dog_score({**nhl, "start": OLD}) - 2
+    # the college coaching style: -2 before, nothing from 12/23
+    cfb = {"league": "ncaaf", "market": "ml", "odds": 150, "dec": 2.5, "p_market": 0.40, "edge": 0.0, "edge_own": 0.0,
+           "dog_ctx": {}, "dog_more": {}}
+    sty = {**cfb, "dog_more": {"conservative": True}}
+    assert sports.dog_spots({**sty, "start": OLD}) == sports.dog_spots({**cfb, "start": OLD}) - 2
+    assert sports.dog_spots({**sty, "start": NEW}) == sports.dog_spots({**cfb, "start": NEW})
+    # the cap is the cap: dog_score is its parts inside ±STUDY_CAP, and the uncapped stack is a tracker read only
+    big = {**nhl, "pdo": 0.95, "rested_vs_b2b": True, "opp_lost_last": True, "lost_last": True}
+    base, sc = sports.dog_score_parts(big)
+    assert sc - base > sports.STUDY_CAP and sports.dog_score(big) == base + sports.STUDY_CAP
+    assert sports.dog_stack_raw(big) == round(sc - base, 2)
+    # the switches
+    keep = sports.NBA_OFF15_OFF_FROM, sports.NBA_DRIFT_SOFT_FROM, sports.NHL_HOT_DOG_OFF_FROM, sports.NCAAF_STYLE_OFF_FROM
+    try:
+        sports.NBA_OFF15_OFF_FROM = sports.NBA_DRIFT_SOFT_FROM = sports.NHL_HOT_DOG_OFF_FROM = sports.NCAAF_STYLE_OFF_FROM = None
+        assert sports.nba_dog_weights({**w15, "start": NEW}) == -2
+        assert sports.dog_score({**left, "start": NEW}) == sports.dog_score({**nba, "start": NEW}) - 4
+        assert sports.dog_score(hot) == sports.dog_score(nhl) - 2
+        assert sports.dog_spots({**sty, "start": NEW}) == sports.dog_spots({**cfb, "start": NEW}) - 2
+    finally:
+        sports.NBA_OFF15_OFF_FROM, sports.NBA_DRIFT_SOFT_FROM, sports.NHL_HOT_DOG_OFF_FROM, sports.NCAAF_STYLE_OFF_FROM = keep
+    # the tracker: the NBA -1's judge, the cut -2's record, the gated hockey dog by its uncapped stack - never the board's
+    import sports_leads
+    row = lambda c: {**c, "game_id": "x", "team": "T", "opp": "O", "side": "away", "home": False, "start": NEW}   # noqa: E731
+    t = sports_leads.audit_1222_tags(row({**left, "dog_more": {"last_margin": 20}}), sports)
+    assert sports_leads.NBA_DRIFT_JUDGE_TAG in t and sports_leads.NBA_OFF15_TAG in t
+    assert sports_leads.audit_1222_tags({**row(left), "start": OLD}, sports) == []
+    gated = row({**big, "edge": 0.02})
+    if sports.dog_score(gated) >= sports.NHL_DOG_GATE:
+        assert sports_leads.NHL_UNCAPPED_HI_TAG in sports_leads.audit_1222_tags(gated, sports)
+    road = row({**_cand("Road Fav", -135, 0.58, league="nhl")})
+    assert sports_leads.NHL_ROAD_LOCK_TAG in sports_leads.audit_1222_tags(road, sports)
+    assert sports_leads.NHL_ROAD_LOCK_TAG not in sports_leads.audit_1222_tags({**road, "home": True}, sports)
+    fb = row({**_cand("Fav", -142, 0.58, league="nfl"), "drift": 0.04})
+    assert sports_leads.FB_LOCK_DRIFT_TAG in sports_leads.audit_1222_tags(fb, sports)
+    assert "audit_1222_tags(c, sports)" in open(sports_leads.__file__).read().split("def nhl_tough_schedule_bad")[0]
+
+
+def test_audit_1222_the_hoops_gap_play_and_the_exam_scan_are_paused_and_one_play_a_side_reads_the_early_box():
+    """12/22 FULL AUDIT, part A: the 🔍 college hoops gap play is 0-3, -5.0u live, all home dogs, 14-17 +0.4% on its
+    own replay on today's board - PAUSED from the 12/23 games (its football twin has been since 11/13). The exam-scan
+    early play closed worse than we paid on 3 of 3 (-3.4 points) and has never beaten a close - PAUSED for posts from
+    12/23. And the one-play-a-side rule stopped at the board: four game-sides were bet twice (a board play + an early
+    play, -3.2u on 6u) - from 12/23 a game we hold early takes no board pick."""
+    import sports_early as se
+    assert sports.NCAAB_GAP_OFF_FROM == "2026-12-23" and se.EXAM_OFF_FROM == "2026-12-23" and sports.EARLY_ONE_SIDE_FROM == "2026-12-23"
+
+    def hoops(start):
+        return {**_cand("G", 150, 0.45, league="ncaab"), "start": start, "eff_p": 0.58, "p_market": 0.40, "dog_ctx": {},
+                "dog_more": {}, "games_in": 9, "opp_games_in": 9}
+
+    assert [c["game_id"] for c in sports.gap_plays([hoops("2026-12-23T03:00Z")], avoid=())] == ["G"]   # the 12/22 Pacific day
+    assert sports.gap_plays([hoops("2026-12-24T03:00Z")], avoid=()) == []                             # the 12/23 Pacific day
+    keep = sports.NCAAB_GAP_OFF_FROM
+    try:
+        sports.NCAAB_GAP_OFF_FROM = None
+        assert len(sports.gap_plays([hoops("2026-12-24T03:00Z")], avoid=())) == 1
+    finally:
+        sports.NCAAB_GAP_OFF_FROM = keep
+    # the exam scan: a no-spot side from 12/23 - never a spot play, never a total
+    late, early = datetime(2026, 12, 23, 18, tzinfo=timezone.utc), datetime(2026, 12, 22, 18, tzinfo=timezone.utc)
+    assert se.exam_off({"team": "X", "odds": 150}, late) and not se.exam_off({"team": "X", "odds": 150}, early)
+    assert not se.exam_off({"spot": "bye", "odds": 150}, late) and not se.exam_off({"market": "total", "side": "over"}, late)
+    es = open(se.__file__).read()
+    ps = es[es.index("def post(games, model"):]
+    assert ps.index("exam_honest(c, games, model, injuries, now, voice)") < ps.index("if exam_off(c, now):") < ps.index("c.update(posted=")
+    keep = se.EXAM_OFF_FROM
+    try:
+        se.EXAM_OFF_FROM = None
+        assert not se.exam_off({"team": "X", "odds": 150}, late)
+    finally:
+        se.EXAM_OFF_FROM = keep
+    # one play a side: every board kind stays off a game we hold early (the Lock / Dog through `avoid`, the plays through `used`)
+    assert sports.early_one_side("2026-12-23") and not sports.early_one_side("2026-12-22")
+    src = open(sports.__file__).read()
+    pb = src[src.index("def post_board("):]
+    i = pb.index("if early_one_side(iso):")
+    assert "avoid |= early_gids" in pb[i:i + 200] and i < pb.index("best = make_board(cands, lock_game, allow_lean=replacing, avoid=avoid, fixed=fixed).get(kind)")
+    j = pb.index("if early_one_side(iso):", i + 10)                                      # ...and every play kind's `used`
+    assert "used |= early_gids" in pb[j:j + 200] and j < pb.index('if kind in ("lean", "floor", "nbafloor"):')
+    assert sports.early_sides([{"game_id": "g1", "side": "home", "result": None, "market": "spread"},
+                               {"game_id": "g2", "side": "over", "result": None}]) == {"g1": "home"}
+    keep = sports.EARLY_ONE_SIDE_FROM
+    try:
+        sports.EARLY_ONE_SIDE_FROM = None
+        assert not sports.early_one_side("2027-01-05")
+    finally:
+        sports.EARLY_ONE_SIDE_FROM = keep
+
+
+def test_audit_1222_the_spread_stack_play_posts_the_night_before_never_on_a_team_that_played_that_night():
+    """12/22 FULL AUDIT, part C - the one thing that clears: the college hoops spread stack play's number is best the
+    night before (the market moves TO the stack side: the pool's moneyline open -> close +1.44 points on 758, t +9.3,
+    4 of 4 seasons; on this season's tape 8 PM PT the night before is +0.40 points better than 8 AM, a control 0.00).
+    For a game from the 12/24 Pacific day, from 8 PM PT the night before, the SAME play the 8 AM board would post goes
+    up in the early box - the same gate, cap and size - never on a game where a team played the night before; each row
+    is stamped with the 8 AM number for its judge (40 rows under +0.3 points = back to 8 AM)."""
+    import sports_early as se
+    assert se.STACK_NIGHT_FROM == "2026-12-24" and se.STACK_NIGHT_HOUR_PT == 20 and se.STACK_NIGHT_JUDGE == (40, 0.3)
+    assert se.SPOTS["stack_night"][1] == 0.5 and se.SPOTS["stack_night"][2] == ("ncaab",)
+    from datetime import date
+    import html
+    day = date(2026, 12, 24)
+
+    def game(gid, home, away, start, status="pre", **kw):
+        return {"id": gid, "league": "ncaab", "start": start, "status": status, "home": home, "away": away,
+                "home_name": "H" + home, "away_name": "A" + away, "stype": "2", "spread_home": "-3.5",
+                "spread_home_odds": "-110", "spread_away_odds": "-110", "ml_home": "-160", "ml_away": "135", **kw}
+
+    games = {g["id"]: g for g in (
+        game("g1", "1", "2", "2026-12-25T00:00Z"),               # 12/24 4 PM PT - nobody played 12/23
+        game("g2", "3", "4", "2026-12-25T02:00Z"),               # team 4 plays TONIGHT (12/23 PT) - waits for 8 AM
+        game("g0", "4", "9", "2026-12-24T03:00Z"),               # ...this one (12/23 7 PM PT)
+        game("g3", "5", "6", "2026-12-25T03:00Z"),
+        game("g4", "7", "8", "2026-12-26T03:00Z"))}              # 12/25 PT - not tomorrow
+    assert se.played_night_before(games, games["g2"], day) and not se.played_night_before(games, games["g1"], day)
+    assert se.played_night_before(games, {**games["g1"], "home": ""}, day)               # unknown teams = it waits
+    assert se.side_line(games["g1"], "home") == -3.5 and se.side_line(games["g1"], "away") == 3.5
+    assert se.side_line({"spread_home": ""}, "home") is None
+
+    def cand(gid, side, line, stack, n, **kw):
+        g = games[gid]
+        return {"game_id": gid, "league": "ncaab", "market": "spread", "side": side, "line": line, "odds": -110,
+                "dec": sd.decimal(-110), "team": g[f"{side}_name"], "opp": g["away_name" if side == "home" else "home_name"],
+                "start": g["start"], "spread_stack": stack, "spread_stack_n": n, "p": 0.5, "p_market": 0.5, "edge": 0.0,
+                "reasons": ["the glass"], "waiting": [], "hurt": [], "home": side == "home", **kw}
+
+    rows = [cand("g1", "home", -3.5, 0.07, 3), cand("g1", "away", 3.5, -0.07, 0), cand("g2", "away", 3.5, 0.09, 4),
+            cand("g3", "home", -3.5, 0.05, 2, hurt=["two men out"]), cand("g3", "away", 3.5, 0.02, 1),
+            cand("g4", "home", -3.5, 0.08, 3)]
+    tmp = tempfile.mkdtemp()
+    board = os.path.join(tmp, "picks.json")
+    json.dump([], open(board, "w"))
+    keep = (sports.candidates, sports.pick_checks, sports.data_gaps, sd.fetch_injuries, se._stack_card, se.ON)
+    calls = []
+    try:
+        se.ON = True
+        sports.candidates = lambda games_, model_, now_, day_, inj_: (calls.append(day_), [dict(r) for r in rows])[1]
+        sports.pick_checks = lambda *a, **k: []
+        sports.data_gaps = lambda *a, **k: {}
+        sd.fetch_injuries = lambda lg: {}
+        se._stack_card = lambda leg, *a: ("👌 We on it: a real fact.", ["🧲 a fact line", "📊 another"])
+        st = {"picks": []}
+        at7 = datetime(2026, 12, 24, 3, 23, tzinfo=timezone.utc)                         # 7:23 PM PT 12/23 - too early
+        assert se.stack_night(games, {}, {}, st, at7, {}, board) == [] and calls == []
+        at8 = datetime(2026, 12, 24, 4, 23, tzinfo=timezone.utc)                         # 8:23 PM PT 12/23
+        out = se.stack_night(games, {}, {}, st, at8, {}, board)
+        assert [(r["game_id"], r["side"], r["line"], r["odds"], r["units"]) for r in out] == [("g1", "home", -3.5, -110, 1.0)], out
+        r = out[0]                                                                       # (g2: a team plays tonight; g3: a held
+        assert calls == [day]                                                            #  side; g4: not tomorrow)
+        assert r["market"] == "spread" and r["spot"] == "stack_night" and r["stack_n"] == 3 and r["stack_1u"] is True
+        assert r["team"] == "H1" and r["opp"] == "A2" and r["posted"] == "2026-12-24T04:23Z" and r["result"] is None
+        assert r["why"].startswith("👌") and r["facts"] == ["🧲 a fact line", "📊 another"]
+        assert se.units(r) == 1.0                                                        # the size is frozen on the row
+        st["picks"] += out
+        assert se.stack_night(games, {}, {}, st, at8, {}, board) == []                   # once a game
+        assert se.stack_night_count(st["picks"], "2026-12-24") == 1 and se.stack_night_count(st["picks"], "2026-12-25") == 0
+        # two weights = ½u; the cap counts the night rows and the board's own plays together
+        rows[0]["spread_stack_n"] = 2
+        st2 = {"picks": []}
+        assert se.stack_night(games, {}, {}, st2, at8, {}, board)[0]["units"] == 0.5
+        cap = sports.ncaab_stack_play_cap("2026-12-24")
+        json.dump([{"date": "2026-12-24", "kind": "play", "status": "open", "stack_play": {"n": 2}, "legs": []}] * cap, open(board, "w"))
+        assert se.stack_night(games, {}, {}, {"picks": []}, at8, {}, board) == []
+        json.dump([], open(board, "w"))
+        # a game the board already holds, a side waiting on news, a pick check that fails: nothing
+        json.dump([{"date": "2026-12-24", "kind": "play", "status": "open",
+                    "legs": [{"game_id": "g1", "side": "home", "market": "ml"}]}], open(board, "w"))
+        assert se.stack_night(games, {}, {}, {"picks": []}, at8, {}, board) == []
+        json.dump([], open(board, "w"))
+        rows[0]["waiting"] = ["a starter is questionable"]
+        assert se.stack_night(games, {}, {}, {"picks": []}, at8, {}, board) == []
+        rows[0]["waiting"] = []
+        sports.pick_checks = lambda *a, **k: [("price", "fail", "stale")]
+        assert se.stack_night(games, {}, {}, {"picks": []}, at8, {}, board) == []
+        sports.pick_checks = lambda *a, **k: []
+        # before the date / the switch off / the judge tripped: nothing
+        assert se.stack_night(games, {}, {}, {"picks": []}, datetime(2026, 12, 23, 4, 23, tzinfo=timezone.utc), {}, board) == []
+        k2 = se.STACK_NIGHT_FROM
+        se.STACK_NIGHT_FROM = None
+        assert se.stack_night(games, {}, {}, {"picks": []}, at8, {}, board) == []
+        se.STACK_NIGHT_FROM = k2
+        flat = [{"spot": "stack_night", "line": 3.5, "line_8am": 3.5, "result": "won"}] * 40
+        assert se.stack_night_quit({"picks": flat}) and se.stack_night(games, {}, {}, {"picks": list(flat)}, at8, {}, board) == []
+        good = [{"spot": "stack_night", "line": 3.5, "line_8am": 3.0, "result": "won"}] * 40
+        assert not se.stack_night_quit({"picks": good}) and not se.stack_night_quit({"picks": flat[:39]})
+        assert se.stack_night_record({"picks": good}) == (40, 0.5, 40, 0)
+    finally:
+        sports.candidates, sports.pick_checks, sports.data_gaps, sd.fetch_injuries, se._stack_card, se.ON = keep
+    # the 8 AM stamp: the first run from 8 AM PT on the game day, the game not started - the judge's number
+    st = {"picks": [dict(r)]}
+    assert se.stack_night_8am(st, games, datetime(2026, 12, 24, 15, 30, tzinfo=timezone.utc)) == 0     # 7:30 AM PT
+    games["g1"]["spread_home"] = "-4.5"                                                                # the market came to us
+    assert se.stack_night_8am(st, games, datetime(2026, 12, 24, 16, 2, tzinfo=timezone.utc)) == 1      # 8:02 AM PT
+    row = st["picks"][0]
+    assert row["line_8am"] == -4.5 and row["at_8am"] == "2026-12-24T16:02Z" and se.stack_night_gain(row) == 1.0
+    assert se.stack_night_8am(st, games, datetime(2026, 12, 24, 17, 2, tzinfo=timezone.utc)) == 0      # stamped once
+    assert (row["line"], row["odds"], row["units"]) == (-3.5, -110, 1.0)                               # the pick never moves
+    # the row on the page: the number beside the team, the number now, never "ML"
+    E = html.escape
+    keep_on = se.ON
+    try:
+        se.ON = True
+        box = se.html({"picks": [row]}, E, now=datetime(2026, 12, 24, 5, tzinfo=timezone.utc), games=games)
+        gd = se.gameday_html({"picks": [row]}, games, E, now=datetime(2026, 12, 24, 18, tzinfo=timezone.utc), day="2026-12-24")
+    finally:
+        se.ON = keep_on
+    assert "<b>H1</b> <small>-3.5</small>" in box and "<em>-110</em>" in box and "ML" not in box.split("H1</b>")[1][:40], box
+    assert "a real fact" in box and "a fact line" in box, box                           # the card's own lines, checked
+    assert "Got it at -3.5 (-110) ➜ now -4.5" in se.now_line(row, games) and "we beat the number" in se.now_line(row, games)
+    assert 'data-mk="spread"' in gd and 'data-line="-3.5"' in gd and "<s>-3.5 (-110)</s>" in gd and "<b>-4.5</b>" in gd
+    assert "we beat the number" in gd and "<small>-3.5</small>" in gd
+    # graded as a spread, against the number we took; the close is the closing number
+    fin = {**games["g1"], "status": "final", "home_score": "70", "away_score": "66"}                   # won by 4: -3.5 covers
+    st = {"picks": [dict(row)]}
+    assert se.grade(st, {"g1": fin}, datetime(2026, 12, 25, 4, tzinfo=timezone.utc)) == 1
+    assert st["picks"][0]["result"] == "won" and st["picks"][0]["close"] == -4.5 and st["picks"][0]["clv"] == 1.0
+    st = {"picks": [dict(row)]}
+    se.grade(st, {"g1": {**fin, "home_score": "69"}}, datetime(2026, 12, 25, 4, tzinfo=timezone.utc))   # won by 3: lost
+    assert st["picks"][0]["result"] == "lost"
+    st = {"picks": [{**row, "line": -4.0}]}
+    se.grade(st, {"g1": fin}, datetime(2026, 12, 25, 4, tzinfo=timezone.utc))
+    assert st["picks"][0]["result"] == "push"
+    # the 8 AM board: the night rows count toward its cap, and it never doubles one (one play a side)
+    src = open(sports.__file__).read()
+    pb = src[src.index("def post_board("):]
+    assert "early_stack_n = sports_early.stack_night_count(e_rows, iso)" in pb
+    assert '- (early_stack_n if kind == "stackplay" else 0)' in pb
+    assert sports.early_sides([{**row, "result": None}]) == {"g1": "home"}
+    es = open(se.__file__).read()
+    ps = es[es.index("def post(games, model"):]
+    assert ps.index("for c in stack_night(games, model, injuries, st, now, voice):") < ps.index("stack_night_8am(st, games, now)") \
+        < ps.index("for c in new:\n        stamp_units(c)")
+    # the hourly run reaches 8 PM PT with no new scheduled job: the workflow runs every hour
+    wf = open(os.path.join(os.path.dirname(os.path.abspath(sports.__file__)), ".github", "workflows", "sports.yml")).read()
+    assert 'cron: "23 * * * *"' in wf
+
+
+def test_audit_1222_a_started_games_spread_juice_is_its_close_or_flat_never_a_post_start_price():
+    """12/22 FULL AUDIT, part C - a data bug: in the 2024-25 and 2025-26 game files (backfilled as finished games) the
+    "cheap" spread side covered 63.3% / 59.4% in college hoops and 64.7% / 64.1% in the NBA (47-53% in every other
+    season, 46.9% on this season's true pre-game closes) - the stored spread JUICE of a game first priced after it
+    started is not a pre-game price. A started game's block is read for its CLOSE only; no close named = flat -110;
+    the Action Network backfill does the same; the two backfilled seasons read flat (sd.spread_juice)."""
+    assert sd.JUICE_PREGAME_ONLY is True and (sd.JUICE_VOID_FROM, sd.JUICE_VOID_TO) == ("2024-07-01", "2026-07-01")
+
+    def comp(nest=None, flat=True):
+        o = {"homeTeamOdds": {"moneyLine": -150}, "awayTeamOdds": {"moneyLine": 130}, "spread": -3.5}
+        if flat:
+            o["homeTeamOdds"]["spreadOdds"], o["awayTeamOdds"]["spreadOdds"] = -125, 105
+        if nest:
+            o["pointSpread"] = nest
+        return {"odds": [o]}
+
+    both = {"home": {"close": {"line": "-2.5", "odds": "-112"}, "current": {"line": "-9.5", "odds": "-140"}},
+            "away": {"close": {"line": "+2.5", "odds": "-108"}, "current": {"line": "+9.5", "odds": "+115"}}}
+    cur = {"home": {"current": {"line": "-9.5", "odds": "-140"}}, "away": {"current": {"line": "+9.5", "odds": "+115"}}}
+    pre = sd._odds(comp(both))                                                            # before the start: as it was
+    assert (pre["spread_home"], pre["spread_home_odds"], pre["spread_away_odds"]) == (-2.5, -125, 105)
+    late = sd._odds(comp(both), started=True)                                             # started: the named close
+    assert (late["spread_home"], late["spread_home_odds"], late["spread_away_odds"]) == (-2.5, -112, -108)
+    assert (late["ml_home"], late["ml_away"]) == (-150, 130)
+    nocl = sd._odds(comp(cur), started=True)                                              # only a current row: flat juice
+    assert (nocl["spread_home_odds"], nocl["spread_away_odds"]) == (-110, -110) and nocl["spread_home"] == -9.5
+    flat = sd._odds(comp(), started=True)                                                 # the flat row names no close
+    assert (flat["spread_home"], flat["spread_home_odds"], flat["spread_away_odds"]) == (-3.5, -110, -110)
+    assert sd._odds(comp())["spread_home_odds"] == -125                                   # pre-game: the live price stands
+    # the scoreboard parser says which games have started
+    src = open(sd.__file__).read()
+    assert 'od = _odds(comp, started=status != "pre")' in src
+    # the Action Network backfill: a finished game it fills gets the number and a FLAT juice; a pre-game one the row's
+    rows = [{"start": "2026-12-20T00:00Z", "home_full": "Home U", "away_full": "Away U", "ml_home": -150, "ml_away": 130,
+             "ml_home_open": None, "ml_away_open": None, "spread_home": -3.5, "spread_home_odds": -102, "spread_away_odds": -120,
+             "total": None}]
+    mk = lambda status: {"g": {"id": "g", "league": "ncaab", "start": "2026-12-20T00:00Z", "status": status,   # noqa: E731
+                               "home_name": "Home U", "away_name": "Away U", "ml_home": "", "ml_away": "", "ml_home_open": "",
+                               "ml_away_open": "", "spread_home": ""}}
+    fin, pre_ = mk("final"), mk("pre")
+    assert sd.attach_an(fin, "ncaab", rows) == 1 and sd.attach_an(pre_, "ncaab", rows) == 1
+    assert (fin["g"]["spread_home"], fin["g"]["spread_home_odds"], fin["g"]["spread_away_odds"]) == (-3.5, -110, -110)
+    assert (pre_["g"]["spread_home_odds"], pre_["g"]["spread_away_odds"]) == (-102, -120) and fin["g"]["ml_home"] == -150
+    # what a study may trust: the two backfilled seasons, and a game never priced before it started, read flat
+    g = lambda start, ot="", status="final": {"start": start, "status": status, "odds_time": ot,              # noqa: E731
+                                              "spread_home_odds": "-102", "spread_away_odds": "-120"}
+    assert sd.juice_void(g("2025-01-18T00:00Z")) and sd.juice_void(g("2026-01-17T00:00Z"))
+    assert not sd.juice_void(g("2024-01-20T00:00Z")) and not sd.juice_void(g("2026-11-25T00:00Z", "2026-11-24T21:13Z"))
+    assert sd.juice_void(g("2026-11-25T00:00Z")) and not sd.juice_void(g("2026-12-30T00:00Z", "", "pre"))
+    assert sd.spread_juice(g("2025-01-18T00:00Z"), "home") == -110 and sd.spread_juice(g("2024-01-20T00:00Z"), "away") == -120
+    assert sd.spread_juice(g("2026-11-25T00:00Z", "t"), "home") == -102
+    keep = sd.JUICE_PREGAME_ONLY
+    try:
+        sd.JUICE_PREGAME_ONLY = False
+        assert sd._odds(comp(both), started=True)["spread_home_odds"] == -125
+    finally:
+        sd.JUICE_PREGAME_ONLY = keep
+
+
+def test_audit_1222_the_page_says_shop_the_number_in_one_plain_line():
+    """12/22 FULL AUDIT, part C: the price we post is one book's number (within a cent of the consensus); the best US
+    book over it is worth +2.4% to +4.4% a bet on dogs - more than any timing rule. One plain line over the day's board
+    from 12/23, only on a day with an open unit play; it names no book, makes no pick and says no win %."""
+    import sports_dashboard as dash
+    from datetime import date
+    assert dash.SHOP_NOTE_FROM == "2026-12-23"
+    open_ = [{"date": "2026-12-23", "kind": "dog", "status": "open", "lean": False, "legs": [{}]}]
+    out = dash.shop_note("2026-12-23", open_)
+    assert out.startswith('<div class="shop">') and "one book" in out and "5+ cents better" in out
+    assert dash.shop_note("2026-12-22", open_) == "" and dash.shop_note("2026-12-23", []) == ""
+    assert dash.shop_note("2026-12-23", [{**open_[0], "status": "won"}]) == ""
+    assert dash.shop_note(date(2026, 12, 24), open_) != ""
+    low = dash.SHOP_NOTE.lower()
+    assert "%" not in low and not any(b in low for b in ("draftkings", "fanduel", "betmgm", "caesars", "chalk", "real talk"))
+    import sports_owner_lingo
+    assert not any(w.lower() in low for w in getattr(sports_owner_lingo, "NEVER", ()))
+    src = open(dash.__file__).read()
+    assert "byo += shop_note(day, day_picks)" in src and src.index("byo += shop_note(day, day_picks)") < src.index("return (byo + _small_slate(day) + after_lock") and ".shop{{" in src and "overflow-wrap:anywhere" in src.split(".shop{{")[1][:400]
+    keep = dash.SHOP_NOTE_FROM
+    try:
+        dash.SHOP_NOTE_FROM = None
+        assert dash.shop_note("2026-12-23", open_) == ""
+    finally:
+        dash.SHOP_NOTE_FROM = keep
 
 
 if __name__ == "__main__":

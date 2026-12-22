@@ -175,11 +175,42 @@ def _odds_says(comp):
     return ""
 
 
-def _odds(comp):
+JUICE_PREGAME_ONLY = True   # 🧾 12/22 FULL AUDIT, part C (results/studies/audit_1222/C_market c6 - c6e): THE SPREAD JUICE OF A
+#   GAME WE FIRST PRICE AFTER IT STARTED IS NOT A PRE-GAME PRICE. In the 2024-25 and 2025-26 game files (backfilled as
+#   finished games) the "cheap" spread side covered 63.3% / 59.4% in college hoops, 64.7% / 64.1% in the NBA, 61.5% in the
+#   NFL - against 47-53% in every other season and 46.9% on this season's true pre-game closes: no pre-game price does
+#   that. A started game's block is read for its CLOSE only (the nested pointSpread close; the flat spreadOdds /
+#   "current" row of a started game is whatever the book showed last) - no close named = the juice is UNKNOWN and is
+#   stored flat (-110 / -110), never a post-start price; the Action Network backfill (attach_an) does the same for a
+#   game that has started. The NUMBER of a started game takes the named close (then the open) before any current
+#   row. Facts only - no pick, price or size reads a finished game's juice. False = as before.
+JUICE_VOID_FROM, JUICE_VOID_TO = "2024-07-01", "2026-07-01"   # the two backfilled seasons whose stored juice is void
+
+
+def juice_void(g):
+    """🧾 Is this game's stored spread JUICE not a pre-game price: a game in the two backfilled seasons (JUICE_VOID_FROM
+    .. JUICE_VOID_TO), or any game whose odds we never saw before it started (odds_time blank) from JUICE_VOID_FROM on?
+    A study cuts nothing "by the juice" on these - spread_juice() reads them flat."""
+    st_ = str(g.get("start") or "")
+    if st_[:10] < JUICE_VOID_FROM:
+        return False
+    return st_[:10] < JUICE_VOID_TO or (g.get("status") == "final" and not g.get("odds_time"))
+
+
+def spread_juice(g, side):
+    """The spread price on `side` ("home" / "away") a study may trust: the stored one, or -110 flat where the stored
+    juice is not a pre-game price (juice_void) or is missing."""
+    if juice_void(g):
+        return -110
+    return parse_american(g.get(f"spread_{side}_odds")) or -110
+
+
+def _odds(comp, started=False):
     """Moneylines (current + opening), home spread line and its prices from a competition's odds.
     ESPN has shipped two shapes: flat homeTeamOdds.moneyLine / spread, and nested
     moneyline|pointSpread.{home,away}.{open,close,current}. 🔀 A block that names its two teams the other way round
-    from the game's own listing is read by TEAM (ODDS_BY_TEAM / _odds_turned)."""
+    from the game's own listing is read by TEAM (ODDS_BY_TEAM / _odds_turned). 🧾 started (12/22): the game is under way
+    or over - its spread is read off the block's CLOSE only (JUICE_PREGAME_ONLY)."""
     out = {"ml_home": None, "ml_away": None, "ml_home_open": None, "ml_away_open": None,
            "spread_home": None, "spread_home_odds": None, "spread_away_odds": None}
     for o in comp.get("odds") or []:
@@ -202,13 +233,23 @@ def _odds(comp):
         out["ml_home"], out["ml_away"] = h, a
         out["ml_home_open"] = parse_american((ho.get("open") or {}).get("moneyLine")) or nested(ml, "home", "odds", ("open",))
         out["ml_away_open"] = parse_american((ao.get("open") or {}).get("moneyLine")) or nested(ml, "away", "odds", ("open",))
-        line = nested(ps, "home", "line", parse=_num)
+        late = bool(started and JUICE_PREGAME_ONLY)          # 🧾 12/22: a started game - the close, never the current row
+        line = nested(ps, "home", "line", ("close", "open") if late else ("close", "current", "open"), parse=_num)
+        if line is None and late:
+            line = nested(ps, "home", "line", parse=_num)    # (only a current row: the number is kept - the ATS files
+            #                                                  need one - its juice is not)
         if line is None:
             line = _num(o.get("spread"))
         if line is not None and abs(line) < 60:
             out["spread_home"] = line
-            out["spread_home_odds"] = parse_american(ho.get("spreadOdds")) or nested(ps, "home", "odds") or -110
-            out["spread_away_odds"] = parse_american(ao.get("spreadOdds")) or nested(ps, "away", "odds") or -110
+            if late:
+                hj, aj = nested(ps, "home", "odds", ("close",)), nested(ps, "away", "odds", ("close",))
+                if hj is None or aj is None:                 # (the flat spreadOdds row of a started game names no
+                    hj = aj = -110                           #  close: unknown = flat, never a post-start price)
+                out["spread_home_odds"], out["spread_away_odds"] = hj, aj
+            else:
+                out["spread_home_odds"] = parse_american(ho.get("spreadOdds")) or nested(ps, "home", "odds") or -110
+                out["spread_away_odds"] = parse_american(ao.get("spreadOdds")) or nested(ps, "away", "odds") or -110
         if _odds_turned(comp, o):                            # 🔀 the block's home is the game's away team: by TEAM
             out["ml_home"], out["ml_away"] = out["ml_away"], out["ml_home"]
             out["ml_home_open"], out["ml_away_open"] = out["ml_away_open"], out["ml_home_open"]
@@ -312,7 +353,7 @@ def parse_scoreboard(league, payload):
             status, hs_, as__, how = untie(league, stype_, ev.get("date") or comp.get("date", ""), hs_, as__, lh_, la_)
             if how:
                 TIED_FINALS.append((f"{league}:{ev.get('id')}", how, f"{aname} {as__} @ {hname} {hs_}"))
-        od = _odds(comp)
+        od = _odds(comp, started=status != "pre")           # 🧾 12/22: a started game's spread = its close, never a live row
         venue = comp.get("venue") or {}
         addr = venue.get("address") or {}
         country = addr.get("country") or ""
@@ -1614,6 +1655,9 @@ def attach_an(games, league, rows):
                 for k in ("ml_home", "ml_away", "spread_home", "spread_home_odds", "spread_away_odds"):
                     if r[k] is not None:
                         g[k] = r[k]
+                if JUICE_PREGAME_ONLY and g.get("status") in ("final", "in", "live") and g.get("spread_home", "") != "":
+                    g["spread_home_odds"] = g["spread_away_odds"] = -110   # 🧾 12/22: a row read after the start -
+                    #   the juice is not a pre-game price (C_market c6): stored flat, never a post-start one
             if r["ml_home_open"] is not None and r["ml_away_open"] is not None:
                 g["ml_home_open"], g["ml_away_open"] = r["ml_home_open"], r["ml_away_open"]
             for k in H1:

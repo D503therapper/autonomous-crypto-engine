@@ -1,0 +1,369 @@
+S1a - LOG-LOSS / BRIER against the close, and the slope of the read's gap to the close (every side with a closing price)
+
+== nhl (9276 sides)
+  blend    all   n   9276 | log-loss read 0.6630 close 0.6633 (better   -3.1) | Brier 0.2355 vs 0.2356 | avg |gap|  1.3 pts | slope b +0.66 (z +2.3)
+  blend    train n   5406 | log-loss read 0.6565 close 0.6567 (better   -2.5) | Brier 0.2324 vs 0.2325 | avg |gap|  1.2 pts | slope b +0.58 (z +1.4)
+  blend    held  n   2780 | log-loss read 0.6809 close 0.6805 (WORSE   +4.9) | Brier 0.2441 vs 0.2438 | avg |gap|  1.4 pts | slope b +0.20 (z +0.4)
+  blend    NOW   n   1090 | log-loss read 0.6495 close 0.6522 (better  -26.6) | Brier 0.2290 vs 0.2301 | avg |gap|  1.3 pts | slope b +2.39 (z +2.9)
+  own      all   n   9276 | log-loss read 0.6629 close 0.6633 (better   -4.2) | Brier 0.2354 vs 0.2356 | avg |gap|  1.1 pts | slope b +0.83 (z +2.5)
+  own      train n   5406 | log-loss read 0.6565 close 0.6567 (better   -2.5) | Brier 0.2324 vs 0.2325 | avg |gap|  1.0 pts | slope b +0.64 (z +1.3)
+  own      held  n   2780 | log-loss read 0.6804 close 0.6805 (better   -0.3) | Brier 0.2438 vs 0.2438 | avg |gap|  1.3 pts | slope b +0.53 (z +1.0)
+  own      NOW   n   1090 | log-loss read 0.6499 close 0.6522 (better  -22.2) | Brier 0.2292 vs 0.2301 | avg |gap|  1.2 pts | slope b +2.51 (z +2.7)
+  raw      all   n   9276 | log-loss read 0.6707 close 0.6633 (WORSE  +74.1) | Brier 0.2391 vs 0.2356 | avg |gap|  4.1 pts | slope b -0.15 (z -1.6)
+  raw      train n   5406 | log-loss read 0.6628 close 0.6567 (WORSE  +60.5) | Brier 0.2353 vs 0.2325 | avg |gap|  4.0 pts | slope b -0.05 (z -0.4)
+  raw      held  n   2780 | log-loss read 0.6896 close 0.6805 (WORSE  +91.0) | Brier 0.2481 vs 0.2438 | avg |gap|  4.2 pts | slope b -0.25 (z -1.4)
+  raw      NOW   n   1090 | log-loss read 0.6620 close 0.6522 (WORSE  +98.2) | Brier 0.2350 vs 0.2301 | avg |gap|  4.2 pts | slope b -0.35 (z -1.3)
+  weighed  all   n   8100 | log-loss read 0.6557 close 0.6598 (better  -41.7) | Brier 0.2320 vs 0.2339 | avg |gap|  3.4 pts | slope b +1.05 (z +8.2)
+  weighed  train n   4775 | log-loss read 0.6498 close 0.6534 (better  -36.5) | Brier 0.2293 vs 0.2309 | avg |gap|  3.3 pts | slope b +0.98 (z +5.7)
+  weighed  held  n   2381 | log-loss read 0.6741 close 0.6779 (better  -38.5) | Brier 0.2407 vs 0.2426 | avg |gap|  3.5 pts | slope b +1.01 (z +4.3)
+  weighed  NOW   n    944 | log-loss read 0.6390 close 0.6466 (better  -76.6) | Brier 0.2239 vs 0.2274 | avg |gap|  3.7 pts | slope b +1.39 (z +4.0)
+
+== nba (8666 sides)
+  blend    all   n   8666 | log-loss read 0.5852 close 0.5839 (WORSE  +12.8) | Brier 0.2006 vs 0.2002 | avg |gap|  1.1 pts | slope b -0.30 (z -1.0)
+  blend    train n   5266 | log-loss read 0.5861 close 0.5848 (WORSE  +13.3) | Brier 0.2008 vs 0.2003 | avg |gap|  1.3 pts | slope b -0.28 (z -0.8)
+  blend    held  n   2634 | log-loss read 0.5782 close 0.5769 (WORSE  +13.6) | Brier 0.1978 vs 0.1975 | avg |gap|  1.0 pts | slope b -0.37 (z -0.6)
+  blend    NOW   n    766 | log-loss read 0.6027 close 0.6020 (WORSE   +7.1) | Brier 0.2085 vs 0.2083 | avg |gap|  0.6 pts | slope b -0.35 (z -0.2)
+  own      all   n   8666 | log-loss read 0.5842 close 0.5839 (WORSE   +2.8) | Brier 0.2002 vs 0.2002 | avg |gap|  0.4 pts | slope b -1.09 (z -1.2)
+  own      train n   5266 | log-loss read 0.5851 close 0.5848 (WORSE   +2.6) | Brier 0.2004 vs 0.2003 | avg |gap|  0.5 pts | slope b -0.89 (z -0.8)
+  own      held  n   2634 | log-loss read 0.5772 close 0.5769 (WORSE   +3.0) | Brier 0.1976 vs 0.1975 | avg |gap|  0.4 pts | slope b -1.08 (z -0.7)
+  own      NOW   n    766 | log-loss read 0.6023 close 0.6020 (WORSE   +3.2) | Brier 0.2084 vs 0.2083 | avg |gap|  0.3 pts | slope b -3.85 (z -0.9)
+  raw      all   n   8666 | log-loss read 0.6071 close 0.5839 (WORSE +232.2) | Brier 0.2100 vs 0.2002 | avg |gap|  6.7 pts | slope b -0.10 (z -1.8)
+  raw      train n   5266 | log-loss read 0.6071 close 0.5848 (WORSE +223.3) | Brier 0.2102 vs 0.2003 | avg |gap|  6.8 pts | slope b -0.09 (z -1.4)
+  raw      held  n   2634 | log-loss read 0.6011 close 0.5769 (WORSE +242.6) | Brier 0.2069 vs 0.1975 | avg |gap|  6.9 pts | slope b -0.04 (z -0.5)
+  raw      NOW   n    766 | log-loss read 0.6278 close 0.6020 (WORSE +257.6) | Brier 0.2190 vs 0.2083 | avg |gap|  6.0 pts | slope b -0.34 (z -1.7)
+  weighed  all   n   8210 | log-loss read 0.5778 close 0.5777 (WORSE   +0.9) | Brier 0.1973 vs 0.1973 | avg |gap|  2.4 pts | slope b +0.49 (z +3.3)
+  weighed  train n   4988 | log-loss read 0.5792 close 0.5788 (WORSE   +4.3) | Brier 0.1977 vs 0.1976 | avg |gap|  2.4 pts | slope b +0.43 (z +2.2)
+  weighed  held  n   2510 | log-loss read 0.5700 close 0.5709 (better   -8.8) | Brier 0.1944 vs 0.1947 | avg |gap|  2.4 pts | slope b +0.65 (z +2.4)
+  weighed  NOW   n    712 | log-loss read 0.5955 close 0.5944 (WORSE  +11.0) | Brier 0.2050 vs 0.2048 | avg |gap|  2.7 pts | slope b +0.37 (z +0.7)
+
+== nfl (1982 sides)
+  blend    all   n   1982 | log-loss read 0.6060 close 0.6051 (WORSE   +9.3) | Brier 0.2095 vs 0.2090 | avg |gap|  1.3 pts | slope b -0.30 (z -0.5)
+  blend    train n   1024 | log-loss read 0.6025 close 0.6016 (WORSE   +8.7) | Brier 0.2074 vs 0.2069 | avg |gap|  1.0 pts | slope b -0.44 (z -0.5)
+  blend    held  n    556 | log-loss read 0.6120 close 0.6095 (WORSE  +24.6) | Brier 0.2134 vs 0.2121 | avg |gap|  1.6 pts | slope b -0.98 (z -1.0)
+  blend    NOW   n    402 | log-loss read 0.6068 close 0.6079 (better  -10.5) | Brier 0.2097 vs 0.2101 | avg |gap|  1.4 pts | slope b +1.12 (z +0.9)
+  own      all   n   1982 | log-loss read 0.6056 close 0.6051 (WORSE   +4.8) | Brier 0.2093 vs 0.2090 | avg |gap|  1.3 pts | slope b -0.01 (z -0.0)
+  own      train n   1024 | log-loss read 0.6018 close 0.6016 (WORSE   +1.9) | Brier 0.2071 vs 0.2069 | avg |gap|  1.1 pts | slope b +0.21 (z +0.2)
+  own      held  n    556 | log-loss read 0.6120 close 0.6095 (WORSE  +24.4) | Brier 0.2132 vs 0.2121 | avg |gap|  1.4 pts | slope b -1.33 (z -1.2)
+  own      NOW   n    402 | log-loss read 0.6064 close 0.6079 (better  -14.9) | Brier 0.2096 vs 0.2101 | avg |gap|  1.5 pts | slope b +1.30 (z +1.0)
+  raw      all   n   1982 | log-loss read 0.6323 close 0.6051 (WORSE +271.8) | Brier 0.2213 vs 0.2090 | avg |gap|  7.7 pts | slope b -0.09 (z -0.8)
+  raw      train n   1024 | log-loss read 0.6355 close 0.6016 (WORSE +338.7) | Brier 0.2222 vs 0.2069 | avg |gap|  8.3 pts | slope b -0.14 (z -1.0)
+  raw      held  n    556 | log-loss read 0.6402 close 0.6095 (WORSE +306.3) | Brier 0.2250 vs 0.2121 | avg |gap|  7.2 pts | slope b -0.21 (z -1.0)
+  raw      NOW   n    402 | log-loss read 0.6133 close 0.6079 (WORSE  +53.5) | Brier 0.2137 vs 0.2101 | avg |gap|  7.2 pts | slope b +0.29 (z +1.2)
+  weighed  all   n   1772 | log-loss read 0.5995 close 0.5997 (better   -2.6) | Brier 0.2069 vs 0.2066 | avg |gap|  2.8 pts | slope b +0.36 (z +1.2)
+  weighed  train n    931 | log-loss read 0.5973 close 0.5981 (better   -7.9) | Brier 0.2052 vs 0.2053 | avg |gap|  2.7 pts | slope b +0.55 (z +1.3)
+  weighed  held  n    487 | log-loss read 0.6028 close 0.6064 (better  -36.7) | Brier 0.2102 vs 0.2108 | avg |gap|  2.8 pts | slope b +0.77 (z +1.3)
+  weighed  NOW   n    354 | log-loss read 0.6006 close 0.5948 (WORSE  +58.4) | Brier 0.2071 vs 0.2041 | avg |gap|  3.2 pts | slope b -0.47 (z -0.8)
+
+== ncaaf (5122 sides)
+  blend    all   n   5122 | log-loss read 0.5320 close 0.5277 (WORSE  +42.5) | Brier 0.1799 vs 0.1782 | avg |gap|  2.0 pts | slope b -0.41 (z -2.1)
+  blend    train n   1932 | log-loss read 0.5324 close 0.5302 (WORSE  +21.9) | Brier 0.1805 vs 0.1795 | avg |gap|  1.2 pts | slope b -0.90 (z -1.7)
+  blend    held  n   1172 | log-loss read 0.4978 close 0.4981 (better   -2.5) | Brier 0.1668 vs 0.1667 | avg |gap|  1.4 pts | slope b +0.38 (z +0.7)
+  blend    NOW   n   2018 | log-loss read 0.5514 close 0.5425 (WORSE  +88.5) | Brier 0.1869 vs 0.1836 | avg |gap|  3.2 pts | slope b -0.43 (z -1.9)
+  own      all   n   5122 | log-loss read 0.5320 close 0.5277 (WORSE  +42.8) | Brier 0.1799 vs 0.1782 | avg |gap|  2.3 pts | slope b -0.37 (z -2.0)
+  own      train n   1932 | log-loss read 0.5318 close 0.5302 (WORSE  +15.3) | Brier 0.1803 vs 0.1795 | avg |gap|  1.5 pts | slope b -0.56 (z -1.1)
+  own      held  n   1172 | log-loss read 0.4963 close 0.4981 (better  -18.0) | Brier 0.1664 vs 0.1667 | avg |gap|  1.3 pts | slope b +1.15 (z +1.5)
+  own      NOW   n   2018 | log-loss read 0.5529 close 0.5425 (WORSE +104.4) | Brier 0.1874 vs 0.1836 | avg |gap|  3.6 pts | slope b -0.45 (z -2.1)
+  raw      all   n   5122 | log-loss read 0.5821 close 0.5277 (WORSE +543.7) | Brier 0.1990 vs 0.1782 | avg |gap| 10.6 pts | slope b -0.02 (z -0.4)
+  raw      train n   1932 | log-loss read 0.5784 close 0.5302 (WORSE +481.3) | Brier 0.1974 vs 0.1795 | avg |gap|  9.9 pts | slope b -0.01 (z -0.2)
+  raw      held  n   1172 | log-loss read 0.5493 close 0.4981 (WORSE +512.8) | Brier 0.1858 vs 0.1667 | avg |gap| 11.5 pts | slope b +0.08 (z +1.0)
+  raw      NOW   n   2018 | log-loss read 0.6046 close 0.5425 (WORSE +621.4) | Brier 0.2083 vs 0.1836 | avg |gap| 10.7 pts | slope b -0.08 (z -1.3)
+  weighed  all   n   4573 | log-loss read 0.5408 close 0.5334 (WORSE  +73.8) | Brier 0.1819 vs 0.1803 | avg |gap|  3.5 pts | slope b +0.11 (z +0.8)
+  weighed  train n   1702 | log-loss read 0.5353 close 0.5346 (WORSE   +6.5) | Brier 0.1806 vs 0.1809 | avg |gap|  2.8 pts | slope b +0.62 (z +2.1)
+  weighed  held  n   1033 | log-loss read 0.5132 close 0.5122 (WORSE  +10.1) | Brier 0.1711 vs 0.1723 | avg |gap|  2.4 pts | slope b +1.10 (z +2.6)
+  weighed  NOW   n   1838 | log-loss read 0.5614 close 0.5442 (WORSE +171.8) | Brier 0.1892 vs 0.1842 | avg |gap|  4.8 pts | slope b -0.20 (z -1.2)
+
+== ncaab (26746 sides)
+  blend    all   n  26746 | log-loss read 0.5132 close 0.5140 (better   -8.3) | Brier 0.1732 vs 0.1731 | avg |gap|  2.3 pts | slope b +0.48 (z +5.3)
+  blend    train n  15538 | log-loss read 0.5202 close 0.5221 (better  -18.7) | Brier 0.1754 vs 0.1757 | avg |gap|  2.5 pts | slope b +0.72 (z +6.1)
+  blend    held  n   7640 | log-loss read 0.5228 close 0.5217 (WORSE  +10.6) | Brier 0.1769 vs 0.1762 | avg |gap|  2.5 pts | slope b +0.14 (z +0.8)
+  blend    NOW   n   3568 | log-loss read 0.4617 close 0.4621 (better   -3.3) | Brier 0.1558 vs 0.1554 | avg |gap|  1.4 pts | slope b -0.17 (z -0.5)
+  own      all   n  26746 | log-loss read 0.5132 close 0.5140 (better   -8.3) | Brier 0.1731 vs 0.1731 | avg |gap|  2.2 pts | slope b +0.50 (z +5.2)
+  own      train n  15538 | log-loss read 0.5202 close 0.5221 (better  -18.8) | Brier 0.1753 vs 0.1757 | avg |gap|  2.3 pts | slope b +0.76 (z +6.2)
+  own      held  n   7640 | log-loss read 0.5227 close 0.5217 (WORSE  +10.0) | Brier 0.1768 vs 0.1762 | avg |gap|  2.4 pts | slope b +0.13 (z +0.8)
+  own      NOW   n   3568 | log-loss read 0.4618 close 0.4621 (better   -2.2) | Brier 0.1557 vs 0.1554 | avg |gap|  1.3 pts | slope b -0.17 (z -0.4)
+  raw      all   n  26746 | log-loss read 0.5313 close 0.5140 (WORSE +173.3) | Brier 0.1797 vs 0.1731 | avg |gap|  5.8 pts | slope b +0.00 (z +0.0)
+  raw      train n  15538 | log-loss read 0.5377 close 0.5221 (WORSE +156.0) | Brier 0.1817 vs 0.1757 | avg |gap|  5.8 pts | slope b +0.03 (z +0.8)
+  raw      held  n   7640 | log-loss read 0.5438 close 0.5217 (WORSE +220.3) | Brier 0.1847 vs 0.1762 | avg |gap|  6.5 pts | slope b -0.05 (z -1.0)
+  raw      NOW   n   3568 | log-loss read 0.4769 close 0.4621 (WORSE +148.1) | Brier 0.1602 vs 0.1554 | avg |gap|  4.4 pts | slope b -0.01 (z -0.1)
+  weighed  all   n  23860 | log-loss read 0.5162 close 0.5160 (WORSE   +1.2) | Brier 0.1738 vs 0.1739 | avg |gap|  3.5 pts | slope b +0.51 (z +8.2)
+  weighed  train n  13897 | log-loss read 0.5196 close 0.5215 (better  -18.8) | Brier 0.1748 vs 0.1754 | avg |gap|  3.6 pts | slope b +0.67 (z +8.3)
+  weighed  held  n   6852 | log-loss read 0.5284 close 0.5251 (WORSE  +32.9) | Brier 0.1782 vs 0.1774 | avg |gap|  3.7 pts | slope b +0.30 (z +2.7)
+  weighed  NOW   n   3111 | log-loss read 0.4736 close 0.4716 (WORSE  +20.6) | Brier 0.1601 vs 0.1593 | avg |gap|  2.5 pts | slope b +0.10 (z +0.5)
+
+
+S1b - WHERE THE READ IS OVER-CONFIDENT: the gap (read - close, points) binned; what the close expected, what the read expected, what happened
+== nhl blend - dogs +100..+350 (3989)
+   gap   -6..  -3: n   277 won    74 | close expected    87.2 (z -1.73) | the read expected    76.8 | flat  -19.7% | NOW    7-23   -24.4%
+   gap   -3..  -1: n   938 won   368 | close expected   389.9 (z -1.46) | the read expected   375.2 | flat  -10.1% | NOW   42-90   -27.4%
+   gap   -1..  +1: n  2606 won  1069 | close expected  1035.3 (z +1.36) | the read expected  1039.4 | flat   -1.6% | NOW  114-167   -5.3%
+   gap   +1..  +3: n    92 won    41 | close expected    38.1 (z +0.63) | the read expected    40.0 | flat   +3.1% | NOW    6-10   -14.0%
+   gap   +3..  +6: n    71 won    27 | close expected    29.3 (z -0.56) | the read expected    32.0 | flat  -11.1% | NOW    2-6    -34.5%
+== nhl blend - favs -150..-101 (2809)
+   gap   -6..  -3: n    56 won    35 | close expected    29.6 (z +1.45) | the read expected    27.4 | flat  +13.7% | NOW    6-2    +33.8%
+   gap   -3..  -1: n   315 won   153 | close expected   157.7 (z -0.53) | the read expected   153.2 | flat   -7.5% | NOW   23-23    -5.6%
+   gap   -1..  +1: n  1384 won   716 | close expected   730.5 (z -0.78) | the read expected   731.3 | flat   -6.3% | NOW   81-84   -10.8%
+   gap   +1..  +3: n   885 won   486 | close expected   475.3 (z +0.72) | the read expected   489.9 | flat   -2.1% | NOW   71-49    +5.9%
+   gap   +3..  +6: n   169 won    98 | close expected    90.8 (z +1.11) | the read expected    97.5 | flat   +2.9% | NOW   14-10    +5.1%
+== nhl own - dogs +100..+350 (3989)
+   gap   -6..  -3: n   277 won    74 | close expected    87.2 (z -1.73) | the read expected    76.8 | flat  -19.7% | NOW    7-23   -24.4%
+   gap   -3..  -1: n   880 won   345 | close expected   365.3 (z -1.40) | the read expected   351.2 | flat  -10.1% | NOW   41-85   -26.0%
+   gap   -1..  +1: n  2664 won  1092 | close expected  1059.8 (z +1.28) | the read expected  1063.4 | flat   -1.7% | NOW  115-172   -6.4%
+   gap   +1..  +3: n    93 won    41 | close expected    38.5 (z +0.52) | the read expected    40.5 | flat   +2.0% | NOW    6-10   -14.0%
+   gap   +3..  +6: n    70 won    27 | close expected    28.8 (z -0.45) | the read expected    31.4 | flat   -9.8% | NOW    2-6    -34.5%
+== nhl own - favs -150..-101 (2809)
+   gap   -6..  -3: n    57 won    36 | close expected    30.2 (z +1.55) | the read expected    27.9 | flat  +14.7% | NOW    6-2    +33.8%
+   gap   -3..  -1: n   312 won   150 | close expected   156.1 (z -0.69) | the read expected   151.6 | flat   -8.4% | NOW   23-23    -5.6%
+   gap   -1..  +1: n  1517 won   793 | close expected   803.6 (z -0.55) | the read expected   800.8 | flat   -5.7% | NOW   98-93    -7.2%
+   gap   +1..  +3: n   863 won   480 | close expected   462.0 (z +1.23) | the read expected   472.9 | flat   -0.6% | NOW   63-49    +1.1%
+   gap   +3..  +6: n    60 won    29 | close expected    32.1 (z -0.79) | the read expected    34.5 | flat  -13.8% | NOW    5-1    +50.1%
+== nhl raw - dogs +100..+350 (3989)
+   gap  -99.. -10: n    56 won    26 | close expected    23.8 (z +0.59) | the read expected    17.0 | flat   +4.6% | NOW    3-2    +30.0%
+   gap  -10..  -6: n   273 won   109 | close expected   109.2 (z -0.03) | the read expected    88.7 | flat   -2.2% | NOW   10-13    -0.5%
+   gap   -6..  -3: n   565 won   230 | close expected   223.5 (z +0.57) | the read expected   198.8 | flat   -2.7% | NOW   25-37    -5.4%
+   gap   -3..  -1: n   561 won   213 | close expected   219.6 (z -0.57) | the read expected   208.5 | flat   -8.5% | NOW   21-41   -21.7%
+   gap   -1..  +1: n   618 won   240 | close expected   241.8 (z -0.15) | the read expected   241.8 | flat   -5.6% | NOW   23-53   -28.2%
+   gap   +1..  +3: n   615 won   240 | close expected   242.6 (z -0.21) | the read expected   254.6 | flat   -6.1% | NOW   25-50   -21.8%
+   gap   +3..  +6: n   714 won   287 | close expected   286.1 (z +0.07) | the read expected   317.3 | flat   -4.8% | NOW   34-57   -11.3%
+   gap   +6.. +10: n   425 won   173 | close expected   170.7 (z +0.23) | the read expected   203.1 | flat   -2.8% | NOW   24-28   +14.1%
+   gap  +10.. +15: n   133 won    56 | close expected    53.1 (z +0.51) | the read expected    68.9 | flat   +2.0% | NOW    5-11   -26.2%
+   gap  +15.. +99: n    29 won     7 | close expected    11.0 (z -1.56) | the read expected    16.1 | flat  -42.8% | NOW    1-4    -60.0%
+== nhl raw - favs -150..-101 (2809)
+   gap  -99.. -10: n    94 won    55 | close expected    49.8 (z +1.07) | the read expected    38.2 | flat   +5.1% | NOW    9-11   -18.7%
+   gap  -10..  -6: n   285 won   161 | close expected   151.5 (z +1.12) | the read expected   129.6 | flat   +1.9% | NOW   16-15    -5.3%
+   gap   -6..  -3: n   499 won   269 | close expected   265.1 (z +0.35) | the read expected   243.4 | flat   -2.7% | NOW   44-23   +18.3%
+   gap   -3..  -1: n   433 won   235 | close expected   228.8 (z +0.60) | the read expected   220.1 | flat   -1.6% | NOW   36-24    +8.8%
+   gap   -1..  +1: n   414 won   225 | close expected   218.9 (z +0.61) | the read expected   218.8 | flat   -1.7% | NOW   27-20    +3.6%
+   gap   +1..  +3: n   397 won   202 | close expected   208.9 (z -0.69) | the read expected   216.9 | flat   -7.9% | NOW   22-27   -18.9%
+   gap   +3..  +6: n   408 won   195 | close expected   214.6 (z -1.95) | the read expected   232.4 | flat  -13.4% | NOW   20-31   -29.2%
+   gap   +6.. +10: n   211 won   112 | close expected   110.6 (z +0.20) | the read expected   126.6 | flat   -3.8% | NOW   13-12    -4.7%
+   gap  +10.. +15: n    63 won    32 | close expected    32.9 (z -0.23) | the read expected    40.4 | flat   -7.0% | NOW    7-5    +11.9%
+== nhl weighed - dogs +100..+350 (3989)
+   gap  -99.. -10: n    61 won    13 | close expected    19.9 (z -1.92) | the read expected    13.2 | flat  -38.9% | NOW    2-11   -42.7%
+   gap  -10..  -6: n   762 won   244 | close expected   282.2 (z -2.90) | the read expected   223.5 | flat  -18.7% | NOW   29-78   -30.5%
+   gap   -6..  -3: n  1053 won   383 | close expected   412.3 (z -1.86) | the read expected   361.3 | flat  -10.3% | NOW   46-79   -12.4%
+   gap   -3..  -1: n   507 won   202 | close expected   203.5 (z -0.13) | the read expected   193.4 | flat   -5.1% | NOW   19-31   -13.4%
+   gap   -1..  +1: n   446 won   181 | close expected   181.3 (z -0.03) | the read expected   181.4 | flat   -4.2% | NOW   16-25   -14.5%
+   gap   +1..  +3: n   345 won   165 | close expected   142.2 (z +2.50) | the read expected   149.0 | flat  +10.5% | NOW   18-25    -4.8%
+   gap   +3..  +6: n   468 won   210 | close expected   193.6 (z +1.54) | the read expected   214.5 | flat   +4.5% | NOW   17-28   -12.8%
+   gap   +6.. +10: n   343 won   180 | close expected   144.5 (z +3.90) | the read expected   167.8 | flat  +19.6% | NOW   24-19   +24.9%
+== nhl weighed - favs -150..-101 (1697)
+   gap   -6..  -3: n   207 won    96 | close expected   113.0 (z -2.38) | the read expected   105.7 | flat  -18.8% | NOW   14-20   -27.6%
+   gap   -3..  -1: n   385 won   197 | close expected   209.5 (z -1.28) | the read expected   202.0 | flat   -9.7% | NOW   30-19    +7.5%
+   gap   -1..  +1: n   408 won   215 | close expected   221.9 (z -0.69) | the read expected   221.7 | flat   -7.2% | NOW   23-25   -14.6%
+   gap   +1..  +3: n   385 won   234 | close expected   211.3 (z +2.33) | the read expected   219.0 | flat   +6.2% | NOW   25-14   +12.4%
+   gap   +3..  +6: n   305 won   187 | close expected   167.4 (z +2.26) | the read expected   179.4 | flat   +6.8% | NOW   31-15   +18.3%
+== nba blend - dogs +100..+350 (3145)
+   gap   -1..  +1: n  3093 won  1095 | close expected  1092.3 (z +0.10) | the read expected  1098.2 | flat   -4.0% | NOW  109-189   +0.4%
+   gap   +1..  +3: n    48 won    12 | close expected    13.3 (z -0.43) | the read expected    13.9 | flat  -13.5% | NOW       -      
+== nba blend - favs -150..-101 (1149)
+   gap   -3..  -1: n   265 won   150 | close expected   147.0 (z +0.37) | the read expected   142.2 | flat   -2.1% | NOW   12-8     +3.2%
+   gap   -1..  +1: n   722 won   359 | close expected   376.6 (z -1.31) | the read expected   376.2 | flat   -8.3% | NOW   44-44    -6.5%
+   gap   +1..  +3: n   162 won    87 | close expected    85.6 (z +0.22) | the read expected    87.3 | flat   -3.3% | NOW    7-11   -30.8%
+== nba own - dogs +100..+350 (3145)
+   gap   -1..  +1: n  3084 won  1092 | close expected  1089.5 (z +0.09) | the read expected  1095.7 | flat   -4.2% | NOW  109-189   +0.4%
+   gap   +1..  +3: n    55 won    15 | close expected    15.2 (z -0.05) | the read expected    15.8 | flat   -2.7% | NOW       -      
+== nba own - favs -150..-101 (1149)
+   gap   -1..  +1: n   959 won   492 | close expected   508.5 (z -1.07) | the read expected   509.7 | flat   -7.1% | NOW   54-51    -5.3%
+   gap   +1..  +3: n   188 won   102 | close expected    99.7 (z +0.34) | the read expected   102.1 | flat   -2.5% | NOW    9-12   -24.3%
+== nba raw - dogs +100..+350 (3145)
+   gap  -99.. -10: n   133 won    56 | close expected    53.5 (z +0.45) | the read expected    35.1 | flat   -3.1% | NOW   11-18    -8.9%
+   gap  -10..  -6: n   203 won    83 | close expected    76.9 (z +0.89) | the read expected    61.1 | flat   +3.0% | NOW   16-14   +46.0%
+   gap   -6..  -3: n   280 won   109 | close expected   102.6 (z +0.81) | the read expected    90.1 | flat   +1.1% | NOW   14-24    +5.2%
+   gap   -3..  -1: n   248 won    92 | close expected    88.7 (z +0.45) | the read expected    83.8 | flat   -1.4% | NOW   11-22   -19.0%
+   gap   -1..  +1: n   413 won   138 | close expected   147.9 (z -1.03) | the read expected   148.3 | flat  -11.0% | NOW   11-22   -10.7%
+   gap   +1..  +3: n   372 won   127 | close expected   128.7 (z -0.19) | the read expected   135.9 | flat   -5.4% | NOW    9-16   +12.6%
+   gap   +3..  +6: n   434 won   144 | close expected   148.9 (z -0.50) | the read expected   168.3 | flat   -8.1% | NOW   12-26   -19.6%
+   gap   +6.. +10: n   464 won   166 | close expected   158.4 (z +0.75) | the read expected   195.0 | flat   +3.0% | NOW   13-27    -3.6%
+   gap  +10.. +15: n   349 won   108 | close expected   119.7 (z -1.33) | the read expected   162.7 | flat  -13.8% | NOW    7-14    -3.2%
+   gap  +15.. +99: n   249 won    86 | close expected    82.2 (z +0.52) | the read expected   133.9 | flat   +0.7% | NOW    5-6    +38.7%
+== nba raw - favs -150..-101 (1149)
+   gap  -99.. -10: n   143 won    76 | close expected    76.5 (z -0.08) | the read expected    55.2 | flat   -4.6% | NOW    9-6     +9.4%
+   gap  -10..  -6: n   130 won    71 | close expected    69.0 (z +0.36) | the read expected    58.5 | flat   -1.1% | NOW    8-5     +7.6%
+   gap   -6..  -3: n   132 won    73 | close expected    70.3 (z +0.47) | the read expected    64.3 | flat   -0.5% | NOW   12-8     +9.8%
+   gap   -3..  -1: n   120 won    74 | close expected    63.7 (z +1.89) | the read expected    61.3 | flat  +11.6% | NOW    5-4     +7.0%
+   gap   -1..  +1: n   169 won    89 | close expected    89.7 (z -0.11) | the read expected    89.6 | flat   -4.9% | NOW    8-8     -6.7%
+   gap   +1..  +3: n   109 won    46 | close expected    57.6 (z -2.22) | the read expected    59.7 | flat  -23.8% | NOW    7-10   -25.5%
+   gap   +3..  +6: n   122 won    60 | close expected    64.6 (z -0.84) | the read expected    69.9 | flat  -11.0% | NOW    2-7    -59.0%
+   gap   +6.. +10: n   109 won    53 | close expected    57.1 (z -0.79) | the read expected    65.8 | flat  -11.1% | NOW    6-6     -9.7%
+   gap  +10.. +15: n    77 won    40 | close expected    40.6 (z -0.15) | the read expected    50.2 | flat   -4.7% | NOW    5-5     -4.6%
+   gap  +15.. +99: n    38 won    14 | close expected    20.1 (z -2.00) | the read expected    27.6 | flat  -33.5% | NOW    1-4    -65.9%
+== nba weighed - dogs +100..+350 (3145)
+   gap  -10..  -6: n   307 won   117 | close expected   119.5 (z -0.30) | the read expected   100.4 | flat   -7.6% | NOW   16-27   +11.6%
+   gap   -6..  -3: n  1603 won   514 | close expected   544.6 (z -1.64) | the read expected   464.3 | flat   -9.1% | NOW   31-78   -19.7%
+   gap   -3..  -1: n   537 won   189 | close expected   189.2 (z -0.02) | the read expected   178.2 | flat   -4.6% | NOW   25-34   +13.7%
+   gap   -1..  +1: n   369 won   144 | close expected   133.6 (z +1.13) | the read expected   133.4 | flat   +4.4% | NOW   25-27   +31.6%
+   gap   +1..  +3: n   205 won    90 | close expected    75.3 (z +2.16) | the read expected    79.0 | flat  +15.2% | NOW    7-14   -18.0%
+   gap   +3..  +6: n   109 won    48 | close expected    39.5 (z +1.71) | the read expected    44.1 | flat  +13.2% | NOW    4-9    -32.0%
+== nba weighed - favs -150..-101 (723)
+   gap   -6..  -3: n    69 won    27 | close expected    37.9 (z -2.64) | the read expected    35.6 | flat  -31.7% | NOW   13-17   -25.0%
+   gap   -3..  -1: n   122 won    54 | close expected    66.9 (z -2.35) | the read expected    64.7 | flat  -22.3% | NOW    5-6    -20.2%
+   gap   -1..  +1: n   404 won   227 | close expected   220.7 (z +0.63) | the read expected   220.7 | flat   -1.3% | NOW   17-12    +3.3%
+   gap   +1..  +3: n   116 won    69 | close expected    63.7 (z +0.99) | the read expected    66.0 | flat   +3.3% | NOW    1-1     -9.7%
+== nfl blend - dogs +100..+350 (813)
+   gap   -6..  -3: n    83 won    28 | close expected    26.8 (z +0.27) | the read expected    23.7 | flat   +6.4% | NOW    9-23   -19.0%
+   gap   -3..  -1: n   301 won   112 | close expected   105.0 (z +0.86) | the read expected    99.3 | flat   +1.9% | NOW   32-54    +1.0%
+   gap   -1..  +1: n   350 won   111 | close expected   128.7 (z -1.99) | the read expected   128.5 | flat  -16.4% | NOW   11-28   -30.0%
+   gap   +1..  +3: n    66 won    23 | close expected    25.2 (z -0.56) | the read expected    26.3 | flat  -11.3% | NOW    3-2    +45.2%
+== nfl blend - favs -150..-101 (274)
+   gap   -3..  -1: n    75 won    40 | close expected    40.4 (z -0.09) | the read expected    39.1 | flat   -6.0% | NOW    6-7    -16.4%
+   gap   -1..  +1: n   145 won    73 | close expected    77.5 (z -0.75) | the read expected    77.5 | flat   -9.6% | NOW   10-13   -21.0%
+   gap   +1..  +3: n    39 won    24 | close expected    20.7 (z +1.07) | the read expected    21.3 | flat  +12.7% | NOW    8-4    +20.9%
+== nfl own - dogs +100..+350 (813)
+   gap   -6..  -3: n    38 won    15 | close expected    12.8 (z +0.76) | the read expected    11.5 | flat  +17.7% | NOW    3-12   -35.7%
+   gap   -3..  -1: n   301 won   103 | close expected   104.0 (z -0.12) | the read expected    98.7 | flat   -3.7% | NOW   31-59   -10.3%
+   gap   -1..  +1: n   390 won   132 | close expected   142.3 (z -1.10) | the read expected   141.9 | flat  -10.6% | NOW   19-35    -3.3%
+   gap   +1..  +3: n    68 won    21 | close expected    25.5 (z -1.14) | the read expected    26.7 | flat  -19.0% | NOW    2-1    +58.0%
+== nfl own - favs -150..-101 (274)
+   gap   -3..  -1: n    49 won    24 | close expected    25.7 (z -0.49) | the read expected    24.9 | flat  -11.9% | NOW    3-6    -35.2%
+   gap   -1..  +1: n   142 won    78 | close expected    76.2 (z +0.30) | the read expected    76.3 | flat   -2.3% | NOW   10-6    +10.9%
+   gap   +1..  +3: n    63 won    32 | close expected    33.9 (z -0.49) | the read expected    35.0 | flat   -7.4% | NOW    9-12   -22.3%
+== nfl raw - dogs +100..+350 (813)
+   gap  -99.. -10: n    48 won    18 | close expected    18.5 (z -0.14) | the read expected    11.9 | flat   -9.9% | NOW    5-7     -6.6%
+   gap  -10..  -6: n    65 won    23 | close expected    24.1 (z -0.29) | the read expected    19.0 | flat   -6.0% | NOW    2-10   -52.6%
+   gap   -6..  -3: n    88 won    31 | close expected    31.6 (z -0.14) | the read expected    27.7 | flat   -5.0% | NOW    7-16   -21.2%
+   gap   -3..  -1: n    48 won    18 | close expected    17.7 (z +0.08) | the read expected    16.8 | flat   -7.6% | NOW    3-5     -2.5%
+   gap   -1..  +1: n    64 won    21 | close expected    22.5 (z -0.39) | the read expected    22.5 | flat   -5.4% | NOW    4-11   -25.7%
+   gap   +1..  +3: n    69 won    21 | close expected    23.9 (z -0.73) | the read expected    25.2 | flat  -10.2% | NOW    7-13    -7.8%
+   gap   +3..  +6: n   119 won    44 | close expected    42.4 (z +0.32) | the read expected    47.6 | flat   -1.2% | NOW    8-11   +10.2%
+   gap   +6.. +10: n   133 won    49 | close expected    46.2 (z +0.52) | the read expected    56.6 | flat   +6.9% | NOW   11-10   +52.6%
+   gap  +10.. +15: n    93 won    25 | close expected    34.1 (z -1.98) | the read expected    45.3 | flat  -29.5% | NOW    5-14   -24.3%
+   gap  +15.. +99: n    86 won    28 | close expected    30.0 (z -0.47) | the read expected    48.1 | flat  -12.0% | NOW    3-10   -42.0%
+== nfl raw - favs -150..-101 (274)
+   gap  -99.. -10: n    53 won    29 | close expected    28.7 (z +0.07) | the read expected    20.5 | flat   -3.9% | NOW    4-4    -11.1%
+   gap  -10..  -6: n    40 won    21 | close expected    21.6 (z -0.19) | the read expected    18.4 | flat   -8.1% | NOW    2-3    -29.3%
+   gap   -6..  -3: n    37 won    16 | close expected    19.8 (z -1.24) | the read expected    18.1 | flat  -22.1% | NOW    1-4    -63.2%
+   gap   +3..  +6: n    30 won    15 | close expected    15.9 (z -0.34) | the read expected    17.2 | flat   -8.0% | NOW    2-3    -22.4%
+   gap   +6.. +10: n    27 won    15 | close expected    14.3 (z +0.28) | the read expected    16.4 | flat   +2.2% | NOW    3-1    +35.2%
+== nfl weighed - dogs +100..+350 (813)
+   gap  -10..  -6: n    95 won    37 | close expected    32.9 (z +0.89) | the read expected    25.9 | flat   +7.8% | NOW   16-18   +28.4%
+   gap   -6..  -3: n   148 won    43 | close expected    50.7 (z -1.35) | the read expected    44.2 | flat  -19.3% | NOW    8-28   -38.2%
+   gap   -3..  -1: n   140 won    39 | close expected    49.4 (z -1.86) | the read expected    46.5 | flat  -24.6% | NOW    9-19   -17.5%
+   gap   -1..  +1: n   154 won    50 | close expected    55.6 (z -0.96) | the read expected    55.6 | flat  -12.1% | NOW   11-19   -11.3%
+   gap   +1..  +3: n   141 won    59 | close expected    53.0 (z +1.06) | the read expected    55.8 | flat   +7.6% | NOW    8-12   +17.8%
+   gap   +3..  +6: n   108 won    39 | close expected    39.1 (z -0.03) | the read expected    43.9 | flat   +4.5% | NOW    2-10   -50.8%
+   gap   +6.. +10: n    26 won    10 | close expected     9.7 (z +0.11) | the read expected    11.6 | flat   +0.4% | NOW    1-1    +12.0%
+== ncaaf blend - dogs +100..+350 (1521)
+   gap  -10..  -6: n    87 won    30 | close expected    30.1 (z -0.02) | the read expected    23.6 | flat   -1.1% | NOW   30-56    +0.0%
+   gap   -6..  -3: n   234 won    92 | close expected    72.7 (z +2.77) | the read expected    63.0 | flat  +23.6% | NOW   54-89   +11.1%
+   gap   -3..  -1: n   392 won   145 | close expected   131.4 (z +1.47) | the read expected   123.7 | flat   +3.1% | NOW   37-71    -0.8%
+   gap   -1..  +1: n   397 won   138 | close expected   142.5 (z -0.48) | the read expected   142.0 | flat   -5.9% | NOW   29-57    -3.2%
+   gap   +1..  +3: n   249 won    81 | close expected    88.8 (z -1.05) | the read expected    93.1 | flat  -13.6% | NOW   20-45   -16.6%
+   gap   +3..  +6: n   106 won    40 | close expected    41.0 (z -0.21) | the read expected    45.4 | flat   -6.0% | NOW   26-47    -7.6%
+   gap   +6.. +10: n    41 won    13 | close expected    15.1 (z -0.68) | the read expected    18.2 | flat  -11.4% | NOW   12-25    -7.7%
+== ncaaf blend - favs -150..-101 (555)
+   gap   -6..  -3: n    94 won    46 | close expected    50.8 (z -1.00) | the read expected    47.0 | flat  -13.5% | NOW   25-19    +1.1%
+   gap   -3..  -1: n    96 won    54 | close expected    50.5 (z +0.71) | the read expected    48.5 | flat   +1.9% | NOW   22-14   +10.8%
+   gap   -1..  +1: n   250 won   133 | close expected   133.0 (z -0.00) | the read expected   133.0 | flat   -4.2% | NOW   21-22   -12.8%
+   gap   +1..  +3: n    51 won    24 | close expected    25.9 (z -0.55) | the read expected    26.9 | flat  -11.5% | NOW   13-17   -20.5%
+   gap   +3..  +6: n    26 won    18 | close expected    13.8 (z +1.67) | the read expected    14.8 | flat  +22.9% | NOW   16-7    +23.4%
+== ncaaf own - dogs +100..+350 (1521)
+   gap  -10..  -6: n    87 won    32 | close expected    29.6 (z +0.55) | the read expected    23.2 | flat   +6.6% | NOW   32-55    +6.6%
+   gap   -6..  -3: n   194 won    70 | close expected    59.8 (z +1.61) | the read expected    51.9 | flat  +13.1% | NOW   50-88    +4.8%
+   gap   -3..  -1: n   455 won   157 | close expected   150.1 (z +0.70) | the read expected   141.5 | flat   +0.4% | NOW   41-72    +7.8%
+   gap   -1..  +1: n   385 won   148 | close expected   141.2 (z +0.73) | the read expected   140.6 | flat   +1.0% | NOW   26-60   -14.0%
+   gap   +1..  +3: n   254 won    83 | close expected    90.5 (z -0.99) | the read expected    94.9 | flat  -13.2% | NOW   21-45   -14.7%
+   gap   +3..  +6: n    96 won    36 | close expected    37.5 (z -0.31) | the read expected    41.5 | flat   -5.8% | NOW   25-48    -9.5%
+   gap   +6.. +10: n    32 won    12 | close expected    11.8 (z +0.06) | the read expected    14.3 | flat   +4.8% | NOW   12-20    +4.8%
+== ncaaf own - favs -150..-101 (555)
+   gap   -6..  -3: n    64 won    32 | close expected    33.9 (z -0.49) | the read expected    31.4 | flat   -9.8% | NOW   19-17    -4.7%
+   gap   -3..  -1: n    81 won    44 | close expected    43.2 (z +0.17) | the read expected    41.7 | flat   -2.6% | NOW   22-15    +7.6%
+   gap   -1..  +1: n   229 won   120 | close expected   120.8 (z -0.10) | the read expected   121.0 | flat   -4.9% | NOW   14-10    +3.5%
+   gap   +1..  +3: n    88 won    48 | close expected    47.2 (z +0.17) | the read expected    48.7 | flat   -2.9% | NOW   17-15    -3.3%
+   gap   +3..  +6: n    42 won    21 | close expected    21.9 (z -0.29) | the read expected    23.7 | flat   -8.4% | NOW   15-18   -18.9%
+== ncaaf raw - dogs +100..+350 (1521)
+   gap  -99.. -10: n   198 won    73 | close expected    75.6 (z -0.39) | the read expected    45.8 | flat   -8.8% | NOW   26-41    -3.3%
+   gap  -10..  -6: n   160 won    62 | close expected    56.7 (z +0.89) | the read expected    43.8 | flat   +4.9% | NOW   29-39   +21.1%
+   gap   -6..  -3: n   129 won    45 | close expected    43.1 (z +0.35) | the read expected    37.4 | flat   +0.6% | NOW   13-24    -4.6%
+   gap   -3..  -1: n   102 won    50 | close expected    36.0 (z +2.94) | the read expected    34.1 | flat  +35.4% | NOW   22-27   +22.5%
+   gap   -1..  +1: n   100 won    28 | close expected    32.9 (z -1.06) | the read expected    32.9 | flat  -14.9% | NOW   15-31    -2.2%
+   gap   +1..  +3: n   110 won    41 | close expected    37.3 (z +0.75) | the read expected    39.6 | flat  +10.7% | NOW   16-31    -2.0%
+   gap   +3..  +6: n   118 won    41 | close expected    41.0 (z +0.01) | the read expected    46.3 | flat   -3.4% | NOW   11-33   -19.4%
+   gap   +6.. +10: n   181 won    56 | close expected    60.9 (z -0.78) | the read expected    75.6 | flat  -11.1% | NOW   23-54   -15.9%
+   gap  +10.. +15: n   154 won    57 | close expected    52.3 (z +0.81) | the read expected    71.3 | flat   +4.2% | NOW   26-40   +10.6%
+   gap  +15.. +99: n   269 won    93 | close expected    91.6 (z +0.19) | the read expected   153.5 | flat   -2.7% | NOW   34-78   -10.7%
+== ncaaf raw - favs -150..-101 (555)
+   gap  -99.. -10: n   126 won    61 | close expected    67.1 (z -1.10) | the read expected    44.4 | flat  -13.0% | NOW   26-25    -7.6%
+   gap  -10..  -6: n    54 won    31 | close expected    28.4 (z +0.71) | the read expected    24.1 | flat   +4.1% | NOW   13-8    +12.0%
+   gap   -6..  -3: n    52 won    27 | close expected    27.3 (z -0.08) | the read expected    24.9 | flat   -5.6% | NOW   13-4    +39.5%
+   gap   -3..  -1: n    33 won    20 | close expected    17.6 (z +0.84) | the read expected    16.9 | flat   +7.9% | NOW   10-7     +5.3%
+   gap   -1..  +1: n    27 won    18 | close expected    14.4 (z +1.39) | the read expected    14.4 | flat  +19.0% | NOW    7-3    +24.7%
+   gap   +1..  +3: n    33 won    14 | close expected    17.7 (z -1.31) | the read expected    18.3 | flat  -23.3% | NOW    7-10   -25.8%
+   gap   +3..  +6: n    47 won    24 | close expected    24.7 (z -0.19) | the read expected    26.8 | flat   -6.5% | NOW    7-8    -17.4%
+   gap   +6.. +10: n    60 won    30 | close expected    31.7 (z -0.45) | the read expected    36.5 | flat   -9.2% | NOW    9-12   -21.7%
+   gap  +10.. +15: n    54 won    29 | close expected    28.7 (z +0.08) | the read expected    35.3 | flat   -3.6% | NOW   11-9     -3.9%
+   gap  +15.. +99: n    69 won    39 | close expected    36.5 (z +0.59) | the read expected    50.8 | flat   +1.7% | NOW   12-12   -10.3%
+== ncaaf weighed - dogs +100..+350 (1521)
+   gap  -99.. -10: n    51 won    17 | close expected    16.7 (z +0.09) | the read expected    10.4 | flat   -7.0% | NOW   17-34    -7.0%
+   gap  -10..  -6: n   191 won    62 | close expected    61.9 (z +0.01) | the read expected    47.2 | flat   +0.4% | NOW   40-64   +16.5%
+   gap   -6..  -3: n   284 won    98 | close expected    94.6 (z +0.43) | the read expected    82.1 | flat   -1.3% | NOW   36-74    -7.0%
+   gap   -3..  -1: n   287 won   102 | close expected    97.7 (z +0.55) | the read expected    92.1 | flat   +1.9% | NOW   31-61    -3.6%
+   gap   -1..  +1: n   267 won    98 | close expected    95.3 (z +0.35) | the read expected    95.1 | flat   +0.2% | NOW   30-43   +18.5%
+   gap   +1..  +3: n   207 won    72 | close expected    73.5 (z -0.22) | the read expected    77.4 | flat   -5.7% | NOW   15-42   -28.9%
+   gap   +3..  +6: n   156 won    62 | close expected    58.4 (z +0.61) | the read expected    64.8 | flat   +1.9% | NOW   18-42   -15.8%
+   gap   +6.. +10: n    54 won    24 | close expected    20.4 (z +1.02) | the read expected    24.4 | flat   +7.5% | NOW   17-25    -1.7%
+== ncaaf weighed - favs -150..-101 (433)
+   gap  -10..  -6: n    33 won    10 | close expected    17.5 (z -2.62) | the read expected    15.0 | flat  -46.1% | NOW    8-13   -32.4%
+   gap   -6..  -3: n   112 won    60 | close expected    59.4 (z +0.11) | the read expected    54.8 | flat   -3.6% | NOW   20-12   +11.2%
+   gap   -3..  -1: n    82 won    40 | close expected    43.8 (z -0.83) | the read expected    42.0 | flat  -12.1% | NOW   14-6    +24.8%
+   gap   -1..  +1: n    64 won    32 | close expected    34.4 (z -0.61) | the read expected    34.4 | flat  -11.1% | NOW   10-13   -22.2%
+   gap   +1..  +3: n    34 won    16 | close expected    18.5 (z -0.85) | the read expected    19.1 | flat  -16.5% | NOW    5-6    -20.1%
+   gap   +3..  +6: n    63 won    43 | close expected    33.8 (z +2.32) | the read expected    36.5 | flat  +21.1% | NOW   14-8    +10.6%
+== ncaab blend - dogs +100..+350 (8187)
+   gap   -6..  -3: n  2491 won   689 | close expected   721.5 (z -1.44) | the read expected   627.2 | flat   -9.4% | NOW   16-51   -25.6%
+   gap   -3..  -1: n  2737 won   960 | close expected   967.5 (z -0.30) | the read expected   912.5 | flat   -4.1% | NOW  122-207  +10.7%
+   gap   -1..  +1: n  2242 won   894 | close expected   891.5 (z +0.11) | the read expected   885.9 | flat   -4.8% | NOW  175-267   -3.6%
+   gap   +1..  +3: n   689 won   316 | close expected   306.6 (z +0.72) | the read expected   318.3 | flat   -0.8% | NOW   26-27    +3.7%
+== ncaab blend - favs -150..-101 (3209)
+   gap   -3..  -1: n   599 won   308 | close expected   318.2 (z -0.83) | the read expected   308.5 | flat   -7.4% | NOW   18-26   -25.2%
+   gap   -1..  +1: n  1575 won   828 | close expected   829.1 (z -0.05) | the read expected   830.0 | flat   -4.5% | NOW  177-163   -4.8%
+   gap   +1..  +3: n   961 won   508 | close expected   511.0 (z -0.20) | the read expected   528.4 | flat   -4.8% | NOW   32-34   -10.5%
+   gap   +3..  +6: n    62 won    36 | close expected    33.6 (z +0.61) | the read expected    35.7 | flat   +1.8% | NOW       -      
+== ncaab own - dogs +100..+350 (8187)
+   gap   -6..  -3: n  2525 won   697 | close expected   731.2 (z -1.51) | the read expected   635.8 | flat   -9.5% | NOW   18-50   -16.4%
+   gap   -3..  -1: n  2705 won   957 | close expected   958.0 (z -0.04) | the read expected   903.8 | flat   -3.5% | NOW  117-208   +7.7%
+   gap   -1..  +1: n  2253 won   896 | close expected   896.7 (z -0.03) | the read expected   890.9 | flat   -5.1% | NOW  178-269   -3.1%
+   gap   +1..  +3: n   681 won   311 | close expected   303.5 (z +0.58) | the read expected   315.1 | flat   -1.5% | NOW   26-25    +7.8%
+== ncaab own - favs -150..-101 (3209)
+   gap   -3..  -1: n   655 won   331 | close expected   349.2 (z -1.43) | the read expected   338.5 | flat   -9.3% | NOW   18-30   -32.1%
+   gap   -1..  +1: n  1659 won   885 | close expected   874.9 (z +0.50) | the read expected   875.6 | flat   -3.3% | NOW  186-167   -3.8%
+   gap   +1..  +3: n   851 won   444 | close expected   450.7 (z -0.46) | the read expected   465.6 | flat   -5.5% | NOW   23-26   -11.3%
+   gap   +3..  +6: n    34 won    21 | close expected    18.0 (z +1.03) | the read expected    19.2 | flat   +9.7% | NOW       -      
+== ncaab raw - dogs +100..+350 (8187)
+   gap  -99.. -10: n   940 won   349 | close expected   349.5 (z -0.03) | the read expected   218.4 | flat   -4.6% | NOW   25-26   +18.8%
+   gap  -10..  -6: n   893 won   305 | close expected   312.6 (z -0.54) | the read expected   242.1 | flat   -6.5% | NOW   22-36    -6.3%
+   gap   -6..  -3: n   954 won   336 | close expected   333.7 (z +0.16) | the read expected   291.2 | flat   -4.0% | NOW   41-53    +6.3%
+   gap   -3..  -1: n   782 won   280 | close expected   272.1 (z +0.60) | the read expected   257.0 | flat   -2.5% | NOW   44-48   +25.9%
+   gap   -1..  +1: n   999 won   323 | close expected   348.0 (z -1.68) | the read expected   348.2 | flat  -13.7% | NOW   62-108   +1.7%
+   gap   +1..  +3: n   825 won   298 | close expected   285.2 (z +0.95) | the read expected   301.4 | flat   +0.4% | NOW   48-86    +2.9%
+   gap   +3..  +6: n   909 won   326 | close expected   320.5 (z +0.39) | the read expected   360.3 | flat   -3.2% | NOW   30-71   -20.5%
+   gap   +6.. +10: n   802 won   258 | close expected   285.2 (z -2.03) | the read expected   347.8 | flat  -12.6% | NOW   29-71   -27.3%
+   gap  +10.. +15: n   604 won   216 | close expected   219.3 (z -0.28) | the read expected   293.2 | flat   -5.6% | NOW   22-36    -2.0%
+   gap  +15.. +99: n   479 won   181 | close expected   171.5 (z +0.92) | the read expected   268.9 | flat   +0.5% | NOW   16-17   +32.3%
+== ncaab raw - favs -150..-101 (3209)
+   gap  -99.. -10: n   472 won   244 | close expected   250.6 (z -0.61) | the read expected   177.7 | flat   -6.8% | NOW   22-21    -7.3%
+   gap  -10..  -6: n   303 won   168 | close expected   160.4 (z +0.87) | the read expected   136.6 | flat   -0.0% | NOW   24-19    +1.2%
+   gap   -6..  -3: n   346 won   187 | close expected   183.0 (z +0.43) | the read expected   167.6 | flat   -2.0% | NOW   32-23    +7.0%
+   gap   -3..  -1: n   296 won   168 | close expected   156.3 (z +1.37) | the read expected   150.4 | flat   +3.2% | NOW   30-23    +3.9%
+   gap   -1..  +1: n   384 won   198 | close expected   202.7 (z -0.48) | the read expected   202.7 | flat   -6.5% | NOW   45-38    -0.8%
+   gap   +1..  +3: n   311 won   148 | close expected   164.7 (z -1.90) | the read expected   170.9 | flat  -14.2% | NOW   22-30   -22.3%
+   gap   +3..  +6: n   352 won   173 | close expected   186.6 (z -1.46) | the read expected   202.1 | flat  -11.2% | NOW   20-34   -31.9%
+   gap   +6.. +10: n   308 won   171 | close expected   163.4 (z +0.87) | the read expected   187.6 | flat   -0.2% | NOW   15-17   -14.7%
+   gap  +10.. +15: n   257 won   137 | close expected   135.8 (z +0.15) | the read expected   167.5 | flat   -3.5% | NOW   12-12    -8.4%
+   gap  +15.. +99: n   180 won    90 | close expected    94.6 (z -0.69) | the read expected   130.2 | flat   -9.2% | NOW    5-6    -14.4%
+== ncaab weighed - dogs +100..+350 (8187)
+   gap  -99.. -10: n   115 won    20 | close expected    29.2 (z -1.97) | the read expected    16.9 | flat  -31.2% | NOW       -      
+   gap  -10..  -6: n  1369 won   373 | close expected   418.9 (z -2.72) | the read expected   315.2 | flat  -15.8% | NOW   21-46   -10.3%
+   gap   -6..  -3: n  2275 won   739 | close expected   761.6 (z -1.02) | the read expected   663.2 | flat   -5.7% | NOW   75-139   +3.5%
+   gap   -3..  -1: n  1830 won   634 | close expected   654.8 (z -1.03) | the read expected   618.5 | flat   -7.2% | NOW   61-117   -8.1%
+   gap   -1..  +1: n  1661 won   683 | close expected   642.0 (z +2.09) | the read expected   640.4 | flat   +1.7% | NOW  106-152   +4.0%
+   gap   +1..  +3: n   772 won   327 | close expected   317.6 (z +0.70) | the read expected   331.1 | flat   -1.2% | NOW   64-95    -2.8%
+   gap   +3..  +6: n   165 won    96 | close expected    73.4 (z +3.54) | the read expected    79.6 | flat  +25.9% | NOW   12-3    +78.5%
+== ncaab weighed - favs -150..-101 (2709)
+   gap  -10..  -6: n    66 won    31 | close expected    35.1 (z -1.02) | the read expected    30.9 | flat  -14.8% | NOW    0-3   -100.0%
+   gap   -6..  -3: n  1181 won   579 | close expected   623.8 (z -2.61) | the read expected   574.4 | flat  -11.1% | NOW  135-124   -4.6%
+   gap   -3..  -1: n   767 won   413 | close expected   406.4 (z +0.48) | the read expected   390.1 | flat   -2.6% | NOW   40-42   -10.2%
+   gap   -1..  +1: n   452 won   260 | close expected   241.9 (z +1.71) | the read expected   241.3 | flat   +2.7% | NOW   23-24   -12.0%
+   gap   +1..  +3: n   172 won   104 | close expected    94.1 (z +1.52) | the read expected    97.2 | flat   +6.2% | NOW   12-9     +3.7%
+   gap   +3..  +6: n    69 won    43 | close expected    37.9 (z +1.24) | the read expected    40.5 | flat   +8.7% | NOW    0-1   -100.0%
+
+cells read: 314

@@ -1,0 +1,23 @@
+(a) legs with a second-source price at the post: 91 (2026-11-24 .. 2026-12-22)
+  ALL                    n  91: ours pays +0.7 cents on the dollar vs the consensus (median +0.0); ours better 35 / same 30 / worse 26; +0.12 pts of implied chance
+  moneyline              n  60: ours pays +0.9 cents on the dollar vs the consensus (median +0.0); ours better 26 / same 20 / worse 14; +0.15 pts of implied chance
+  spread (same number)   n  31: ours pays +0.3 cents on the dollar vs the consensus (median +0.0); ours better 9 / same 10 / worse 12; +0.05 pts of implied chance
+  ml dogs                n  47: ours pays +1.2 cents on the dollar vs the consensus (median +0.0); ours better 22 / same 15 / worse 10; +0.20 pts of implied chance
+  ml favorites           n  13: ours pays -0.1 cents on the dollar vs the consensus (median +0.0); ours better 4 / same 5 / worse 4; -0.03 pts of implied chance
+  nhl                    n  21: ours pays -0.2 cents on the dollar vs the consensus (median +0.0); ours better 8 / same 5 / worse 8; -0.08 pts of implied chance
+  nba                    n   9: ours pays -2.0 cents on the dollar vs the consensus (median +0.0); ours better 2 / same 3 / worse 4; -0.34 pts of implied chance
+  ncaab ml               n  23: ours pays +2.4 cents on the dollar vs the consensus (median +1.0); ours better 12 / same 10 / worse 1; +0.47 pts of implied chance
+  does the gap say anything? (graded legs, ROI at our price)
+    ours 1+ pt better than the consensus   4-6 -11.4% on 10 (z -0.3)
+    inside a point                         32-39 -11.1% on 71 (z -0.9)
+    ours 1+ pt worse                       3-0 +112.3% on 3 (z +6.3)
+
+(b) THE PAID HISTORY - the feed book (DraftKings) against the US books, the last snapshot before each game
+  nhl: 3523 games with a game-day snapshot, 3477 with DraftKings + 3 more US books (median 11 books)
+    dog +100..+199   n  2556: DraftKings vs the middle +0.39% of ROI | the best US book over DraftKings +2.41% (6.0 cents) | the 2nd best over DraftKings +1.38% | DraftKings IS the best 22% of the time | DraftKings' two-way juice 3.85%
+    dog +200..+350   n   577: DraftKings vs the middle +0.47% of ROI | the best US book over DraftKings +3.82% (13.8 cents) | the 2nd best over DraftKings +2.20% | DraftKings IS the best 16% of the time | DraftKings' two-way juice 3.97%
+    fav -150..-101   n  1768: DraftKings vs the middle +0.09% of ROI | the best US book over DraftKings +1.85% (3.5 cents) | the 2nd best over DraftKings +1.11% | DraftKings IS the best 24% of the time | DraftKings' two-way juice 4.18%
+  nba: 3817 games with a game-day snapshot, 3805 with DraftKings + 3 more US books (median 11 books)
+    dog +100..+199   n  2074: DraftKings vs the middle +0.62% of ROI | the best US book over DraftKings +2.83% (7.3 cents) | the 2nd best over DraftKings +1.70% | DraftKings IS the best 22% of the time | DraftKings' two-way juice 3.96%
+    dog +200..+350   n  1005: DraftKings vs the middle -0.00% of ROI | the best US book over DraftKings +4.43% (16.9 cents) | the 2nd best over DraftKings +2.83% | DraftKings IS the best 15% of the time | DraftKings' two-way juice 4.16%
+    fav -150..-101   n  1211: DraftKings vs the middle +0.09% of ROI | the best US book over DraftKings +1.53% (2.9 cents) | the 2nd best over DraftKings +0.93% | DraftKings IS the best 30% of the time | DraftKings' two-way juice 4.28%

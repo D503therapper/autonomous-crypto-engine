@@ -1,0 +1,244 @@
+
+==================== nhl: 3989 dogs +100..+350, every dog 1581-2408 exp 1581.4 z-0.01   -4.9%
+     train every dog  896-1449 exp  911.8 z-0.68   -6.5%
+     held  every dog  514-663  exp  482.0 z+1.91   +1.8%
+     now   every dog  171-296  exp  187.5 z-1.57  -13.6%
+
+  part                   fires   avg | LIFTED (+)                         | CUT (-)                            | dir z: all / train / held / NOW | verdict
+  ctx.ss_gap              2875  -0.9 |  468-539  exp  423.4 z+2.86   +6.8% |  654-1214 exp  709.2 z-2.65  -12.7% | +3.84 / +2.50 / +2.24 (863) / +2.09 (313) | SHARP
+  drift                   2269  -2.2 |  282-350  exp  265.3 z+1.35   +2.3% |  605-1032 exp  638.6 z-1.72   -9.8% | +2.17 / +0.59 / +2.33 (708) / +1.14 (318) | SHARP
+  pdo                     2220  -0.1 |  538-770  exp  504.6 z+1.91   +0.8% |  355-557  exp  372.4 z-1.18   -9.1% | +2.22 / +2.30 / +0.41 (671) / +0.71 (222) | SHARP
+  key_edge                2185  -0.1 |  598-817  exp  553.2 z+2.46   +3.2% |  298-472  exp  312.2 z-1.05   -9.3% | +2.60 / +2.34 / +1.68 (670) / -0.29 (261) | SHARP
+  ctx.hits_top            1004  +2.0 |  416-588  exp  389.6 z+1.73   +1.6% |         -                        | +1.73 / +0.77 / +2.07 (308) / -0.08 (94) | ok
+  ctx.won                  953  +3.5 |  418-535  exp  376.0 z+2.81   +5.2% |         -                        | +2.81 / +2.09 / +2.14 (281) / +0.09 (106) | SHARP
+  ctx.opp_won              953  +3.5 |  418-535  exp  376.0 z+2.81   +5.2% |         -                        | +2.81 / +2.09 / +2.14 (281) / +0.09 (106) | SHARP
+  ot_last                  733  -0.8 |  120-165  exp  113.9 z+0.75   -0.3% |  162-286  exp  178.8 z-1.63  -13.1% | +1.74 / +1.99 / +0.81 (247) / -0.66 (77) | ok
+  opp_sv_slump             673  -2.0 |         -                        |  244-429  exp  268.7 z-1.96  -13.2% | +1.96 / +1.22 / +0.29 (278) / +2.52 (99) | ok
+  puck_sloppy              662  -1.0 |         -                        |  240-422  exp  265.7 z-2.06  -14.5% | +2.06 / +2.26 / -0.17 (223) / +1.54 (54) | SHARP
+  tired_vs_rested          538  -3.0 |         -                        |  172-366  exp  203.4 z-2.82  -19.3% | +2.82 / +2.85 / +0.22 (185) / +1.81 (58) | SHARP
+  form_state               363  -2.0 |         -                        |  148-215  exp  149.3 z-0.14   -5.5% | +0.14 / +1.10 / -0.73 (125) / -0.61 (48) | noise
+  hot_key                  355  -1.1 |         -                        |  137-218  exp  140.6 z-0.39   -7.9% | +0.39 / +0.99 / -1.16 (100) / +0.70 (46) | noise
+  fired_on                 313  +2.0 |  131-182  exp  122.5 z+0.99   +1.0% |         -                        | +0.99 / +1.10 / -0.24 (26) / +0.00 (0) | noise
+  opp_ot_last              289  +2.0 |  134-155  exp  116.7 z+2.08   +9.5% |         -                        | +2.08 / +1.20 / +2.09 (97) / -0.09 (32) | SHARP
+  rested_vs_b2b            242  +3.0 |  103-139  exp   99.4 z+0.48   -0.0% |         -                        | +0.48 / +0.25 / +1.01 (70) / -0.84 (24) | noise
+  outshot_me               197  -2.0 |         -                        |   60-137  exp   73.9 z-2.07  -21.5% | +2.07 / +1.95 / +1.30 (53) / -0.65 (15) | SHARP
+  n1_sat                   183  -1.0 |         -                        |   63-120  exp   71.5 z-1.30  -16.7% | +1.30 / +0.52 / +1.41 (43) / +0.62 (18) | ok
+  lost_last                 97  +3.0 |   37-60   exp   39.2 z-0.46  -11.2% |         -                        | -0.46 / -0.67 / +0.16 (31) / +0.00 (0) | noise
+  outshot_opp               96  +1.0 |   53-43   exp   39.2 z+2.89  +28.2% |         -                        | +2.89 / +1.85 / +2.91 (24) / -0.41 (6) | SHARP
+  pyth_luck                 86  +2.0 |   41-45   exp   33.4 z+1.69  +16.9% |         -                        | +1.69 / +1.91 / +1.97 (28) / -1.03 (27) | ok
+  opp_lost_last             76  +3.0 |   33-43   exp   32.1 z+0.21   -4.3% |         -                        | +0.21 / -0.01 / +0.42 (21) / +0.00 (0) | noise
+  top_sat_last              30  -1.0 |         -                        |   10-20   exp   10.8 z-0.32  -18.4% | +0.32 / +0.00 / +0.00 (0) / +0.32 (30) | noise
+
+  -- THE GATE TEST (nhl gate 6.0): the dogs a part moved across the gate (dog_own_ok not asked - the score alone)
+  ctx.ss_gap             LET IN   77-67   exp   60.8 z+2.75  +21.3% | KEPT OUT   26-38   exp   25.8 z+0.04   -2.4%
+  drift                  LET IN   37-40   exp   32.9 z+0.94   +8.3% | KEPT OUT   27-42   exp   27.6 z-0.14   -7.1%
+  pdo                    LET IN   43-47   exp   36.9 z+1.30  +11.9% | KEPT OUT   15-12   exp   11.5 z+1.39  +28.8%
+  key_edge               LET IN   32-24   exp   23.6 z+2.28  +31.2% | KEPT OUT    9-13   exp    9.3 z-0.12   -4.2%
+  ctx.hits_top           LET IN   30-26   exp   23.3 z+1.83  +25.9% | KEPT OUT         -                       
+  ctx.won                LET IN   46-47   exp   38.1 z+1.68  +15.2% | KEPT OUT         -                       
+  ctx.opp_won            LET IN   46-47   exp   38.1 z+1.68  +15.2% | KEPT OUT         -                       
+  ot_last                LET IN    3-5    exp    3.3 z-0.24  -20.1% | KEPT OUT    7-12   exp    7.8 z-0.37  -17.9%
+  opp_sv_slump           LET IN         -                        | KEPT OUT   11-10   exp    8.7 z+1.01  +22.0%
+  puck_sloppy            LET IN         -                        | KEPT OUT    6-15   exp    8.7 z-1.19  -34.7%
+  fired_on               LET IN    9-12   exp    8.2 z+0.36   +9.0% | KEPT OUT         -                       
+  opp_ot_last            LET IN    5-19   exp    9.9 z-2.03  -52.5% | KEPT OUT         -                       
+  rested_vs_b2b          LET IN   16-19   exp   14.9 z+0.38   +2.5% | KEPT OUT         -                       
+
+  -- STUDY_CAP (±6): binds UP on 339 (8%), DOWN on 976 (24%)
+  capped UP (the stack > +6)                    183-156  exp  143.5 z+4.35  +22.2% | train  102-94   +19.5% | held   58-44   +27.0% | NOW   23-18   +23.5% | up 4/4 | 1pt worse  +19.5%
+  capped DOWN (the stack < -6)                  288-688  exp  362.6 z-5.00  -25.0% | train  158-404  -26.8% | held   92-186  -19.3% | NOW   38-98   -29.3% | up 0/4 | 1pt worse  -26.9%
+  uncapped study points -99..-9                 110-330  exp  158.0 z-4.83  -34.0% | train   52-190  -41.4% | held   38-95   -27.3% | NOW   20-45   -19.9% | up 0/4 | 1pt worse  -35.8%
+  uncapped study points -9..-6                  180-362  exp  206.8 z-2.40  -17.7% | train  106-215  -16.0% | held   55-93   -12.4% | NOW   19-54   -36.1% | up 0/4 | 1pt worse  -19.7%
+  uncapped study points -6..-3                  275-440  exp  278.7 z-0.29   -5.5% | train  157-263   -6.3% | held   87-120   -1.0% | NOW   31-57   -12.1% | up 0/4 | 1pt worse   -7.8%
+  uncapped study points -3..-1                  207-304  exp  201.7 z+0.49   -1.6% | train  120-179   -0.8% | held   71-89    +6.7% | NOW   16-36   -31.4% | up 2/4 | 1pt worse   -4.0%
+  uncapped study points -1..+1                  208-315  exp  213.2 z-0.47   -5.6% | train  121-191   -5.7% | held   64-98    -9.0% | NOW   23-26    +5.7% | up 1/4 | 1pt worse   -7.9%
+  uncapped study points +1..+3                  184-213  exp  163.1 z+2.14   +7.9% | train  105-128   +6.4% | held   59-57   +16.7% | NOW   20-28    -6.2% | up 3/4 | 1pt worse   +5.4%
+  uncapped study points +3..+6                  193-257  exp  185.8 z+0.69   -0.1% | train  107-166   -6.7% | held   70-60   +20.9% | NOW   16-31   -19.4% | up 1/4 | 1pt worse   -2.4%
+  uncapped study points +6..+9                  135-139  exp  115.1 z+2.44  +12.6% | train   72-90    +4.0% | held   43-39   +16.6% | NOW   20-10   +47.8% | up 4/4 | 1pt worse  +10.0%
+  uncapped study points +9..+99                  89-48   exp   58.8 z+5.22  +45.9% | train   56-27   +52.4% | held   27-12   +55.3% | NOW    6-9    -14.3% | up 3/4 | 1pt worse  +42.7%
+  -- how many parts fire on a dog, and does MORE agreement mean more?
+  0-0 parts for                                 202-381  exp  229.8 z-2.37  -16.2% | train   98-223  -26.1% | held   67-99    -2.8% | NOW   37-59    -6.5% | up 0/4 | 1pt worse  -18.2%
+  0-0 parts against                             220-236  exp  187.8 z+3.08  +12.3% | train  133-155   +8.7% | held   57-51   +21.1% | NOW   30-30   +13.4% | up 4/4 | 1pt worse   +9.7%
+  1-1 parts for                                 316-596  exp  362.4 z-3.16  -16.9% | train  188-357  -15.2% | held   95-159  -13.8% | NOW   33-80   -32.5% | up 0/4 | 1pt worse  -18.9%
+  1-1 parts against                             424-514  exp  376.0 z+3.22   +7.8% | train  240-328   +4.0% | held  139-122  +22.0% | NOW   45-64    -6.4% | up 3/4 | 1pt worse   +5.2%
+  2-2 parts for                                 358-570  exp  366.0 z-0.54   -6.8% | train  200-328   -6.9% | held  123-181   -4.9% | NOW   35-61   -12.4% | up 0/4 | 1pt worse   -9.1%
+  2-2 parts against                             413-665  exp  422.7 z-0.61   -6.8% | train  242-404   -6.7% | held  132-192   -5.3% | NOW   39-69   -11.8% | up 0/4 | 1pt worse   -9.1%
+  3-3 parts for                                 336-431  exp  302.1 z+2.52   +5.5% | train  197-266   +5.2% | held  107-119   +9.7% | NOW   32-46    -4.5% | up 3/4 | 1pt worse   +3.0%
+  3-3 parts against                             291-541  exp  325.6 z-2.48  -15.1% | train  176-329  -14.6% | held   91-140   -5.9% | NOW   24-72   -40.4% | up 0/4 | 1pt worse  -17.2%
+  4-5 parts for                                 294-388  exp  272.9 z+1.66   +2.2% | train  162-253   -5.0% | held  100-91   +20.2% | NOW   32-44    -3.5% | up 1/4 | 1pt worse   -0.2%
+  4-5 parts against                             214-412  exp  246.1 z-2.65  -17.5% | train  101-215  -22.3% | held   84-143  -12.5% | NOW   29-54   -13.1% | up 0/4 | 1pt worse  -19.5%
+  6-99 parts for                                 75-42   exp   48.2 z+5.06  +52.5% | train   51-22   +66.7% | held   22-14   +42.1% | NOW    2-6    -30.0% | up 3/4 | 1pt worse  +48.9%
+  6-99 parts against                             19-40   exp   23.1 z-1.11  -22.9% | train    4-18   -52.3% | held   11-15    +0.3% | NOW    4-7    -19.0% | up 1/4 | 1pt worse  -24.8%
+
+==================== nba: 3145 dogs +100..+350, every dog 1109-2036 exp 1107.4 z+0.06   -4.2%
+     train every dog  666-1238 exp  670.4 z-0.22   -4.7%
+     held  every dog  334-609  exp  331.7 z+0.16   -4.5%
+     now   every dog  109-189  exp  105.3 z+0.46   +0.4%
+
+  part                   fires   avg | LIFTED (+)                         | CUT (-)                            | dir z: all / train / held / NOW | verdict
+  drift                   1423  -4.0 |         -                        |  494-929  exp  494.6 z-0.04   -5.1% | +0.04 / -0.17 / +0.57 (396) / -0.48 (110) | noise
+  paint_shut              1020  -0.1 |  190-285  exp  170.3 z+1.91   +7.9% |  177-368  exp  187.6 z-0.96  -11.7% | +2.01 / +1.82 / +1.09 (301) / -0.11 (71) | SHARP
+  more.total_vs_league     743  -2.0 |         -                        |  264-479  exp  261.5 z+0.19   -2.8% | -0.19 / +0.96 / -1.70 (213) / -0.11 (76) | WRONG WAY
+  mkt_trend                717  -2.0 |         -                        |  229-488  exp  248.5 z-1.55  -11.4% | +1.55 / +1.30 / +1.10 (188) / -0.35 (41) | ok
+  season_games             639  -0.5 |   87-112  exp   80.0 z+1.02   +3.4% |  150-290  exp  158.3 z-0.83   -8.9% | +1.26 / +1.03 / +1.09 (204) / -0.55 (49) | ok
+  ctx.won                  577  -2.0 |         -                        |  201-376  exp  211.1 z-0.88   -7.6% | +0.88 / +1.63 / +0.15 (186) / -1.66 (45) | noise
+  ctx.opp_won              577  -2.0 |         -                        |  201-376  exp  211.1 z-0.88   -7.6% | +0.88 / +1.63 / +0.15 (186) / -1.66 (45) | noise
+  vs_paint_shut            545  -1.0 |         -                        |  177-368  exp  187.6 z-0.96  -11.7% | +0.96 / +1.69 / -0.07 (195) / -0.96 (42) | noise
+  more.spread_gap          510  +2.0 |  225-285  exp  191.9 z+3.05  +12.4% |         -                        | +3.05 / +1.61 / +2.98 (206) / +0.29 (94) | SHARP
+  more.slate               508  +2.0 |  203-305  exp  179.6 z+2.20   +7.9% |         -                        | +2.20 / +1.11 / +1.71 (106) / +1.47 (62) | SHARP
+  more.last_margin         429  -2.0 |         -                        |  179-250  exp  158.0 z+2.13   +8.5% | -2.13 / +0.25 / -2.56 (146) / -2.81 (36) | WRONG WAY
+  more.meet_margin         415  +2.0 |  153-262  exp  138.8 z+1.50   +4.6% |         -                        | +1.50 / +0.65 / +0.44 (128) / +2.69 (31) | ok
+  more.record              412  -2.0 |         -                        |  122-290  exp  133.0 z-1.18  -12.5% | +1.18 / +1.50 / -0.66 (131) / +1.19 (55) | ok
+  more.opp_last_margin     404  -2.0 |         -                        |  123-281  exp  137.0 z-1.49  -12.7% | +1.49 / +0.51 / +2.21 (126) / -0.52 (33) | ok
+  hot_key                  377  -3.0 |         -                        |  126-251  exp  129.9 z-0.43   -6.5% | +0.43 / -0.09 / +0.63 (118) / +0.46 (38) | noise
+  more.win_streak          366  -2.0 |         -                        |  132-234  exp  132.7 z-0.07   -3.6% | +0.07 / +0.77 / -0.32 (104) / -1.19 (34) | noise
+  rested_vs_b2b            303  +3.0 |  111-192  exp  107.7 z+0.40   -1.8% |         -                        | +0.40 / +0.84 / -0.26 (80) / -0.41 (31) | noise
+  more.last_pts            288  -2.0 |         -                        |  107-181  exp  104.8 z+0.27   -2.7% | -0.27 / +1.08 / -1.12 (112) / -1.27 (22) | WRONG WAY
+  lost_man                 287  -2.0 |         -                        |   88-199  exp   97.8 z-1.24  -15.3% | +1.24 / +1.07 / +0.66 (65) / -0.09 (3) | ok
+  more.rest                196  -2.0 |         -                        |   70-126  exp   67.1 z+0.44   -2.5% | -0.44 / +0.34 / -1.17 (52) / -0.38 (18) | noise
+  more.opp_rest            196  -2.0 |         -                        |   70-126  exp   67.1 z+0.44   -2.5% | -0.44 / +0.34 / -1.17 (52) / -0.38 (18) | noise
+  more.last_year_wp        194  -2.0 |         -                        |   69-125  exp   71.5 z-0.38   -5.6% | +0.38 / -0.13 / +1.03 (57) / -0.19 (35) | noise
+  more.games_in            194  -2.0 |         -                        |   69-125  exp   71.5 z-0.38   -5.6% | +0.38 / -0.13 / +1.03 (57) / -0.19 (35) | noise
+  ctx.cw5                  184  -3.0 |         -                        |   54-130  exp   65.9 z-1.85  -18.3% | +1.85 / +1.88 / +0.61 (43) / -0.09 (11) | ok
+  more.opp_last_pts        157  -2.0 |         -                        |   48-109  exp   55.8 z-1.31  -22.0% | +1.31 / +1.55 / +0.14 (44) / +0.17 (24) | ok
+  more.opp_trip_game       153  -2.0 |         -                        |   52-101  exp   54.9 z-0.49  -13.9% | +0.49 / -0.03 / +0.35 (44) / +1.21 (11) | noise
+  more.last_ot             142  -2.0 |         -                        |   41-101  exp   50.0 z-1.60  -25.2% | +1.60 / +1.59 / +0.09 (42) / +1.01 (14) | ok
+  more.opp_last_ot         134  +2.0 |   53-81   exp   48.4 z+0.84   +1.4% |         -                        | +0.84 / +0.92 / -0.13 (34) / +0.54 (12) | noise
+  fired_on                 118  -3.0 |         -                        |   33-85   exp   40.2 z-1.41  -21.0% | +1.41 / +1.30 / +0.84 (33) / -0.32 (8) | ok
+  form_state               106  +5.0 |   48-58   exp   39.2 z+1.78  +13.6% |         -                        | +1.78 / +0.65 / +1.76 (32) / +1.27 (6) | ok
+  more.comeback             97  -2.0 |         -                        |   30-67   exp   35.2 z-1.10  -13.0% | +1.10 / +1.15 / -0.31 (25) / +1.19 (7) | ok
+  more.home_after_trip      97  -2.0 |         -                        |   32-65   exp   34.2 z-0.46  -12.9% | +0.46 / +0.59 / -0.43 (25) / +0.71 (9) | noise
+  more.lose_streak          97  -2.0 |         -                        |   36-61   exp   31.1 z+1.08   +4.9% | -1.08 / -1.38 / +0.48 (32) / -0.97 (12) | WRONG WAY
+  elo_edge                  95  -2.0 |         -                        |   32-63   exp   27.3 z+1.08  +12.2% | -1.08 / +0.06 / -1.24 (26) / -2.77 (3) | WRONG WAY
+  lost_last                 90  +3.0 |   36-54   exp   31.0 z+1.12   +8.4% |         -                        | +1.12 / +0.97 / +0.57 (30) / +0.00 (0) | ok
+  more.opp_comeback         84  +2.0 |   42-42   exp   29.2 z+2.95  +39.0% |         -                        | +2.95 / +1.58 / +2.48 (27) / +1.18 (7) | SHARP
+  opp_lost_last             84  +3.0 |   30-54   exp   30.4 z-0.09   -6.4% |         -                        | -0.09 / -1.22 / +1.47 (31) / +0.00 (0) | noise
+  more.blew_lead            71  -2.0 |         -                        |   23-48   exp   24.7 z-0.43  -10.0% | +0.43 / +0.61 / +0.19 (20) / -0.36 (10) | noise
+  top_sat_last              27  -1.0 |         -                        |    9-18   exp    9.3 z-0.11  +13.0% | +0.11 / +0.00 / +0.00 (0) / +0.11 (27) | noise
+
+  -- THE GATE TEST (nba gate 4.0): the dogs a part moved across the gate (dog_own_ok not asked - the score alone)
+  drift                  LET IN         -                        | KEPT OUT   24-20   exp   16.3 z+2.44  +34.4%
+  more.total_vs_league   LET IN         -                        | KEPT OUT   15-7    exp    8.5 z+2.87  +71.8%
+  season_games           LET IN    6-6    exp    4.9 z+0.62  +18.8% | KEPT OUT    0-3    exp    1.4 z-1.58 -100.0%
+  more.slate             LET IN    9-7    exp    6.3 z+1.39  +42.1% | KEPT OUT         -                       
+  rested_vs_b2b          LET IN   10-9    exp    7.6 z+1.13  +28.8% | KEPT OUT         -                       
+  form_state             LET IN   12-7    exp    7.4 z+2.20  +54.1% | KEPT OUT         -                       
+
+  -- STUDY_CAP (±6): binds UP on 17 (1%), DOWN on 987 (31%)
+  capped UP (the stack > +6)                      9-8    exp    6.7 z+1.16  +20.4% | train    5-4    +28.2% | held    3-1    +68.0% | NOW    1-3    -45.0% | up 2/4 | 1pt worse  +17.7%
+  capped DOWN (the stack < -6)                  302-685  exp  341.9 z-2.71  -15.7% | train  188-441  -18.2% | held   89-205  -17.1% | NOW   25-39   +15.3% | up 1/4 | 1pt worse  -18.1%
+  uncapped study points -99..-9                 115-295  exp  138.9 z-2.53  -20.1% | train   68-208  -29.3% | held   38-73    -5.7% | NOW    9-14   +20.7% | up 1/4 | 1pt worse  -22.4%
+  uncapped study points -9..-6                  187-390  exp  203.0 z-1.41  -12.6% | train  120-233   -9.6% | held   51-132  -24.1% | NOW   16-25   +12.2% | up 1/4 | 1pt worse  -15.0%
+  uncapped study points -6..-3                  307-570  exp  303.6 z+0.25   -2.6% | train  199-348   +2.3% | held   90-165   -4.5% | NOW   18-57   -31.6% | up 1/4 | 1pt worse   -5.3%
+  uncapped study points -3..-1                  198-355  exp  195.5 z+0.23   -3.2% | train  106-205   -8.5% | held   65-112   +0.6% | NOW   27-38   +12.4% | up 2/4 | 1pt worse   -5.8%
+  uncapped study points -1..+1                  143-234  exp  135.3 z+0.83   +2.3% | train   81-120  +11.1% | held   40-86   -19.0% | NOW   22-28   +20.8% | up 3/4 | 1pt worse   -0.4%
+  uncapped study points +1..+3                  100-116  exp   81.6 z+2.61  +19.0% | train   56-75    +7.3% | held   33-25   +53.8% | NOW   11-16    +0.9% | up 3/4 | 1pt worse  +15.9%
+  uncapped study points +3..+6                   48-62   exp   39.9 z+1.63  +12.0% | train   29-43    +3.2% | held   14-12   +44.8% | NOW    5-7     -5.8% | up 2/4 | 1pt worse   +9.1%
+  uncapped study points +6..+9                    7-11   exp    6.8 z+0.10   -8.3% | train    6-4    +42.9% | held    1-4    -55.6% | NOW    0-3   -100.0% | up 2/4 | 1pt worse  -10.4%
+  uncapped study points +9..+99                   4-3    exp    2.8 z+0.91  +32.0% | train    1-2    -15.3% | held    2-0   +125.0% | NOW    1-1    +10.0% | up 3/4 | 1pt worse  +29.0%
+  -- how many parts fire on a dog, and does MORE agreement mean more?
+  0-0 parts for                                 346-823  exp  403.5 z-3.59  -17.6% | train  221-486  -14.3% | held   96-268  -25.9% | NOW   29-69   -10.8% | up 0/4 | 1pt worse  -19.9%
+  0-0 parts against                              78-112  exp   69.1 z+1.36  +11.3% | train   49-64   +15.2% | held   20-29   +13.2% | NOW    9-19    -7.7% | up 2/4 | 1pt worse   +8.2%
+  1-1 parts for                                 444-791  exp  433.4 z+0.64   -1.6% | train  257-486   -4.2% | held  148-236   +4.1% | NOW   39-69    -3.4% | up 2/4 | 1pt worse   -4.4%
+  1-1 parts against                             178-281  exp  163.4 z+1.44   +3.2% | train  107-164   +4.5% | held   50-87    -2.9% | NOW   21-30   +12.5% | up 2/4 | 1pt worse   +0.4%
+  2-2 parts for                                 241-335  exp  208.3 z+2.87  +11.6% | train  149-209  +10.9% | held   66-86   +14.0% | NOW   26-40    +9.5% | up 3/4 | 1pt worse   +8.6%
+  2-2 parts against                             185-396  exp  202.3 z-1.52  -12.4% | train  111-241  -11.5% | held   57-109   -5.4% | NOW   17-46   -35.7% | up 0/4 | 1pt worse  -14.9%
+  3-3 parts for                                  61-81   exp   53.2 z+1.37   +6.6% | train   29-55   -11.4% | held   19-16   +33.9% | NOW   13-10   +30.9% | up 3/4 | 1pt worse   +4.0%
+  3-3 parts against                             227-388  exp  214.9 z+1.03   +1.5% | train  140-232   +4.4% | held   68-125   -6.8% | NOW   19-31   +11.3% | up 2/4 | 1pt worse   -1.4%
+  4-5 parts against                             321-571  exp  315.9 z+0.36   -2.8% | train  190-346   -4.4% | held  101-182   -3.8% | NOW   30-43   +12.7% | up 1/4 | 1pt worse   -5.5%
+  6-99 parts against                            120-288  exp  141.8 z-2.30  -19.4% | train   69-191  -27.6% | held   38-77   -10.3% | NOW   13-20   +13.9% | up 1/4 | 1pt worse  -21.7%
+
+==================== nfl: 813 dogs +100..+350, every dog  278-535  exp  290.9 z-0.96   -7.0%
+     train every dog  138-296  exp  156.8 z-1.90  -13.9%
+     held  every dog   85-132  exp   76.8 z+1.17   +8.2%
+     now   every dog   55-107  exp   57.3 z-0.38   -9.1%
+
+  part                   fires   avg | LIFTED (+)                         | CUT (-)                            | dir z: all / train / held / NOW | verdict
+  ctx.opp_won              504  +0.1 |  113-197  exp  111.6 z+0.16   -0.2% |   66-128  exp   65.8 z+0.03   -6.1% | +0.11 / +0.26 / +1.60 (135) / -2.01 (102) | noise
+  more.go4_gap             479  -0.0 |   80-149  exp   84.1 z-0.57  -10.1% |   80-170  exp   87.3 z-0.98  -10.4% | +0.31 / +0.07 / -0.19 (124) / +0.78 (98) | noise
+  more.fades               263  -3.2 |         -                        |   94-169  exp   92.6 z+0.19   -0.6% | -0.19 / +0.86 / -0.52 (62) / -1.13 (65) | noise
+  ctx.won                  194  -3.0 |         -                        |   66-128  exp   65.8 z+0.03   -6.1% | -0.03 / +1.42 / -0.05 (54) / -2.05 (45) | noise
+  form_state               134  +2.2 |   34-57   exp   30.0 z+0.90  +16.1% |   10-33   exp   15.4 z-1.74  -39.8% | +1.73 / +0.79 / +2.32 (31) / +0.07 (25) | ok
+  more.last_pts            124  +1.0 |   46-78   exp   41.6 z+0.85  +10.3% |         -                        | +0.85 / -0.38 / +2.49 (32) / -0.30 (27) | noise
+  more.last_margin          98  +2.0 |   33-65   exp   37.5 z-0.95  -16.0% |         -                        | -0.95 / -1.78 / +1.49 (29) / -1.15 (13) | noise
+  more.win_streak           91  +1.0 |   32-59   exp   35.1 z-0.66  -11.3% |         -                        | -0.66 / -0.01 / +0.10 (26) / -2.04 (11) | noise
+  more.mnf                  66  +1.0 |   28-38   exp   22.9 z+1.34  +18.3% |         -                        | +1.34 / +0.78 / +0.70 (19) / +0.92 (13) | ok
+  more.east_west            58  +3.0 |   21-37   exp   20.8 z+0.04   -1.1% |         -                        | +0.04 / -0.43 / +0.35 (20) / +0.43 (7) | noise
+  more.vs_bye               38  -3.0 |         -                        |    9-29   exp   13.5 z-1.55  -44.6% | +1.55 / +1.23 / +0.06 (8) / +1.21 (15) | ok
+  fired_on                  30  -3.0 |         -                        |    6-24   exp   10.4 z-1.70  -43.5% | +1.70 / +2.05 / -0.04 (9) / +0.00 (0) | noise
+
+  -- THE GATE TEST (nfl gate 8.0): the dogs a part moved across the gate (dog_own_ok not asked - the score alone)
+
+  -- STUDY_CAP (±6): binds UP on 17 (2%), DOWN on 31 (4%)
+  capped UP (the stack > +6)                      6-11   exp    5.8 z+0.12   +7.5% | train    3-8    -21.8% | held    3-2    +93.6% | NOW    0-1   -100.0% | up 2/4 | 1pt worse   +4.2%
+  capped DOWN (the stack < -6)                   15-16   exp   11.2 z+1.43  +29.6% | train    6-6    +26.6% | held    2-6    -44.0% | NOW    7-4    +86.5% | up 2/4 | 1pt worse  +26.0%
+  uncapped study points -99..-9                   3-1    exp    1.7 z+1.32  +73.5% | train    1-0   +102.0% | held    1-0   +124.0% | NOW    1-1    +34.0% | up 3/3 | 1pt worse  +69.5%
+  uncapped study points -9..-6                   12-15   exp    9.5 z+1.01  +23.1% | train    5-6    +19.7% | held    1-6    -68.0% | NOW    6-3    +98.1% | up 2/4 | 1pt worse  +19.6%
+  uncapped study points -6..-3                   41-85   exp   42.9 z-0.37  -11.6% | train   19-49   -21.1% | held   10-18    +0.5% | NOW   12-18    -1.2% | up 2/4 | 1pt worse  -14.0%
+  uncapped study points -3..-1                   31-101  exp   46.2 z-2.81  -33.8% | train   12-57   -51.8% | held   13-23    +5.7% | NOW    6-21   -40.3% | up 1/4 | 1pt worse  -35.7%
+  uncapped study points -1..+1                   54-123  exp   63.3 z-1.47  -17.0% | train   25-61   -19.0% | held   17-34   -10.9% | NOW   12-28   -20.6% | up 0/4 | 1pt worse  -19.3%
+  uncapped study points +1..+3                   60-100  exp   59.4 z+0.10   -1.1% | train   38-57    +2.9% | held   14-25    -1.5% | NOW    8-18   -14.7% | up 1/4 | 1pt worse   -3.7%
+  uncapped study points +3..+6                   63-92   exp   56.9 z+1.03   +7.2% | train   32-53    -0.8% | held   21-23   +24.6% | NOW   10-16    +4.2% | up 3/4 | 1pt worse   +4.3%
+  uncapped study points +6..+9                   12-17   exp   10.1 z+0.74  +30.8% | train    5-12    -2.1% | held    7-3   +112.7% | NOW    0-2   -100.0% | up 2/4 | 1pt worse  +26.5%
+  uncapped study points +9..+99                   2-1    exp    0.8 z+1.49 +148.3% | train    1-1    +57.5% | held    1-0   +330.0% | NOW       -       | up 2/2 | 1pt worse +139.2%
+  -- how many parts fire on a dog, and does MORE agreement mean more?
+  0-0 parts for                                  63-133  exp   68.6 z-0.85  -11.5% | train   25-71   -27.7% | held   17-37   -11.5% | NOW   21-25   +22.3% | up 2/4 | 1pt worse  -14.0%
+  0-0 parts against                              97-166  exp   97.6 z-0.08   -1.8% | train   57-98    -1.1% | held   27-38   +13.0% | NOW   13-30   -26.7% | up 1/4 | 1pt worse   -4.5%
+  1-1 parts for                                  86-208  exp  106.1 z-2.47  -21.9% | train   47-113  -21.1% | held   24-47    -9.2% | NOW   15-48   -38.1% | up 0/4 | 1pt worse  -24.0%
+  1-1 parts against                              88-163  exp   90.5 z-0.33   -4.3% | train   39-83   -12.0% | held   33-45   +15.8% | NOW   16-35   -16.7% | up 1/4 | 1pt worse   -7.0%
+  2-2 parts for                                  84-119  exp   73.3 z+1.59  +11.0% | train   42-65    +2.7% | held   30-34   +31.4% | NOW   12-20    -2.2% | up 2/4 | 1pt worse   +7.9%
+  2-2 parts against                              45-112  exp   54.6 z-1.63  -20.1% | train   23-65   -32.1% | held   15-25    +6.7% | NOW    7-22   -20.5% | up 1/4 | 1pt worse  -22.4%
+  3-3 parts for                                  36-58   exp   34.0 z+0.43   +7.8% | train   21-34    +8.0% | held    9-11   +21.1% | NOW    6-13    -6.7% | up 2/4 | 1pt worse   +4.7%
+  3-3 parts against                              35-78   exp   37.9 z-0.59  -14.8% | train   14-45   -32.2% | held    8-17    -4.9% | NOW   13-16   +11.9% | up 1/4 | 1pt worse  -17.2%
+
+==================== ncaaf: 1521 dogs +100..+350, every dog  546-975  exp  527.4 z+1.01   -0.0%
+     train every dog  215-350  exp  197.6 z+1.56   +5.4%
+     held  every dog  116-227  exp  119.0 z-0.35   -7.3%
+     now   every dog  215-398  exp  210.8 z+0.36   -1.0%
+
+  part                   fires   avg | LIFTED (+)                         | CUT (-)                            | dir z: all / train / held / NOW | verdict
+  ctx.opp_won              944  +0.2 |  228-378  exp  212.4 z+1.34   +2.0% |  114-224  exp  113.5 z+0.06   -1.0% | +1.04 / +2.20 / +0.57 (205) / -0.83 (403) | noise
+  more.fades               497  -3.3 |         -                        |  170-327  exp  168.8 z+0.12   -2.0% | -0.12 / -0.76 / +1.22 (116) / -0.38 (185) | noise
+  ctx.won                  338  -3.0 |         -                        |  114-224  exp  113.5 z+0.06   -1.0% | -0.06 / +0.55 / +0.37 (88) / -0.90 (138) | noise
+  more.win_pct             279  +1.5 |  102-177  exp  100.0 z+0.25   -2.1% |         -                        | +0.25 / +0.50 / -0.20 (77) / +0.04 (78) | noise
+  more.last_margin         257  +2.0 |   96-161  exp   92.9 z+0.41   +1.2% |         -                        | +0.41 / +0.24 / -0.02 (72) / +0.45 (99) | noise
+  more.record              257  -2.0 |         -                        |   85-172  exp   84.0 z+0.13   -2.1% | -0.13 / -1.48 / +1.03 (40) / +0.50 (125) | noise
+  int_unlucky              221  +2.0 |   97-124  exp   77.7 z+2.75  +24.2% |         -                        | +2.75 / +2.26 / +0.44 (37) / +1.69 (80) | SHARP
+  yard_lucky               197  -1.0 |         -                        |   65-132  exp   69.9 z-0.74  -10.2% | +0.74 / +0.26 / +1.74 (41) / -0.32 (83) | noise
+  form_state               176  +1.2 |   40-59   exp   34.1 z+1.26  +13.2% |   20-57   exp   27.3 z-1.75  -26.1% | +2.10 / +2.09 / +0.41 (29) / +0.91 (76) | SHARP
+  big_cover                113  -2.0 |         -                        |   32-81   exp   39.9 z-1.57  -21.9% | +1.57 / +1.48 / +0.80 (25) / +0.42 (42) | ok
+  more.conservative        108  -2.0 |         -                        |   53-55   exp   39.7 z+2.68  +28.5% | -2.68 / -2.35 / -0.20 (34) / -2.04 (30) | WRONG WAY
+  more.bye                  92  +2.0 |   39-53   exp   31.5 z+1.67  +16.1% |         -                        | +1.67 / +2.50 / -1.78 (24) / +1.70 (30) | ok
+  more.fast                 39  -2.0 |         -                        |   12-27   exp   14.4 z-0.82  -24.8% | +0.82 / +0.35 / +0.85 (9) / +0.32 (11) | noise
+  fired_on                  31  -3.0 |         -                        |    6-25   exp    9.6 z-1.41  -36.8% | +1.41 / -1.82 / +2.30 (18) / +0.61 (9) | ok
+
+  -- THE GATE TEST (ncaaf gate 4.0): the dogs a part moved across the gate (dog_own_ok not asked - the score alone)
+  ctx.opp_won            LET IN   20-29   exp   19.1 z+0.25   +0.6% | KEPT OUT    2-2    exp    1.7 z+0.26   +3.0%
+  more.fades             LET IN         -                        | KEPT OUT    7-24   exp   11.4 z-1.64  -33.2%
+  more.last_margin       LET IN    7-17   exp    9.1 z-0.87  -15.3% | KEPT OUT         -                       
+  form_state             LET IN   10-13   exp    8.4 z+0.69   +9.2% | KEPT OUT    3-6    exp    3.2 z-0.13   +6.1%
+
+  -- STUDY_CAP (±6): binds UP on 5 (0%), DOWN on 92 (6%)
+  capped UP (the stack > +6)                      3-2    exp    1.6 z+1.36  +54.8% | train    1-1     +7.0% | held    1-1    +40.0% | NOW    1-0   +180.0% | up 3/3 | 1pt worse  +50.9%
+  capped DOWN (the stack < -6)                   28-64   exp   30.5 z-0.55   -9.9% | train    9-24   -22.2% | held    8-16    +1.7% | NOW   11-24    -6.4% | up 2/4 | 1pt worse  -12.7%
+  uncapped study points -99..-9                   0-5    exp    1.6 z-1.53 -100.0% | train       -       | held    0-5   -100.0% | NOW       -       | up 0/1 | 1pt worse -100.0%
+  uncapped study points -9..-6                   28-60   exp   29.2 z-0.27   -5.9% | train    9-25   -24.5% | held    8-11   +28.5% | NOW   11-24    -6.4% | up 2/4 | 1pt worse   -8.7%
+  uncapped study points -6..-3                   63-143  exp   68.6 z-0.84   -9.2% | train   22-46    -5.7% | held   11-32   -24.5% | NOW   30-65    -4.7% | up 1/4 | 1pt worse  -11.9%
+  uncapped study points -3..-1                   97-181  exp   97.3 z-0.03   -6.0% | train   34-61    -6.7% | held   28-46    -0.3% | NOW   35-74    -9.2% | up 0/4 | 1pt worse   -8.6%
+  uncapped study points -1..+1                  146-275  exp  143.4 z+0.27   -1.3% | train   70-108  +10.9% | held   24-73   -30.2% | NOW   52-94    +2.8% | up 2/4 | 1pt worse   -4.2%
+  uncapped study points +1..+3                  131-210  exp  121.5 z+1.09   +6.9% | train   42-73    +5.3% | held   23-44    -6.6% | NOW   66-93   +13.8% | up 3/4 | 1pt worse   +3.9%
+  uncapped study points +3..+6                   77-97   exp   63.4 z+2.17  +14.3% | train   37-35   +33.8% | held   20-15   +47.8% | NOW   20-47   -24.2% | up 3/4 | 1pt worse  +11.3%
+  uncapped study points +6..+9                    4-4    exp    2.6 z+1.08  +28.0% | train    1-2    -28.7% | held    2-1    +76.7% | NOW    1-1    +40.0% | up 3/4 | 1pt worse  +24.8%
+  uncapped study points +9..+99                -
+  -- how many parts fire on a dog, and does MORE agreement mean more?
+  0-0 parts for                                 142-281  exp  142.6 z-0.06   -3.8% | train   54-95    +4.0% | held   31-72   -12.2% | NOW   57-114   -5.6% | up 1/4 | 1pt worse   -6.6%
+  0-0 parts against                             185-309  exp  174.1 z+1.04   +2.8% | train   75-109  +13.7% | held   42-63    +7.7% | NOW   68-137   -9.5% | up 2/4 | 1pt worse   -0.1%
+  1-1 parts for                                 227-460  exp  237.2 z-0.83   -6.6% | train   74-161  -10.2% | held   49-95    -8.5% | NOW  104-204   -3.1% | up 1/4 | 1pt worse   -9.3%
+  1-1 parts against                             158-264  exp  147.3 z+1.11   +2.1% | train   62-102   +4.5% | held   32-68   -13.5% | NOW   64-94    +9.4% | up 2/4 | 1pt worse   -0.8%
+  2-2 parts for                                 156-204  exp  129.2 z+2.98  +14.8% | train   74-86   +20.0% | held   32-51    +2.4% | NOW   50-67   +16.5% | up 4/4 | 1pt worse  +11.7%
+  2-2 parts against                             121-225  exp  119.3 z+0.19   -2.7% | train   51-73    +9.8% | held   24-52   -14.2% | NOW   46-100   -7.4% | up 2/4 | 1pt worse   -5.5%
+  3-3 parts for                                  20-28   exp   17.5 z+0.75  +16.5% | train   13-7    +87.6% | held    4-8    -11.2% | NOW    3-13   -51.6% | up 2/4 | 1pt worse  +13.2%
+  3-3 parts against                              57-102  exp   53.8 z+0.55   +4.9% | train   18-40   -12.3% | held   13-23    +7.2% | NOW   26-39   +19.0% | up 2/4 | 1pt worse   +1.8%
+  4-5 parts against                              25-74   exp   32.5 z-1.63  -21.0% | train    9-26   -20.3% | held    5-20   -42.1% | NOW   11-28    -8.2% | up 1/4 | 1pt worse  -23.5%
+
+cells read: 209

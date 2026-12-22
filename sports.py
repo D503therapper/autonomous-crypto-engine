@@ -2256,7 +2256,14 @@ def dog_score_base(c):
 
 
 def dog_score(c):
-    """How much the analysis likes a dog (points of win chance over its price, give or take what 9/30's studies found):
+    """dog_score_parts with the study angles' sum capped at ±STUDY_CAP (the owner, 10/2: "I don't want the engine to
+    overweight these" - the angles overlap; their sum is capped)."""
+    base, sc = dog_score_parts(c)
+    return base + max(-STUDY_CAP, min(STUDY_CAP, sc - base))
+
+
+def dog_score_parts(c):
+    """-> (the engine's own read's part, the whole uncapped score). How much the analysis likes a dog (points of win chance over its price, give or take what 9/30's studies found):
     the engine's own read vs the price, then - playoffs: facing a favorite that just lost the last game of the series
     (baseball 50% / -14%; NBA / NHL desperate favorites -15% / -19%), or we just lost it; hockey: the money ran away
     from the dog (lost every season since 2023, -6%) or came in on it (+6% / +15% 2 of 3); the books overprice a
@@ -2273,7 +2280,8 @@ def dog_score(c):
     #  dogs: -7.3 points vs its price inside own-read buckets, the wrong sign. Off.)
     d = c.get("drift") or 0.0                            # + = the money ran away from this side since the open:
     if c.get("league") in ("nhl", "nfl", "ncaaf", "nba") and d >= 0.02:   # those dogs lost - NFL -40%, college
-        sc -= 4                                          # football -9%, NBA -8%, hockey -6% every season (baseball: even)
+        sc -= nba_drift_pts(c) if c.get("league") == "nba" else 4   # football -9%, NBA -8%, hockey -6% every season
+        #                                                  (baseball: even; 🧾 12/22 audit: the NBA's -4 is -1 from 12/23)
     pdo = c.get("pdo")                                   # hockey puck luck (last 10): the books over-rate a lucky
     if pdo is not None:                                  # team - an unlucky dog -0.9% vs a lucky one -10.3% (sports_form)
         sc += 2 if pdo <= sports_form.PDO_BAD else -3 if pdo >= sports_form.PDO_GOOD else 0
@@ -2320,15 +2328,14 @@ def dog_score(c):
         if c.get("odds", 0) >= NHL_LONG_DOG:             # (10/17 study: NHL dogs +220..+260 -25.7% on 494, 0 of 9
             sc -= NHL_LONG_DOG_W                         # seasons up; +300..+350 blind 4-52 - the long hockey dog is
             #                                              the money pit; college / NFL long dogs = just the vig)
-        if hot_dog(c):                                   # (10/29 ten hockey studies: a hockey dog on a 3+ game win streak
+        if hot_dog(c) and not nhl_hot_dog_off(c):        # (10/29 ten hockey studies: a hockey dog on a 3+ game win streak
             sc -= NHL_HOT_DOG_W                          #  -10.5% train / -13.3% held out, 1 of 4 seasons up - the public
             #                                              pays up for the hot team; sports_form.HOT_DOG_FADE)
         k = c.get("key_edge")
         if k is not None and not c.get("hot_key"):       # (10/2 study: 93% of hot_key dogs got this too - -5 stacked,
             #                                              the data says ~-2 in all: one or the other, never both)
             sc += -2 if k >= 0.4 else 1 if k <= -0.4 else 0
-    return base + max(-STUDY_CAP, min(STUDY_CAP, sc - base))   # (the owner, 10/2: "I don't want the engine to
-    #                                                             overweight these" - the angles overlap; their sum is capped)
+    return base, sc                                      # (dog_score caps the studies' sum - STUDY_CAP)
 
 
 NHL_LONG_DOG, NHL_LONG_DOG_W = 220, 3   # hockey dogs +220 and longer: -3 on the dog score (a weight, 10/17)
@@ -2889,8 +2896,8 @@ def nba_dog_weights(c):
     n = c.get("season_games")
     if c.get("home") and n is not None and NBA_DOG_HOME_FADE[0] <= n + 1 <= NBA_DOG_HOME_FADE[1]:
         sc -= w
-    if (mo.get("last_margin") or 0) >= 15:
-        sc -= w
+    if (mo.get("last_margin") or 0) >= 15 and not nba_off15_off(c):   # (🧾 12/22 audit: off from the 12/23 games -
+        sc -= w                                                        #  the dog off a 15+ win beat its price)
     if (mo.get("opp_trip_game") or 0) >= 4:
         sc -= w
     if c.get("home") and (mo.get("home_after_trip") or 0) >= 4:
@@ -3167,7 +3174,7 @@ def dog_spots(c):
                "coach's first season": 3,    # an NFL dog in its coach's first season with the team: -16% (-26% last 3)
                "losing streak": 3,           # a college dog on a 3+ game losing streak: -15% (-21% early)
                }.get(f, 0)    # (Thursday night: no fade - the owner, 10/1; a small, noisy sample)
-    if lg == "ncaaf" and (mo.get("conservative") or mo.get("fast")):
+    if lg == "ncaaf" and (mo.get("conservative") or mo.get("fast")) and not ncaaf_style_off(c):
         sc -= 2                    # college coaching style: conservative 4th downs / fast pace dogs -11%, 0 of 5
     if lg == "mlb" and mo.get("series_blowout"):
         sc += 3                    # MLB playoffs: lost to THIS team by 5+ last game: +27.5% on 37 (6 of 8) - thin
@@ -3940,20 +3947,240 @@ def forced_best(cands, used, iso=None):
     return max(pool, key=lambda c: (round(rank_p(c), 3), c["edge"]))
 
 
+AUDIT_1222_FROM = "2026-12-23"   # 🧾 12/22 - THE FULL ENGINE AUDIT (the owner, 12/22: "Engine been getting killed and draining
+#   units. We need Fable to do a full audit, run as many studies and analysis on all angles, and we have to do better and
+#   be more sharp" / "Wire in whatever Fable finds, don't ask me"; results/studies/audit_1222/ README + A_record / B_reads /
+#   C_market; SPORTS_FINDINGS "12/22 - FULL AUDIT"). WHAT WAS WRONG: since 10/25 the engine is 123-129, +0.2u on 219u
+#   (December -8.8u); hockey is +13.0u and its weighed read is the one sharp read on the board (slope 1.0 in train, held
+#   and this season); everything else won exactly what its prices said (88 wins against 87.8 expected) and paid the vig.
+#   The board beat the close by half a point - under the 2 points of vig a bet pays. Every switch below is dated (a game
+#   on / after its Pacific day), None = off (the rule before), each size STAMPED at the post - a posted pick keeps its
+#   units, nothing posted is touched.
+#
+#   THE SIZE CAPS (pk["cap_1222"] = {"u", "why"}, stamped by mark_audit_1222 / mark_solo_price; units_for reads it):
+OWN_GAP_CAP_FROM = AUDIT_1222_FROM   # (1) A PLAY THE RAW OWN READ LOVES IS ½u. A board moneyline whose OWN read sits
+OWN_GAP_CAP = 0.06                   #     6c+ on the dollar over its price (leg edge_own) went 4-22-1, -16.2u on 27u live
+OWN_GAP_CAP_UNITS = 0.5              #     (the prices expected 10.0 wins, z -2.45; from 11/13: 0-7-1) while the plays whose
+#     own read sat UNDER the price went 58-47, +17.5u. Not found here - the fourth look at one fact: the 11/12 calibration
+#     ("the ratings read's gap to the close knows nothing"), the 11/17 sizing study (the ½u plays the raw read loves held
+#     out -5.8%), the Lock's big-gap rule (10/30), and part B's s1 (the raw read's slope against the close is 0.00 in
+#     every league; live picks 8+ points over 3-14). The home dog leak is the same bets (home dogs with the own read 6c+
+#     over 2-13, -10.5u; the other home dogs 11-12, +4.3u). A CAP, not a block: the play still posts on its own gate.
+#     Its record: audit_cap_record(picks, "own") - read at 40 graded; the capped plays at or over their prices' expected
+#     wins = the five checks for the size back.
+LONG_DOG_CAP_FROM = AUDIT_1222_FROM  # (2) NOTHING AT +200 OR LONGER ABOVE ½u. Live 1-19, -13.3u on 15u (expected 5.6,
+LONG_DOG_CAP_ODDS = 200              #     z -2.3). It BEAT the close (+1.40 points) - so by the test it is luck, and it is
+LONG_DOG_CAP_UNITS = 0.5             #     NOT cut: but the replay's "+60.8%" for the band is 2.8 standard errors from what
+LONG_DOG_CAP_JUDGE = 40              #     happened and no size may stand on it. 13 of the 20 were kinds since paused; what
+#     still posts past +200 above ½u is the college hoops slot dog at 1u (1-3), the college football Dog past +150 (1u)
+#     and a 2u 💎 max play at any dog price. ½u until LONG_DOG_CAP_JUDGE live bets at +200..+350 are graded
+#     (audit_cap_record(picks, "long")); the Monday review reads it.
+SOLO_PRICE_CAP_FROM = AUDIT_1222_FROM   # (3) A PRICE NO SECOND SOURCE LISTS IS 1u AT MOST. The second look (sports_verify)
+SOLO_PRICE_CAP_UNITS = 1.0              #     found no listing for the game on 15 of 131 posts (C Michigan +136 went up 2u on
+#     one book's number, 12/5); with the 6 a second source priced differently they went 10-11, -1.0u. Stamped in
+#     rule_check right after the second look, only when that source ANSWERED for the league (a quiet source caps nothing).
+#
+#   THE PAUSE:
+NCAAB_GAP_OFF_FROM = AUDIT_1222_FROM    # ⏸️ THE 🔍 COLLEGE HOOPS GAP PLAY IS PAUSED (its football twin has been since 11/13).
+#     Live 0-3, -5.0u, all home dogs; its own replay on the board today's code builds is 14-17, +0.4% (the +22.6% it was
+#     wired on was the 2018-25 close with walk-forward ratings); it is the purest "own read far over the price" bet on the
+#     board (leak 1) and the efficiency read's gap to the close has not shown up this season (college hoops own read's
+#     slope +0.76 train / +0.13 held / -0.17 now). A dog it would have posted still goes up through the dog slot when the
+#     dog READ likes it (the ratings are +2 / +4 of that read - a weight in a sum). None = on again; its judge-at-50
+#     record stands where it is.
+#
+#   THE WEIGHTS THAT COME OFF (part B - every dog-score part against the close on 51,792 replay sides, train / held /
+#   this season; each only ever LOWERED a dog's read, so taking it off lets no fade go):
+NBA_OFF15_OFF_FROM = AUDIT_1222_FROM    # 🏀 THE NBA DOG "OFF A 15+ WIN" -2 IS OFF: 179-250 where the close expected 158.0
+#     (z +2.1 THE WRONG WAY); judged noise on train alone, then z -3.6 on the seasons it never saw; this season 22-14.
+NBA_DRIFT_SOFT_FROM = AUDIT_1222_FROM   # 🏀 THE NBA "MONEY RAN AWAY" -4 IS -1: the biggest weight on the NBA board fires on
+NBA_DRIFT_PTS_1222 = 1                  #     45% of NBA dogs and is noise at the close (494-929 where the close expected
+#     494.6; train / held / now z -0.2 / +0.6 / -0.5); with two -2s it kept 79-100 (+23.9%, 4 of 4 seasons) under the NBA
+#     floor's gate and the cap bound DOWN on 31% of NBA dogs. NOT off: live it reads the open -> 8 AM move, the replay
+#     the open -> close - a rig that cannot see what the weight sees does not clear a cut. -1 with a judge: tracker tag
+#     "NBA dog the money left 2+ since the open, the 8 AM price (the -1's judge)" at 60 graded - over +5% = off,
+#     -15% or worse = the five checks for more. Hockey, the NFL and college football keep the -4 (hockey's holds live:
+#     31-68).
+NHL_HOT_DOG_OFF_FROM = AUDIT_1222_FROM  # 🏒 THE HOT HOCKEY DOG -2 IS OFF: 148-215 where the close expected 149.3 on the
+#     replay (dir z +0.1; held -0.7, now -0.6) and its own live tracker tag is 15-10, +31.6% - a fade that is winning.
+#     Three sources agree it is not a fade. The tag keeps logging (sports_leads).
+NCAAF_STYLE_OFF_FROM = AUDIT_1222_FROM  # 🏈 COLLEGE FOOTBALL'S "CONSERVATIVE / FAST COACH" -2 IS OFF: 53-55 where the close
+#     expected 39.7 (z -2.7 the wrong way; train -2.4, unseen -1.5). The season is over - it is off for the bowls left
+#     and next season's file.
+#
+#   ONE PLAY A SIDE READS THE EARLY BOX:
+EARLY_ONE_SIDE_FROM = AUDIT_1222_FROM   # the 11/18 rule ("never the same bet twice") stopped at the board: a Lock / Dog /
+#     value play could still double a side we already held as an early play (four doubled game-sides, -3.2u on 6u). From
+#     this day a game we are in early takes no board pick of any kind (the Monday / Thursday night football pick keeps
+#     its own rule - every game those nights gets its pick). This also keeps the 8 AM board off a stack play posted the
+#     night before (sports_early.stack_night).
+#
+#   STAYS, ON PURPOSE (the audit asked and the answer was no): every gate (no band just under one clears both halves, a
+#   placebo and this season); hockey's sizes; the stack play's gate, cap and sizes (the one kind with 40+ bets that wins
+#   AND beats the close - its change is WHEN it posts, sports_early.stack_night); 8 AM for every moneyline (dogs lengthen
+#   overnight and shorten after 8 AM - the board bets the bottom of the U); no "the market moved against it" filter
+#   (live 20-37, the replay's 1,120 picks run the other way). TRACKER ONLY (sports_leads.audit_1222_tags): the hockey
+#   Lock-grade ROAD favorite (-12.7% on 98, down in all three periods - no placebo behind it), the gated hockey dog by its
+#   UNCAPPED study stack (9+ 63-41 against 116-121 under it - in sample, this season 5-7), the NFL dog facing a 65%+ team
+#   (58-164 against 76.8), the sub-.400 dog at a 65%+ team, the football favorite the money left 3+ points.
+
+
+def _on_1222(frm, c):
+    """Is this side / leg's Pacific game day on / after a 12/22 audit switch (None = off; no start = the old rule)?"""
+    return bool(frm and (pt_day(c) or "") >= frm)
+
+
+def nba_off15_off(c):
+    """🏀 (12/22 audit) the NBA dog's "off a 15+ win" -2 is off for this game?"""
+    return _on_1222(NBA_OFF15_OFF_FROM, c)
+
+
+def nba_drift_pts(c):
+    """🏀 The points an NBA dog loses when the money ran 2+ points away since the open: NBA_DRIFT_PTS_1222 from
+    NBA_DRIFT_SOFT_FROM (the 12/22 audit), 4 before."""
+    return NBA_DRIFT_PTS_1222 if _on_1222(NBA_DRIFT_SOFT_FROM, c) else 4
+
+
+def nhl_hot_dog_off(c):
+    """🏒 (12/22 audit) the hot hockey dog's -2 is off for this game?"""
+    return _on_1222(NHL_HOT_DOG_OFF_FROM, c)
+
+
+def ncaaf_style_off(c):
+    """🏈 (12/22 audit) the college coaching-style -2 is off for this game?"""
+    return _on_1222(NCAAF_STYLE_OFF_FROM, c)
+
+
+def early_one_side(iso):
+    """🧾 (12/22 audit) does the one-play-a-side rule read the early box on this Pacific day?"""
+    return bool(EARLY_ONE_SIDE_FROM and (iso or "") >= EARLY_ONE_SIDE_FROM)
+
+
+def audit_cap(pk):
+    """🧾 The 12/22 audit's size cap STAMPED on a pick when it posted (pk["cap_1222"]["u"]) - None without one. A stamp
+    on a lean, a parlay or the owner's own post is ignored."""
+    c = pk.get("cap_1222")
+    if not isinstance(c, dict) or pk.get("lean") or pk.get("kind") in PARLAY_KINDS or pk.get("owner_post"):
+        return None
+    try:
+        u = float(c.get("u"))
+    except (TypeError, ValueError):
+        return None
+    return u if u > 0 else None
+
+
+def audit_cap_why(leg, iso):
+    """Every cap the 12/22 audit puts on a NEW moneyline leg for this Pacific day -> [(cap units, tag, words)]: "own"
+    (the raw own read OWN_GAP_CAP+ over the price), "long" (a dog at +LONG_DOG_CAP_ODDS or longer). [] = none."""
+    if leg.get("market", "ml") != "ml":
+        return []
+    out = []
+    if OWN_GAP_CAP_FROM and (iso or "") >= OWN_GAP_CAP_FROM and (leg.get("edge_own") or 0) >= OWN_GAP_CAP - 1e-9:
+        out.append((OWN_GAP_CAP_UNITS, "own", f"the raw own read {OWN_GAP_CAP:.0%}+ over the price - never above "
+                                               f"{OWN_GAP_CAP_UNITS:g}u"))
+    if LONG_DOG_CAP_FROM and (iso or "") >= LONG_DOG_CAP_FROM and (leg.get("odds") or 0) >= LONG_DOG_CAP_ODDS:
+        out.append((LONG_DOG_CAP_UNITS, "long", f"a dog at +{LONG_DOG_CAP_ODDS} or longer - never above "
+                                                 f"{LONG_DOG_CAP_UNITS:g}u"))
+    return out
+
+
+def mark_audit_1222(new, iso):
+    """🧾 (12/22 audit) stamp the size caps on the unit picks posted in THIS run (single-leg, open, never a lean, never
+    the owner's own post, never a pick already up). Returns the picks whose size the stamp really lowered."""
+    out = []
+    for pk in new or []:
+        legs = pk.get("legs") or []
+        if pk.get("lean") or pk.get("status") != "open" or len(legs) != 1 or pk.get("owner_post") \
+                or pk.get("units_posted") is not None or pk.get("kind") in PARLAY_KINDS or pk.get("cap_1222"):
+            continue
+        hits = audit_cap_why(legs[0], pk.get("date") or iso)
+        if not hits:
+            continue
+        before = units_for(pk)
+        low = min(hits, key=lambda x: x[0])
+        pk["cap_1222"] = {"u": low[0], "why": low[2], "tags": sorted(t for _, t, _ in hits), "was": before}
+        if before and before > low[0]:
+            out.append(pk)
+    return out
+
+
+def mark_solo_price(pk, leg, res, rows=None):
+    """🧾 (12/22 audit) a pick posted THIS run whose game NO second source lists is 1u at most: stamps cap_1222 (keeps a
+    smaller cap already on it). Only when the second source answered for the league (`rows`: this run's reads - a quiet
+    source caps nothing) and the answer was "no second source lists this game". True when the stamp lowered the size."""
+    if not SOLO_PRICE_CAP_FROM or (pk.get("date") or "") < SOLO_PRICE_CAP_FROM or not isinstance(res, dict) \
+            or res.get("ok") is not None or not str(res.get("why") or "").startswith("no second source lists this game"):
+        return False
+    if pk.get("lean") or pk.get("owner_post") or pk.get("units_posted") is not None or pk.get("kind") in PARLAY_KINDS:
+        return False
+    if rows is not None and not rows.get(leg.get("league")):
+        return False
+    before = units_for(pk)
+    cur = pk.get("cap_1222") if isinstance(pk.get("cap_1222"), dict) else None
+    if cur and (cur.get("u") or 99) <= SOLO_PRICE_CAP_UNITS:
+        cur["tags"] = sorted(set(cur.get("tags") or []) | {"solo"})
+        return False
+    pk["cap_1222"] = {"u": SOLO_PRICE_CAP_UNITS, "why": "no second source lists this game - never above "
+                                                        f"{SOLO_PRICE_CAP_UNITS:g}u", "tags": ["solo"], "was": before}
+    return bool(before and before > SOLO_PRICE_CAP_UNITS)
+
+
+def audit_cap_record(picks, tag):
+    """The capped plays' own record (graded, pushes out) -> {"won", "lost", "units"} for one cap tag ("own" / "long" /
+    "solo") - the judge the Monday review reads (LONG_DOG_CAP_JUDGE graded for "long")."""
+    w = l_ = 0
+    net = 0.0
+    for p in picks or []:
+        c = p.get("cap_1222")
+        if not isinstance(c, dict) or tag not in (c.get("tags") or []) or p.get("status") not in ("won", "lost") or not p.get("legs"):
+            continue
+        u = units_for(p) or 0
+        if p["status"] == "won":
+            w, net = w + 1, net + u * (_dec(p["legs"][0]["odds"]) - 1)
+        else:
+            l_, net = l_ + 1, net - u
+    return {"won": w, "lost": l_, "units": round(net, 2)}
+
+
+def dog_stack_raw(c):
+    """The study angles' sum on a dog BEFORE STUDY_CAP (dog_score = the own read + this, capped at ±STUDY_CAP) - for the
+    tracker only (12/22 audit, part B s6: the cap hides a dose among the gated hockey dogs - a LEAD). None unread."""
+    try:
+        base, sc = dog_score_parts(c)
+        return round(sc - base, 2)
+    except Exception:                                        # noqa: BLE001 - a tracker read never breaks the board
+        return None
+
+
 def units_for(pk):
     """How many units a pick gets - the ENGINE decides, by its edge (the sizing study). A lean or a parlay: 0 (the
     picks in a parlay carry their own - leg_units). ⭐ The engine's best pick (11/4) carries BEST_MIN_UNITS at least - till
     BEST_HONEST_FROM (11/24): from there its own size, 2u when stamped best_2u (best_min_units)."""
     u = _units_base(pk)
     m = best_min_units(pk)                                   # (💰 11/17: 2u on a ⭐ stamped best_2u at the post, else 1u)
-    if pk.get("best") and not pk.get("lean") and (pk.get("date") or "") >= BEST_FROM and u and u < m \
-            and not (pk.get("units") is not None and pk.get("status") in ("won", "lost", "push", "void")):
-        return m                                             # (a graded pick keeps the units it was graded at)
-    return u
+    graded = pk.get("units") is not None and pk.get("status") in ("won", "lost", "push", "void")
+    if pk.get("best") and not pk.get("lean") and (pk.get("date") or "") >= BEST_FROM and u and u < m and not graded:
+        u = m                                                # (a graded pick keeps the units it was graded at)
+    cap = audit_cap(pk)                                      # 🧾 12/22 FULL AUDIT: a size cap STAMPED at the post (the raw
+    if cap is not None and u and u > cap and not graded \
+            and not (pk.get("units_posted") is not None and (pk.get("date") or "") >= KEEP_UNITS_FROM):   # own read 6c+ over
+        return cap                                           #    the price / a dog at +200 or longer: ½u; a price no second
+    return u                                                 #    source lists: 1u) - the ⭐ never raises past it
 
 
 def _units_base(pk):
-    """units_for without the ⭐ raise - the unit system's own size."""
+    """units_for without the ⭐ raise - the unit system's own size, under the 12/22 audit's cap when one was stamped at
+    the post (so the ⭐'s size rules read the size the play really carries)."""
+    u = _units_uncapped(pk)
+    cap = audit_cap(pk)
+    if cap is not None and u and u > cap and not (pk.get("units") is not None and pk.get("status") in ("won", "lost", "push", "void")) \
+            and not (pk.get("units_posted") is not None and (pk.get("date") or "") >= KEEP_UNITS_FROM):
+        return cap
+    return u
+
+
+def _units_uncapped(pk):
+    """The unit system's own size before any stamped cap."""
     kind, legs = pk.get("kind"), pk.get("legs") or []
     if kind in PARLAY_KINDS or not legs:
         return 0
@@ -8913,6 +9140,8 @@ def gap_plays(cands, avoid):
         if c.get("league") == "ncaab":
             if str(c.get("start") or "")[:10] < NCAAB_GAP_FROM:
                 continue
+            if NCAAB_GAP_OFF_FROM and pt_day(c) >= NCAAB_GAP_OFF_FROM:
+                continue                                     # ⏸️ (12/22 full audit: the college HOOPS 🔍 play is paused)
             read, backed = ncaab_gap_read(c)
             if read is None or not backed:
                 continue                                     # (the ratings have the favorite better: +14% train, -14% held)
@@ -11110,6 +11339,9 @@ def rule_check(picks, new, iso, games=None, day=None, now=None, injuries=None, r
             try:
                 import sports_verify
                 r2 = sports_verify.stamp(l, games, now, price_rows)
+                if mark_solo_price(pk, l, r2, price_rows):   # 🧾 12/22 audit: no second source lists the game - 1u at most
+                    print(f"   🧾 size cap: {l.get('team')} {l.get('odds')} - {units_for(pk):g}u (no second source lists "
+                          f"this game - never above {SOLO_PRICE_CAP_UNITS:g}u)", flush=True)
                 if r2 is not None and rep:
                     rep[-1]["checks"]["price_2nd"] = ("pass" if r2.get("ok") is True else
                                                       f"warn: {r2.get('why') or 'no second source'}")
@@ -11195,6 +11427,9 @@ def sizing_check(new):
             want = (0.5, UNIT_MAX) if not pk.get("lean") else (0, 0)   # (10/25 sweep: the 5u max play, was 10)
         if want and pk.get("best") and (pk.get("date") or "") >= BEST_FROM and not pk.get("lean"):
             want = (max(want[0], best_min_units(pk)), max(want[1], best_min_units(pk)))   # ⭐ the engine's best pick: 1u at least (💰 11/17: 2u stamped)
+        cap_ = audit_cap(pk)                                 # 🧾 12/22 audit: a size cap stamped at the post
+        if want and cap_ is not None and not (pk.get("owner_post") and pk.get("units") is not None):
+            want = (min(want[0], cap_), min(want[1], cap_))
         if want and not want[0] <= u <= want[1]:
             out.append(f"sizing: {k} {l.get('team')} {l.get('odds')} at {u:g}u - the unit system says "
                        f"{want[0]:g}u" + (f"-{want[1]:g}u" if want[1] != want[0] else ""))
@@ -11411,11 +11646,16 @@ def post_board(games, model, picks, now, day, force=False):
     try:                                                     # ⏰ ...or in a game we got in EARLY on (the owner, 9/30:
         import sports_early                                  # an early play can be a daily pick too - never against it)
         early_gids = set()
-        for gid, side in early_sides(sports_early.load().get("picks") or []).items():
+        early_stack_n = 0
+        e_rows = sports_early.load().get("picks") or []
+        for gid, side in early_sides(e_rows).items():
             ours.setdefault(gid, side)
             early_gids.add(gid)
+        early_stack_n = sports_early.stack_night_count(e_rows, iso)   # 🌙 12/22: the night-before stack plays count
+        #                                                               toward the night's cap
     except Exception as e:                                   # noqa: BLE001
         early_gids = set()
+        early_stack_n = 0
         print(f"early plays (board side check) failed: {e}")
     cands = [c for c in cands if ours.get(c["game_id"], c["side"]) == c["side"]]
     all_cands = [c for c in all_cands if ours.get(c["game_id"], c["side"]) == c["side"]]
@@ -11497,6 +11737,8 @@ def post_board(games, model, picks, now, day, force=False):
             continue                                          # enough for today - accuracy over volume
         avoid = {l["game_id"] for p in picks if p["date"] == iso and p["status"] != "waiting" and p["kind"] not in ("eight", "four")
                  for l in p["legs"]}
+        if early_one_side(iso):                               # 🧾 12/22 audit: ONE PLAY A SIDE reads the early box too -
+            avoid |= early_gids                               #    a Lock / Dog never doubles a bet we already hold early
         fixed = {k: posted[k]["legs"] for k in ("lock", "dog", "two", "three")          # build on what's still up
                  if k in posted and posted[k].get("status") == "open" and posted[k].get("legs")}   # (never a graded one)
         best = make_board(cands, lock_game, allow_lean=replacing, avoid=avoid, fixed=fixed).get(kind)
@@ -11644,7 +11886,7 @@ def post_board(games, model, picks, now, day, force=False):
             #                                                  second pick, and the slot's second dog of the night never posted)
             pool = (lambda cands_, used_, r_=room_, t_=twin: ncaab_play_plays(
                 [c for c in cands_ if c["game_id"] not in t_ or c["side"] == t_[c["game_id"]]], used_, tuple(r_), r_))
-        room = cap - sum(posted_kind(p) == kind for p in today_)   # (10/24 audit: a 🔍 / dog_play is saved as kind "play"
+        room = cap - sum(posted_kind(p) == kind for p in today_) - (early_stack_n if kind == "stackplay" else 0)   # (10/24 audit: a 🔍 / dog_play is saved as kind "play"
         #                                                        with its tag - counted by the tag, or the cap never bit)
         if kind == "ncaabmax":                                 # 💎 (a Lock of the Day carrying the label is the night's one)
             room = cap - sum(bool(p.get("ncaab_max")) for p in today_)
@@ -11664,6 +11906,8 @@ def post_board(games, model, picks, now, day, force=False):
         used = {l["game_id"] for p in today_ for l in p["legs"]}
         if twin:
             used -= set(twin)                                # (the gap play's game stays open to the dog slot - same side only)
+        if early_one_side(iso):                               # 🧾 12/22 audit: ONE PLAY A SIDE reads the early box - no
+            used |= early_gids                                #    board pick of any kind on a game we already hold early
         if kind in ("lean", "floor", "nbafloor"):             # (10/20, the owner: "Marshall is a lean and we also have
             used |= early_gids                                #  units on Marshall in an early play - this can't be": a
             #                                                   game we're already in early never gets a no-units lean;
@@ -11799,6 +12043,9 @@ def post_board(games, model, picks, now, day, force=False):
     for f21 in mark_fallback_1221(new, iso):                  # 🏒 12/21: a hockey Dog through the fallback posted this run - ½u
         print(f"   🏒 hockey Dog through the fallback {f21['legs'][0].get('team')} {f21['legs'][0].get('odds')} (dog score "
               f"{f21['legs'][0].get('dog_score')}, under the gate of {NHL_DOG_GATE:g}): {units_for(f21):g}u (the 12/21 size - was 2u)")
+    for a22 in mark_audit_1222(new, iso):                     # 🧾 12/22 FULL AUDIT: the size caps, stamped at the post
+        print(f"   🧾 size cap: {a22['legs'][0].get('team')} {a22['legs'][0].get('odds')} - {units_for(a22):g}u "
+              f"({a22['cap_1222']['why']})")
     if opening and iso >= BEST_FROM:                          # ⭐ THE ENGINE'S BEST PICK (the owner, 11/4): the opening
         best = mark_best(picks, iso)                         # board's best unit play gets the star (1u at least)...
         if best is None and cands and iso < NO_FORCED_BEST_FROM:   # ...and (till 11/11) a day with no unit play at all posted the surest
