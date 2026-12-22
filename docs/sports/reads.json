@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-22T22:06Z",
+ "updated": "2026-12-22T22:22Z",
  "games": [
   {
    "id": "ncaab:401911387",
@@ -526,6 +526,21 @@
    }
   },
   {
+   "id": "ncaaf:401874410",
+   "league": "ncaaf",
+   "emoji": "\ud83c\udfc8",
+   "sport": "College Football",
+   "season": "playoffs",
+   "start": "2026-12-22T22:00Z",
+   "away": "Toledo",
+   "home": "GA Southern",
+   "h1": null,
+   "why": "started",
+   "done": false,
+   "board": null,
+   "lean": null
+  },
+  {
    "id": "ncaab:401912219",
    "league": "ncaab",
    "emoji": "\ud83c\udfc0",
@@ -673,7 +688,7 @@
     "opp": "San Diego St",
     "market": "spread",
     "line": 27.5,
-    "odds": -111,
+    "odds": -107,
     "p": 0.507,
     "win_p": 0.017,
     "reasons": [
@@ -1086,7 +1101,7 @@
    "emoji": "\ud83c\udfd2",
    "h1": {
     "team": "Devils",
-    "p": 0.4,
+    "p": 0.395,
     "tie": 0.297,
     "name": "1st period"
    },
@@ -1103,8 +1118,8 @@
     "market": "spread",
     "line": 1.5,
     "odds": -185,
-    "p": 0.615,
-    "win_p": 0.396,
+    "p": 0.625,
+    "win_p": 0.406,
     "reasons": []
    }
   },
@@ -1938,7 +1953,7 @@
     "market": "spread",
     "line": 28.5,
     "odds": -108,
-    "p": 0.549,
+    "p": 0.548,
     "win_p": 0.014,
     "reasons": []
    }
@@ -1949,7 +1964,7 @@
    "emoji": "\ud83c\udfc8",
    "h1": {
     "team": "Washington",
-    "p": 0.637,
+    "p": 0.636,
     "tie": 0.031,
     "name": "1st half"
    },
@@ -1967,7 +1982,7 @@
     "line": -9.5,
     "odds": -112,
     "p": 0.501,
-    "win_p": 0.684,
+    "win_p": 0.683,
     "reasons": [
      "the stronger team",
      "sharp money moving this way"
@@ -2522,8 +2537,8 @@
     "market": "ml",
     "line": null,
     "odds": -162,
-    "p": 0.529,
-    "win_p": 0.529,
+    "p": 0.53,
+    "win_p": 0.53,
     "reasons": [
      "sharp money moving this way"
     ]
@@ -2625,7 +2640,7 @@
    "emoji": "\ud83c\udfc8",
    "h1": {
     "team": "Air Force",
-    "p": 0.625,
+    "p": 0.627,
     "tie": 0.032,
     "name": "1st half"
    },
@@ -2643,7 +2658,7 @@
     "line": 10.0,
     "odds": -108,
     "p": 0.535,
-    "win_p": 0.289,
+    "win_p": 0.287,
     "reasons": [
      "opponent's body clock is off"
     ]
@@ -2713,6 +2728,37 @@
    }
   },
   {
+   "id": "nba:401910173",
+   "league": "nba",
+   "emoji": "\ud83c\udfc0",
+   "h1": {
+    "team": "Magic",
+    "p": 0.51,
+    "tie": 0.037,
+    "name": "1st half"
+   },
+   "sport": "NBA",
+   "season": "regular season",
+   "start": "2026-12-24T00:00Z",
+   "away": "Hornets",
+   "home": "Magic",
+   "why": "coin_flip",
+   "board": null,
+   "lean": {
+    "team": "Magic",
+    "opp": "Hornets",
+    "market": "ml",
+    "line": null,
+    "odds": -130,
+    "p": 0.543,
+    "win_p": 0.543,
+    "reasons": [
+     "the stronger team",
+     "rolling off a blowout win"
+    ]
+   }
+  },
+  {
    "id": "ncaab:401911194",
    "league": "ncaab",
    "emoji": "\ud83c\udfc0",
@@ -2741,12 +2787,43 @@
    }
   },
   {
+   "id": "nba:401910179",
+   "league": "nba",
+   "emoji": "\ud83c\udfc0",
+   "h1": {
+    "team": "Rockets",
+    "p": 0.563,
+    "tie": 0.036,
+    "name": "1st half"
+   },
+   "sport": "NBA",
+   "season": "regular season",
+   "start": "2026-12-24T00:30Z",
+   "away": "Rockets",
+   "home": "76ers",
+   "why": "tight",
+   "board": null,
+   "lean": {
+    "team": "Rockets",
+    "opp": "76ers",
+    "market": "ml",
+    "line": null,
+    "odds": -180,
+    "p": 0.627,
+    "win_p": 0.627,
+    "reasons": [
+     "the stronger team",
+     "wins inside - the glass / few 3s (beat its price 3 of 3 seasons)"
+    ]
+   }
+  },
+  {
    "id": "ncaaf:401915245",
    "league": "ncaaf",
    "emoji": "\ud83c\udfc8",
    "h1": {
     "team": "Oregon St",
-    "p": 0.497,
+    "p": 0.489,
     "tie": 0.034,
     "name": "1st half"
    },
@@ -2763,8 +2840,8 @@
     "market": "ml",
     "line": null,
     "odds": -118,
-    "p": 0.517,
-    "win_p": 0.517,
+    "p": 0.507,
+    "win_p": 0.507,
     "reasons": [
      "rolling off a blowout win"
     ]
@@ -2836,7 +2913,7 @@
    "emoji": "\ud83c\udfc8",
    "h1": {
     "team": "Liberty",
-    "p": 0.548,
+    "p": 0.549,
     "tie": 0.033,
     "name": "1st half"
    },
@@ -2853,8 +2930,8 @@
     "market": "ml",
     "line": null,
     "odds": -170,
-    "p": 0.538,
-    "win_p": 0.538,
+    "p": 0.539,
+    "win_p": 0.539,
     "reasons": [
      "sharp money moving this way"
     ]
