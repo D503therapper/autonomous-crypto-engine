@@ -1,30 +1,35 @@
 {
- "at": "2026-12-22T02:26Z",
+ "at": "2026-12-22T04:01Z",
  "fixes": [],
  "problems": [],
  "ok": [
-  "live watcher fresh (218s)",
+  "live watcher fresh (12s)",
   "every finished pick graded",
   "scores route up (200)",
   "question box answers",
   "card audit: 2 live cards, 5 lines - nothing false, outdated or senseless",
-  "double check: 9 injury / starter / price claims on 3 live cards - 2 confirmed by a second source, 7 single-sourced, 0 waiting on a game-day word \u00b7 single: Knicks card (2026-12-21): Miles McBride out - only ESPN says so; Knicks card (2026-12-21): Landry Shamet out - only ESPN says so; Knicks card (2026-12-21): Jalen Brunson out - only ESPN says so; Knicks card (2026-12-21): Mohamed Diawara out - only ESPN says so",
+  "double check: 0 injury / starter / price claims on 0 live cards - 0 confirmed by a second source, 0 single-sourced, 0 waiting on a game-day word",
   "card quality: 100/100 on 2 live cards (bad lines the write-up put on them: 0, thin cards: 0, fact lines a card: 0.0, unit cards under the floor: 0)",
   "slate check: all 82 of today's games named, priced and looked at",
   "no failed workflows",
   "alerts: engine key works",
   "tennis live prices: 0 live lines, 0 fresh",
-  "all 15 backup sources answering",
+  "all 7 backup sources answering",
   "every live bet today saved",
   "every upcoming game has its real teams",
-  "studies ran 2h ago",
-  "simulator ran 1h ago",
-  "engine ran 48 min ago",
+  "studies ran 4h ago",
+  "simulator ran 3h ago",
+  "engine ran 12 min ago",
   "pacer running",
   "tennis slate on time",
   "main board up"
  ],
  "history": [
+  {
+   "at": "2026-12-22T04:01Z",
+   "fixes": [],
+   "problems": []
+  },
   {
    "at": "2026-12-22T02:26Z",
    "fixes": [],
@@ -478,15 +483,6 @@
    ],
    "problems": [
     "simulator last ran 9h ago - restarted"
-   ]
-  },
-  {
-   "at": "2026-12-19T14:23Z",
-   "fixes": [
-    "studies overdue (10h) - started sports_studies.yml"
-   ],
-   "problems": [
-    "studies last ran 10h ago - restarted"
    ]
   }
  ]
