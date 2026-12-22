@@ -246,54 +246,49 @@
   }
  },
  "ncaab": {
-  "games": 31141,
+  "games": 31142,
   "grade": {
    "all": {
-    "hit": 0.5097,
-    "low80": 0.5034,
+    "hit": 0.5136,
+    "low80": 0.5073,
     "n": 10381,
-    "roi": -0.0272
+    "roi": -0.0197
    },
    "top10": {
-    "hit": 0.5337,
-    "low80": 0.5139,
+    "hit": 0.5539,
+    "low80": 0.5342,
     "n": 1038,
-    "roi": 0.0176
+    "roi": 0.0566
    },
    "top20": {
     "hit": 0.525,
     "low80": 0.511,
     "n": 2076,
-    "roi": 0.0011
+    "roi": 0.0009
    },
    "top30": {
-    "hit": 0.5215,
-    "low80": 0.51,
+    "hit": 0.5116,
+    "low80": 0.5001,
     "n": 3114,
-    "roi": -0.0052
+    "roi": -0.0242
    }
   },
-  "hit_all": 0.5097,
-  "hit_top": 0.5215,
-  "intercept": 0.00963,
+  "hit_all": 0.5136,
+  "hit_top": 0.5116,
+  "intercept": 0.00955,
   "kept": [
    "lg_trend",
-   "thin_air",
-   "ou_away"
+   "thin_air"
   ],
   "ll_test_base": 0.69315,
-  "ll_test_kept": 0.6927,
+  "ll_test_kept": 0.69272,
   "ll_val_base": 0.69326,
-  "ll_val_kept": 0.69252,
+  "ll_val_kept": 0.69262,
   "n_top": 3114,
   "norm": {
    "lg_trend": [
     0.63997,
-    1.40036
-   ],
-   "ou_away": [
-    0.43536,
-    5.55376
+    1.40033
    ],
    "thin_air": [
     0.03158,
@@ -301,7 +296,7 @@
    ]
   },
   "proven": false,
-  "roi_top": -0.0052,
+  "roi_top": -0.0242,
   "screen": {
    "b2b": {
     "gain": 4e-05,
@@ -328,7 +323,7 @@
     "note": "no data"
    },
    "lg_trend": {
-    "gain": 0.00035,
+    "gain": 0.00036,
     "ll": 0.6929
    },
    "ou_away": {
@@ -375,9 +370,8 @@
   "test_from": "2024-02-24",
   "test_games": 10381,
   "weights": {
-   "lg_trend": 0.02958,
-   "ou_away": 0.02136,
-   "thin_air": 0.07514
+   "lg_trend": 0.03019,
+   "thin_air": 0.07562
   }
  },
  "ncaaf": {
