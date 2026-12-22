@@ -114750,3 +114750,42 @@ $NKLA: No data found, symbol may be delisted
   warnings.warn("'Ticker.fast_info' is deprecated, use 'Ticker.info' instead.", DeprecationWarning)
 /opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/yfinance/scrapers/quote.py:52: DeprecationWarning: 'Ticker.fast_info' is deprecated, use 'Ticker.info' instead.
   warnings.warn("'Ticker.fast_info' is deprecated, use 'Ticker.info' instead.", DeprecationWarning)
+   social: reddit/CryptoMoonShots HTTP 403  (retry in 15 min)
+   social: reddit/SatoshiStreetBets HTTP 403  (retry in 15 min)
+   social: reddit/CryptoCurrency HTTP 403  (retry in 15 min)
+   social: reddit/memecoins HTTP 403  (retry in 15 min)
+   social self-check: coingecko 200 | reddit/CryptoMoonShots 403 | reddit/SatoshiStreetBets 403 | reddit/CryptoCurrency 403 | reddit/memecoins 403 | dexscreener 200 | geckoterminal_5m 200 | geckoterminal_1h 200
+   dex self-check: goplus 200 | honeypot.is 200 | rugcheck 200 | dexscreener 200 | geckoterminal 200
+[2026-12-22 15:42 UTC] crypto/early_mover equity $0.00 (-100.0%) 0 open  market DOWN
+[2026-12-22 15:42 UTC] crypto/mover     equity $61.39 (-87.7%) 0 open  market DOWN
+[2026-12-22 15:42 UTC] crypto/announce  equity $480.79 (-3.8%) 0 open  market DOWN
+[2026-12-22 15:42 UTC] crypto/chaser    equity $500.00 (+0.0%) 0 open  market DOWN
+[2026-12-22 15:42 UTC] crypto/social_heat equity $261.65 (-47.7%) 2 open  market DOWN
+[2026-12-22 15:42 UTC] crypto/breakout10 equity $385.19 (-23.0%) 0 open  market DOWN
+[2026-12-22 15:42 UTC] crypto/momentum  equity $418.69 (-16.3%) 0 open  market DOWN
+[2026-12-22 15:42 UTC] crypto/breakout  equity $477.30 (-4.5%) 0 open  market DOWN
+[2026-12-22 15:42 UTC] crypto/hold_btc  equity $293.96 (-41.2%) 1 open  market DOWN
+$SAVA: No data found, symbol may be delisted
+$BITF: possibly delisted; no price data found  (period=407d)
+$NKLA: No data found, symbol may be delisted
+
+3 Failed downloads:
+['SAVA', 'NKLA']: No data found, symbol may be delisted
+['BITF']: possibly delisted; no price data found  (period=407d)
+[2026-12-22 15:43 UTC] stocks/rsi2      equity $453.08 (-9.4%) 2 open  market DOWN
+   rsi2 closest to a buy (needs RSI2 < 25 and above its 200-day avg): LLY 1 BUY, TLT 3, IEF 5, GLD 18
+[2026-12-22 15:43 UTC] stocks/breakout52 equity $424.68 (-15.1%) 0 open  market DOWN
+   breakout52: SPY above its 200-day average: NO (no buys); 81 names with data; at a 52-week high: none
+[2026-12-22 15:43 UTC] stocks/tqqq200   equity $500.00 (+0.0%) 0 open  market UP
+   tqqq200: TQQQ last close 54.22 vs its 200-day average 65.55: BELOW (cash)
+[2026-12-22 15:43 UTC] stocks/dual_momentum equity $444.79 (-11.0%) 2 open  market DOWN
+[2026-12-22 15:43 UTC] stocks/trend_ensemble equity $490.72 (-1.9%) 0 open  market DOWN
+[2026-12-22 15:43 UTC] stocks/rotation10 equity $443.59 (-11.3%) 0 open  market DOWN
+[2026-12-22 15:43 UTC] stocks/momentum  equity $478.81 (-4.2%) 0 open  market DOWN
+[2026-12-22 15:43 UTC] stocks/trend     equity $435.81 (-12.8%) 4 open  market DOWN
+[2026-12-22 15:43 UTC] stocks/hold_spy  equity $475.87 (-4.8%) 1 open  market DOWN
+   social heat top: ONDO 40 (40/0/0), BTC 37 (37/0/0), NEAR 35 (35/0/0), SOL 32 (32/0/0), TAO 29 (29/0/0)
+/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/yfinance/scrapers/quote.py:52: DeprecationWarning: 'Ticker.fast_info' is deprecated, use 'Ticker.info' instead.
+  warnings.warn("'Ticker.fast_info' is deprecated, use 'Ticker.info' instead.", DeprecationWarning)
+/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/yfinance/scrapers/quote.py:52: DeprecationWarning: 'Ticker.fast_info' is deprecated, use 'Ticker.info' instead.
+  warnings.warn("'Ticker.fast_info' is deprecated, use 'Ticker.info' instead.", DeprecationWarning)
