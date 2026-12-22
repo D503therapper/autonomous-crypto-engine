@@ -1,0 +1,321 @@
+== 1. THE DOG SCORE GATES (dogs +100..+350, not a trap, not fighting, the own-read rule passed - the gate's own askings)
+
+-- nhl (gate 6.0): 1727 dogs the gate would look at, of 3989
+  every dog +100..+350                           1581-2408 exp 1581.4 z-0.01   -4.9% | train  896-1449  -6.5% | held  514-663   +1.8% | NOW  171-296  -13.6% | up 1/4 | 1pt worse   -7.1%
+  score -99.0.. +0.0                              277-478  exp  297.9 z-1.56  -11.1% | train  160-310  -15.2% | held   96-128   +0.5% | NOW   21-40   -21.4% | up 1/4 | 1pt worse  -13.2%
+  score  +0.0.. +2.0                              104-139  exp   99.1 z+0.64   -0.2% | train   53-87   -11.5% | held   39-40   +15.2% | NOW   12-12   +14.8% | up 2/4 | 1pt worse   -2.5%
+  score  +2.0.. +4.0                               88-115  exp   82.8 z+0.74   +2.0% | train   53-79    -2.8% | held   25-19   +26.3% | NOW   10-17   -14.3% | up 2/4 | 1pt worse   -0.4%
+  score  +4.0.. +5.0                               47-49   exp   38.9 z+1.70  +16.7% | train   26-31   +11.0% | held   19-15   +28.4% | NOW    2-3     +2.0% | up 4/4 | 1pt worse  +13.9%
+  score  +5.0.. +6.0  <- JUST UNDER                39-50   exp   36.9 z+0.45   +2.7% | train   22-30    +2.0% | held   13-15    +5.9% | NOW    4-5     -2.9% | up 2/4 | 1pt worse   +0.3%
+  score  +6.0.. +7.0  <- JUST OVER                151-134  exp  120.0 z+3.73  +20.5% | train   82-79   +18.4% | held   50-42   +20.7% | NOW   19-13   +31.0% | up 4/4 | 1pt worse  +17.8%
+  score  +7.0.. +8.0                                9-15   exp    9.9 z-0.37  -11.3% | train    5-11   -27.2% | held    3-2    +31.0% | NOW    1-2     +3.3% | up 2/3 | 1pt worse  -13.4%
+  score  +8.0..+10.0                               16-12   exp   12.1 z+1.51  +28.3% | train    4-4    +15.7% | held    8-5    +38.3% | NOW    4-3    +24.1% | up 3/3 | 1pt worse  +25.5%
+  score +10.0..+99.0                                3-1    exp    1.9 z+1.13  +53.0% | train    1-0   +102.0% | held    2-1    +36.7% | NOW       -       | up 2/2 | 1pt worse  +49.9%
+  ALL over the gate                               179-162  exp  143.8 z+3.87  +19.3% | train   92-94   +14.8% | held   63-50   +23.6% | NOW   24-18   +27.9% | up 4/4 | 1pt worse  +16.6%
+     placebo: a random 341 dogs as good 0 of 2,000
+  if the gate were +4                             265-261  exp  219.6 z+4.03  +16.0% | train  140-155  +11.8% | held   95-80   +21.7% | NOW   30-26   +20.6% | up 4/4 | 1pt worse  +13.4%
+  if the gate were +5                             218-212  exp  180.8 z+3.65  +15.9% | train  114-124  +12.0% | held   76-65   +20.1% | NOW   28-23   +22.5% | up 4/4 | 1pt worse  +13.3%
+  if the gate were +7                              28-28   exp   23.8 z+1.13  +13.1% | train   10-15    -8.3% | held   13-8    +36.3% | NOW    5-5    +17.9% | up 2/3 | 1pt worse  +10.6%
+  if the gate were +8                              19-13   exp   13.9 z+1.81  +31.4% | train    5-4    +25.3% | held   10-6    +38.0% | NOW    4-3    +24.1% | up 3/3 | 1pt worse  +28.5%
+   the board's own picks (kind), by score:
+    dog: all                                      123-131  exp  107.3 z+2.00  +10.3% | train   65-78    +5.5% | held   46-41   +17.1% | NOW   12-12   +13.7% | up 3/4 | 1pt worse   +7.8%
+    dog: score < gate (fallback paths)              6-8    exp    5.8 z+0.09   +0.4% | train    2-2    +25.3% | held    3-5    -16.4% | NOW    1-1    +18.0% | up 2/3 | 1pt worse   -1.9%
+    dog: gate..gate+2                              99-111  exp   88.4 z+1.49   +7.7% | train   58-72    +3.6% | held   33-30   +16.0% | NOW    8-9     +8.5% | up 3/4 | 1pt worse   +5.3%
+    dog: gate+2 and up                             18-12   exp   13.1 z+1.81  +32.8% | train    5-4    +25.3% | held   10-6    +38.0% | NOW    3-2    +29.8% | up 3/3 | 1pt worse  +29.9%
+    dogplay: all                                   47-29   exp   31.7 z+3.57  +40.3% | train   24-15   +43.3% | held   14-9    +34.6% | NOW    9-5    +41.1% | up 4/4 | 1pt worse  +37.1%
+    dogplay: score < gate (fallback paths)       -
+    dogplay: gate..gate+2                          46-28   exp   30.9 z+3.58  +41.1% | train   24-15   +43.3% | held   14-9    +34.6% | NOW    8-4    +46.3% | up 4/4 | 1pt worse  +37.9%
+    dogplay: gate+2 and up                          1-1    exp    0.8 z+0.22  +10.0% | train       -       | held       -       | NOW    1-1    +10.0% | up 1/1 | 1pt worse   +7.6%
+    floor: all                                     36-50   exp   35.0 z+0.21   +1.2% | train   21-36   -11.6% | held   11-8    +40.0% | NOW    4-6     +0.4% | up 2/4 | 1pt worse   -1.2%
+    floor: score -99..0                             4-7    exp    4.5 z-0.32  -15.6% | train    3-3    +10.7% | held    1-2    -12.0% | NOW    0-2   -100.0% | up 1/4 | 1pt worse  -17.6%
+    floor: score 0..2                               6-10   exp    6.7 z-0.34  -20.6% | train    3-7    -36.1% | held    2-2     +6.8% | NOW    1-1     +2.5% | up 2/4 | 1pt worse  -22.2%
+    floor: score 2..4                              10-12   exp    8.8 z+0.52  +15.7% | train    5-9     -6.6% | held    3-2    +40.0% | NOW    2-1    +79.7% | up 3/4 | 1pt worse  +12.8%
+    floor: score 4..99                             16-21   exp   15.1 z+0.32   +7.0% | train   10-17   -10.0% | held    5-2    +81.3% | NOW    1-2    -13.3% | up 2/4 | 1pt worse   +4.4%
+
+-- nba (gate 4.0): 1960 dogs the gate would look at, of 3145
+  every dog +100..+350                           1109-2036 exp 1107.4 z+0.06   -4.2% | train  666-1238  -4.7% | held  334-609   -4.5% | NOW  109-189   +0.4% | up 1/4 | 1pt worse   -6.8%
+  score -99.0.. -2.0                              383-739  exp  395.8 z-0.81   -6.6% | train  210-431  -10.2% | held  136-231   -0.2% | NOW   37-77    -7.1% | up 0/4 | 1pt worse   -9.3%
+  score  -2.0.. +0.0                              129-233  exp  125.8 z+0.36   -1.6% | train   73-126   +1.3% | held   37-86   -18.8% | NOW   19-21   +36.8% | up 3/4 | 1pt worse   -4.4%
+  score  +0.0.. +2.0                              112-162  exp   99.2 z+1.63  +10.5% | train   71-88   +22.8% | held   28-49    -5.5% | NOW   13-25    -8.7% | up 2/4 | 1pt worse   +7.4%
+  score  +2.0.. +3.0                               36-46   exp   30.0 z+1.40  +15.3% | train   19-31    -7.8% | held   13-11   +57.7% | NOW    4-4    +32.5% | up 3/4 | 1pt worse  +12.2%
+  score  +3.0.. +4.0  <- JUST UNDER                19-35   exp   18.2 z+0.25   -3.1% | train   11-23    -6.5% | held    5-9     -0.4% | NOW    3-3    +10.0% | up 2/4 | 1pt worse   -5.8%
+  score  +4.0.. +5.0  <- JUST OVER                 15-7    exp    8.8 z+2.74  +64.7% | train   11-6    +53.2% | held    4-0   +154.8% | NOW    0-1   -100.0% | up 3/4 | 1pt worse  +60.7%
+  score  +5.0.. +6.0                               10-19   exp   10.9 z-0.34  -11.1% | train    5-13   -32.9% | held    5-1   +128.3% | NOW    0-5   -100.0% | up 1/4 | 1pt worse  -13.4%
+  score  +6.0.. +8.0                                7-8    exp    5.6 z+0.75   +9.5% | train    5-4    +35.2% | held    1-4    -59.0% | NOW    1-0   +120.0% | up 2/4 | 1pt worse   +6.9%
+  score  +8.0..+99.0                             -
+  ALL over the gate                                32-34   exp   25.3 z+1.72  +18.8% | train   21-23   +14.3% | held   10-5    +72.9% | NOW    1-6    -68.6% | up 2/4 | 1pt worse  +15.9%
+     placebo: a random 66 dogs as good 156 of 2,000
+  if the gate were +2                              87-115  exp   73.4 z+2.01  +11.5% | train   51-77    +0.1% | held   28-25   +46.6% | NOW    8-13    -7.6% | up 2/4 | 1pt worse   +8.6%
+  if the gate were +3                              51-69   exp   43.4 z+1.46   +9.0% | train   32-46    +5.2% | held   15-14   +37.5% | NOW    4-9    -32.3% | up 2/4 | 1pt worse   +6.1%
+  if the gate were +5                              17-27   exp   16.5 z+0.16   -4.1% | train   10-17   -10.2% | held    6-5    +43.2% | NOW    1-5    -63.3% | up 2/4 | 1pt worse   -6.5%
+  if the gate were +6                               7-8    exp    5.6 z+0.75   +9.5% | train    5-4    +35.2% | held    1-4    -59.0% | NOW    1-0   +120.0% | up 2/4 | 1pt worse   +6.9%
+   the board's own picks (kind), by score:
+    dog: all                                       14-10   exp    9.8 z+1.77  +34.3% | train    9-9    +15.4% | held    4-1    +85.0% | NOW    1-0   +120.0% | up 4/4 | 1pt worse  +31.3%
+    dog: score < gate (fallback paths)           -
+    dog: gate..gate+2                              10-8    exp    7.3 z+1.32  +27.7% | train    7-8     +5.3% | held    3-0   +140.0% | NOW       -       | up 2/3 | 1pt worse  +24.8%
+    dog: gate+2 and up                              4-2    exp    2.5 z+1.26  +54.0% | train    2-1    +66.3% | held    1-1     +2.5% | NOW    1-0   +120.0% | up 4/4 | 1pt worse  +50.5%
+    nbafloor: all                                  88-100  exp   76.1 z+1.78  +11.7% | train   55-53   +22.0% | held   24-27   +12.1% | NOW    9-20   -27.3% | up 3/4 | 1pt worse   +9.1%
+    nbafloor: score -99..0                       -
+    nbafloor: score 0..2                           50-59   exp   44.3 z+1.12   +8.9% | train   32-31   +21.6% | held   13-16    +3.9% | NOW    5-12   -29.4% | up 2/4 | 1pt worse   +6.4%
+    nbafloor: score 2..4                           25-29   exp   21.7 z+0.91  +11.1% | train   13-14   +15.3% | held    8-11    +4.1% | NOW    4-4    +13.2% | up 3/4 | 1pt worse   +8.4%
+    nbafloor: score 4..99                          13-12   exp   10.1 z+1.19  +25.4% | train   10-8    +33.7% | held    3-0   +143.0% | NOW    0-4   -100.0% | up 2/4 | 1pt worse  +22.4%
+
+-- nfl (gate 8.0): 27 dogs the gate would look at, of 813
+  every dog +100..+350                            278-535  exp  290.9 z-0.96   -7.0% | train  138-296  -13.9% | held   85-132   +8.2% | NOW   55-107   -9.1% | up 1/4 | 1pt worse   -9.6%
+  score -99.0.. +2.0                             -
+  score  +2.0.. +4.0                                3-1    exp    1.3 z+1.82 +155.5% | train    3-1   +155.5% | held       -       | NOW       -       | up 2/2 | 1pt worse +146.8%
+  score  +4.0.. +6.0                                5-6    exp    4.0 z+0.66  +19.5% | train    5-4    +46.1% | held    0-2   -100.0% | NOW       -       | up 2/3 | 1pt worse  +16.3%
+  score  +6.0.. +7.0                                2-0    exp    0.9 z+1.61 +120.0% | train    2-0   +120.0% | held       -       | NOW       -       | up 1/1 | 1pt worse +115.3%
+  score  +7.0.. +8.0  <- JUST UNDER                 0-5    exp    1.8 z-1.73 -100.0% | train    0-4   -100.0% | held    0-1   -100.0% | NOW       -       | up 0/3 | 1pt worse -100.0%
+  score  +8.0.. +9.0  <- JUST OVER                  0-4    exp    1.3 z-1.42 -100.0% | train    0-4   -100.0% | held       -       | NOW       -       | up 0/1 | 1pt worse -100.0%
+  score  +9.0..+10.0                             -
+  score +10.0..+12.0                                1-0    exp    0.4 z+1.22 +138.0% | train    1-0   +138.0% | held       -       | NOW       -       | up 1/1 | 1pt worse +132.5%
+  score +12.0..+99.0                             -
+  ALL over the gate                                 1-4    exp    1.7 z-0.69  -52.4% | train    1-4    -52.4% | held       -       | NOW       -       | up 0/1 | 1pt worse  -53.5%
+     placebo: a random 5 dogs as good 1492 of 2,000
+  if the gate were +6                               3-9    exp    4.4 z-0.87  -43.5% | train    3-8    -38.4% | held    0-1   -100.0% | NOW       -       | up 0/3 | 1pt worse  -44.8%
+  if the gate were +7                               1-9    exp    3.6 z-1.72  -76.2% | train    1-8    -73.6% | held    0-1   -100.0% | NOW       -       | up 0/3 | 1pt worse  -76.8%
+  if the gate were +9                               1-0    exp    0.4 z+1.22 +138.0% | train    1-0   +138.0% | held       -       | NOW       -       | up 1/1 | 1pt worse +132.5%
+  if the gate were +10                              1-0    exp    0.4 z+1.22 +138.0% | train    1-0   +138.0% | held       -       | NOW       -       | up 1/1 | 1pt worse +132.5%
+   the board's own picks (kind), by score:
+    floor: all                                     24-40   exp   23.2 z+0.22   +6.6% | train   12-26   -12.9% | held    6-5    +70.0% | NOW    6-9     +9.4% | up 3/4 | 1pt worse   +3.5%
+    floor: score -99..0                             3-4    exp    2.0 z+0.80  +40.4% | train    0-4   -100.0% | held    2-0   +258.5% | NOW    1-0   +166.0% | up 2/3 | 1pt worse  +35.9%
+    floor: score 0..2                               4-9    exp    4.7 z-0.41   -5.6% | train    2-6    -20.4% | held       -       | NOW    2-3    +18.0% | up 1/3 | 1pt worse   -8.6%
+    floor: score 2..4                               8-12   exp    7.3 z+0.34   +8.2% | train    5-7     +9.0% | held    1-2     -1.7% | NOW    2-3    +12.2% | up 2/4 | 1pt worse   +5.3%
+    floor: score 4..99                              9-15   exp    9.2 z-0.07   +2.0% | train    5-9     -2.4% | held    3-3    +43.0% | NOW    1-3    -44.0% | up 2/4 | 1pt worse   -0.9%
+
+-- ncaaf (gate 4.0): 85 dogs the gate would look at, of 1521
+  every dog +100..+350                            546-975  exp  527.4 z+1.01   -0.0% | train  215-350   +5.4% | held  116-227   -7.3% | NOW  215-398   -1.0% | up 1/4 | 1pt worse   -2.9%
+  score -99.0.. -2.0                             -
+  score  -2.0.. +0.0                             -
+  score  +0.0.. +2.0                             -
+  score  +2.0.. +3.0                                0-1    exp    0.2 z-0.58 -100.0% | train       -       | held    0-1   -100.0% | NOW       -       | up 0/1 | 1pt worse -100.0%
+  score  +3.0.. +4.0  <- JUST UNDER                 4-8    exp    3.6 z+0.23   +5.3% | train       -       | held    2-5    -10.0% | NOW    2-3    +26.8% | up 1/2 | 1pt worse   +2.1%
+  score  +4.0.. +5.0  <- JUST OVER                  8-4    exp    4.3 z+2.23  +79.7% | train       -       | held    5-2    +86.0% | NOW    3-2    +70.8% | up 2/2 | 1pt worse  +74.8%
+  score  +5.0.. +6.0                                3-5    exp    2.7 z+0.22  +13.9% | train       -       | held    2-2    +31.5% | NOW    1-3     -3.7% | up 1/2 | 1pt worse  +10.3%
+  score  +6.0.. +8.0                               10-14   exp    8.9 z+0.46   +0.9% | train       -       | held    3-3    +13.5% | NOW    7-11    -3.3% | up 1/2 | 1pt worse   -1.5%
+  score  +8.0..+99.0                               15-13   exp   10.7 z+1.69  +32.8% | train       -       | held    2-0   +107.5% | NOW   13-13   +27.0% | up 2/2 | 1pt worse  +29.4%
+  ALL over the gate                                36-36   exp   26.6 z+2.31  +27.9% | train       -       | held   12-7    +53.9% | NOW   24-29   +18.5% | up 2/2 | 1pt worse  +24.5%
+     placebo: a random 72 dogs as good 86 of 2,000
+  if the gate were +2                              40-45   exp   30.5 z+2.17  +23.2% | train       -       | held   14-13   +31.6% | NOW   26-32   +19.2% | up 2/2 | 1pt worse  +19.9%
+  if the gate were +3                              40-44   exp   30.3 z+2.24  +24.6% | train       -       | held   14-12   +36.7% | NOW   26-32   +19.2% | up 2/2 | 1pt worse  +21.3%
+  if the gate were +5                              28-32   exp   22.3 z+1.53  +17.5% | train       -       | held    7-5    +35.2% | NOW   21-27   +13.1% | up 2/2 | 1pt worse  +14.5%
+  if the gate were +6                              25-27   exp   19.6 z+1.56  +18.1% | train       -       | held    5-3    +37.0% | NOW   20-24   +14.6% | up 2/2 | 1pt worse  +15.1%
+   the board's own picks (kind), by score:
+    dog: all                                       14-11   exp    9.7 z+1.77  +38.4% | train       -       | held    5-5     +5.7% | NOW    9-6    +60.1% | up 2/2 | 1pt worse  +34.9%
+    dog: score < gate (fallback paths)           -
+    dog: gate..gate+2                               1-2    exp    1.3 z-0.37  -31.3% | train       -       | held    1-2    -31.3% | NOW       -       | up 0/1 | 1pt worse  -32.7%
+    dog: gate+2 and up                             13-9    exp    8.4 z+2.03  +47.9% | train       -       | held    4-3    +21.6% | NOW    9-6    +60.1% | up 2/2 | 1pt worse  +44.1%
+    floor: all                                      3-7    exp    4.0 z-0.65  -35.2% | train    2-2     +8.5% | held    1-4    -57.2% | NOW    0-1   -100.0% | up 1/4 | 1pt worse  -36.6%
+    floor: score -99..0                             0-2    exp    0.5 z-0.81 -100.0% | train       -       | held    0-2   -100.0% | NOW       -       | up 0/1 | 1pt worse -100.0%
+    floor: score 0..2                               1-2    exp    1.4 z-0.41  -28.7% | train    0-1   -100.0% | held    1-1     +7.0% | NOW       -       | up 1/2 | 1pt worse  -30.2%
+    floor: score 2..4                               0-2    exp    0.8 z-1.15 -100.0% | train    0-1   -100.0% | held       -       | NOW    0-1   -100.0% | up 0/2 | 1pt worse -100.0%
+    floor: score 4..99                              2-1    exp    1.4 z+0.75  +44.7% | train    2-0   +117.0% | held    0-1   -100.0% | NOW       -       | up 1/2 | 1pt worse  +41.6%
+
+== 2. THE COLLEGE HOOPS DOG READ (gate 4; a true road dog 3) - dogs +100..+350, both teams 4+ games
+  every hoops dog with a read                    2588-4821 exp 2623.3 z-0.87   -5.8% | train 1570-3018  -7.5% | held  781-1391  -2.8% | NOW  237-412   -4.6% | up 0/4 | 1pt worse   -8.4%
+  read -99..-2                                   1005-2185 exp 1101.1 z-3.63  -13.3% | train  616-1389 -15.5% | held  320-656   -9.3% | NOW   69-140  -11.0% | up 0/4 | 1pt worse  -15.7%
+  read -2..+0                                     617-1206 exp  644.9 z-1.39   -8.3% | train  348-751  -14.0% | held  209-356   +0.0% | NOW   60-99    +1.2% | up 2/4 | 1pt worse  -10.9%
+  read +0..+1                                     326-643  exp  344.4 z-1.25   -8.9% | train  213-394   -4.8% | held   85-176  -11.9% | NOW   28-73   -25.8% | up 0/4 | 1pt worse  -11.4%
+  read +1..+2                                     261-360  exp  228.2 z+2.76  +10.1% | train  157-217  +10.2% | held   72-104   +9.3% | NOW   32-39   +11.4% | up 4/4 | 1pt worse   +7.1%
+  read +2..+3                                     229-280  exp  184.1 z+4.20  +20.0% | train  148-178  +22.5% | held   61-67   +25.9% | NOW   20-35    -8.4% | up 3/4 | 1pt worse  +16.7%
+  read +3..+4                                      67-66   exp   55.1 z+2.11  +19.7% | train   39-40   +22.2% | held   18-16   +16.6% | NOW   10-10   +15.3% | up 4/4 | 1pt worse  +16.9%
+  read +4..+5                                      50-46   exp   38.2 z+2.48  +27.0% | train   27-29   +19.2% | held   10-12    +8.3% | NOW   13-5    +73.9% | up 4/4 | 1pt worse  +23.8%
+  read +5..+6                                      14-15   exp   11.5 z+0.95  +17.4% | train   12-9    +37.9% | held    1-1    +44.0% | NOW    1-5    -63.3% | up 3/4 | 1pt worse  +14.5%
+  read +6..+7                                      10-15   exp   10.1 z-0.03   -5.1% | train    9-9    +19.3% | held    1-2    -24.7% | NOW    0-4   -100.0% | up 1/4 | 1pt worse   -7.3%
+  read +7..+99                                      9-5    exp    5.6 z+1.84  +58.9% | train    1-2    -24.3% | held    4-1    +76.4% | NOW    4-2    +85.8% | up 2/3 | 1pt worse  +54.9%
+  -- true road
+     true road read 2..3                          166-209  exp  133.0 z+3.61  +20.9% | train  114-138  +24.9% | held   42-48   +24.5% | NOW   10-23   -19.8% | up 3/4 | 1pt worse  +17.5%
+     true road read 3..4                           41-40   exp   33.3 z+1.76  +22.2% | train   27-28   +21.9% | held   11-7    +33.1% | NOW    3-5     +0.0% | up 3/4 | 1pt worse  +19.2%
+     true road read 4..5                           36-31   exp   26.8 z+2.32  +32.3% | train   23-20   +33.9% | held    7-8    +14.9% | NOW    6-3    +53.9% | up 4/4 | 1pt worse  +29.0%
+     true road read 5..6                            6-7    exp    5.3 z+0.42   +5.5% | train    6-5    +24.6% | held    0-1   -100.0% | NOW    0-1   -100.0% | up 2/4 | 1pt worse   +3.1%
+     true road read 6..99                          11-13   exp    9.9 z+0.48   +4.8% | train    7-9     +0.9% | held    3-2    +24.4% | NOW    1-2     -6.7% | up 2/4 | 1pt worse   +2.4%
+  -- home
+     home read 2..3                                16-17   exp   14.1 z+0.68   +4.1% | train   12-10   +18.2% | held    3-4    -10.3% | NOW    1-3    -48.8% | up 2/4 | 1pt worse   +1.9%
+     home read 3..4                                16-13   exp   13.0 z+1.13  +20.9% | train    7-7    +10.6% | held    5-6     -2.2% | NOW    4-0   +120.0% | up 2/4 | 1pt worse  +18.3%
+     home read 4..5                                 1-6    exp    2.8 z-1.41  -70.0% | train    1-5    -65.0% | held    0-1   -100.0% | NOW       -       | up 1/3 | 1pt worse  -70.6%
+     home read 5..6                                 6-2    exp    3.1 z+2.10 +100.4% | train    4-1   +119.0% | held    1-0   +188.0% | NOW    1-1    +10.0% | up 4/4 | 1pt worse  +94.7%
+     home read 6..99                                3-3    exp    2.4 z+0.48  +26.8% | train    1-1    +20.0% | held    1-1    +13.0% | NOW    1-1    +47.5% | up 3/3 | 1pt worse  +23.7%
+  -- neutral
+     neutral read 2..3                             47-54   exp   37.0 z+2.09  +22.1% | train   22-30   +12.8% | held   16-15   +37.9% | NOW    9-9    +21.4% | up 3/4 | 1pt worse  +18.8%
+     neutral read 3..4                             10-13   exp    8.9 z+0.48   +9.7% | train    5-5    +40.5% | held    2-3     -1.2% | NOW    3-5    -21.9% | up 1/4 | 1pt worse   +7.0%
+     neutral read 4..5                             13-9    exp    8.6 z+1.93  +41.5% | train    3-4     +1.0% | held    3-3     +9.8% | NOW    7-2    +94.0% | up 3/4 | 1pt worse  +38.1%
+     neutral read 5..6                              2-6    exp    3.1 z-0.82  -46.2% | train    2-3    -14.0% | held       -       | NOW    0-3   -100.0% | up 1/3 | 1pt worse  -47.4%
+     neutral read 6..99                             5-4    exp    3.4 z+1.09  +46.7% | train    2-1    +73.3% | held    1-0   +160.0% | NOW    2-3     +8.0% | up 3/3 | 1pt worse  +42.8%
+  -- by price inside the read 4+
+     read 4+ at +100..150                          59-50   exp   47.5 z+2.23  +18.4% | train   38-32   +20.3% | held   11-9    +17.8% | NOW   10-9    +11.9% | up 4/4 | 1pt worse  +15.8%
+     read 4+ at +151..199                          13-21   exp   12.0 z+0.36   +4.4% | train    4-12   -32.6% | held    3-5     +2.3% | NOW    6-4    +65.5% | up 3/4 | 1pt worse   +1.7%
+     read 4+ at +200..350                          11-10   exp    5.9 z+2.47  +77.9% | train    7-5   +103.8% | held    2-2    +51.2% | NOW    2-3    +37.0% | up 4/4 | 1pt worse  +71.9%
+  -- the read's three parts (weights = the capped study points, ratings, knowledge)
+     weights = -6                                 121-361  exp  156.7 z-3.51  -29.0% | train   77-235  -30.1% | held   35-105  -29.0% | NOW    9-21   -17.8% | up 0/4 | 1pt worse  -31.1%
+     weights = -5                                 146-319  exp  161.2 z-1.50  -11.6% | train   84-186  -10.9% | held   46-104  -13.6% | NOW   16-29    -9.0% | up 0/4 | 1pt worse  -14.1%
+     weights = -4                                 174-347  exp  178.9 z-0.46   -7.5% | train  109-207   -4.8% | held   52-121  -14.8% | NOW   13-19    +5.6% | up 2/4 | 1pt worse  -10.1%
+     weights = -3                                 329-617  exp  335.2 z-0.42   -6.8% | train  201-381   -7.1% | held  104-169   +0.6% | NOW   24-67   -27.4% | up 1/4 | 1pt worse   -9.3%
+     weights = -2                                 209-446  exp  228.4 z-1.61  -11.5% | train  122-298  -20.8% | held   70-122   +3.8% | NOW   17-26   +11.4% | up 2/4 | 1pt worse  -14.0%
+     weights = -1                                 265-548  exp  283.4 z-1.37   -9.7% | train  155-338  -15.2% | held   79-167   -7.7% | NOW   31-43   +20.5% | up 1/4 | 1pt worse  -12.3%
+     weights = +0                                 527-994  exp  544.7 z-0.96   -7.0% | train  319-632   -8.2% | held  167-275   -1.2% | NOW   41-87   -18.0% | up 0/4 | 1pt worse   -9.5%
+     weights = +1                                 250-425  exp  247.8 z+0.18   -5.9% | train  148-262   -8.7% | held   71-119   -2.0% | NOW   31-44    -0.8% | up 0/4 | 1pt worse   -8.4%
+     weights = +2                                 509-706  exp  442.0 z+4.04  +11.3% | train  316-450  +11.3% | held  146-194  +13.1% | NOW   47-62    +6.3% | up 4/4 | 1pt worse   +8.3%
+     weights = +3                                  33-38   exp   27.7 z+1.30  +15.9% | train   21-19   +31.5% | held    7-8     +8.6% | NOW    5-11   -16.6% | up 3/4 | 1pt worse  +13.0%
+     ratings = -2                                 416-755  exp  435.6 z-1.20   -9.6% | train  237-441  -10.4% | held  131-219   -4.6% | NOW   48-95   -17.8% | up 0/4 | 1pt worse  -11.9%
+     ratings = +0                                1892-3776 exp 1938.0 z-1.31   -6.4% | train 1165-2398  -8.3% | held  571-1105  -4.1% | NOW  156-273   -0.5% | up 0/4 | 1pt worse   -9.1%
+     ratings = +2                                 232-236  exp  209.8 z+2.07   +5.8% | train  142-154   +3.1% | held   67-53   +18.2% | NOW   23-29    -7.2% | up 3/4 | 1pt worse   +3.6%
+     ratings = +4                                  48-54   exp   39.9 z+1.65  +17.3% | train   26-25   +26.1% | held   12-14   +11.0% | NOW   10-15    +5.9% | up 4/4 | 1pt worse  +14.3%
+     knowledge = -3                                63-134  exp   67.9 z-0.75  -10.9% | train   40-84    -6.4% | held   23-50   -18.7% | NOW       -       | up 0/3 | 1pt worse  -13.5%
+     knowledge = -2                               300-618  exp  321.6 z-1.51  -11.6% | train  206-441  -13.4% | held   94-177   -7.2% | NOW       -       | up 0/3 | 1pt worse  -14.0%
+     knowledge = -1                               611-1234 exp  648.8 z-1.87  -10.1% | train  407-876  -13.8% | held  204-357   -1.4% | NOW    0-1   -100.0% | up 0/4 | 1pt worse  -12.6%
+     knowledge = +0                              1507-2697 exp 1491.1 z+0.52   -3.4% | train  848-1530  -3.8% | held  431-773   -2.3% | NOW  228-394   -4.1% | up 1/4 | 1pt worse   -6.1%
+     knowledge = +1                                39-42   exp   31.5 z+1.73  +19.0% | train   25-27   +19.3% | held   12-13   +17.7% | NOW    2-2    +23.7% | up 4/4 | 1pt worse  +16.0%
+     knowledge = +2                                61-80   exp   54.0 z+1.23  +11.4% | train   41-52   +15.0% | held   13-13   +23.6% | NOW    7-15   -18.1% | up 3/4 | 1pt worse   +8.5%
+  -- read 4+ made mostly of ONE part
+     read 4+: ratings 0 (weights + knowledge only)   23-24   exp   17.2 z+1.76  +29.6% | train   17-14   +43.1% | held    4-6     +9.7% | NOW    2-4     -6.7% | up 3/4 | 1pt worse  +26.2%
+     read 4+: ratings 2                            32-24   exp   24.9 z+1.92  +23.0% | train   19-16   +19.0% | held    6-2    +57.6% | NOW    7-6    +12.4% | up 4/4 | 1pt worse  +20.4%
+     read 4+: ratings 4 (the 15-point gap)         28-33   exp   23.3 z+1.24  +18.2% | train   13-19    +4.5% | held    6-8     +1.5% | NOW    9-6    +63.0% | up 3/4 | 1pt worse  +15.1%
+     read 4+: weights <= 0 (ratings + knowledge only)    8-14   exp    8.3 z-0.15   -5.2% | train    1-10   -78.0% | held    3-4     +4.7% | NOW    4-0   +177.5% | up 2/4 | 1pt worse   -7.7%
+     read 4+: weights 1-2                          50-45   exp   38.1 z+2.52  +27.9% | train   31-29   +29.5% | held    8-7    +23.3% | NOW   11-9    +26.8% | up 4/4 | 1pt worse  +24.8%
+     read 4+: weights 3+                           25-22   exp   19.0 z+1.79  +26.6% | train   17-10   +45.6% | held    5-5    +19.7% | NOW    3-7    -18.0% | up 3/4 | 1pt worse  +23.5%
+  -- each knowledge fact (all dogs with a read)
+     fact transfer_heavy_late                     624-1251 exp  655.1 z-1.53   -8.8% | train  421-867   -9.5% | held  203-384   -7.2% | NOW       -       | up 0/3 | 1pt worse  -11.4%
+     fact new_coach_late                          330-642  exp  338.1 z-0.55   -8.4% | train  233-462   -7.6% | held   97-180  -10.2% | NOW       -       | up 1/3 | 1pt worse  -10.9%
+     fact offense_first_late                      279-568  exp  307.1 z-2.03  -14.1% | train  180-379  -16.2% | held   99-189  -10.1% | NOW       -       | up 0/3 | 1pt worse  -16.4%
+     fact cold_shoot_late                         205-408  exp  214.3 z-0.80   -8.4% | train  121-281  -16.4% | held   84-127   +6.9% | NOW       -       | up 1/3 | 1pt worse  -10.9%
+     fact def_first_vs_bad_off                     95-120  exp   84.0 z+1.55  +11.9% | train   61-81   +10.9% | held   27-24   +27.8% | NOW    7-15   -18.1% | up 3/4 | 1pt worse   +9.1%
+     fact hot_deep_road                            55-144  exp   69.4 z-2.16  -23.5% | train   35-111  -35.4% | held   20-32   +11.5% | NOW    0-1   -100.0% | up 1/4 | 1pt worse  -25.7%
+     fact upset_winner                             19-30   exp   17.1 z+0.58   -1.3% | train   13-21    -1.5% | held    6-7    +14.5% | NOW    0-2   -100.0% | up 2/4 | 1pt worse   -3.8%
+     fact opp_star_back                            17-23   exp   14.8 z+0.72  +11.8% | train   11-13   +17.0% | held    4-10   -16.5% | NOW    2-0   +147.5% | up 3/4 | 1pt worse   +8.7%
+  -- the board's slot picks (kind ncaabplay / gap)
+     ncaabplay                                     68-61   exp   51.5 z+3.00  +28.0% | train   41-35   +30.7% | held   13-12   +20.1% | NOW   14-14   +27.9% | up 4/4 | 1pt worse  +24.9%
+     ncaabplay read 3..4                            3-3    exp    2.4 z+0.51  +33.3% | train       -       | held       -       | NOW    3-3    +33.3% | up 1/1 | 1pt worse  +29.8%
+     ncaabplay read 4..5                           40-35   exp   29.9 z+2.41  +28.9% | train   24-22   +27.4% | held    8-10    +7.7% | NOW    8-3    +70.1% | up 4/4 | 1pt worse  +25.8%
+     ncaabplay read 5..6                            9-9    exp    7.0 z+1.00  +28.1% | train    8-5    +55.2% | held    1-0   +188.0% | NOW    0-4   -100.0% | up 3/4 | 1pt worse  +24.7%
+     ncaabplay read 6..99                          12-14   exp   10.1 z+0.76  +16.6% | train    7-8    +13.4% | held    2-2     +5.0% | NOW    3-4    +30.0% | up 3/4 | 1pt worse  +13.6%
+     gap                                           18-19   exp   15.6 z+0.80   +9.1% | train    8-12   -11.7% | held    6-5    +22.5% | NOW    4-2    +54.2% | up 3/4 | 1pt worse   +6.7%
+     gap read 3..4                                  2-1    exp    1.3 z+0.78  +42.7% | train    1-1     +7.0% | held    1-0   +114.0% | NOW       -       | up 2/2 | 1pt worse  +39.7%
+     gap read 4..5                                  4-6    exp    4.0 z+0.02   -5.5% | train    0-4   -100.0% | held    2-2    +11.3% | NOW    2-0   +150.0% | up 2/3 | 1pt worse   -7.7%
+     gap read 5..6                                  5-5    exp    4.3 z+0.46   +9.8% | train    4-4     +9.8% | held    0-1   -100.0% | NOW    1-0   +120.0% | up 2/4 | 1pt worse   +7.4%
+     gap read 6..99                                 7-6    exp    5.6 z+0.80  +20.5% | train    3-3    +12.2% | held    3-1    +72.0% | NOW    1-2    -31.7% | up 2/4 | 1pt worse  +17.8%
+
+== 3. THE LOCK'S 56% (moneyline favorites -150..-101, a real play ('good'), by the blended win %)
+  -- all: every favorite -150..-101
+     every favorite in the band                  4206-3790 exp 4232.3 z-0.59   -4.9% | train 2312-2007  -3.5% | held 1270-1205  -7.1% | NOW  624-578   -5.6% | up 0/4 | 1pt worse   -6.6%
+     blend 0.50..0.53, good                      -
+     blend 0.50..0.53, any                       1242-1167 exp 1241.3 z+0.03   -4.3% | train  682-623   -3.0% | held  375-357   -4.7% | NOW  185-187   -8.0% | up 0/4 | 1pt worse   -6.0%
+     blend 0.53..0.55, good                       405-370  exp  415.6 z-0.76   -6.6% | train  232-206   -5.5% | held  107-102   -8.4% | NOW   66-62    -7.4% | up 1/4 | 1pt worse   -8.2%
+     blend 0.53..0.55, any                        832-766  exp  860.7 z-1.44   -7.4% | train  473-399   -3.7% | held  241-252  -12.9% | NOW  118-115   -9.6% | up 0/4 | 1pt worse   -9.0%
+     blend 0.55..0.56, good                       189-165  exp  194.1 z-0.54   -6.7% | train  118-97    -4.5% | held   50-44    -6.5% | NOW   21-24   -17.8% | up 0/4 | 1pt worse   -8.3%
+     blend 0.55..0.56, any                        385-342  exp  400.2 z-1.13   -7.8% | train  229-195   -6.3% | held  112-101   -8.2% | NOW   44-46   -14.0% | up 0/4 | 1pt worse   -9.4%
+     blend 0.56..0.57, good                       175-157  exp  184.0 z-0.99   -8.8% | train   99-90    -9.7% | held   50-45    -8.3% | NOW   26-22    -6.7% | up 1/4 | 1pt worse  -10.4%
+     blend 0.56..0.57, any                        363-296  exp  366.7 z-0.29   -5.1% | train  204-158   -3.2% | held  106-95    -8.5% | NOW   53-43    -5.2% | up 1/4 | 1pt worse   -6.7%
+     blend 0.57..0.58, good                       163-117  exp  157.8 z+0.63   -0.9% | train   96-65    +1.2% | held   45-36    -5.1% | NOW   22-16    -1.4% | up 1/4 | 1pt worse   -2.6%
+     blend 0.57..0.58, any                        287-217  exp  284.6 z+0.22   -3.3% | train  163-123   -3.4% | held   89-67    -3.0% | NOW   35-27    -4.0% | up 0/4 | 1pt worse   -5.0%
+     blend 0.58..0.60, good                       177-114  exp  164.6 z+1.46   +2.9% | train  103-67    +2.4% | held   52-35    +1.1% | NOW   22-12    +9.8% | up 4/4 | 1pt worse   +1.2%
+     blend 0.58..0.60, any                        295-189  exp  273.7 z+1.96   +3.3% | train  172-106   +4.7% | held   91-61    +1.7% | NOW   32-22    +0.5% | up 4/4 | 1pt worse   +1.6%
+     blend 0.60..0.99, good                        42-21   exp   35.5 z+1.65  +13.0% | train   13-5    +21.4% | held   18-9    +12.6% | NOW   11-7     +5.2% | up 4/4 | 1pt worse  +11.2%
+     blend 0.60..0.99, any                         59-33   exp   52.0 z+1.48   +8.6% | train   20-8    +20.5% | held   26-17    +1.9% | NOW   13-8     +6.5% | up 4/4 | 1pt worse   +6.8%
+  -- nhl: every favorite -150..-101
+     every favorite in the band                  1488-1321 exp 1483.9 z+0.16   -4.2% | train  791-685   -3.2% | held  502-468   -6.3% | NOW  195-168   -2.6% | up 0/4 | 1pt worse   -5.9%
+     blend 0.50..0.53, good                      -
+     blend 0.53..0.55, good                        71-63   exp   70.2 z+0.14   -3.4% | train   39-29    +4.3% | held   22-21    -6.7% | NOW   10-13   -20.0% | up 1/4 | 1pt worse   -5.1%
+     blend 0.55..0.56, good                        40-38   exp   42.1 z-0.48   -9.3% | train   19-20   -14.4% | held   14-14   -11.4% | NOW    7-4    +14.0% | up 1/4 | 1pt worse  -10.9%
+     blend 0.56..0.57, good                        36-29   exp   35.8 z+0.06   -3.7% | train   19-16    -5.8% | held   12-10    -4.7% | NOW    5-3     +8.3% | up 2/4 | 1pt worse   -5.3%
+     blend 0.57..0.58, good                        21-14   exp   19.6 z+0.49   +2.9% | train   11-10   -10.4% | held    8-3    +24.3% | NOW    2-1    +17.0% | up 3/4 | 1pt worse   +1.1%
+     blend 0.58..0.60, good                        48-32   exp   44.9 z+0.69   +2.1% | train   28-19    +1.3% | held   12-11   -10.6% | NOW    8-2    +35.6% | up 2/4 | 1pt worse   +0.4%
+     blend 0.60..0.99, good                        18-7    exp   14.1 z+1.56  +22.2% | train    3-2     +2.6% | held   13-4    +29.5% | NOW    2-1    +13.9% | up 3/3 | 1pt worse  +20.2%
+  -- nba: every favorite -150..-101
+     every favorite in the band                   596-553  exp  609.2 z-0.78   -6.2% | train  367-323   -3.8% | held  166-167  -10.1% | NOW   63-63    -8.5% | up 0/4 | 1pt worse   -7.8%
+     blend 0.50..0.53, good                      -
+     blend 0.53..0.55, good                       108-98   exp  113.1 z-0.71   -8.3% | train   69-62    -8.1% | held   26-28   -15.5% | NOW   13-8     +8.7% | up 2/4 | 1pt worse   -9.9%
+     blend 0.55..0.56, good                        33-36   exp   38.5 z-1.34  -17.8% | train   24-20    -6.8% | held    8-10   -22.7% | NOW    1-6    -75.1% | up 1/4 | 1pt worse  -19.2%
+     blend 0.56..0.57, good                        25-18   exp   24.0 z+0.29   -0.1% | train   10-10   -14.6% | held   12-7     +9.0% | NOW    3-1    +29.6% | up 3/4 | 1pt worse   -1.8%
+     blend 0.57..0.58, good                        19-18   exp   21.1 z-0.69  -13.4% | train   11-6     +9.2% | held    8-8    -15.8% | NOW    0-4   -100.0% | up 2/4 | 1pt worse  -14.9%
+     blend 0.58..0.60, good                         8-3    exp    6.3 z+1.03  +21.7% | train    1-1    -16.4% | held    6-2    +25.5% | NOW    1-0    +67.6% | up 2/3 | 1pt worse  +19.7%
+     blend 0.60..0.99, good                      -
+  -- nfl: every favorite -150..-101
+     every favorite in the band                   145-129  exp  146.7 z-0.21   -5.2% | train   80-66    -2.6% | held   41-37    -5.3% | NOW   24-26   -12.9% | up 0/4 | 1pt worse   -6.9%
+     blend 0.50..0.53, good                      -
+     blend 0.53..0.55, good                        20-22   exp   22.6 z-0.80  -14.9% | train    9-9    -10.5% | held    6-9    -29.4% | NOW    5-4     +0.6% | up 1/4 | 1pt worse  -16.4%
+     blend 0.55..0.56, good                        10-10   exp   11.1 z-0.52  -14.5% | train    8-6     -2.7% | held    1-2    -41.8% | NOW    1-2    -42.5% | up 1/4 | 1pt worse  -16.0%
+     blend 0.56..0.57, good                        15-4    exp   10.6 z+2.04  +36.2% | train    6-4     +2.7% | held    6-0    +74.8% | NOW    3-0    +71.1% | up 3/4 | 1pt worse  +33.9%
+     blend 0.57..0.58, good                        11-14   exp   14.3 z-1.32  -25.8% | train    6-8    -28.4% | held    3-3    -15.7% | NOW    2-3    -30.5% | up 0/4 | 1pt worse  -27.0%
+     blend 0.58..0.60, good                         4-4    exp    4.6 z-0.41  -15.5% | train    1-1    -14.8% | held    2-2    -16.2% | NOW    1-1    -14.8% | up 1/4 | 1pt worse  -16.9%
+     blend 0.60..0.99, good                         1-2    exp    1.7 z-0.81  -44.1% | train       -       | held    1-1    -16.2% | NOW    0-1   -100.0% | up 0/2 | 1pt worse  -45.1%
+  -- ncaaf: every favorite -150..-101
+     every favorite in the band                   293-262  exp  294.2 z-0.10   -4.8% | train  121-109   -4.8% | held   57-55    -8.2% | NOW  115-98    -2.8% | up 1/4 | 1pt worse   -6.4%
+     blend 0.50..0.53, good                      -
+     blend 0.53..0.55, good                        40-28   exp   36.7 z+0.81   +4.5% | train   20-12   +10.7% | held   10-6    +10.2% | NOW   10-10   -10.0% | up 2/4 | 1pt worse   +2.7%
+     blend 0.55..0.56, good                        14-22   exp   19.9 z-1.96  -32.6% | train   11-12   -17.2% | held    1-6    -75.1% | NOW    2-4    -42.0% | up 1/4 | 1pt worse  -33.7%
+     blend 0.56..0.57, good                        18-15   exp   18.5 z-0.16   -7.1% | train   13-7    +10.4% | held    1-1    -15.8% | NOW    4-7    -37.2% | up 2/4 | 1pt worse   -8.6%
+     blend 0.57..0.58, good                        16-11   exp   15.3 z+0.29   +0.3% | train    6-5     -8.6% | held    3-1    +25.5% | NOW    7-5     +0.1% | up 2/3 | 1pt worse   -1.3%
+     blend 0.58..0.60, good                         8-5    exp    7.2 z+0.45   +5.1% | train       -       | held       -       | NOW    8-5     +5.1% | up 1/1 | 1pt worse   +3.4%
+     blend 0.60..0.99, good                        10-5    exp    8.2 z+0.92  +14.6% | train    1-0    +66.7% | held       -       | NOW    9-5    +10.9% | up 2/2 | 1pt worse  +12.7%
+  -- ncaab: every favorite -150..-101
+     every favorite in the band                  1684-1525 exp 1698.3 z-0.51   -5.1% | train  953-824   -3.5% | held  504-478   -7.0% | NOW  227-223   -7.7% | up 0/4 | 1pt worse   -6.8%
+     blend 0.50..0.53, good                      -
+     blend 0.53..0.55, good                       166-159  exp  173.1 z-0.79   -8.0% | train   95-94    -9.5% | held   43-38    -4.3% | NOW   28-27    -8.6% | up 0/4 | 1pt worse   -9.7%
+     blend 0.55..0.56, good                        92-59   exp   82.4 z+1.57   +7.0% | train   56-39    +3.5% | held   26-12   +20.3% | NOW   10-8     -2.7% | up 2/4 | 1pt worse   +5.1%
+     blend 0.56..0.57, good                        81-91   exp   95.1 z-2.17  -18.3% | train   51-53   -15.1% | held   19-27   -27.7% | NOW   11-11   -14.0% | up 0/4 | 1pt worse  -19.7%
+     blend 0.57..0.58, good                        96-60   exp   87.6 z+1.35   +4.9% | train   62-36    +7.7% | held   23-21    -9.8% | NOW   11-3    +32.1% | up 2/4 | 1pt worse   +3.2%
+     blend 0.58..0.60, good                       109-70   exp  101.6 z+1.11   +2.7% | train   73-46    +3.5% | held   32-20    +3.8% | NOW    4-4    -15.8% | up 2/4 | 1pt worse   +1.0%
+     blend 0.60..0.99, good                        13-7    exp   11.4 z+0.71   +8.9% | train    9-3    +25.5% | held    4-4    -16.0% | NOW       -       | up 2/3 | 1pt worse   +7.1%
+    the board's Locks                             149-93   exp  135.4 z+1.76   +5.3% | train   78-53    +1.8% | held   52-26   +14.1% | NOW   19-14    -1.7% | up 2/4 | 1pt worse   +3.5%
+     Locks: nhl                                    85-65   exp   83.9 z+0.17   -3.2% | train   48-40    -6.6% | held   33-20    +6.3% | NOW    4-5    -25.2% | up 2/4 | 1pt worse   -4.8%
+     Locks: nba                                     3-0    exp    1.7 z+1.55  +72.9% | train    1-0    +70.4% | held    2-0    +74.1% | NOW       -       | up 2/2 | 1pt worse  +69.9%
+     Locks: nfl                                    11-7    exp   10.1 z+0.41   +4.0% | train    5-2    +21.8% | held    3-2     +0.4% | NOW    3-3    -13.7% | up 3/4 | 1pt worse   +2.3%
+     Locks: ncaaf                                  18-6    exp   13.4 z+1.89  +27.7% | train    5-1    +40.6% | held    1-0    +67.6% | NOW   12-5    +20.8% | up 4/4 | 1pt worse  +25.5%
+     Locks: ncaab                                  32-15   exp   26.2 z+1.69  +17.1% | train   19-10   +12.3% | held   13-4    +32.2% | NOW    0-1   -100.0% | up 2/4 | 1pt worse  +15.1%
+     Locks at blend 0.50..0.56                      0-1    exp    0.5 z-1.09 -100.0% | train       -       | held       -       | NOW    0-1   -100.0% | up 0/1 | 1pt worse -100.0%
+     Locks at blend 0.56..0.58                     67-37   exp   57.8 z+1.82  +11.1% | train   41-24    +8.6% | held   21-8    +25.2% | NOW    5-5    -13.8% | up 2/4 | 1pt worse   +9.2%
+     Locks at blend 0.58..0.60                     56-42   exp   55.2 z+0.17   -2.8% | train   31-26    -7.6% | held   16-14    -8.8% | NOW    9-2    +38.6% | up 1/4 | 1pt worse   -4.4%
+     Locks at blend 0.60..0.99                     26-13   exp   21.9 z+1.32  +12.9% | train    6-3    +12.8% | held   15-4    +33.3% | NOW    5-6    -22.1% | up 2/4 | 1pt worse  +11.1%
+
+== 4. THE VALUE PLAY'S 1-POINT EDGE (the read own_beats checks, over what the price needs)
+  -- favorite value plays the board made (kind play)
+     all                                           39-16   exp   30.0 z+2.43  +23.3% | train   11-1    +58.2% | held    9-6     +5.2% | NOW   19-9    +18.0% | up 4/4 | 1pt worse  +21.2%
+     margin -99..+0 pts                          -
+     margin +0..+1 pts                           -
+     margin +1..+2 pts                             23-8    exp   17.1 z+2.15  +28.8% | train   10-1    +56.8% | held    7-5     +1.8% | NOW    6-2    +30.8% | up 4/4 | 1pt worse  +26.6%
+     margin +2..+3 pts                              7-2    exp    5.0 z+1.36  +34.5% | train    1-0    +73.5% | held    1-1     -6.9% | NOW    5-1    +41.7% | up 2/3 | 1pt worse  +32.2%
+     margin +3..+5 pts                              7-1    exp    4.4 z+1.86  +52.2% | train       -       | held    1-0    +70.9% | NOW    6-1    +49.5% | up 2/2 | 1pt worse  +49.6%
+     margin +5..+99 pts                             2-5    exp    3.6 z-1.23  -48.4% | train       -       | held       -       | NOW    2-5    -48.4% | up 0/1 | 1pt worse  -49.3%
+     nhl                                           27-8    exp   19.3 z+2.63  +33.8% | train   10-1    +57.1% | held    6-6    -12.2% | NOW   11-1    +58.4% | up 3/4 | 1pt worse  +31.5%
+     nba                                            2-0    exp    1.1 z+1.24  +70.4% | train    1-0    +70.4% | held    1-0    +70.4% | NOW       -       | up 2/2 | 1pt worse  +67.6%
+     nfl                                            2-0    exp    1.1 z+1.30  +77.4% | train       -       | held    2-0    +77.4% | NOW       -       | up 1/1 | 1pt worse  +74.3%
+     ncaaf                                          8-8    exp    8.5 z-0.27  -12.2% | train       -       | held       -       | NOW    8-8    -12.2% | up 0/1 | 1pt worse  -13.8%
+     ncaab                                       -
+  -- every 'good' favorite -150..-101
+     all                                         1151-944  exp 1151.6 z-0.03   -4.3% | train  661-530   -3.5% | held  322-271   -5.3% | NOW  168-143   -5.4% | up 0/4 | 1pt worse   -5.9%
+     margin -99..+0 pts                           850-721  exp  865.3 z-0.78   -5.9% | train  528-432   -4.5% | held  215-197   -9.1% | NOW  107-92    -6.1% | up 0/4 | 1pt worse   -7.5%
+     margin +0..+1 pts                            125-114  exp  130.9 z-0.77   -8.6% | train   63-57    -8.7% | held   49-41    -4.6% | NOW   13-16   -20.9% | up 1/4 | 1pt worse  -10.2%
+     margin +1..+2 pts                            110-63   exp   94.5 z+2.37  +11.2% | train   56-26   +19.4% | held   37-25    +3.8% | NOW   17-12    +3.8% | up 4/4 | 1pt worse   +9.3%
+     margin +2..+3 pts                             38-25   exp   34.4 z+0.90   +5.5% | train   12-13   -16.3% | held   16-5    +35.4% | NOW   10-7     +0.6% | up 2/4 | 1pt worse   +3.7%
+     margin +3..+5 pts                             21-11   exp   17.5 z+1.25  +14.9% | train    2-2    -15.4% | held    5-3     +7.9% | NOW   14-6    +23.8% | up 2/4 | 1pt worse  +12.9%
+     margin +5..+99 pts                             7-10   exp    9.0 z-0.97  -27.2% | train       -       | held       -       | NOW    7-10   -27.2% | up 0/1 | 1pt worse  -28.5%
+     nhl                                          234-183  exp  226.7 z+0.72   -1.4% | train  119-96    -2.9% | held   81-63    -1.3% | NOW   34-24    +3.6% | up 1/4 | 1pt worse   -3.1%
+     nba                                          193-173  exp  203.0 z-1.05   -8.8% | train  115-99    -7.2% | held   60-55    -9.7% | NOW   18-19   -15.0% | up 0/4 | 1pt worse  -10.3%
+     nfl                                           61-56   exp   64.8 z-0.72   -9.6% | train   30-28   -10.8% | held   19-17    -8.6% | NOW   12-11    -8.3% | up 0/4 | 1pt worse  -11.2%
+     ncaaf                                        106-86   exp  105.7 z+0.05   -4.2% | train   51-36    +1.5% | held   15-14   -10.1% | NOW   40-36    -8.4% | up 1/4 | 1pt worse   -5.8%
+     ncaab                                        557-446  exp  551.4 z+0.36   -3.3% | train  346-271   -2.5% | held  147-122   -4.5% | NOW   64-53    -4.3% | up 0/4 | 1pt worse   -4.9%
+
+== 5. EVERY KIND OF PLAY THE BOARD MAKES - this season against before
+    lock                                          149-93   exp  135.4 z+1.76   +5.3% | train   78-53    +1.8% | held   52-26   +14.1% | NOW   19-14    -1.7% | up 2/4 | 1pt worse   +3.5%
+       nhl                                         85-65   exp   83.9 z+0.17   -3.2% | train   48-40    -6.6% | held   33-20    +6.3% | NOW    4-5    -25.2% | up 2/4 | 1pt worse   -4.8%
+       nfl                                         11-7    exp   10.1 z+0.41   +4.0% | train    5-2    +21.8% | held    3-2     +0.4% | NOW    3-3    -13.7% | up 3/4 | 1pt worse   +2.3%
+       ncaaf                                       18-6    exp   13.4 z+1.89  +27.7% | train    5-1    +40.6% | held    1-0    +67.6% | NOW   12-5    +20.8% | up 4/4 | 1pt worse  +25.5%
+       ncaab                                       32-15   exp   26.2 z+1.69  +17.1% | train   19-10   +12.3% | held   13-4    +32.2% | NOW    0-1   -100.0% | up 2/4 | 1pt worse  +15.1%
+    dog                                           152-154  exp  127.9 z+2.80  +14.2% | train   75-89    +6.2% | held   55-47   +19.3% | NOW   22-18   +33.8% | up 3/4 | 1pt worse  +11.5%
+       nhl                                        123-131  exp  107.3 z+2.00  +10.3% | train   65-78    +5.5% | held   46-41   +17.1% | NOW   12-12   +13.7% | up 3/4 | 1pt worse   +7.8%
+       nba                                         14-10   exp    9.8 z+1.77  +34.3% | train    9-9    +15.4% | held    4-1    +85.0% | NOW    1-0   +120.0% | up 4/4 | 1pt worse  +31.3%
+       ncaaf                                       14-11   exp    9.7 z+1.77  +38.4% | train       -       | held    5-5     +5.7% | NOW    9-6    +60.1% | up 2/2 | 1pt worse  +34.9%
+    dogplay                                        47-29   exp   31.7 z+3.57  +40.3% | train   24-15   +43.3% | held   14-9    +34.6% | NOW    9-5    +41.1% | up 4/4 | 1pt worse  +37.1%
+    play                                           39-16   exp   30.0 z+2.43  +23.3% | train   11-1    +58.2% | held    9-6     +5.2% | NOW   19-9    +18.0% | up 4/4 | 1pt worse  +21.2%
+       nhl                                         27-8    exp   19.3 z+2.63  +33.8% | train   10-1    +57.1% | held    6-6    -12.2% | NOW   11-1    +58.4% | up 3/4 | 1pt worse  +31.5%
+       ncaaf                                        8-8    exp    8.5 z-0.27  -12.2% | train       -       | held       -       | NOW    8-8    -12.2% | up 0/1 | 1pt worse  -13.8%
+    gap                                            18-19   exp   15.6 z+0.80   +9.1% | train    8-12   -11.7% | held    6-5    +22.5% | NOW    4-2    +54.2% | up 3/4 | 1pt worse   +6.7%
+    ncaabplay                                      68-61   exp   51.5 z+3.00  +28.0% | train   41-35   +30.7% | held   13-12   +20.1% | NOW   14-14   +27.9% | up 4/4 | 1pt worse  +24.9%
+    nbafav                                         50-19   exp   38.3 z+2.83  +25.0% | train   29-15   +13.9% | held   20-4    +43.0% | NOW    1-0    +80.7% | up 4/4 | 1pt worse  +22.9%
+    nbafloor                                       88-100  exp   76.1 z+1.78  +11.7% | train   55-53   +22.0% | held   24-27   +12.1% | NOW    9-20   -27.3% | up 3/4 | 1pt worse   +9.1%
+    floor                                          73-107  exp   70.6 z+0.37   +2.2% | train   41-71    -9.2% | held   20-20   +28.9% | NOW   12-16    +9.6% | up 3/4 | 1pt worse   -0.4%
+       nhl                                         36-50   exp   35.0 z+0.21   +1.2% | train   21-36   -11.6% | held   11-8    +40.0% | NOW    4-6     +0.4% | up 2/4 | 1pt worse   -1.2%
+       nfl                                         24-40   exp   23.2 z+0.22   +6.6% | train   12-26   -12.9% | held    6-5    +70.0% | NOW    6-9     +9.4% | up 3/4 | 1pt worse   +3.5%
+
+cells read: 278

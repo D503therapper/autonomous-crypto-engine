@@ -1136,12 +1136,37 @@ def _cards(day, day_picks, cards_by_kind, gone=None, after_lock="", day_all=None
     whole = day_picks if day_all is None else day_all     # (10/4: the notes read the WHOLE day - a graded Lock / Dog
     #                                                       that left the board after its 3 hours read as 'No Lock today')
     notes = "" if lean_day else _lock_note(day, whole) + (_dog_note(day, whole) if no_lock else "")
+    byo += shop_note(day, day_picks)                         # 💵 12/22 audit: the one "shop the number" line
     return (byo + _small_slate(day) + after_lock + notes                                          # 🎯 WE GOT IN
             + out)                                         # EARLY on game day: just ABOVE the Lock of
     #                                                      the Day (the owner, 9/30) - its own box
 
 
 SMALL_SLATE = 12        # fewer real, priced games than this on the day = a small slate (the owner, 10/2)
+
+
+SHOP_NOTE_FROM = "2026-12-23"   # 💵 12/22 - THE FULL ENGINE AUDIT, part C (results/studies/audit_1222/C_market c4; the owner,
+SHOP_NOTE = ("💵 Shop the number. These are one book's prices - if your book has one of our dogs "   # 12/22: "Wire in
+             "5+ cents better, take the better price.")                                               # whatever Fable finds")
+#   The price we post is the feed book's (DraftKings, via ESPN) and it is honest - within a cent of the consensus on 91
+#   stamped posts - but it is ONE book's number. On the paid odds history the best US book over that one is worth +2.4%
+#   to +2.8% a bet on dogs +100..+199 (6-7 cents), +3.8% to +4.4% on dogs +200..+350, +1.5% to +1.9% on small
+#   favorites; the second-best book (three or four accounts) +1.4% to +2.8%. More than any timing rule - on a board
+#   that makes about +4.5% flat on its moneylines. A FACT for the reader, one line on a day with an open play - never a
+#   pick, a price or a size, and it names no book (no source is worked around). None = off.
+
+
+def shop_note(day, day_picks):
+    """💵 The one plain shopping line over the day's board (SHOP_NOTE_FROM) - '' before the date or with no open play."""
+    try:
+        if not SHOP_NOTE_FROM or str(day) < SHOP_NOTE_FROM:
+            return ""
+        if not any(p.get("status") == "open" and not p.get("lean") and p.get("kind") in ("lock", "dog", "play", "solo", "night")
+                   for p in day_picks or []):
+            return ""
+        return f'<div class="shop">{E(SHOP_NOTE)}</div>'
+    except Exception:                                        # noqa: BLE001 - a note never breaks the page
+        return ""
 
 
 def _small_slate(day):
@@ -2509,6 +2534,7 @@ def render(picks, model, games, series, start_bank, updated_ms):
 .slate-note{{margin:12px 0 12px;padding:10px 14px;border:2px solid var(--gold);border-radius:14px;font-weight:800;
   color:#fff;text-align:center;font-size:16px}}
 .byo{{text-align:center;font-size:21px;font-weight:900;color:#fff;margin:4px 0 14px;padding:12px 14px;border:2px solid #ffc233;border-radius:14px;background:rgba(255,194,51,.10);letter-spacing:.01em;line-height:1.25}}
+.shop{{text-align:center;font-size:15px;font-weight:800;color:#fff;margin:0 0 14px;padding:9px 12px;border:1px solid #2bd97c;border-radius:12px;background:rgba(43,217,124,.08);line-height:1.3;overflow-wrap:anywhere}}
 :root{{--bg:#040609;--card:#0b0f17;--card2:#101723;--line:#1b2433;--text:#f2f5fb;--muted:#22d3ee;--up:#22e39a;--dn:#ff3b3b;--gold:#ffc233;--accent:#ffc233}}
 *{{box-sizing:border-box}}
 html,body{{margin:0;background:var(--bg);color:var(--text);-webkit-font-smoothing:antialiased}}

@@ -1,0 +1,132 @@
+
+==================== nhl: train 2345 dogs, unseen (held + NOW) 1644; the parts re-sum to the row's score (within half a point) on 87% of dogs
+  DROPPED on train (dir z <= 0.5): lost_last, opp_lost_last, rested_vs_b2b
+  KEPT: ctx.hits_top, ctx.ss_gap, ctx.won, drift, fired_on, form_state, hot_key, key_edge, n1_sat, opp_ot_last, opp_sv_slump, ot_last, outshot_me, outshot_opp, pdo, puck_sloppy, pyth_luck, tired_vs_rested
+  -- how the dropped parts then did on the UNSEEN seasons (dir z; + = the weight was right after all)
+     lost_last                unseen fires   31  dir z +0.16   (train -0.67)
+     opp_lost_last            unseen fires   21  dir z +0.42   (train -0.01)
+     rested_vs_b2b            unseen fires   94  dir z +0.45   (train +0.25)
+  -- how the kept parts then did on the UNSEEN seasons
+     ctx.hits_top             unseen fires  402  dir z +1.78   (train +0.77)
+     ctx.ss_gap               unseen fires 1176  dir z +2.99   (train +2.50)
+     ctx.won                  unseen fires  387  dir z +1.87   (train +2.09)
+     drift                    unseen fires 1026  dir z +2.57   (train +0.59)
+     fired_on                 unseen fires   26  dir z -0.24   (train +1.10)
+     form_state               unseen fires  173  dir z -0.94   (train +1.10)
+     hot_key                  unseen fires  146  dir z -0.56   (train +0.99)
+     key_edge                 unseen fires  931  dir z +1.28   (train +2.34)
+     n1_sat                   unseen fires   61  dir z +1.51   (train +0.52)
+     opp_ot_last              unseen fires  129  dir z +1.77   (train +1.20)
+     opp_sv_slump             unseen fires  377  dir z +1.53   (train +1.22)
+     ot_last                  unseen fires  324  dir z +0.39   (train +1.99)
+     outshot_me               unseen fires   68  dir z +0.84   (train +1.95)
+     outshot_opp              unseen fires   30  dir z +2.42   (train +1.85)
+     pdo                      unseen fires  893  dir z +0.71   (train +2.30)
+     puck_sloppy              unseen fires  277  dir z +0.53   (train +2.26)
+     pyth_luck                unseen fires   55  dir z +0.68   (train +1.91)
+     tired_vs_rested          unseen fires  243  dir z +1.07   (train +2.85)
+  UNSEEN (held + NOW)  slope of the STUDY points: full +1.25 (z +4.5) | trimmed +1.20 (z +4.4) | the dropped parts alone +0.81 (z +0.6)
+  held                 slope of the STUDY points: full +1.21 (z +3.7) | trimmed +1.12 (z +3.4) | the dropped parts alone +1.52 (z +1.0)
+  NOW                  slope of the STUDY points: full +1.33 (z +2.7) | trimmed +1.38 (z +2.8) | the dropped parts alone -2.82 (z -0.9)
+  -- over the gate (6.0) on the unseen seasons
+  the full score                                 89-68   exp   67.7 z+3.45  +26.1% | train       -       | held   65-50   +25.5% | NOW   24-18   +27.9% | up 2/2 | 1pt worse  +23.4%
+  the trimmed score                              77-55   exp   56.9 z+3.53  +30.1% | train       -       | held   55-42   +26.2% | NOW   22-13   +40.6% | up 2/2 | 1pt worse  +27.2%
+    only the full score takes                    12-13   exp   10.7 z+0.51   +5.4% | train       -       | held   10-8    +21.4% | NOW    2-5    -35.7% | up 1/2 | 1pt worse   +3.2%
+    only the trimmed score takes               -
+
+==================== nba: train 1904 dogs, unseen (held + NOW) 1241; the parts re-sum to the row's score (within half a point) on 88% of dogs
+  DROPPED on train (dir z <= 0.5): drift, elo_edge, hot_key, more.last_margin, more.last_year_wp, more.lose_streak, more.opp_trip_game, more.rest, opp_lost_last
+  KEPT: ctx.cw5, ctx.won, fired_on, form_state, lost_last, lost_man, mkt_trend, more.blew_lead, more.comeback, more.home_after_trip, more.last_ot, more.last_pts, more.meet_margin, more.opp_comeback, more.opp_last_margin, more.opp_last_ot, more.opp_last_pts, more.record, more.slate, more.spread_gap, more.total_vs_league, more.win_streak, paint_shut, rested_vs_b2b, season_games, vs_paint_shut
+  -- how the dropped parts then did on the UNSEEN seasons (dir z; + = the weight was right after all)
+     drift                    unseen fires  506  dir z +0.28   (train -0.17)
+     elo_edge                 unseen fires   29  dir z -2.07   (train +0.06)
+     hot_key                  unseen fires  156  dir z +0.78   (train -0.09)
+     more.last_margin         unseen fires  182  dir z -3.55   (train +0.25)
+     more.last_year_wp        unseen fires   92  dir z +0.69   (train -0.13)
+     more.lose_streak         unseen fires   44  dir z -0.08   (train -1.38)
+     more.opp_trip_game       unseen fires   55  dir z +0.85   (train -0.03)
+     more.rest                unseen fires   70  dir z -1.21   (train +0.34)
+     opp_lost_last            unseen fires   31  dir z +1.47   (train -1.22)
+  -- how the kept parts then did on the UNSEEN seasons
+     ctx.cw5                  unseen fires   54  dir z +0.51   (train +1.88)
+     ctx.won                  unseen fires  231  dir z -0.60   (train +1.63)
+     fired_on                 unseen fires   41  dir z +0.61   (train +1.30)
+     form_state               unseen fires   38  dir z +2.12   (train +0.65)
+     lost_last                unseen fires   30  dir z +0.57   (train +0.97)
+     lost_man                 unseen fires   68  dir z +0.63   (train +1.07)
+     mkt_trend                unseen fires  229  dir z +0.85   (train +1.30)
+     more.blew_lead           unseen fires   30  dir z -0.06   (train +0.61)
+     more.comeback            unseen fires   32  dir z +0.28   (train +1.15)
+     more.home_after_trip     unseen fires   34  dir z -0.02   (train +0.59)
+     more.last_ot             unseen fires   56  dir z +0.58   (train +1.59)
+     more.last_pts            unseen fires  134  dir z -1.54   (train +1.08)
+     more.meet_margin         unseen fires  159  dir z +1.59   (train +0.65)
+     more.opp_comeback        unseen fires   34  dir z +2.74   (train +1.58)
+     more.opp_last_margin     unseen fires  159  dir z +1.73   (train +0.51)
+     more.opp_last_ot         unseen fires   46  dir z +0.16   (train +0.92)
+     more.opp_last_pts        unseen fires   68  dir z +0.22   (train +1.55)
+     more.record              unseen fires  186  dir z +0.10   (train +1.50)
+     more.slate               unseen fires  168  dir z +2.25   (train +1.11)
+     more.spread_gap          unseen fires  300  dir z +2.63   (train +1.61)
+     more.total_vs_league     unseen fires  289  dir z -1.52   (train +0.96)
+     more.win_streak          unseen fires  138  dir z -0.87   (train +0.77)
+     paint_shut               unseen fires  372  dir z +0.93   (train +1.82)
+     rested_vs_b2b            unseen fires  111  dir z -0.43   (train +0.84)
+     season_games             unseen fires  253  dir z +0.73   (train +1.03)
+     vs_paint_shut            unseen fires  237  dir z -0.47   (train +1.69)
+  UNSEEN (held + NOW)  slope of the STUDY points: full +0.45 (z +1.5) | trimmed +0.97 (z +2.5) | the dropped parts alone -0.06 (z -0.2)
+  held                 slope of the STUDY points: full +0.55 (z +1.6) | trimmed +1.11 (z +2.5) | the dropped parts alone +0.13 (z +0.3)
+  NOW                  slope of the STUDY points: full +0.02 (z +0.0) | trimmed +0.44 (z +0.5) | the dropped parts alone -0.73 (z -0.9)
+  -- over the gate (4.0) on the unseen seasons
+  the full score                                 11-11   exp    8.1 z+1.30  +30.8% | train       -       | held    9-5    +69.2% | NOW    2-6    -36.4% | up 1/2 | 1pt worse  +27.4%
+  the trimmed score                              19-22   exp   14.9 z+1.33  +19.6% | train       -       | held   16-14   +39.3% | NOW    3-8    -34.2% | up 1/2 | 1pt worse  +16.5%
+    only the full score takes                  -
+    only the trimmed score takes                  8-11   exp    6.8 z+0.56   +6.6% | train       -       | held    7-9    +13.1% | NOW    1-2    -28.3% | up 1/2 | 1pt worse   +3.9%
+
+==================== nfl: train 434 dogs, unseen (held + NOW) 379; the parts re-sum to the row's score (within half a point) on 57% of dogs
+  DROPPED on train (dir z <= 0.5): more.east_west, more.go4_gap, more.last_margin, more.last_pts, more.win_streak
+  KEPT: ctx.won, form_state, more.fades, more.mnf
+  -- how the dropped parts then did on the UNSEEN seasons (dir z; + = the weight was right after all)
+     more.east_west           unseen fires   27  dir z +0.52   (train -0.43)
+     more.go4_gap             unseen fires  222  dir z +0.37   (train +0.07)
+     more.last_margin         unseen fires   42  dir z +0.60   (train -1.78)
+     more.last_pts            unseen fires   59  dir z +1.64   (train -0.38)
+     more.win_streak          unseen fires   37  dir z -1.03   (train -0.01)
+  -- how the kept parts then did on the UNSEEN seasons
+     ctx.won                  unseen fires   99  dir z -1.43   (train +1.42)
+     form_state               unseen fires   56  dir z +1.76   (train +0.79)
+     more.fades               unseen fires  127  dir z -1.16   (train +0.86)
+     more.mnf                 unseen fires   32  dir z +1.13   (train +0.78)
+  UNSEEN (held + NOW)  slope of the STUDY points: full +0.14 (z +0.2) | trimmed -0.17 (z -0.2) | the dropped parts alone +1.46 (z +0.9)
+  held                 slope of the STUDY points: full +1.37 (z +1.3) | trimmed +0.76 (z +0.7) | the dropped parts alone +2.62 (z +1.3)
+  NOW                  slope of the STUDY points: full -1.19 (z -1.1) | trimmed -1.09 (z -1.0) | the dropped parts alone -1.01 (z -0.4)
+  -- over the gate (8.0) on the unseen seasons
+  the full score                               -
+  the trimmed score                            -
+    only the full score takes                  -
+    only the trimmed score takes               -
+
+==================== ncaaf: train 565 dogs, unseen (held + NOW) 956; the parts re-sum to the row's score (within half a point) on 57% of dogs
+  DROPPED on train (dir z <= 0.5): more.conservative, more.fades, more.last_margin, more.record, yard_lucky
+  KEPT: big_cover, ctx.won, form_state, int_unlucky, more.bye, more.win_pct
+  -- how the dropped parts then did on the UNSEEN seasons (dir z; + = the weight was right after all)
+     more.conservative        unseen fires   64  dir z -1.54   (train -2.35)
+     more.fades               unseen fires  301  dir z +0.46   (train -0.76)
+     more.last_margin         unseen fires  171  dir z +0.33   (train +0.24)
+     more.record              unseen fires  165  dir z +0.94   (train -1.48)
+     yard_lucky               unseen fires  124  dir z +0.73   (train +0.26)
+  -- how the kept parts then did on the UNSEEN seasons
+     big_cover                unseen fires   67  dir z +0.82   (train +1.48)
+     ctx.won                  unseen fires  226  dir z -0.46   (train +0.55)
+     form_state               unseen fires  105  dir z +0.99   (train +2.09)
+     int_unlucky              unseen fires  117  dir z +1.65   (train +2.26)
+     more.bye                 unseen fires   54  dir z +0.09   (train +2.50)
+     more.win_pct             unseen fires  155  dir z -0.12   (train +0.50)
+  UNSEEN (held + NOW)  slope of the STUDY points: full +0.64 (z +1.3) | trimmed +0.93 (z +1.3) | the dropped parts alone +0.34 (z +0.6)
+  held                 slope of the STUDY points: full +1.63 (z +2.0) | trimmed +1.58 (z +1.4) | the dropped parts alone +1.39 (z +1.4)
+  NOW                  slope of the STUDY points: full +0.16 (z +0.3) | trimmed +0.57 (z +0.6) | the dropped parts alone -0.25 (z -0.3)
+  -- over the gate (4.0) on the unseen seasons
+  the full score                                 30-30   exp   22.3 z+2.08  +26.4% | train       -       | held    8-5    +48.1% | NOW   22-25   +20.4% | up 2/2 | 1pt worse  +23.1%
+  the trimmed score                              28-28   exp   20.7 z+2.04  +28.1% | train       -       | held    6-4    +38.1% | NOW   22-24   +25.9% | up 2/2 | 1pt worse  +24.7%
+    only the full score takes                     4-2    exp    2.2 z+1.52  +72.3% | train       -       | held    2-1    +81.3% | NOW    2-1    +63.3% | up 2/2 | 1pt worse  +67.9%
+    only the trimmed score takes                  2-0    exp    0.6 z+2.09 +212.0% | train       -       | held       -       | NOW    2-0   +212.0% | up 1/1 | 1pt worse +202.2%

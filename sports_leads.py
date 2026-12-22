@@ -581,6 +581,7 @@ def tags(c, sports):
     t += daily_1218_tags(c, sports)                          # 12/18 daily studies: the back-to-back by the first night (the built hockey -1's record) + four LEADS
     t += daily_1219_tags(c, sports)                          # 12/19 daily studies: the first-half moneyline's lean on a college hoops dog (two LEADS)
     t += daily_1221_tags(c, sports)                          # 12/21 DAILY: the NBA back-to-back spot by the dog's own top-3 scorers (LEADS)
+    t += audit_1222_tags(c, sports)                          # 12/22 FULL AUDIT: the cut weights' records, the NBA -1's judge + five LEADS
     t += daily_1119_tags(c, sports)                          # 11/19 daily studies: the NHL dog off a wire-to-wire win vs
     #                                                          a team that never led, the hoops two-scorer dog (two LEADS)
     return t + sharp
@@ -730,6 +731,83 @@ def _margin(x, team):
 def _utc(s):
     from datetime import datetime
     return datetime.strptime(s[:16], "%Y-%m-%dT%H:%M")
+
+
+AUDIT_1222_LEADS_FROM = "2026-12-23"   # 12/22 - THE FULL ENGINE AUDIT (results/studies/audit_1222/ B_reads, C_market): the tags
+#   below log from the 12/23 Pacific games. None of them is read by the board.
+NBA_DRIFT_JUDGE_TAG = "NBA dog the money left 2+ since the open, the 8 AM price (the -1's judge)"   # the -4 is -1 from 12/23:
+#   noise at the close on the replay (494-929 against 494.6), but live it reads open -> 8 AM, which no rig sees. At 60
+#   graded: over +5% = the -1 comes off, -15% or worse = the five checks for more.
+NBA_OFF15_TAG = "NBA dog off a 15+ win (the -2 taken off 12/23)"   # 179-250 against 158.0 expected - the wrong way; its record
+#   from here says whether the cut stands (judge at 40: -10% or worse = the five checks to put it back).
+NHL_UNCAPPED_HI_TAG = "gated hockey dog, uncapped study stack 9+ (lead)"   # B s6: 63-41, +36.8% against 116-121, +11.6% under 9
+NHL_UNCAPPED_LO_TAG = "gated hockey dog, uncapped study stack under 9 (the lead's control)"   # in sample; this season 5-7
+#   against 19-11 - a LEAD, judge at 40 each: the 9+ dogs winning more against their prices than the control = the five
+#   checks for a tie-break between two gated dogs. Never a size.
+NHL_UNCAPPED_CUT = 9
+NHL_ROAD_LOCK_TAG = "NHL road favorite -150..-120, 56%+ (the road hockey Lock's cell - lead)"   # B s3: the replay's hockey Locks
+#   on the road 50-48, -12.7%, down in train, held and this season (at home 35-17) - no placebo behind it. Judge at 30.
+NFL_DOG_AT_TOP_TAG = "NFL dog facing a team at 65%+ wins, both 5+ games in (lead)"   # B s4: 58-164 where the close expected 76.8
+#   (z -2.7; train / held / now all down) - three seasons, one of ~1,380 cells. Judge at 30.
+BAD_AT_GOOD_TAG = "dog under 40% wins facing a 65%+ team, 10+ games in (lead)"   # B s4: NBA 30-93 against 36.1, NFL 14-49
+#   against 19.9, college hoops 60-157 against 66.4, college football 13-34 against 14.5 (hockey the other way - left
+#   out). Judge at 60.
+FB_LOCK_DRIFT_TAG = "football favorite -150..-120, 56%+, the money left it 3+ since the fair open (lead)"   # C: live 0-3
+#   (Minnesota, 49ers, Packers), the paid history flat - sports.money_against leaves football out (STALE_OPEN). At 20.
+TOP_REC, BAD_REC = 0.65, 0.40
+
+
+def _rec_now(c, side_team):
+    """(wins, losses) this season before tonight for one team id of the candidate's game - None unread."""
+    _season_before(c)                                        # (loads the league's games file once a run)
+    G = _GAMES.get(c.get("league")) or {}
+    g = G.get(c.get("game_id")) or {}
+    now = g.get("start") or c.get("start") or ""
+    if not side_team or len(now) < 7:
+        return None
+    try:
+        y, mo = int(now[:4]), int(now[5:7])
+    except ValueError:
+        return None
+    return _record_before(G, side_team, now, f"{y if mo >= 7 else y - 1}-07-01")
+
+
+def audit_1222_tags(c, sports):
+    """12/22 FULL AUDIT: the cut weights' own records, the NBA -1's judge and five LEADS - never read by the board."""
+    try:
+        if (sports.pt_day(c) or "") < AUDIT_1222_LEADS_FROM or c.get("market", "ml") != "ml":
+            return []
+        lg, o, t = c.get("league"), c.get("odds") or 0, []
+        dog = 100 <= o <= 350
+        mo = c.get("dog_more") or {}
+        if dog and lg == "nba" and (c.get("drift") or 0) >= 0.02:
+            t.append(NBA_DRIFT_JUDGE_TAG)
+        if dog and lg == "nba" and (mo.get("last_margin") or 0) >= 15:
+            t.append(NBA_OFF15_TAG)
+        if dog and lg == "nhl" and round(sports.dog_score(c), 2) >= sports.NHL_DOG_GATE:
+            raw = sports.dog_stack_raw(c)
+            if raw is not None:
+                t.append(NHL_UNCAPPED_HI_TAG if raw >= NHL_UNCAPPED_CUT else NHL_UNCAPPED_LO_TAG)
+        if lg == "nhl" and -150 <= o <= -120 and (c.get("p") or 0) >= 0.56 and c.get("home") is False and not c.get("neutral"):
+            t.append(NHL_ROAD_LOCK_TAG)
+        if lg in ("nfl", "ncaaf") and -150 <= o <= -120 and (c.get("p") or 0) >= 0.56 and (c.get("drift") or 0) >= 0.03:
+            t.append(FB_LOCK_DRIFT_TAG)
+        if dog and lg in ("nfl", "nba", "ncaab", "ncaaf"):
+            _season_before(c)
+            G = _GAMES.get(lg) or {}
+            g = G.get(c.get("game_id")) or {}
+            me = g.get(c.get("side"))
+            th = g.get("away" if c.get("side") == "home" else "home")
+            rm, rt = _rec_now(c, me), _rec_now(c, th)
+            if rm and rt:
+                nm, nt = sum(rm), sum(rt)
+                if lg == "nfl" and nm >= 5 and nt >= 5 and rt[0] / nt >= TOP_REC:
+                    t.append(NFL_DOG_AT_TOP_TAG)
+                if nm >= 10 and nt >= 10 and rt[0] / nt >= TOP_REC and rm[0] / nm < BAD_REC:
+                    t.append(BAD_AT_GOOD_TAG)
+        return t
+    except Exception:                                        # noqa: BLE001 - a tracker read never breaks the board
+        return []
 
 
 def nhl_cheap_win_dog(c):
