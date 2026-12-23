@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-23T01:22Z",
+ "updated": "2026-12-23T01:25Z",
  "games": [
   {
    "id": "ncaab:401911387",
@@ -565,8 +565,8 @@
    "away": "Bethune",
    "home": "Florida St",
    "h1": null,
-   "why": "started",
-   "done": false,
+   "why": "final",
+   "done": true,
    "board": null,
    "lean": null
   },
@@ -1369,128 +1369,6 @@
    "lean": null
   },
   {
-   "id": "ncaab:401922520",
-   "league": "ncaab",
-   "emoji": "\ud83c\udfc0",
-   "h1": {
-    "team": "Valparaiso",
-    "p": 0.773,
-    "tie": 0.032,
-    "name": "1st half"
-   },
-   "sport": "College Basketball",
-   "season": "regular season",
-   "start": "2026-12-23T02:00Z",
-   "away": "Evansville",
-   "home": "Valparaiso",
-   "why": "coin_flip",
-   "board": null,
-   "lean": {
-    "team": "Evansville",
-    "opp": "Valparaiso",
-    "market": "spread",
-    "line": 10.5,
-    "odds": -111,
-    "p": 0.506,
-    "win_p": 0.143,
-    "reasons": []
-   }
-  },
-  {
-   "id": "ncaab:401917585",
-   "league": "ncaab",
-   "emoji": "\ud83c\udfc0",
-   "h1": {
-    "team": "Saint Mary's",
-    "p": 0.898,
-    "tie": 0.018,
-    "name": "1st half"
-   },
-   "sport": "College Basketball",
-   "season": "regular season",
-   "start": "2026-12-23T02:00Z",
-   "away": "Harvard",
-   "home": "Saint Mary's",
-   "why": "coin_flip",
-   "board": null,
-   "lean": {
-    "team": "Saint Mary's",
-    "opp": "Harvard",
-    "market": "spread",
-    "line": -17.5,
-    "odds": -116,
-    "p": 0.531,
-    "win_p": 0.96,
-    "reasons": [
-     "the stronger team",
-     "opponent's body clock is off",
-     "out-rebounding people by +2.6 a game to their -3.6 - the books don't price the glass (5 of 5 seasons)"
-    ]
-   }
-  },
-  {
-   "id": "ncaab:401921745",
-   "league": "ncaab",
-   "emoji": "\ud83c\udfc0",
-   "h1": {
-    "team": "BYU",
-    "p": 0.937,
-    "tie": 0.012,
-    "name": "1st half"
-   },
-   "sport": "College Basketball",
-   "season": "regular season",
-   "start": "2026-12-23T02:00Z",
-   "away": "La Salle",
-   "home": "BYU",
-   "why": "coin_flip",
-   "board": null,
-   "lean": {
-    "team": "La Salle",
-    "opp": "BYU",
-    "market": "spread",
-    "line": 27.5,
-    "odds": -110,
-    "p": 0.529,
-    "win_p": 0.018,
-    "reasons": [
-     "off a tune-up against a school that isn't Division I while BYU just played a real game - teams in that spot beat the spread in 8 of 9 seasons",
-     "the other side has beaten its spreads by 5.6 more a game this season - the market chases that too far (8 of 8 seasons)",
-     "their Collin Chandler (28 minutes a game) has missed 4 straight - the books stop adjusting for a long absence (0 of 5 seasons at the base)"
-    ]
-   }
-  },
-  {
-   "id": "ncaab:401921762",
-   "league": "ncaab",
-   "emoji": "\ud83c\udfc0",
-   "h1": {
-    "team": "Utah",
-    "p": 0.868,
-    "tie": 0.022,
-    "name": "1st half"
-   },
-   "sport": "College Basketball",
-   "season": "regular season",
-   "start": "2026-12-23T02:00Z",
-   "away": "Southern Utah",
-   "home": "Utah",
-   "why": "coin_flip",
-   "board": null,
-   "lean": {
-    "team": "Southern Utah",
-    "opp": "Utah",
-    "market": "spread",
-    "line": 15.5,
-    "odds": -118,
-    "p": 0.52,
-    "win_p": 0.06,
-    "reasons": [
-     "out-rebounding people by +7.2 a game to their +0.8 - the books don't price the glass (5 of 5 seasons)"
-    ]
-   }
-  },
-  {
    "id": "nhl:401892993",
    "league": "nhl",
    "emoji": "\ud83c\udfd2",
@@ -1665,9 +1543,9 @@
     "team": "UC Davis",
     "opp": "Seattle U",
     "market": "spread",
-    "line": 15.5,
-    "odds": -105,
-    "p": 0.518,
+    "line": 16.5,
+    "odds": -118,
+    "p": 0.522,
     "win_p": 0.059,
     "reasons": [
      "the other side has beaten its spreads by 5.2 more a game this season - the market chases that too far (8 of 8 seasons)",
