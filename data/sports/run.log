@@ -1,29 +1,3 @@
-rate|total: following hit 51.0% vs 50.0% the price said over 4027 (edge +1.3% older, +0.6% newer, z 1.21) -> watch only
-rate|fav_ml: following hit 73.9% vs 72.9% the price said over 121823 (edge +0.9% older, +1.0% newer, z 7.84) -> watch only
-rate|fav_cover: following hit 48.8% vs 50.0% the price said over 1930 (edge +0.1% older, -2.4% newer, z -1.05) -> watch only
-rate|home: following hit 66.6% vs 65.6% the price said over 46059 (edge +1.1% older, +1.0% newer, z 5.54) -> watch only
-nfl|streak: following hit 59.4% vs 59.8% the price said over 1681 (edge -3.2% older, +2.3% newer, z -0.4) -> watch only
-nfl|rate: following hit 65.5% vs 65.3% the price said over 4388 (edge +0.2% older, +0.2% newer, z 0.31) -> watch only
-ncaaf|streak: following hit 70.0% vs 69.5% the price said over 7774 (edge -0.2% older, +1.2% newer, z 1.09) -> watch only
-ncaaf|rate: following hit 72.2% vs 71.5% the price said over 24310 (edge +0.8% older, +0.6% newer, z 2.76) -> watch only
-nba|streak: following hit 61.2% vs 61.3% the price said over 10157 (edge -0.1% older, -0.0% newer, z -0.12) -> watch only
-nba|rate: following hit 68.3% vs 68.6% the price said over 24806 (edge -0.3% older, -0.4% newer, z -1.11) -> watch only
-ncaab|streak: following hit 68.2% vs 67.3% the price said over 38751 (edge +1.0% older, +0.8% newer, z 4.1) -> watch only
-ncaab|rate: following hit 72.8% vs 71.5% the price said over 109203 (edge +1.4% older, +1.2% newer, z 10.47) -> watch only
-mlb|streak: following hit 53.7% vs 53.6% the price said over 10773 (edge +0.6% older, -0.4% newer, z 0.16) -> watch only
-mlb|rate: following hit 60.7% vs 59.5% the price said over 5362 (edge +0.0% older, +2.3% newer, z 1.73) -> watch only
-nhl|streak: following hit 56.7% vs 55.4% the price said over 5338 (edge +1.3% older, +1.3% newer, z 1.98) -> watch only
-nhl|rate: following hit 61.9% vs 60.9% the price said over 5770 (edge -0.0% older, +2.1% newer, z 1.64) -> watch only
-proven: ncaab|rate|fav_cover, ncaaf|rate|total
-ACTIVE ncaab big favorite: favorites win 1088-157 (prices said 1077.3) (14 straight) -> coin flip · next: N Arizona @ Iowa State, CA Baptist @ Purdue, VMI @ Virginia Tech
-ACTIVE nba tuesday: road team wins 20-13 (prices said 14.9) (7 straight) -> coin flip · next: Raptors @ Wizards, Pistons @ Thunder, Mavericks @ Warriors
-ACTIVE mlb monday: over 146-116 (6 straight) -> coin flip
-ACTIVE nfl away favorite: over 51-40 (7 straight) -> coin flip · next: Texans @ Eagles, Bills @ Broncos, Bengals @ Colts
-ACTIVE nba home favorite: underdogs cover 138-106 (5 straight) -> coin flip · next: Knicks @ Cavaliers, Kings @ Magic, Bulls @ Heat
-ACTIVE ncaaf big favorite: over 237-210 (6 straight) -> coin flip · next: Toledo @ GA Southern, Arizona St @ Washington, UTSA @ Air Force
-ACTIVE ncaab friday: underdogs cover 148-123 (5 straight) -> coin flip
-ACTIVE ncaaf saturday: over 319-309 (7 straight) -> coin flip · next: Virginia @ Northwestern, James Madison @ Pitt, Illinois @ North Carolina
-totals study: {'nfl': (0.5394, False), 'ncaaf': (0.5049, False), 'nba': (0.5247, True), 'ncaab': (0.5222, False), 'mlb': (0.4862, False), 'nhl': (0.4859, False)}
 public splits: 110 upcoming games
    ncaab web injuries: only 5 rows - not used
    ncaab injury page: 44 stale rows dropped (a note dated before a game the player played since)
@@ -2998,3 +2972,29 @@ tennis first-set lines: 0 first-set winner markets seen (0 matches with any set 
 tennis odds: no new prices this run - the last prices stay (odds api: odds api sports list: HTTP Error 401: Unauthorized)
 1H line log: 24 rows (24 with a 1st-half line) from 25 AN games
 source check (6.2s): plain requests answered by 248 of 251 sources - quiet: espn_depth_ncaaf, rotowire_ncaab, rotowire_ncaaf
+sync: 135435 games stored, 52 calls, 0 failed, 7s
+odds history: 0 games got odds, 55 calls, 0 failed, 5s
+player stats: 0 box scores added, 0 to fetch, 0 failed, 1s
+weather: 32 games got weather, 0 new stadiums located, 3s
+4th-down rates: 32 NFL teams
+news: 21 new drama tags
+goalies: 0 games on the page, 0 matched, 0 confirmed
+qb depth charts: {} read, 0s
+nfl starters (snap counts): 32 teams read
+nba rosters: 30 teams as of 2026-12-23, 0 failed, 0 moves
+beat the close: unit plays 87 of 231 better than the close, avg +0.4 pts
+SLATE CHECK (not held): WVU Tech @ Marshall (NCAAB): no price - a small-school game the books skip
+public splits: 57 upcoming games
+   ncaaf web injuries: only 5 rows - not used
+   ncaaf injury page: 227 stale rows dropped (a note dated before a game the player played since)
+   ncaaf injury page: 138 schools (588 players), 138 matched, 0 unmatched
+tennis sync: 74224 matches stored, 18 calls, 0 failed
+tennis study ATP: 26345 rated matches, acc 0.6455 (surface ratings alone 0.6435), loss 0.6296 vs 0.6308, own weights [-0.004, 0.826, 0.073, 0.158, 0.42, 0.05, 0.049]
+tennis study ATP life factors vs current loss 0.6296: experience 0.6289 (+0.69 mnats, z 0.8), age 0.6283 (+1.33 mnats, z 0.94), young_vs_aging 0.6293 (+0.34 mnats, z 0.84), last_match 0.6265 (+3.06 mnats, z 2.16), streaks 0.6299 (-0.27 mnats, z -0.26), first_set 0.6289 (+0.66 mnats, z 0.99), injury 0.6306 (-1.03 mnats, z -1.59), travel 0.6296 (+0.02 mnats, z 0.43) -> KEPT last_match · 2000/2000 graded matches have both ages
+tennis study WTA: 31005 rated matches, acc 0.643 (surface ratings alone 0.643), loss 0.6236 vs 0.6237, own weights [0.005, 0.905, 0.001, -0.076, 0.296, 0.024, -0.198]
+tennis study WTA life factors vs current loss 0.6236: experience 0.6213 (+2.26 mnats, z 1.3), age 0.6228 (+0.82 mnats, z 1.04), young_vs_aging 0.6232 (+0.35 mnats, z 2.35), last_match 0.6233 (+0.24 mnats, z 0.24), streaks 0.6234 (+0.14 mnats, z 0.3), first_set 0.6233 (+0.23 mnats, z 0.5), injury 0.6231 (+0.49 mnats, z 0.84), travel 0.6237 (-0.11 mnats, z -0.64) -> KEPT young_vs_aging · 2000/2000 graded matches have both ages
+tennis odds: THE ODDS API FAILED (odds api sports list: HTTP Error 401: Unauthorized)
+tennis first-set lines: 0 first-set winner markets seen (0 matches with any set market)
+tennis odds: no new prices this run - the last prices stay (odds api: odds api sports list: HTTP Error 401: Unauthorized)
+1H line log: 24 rows (24 with a 1st-half line) from 25 AN games
+source check (2.4s): plain requests answered by 248 of 251 sources - quiet: espn_depth_ncaaf, rotowire_ncaab, rotowire_ncaaf
