@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-23T02:03Z",
+ "updated": "2026-12-23T02:05Z",
  "games": [
   {
    "id": "ncaab:401911387",
@@ -901,8 +901,8 @@
    "away": "FDU",
    "home": "Indiana",
    "h1": null,
-   "why": "started",
-   "done": false,
+   "why": "final",
+   "done": true,
    "board": null,
    "lean": null
   },
@@ -1109,8 +1109,8 @@
    "away": "Stonehill",
    "home": "Boston College",
    "h1": null,
-   "why": "started",
-   "done": false,
+   "why": "final",
+   "done": true,
    "board": null,
    "lean": null
   },
@@ -1444,6 +1444,21 @@
    "lean": null
   },
   {
+   "id": "ncaab:401917585",
+   "league": "ncaab",
+   "emoji": "\ud83c\udfc0",
+   "sport": "College Basketball",
+   "season": "regular season",
+   "start": "2026-12-23T02:00Z",
+   "away": "Harvard",
+   "home": "Saint Mary's",
+   "h1": null,
+   "why": "started",
+   "done": false,
+   "board": null,
+   "lean": null
+  },
+  {
    "id": "ncaab:401921745",
    "league": "ncaab",
    "emoji": "\ud83c\udfc0",
@@ -1472,34 +1487,6 @@
    "done": false,
    "board": null,
    "lean": null
-  },
-  {
-   "id": "nhl:401892992",
-   "league": "nhl",
-   "emoji": "\ud83c\udfd2",
-   "h1": {
-    "team": "Sharks",
-    "p": 0.368,
-    "tie": 0.299,
-    "name": "1st period"
-   },
-   "sport": "NHL",
-   "season": "regular season",
-   "start": "2026-12-23T02:40Z",
-   "away": "Sharks",
-   "home": "Kraken",
-   "why": "no_value",
-   "board": null,
-   "lean": {
-    "team": "Kraken",
-    "opp": "Sharks",
-    "market": "spread",
-    "line": 1.5,
-    "odds": -218,
-    "p": 0.678,
-    "win_p": 0.462,
-    "reasons": []
-   }
   },
   {
    "id": "ncaab:401920127",
