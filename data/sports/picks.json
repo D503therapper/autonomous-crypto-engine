@@ -53780,6 +53780,7 @@
     ],
     "day_game_me": false,
     "dec": 2.04,
+    "decider": {},
     "def_first": false,
     "dog_bad": [],
     "dog_ctx": {
@@ -53819,6 +53820,10 @@
     "fbs_game": null,
     "fired_on": null,
     "first_timer": false,
+    "flow": {
+     "a": "28,55",
+     "h": "21,54"
+    },
     "form_state": [
      -4.0,
      -3,
@@ -53906,7 +53911,7 @@
     "rep_off_wait": {},
     "rep_status": {},
     "rested_vs_b2b": false,
-    "result": null,
+    "result": "won",
     "resume_dog": false,
     "revenge": false,
     "road_cm": 8.5,
@@ -53918,7 +53923,9 @@
     ],
     "roster_new": 0.078,
     "roster_tin": 0.421,
+    "score": "Portland 83 @ Long Beach St 75",
     "season_games": null,
+    "settled": "2026-12-23T00:06Z",
     "side": "away",
     "sold": [
      "\ud83e\uddf2|6,1"
@@ -53969,12 +53976,14 @@
    "two_at": 99
   },
   "p_hit": 0.4564,
-  "pnl": 0.0,
+  "pnl": 104.0,
   "posted": "2026-12-22T16:00Z",
   "round": 1,
+  "settled": "2026-12-23T00:06Z",
   "stake": 100.0,
-  "status": "open",
-  "tier": "value"
+  "status": "won",
+  "tier": "value",
+  "units": 1.0
  },
  {
   "american": -109,
@@ -54018,6 +54027,15 @@
     ],
     "day_game_me": false,
     "dec": 1.9174311926605505,
+    "decider": {
+     "k": "",
+     "n": 1,
+     "p": null,
+     "s": "67-59",
+     "type": "ot",
+     "win": "home",
+     "y": null
+    },
     "def_first": false,
     "dog_ctx": {
      "cw5": 1,
@@ -54036,6 +54054,10 @@
     "fbs_game": null,
     "fired_on": null,
     "first_timer": false,
+    "flow": {
+     "a": "24,29,6",
+     "h": "25,28,14"
+    },
     "form_state": [
      -6.0,
      -2,
@@ -54118,7 +54140,7 @@
     "rep_off_wait": {},
     "rep_status": {},
     "rested_vs_b2b": false,
-    "result": null,
+    "result": "lost",
     "revenge": false,
     "road_cm": -5.7,
     "road_games": 5,
@@ -54129,7 +54151,9 @@
     ],
     "roster_new": 0.06,
     "roster_tin": 0.825,
+    "score": "Buffalo 59 @ Rhode Island 67",
     "season_games": null,
+    "settled": "2026-12-23T01:21Z",
     "side": "away",
     "sold": [
      "\ud83d\udc4c|25,1,54,216",
@@ -54165,9 +54189,10 @@
    }
   ],
   "p_hit": 0.4746,
-  "pnl": 0.0,
+  "pnl": -100.0,
   "posted": "2026-12-22T16:00Z",
   "round": 1,
+  "settled": "2026-12-23T01:21Z",
   "stack_1u": true,
   "stack_play": {
    "line": 6.5,
@@ -54175,8 +54200,9 @@
    "stack": 0.08
   },
   "stake": 100.0,
-  "status": "open",
-  "tier": "value"
+  "status": "lost",
+  "tier": "value",
+  "units": 1.0
  },
  {
   "american": -102,
@@ -54234,6 +54260,7 @@
     ],
     "day_game_me": false,
     "dec": 1.9803921568627452,
+    "decider": {},
     "def_first": false,
     "dog_ctx": {
      "cw5": 1,
@@ -54273,6 +54300,10 @@
     "fbs_game": null,
     "fired_on": null,
     "first_timer": false,
+    "flow": {
+     "a": "32,29",
+     "h": "28,42"
+    },
     "form_state": [
      31.0,
      2,
@@ -54352,7 +54383,7 @@
     "rep_off_wait": {},
     "rep_status": {},
     "rested_vs_b2b": false,
-    "result": null,
+    "result": "won",
     "revenge": false,
     "road_opener": false,
     "roster_cut": [
@@ -54361,7 +54392,9 @@
     ],
     "roster_new": 0.047,
     "roster_tin": 0.163,
+    "score": "Wright St 61 @ Miami OH 70",
     "season_games": null,
+    "settled": "2026-12-23T02:07Z",
     "side": "home",
     "sold": [
      "\ud83d\udc4c|84,217,1,39"
@@ -54403,17 +54436,19 @@
    }
   ],
   "p_hit": 0.5263,
-  "pnl": 0.0,
+  "pnl": 98.04,
   "posted": "2026-12-22T16:00Z",
   "round": 1,
+  "settled": "2026-12-23T02:07Z",
   "stack_play": {
    "line": -4.5,
    "n": 2,
    "stack": 0.05
   },
   "stake": 100.0,
-  "status": "open",
-  "tier": "value"
+  "status": "won",
+  "tier": "value",
+  "units": 0.5
  },
  {
   "american": -112,
@@ -54457,6 +54492,7 @@
     ],
     "day_game_me": false,
     "dec": 1.8928571428571428,
+    "decider": {},
     "def_first": false,
     "dog_ctx": {
      "cw5": 0,
@@ -54475,6 +54511,10 @@
     "fbs_game": null,
     "fired_on": null,
     "first_timer": false,
+    "flow": {
+     "a": "38,28",
+     "h": "38,45"
+    },
     "form_state": [
      6.0,
      1,
@@ -54553,7 +54593,7 @@
     "rep_off_wait": {},
     "rep_status": {},
     "rested_vs_b2b": false,
-    "result": null,
+    "result": "won",
     "revenge": false,
     "road_cm": 2.5,
     "road_games": 4,
@@ -54564,8 +54604,10 @@
     ],
     "roster_new": 0.353,
     "roster_tin": 0.223,
+    "score": "Louisiana 66 @ LSU 83",
     "season_games": null,
     "second_half_road": true,
+    "settled": "2026-12-23T01:07Z",
     "side": "away",
     "sold": [
      "\ud83d\udc4c|96,255,1,38,77,264,29",
@@ -54601,17 +54643,19 @@
    }
   ],
   "p_hit": 0.5042,
-  "pnl": 0.0,
+  "pnl": 89.29,
   "posted": "2026-12-22T16:00Z",
   "round": 1,
+  "settled": "2026-12-23T01:07Z",
   "stack_play": {
    "line": 27.5,
    "n": 2,
    "stack": 0.05
   },
   "stake": 100.0,
-  "status": "open",
-  "tier": "value"
+  "status": "won",
+  "tier": "value",
+  "units": 0.5
  },
  {
   "american": -105,
@@ -54654,6 +54698,7 @@
     ],
     "day_game_me": false,
     "dec": 1.9523809523809523,
+    "decider": {},
     "def_first": false,
     "dog_ctx": {
      "cw5": 0,
@@ -54672,6 +54717,10 @@
     "fbs_game": null,
     "fired_on": null,
     "first_timer": false,
+    "flow": {
+     "a": "29,28",
+     "h": "31,42"
+    },
     "form_state": [
      -11.0,
      -1,
@@ -54748,7 +54797,7 @@
     "rep_off_wait": {},
     "rep_status": {},
     "rested_vs_b2b": false,
-    "result": null,
+    "result": "won",
     "revenge": false,
     "road_cm": -2.0,
     "road_games": 8,
@@ -54759,7 +54808,9 @@
     ],
     "roster_new": 0.264,
     "roster_tin": 0.426,
+    "score": "Northeastern 57 @ California 73",
     "season_games": null,
+    "settled": "2026-12-23T00:57Z",
     "side": "away",
     "sold": [
      "\ud83d\udc4c|120,327,13,37,102,326,31"
@@ -54794,17 +54845,19 @@
    }
   ],
   "p_hit": 0.489,
-  "pnl": 0.0,
+  "pnl": 95.24,
   "posted": "2026-12-22T16:00Z",
   "round": 1,
+  "settled": "2026-12-23T00:57Z",
   "stack_play": {
    "line": 16.5,
    "n": 2,
    "stack": 0.05
   },
   "stake": 100.0,
-  "status": "open",
-  "tier": "value"
+  "status": "won",
+  "tier": "value",
+  "units": 0.5
  },
  {
   "american": -105,
@@ -54848,6 +54901,7 @@
     ],
     "day_game_me": false,
     "dec": 1.9523809523809523,
+    "decider": {},
     "def_first": false,
     "dog_ctx": {
      "cw5": 0,
@@ -54866,6 +54920,10 @@
     "fbs_game": null,
     "fired_on": null,
     "first_timer": false,
+    "flow": {
+     "a": "36,37",
+     "h": "41,36"
+    },
     "form_state": [
      52.0,
      1,
@@ -54944,7 +55002,7 @@
     "rep_off_wait": {},
     "rep_status": {},
     "rested_vs_b2b": false,
-    "result": null,
+    "result": "won",
     "revenge": false,
     "road_cm": -6.39,
     "road_games": 9,
@@ -54955,7 +55013,9 @@
     ],
     "roster_new": 0.394,
     "roster_tin": 0.272,
+    "score": "Norfolk St 73 @ Drexel 77",
     "season_games": null,
+    "settled": "2026-12-23T01:15Z",
     "side": "away",
     "sold": [],
     "spare": [],
@@ -54989,17 +55049,19 @@
    }
   ],
   "p_hit": 0.4625,
-  "pnl": 0.0,
+  "pnl": 95.24,
   "posted": "2026-12-22T16:00Z",
   "round": 1,
+  "settled": "2026-12-23T01:15Z",
   "stack_play": {
    "line": 6.5,
    "n": 2,
    "stack": 0.05
   },
   "stake": 100.0,
-  "status": "open",
-  "tier": "value"
+  "status": "won",
+  "tier": "value",
+  "units": 0.5
  },
  {
   "american": -108,
@@ -55052,6 +55114,7 @@
     ],
     "day_game_me": false,
     "dec": 1.925925925925926,
+    "decider": {},
     "def_first": false,
     "dog_ctx": {
      "cw5": 1,
@@ -55077,6 +55140,10 @@
     "fbs_game": null,
     "fired_on": null,
     "first_timer": false,
+    "flow": {
+     "a": "45,39",
+     "h": "43,43"
+    },
     "form_state": [
      6.0,
      2,
@@ -55154,7 +55221,7 @@
     "rep_off_wait": {},
     "rep_status": {},
     "rested_vs_b2b": false,
-    "result": null,
+    "result": "won",
     "revenge": false,
     "road_opener": false,
     "roster_cut": [
@@ -55163,7 +55230,9 @@
     ],
     "roster_new": 0.178,
     "roster_tin": 0.605,
+    "score": "Furman 84 @ ETSU 86",
     "season_games": null,
+    "settled": "2026-12-23T02:02Z",
     "side": "home",
     "sold": [
      "\ud83d\udc4c|119,318,1,37,76,256,30"
@@ -55200,16 +55269,18 @@
    }
   ],
   "p_hit": 0.4754,
-  "pnl": 0.0,
+  "pnl": 92.59,
   "posted": "2026-12-22T16:00Z",
   "round": 1,
+  "settled": "2026-12-23T02:02Z",
   "stack_play": {
    "line": -1.5,
    "n": 2,
    "stack": 0.05
   },
   "stake": 100.0,
-  "status": "open",
-  "tier": "value"
+  "status": "won",
+  "tier": "value",
+  "units": 0.5
  }
 ]

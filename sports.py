@@ -3842,6 +3842,277 @@ def best_honest(day):
     return bool(BEST_HONEST_FROM and (day or "") >= BEST_HONEST_FROM)
 
 
+# ═══ 12/23 - FABLE DECIDES (II) (the owner, 12/15: "Fable makes the call on what makes us the most money"; 12/22: "Wire
+#   in whatever Fable finds, don't ask me"; 12/23: "its fables call"; results/studies/decisions_1223/README.md; tests
+#   test_decisions_1223_*). Every call that was still listed as his, decided on the money and wired from the 12/24
+#   Pacific games - each a dated switch (None = off), each size STAMPED at the post, no posted pick touched.
+DECIDE_1223_FROM = "2026-12-24"
+#
+#   CALL 1 - ⭐ THE ⭐'s 2u NEVER SITS ON A PLAY THAT IS ½u BY ITS OWN SIZE:
+STAR_OWN_1U_FROM = DECIDE_1223_FROM   # the 12/1 raise (a Lock / a Dog of the Day at +150 or shorter = 2u under the ⭐) stays
+STAR_OWN_1U_MIN = 1.0                 # for a play its own sizing made 1u or more. A Dog / Lock that is ½u by its own size
+#     (the thin NBA Dog of the Day - every NBA Dog is thin, its own read is the close; a play under a 12/22 size cap)
+#     carries the ⭐ at its OWN size. Why: the raise on that play is 14 replay games (10-4, +12.5u on the added 21u; a
+#     random same-size draw as good about 6 times in 100 - over the 5% bar; two standard errors under its win rate it
+#     is a +6% bet - a ½u bet), a 4x step, in the league where the 12/22 audit found the reads show nothing this season (NBA dogs we
+#     bet 9-18 where the prices expected 11.4; the kind at the Dog's gate 1-5 this season) - and the audit took two NBA
+#     dog fades off / down on 12/23, so the NBA Dog that posts from here is not the dog the 10-4 was counted on. Live the
+#     raise is 1-1 (Nuggets, Knicks). IF the replay is the truth this costs about 4u a year; if the NBA Dog is an
+#     ordinary dog it costs nothing and takes the biggest bet of the day off a coin. THE JUDGE: the NBA Dog of the Day
+#     at +150 or shorter posted from 12/24, at its own size - at 20 graded, 60%+ won = the five checks for the raise
+#     again (star_half_dog_record). The hockey / football Dog at +150 or shorter is 2u by itself; nothing else moves.
+#
+#   CALL 2 - 🗓️ AN NBA DOG ON ITS SECOND NIGHT POSTS ONLY INSIDE 4 HOURS OF THE TIP:
+NBA_2ND_NIGHT_HOLD_FROM = DECIDE_1223_FROM   # the 12/1 study: at the morning price that dog is 351 of 1,076 against 378.2
+NBA_2ND_NIGHT_HOLD_H = 4                     # (-12.2% against -6.0% for every dog, two sources, placebo 69 of 2,000), the
+#     close moves 0.8 points AGAINST it and at the close it is a fair dog - a top-3 minutes man sits 29.9% of second
+#     nights and the word comes after 8 AM. So for this one dog waiting is the better price AND the news; 8 AM stays the
+#     best post for every other moneyline (the audit's part C). What the audit added: the five second-night NBA dogs we
+#     bet since 10/25 closed 2.7 points against us on average (the Trail Blazers +110 -> +150, the Nuggets +105 -> +154 -
+#     the two biggest moves against any NBA dog we posted; the 22 others closed 1.8 points OUR way). The 12/15 "no hold"
+#     is changed here. The rule: an NBA moneyline DOG whose own last game started inside the 29-hour clock is not a
+#     board candidate until NBA_2ND_NIGHT_HOLD_H hours before its tip (the 🏀 NBA over's own window - the report is in);
+#     from then it posts like any mid-day add if it still clears every rule at the price then. Nothing else waits. The
+#     -1 (12/1) stays. The leg carries what the morning price was (leg["held_2nd"]) so the Monday review reads the hold
+#     against it (second_night_record); the tracker's "8 AM price" tag still logs every one of these dogs - over +5% at
+#     60 graded takes the hold off with the -1.
+#
+#   CALL 3 - 🔀 A GAME ESPN RE-LISTED WITH THE PRICES LEFT IN THEIR SLOTS TAKES NO NEW PLAY UNTIL A SECOND SOURCE HAS
+#   THE SAME PRICE ON THE SAME TEAM:
+RELIST_HOLD_FROM = DECIDE_1223_FROM   # option (b). Option (a), "the price follows the team first seen", is NOT wired: the
+RELIST_FILE = "relist.json"           # first pairing was right in the three "STAYED" lines the log held (12/20-12/21), and
+RELIST_KEEP_D = 8                     # the LAST look was right in 17 of the 21 tape jumps a rating could call - two small
+RELIST_TOL = 0.04                     # samples that disagree; a guess either way puts a false price on a card. A second
+RELIST_CLEAR = 0.02                   # source that names its teams settles it without a guess (sports_verify.by_team -
+#     Action Network's consensus line, then BetRivers, matched by NAME whichever way round they list the game): both
+#     teams' prices inside RELIST_TOL of ours and clearly not the other way round (RELIST_CLEAR) = the game is open;
+#     the other way round = "ESPN has the prices on the wrong teams", loud, no play; quiet / can't tell = no play. It
+#     touches about 1 neutral-site college hoops game in 15 for part of a day (4 of our 372 picks sat on one). The
+#     memory is data/sports/relist.json {game id: {"at", "words"}}, written by the run that sees the re-listing
+#     (relist_note - the hourly run and the live watcher's pass), kept RELIST_KEEP_D days. Never a posted pick.
+#
+#   CALL 4 - 🏀 THE SPREAD STACK PLAY HAS NO NIGHTLY CAP:
+NCAAB_STACK_NO_CAP_FROM = DECIDE_1223_FROM   # (the 12/21 weekly's s5_stack) the place in the night's order says nothing -
+NCAAB_STACK_NO_CAP = 99                      # 2nd a night 52.5%, 4th 58.0%, 9th and later 67.4% - the POOL is the bet:
+NCAAB_STACK_DEEP_NTH = 7                     # 784-595 (56.9%), 56.8% / 57.0% in the halves, 6 of 6 seasons. What a cap of
+NCAAB_STACK_DEEP_QUIT = (40, 0.524)          # 6 leaves out is the same bet (the 7th and later 98-67, 59.4%), and no cap is
+#     +14.6u a season against +12.5u, both halves up, 6 of 6 seasons, the worst stretch SMALLER (-8.2u against -8.8u),
+#     the worst night -2.1u; three quarters of the 4th-and-later plays are January and February (215-148) - waiting for
+#     February gives half of it away. Live the stack is 28-19 and the stack sides we did NOT post are 14-6. The 12/22
+#     audit: a night's plays are separate bets (1.03x). A deep Saturday can carry 15+ plays (the replay's deepest: 17,
+#     9.5u). Every play carries its place in the night (stack_play["nth"] / the night row's "nth"). THE JUDGE: the plays
+#     posted 7th or later in a night - at 40 graded under 52.4% covered the cap of 6 comes back by itself
+#     (ncaab_stack_deep_quit); the play's own judge (100 graded) reads every stack play.
+
+
+def star_own_1u(day):
+    """⭐ (12/23) does the ⭐'s 2u need a play that is 1u+ by its own size, for a pick dated `day`?"""
+    return bool(STAR_OWN_1U_FROM and (day or "") >= STAR_OWN_1U_FROM)
+
+
+def star_half_dog_record(picks):
+    """⭐ (12/23, call 1's judge) the NBA Dog of the Day at +150 or shorter posted for a game on / after
+    STAR_OWN_1U_FROM -> (won, lost, units net). 20 graded at 60%+ won = the five checks for the ⭐'s raise again."""
+    w = l_ = 0
+    net = 0.0
+    for p in picks or []:
+        legs = p.get("legs") or []
+        if p.get("kind") != "dog" or len(legs) != 1 or p.get("status") not in ("won", "lost") or not STAR_OWN_1U_FROM \
+                or (p.get("date") or "") < STAR_OWN_1U_FROM or legs[0].get("league") != "nba" \
+                or not DOG_MIN <= (legs[0].get("odds") or 0) <= BEST_2U_MAX_ODDS:
+            continue
+        u = units_for(p) or 0
+        if p["status"] == "won":
+            w += 1
+            net += u * (_dec(legs[0]["odds"]) - 1)
+        else:
+            l_ += 1
+            net -= u
+    return w, l_, round(net, 2)
+
+
+def second_night_opens(c):
+    """🗓️ (12/23, call 2) when an NBA moneyline DOG on its second night becomes a board candidate (its tip minus
+    NBA_2ND_NIGHT_HOLD_H hours) - None for every other side (a favorite, a spread, another league, a rested / unread
+    team, a game before NBA_2ND_NIGHT_HOLD_FROM)."""
+    if not NBA_2ND_NIGHT_HOLD_FROM or c.get("league") != "nba" or c.get("market", "ml") != "ml" \
+            or (c.get("odds") or 0) < 100 or c.get("second_night") is not True:
+        return None
+    if (pt_day(c) or "") < NBA_2ND_NIGHT_HOLD_FROM:
+        return None
+    try:
+        return _start(c) - timedelta(hours=NBA_2ND_NIGHT_HOLD_H)
+    except (KeyError, TypeError, ValueError):
+        return None
+
+
+def second_night_hold(cands, now, model=None, say=print):
+    """🗓️ (12/23, call 2) the board's rows without the NBA dogs still waiting for their second-night report. A held
+    dog's morning price is remembered (model["second_night_seen"] = {"<game>|<side>": {"odds", "at"}}, first sight
+    only) and rides on the row once it opens (c["held_2nd"]) - a fact for the review, never read by a rule."""
+    seen = model.setdefault("second_night_seen", {}) if isinstance(model, dict) else {}
+    out = []
+    for c in cands or []:
+        t = second_night_opens(c)
+        key = f"{c.get('game_id')}|{c.get('side')}"
+        if t is None:
+            out.append(c)
+            continue
+        if now < t:
+            if key not in seen:
+                seen[key] = {"odds": c.get("odds"), "at": now.strftime("%Y-%m-%dT%H:%MZ")}
+                if say:
+                    say(f"   🗓️ second night: {c.get('team')} {c.get('odds'):+d} waits for its report - not a board play until "
+                        f"{t.astimezone(PT).strftime('%-I:%M %p')} PT ({NBA_2ND_NIGHT_HOLD_H} hours before the tip)")
+            continue
+        if key in seen and not c.get("held_2nd"):
+            c["held_2nd"] = dict(seen[key])
+        out.append(c)
+    if isinstance(model, dict) and seen:                     # (kept a week - a game long gone is no memory)
+        old = (now - timedelta(days=7)).strftime("%Y-%m-%dT%H:%MZ")
+        for k in [k for k, v in seen.items() if str((v or {}).get("at") or "") < old]:
+            del seen[k]
+    return out
+
+
+def second_night_record(picks):
+    """🗓️ (12/23, call 2's read) the NBA dogs that posted AFTER the hold -> (won, lost, units net, the average points
+    of win chance the post price sat UNDER the morning price - plus = waiting got the better number)."""
+    w = l_ = 0
+    net, gain, n = 0.0, 0.0, 0
+    for p in picks or []:
+        leg = (p.get("legs") or [{}])[0]
+        h = leg.get("held_2nd")
+        if not h or len(p.get("legs") or []) != 1:
+            continue
+        try:
+            gain += 100 * (1 / _dec(h["odds"]) - 1 / _dec(leg["odds"]))
+            n += 1
+        except (KeyError, TypeError, ValueError, ZeroDivisionError):
+            pass
+        if p.get("status") in ("won", "lost"):
+            u = units_for(p) or 0
+            w += p["status"] == "won"
+            l_ += p["status"] == "lost"
+            net += u * (_dec(leg["odds"]) - 1) if p["status"] == "won" else -u
+    return w, l_, round(net, 2), round(gain / n, 2) if n else 0.0
+
+
+def relist_note(now, store=None, say=print):
+    """🔀 (12/23, call 3) remember every game THIS run saw ESPN re-list with the prices left in their slots
+    (sd.RELISTED "stayed") -> the memory ({game id: {"at", "words"}}; data/sports/relist.json unless a dict is passed).
+    Old entries (RELIST_KEEP_D days) are dropped. Never raises."""
+    try:
+        mem = store if store is not None else _load(RELIST_FILE, {})
+        if not isinstance(mem, dict):
+            mem = {}
+        stamp = now.strftime("%Y-%m-%dT%H:%MZ")
+        old = (now - timedelta(days=RELIST_KEEP_D)).strftime("%Y-%m-%dT%H:%MZ")
+        changed = False
+        for gid, how, words in list(getattr(sd, "RELISTED", []) or []):
+            if how == "stayed" and gid and (mem.get(gid) or {}).get("words") != str(words)[:300]:
+                mem[gid] = {"at": stamp, "words": str(words)[:300]}
+                changed = True
+        for k in [k for k, v in mem.items() if str((v or {}).get("at") or "") < old]:
+            del mem[k]
+            changed = True
+        if changed and store is None:
+            _save(RELIST_FILE, mem)
+        return mem
+    except Exception as e:                                   # noqa: BLE001 - the memory never stops a run
+        if say:
+            say(f"re-listed games: the memory could not be written ({str(e)[:80]})")
+        return store if store is not None else {}
+
+
+def relist_check(g, games=None, now=None, lookup=None):
+    """🔀 (12/23, call 3) does a second source have OUR prices on OUR teams for this game? -> (how, words): "ok" (both
+    teams inside RELIST_TOL of ours, and clearly not the other way round), "wrong" (the second source has them the
+    other way round - ESPN's listing has the prices on the wrong teams), "differs" (neither fits), "quiet" (no second
+    source lists the two teams / no price to compare). lookup(g) -> {"home", "away", "src"} (tests); else
+    sports_verify.by_team."""
+    try:
+        if lookup is not None:
+            sec = lookup(g)
+        else:
+            import sports_verify
+            sec = sports_verify.by_team(g.get("league"), g, games, now)
+    except Exception:                                        # noqa: BLE001 - quiet = nothing confirmed
+        sec = None
+    if not sec:
+        return "quiet", "no second source lists these two teams"
+    am = [sd.parse_american(x) for x in (g.get("ml_home"), g.get("ml_away"), sec.get("home"), sec.get("away"))]
+    if None in am:
+        return "quiet", "no price to compare"
+    ph, pa, sh_, sa_ = (sd.implied(x) for x in am)
+    straight, cross = abs(ph - sh_) + abs(pa - sa_), abs(ph - sa_) + abs(pa - sh_)
+    src = sec.get("src") or "the second source"
+    said = f"{g.get('home_name')} {am[0]:+d} / {g.get('away_name')} {am[1]:+d} here, {am[2]:+d} / {am[3]:+d} at {src}"
+    if abs(ph - sh_) <= RELIST_TOL and abs(pa - sa_) <= RELIST_TOL and straight + RELIST_CLEAR < cross:
+        return "ok", said
+    if abs(ph - sa_) <= RELIST_TOL and abs(pa - sh_) <= RELIST_TOL and cross + RELIST_CLEAR < straight:
+        return "wrong", said
+    return "differs", said
+
+
+def relist_hold(cands, games, now, store=None, lookup=None, seen=None, say=print):
+    """🔀 (12/23, call 3) the rows without the games ESPN re-listed with the prices left in their slots - unless a
+    second source has the same prices on the same teams (relist_check "ok": the row stays and carries relist_ok). Both
+    sides, every market of the game. store = the memory (None = data/sports/relist.json); seen = this run's answers
+    ({game id: (how, words)}), shared between calls so one game is looked up and said once."""
+    if not RELIST_HOLD_FROM or not cands:
+        return list(cands or [])
+    try:
+        mem = store if store is not None else _load(RELIST_FILE, {})
+    except Exception:                                        # noqa: BLE001
+        mem = {}
+    if not mem:
+        return list(cands)
+    seen = seen if seen is not None else {}
+    out = []
+    for c in cands:
+        gid = c.get("game_id")
+        if gid not in mem or (pt_day(c) or "") < RELIST_HOLD_FROM:
+            out.append(c)
+            continue
+        if gid not in seen:
+            seen[gid] = relist_check((games or {}).get(gid) or {}, games, now, lookup)
+            how, words = seen[gid]
+            if say:
+                say("   🔀 re-listed game " + {
+                    "ok": f"is open again - a second source has the same prices on the same teams ({words})",
+                    "wrong": f"HELD - ESPN HAS THE PRICES ON THE WRONG TEAMS ({words}); no new play on it",
+                    "differs": f"held - the second source's prices fit neither way round ({words}); no new play on it",
+                    "quiet": f"held - {words}; no new play until one confirms the price by team"}[how]
+                    + f" [{gid}: {str((mem.get(gid) or {}).get('words') or '')[:160]}]")
+        if seen[gid][0] == "ok":
+            c["relist_ok"] = True
+            out.append(c)
+    return out
+
+
+def ncaab_stack_deep_record(picks, early=None):
+    """🏀 (12/23, call 4's judge) the stack plays posted NCAAB_STACK_DEEP_NTH-th or later in their night - the board's
+    (stack_play["nth"]) and the night-before rows' ("nth") -> (covered, lost)."""
+    w = l_ = 0
+    for p in picks or []:
+        if (p.get("stack_play") or {}).get("nth", 0) >= NCAAB_STACK_DEEP_NTH and p.get("status") in ("won", "lost"):
+            w += p["status"] == "won"
+            l_ += p["status"] == "lost"
+    for r in early or []:
+        if r.get("spot") == "stack_night" and (r.get("nth") or 0) >= NCAAB_STACK_DEEP_NTH and r.get("result") in ("won", "lost"):
+            w += r["result"] == "won"
+            l_ += r["result"] == "lost"
+    return w, l_
+
+
+def ncaab_stack_deep_quit(picks, early=None):
+    """Call 4's judge: NCAAB_STACK_DEEP_QUIT[0]+ graded plays posted 7th or later in a night and under
+    NCAAB_STACK_DEEP_QUIT[1] covered = the cap of 6 again."""
+    w, l_ = ncaab_stack_deep_record(picks, early)
+    return w + l_ >= NCAAB_STACK_DEEP_QUIT[0] and w / (w + l_) < NCAAB_STACK_DEEP_QUIT[1]
+
+
 def best_bigger(picks, iso, best):
     """⭐ (11/22 FABLE - the owner, 11/21: the best pick is never the smaller bet) the open unit play on today's board that
     carries MORE units than the ⭐ would on `best` (its 2u stamp in), or None."""
@@ -4587,7 +4858,9 @@ def best_2u_ok(pk):
     l = legs[0]
     if (l.get("odds") or 0) > BEST_2U_MAX_ODDS or pk.get("floor"):
         return False
-    if pk.get("kind") == "lock":
+    if pk.get("kind") in ("lock", "dog") and star_own_1u(pk.get("date")) and (_units_base(pk) or 0) < STAR_OWN_1U_MIN:
+        return False                                         # ⭐ 12/23 FABLE DECIDES: never on a play ½u by its own size
+    if pk.get("kind") == "lock":                             #    (the thin NBA Dog of the Day - the Knicks +105 of 12/21)
         return not (l.get("backup_lock") or l.get("near_price"))
     if pk.get("kind") == "dog":
         return not dog_fallback_half(pk)                     # 🏒 12/21: never on the hockey Dog through the fallback (½u)
@@ -8632,10 +8905,14 @@ NCAAB_STACK_1U_QUIT = (30, 0.524)           # nothing was fit on): the pool 784-
 #   -8.8u (x0.88). None in a FROM constant = that half off (3 a night / ½u flat again - the owner's call).
 
 
-def ncaab_stack_play_cap(iso):
-    """How many college hoops spread stack plays a night: NCAAB_STACK_PLAY_MAX_6 from NCAAB_STACK_PLAY_MAX_6_FROM (the
-    12/21 weekly review), NCAAB_STACK_PLAY_MAX_3 from NCAAB_STACK_PLAY_MAX_3_FROM (the owner, 11/14),
-    NCAAB_STACK_PLAY_MAX_DAY before."""
+def ncaab_stack_play_cap(iso, picks=None, early=None):
+    """How many college hoops spread stack plays a night: NO cap (NCAAB_STACK_NO_CAP) from NCAAB_STACK_NO_CAP_FROM (12/23
+    FABLE DECIDES - unless the deep plays' judge has tripped: picks / early = the board's picks and the early rows it
+    reads), NCAAB_STACK_PLAY_MAX_6 from NCAAB_STACK_PLAY_MAX_6_FROM (the 12/21 weekly review), NCAAB_STACK_PLAY_MAX_3
+    from NCAAB_STACK_PLAY_MAX_3_FROM (the owner, 11/14), NCAAB_STACK_PLAY_MAX_DAY before."""
+    if NCAAB_STACK_NO_CAP_FROM and iso >= NCAAB_STACK_NO_CAP_FROM and NCAAB_STACK_PLAY_MAX_6_FROM \
+            and iso >= NCAAB_STACK_PLAY_MAX_6_FROM and not ncaab_stack_deep_quit(picks, early):
+        return NCAAB_STACK_NO_CAP
     if NCAAB_STACK_PLAY_MAX_6_FROM and iso >= NCAAB_STACK_PLAY_MAX_6_FROM and iso >= NCAAB_STACK_PLAY_MAX_3_FROM:
         return NCAAB_STACK_PLAY_MAX_6
     return NCAAB_STACK_PLAY_MAX_3 if iso >= NCAAB_STACK_PLAY_MAX_3_FROM else NCAAB_STACK_PLAY_MAX_DAY
@@ -11656,9 +11933,15 @@ def post_board(games, model, picks, now, day, force=False):
     except Exception as e:                                   # noqa: BLE001
         early_gids = set()
         early_stack_n = 0
+        e_rows = []
         print(f"early plays (board side check) failed: {e}")
     cands = [c for c in cands if ours.get(c["game_id"], c["side"]) == c["side"]]
     all_cands = [c for c in all_cands if ours.get(c["game_id"], c["side"]) == c["side"]]
+    relist_seen_ = {}                                        # 🗓️🔀 12/23 FABLE DECIDES: an NBA dog on its second night
+    cands = relist_hold(second_night_hold(cands, now, model), games, now, seen=relist_seen_)   # waits for its report;
+    all_cands = relist_hold(second_night_hold(all_cands, now, model, say=None), games, now, seen=relist_seen_)   # a game
+    #                                                          ESPN re-listed with the prices left in their slots takes
+    #                                                          no new play until a second source confirms them by team
     settled = [c for c in cands if not c["waiting"]]
     elo = None
     used = {t for p in picks if p["date"] == iso for l in p["legs"] for t in l.get("bd_tags", [])}   # the board's memory
@@ -11871,6 +12154,8 @@ def post_board(games, model, picks, now, day, force=False):
                 or kind == "ncaabmax" and (iso < NCAAB_MAX_PLAY_FROM or not NCAAB_MAX_PLAY_ON or ncaab_max_play_quit(picks)):
             continue                                         # (11/4, the owner: no daily minimum on any sport)
         today_ = [p for p in picks if p["date"] == iso and p["status"] != "waiting"]
+        cap = ncaab_stack_play_cap(iso, picks, e_rows) if kind == "stackplay" else cap   # 🏀 12/23 FABLE DECIDES: no nightly
+        #                                                      cap (its deep plays' judge reads the board + the night-before rows)
         twin = {}                                            # 🔍🐶 11/4: today's college hoops gap plays {game: side} -
         if kind == "ncaabplay":                                 # 🏀 a SLOT's room a day (one favorite, two dogs), each slot
             room_ = ncaab_play_room(picks, iso)                 # off on its own judge; the switch off = none
@@ -11966,6 +12251,7 @@ def post_board(games, model, picks, now, day, force=False):
                 r_ = ncaab_stack_play_record(picks)
                 print(f"   🏀 college hoops spread stack: {leg.get('team')} {leg.get('line'):+g} ({leg.get('odds')}) - stack "
                       f"{leg.get('spread_stack') or 0:+.2f} on {leg.get('spread_stack_n') or 0} weights, {units_for(pk):g}u; its record {r_['won']}-{r_['lost']} (judge at {NCAAB_STACK_PLAY_QUIT[0]})")
+                pk["stack_play"]["nth"] = int(cap - room + 1)   # 🏀 12/23 FABLE DECIDES: its place in the night (the no-cap judge)
             if kind == "ncaabmax":                            # 💎 the college hoops max play (11/16): 2u, its own record
                 pk["ncaab_max"] = {"read": leg.get("w_p"), "p": leg.get("p"), "own": round((leg["edge_own"] + 1) / leg["dec"], 4),
                                   "need": round(1 / leg["dec"], 4)}
@@ -12982,10 +13268,13 @@ def quick(now=None, recheck=False):
     stamp = now.strftime("%Y-%m-%dT%H:%MZ")
     day = now.astimezone(PT).date()
     del sd.TIED_FINALS[:]
+    del sd.RELISTED[:]                                       # (🔀 12/23: this pass's re-listings only)
     for lg in sd.LEAGUES:
         for d in (day - timedelta(days=1), day):
             for r in sd.fetch_day(lg, d) or []:
                 games[r["id"]] = sd.merge(games.get(r["id"]), r, stamp)
+    if sd.RELISTED:
+        relist_note(now)                                     # 🔀 12/23: remembered for the hourly run too
     for gid_, how_, words_ in sd.TIED_FINALS[:8]:            # 🏒 12/8: a completed game the feed still had tied (sd.untie)
         print(f"🏒 TIED FINAL AT THE FEED: {gid_} - " + (f"read off the line scores: {words_}" if how_ == "line scores"
                                                         else "the score is not in yet - kept live, no final written"), flush=True)
@@ -13110,6 +13399,7 @@ def run(repick=False, fetch=True):
         t0 = time.time()
         games, calls, fails = sd.sync(state)
         print(f"sync: {len(games)} games stored, {calls} calls, {fails} failed, {time.time() - t0:.0f}s")
+        relist_note(now)                                     # 🔀 12/23: a game re-listed with the prices left behind is remembered
         t0 = time.time()
         filled, calls, fails = sd.sync_odds_history(games, state)
         print(f"odds history: {filled} games got odds, {calls} calls, {fails} failed, {time.time() - t0:.0f}s")

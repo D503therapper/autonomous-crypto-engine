@@ -1,17 +1,17 @@
 {
  "all": {
-  "n": 225,
-  "beat": 85,
-  "same": 84,
-  "worse": 56,
-  "avg_pts": 0.4
+  "n": 231,
+  "beat": 87,
+  "same": 87,
+  "worse": 57,
+  "avg_pts": 0.39
  },
  "unit_plays": {
-  "n": 225,
-  "beat": 85,
-  "same": 84,
-  "worse": 56,
-  "avg_pts": 0.4
+  "n": 231,
+  "beat": 87,
+  "same": 87,
+  "worse": 57,
+  "avg_pts": 0.39
  },
  "by_kind": {
   "dog": {
@@ -29,10 +29,10 @@
    "avg_pts": 0.94
   },
   "play": {
-   "n": 157,
-   "beat": 62,
-   "same": 58,
-   "worse": 37,
+   "n": 163,
+   "beat": 64,
+   "same": 61,
+   "worse": 38,
    "avg_pts": 0.42
   },
   "solo": {
@@ -59,11 +59,11 @@
    "avg_pts": 0.89
   },
   "ncaab": {
-   "n": 58,
-   "beat": 25,
-   "same": 18,
-   "worse": 15,
-   "avg_pts": 0.4
+   "n": 64,
+   "beat": 27,
+   "same": 21,
+   "worse": 16,
+   "avg_pts": 0.39
   },
   "ncaaf": {
    "n": 45,
@@ -118,10 +118,10 @@
   }
  },
  "spreads_moved": {
-  "n": 20,
+  "n": 21,
   "beat": 14,
-  "worse": 6,
-  "avg_line_pts": 0.55,
+  "worse": 7,
+  "avg_line_pts": 0.48,
   "picks": [
    {
     "date": "2026-11-20",
@@ -380,6 +380,19 @@
     "close_line": 31.5,
     "close": -112,
     "line_pts": 1.0,
+    "units": 0.5,
+    "result": "won"
+   },
+   {
+    "date": "2026-12-22",
+    "kind": "play",
+    "league": "ncaab",
+    "team": "Norfolk St",
+    "line": 6.5,
+    "odds": -105,
+    "close_line": 7.5,
+    "close": -115,
+    "line_pts": -1.0,
     "units": 0.5,
     "result": "won"
    }
@@ -3533,6 +3546,90 @@
    "odds": -114,
    "close": -108,
    "pts": -1.3,
+   "units": 0.5,
+   "result": "won"
+  },
+  {
+   "date": "2026-12-22",
+   "kind": "play",
+   "lean": false,
+   "league": "ncaab",
+   "team": "Portland",
+   "market": "ml",
+   "line": null,
+   "odds": 104,
+   "close": 100,
+   "pts": 1.0,
+   "units": 1.0,
+   "result": "won"
+  },
+  {
+   "date": "2026-12-22",
+   "kind": "play",
+   "lean": false,
+   "league": "ncaab",
+   "team": "Buffalo",
+   "market": "spread",
+   "line": 6.5,
+   "odds": -109,
+   "close": -113,
+   "pts": 0.9,
+   "units": 1.0,
+   "result": "lost"
+  },
+  {
+   "date": "2026-12-22",
+   "kind": "play",
+   "lean": false,
+   "league": "ncaab",
+   "team": "Miami OH",
+   "market": "spread",
+   "line": -4.5,
+   "odds": -102,
+   "close": -102,
+   "pts": 0.0,
+   "units": 0.5,
+   "result": "won"
+  },
+  {
+   "date": "2026-12-22",
+   "kind": "play",
+   "lean": false,
+   "league": "ncaab",
+   "team": "Louisiana",
+   "market": "spread",
+   "line": 27.5,
+   "odds": -112,
+   "close": -111,
+   "pts": -0.2,
+   "units": 0.5,
+   "result": "won"
+  },
+  {
+   "date": "2026-12-22",
+   "kind": "play",
+   "lean": false,
+   "league": "ncaab",
+   "team": "Northeastern",
+   "market": "spread",
+   "line": 16.5,
+   "odds": -105,
+   "close": -105,
+   "pts": 0.0,
+   "units": 0.5,
+   "result": "won"
+  },
+  {
+   "date": "2026-12-22",
+   "kind": "play",
+   "lean": false,
+   "league": "ncaab",
+   "team": "ETSU",
+   "market": "spread",
+   "line": -1.5,
+   "odds": -108,
+   "close": -108,
+   "pts": 0.0,
    "units": 0.5,
    "result": "won"
   }
