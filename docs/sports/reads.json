@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-23T22:21Z",
+ "updated": "2026-12-23T22:47Z",
  "games": [
   {
    "id": "ncaab:401920874",
@@ -71,72 +71,25 @@
    "away": "New Mexico",
    "home": "Boise St",
    "h1": null,
-   "why": "started",
-   "done": false,
+   "why": "final",
+   "done": true,
    "board": null,
    "lean": null
   },
   {
-   "id": "ncaab:401920576",
-   "league": "ncaab",
-   "emoji": "\ud83c\udfc0",
-   "h1": {
-    "team": "Marquette",
-    "p": 0.701,
-    "tie": 0.037,
-    "name": "1st half"
-   },
-   "sport": "College Basketball",
-   "season": "regular season",
-   "start": "2026-12-23T23:00Z",
-   "away": "Marquette",
-   "home": "Butler",
-   "why": "coin_flip",
+   "id": "ncaaf:401874413",
+   "league": "ncaaf",
+   "emoji": "\ud83c\udfc8",
+   "sport": "College Football",
+   "season": "playoffs",
+   "start": "2026-12-23T22:30Z",
+   "away": "UTSA",
+   "home": "Air Force",
+   "h1": null,
+   "why": "started",
+   "done": false,
    "board": null,
-   "lean": {
-    "team": "Butler",
-    "opp": "Marquette",
-    "market": "spread",
-    "line": 7.5,
-    "odds": -106,
-    "p": 0.514,
-    "win_p": 0.22,
-    "reasons": [
-     "opponent's body clock is off",
-     "the other side has beaten its spreads by 4.8 more a game this season - the market chases that too far (8 of 8 seasons)"
-    ]
-   }
-  },
-  {
-   "id": "ncaab:401917589",
-   "league": "ncaab",
-   "emoji": "\ud83c\udfc0",
-   "h1": {
-    "team": "Oregon St",
-    "p": 0.547,
-    "tie": 0.043,
-    "name": "1st half"
-   },
-   "sport": "College Basketball",
-   "season": "regular season",
-   "start": "2026-12-23T23:00Z",
-   "away": "Santa Clara",
-   "home": "Oregon St",
-   "why": "tight",
-   "board": null,
-   "lean": {
-    "team": "Oregon St",
-    "opp": "Santa Clara",
-    "market": "ml",
-    "line": null,
-    "odds": -155,
-    "p": 0.59,
-    "win_p": 0.59,
-    "reasons": [
-     "sharp money moving this way",
-     "their top scorer Sash Gavalyugov (15.5 a game) missed their last game - the books under-price that (4 of 4 seasons)"
-    ]
-   }
+   "lean": null
   },
   {
    "id": "nba:401910174",
@@ -359,7 +312,7 @@
    "emoji": "\ud83c\udfc0",
    "h1": {
     "team": "Spurs",
-    "p": 0.7,
+    "p": 0.695,
     "tie": 0.031,
     "name": "1st half"
    },
@@ -377,7 +330,7 @@
     "line": -11.5,
     "odds": -107,
     "p": 0.5,
-    "win_p": 0.805,
+    "win_p": 0.799,
     "reasons": [
      "the stronger team",
      "they just lost Michael Porter Jr. (34.7 minutes a night) to another team - a team short a rotation man falls short of its number for about 10 games"
@@ -574,7 +527,7 @@
    "emoji": "\ud83c\udfc0",
    "h1": {
     "team": "Timberwolves",
-    "p": 0.696,
+    "p": 0.702,
     "tie": 0.031,
     "name": "1st half"
    },
@@ -592,7 +545,7 @@
     "line": -11.5,
     "odds": -110,
     "p": 0.5,
-    "win_p": 0.798,
+    "win_p": 0.805,
     "reasons": [
      "the stronger team",
      "opponent drama: suspension"
