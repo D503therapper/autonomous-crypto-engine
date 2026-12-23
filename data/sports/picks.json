@@ -53780,6 +53780,7 @@
     ],
     "day_game_me": false,
     "dec": 2.04,
+    "decider": {},
     "def_first": false,
     "dog_bad": [],
     "dog_ctx": {
@@ -53819,6 +53820,10 @@
     "fbs_game": null,
     "fired_on": null,
     "first_timer": false,
+    "flow": {
+     "a": "28,55",
+     "h": "21,54"
+    },
     "form_state": [
      -4.0,
      -3,
@@ -53906,7 +53911,7 @@
     "rep_off_wait": {},
     "rep_status": {},
     "rested_vs_b2b": false,
-    "result": null,
+    "result": "won",
     "resume_dog": false,
     "revenge": false,
     "road_cm": 8.5,
@@ -53918,7 +53923,9 @@
     ],
     "roster_new": 0.078,
     "roster_tin": 0.421,
+    "score": "Portland 83 @ Long Beach St 75",
     "season_games": null,
+    "settled": "2026-12-23T00:06Z",
     "side": "away",
     "sold": [
      "\ud83e\uddf2|6,1"
@@ -53969,12 +53976,14 @@
    "two_at": 99
   },
   "p_hit": 0.4564,
-  "pnl": 0.0,
+  "pnl": 104.0,
   "posted": "2026-12-22T16:00Z",
   "round": 1,
+  "settled": "2026-12-23T00:06Z",
   "stake": 100.0,
-  "status": "open",
-  "tier": "value"
+  "status": "won",
+  "tier": "value",
+  "units": 1.0
  },
  {
   "american": -109,
