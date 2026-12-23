@@ -370,6 +370,8 @@ def seen_all(fin, tid, before, lg):
         #   26 of 33 on 11/26 and 21 D1 teams on 1/15 as 'a game missing'. A team that played a full D1 season last year
         #   (NCAAB_D1_GAMES in the 365 days before this season) is complete; a newcomer earns it by the pace test.
         return last_year.get(tid, 0) >= NCAAB_D1_GAMES
+    if lg == "ncaaf" and full_season(fin, tid, before):  # (12/23) a full schedule on file is complete - the idle
+        return True                                      # weeks before a bowl are no missing games
     if lg != "ncaaf" or not n.get(tid):                  # (10/2, the owner: the check blocked Penn State-Northwestern -
         return False                                     #  a Big Ten team that started a week late + had a bye: 3
     season = [g for g in fin if _t(g["start"]) > cut]
@@ -379,6 +381,20 @@ def seen_all(fin, tid, before, lg):
         return False                                     # whose first games might be the missing ones)
     weeks = _week(before) - _week(mine[0])               # football weeks it could have played before this game's week
     return len(mine) >= weeks - byes_ok(weeks)
+
+
+NCAAF_FULL_SEASON = 12             # 12/23: a college football team's whole regular season, counted from August 1. The season
+#                                    cut above looks back only sm.BREAK_DAYS (75), so at bowl time it starts in October and
+#                                    the idle weeks before the bowl read as games we don't hold (Oregon St 7-5, Stanford
+#                                    7-5, UTSA 11-2, Liberty 11-2 - every game on file): 42 of 86 bowl sides held off the
+#                                    board (2024: 46 of 84, 2025: 48 of 82)
+
+
+def full_season(fin, tid, before):
+    """Does this college football team have a whole regular season on file (NCAAF_FULL_SEASON games since August 1)?"""
+    b = before.astimezone(PT)
+    lo = datetime(b.year if b.month >= 8 else b.year - 1, 8, 1, tzinfo=PT)
+    return sum(1 for g in fin if tid in (g["home"], g["away"]) and lo <= _t(g["start"]) < before) >= NCAAF_FULL_SEASON
 
 
 NCAAF_BYES = ((6, 1), (99, 2))     # byes a complete college schedule can show by its Nth week: one through week 6, two
