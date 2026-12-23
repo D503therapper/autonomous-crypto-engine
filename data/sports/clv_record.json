@@ -1,16 +1,16 @@
 {
  "all": {
-  "n": 226,
-  "beat": 86,
-  "same": 84,
-  "worse": 56,
+  "n": 229,
+  "beat": 87,
+  "same": 85,
+  "worse": 57,
   "avg_pts": 0.4
  },
  "unit_plays": {
-  "n": 226,
-  "beat": 86,
-  "same": 84,
-  "worse": 56,
+  "n": 229,
+  "beat": 87,
+  "same": 85,
+  "worse": 57,
   "avg_pts": 0.4
  },
  "by_kind": {
@@ -29,11 +29,11 @@
    "avg_pts": 0.94
   },
   "play": {
-   "n": 158,
-   "beat": 63,
-   "same": 58,
-   "worse": 37,
-   "avg_pts": 0.43
+   "n": 161,
+   "beat": 64,
+   "same": 59,
+   "worse": 38,
+   "avg_pts": 0.42
   },
   "solo": {
    "n": 1,
@@ -59,11 +59,11 @@
    "avg_pts": 0.89
   },
   "ncaab": {
-   "n": 59,
-   "beat": 26,
-   "same": 18,
-   "worse": 15,
-   "avg_pts": 0.41
+   "n": 62,
+   "beat": 27,
+   "same": 19,
+   "worse": 16,
+   "avg_pts": 0.4
   },
   "ncaaf": {
    "n": 45,
@@ -118,10 +118,10 @@
   }
  },
  "spreads_moved": {
-  "n": 20,
+  "n": 21,
   "beat": 14,
-  "worse": 6,
-  "avg_line_pts": 0.55,
+  "worse": 7,
+  "avg_line_pts": 0.48,
   "picks": [
    {
     "date": "2026-11-20",
@@ -380,6 +380,19 @@
     "close_line": 31.5,
     "close": -112,
     "line_pts": 1.0,
+    "units": 0.5,
+    "result": "won"
+   },
+   {
+    "date": "2026-12-22",
+    "kind": "play",
+    "league": "ncaab",
+    "team": "Norfolk St",
+    "line": 6.5,
+    "odds": -105,
+    "close_line": 7.5,
+    "close": -115,
+    "line_pts": -1.0,
     "units": 0.5,
     "result": "won"
    }
@@ -3548,6 +3561,48 @@
    "close": 100,
    "pts": 1.0,
    "units": 1.0,
+   "result": "won"
+  },
+  {
+   "date": "2026-12-22",
+   "kind": "play",
+   "lean": false,
+   "league": "ncaab",
+   "team": "Buffalo",
+   "market": "spread",
+   "line": 6.5,
+   "odds": -109,
+   "close": -113,
+   "pts": 0.9,
+   "units": 1.0,
+   "result": "lost"
+  },
+  {
+   "date": "2026-12-22",
+   "kind": "play",
+   "lean": false,
+   "league": "ncaab",
+   "team": "Louisiana",
+   "market": "spread",
+   "line": 27.5,
+   "odds": -112,
+   "close": -111,
+   "pts": -0.2,
+   "units": 0.5,
+   "result": "won"
+  },
+  {
+   "date": "2026-12-22",
+   "kind": "play",
+   "lean": false,
+   "league": "ncaab",
+   "team": "Northeastern",
+   "market": "spread",
+   "line": 16.5,
+   "odds": -105,
+   "close": -105,
+   "pts": 0.0,
+   "units": 0.5,
    "result": "won"
   }
  ]
