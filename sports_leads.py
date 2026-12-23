@@ -755,6 +755,21 @@ BAD_AT_GOOD_TAG = "dog under 40% wins facing a 65%+ team, 10+ games in (lead)"  
 FB_LOCK_DRIFT_TAG = "football favorite -150..-120, 56%+, the money left it 3+ since the fair open (lead)"   # C: live 0-3
 #   (Minnesota, 49ers, Packers), the paid history flat - sports.money_against leaves football out (STALE_OPEN). At 20.
 TOP_REC, BAD_REC = 0.65, 0.40
+RECORD_LEADS_OFF_FROM = None   # ⚖️ 12/23 daily studies S1 / S2 (results/studies/daily_1223/s1_top_team.py): THE TWO RECORD
+#   LEADS ON THE SEASONS THE AUDIT NEVER SAW - NOTHING THERE. The audit read three replay seasons (2023-26). On
+#   nflverse's closing moneylines 2006-22 the NFL dog +100..+350 facing a 65%+ team, both 5+ games in, won 280 of 837
+#   where the close expected 281.2 (z -0.1; at home 140 of 406 against 140.1, on the road 140 of 422 against 138.4; a
+#   random set of dogs as far under 728 of 2,000) against 60 of 222 where it expected 75.8 in 2023-26. The dog under 40%
+#   facing a 65%+ team, both 10+ in, on the unseen seasons: NFL 31 of 124 against 36.8, NBA 56 of 166 against 50.4 (the
+#   other way), college hoops 89 of 336 against 103.0 (every other dog there -8.0% too; a random set as bad 290 of
+#   2,000), college football 4 of 12 against 3.2 - together 180 of 638 against 193.4 (z -1.2). THE LEADS STAY ON THE
+#   TRACKER (the owner's 10/1 rule: older seasons are a tiebreaker, never a reason to kill a lead by themselves - the
+#   last three seasons are the ones that count) AND THE TIEBREAK IS AGAINST THEM: at their judges (30 / 60) a losing live
+#   record sends them to the five checks, where check (3) reads this - neither is ever a weight off the live record
+#   alone. A date here = the two tags stop logging from that Pacific day (the switch, not used).
+NCAAB_LEAGUE_ROAD_DOG_DEAD_FROM = "2026-12-24"   # ⚖️ 12/23 (the tracker): the 12/5 lead "college hoops road dog in a league
+#   game before Jan 1" reached its judge - "at 40: +10% or better = the five checks" - at 13-27, -19.7% (the prices
+#   expected 14.9 wins). Not +10%: the lead is closed, never a weight; it stops logging (None = it logs again).
 
 
 def _rec_now(c, side_team):
@@ -792,7 +807,8 @@ def audit_1222_tags(c, sports):
             t.append(NHL_ROAD_LOCK_TAG)
         if lg in ("nfl", "ncaaf") and -150 <= o <= -120 and (c.get("p") or 0) >= 0.56 and (c.get("drift") or 0) >= 0.03:
             t.append(FB_LOCK_DRIFT_TAG)
-        if dog and lg in ("nfl", "nba", "ncaab", "ncaaf"):
+        if dog and lg in ("nfl", "nba", "ncaab", "ncaaf") \
+                and not (RECORD_LEADS_OFF_FROM and (sports.pt_day(c) or "") >= RECORD_LEADS_OFF_FROM):   # (the switch - not set)
             _season_before(c)
             G = _GAMES.get(lg) or {}
             g = G.get(c.get("game_id")) or {}
@@ -1620,8 +1636,9 @@ def daily_1205_tags(c, sports):
         if lg == "ncaab":
             if small and side == "home" and c.get("weak_building") is True:
                 t.append(NCAAB_BUILDING_FAV_TAG)
-            if dog and side == "away" and c.get("league_early") is True:
-                t.append(NCAAB_LEAGUE_ROAD_DOG_TAG)
+            if dog and side == "away" and c.get("league_early") is True \
+                    and not (NCAAB_LEAGUE_ROAD_DOG_DEAD_FROM and (sports.pt_day(c) or "") >= NCAAB_LEAGUE_ROAD_DOG_DEAD_FROM):
+                t.append(NCAAB_LEAGUE_ROAD_DOG_TAG)              # (⚖️ 12/23: judged at 40 - closed)
         if lg == "nba" and dog and c.get("vs_short_night") is True:
             t.append(NBA_VS_SHORT_NIGHT_DOG_TAG)
         if lg == "nfl" and dog:

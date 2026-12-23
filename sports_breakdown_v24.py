@@ -3331,12 +3331,51 @@ def matchup_facts(leg, v, g, us, them, the_us, the_them, pro, tid, oid, lg, side
     return out
 
 
+BOTTOM_WHOSE = True    # 🎬 12/23 board check (the 76ers +181 card: under the pick "🎬 In games decided by 5 or less this year
+#   76ers won all 6", and the bottom line said "Rockets been squeaking by." - the Rockets' last four wins were by 27, 11,
+#   14 and 11): the bottom line's reason was read off the line's EMOJI alone, and two emojis carry lines about either
+#   team - 🎬 is how THEY win thin ("squeaking by"), how WE close the tight ones, or how THEY lose them; 🧹 is OUR
+#   comfortable wins or THEIR blowout losses. The reason now reads which one the line is (bottom_whose), and the page's
+#   check re-reads a posted card's bottom line against the line under the pick on every render (bottom_fix). Words only.
+_THIN_SAID = re.compile(r"came by|keep winning by|wins by .+ for |squeaking by|living on the edge", re.I)
+_LOSS_SAID = re.compile(r"\blost\b|\blosses\b|don't finish|getting run", re.I)
+
+
+def bottom_whose(em, wl, us, them):
+    """The bottom line's reason for a 🎬 / 🧹 line under the pick - by WHICH team the line is about, never the emoji alone."""
+    wl = str(wl or "")
+    if em == "🎬":
+        if not BOTTOM_WHOSE or _THIN_SAID.search(wl):
+            return f"{them} been squeaking by."
+        if _LOSS_SAID.search(wl):
+            return f"{them} {vb(them, 'keep', 'keeps')} losing the close ones."
+        return f"{us} {vb(us, 'win', 'wins')} the close ones."
+    if not BOTTOM_WHOSE or _LOSS_SAID.search(wl):
+        return f"{them} been getting run."
+    return f"{us} been winning comfortable."
+
+
+def bottom_fix(line, wl, us, them):
+    """(a bottom line with a 🎬 / 🧹 reason about the WRONG team put right, what was caught or '') - the page's check on
+    a card written before BOTTOM_WHOSE: "{them} been squeaking by." / "{them} been getting run." stands only when the
+    line under the pick is that line."""
+    t, wl = str(line or ""), str(wl or "")
+    if not BOTTOM_WHOSE or not us or not them:
+        return line, ""
+    for em, said in (("🎬", f"{them} been squeaking by."), ("🧹", f"{them} been getting run.")):
+        if said in t:
+            want = bottom_whose(em, wl, us, them) if wl.startswith(em) else ""
+            if want != said:
+                return " ".join((t.replace(said, want)).split()), "the bottom line's reason was about the wrong team"
+    return line, ""
+
+
 BOTTOM_WHY = (   # the bottom line's matchup reason, by what the line under the pick opened with - no number said twice
     (("🚑", "📉"), lambda us, them: f"{them} {vb(them, 'are', 'is')} short-handed."),
     (("😴", "⏳", "😮"), lambda us, them: f"{them} played last night."),
     (("🆚",), lambda us, them: "Already beat 'em once this year."),
-    (("🧹",), lambda us, them: f"{them} been getting run."),
-    (("🎬",), lambda us, them: f"{them} been squeaking by."),
+    (("🧹",), lambda us, them, wl="": bottom_whose("🧹", wl, us, them)),
+    (("🎬",), lambda us, them, wl="": bottom_whose("🎬", wl, us, them)),
     (("🧊", "🗑"), lambda us, them: f"{them} can't buy a win right now."),
     (("🔥",), lambda us, them: f"{us} {vb(us, 'are', 'is')} rolling."),
     (("🏹", "🍀"), lambda us, them: "Been getting the better looks lately."),
@@ -3387,7 +3426,7 @@ def story_close(lines, leg, us, them, g, side):
     m = _gd._PICK_HEAD.match(b)
     if m:
         head, rest = m.group(1) + ".", b[m.end():].strip()
-        why = next((f(us, them) for ems, f in BOTTOM_WHY if wl.startswith(ems)), "")
+        why = next(((f(us, them, wl) if ems[0] in ("🧹", "🎬") else f(us, them)) for ems, f in BOTTOM_WHY if wl.startswith(ems)), "")
         if why and "short-handed" in why and leg.get("inj_ok") is False:
             why = ""                                      # (🧩 11/19: never "they're short-handed" when we are as short)
         if why and why.lower().rstrip(".") in (wl + " " + rest).lower():
