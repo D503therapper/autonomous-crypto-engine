@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-23T05:05Z",
+ "updated": "2026-12-23T05:09Z",
  "games": [
   {
    "id": "ncaab:401911387",
@@ -1753,7 +1753,7 @@
     "market": "spread",
     "line": 14.5,
     "odds": -108,
-    "p": 0.508,
+    "p": 0.509,
     "win_p": 0.066,
     "reasons": []
    }
@@ -1826,8 +1826,8 @@
    "emoji": "\ud83c\udfc0",
    "h1": {
     "team": "Marquette",
-    "p": 0.681,
-    "tie": 0.038,
+    "p": 0.693,
+    "tie": 0.037,
     "name": "1st half"
    },
    "sport": "College Basketball",
@@ -1841,10 +1841,10 @@
     "team": "Butler",
     "opp": "Marquette",
     "market": "spread",
-    "line": 7.5,
-    "odds": -102,
-    "p": 0.509,
-    "win_p": 0.243,
+    "line": 8.5,
+    "odds": -118,
+    "p": 0.513,
+    "win_p": 0.23,
     "reasons": [
      "opponent's body clock is off",
      "the other side has beaten its spreads by 4.8 more a game this season - the market chases that too far (8 of 8 seasons)"
@@ -1947,6 +1947,37 @@
    }
   },
   {
+   "id": "nba:401910172",
+   "league": "nba",
+   "emoji": "\ud83c\udfc0",
+   "h1": {
+    "team": "Hawks",
+    "p": 0.505,
+    "tie": 0.037,
+    "name": "1st half"
+   },
+   "sport": "NBA",
+   "season": "regular season",
+   "start": "2026-12-24T00:00Z",
+   "away": "Pistons",
+   "home": "Hawks",
+   "why": "coin_flip",
+   "board": null,
+   "lean": {
+    "team": "Hawks",
+    "opp": "Pistons",
+    "market": "ml",
+    "line": null,
+    "odds": -121,
+    "p": 0.535,
+    "win_p": 0.535,
+    "reasons": [
+     "opponent on a back-to-back",
+     "wins inside - the glass / few 3s (beat its price 3 of 3 seasons)"
+    ]
+   }
+  },
+  {
    "id": "ncaab:401911194",
    "league": "ncaab",
    "emoji": "\ud83c\udfc0",
@@ -1968,7 +1999,7 @@
     "opp": "Dayton",
     "market": "spread",
     "line": 17.5,
-    "odds": -112,
+    "odds": -117,
     "p": 0.521,
     "win_p": 0.047,
     "reasons": []
@@ -1996,7 +2027,7 @@
     "opp": "Bulls",
     "market": "spread",
     "line": -8.5,
-    "odds": -110,
+    "odds": -114,
     "p": 0.5,
     "win_p": 0.715,
     "reasons": [
@@ -2040,7 +2071,7 @@
    "emoji": "\ud83c\udfc0",
    "h1": {
     "team": "Rockets",
-    "p": 0.595,
+    "p": 0.603,
     "tie": 0.035,
     "name": "1st half"
    },
@@ -2056,9 +2087,9 @@
     "opp": "76ers",
     "market": "ml",
     "line": null,
-    "odds": -225,
-    "p": 0.674,
-    "win_p": 0.674,
+    "odds": -237,
+    "p": 0.685,
+    "win_p": 0.685,
     "reasons": [
      "the stronger team",
      "sharp money moving this way",
@@ -2148,8 +2179,8 @@
     "team": "Celtics",
     "opp": "Trail Blazers",
     "market": "spread",
-    "line": -10.5,
-    "odds": -104,
+    "line": -9.5,
+    "odds": -114,
     "p": 0.5,
     "win_p": 0.748,
     "reasons": [
@@ -2376,7 +2407,7 @@
    "emoji": "\ud83c\udfc0",
    "h1": {
     "team": "Mavericks",
-    "p": 0.597,
+    "p": 0.594,
     "tie": 0.035,
     "name": "1st half"
    },
@@ -2392,9 +2423,9 @@
     "opp": "Kings",
     "market": "ml",
     "line": null,
-    "odds": -223,
-    "p": 0.673,
-    "win_p": 0.673,
+    "odds": -219,
+    "p": 0.669,
+    "win_p": 0.669,
     "reasons": [
      "the stronger team",
      "rolling off a blowout win",
