@@ -1,55 +1,12 @@
 {
- "day": "2026-12-22",
+ "day": "2026-12-23",
  "picks": {
-  "play|ncaab:401917587|away|ml": {
-   "key": "play|ncaab:401917587|away|ml",
-   "kind": "ncaabplay",
-   "team": "Portland",
-   "odds": 104,
-   "league": "ncaab",
-   "units": 1.0,
-   "lean": false,
-   "held": false,
-   "why": "",
-   "checks": {
-    "game": "pass",
-    "read": "pass",
-    "price_fresh": "pass",
-    "injuries": "pass",
-    "college_games": "pass",
-    "d1": "pass",
-    "price_2nd": "pass",
-    "card": "pass"
-   }
-  },
-  "play|ncaab:401911062|away|spread": {
-   "key": "play|ncaab:401911062|away|spread",
-   "kind": "stackplay",
-   "team": "Buffalo",
-   "odds": -109,
-   "league": "ncaab",
-   "units": 1.0,
-   "lean": false,
-   "held": false,
-   "why": "",
-   "checks": {
-    "game": "pass",
-    "read": "pass",
-    "price_fresh": "pass",
-    "injuries": "pass",
-    "college_games": "pass",
-    "d1": "pass",
-    "stack": "pass",
-    "price_2nd": "pass",
-    "card": "pass"
-   }
-  },
-  "play|ncaab:401911064|home|spread": {
-   "key": "play|ncaab:401911064|home|spread",
-   "kind": "stackplay",
-   "team": "Miami OH",
-   "odds": -102,
-   "league": "ncaab",
+  "play|nba:401910179|home|ml": {
+   "key": "play|nba:401910179|home|ml",
+   "kind": "nbafloor",
+   "team": "76ers",
+   "odds": 181,
+   "league": "nba",
    "units": 0.5,
    "lean": false,
    "held": false,
@@ -59,102 +16,11 @@
     "read": "pass",
     "price_fresh": "pass",
     "injuries": "pass",
-    "college_games": "pass",
-    "d1": "pass",
-    "stack": "pass",
     "price_2nd": "pass",
-    "card": "pass"
-   }
-  },
-  "play|ncaab:401921813|away|spread": {
-   "key": "play|ncaab:401921813|away|spread",
-   "kind": "stackplay",
-   "team": "Louisiana",
-   "odds": -112,
-   "league": "ncaab",
-   "units": 0.5,
-   "lean": false,
-   "held": false,
-   "why": "",
-   "checks": {
-    "game": "pass",
-    "read": "pass",
-    "price_fresh": "pass",
-    "injuries": "pass",
-    "college_games": "pass",
-    "d1": "pass",
-    "stack": "pass",
-    "price_2nd": "pass",
-    "card": "pass"
-   }
-  },
-  "play|ncaab:401918063|away|spread": {
-   "key": "play|ncaab:401918063|away|spread",
-   "kind": "stackplay",
-   "team": "Northeastern",
-   "odds": -105,
-   "league": "ncaab",
-   "units": 0.5,
-   "lean": false,
-   "held": false,
-   "why": "",
-   "checks": {
-    "game": "pass",
-    "read": "pass",
-    "price_fresh": "pass",
-    "injuries": "pass",
-    "college_games": "pass",
-    "d1": "pass",
-    "stack": "pass",
-    "price_2nd": "pass",
-    "card": "pass"
-   }
-  },
-  "play|ncaab:401925903|away|spread": {
-   "key": "play|ncaab:401925903|away|spread",
-   "kind": "stackplay",
-   "team": "Norfolk St",
-   "odds": -105,
-   "league": "ncaab",
-   "units": 0.5,
-   "lean": false,
-   "held": false,
-   "why": "",
-   "checks": {
-    "game": "pass",
-    "read": "pass",
-    "price_fresh": "pass",
-    "injuries": "pass",
-    "college_games": "pass",
-    "d1": "pass",
-    "stack": "pass",
-    "price_2nd": "pass",
-    "card": "pass"
-   }
-  },
-  "play|ncaab:401911830|home|spread": {
-   "key": "play|ncaab:401911830|home|spread",
-   "kind": "stackplay",
-   "team": "ETSU",
-   "odds": -108,
-   "league": "ncaab",
-   "units": 0.5,
-   "lean": false,
-   "held": false,
-   "why": "",
-   "checks": {
-    "game": "pass",
-    "read": "pass",
-    "price_fresh": "pass",
-    "injuries": "pass",
-    "college_games": "pass",
-    "d1": "pass",
-    "stack": "pass",
-    "price_2nd": "warn: no second source lists this game",
     "card": "pass"
    }
   }
  },
- "updated": "2026-12-22T16:00Z",
+ "updated": "2026-12-23T16:00Z",
  "held": []
 }
