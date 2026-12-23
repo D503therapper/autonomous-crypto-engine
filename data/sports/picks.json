@@ -54027,6 +54027,15 @@
     ],
     "day_game_me": false,
     "dec": 1.9174311926605505,
+    "decider": {
+     "k": "",
+     "n": 1,
+     "p": null,
+     "s": "67-59",
+     "type": "ot",
+     "win": "home",
+     "y": null
+    },
     "def_first": false,
     "dog_ctx": {
      "cw5": 1,
@@ -54045,6 +54054,10 @@
     "fbs_game": null,
     "fired_on": null,
     "first_timer": false,
+    "flow": {
+     "a": "24,29,6",
+     "h": "25,28,14"
+    },
     "form_state": [
      -6.0,
      -2,
@@ -54127,7 +54140,7 @@
     "rep_off_wait": {},
     "rep_status": {},
     "rested_vs_b2b": false,
-    "result": null,
+    "result": "lost",
     "revenge": false,
     "road_cm": -5.7,
     "road_games": 5,
@@ -54138,7 +54151,9 @@
     ],
     "roster_new": 0.06,
     "roster_tin": 0.825,
+    "score": "Buffalo 59 @ Rhode Island 67",
     "season_games": null,
+    "settled": "2026-12-23T01:21Z",
     "side": "away",
     "sold": [
      "\ud83d\udc4c|25,1,54,216",
@@ -54174,9 +54189,10 @@
    }
   ],
   "p_hit": 0.4746,
-  "pnl": 0.0,
+  "pnl": -100.0,
   "posted": "2026-12-22T16:00Z",
   "round": 1,
+  "settled": "2026-12-23T01:21Z",
   "stack_1u": true,
   "stack_play": {
    "line": 6.5,
@@ -54184,8 +54200,9 @@
    "stack": 0.08
   },
   "stake": 100.0,
-  "status": "open",
-  "tier": "value"
+  "status": "lost",
+  "tier": "value",
+  "units": 1.0
  },
  {
   "american": -102,
