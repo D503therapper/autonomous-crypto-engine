@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-23T02:52Z",
+ "updated": "2026-12-23T02:56Z",
  "games": [
   {
    "id": "ncaab:401911387",
@@ -1198,8 +1198,8 @@
    "away": "Canisius",
    "home": "DePaul",
    "h1": null,
-   "why": "started",
-   "done": false,
+   "why": "final",
+   "done": true,
    "board": null,
    "lean": null
   },
@@ -1228,8 +1228,8 @@
    "away": "Chicago St",
    "home": "Missouri",
    "h1": null,
-   "why": "started",
-   "done": false,
+   "why": "final",
+   "done": true,
    "board": null,
    "lean": null
   },
@@ -1363,8 +1363,8 @@
    "away": "UMBC",
    "home": "Grand Canyon",
    "h1": null,
-   "why": "started",
-   "done": false,
+   "why": "final",
+   "done": true,
    "board": null,
    "lean": null
   },
@@ -1519,36 +1519,19 @@
    "lean": null
   },
   {
-   "id": "nba:401910171",
-   "league": "nba",
-   "emoji": "\ud83c\udfc0",
-   "h1": {
-    "team": "Mavericks",
-    "p": 0.541,
-    "tie": 0.036,
-    "name": "1st half"
-   },
-   "sport": "NBA",
+   "id": "nhl:401892992",
+   "league": "nhl",
+   "emoji": "\ud83c\udfd2",
+   "sport": "NHL",
    "season": "regular season",
-   "start": "2026-12-23T03:30Z",
-   "away": "Mavericks",
-   "home": "Warriors",
-   "why": "tight",
+   "start": "2026-12-23T02:40Z",
+   "away": "Sharks",
+   "home": "Kraken",
+   "h1": null,
+   "why": "started",
+   "done": false,
    "board": null,
-   "lean": {
-    "team": "Mavericks",
-    "opp": "Warriors",
-    "market": "ml",
-    "line": null,
-    "odds": -153,
-    "p": 0.591,
-    "win_p": 0.591,
-    "reasons": [
-     "sharp money moving this way",
-     "the stronger team",
-     "wins inside - the glass / few 3s (beat its price 3 of 3 seasons)"
-    ]
-   }
+   "lean": null
   },
   {
    "id": "ncaab:401925666",
