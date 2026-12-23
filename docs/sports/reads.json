@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-23T02:22Z",
+ "updated": "2026-12-23T02:25Z",
  "games": [
   {
    "id": "ncaab:401911387",
@@ -989,8 +989,8 @@
    "away": "Morgan St",
    "home": "VCU",
    "h1": null,
-   "why": "started",
-   "done": false,
+   "why": "final",
+   "done": true,
    "board": null,
    "lean": null
   },
@@ -1502,192 +1502,6 @@
    "done": false,
    "board": null,
    "lean": null
-  },
-  {
-   "id": "ncaab:401920127",
-   "league": "ncaab",
-   "emoji": "\ud83c\udfc0",
-   "h1": {
-    "team": "UNLV",
-    "p": 0.799,
-    "tie": 0.029,
-    "name": "1st half"
-   },
-   "sport": "College Basketball",
-   "season": "regular season",
-   "start": "2026-12-23T03:00Z",
-   "away": "Cal Poly",
-   "home": "UNLV",
-   "why": "coin_flip",
-   "board": null,
-   "lean": {
-    "team": "Cal Poly",
-    "opp": "UNLV",
-    "market": "spread",
-    "line": 11.5,
-    "odds": -113,
-    "p": 0.508,
-    "win_p": 0.119,
-    "reasons": [
-     "their top scorer Sebastian Mack (14.8 a game) missed their last game - the books under-price that (4 of 4 seasons)"
-    ]
-   }
-  },
-  {
-   "id": "ncaab:401920303",
-   "league": "ncaab",
-   "emoji": "\ud83c\udfc0",
-   "h1": {
-    "team": "CSU Northridge",
-    "p": 0.655,
-    "tie": 0.039,
-    "name": "1st half"
-   },
-   "sport": "College Basketball",
-   "season": "regular season",
-   "start": "2026-12-23T03:00Z",
-   "away": "N Dakota St",
-   "home": "CSU Northridge",
-   "why": "tight",
-   "board": null,
-   "lean": {
-    "team": "CSU Northridge",
-    "opp": "N Dakota St",
-    "market": "ml",
-    "line": null,
-    "odds": -256,
-    "p": 0.726,
-    "win_p": 0.726,
-    "reasons": [
-     "the stronger team",
-     "opponent's body clock is off",
-     "out-rebounding people by +12.1 a game to their +2.4 - the books don't price the glass (5 of 5 seasons)"
-    ]
-   }
-  },
-  {
-   "id": "ncaab:401917586",
-   "league": "ncaab",
-   "emoji": "\ud83c\udfc0",
-   "h1": {
-    "team": "Pacific",
-    "p": 0.481,
-    "tie": 0.044,
-    "name": "1st half"
-   },
-   "sport": "College Basketball",
-   "season": "regular season",
-   "start": "2026-12-23T03:00Z",
-   "away": "Pacific",
-   "home": "Sacramento St",
-   "why": "coin_flip",
-   "board": null,
-   "lean": {
-    "team": "Pacific",
-    "opp": "Sacramento St",
-    "market": "ml",
-    "line": null,
-    "odds": -119,
-    "p": 0.514,
-    "win_p": 0.514,
-    "reasons": [
-     "the stronger team",
-     "wins inside - the glass / few 3s (beat its price 3 of 3 seasons)",
-     "out-rebounding people by +9.7 a game to their +0.0 - the books don't price the glass (5 of 5 seasons)"
-    ]
-   }
-  },
-  {
-   "id": "ncaab:401911529",
-   "league": "ncaab",
-   "emoji": "\ud83c\udfc0",
-   "h1": {
-    "team": "Seattle U",
-    "p": 0.87,
-    "tie": 0.022,
-    "name": "1st half"
-   },
-   "sport": "College Basketball",
-   "season": "regular season",
-   "start": "2026-12-23T03:00Z",
-   "away": "UC Davis",
-   "home": "Seattle U",
-   "why": "coin_flip",
-   "board": null,
-   "lean": {
-    "team": "UC Davis",
-    "opp": "Seattle U",
-    "market": "spread",
-    "line": 16.5,
-    "odds": -118,
-    "p": 0.518,
-    "win_p": 0.059,
-    "reasons": [
-     "the other side has beaten its spreads by 5.2 more a game this season - the market chases that too far (8 of 8 seasons)",
-     "their Junseok Yeo (25 minutes a game) has missed 4 straight - the books stop adjusting for a long absence (0 of 5 seasons at the base)",
-     "they've lost 1 rotation man in the last three weeks - Junseok Yeo (25 minutes a game)"
-    ]
-   }
-  },
-  {
-   "id": "ncaab:401926775",
-   "league": "ncaab",
-   "emoji": "\ud83c\udfc0",
-   "h1": {
-    "team": "USC",
-    "p": 0.92,
-    "tie": 0.015,
-    "name": "1st half"
-   },
-   "sport": "College Basketball",
-   "season": "regular season",
-   "start": "2026-12-23T03:00Z",
-   "away": "W Michigan",
-   "home": "USC",
-   "why": "coin_flip",
-   "board": null,
-   "lean": {
-    "team": "W Michigan",
-    "opp": "USC",
-    "market": "spread",
-    "line": 22.5,
-    "odds": -110,
-    "p": 0.506,
-    "win_p": 0.027,
-    "reasons": [
-     "off a tune-up against a school that isn't Division I while USC just played a real game - teams in that spot beat the spread in 8 of 9 seasons"
-    ]
-   }
-  },
-  {
-   "id": "ncaab:401920725",
-   "league": "ncaab",
-   "emoji": "\ud83c\udfc0",
-   "h1": {
-    "team": "Washington St",
-    "p": 0.603,
-    "tie": 0.041,
-    "name": "1st half"
-   },
-   "sport": "College Basketball",
-   "season": "regular season",
-   "start": "2026-12-23T03:00Z",
-   "away": "Washington St",
-   "home": "E Washington",
-   "why": "tight",
-   "board": null,
-   "lean": {
-    "team": "Washington St",
-    "opp": "E Washington",
-    "market": "ml",
-    "line": null,
-    "odds": -213,
-    "p": 0.673,
-    "win_p": 0.673,
-    "reasons": [
-     "wins inside - the glass / few 3s (beat its price 3 of 3 seasons)"
-    ]
-   }
   },
   {
    "id": "nba:401910171",
