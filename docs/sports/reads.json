@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-23T04:04Z",
+ "updated": "2026-12-23T04:07Z",
  "games": [
   {
    "id": "ncaab:401911387",
@@ -1661,7 +1661,7 @@
     "market": "spread",
     "line": 22.5,
     "odds": -104,
-    "p": 0.517,
+    "p": 0.516,
     "win_p": 0.025,
     "reasons": []
    }
@@ -1781,7 +1781,7 @@
     "market": "spread",
     "line": 14.5,
     "odds": -108,
-    "p": 0.509,
+    "p": 0.508,
     "win_p": 0.066,
     "reasons": []
    }
@@ -1871,7 +1871,7 @@
     "market": "spread",
     "line": 7.5,
     "odds": -102,
-    "p": 0.514,
+    "p": 0.509,
     "win_p": 0.243,
     "reasons": [
      "opponent's body clock is off",
@@ -1917,7 +1917,7 @@
    "emoji": "\ud83c\udfc0",
    "h1": {
     "team": "Cavaliers",
-    "p": 0.644,
+    "p": 0.643,
     "tie": 0.034,
     "name": "1st half"
    },
@@ -1935,7 +1935,7 @@
     "line": -7.5,
     "odds": -110,
     "p": 0.5,
-    "win_p": 0.733,
+    "win_p": 0.732,
     "reasons": [
      "the stronger team",
      "opponent on a back-to-back"
@@ -1997,8 +1997,8 @@
     "market": "spread",
     "line": 17.5,
     "odds": -112,
-    "p": 0.527,
-    "win_p": 0.048,
+    "p": 0.521,
+    "win_p": 0.047,
     "reasons": []
    }
   },
@@ -2208,7 +2208,7 @@
     "market": "spread",
     "line": 21.5,
     "odds": -105,
-    "p": 0.516,
+    "p": 0.515,
     "win_p": 0.029,
     "reasons": [
      "off a tune-up against a school that isn't Division I while Arizona St just played a real game - teams in that spot beat the spread in 8 of 9 seasons"
@@ -2221,7 +2221,7 @@
    "emoji": "\ud83c\udfc0",
    "h1": {
     "team": "Grizzlies",
-    "p": 0.608,
+    "p": 0.607,
     "tie": 0.035,
     "name": "1st half"
    },
@@ -2237,9 +2237,9 @@
     "opp": "Raptors",
     "market": "ml",
     "line": null,
-    "odds": -278,
-    "p": 0.685,
-    "win_p": 0.685,
+    "odds": -264,
+    "p": 0.683,
+    "win_p": 0.683,
     "reasons": [
      "the stronger team",
      "opponent on a back-to-back",
@@ -2270,10 +2270,40 @@
     "market": "spread",
     "line": 8.5,
     "odds": -110,
-    "p": 0.546,
+    "p": 0.531,
     "win_p": 0.233,
     "reasons": [
      "St John's is a top-25 team on the road in Nov-Dec - those lost to the number 7 of 8 seasons (-19%)"
+    ]
+   }
+  },
+  {
+   "id": "nba:401910182",
+   "league": "nba",
+   "emoji": "\ud83c\udfc0",
+   "h1": {
+    "team": "Pelicans",
+    "p": 0.485,
+    "tie": 0.037,
+    "name": "1st half"
+   },
+   "sport": "NBA",
+   "season": "regular season",
+   "start": "2026-12-24T01:00Z",
+   "away": "Thunder",
+   "home": "Pelicans",
+   "why": "coin_flip",
+   "board": null,
+   "lean": {
+    "team": "Pelicans",
+    "opp": "Thunder",
+    "market": "ml",
+    "line": null,
+    "odds": -113,
+    "p": 0.504,
+    "win_p": 0.504,
+    "reasons": [
+     "opponent on a back-to-back"
     ]
    }
   },
@@ -2369,6 +2399,38 @@
    }
   },
   {
+   "id": "nba:401910185",
+   "league": "nba",
+   "emoji": "\ud83c\udfc0",
+   "h1": {
+    "team": "Mavericks",
+    "p": 0.597,
+    "tie": 0.035,
+    "name": "1st half"
+   },
+   "sport": "NBA",
+   "season": "regular season",
+   "start": "2026-12-24T03:00Z",
+   "away": "Mavericks",
+   "home": "Kings",
+   "why": "tight",
+   "board": null,
+   "lean": {
+    "team": "Mavericks",
+    "opp": "Kings",
+    "market": "ml",
+    "line": null,
+    "odds": -223,
+    "p": 0.673,
+    "win_p": 0.673,
+    "reasons": [
+     "the stronger team",
+     "rolling off a blowout win",
+     "wins inside - the glass / few 3s (beat its price 3 of 3 seasons)"
+    ]
+   }
+  },
+  {
    "id": "nba:401910184",
    "league": "nba",
    "emoji": "\ud83c\udfc0",
@@ -2396,6 +2458,38 @@
     "reasons": [
      "the stronger team",
      "they just lost Aaron Gordon (27.0 minutes a night) to another team - a team short a rotation man falls short of its number for about 10 games"
+    ]
+   }
+  },
+  {
+   "id": "nba:401910186",
+   "league": "nba",
+   "emoji": "\ud83c\udfc0",
+   "h1": {
+    "team": "Warriors",
+    "p": 0.555,
+    "tie": 0.036,
+    "name": "1st half"
+   },
+   "sport": "NBA",
+   "season": "regular season",
+   "start": "2026-12-24T03:30Z",
+   "away": "Warriors",
+   "home": "Clippers",
+   "why": "tight",
+   "board": null,
+   "lean": {
+    "team": "Warriors",
+    "opp": "Clippers",
+    "market": "ml",
+    "line": null,
+    "odds": -170,
+    "p": 0.615,
+    "win_p": 0.615,
+    "reasons": [
+     "the stronger team",
+     "rolling off a blowout win",
+     "wins inside - the glass / few 3s (beat its price 3 of 3 seasons)"
     ]
    }
   }
