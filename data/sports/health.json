@@ -1,9 +1,13 @@
 {
- "at": "2026-12-23T14:23Z",
- "fixes": [],
- "problems": [],
+ "at": "2026-12-23T15:11Z",
+ "fixes": [
+  "studies overdue (9h) - started sports_studies.yml"
+ ],
+ "problems": [
+  "studies last ran 9h ago - restarted"
+ ],
  "ok": [
-  "live watcher fresh (101s)",
+  "live watcher fresh (151s)",
   "every finished pick graded",
   "scores route up (200)",
   "question box answers",
@@ -15,13 +19,21 @@
   "all 1 backup sources answering",
   "every live bet today saved",
   "every upcoming game has its real teams",
-  "studies ran 9h ago",
-  "simulator ran 8h ago",
-  "engine ran 19 min ago",
+  "simulator ran 9h ago",
+  "engine ran 1 min ago",
   "pacer running",
   "tennis slate on time"
  ],
  "history": [
+  {
+   "at": "2026-12-23T15:11Z",
+   "fixes": [
+    "studies overdue (9h) - started sports_studies.yml"
+   ],
+   "problems": [
+    "studies last ran 9h ago - restarted"
+   ]
+  },
   {
    "at": "2026-12-23T14:23Z",
    "fixes": [],
@@ -464,15 +476,6 @@
    "at": "2026-12-20T23:07Z",
    "fixes": [
     "live board 15 min stale with games on - sports-live.yml already running"
-   ],
-   "problems": [
-    "card audit: SHORT CARD - FAU (2026-12-20): a short card: 2 fact lines on a unit play, the floor is 6 - the engine holds no more facts for this side (a new season, a team we don't fully see, or a side with little going for it but the price)"
-   ]
-  },
-  {
-   "at": "2026-12-20T23:03Z",
-   "fixes": [
-    "live board 10 min stale with games on - sports-live.yml already running"
    ],
    "problems": [
     "card audit: SHORT CARD - FAU (2026-12-20): a short card: 2 fact lines on a unit play, the floor is 6 - the engine holds no more facts for this side (a new season, a team we don't fully see, or a side with little going for it but the price)"
