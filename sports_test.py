@@ -37078,7 +37078,7 @@ def test_weekly_1221_a_stack_play_on_three_weights_is_1u_and_the_night_takes_six
     assert sports.NCAAB_STACK_1U_FROM == "2026-12-22" and sports.NCAAB_STACK_1U_N == 3 and sports.NCAAB_STACK_1U_UNITS == 1.0
     assert sports.NCAAB_STACK_1U_QUIT == (30, 0.524) and sports.NCAAB_STACK_PLAY_UNITS == 0.5
     assert sports.ncaab_stack_play_cap("2026-12-21") == 3 and sports.ncaab_stack_play_cap("2026-12-22") == 6
-    assert sports.ncaab_stack_play_cap("2027-01-10") == 6 and sports.ncaab_stack_play_cap("2026-11-14") == 2
+    assert sports.ncaab_stack_play_cap("2026-12-23") == 6 and sports.ncaab_stack_play_cap("2026-11-14") == 2   # (no cap from 12/24 - 12/23 FABLE DECIDES)
     NEW, OLD = "2026-12-22", "2026-12-21"
 
     def mk(day, n, **kw):
@@ -37727,6 +37727,216 @@ def test_audit_1222_the_page_says_shop_the_number_in_one_plain_line():
         assert dash.shop_note("2026-12-23", open_) == ""
     finally:
         dash.SHOP_NOTE_FROM = keep
+
+
+def test_decisions_1223_the_stars_2u_never_sits_on_a_play_that_is_half_a_unit_by_its_own_size_from_the_12_24_games():
+    """12/23 - FABLE DECIDES (II), call 1 (the owner: "its fables call"; results/studies/decisions_1223/README.md). The
+    ⭐ Knicks +105 went up 2u on 12/21 - a thin NBA Dog of the Day, ½u by its own size, four times bigger under the ⭐ -
+    and lost. That raise is 14 replay games (10-4, a random draw as good about 6 times in 100), in the league where the
+    12/22 audit found the reads show nothing this season (NBA dogs we bet 9-18), and the audit changed which NBA dogs
+    clear the gate. From the 12/24 Pacific games the ⭐'s 2u needs a Lock / a Dog of the Day that is 1u or more by its
+    OWN size; a ½u one carries the ⭐ at ½u. A pick stamped before keeps its 2u; None = the 12/1 rule."""
+    assert sports.DECIDE_1223_FROM == "2026-12-24" and sports.STAR_OWN_1U_FROM == "2026-12-24" and sports.STAR_OWN_1U_MIN == 1.0
+    assert sports.star_own_1u("2026-12-24") and not sports.star_own_1u("2026-12-23") and not sports.star_own_1u(None)
+    NEW, OLD = "2026-12-24", "2026-12-23"
+
+    def mk(kind, team, odds, p, day, league="nba", units=None, **kw):
+        leg = {**_cand(team, odds, p, league=league), "team": team, "start": day + "T23:00Z"}
+        pk = {"date": day, "kind": kind, "status": "open", "lean": False, "dec": leg["dec"], "american": odds, "legs": [leg], **kw}
+        if units is not None:
+            pk["units_posted"] = units
+        return pk
+
+    thin = mk("dog", "Knicks", 105, 0.50, NEW, units=0.5)                    # the 12/21 spot, a day the rule is on
+    assert not sports.best_2u_ok(thin)
+    assert sports.mark_best([thin], NEW) is thin and thin.get("best") and not thin.get("best_2u") and sports.units_for(thin) == 0.5
+    was = mk("dog", "Knicks", 105, 0.50, OLD, units=0.5)                     # the day before: the 12/1 rule, 2u
+    assert sports.best_2u_ok(was) and sports.mark_best([was], OLD) is was and was.get("best_2u") is True and sports.units_for(was) == 2.0
+    # a Dog / a Lock that is 1u+ by its own size keeps the raise; a ½u Lock does not
+    assert sports.best_2u_ok(mk("dog", "Nets", 120, 0.50, NEW, units=1.0))
+    lock = mk("lock", "Tulane", -140, 0.62, NEW, league="ncaaf", units=1.0)
+    assert sports.best_2u_ok(lock) and sports.mark_best([lock], NEW) is lock and sports.units_for(lock) == 2.0
+    assert not sports.best_2u_ok(mk("lock", "Rice", -130, 0.60, NEW, league="ncaaf", units=0.5))
+    # the hockey Dog at +150 or shorter is 2u by ITSELF - nothing of this touches it
+    hk = mk("dog", "Flyers", 120, 0.47, NEW, league="nhl")
+    hk["legs"][0]["dog_score"] = 7.0
+    assert sports.units_for(hk) == 2.0 and sports.best_2u_ok(hk)
+    # a pick already stamped keeps its 2u (the stamp decides)
+    assert sports.units_for({**mk("dog", "Knicks", 105, 0.50, NEW, units=0.5), "best": True, "best_2u": True}) == 2.0
+    # the judge's read: the NBA Dog of the Day at +150 or shorter from 12/24, at its own size
+    g = lambda st, odds=110, day=NEW, lg="nba", kind="dog": {**mk(kind, "X", odds, 0.48, day, league=lg, units=0.5), "status": st, "units": 0.5}   # noqa: E731
+    assert sports.star_half_dog_record([g("won"), g("lost"), g("won", day=OLD), g("won", odds=170), g("won", lg="nhl"),
+                                        g("won", kind="play"), g("open")]) == (1, 1, 0.05)
+    keep = sports.STAR_OWN_1U_FROM
+    try:
+        sports.STAR_OWN_1U_FROM = None
+        assert sports.best_2u_ok(mk("dog", "Knicks", 105, 0.50, NEW, units=0.5)) and sports.star_half_dog_record([g("won")]) == (0, 0, 0.0)
+    finally:
+        sports.STAR_OWN_1U_FROM = keep
+    assert sports.sizing_check([thin]) == []
+
+
+def test_decisions_1223_an_nba_dog_on_its_second_night_is_no_board_play_until_four_hours_before_the_tip():
+    """12/23 - FABLE DECIDES (II), call 2. The 12/1 study: at the morning price the NBA dog on its second night won 351
+    of 1,076 where the price expected 378.2 and the close moves AGAINST it - a top-3 minutes man sits 29.9% of second
+    nights, word that comes after 8 AM. The audit's look: the five we bet closed 2.7 points against us on average (the
+    Trail Blazers +110 -> +150, the Nuggets +105 -> +154), every other NBA dog 1.8 points our way. From the 12/24 games
+    that dog is not a board candidate until 4 hours before its tip; then it posts like any mid-day add if it still
+    clears, and its leg carries the morning price. Nothing else waits. None = the 8 AM post again."""
+    import inspect
+    assert sports.NBA_2ND_NIGHT_HOLD_FROM == "2026-12-24" and sports.NBA_2ND_NIGHT_HOLD_H == 4
+    am8 = datetime(2026, 12, 24, 16, 0, tzinfo=timezone.utc)                 # 8 AM PT
+    pm = datetime(2026, 12, 24, 23, 23, tzinfo=timezone.utc)                 # 3:23 PM PT - inside 4 hours of a 7 PM tip
+
+    def c(team, odds, sn=True, league="nba", market="ml", start="2026-12-25T03:00Z", side="home"):
+        return {**_cand(team, odds, 0.47, market=market, league=league), "team": team, "start": start, "second_night": sn,
+                "side": side, "waiting": []}
+
+    dog, fav, rested, unread = c("Nuggets", 105), c("Suns", -125, side="away"), c("Heat", 130, sn=False), c("Jazz", 150, sn=None)
+    spread, hockey, before = c("Nuggets", -110, market="spread"), c("Flames", 120, league="nhl"), c("Bulls", 115, start="2026-12-24T03:00Z")
+    rows = [dog, fav, rested, unread, spread, hockey, before]
+    assert sports.second_night_opens(dog) == datetime(2026, 12, 24, 23, 0, tzinfo=timezone.utc)
+    assert all(sports.second_night_opens(x) is None for x in rows[1:])
+    said, model = [], {}
+    out = sports.second_night_hold(rows, am8, model, say=said.append)
+    assert dog not in out and out == rows[1:]                                # only the second-night dog waits
+    assert model["second_night_seen"] == {"Nuggets|home": {"odds": 105, "at": "2026-12-24T16:00Z"}}
+    assert len(said) == 1 and "Nuggets +105 waits for its report" in said[0] and "3:00 PM PT" in said[0]
+    assert sports.second_night_hold(rows, am8, model, say=said.append) == rows[1:] and len(said) == 1   # said once
+    # inside the window it is a candidate again, at the price then, and carries what the morning price was
+    dog["odds"] = 140
+    out = sports.second_night_hold(rows, pm, model, say=said.append)
+    assert out == rows and dog["held_2nd"] == {"odds": 105, "at": "2026-12-24T16:00Z"} and len(said) == 1
+    assert sports.second_night_hold([c("Nets", 120)], pm, {}) [0].get("held_2nd") is None      # never held = no stamp
+    # the review's read: the dogs that posted after the hold, and what waiting did to the price
+    pk = {"date": "2026-12-24", "kind": "play", "status": "won", "units": 0.5, "floor": {"nba": True},
+          "legs": [{**dog, "dec": sd.decimal(140)}]}
+    w, l_, net, gain = sports.second_night_record([pk, {"date": "2026-12-24", "kind": "dog", "status": "lost", "units": 1.0, "legs": [rested]}])
+    assert (w, l_, net) == (1, 0, 0.7) and 7.0 < gain < 7.2                  # +105 -> +140: 7.1 points of win chance better
+    # the board asks AFTER the tracker has logged every side (the 8 AM-price tag still reads these dogs)
+    pb = inspect.getsource(sports.post_board)
+    assert pb.index("sports_leads.log(iso, cands") < pb.index("second_night_hold(cands, now, model)") < pb.index("settled = [c for c in cands")
+    assert "second_night_hold(all_cands, now, model, say=None)" in pb
+    keep = sports.NBA_2ND_NIGHT_HOLD_FROM
+    try:
+        sports.NBA_2ND_NIGHT_HOLD_FROM = None
+        assert sports.second_night_hold([c("Nuggets", 105)], am8, {}) != []
+    finally:
+        sports.NBA_2ND_NIGHT_HOLD_FROM = keep
+    assert sports.nba_second_night_pts(c("Nuggets", 105)) == -sports.NBA_SECOND_NIGHT_PTS     # the 12/1 -1 stays
+
+
+def test_decisions_1223_a_game_relisted_with_the_prices_left_behind_takes_no_new_play_until_a_second_source_confirms_by_team():
+    """12/23 - FABLE DECIDES (II), call 3 (the 12/21 daily's S1 - Senators @ Blackhawks, Kent State @ Omaha, FAU @
+    Colorado St: ESPN turned the teams round and left the prices in their slots). The first pairing was right in the
+    three the log held and the LAST look in 17 of 21 tape jumps - no guess is safe. From the 12/24 games a game seen
+    re-listed that way takes no new play until a second source, matched by team NAME whichever way round it lists the
+    game, has the same price on the same team. The other way round, a misfit or a quiet source = no play."""
+    import inspect
+    import sports_early
+    import sports_verify as sv
+    assert sports.RELIST_HOLD_FROM == "2026-12-24" and sports.RELIST_TOL == 0.04 and sports.RELIST_KEEP_D == 8
+    now = datetime(2026, 12, 24, 16, 0, tzinfo=timezone.utc)
+    keep = list(sd.RELISTED)
+    try:
+        sd.RELISTED[:] = [("ncaab:1", "stayed", "Kent State @ Omaha - was ..."), ("ncaab:2", "turned", "x"), ("ncaab:3", "no price", "y")]
+        mem = {"ncaab:old": {"at": "2026-12-10T16:00Z", "words": "gone"}, "ncaab:9": {"at": "2026-12-22T16:00Z", "words": "kept"}}
+        assert sports.relist_note(now, store=mem) is mem
+        assert set(mem) == {"ncaab:1", "ncaab:9"} and mem["ncaab:1"] == {"at": "2026-12-24T16:00Z", "words": "Kent State @ Omaha - was ..."}
+    finally:
+        sd.RELISTED[:] = keep
+    g = {"id": "ncaab:1", "league": "ncaab", "home_name": "Omaha", "away_name": "Kent State", "ml_home": "-536", "ml_away": "412",
+         "start": "2026-12-25T01:00Z", "status": "pre"}
+    games = {"ncaab:1": g}
+    assert sports.relist_check(g, lookup=lambda _g: {"home": -520, "away": 400, "src": "actionnetwork"})[0] == "ok"
+    how, words = sports.relist_check(g, lookup=lambda _g: {"home": 400, "away": -520, "src": "actionnetwork"})
+    assert how == "wrong" and "Omaha -536" in words and "+400 / -520 at actionnetwork" in words
+    assert sports.relist_check(g, lookup=lambda _g: {"home": -150, "away": 130, "src": "betrivers"})[0] == "differs"
+    assert sports.relist_check(g, lookup=lambda _g: None)[0] == "quiet"
+    assert sports.relist_check({**g, "ml_home": ""}, lookup=lambda _g: {"home": -520, "away": 400})[0] == "quiet"
+    near = {**g, "ml_home": "-125", "ml_away": "105"}                        # too close to say which way round: never "ok"
+    assert sports.relist_check(near, lookup=lambda _g: {"home": -112, "away": -108})[0] == "differs"
+
+    def c(gid, side, market="ml", start="2026-12-25T01:00Z"):
+        return {**_cand(gid, 120, 0.47, market=market, league="ncaab"), "side": side, "start": start}
+
+    rows = [c("ncaab:1", "home"), c("ncaab:1", "away"), c("ncaab:1", "home", "spread"), c("ncaab:7", "home")]
+    said, seen = [], {}
+    out = sports.relist_hold(rows, games, now, store=mem, lookup=lambda _g: None, seen=seen, say=said.append)
+    assert out == [rows[3]] and len(said) == 1 and "no new play until one confirms the price by team" in said[0]
+    assert sports.relist_hold(rows, games, now, store=mem, lookup=lambda _g: 1 / 0, seen=seen, say=said.append) == [rows[3]] and len(said) == 1
+    said = []
+    out = sports.relist_hold(rows, games, now, store=mem, lookup=lambda _g: {"home": 400, "away": -520, "src": "actionnetwork"}, say=said.append)
+    assert out == [rows[3]] and "ESPN HAS THE PRICES ON THE WRONG TEAMS" in said[0]
+    out = sports.relist_hold(rows, games, now, store=mem, lookup=lambda _g: {"home": -520, "away": 400, "src": "actionnetwork"}, say=None)
+    assert out == rows and all(r.get("relist_ok") for r in rows[:3]) and not rows[3].get("relist_ok")
+    old = [c("ncaab:1", "home", start="2026-12-23T23:00Z")]                  # a game before the rule: untouched
+    assert sports.relist_hold(old, games, now, store=mem, lookup=lambda _g: None, say=None) == old
+    assert sports.relist_hold(rows, games, now, store={}, lookup=lambda _g: None, say=None) == rows   # nothing remembered
+    keep = sports.RELIST_HOLD_FROM
+    try:
+        sports.RELIST_HOLD_FROM = None
+        assert sports.relist_hold(rows, games, now, store=mem, lookup=lambda _g: None, say=None) == rows
+    finally:
+        sports.RELIST_HOLD_FROM = keep
+    # the second source is read by team NAME, whichever way round it lists the two - never by slot
+    keep = dict(sv._RAW)
+    try:
+        sv._RAW.clear()
+        sv._RAW["ncaab"] = [("home_full", "away_full", "actionnetwork",
+                             [{"start": "2026-12-25T01:00Z", "home_full": "Kent State Golden Flashes", "away_full": "Omaha Mavericks",
+                               "ml_home": -520, "ml_away": 400},
+                              {"start": "2026-12-25T01:00Z", "home_full": "Akron Zips", "away_full": "Ohio Bobcats", "ml_home": -200, "ml_away": 170}])]
+        assert sv.by_team("ncaab", g) == {"home": 400, "away": -520, "src": "actionnetwork"}       # Omaha is OUR home team
+        assert sv.by_team("ncaab", {**g, "home_name": "Kent State", "away_name": "Omaha"}) == {"home": -520, "away": 400, "src": "actionnetwork"}
+        assert sv.by_team("ncaab", {**g, "start": "2026-12-26T01:00Z"}) is None and sv.by_team("ncaab", {**g, "home_name": "Toledo"}) is None
+        assert sports.relist_check(g, lookup=None)[0] == "wrong"             # (by_team off what the last read kept)
+        sv._RAW.clear()
+        assert sv.by_team("ncaab", g) is None and sports.relist_check(g)[0] == "quiet"
+    finally:
+        sv._RAW.clear()
+        sv._RAW.update(keep)
+    # where it is asked: the board (both pools), every early play's main read, the night-before stack; the runs that
+    # merge the feed remember a re-listing
+    pb = inspect.getsource(sports.post_board)
+    assert "relist_hold(second_night_hold(cands, now, model), games, now, seen=relist_seen_)" in pb
+    se_src = open(sports_early.__file__).read()
+    assert se_src.count("sports.relist_hold(sports.candidates(games, model, now, day, injuries), games, now)") == 2
+    assert "relist_note(now)" in inspect.getsource(sports.run) and "relist_note(now)" in inspect.getsource(sports.quick)
+    assert "del sd.RELISTED[:]" in inspect.getsource(sports.quick)
+
+
+def test_decisions_1223_the_spread_stack_play_has_no_nightly_cap_and_its_deep_plays_have_a_judge():
+    """12/23 - FABLE DECIDES (II), call 4 (the 12/21 weekly's s5_stack). The place in the night's order says nothing (2nd
+    52.5%, 4th 58.0%, 9th and later 67.4%) - the pool is the bet (784-595, both halves, 6 of 6 seasons); no cap is +14.6u
+    a season against +12.5u with the worst stretch smaller, and three quarters of the plays a cap leaves out are in
+    January and February. From the 12/24 games the night takes every stack play that clears; each carries its place in
+    the night, and 40 graded plays posted 7th or later under 52.4% covered bring the cap of 6 back by itself."""
+    import inspect
+    import sports_early
+    assert sports.NCAAB_STACK_NO_CAP_FROM == "2026-12-24" and sports.NCAAB_STACK_NO_CAP == 99
+    assert sports.NCAAB_STACK_DEEP_NTH == 7 and sports.NCAAB_STACK_DEEP_QUIT == (40, 0.524)
+    assert sports.ncaab_stack_play_cap("2026-12-23") == 6 and sports.ncaab_stack_play_cap("2026-12-24") == 99
+    assert sports.ncaab_stack_play_cap("2027-01-30") == 99 and sports.ncaab_stack_play_cap("2026-12-21") == 3
+    bp = lambda nth, st: {"date": "2027-01-09", "kind": "play", "status": st, "stack_play": {"n": 2, "nth": nth}, "legs": []}   # noqa: E731
+    er = lambda nth, res: {"spot": "stack_night", "nth": nth, "result": res}                                               # noqa: E731
+    picks = [bp(7, "won")] * 10 + [bp(9, "lost")] * 10 + [bp(3, "lost")] * 50 + [bp(8, "open")] * 5
+    early = [er(7, "won")] * 10 + [er(12, "lost")] * 10 + [er(2, "lost")] * 30 + [{"spot": "bye", "nth": 9, "result": "lost"}]
+    assert sports.ncaab_stack_deep_record(picks) == (10, 10) and sports.ncaab_stack_deep_record(picks, early) == (20, 20)
+    assert not sports.ncaab_stack_deep_quit(picks) and sports.ncaab_stack_deep_quit(picks, early)       # 20-20 on 40: under 52.4%
+    assert sports.ncaab_stack_play_cap("2027-01-30", picks, early) == 6 and sports.ncaab_stack_play_cap("2027-01-30", picks) == 99
+    assert not sports.ncaab_stack_deep_quit(picks, early + [er(7, "won")] * 3)                          # 23-20: it stays off
+    keep = sports.NCAAB_STACK_NO_CAP_FROM
+    try:
+        sports.NCAAB_STACK_NO_CAP_FROM = None
+        assert sports.ncaab_stack_play_cap("2027-01-30") == 6
+    finally:
+        sports.NCAAB_STACK_NO_CAP_FROM = keep
+    # the board and the night-before post both read the judge and stamp each play's place in the night
+    pb = inspect.getsource(sports.post_board)
+    assert 'cap = ncaab_stack_play_cap(iso, picks, e_rows) if kind == "stackplay" else cap' in pb and 'pk["stack_play"]["nth"] = int(cap - room + 1)' in pb
+    sn = inspect.getsource(sports_early.stack_night)
+    assert 'sports.ncaab_stack_play_cap(iso, board, st.get("picks"))' in sn and '"nth": int(cap_ - room + 1)' in sn
 
 
 if __name__ == "__main__":

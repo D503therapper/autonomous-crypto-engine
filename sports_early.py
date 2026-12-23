@@ -486,7 +486,8 @@ def main_row(c, games, model, injuries, now, cache=None):
     cache = cache if cache is not None else {}
     if day not in cache:
         try:
-            cache[day] = sports.candidates(games, model, now, day, injuries)
+            cache[day] = sports.relist_hold(sports.candidates(games, model, now, day, injuries), games, now)   # (🔀 12/23:
+            #   a game ESPN re-listed with the prices left in their slots has no main read until a second source confirms)
         except Exception as e:                               # noqa: BLE001 - no read is a hold, never a crash
             print(f"   one voice: the board's read failed for {day}: {str(e)[:80]}", flush=True)
             cache[day] = []
@@ -2649,7 +2650,8 @@ def stack_night(games, model, injuries, st, now, cache=None, board_path=None):
     if sports.ncaab_stack_play_quit(board) or stack_night_quit(st):
         return []
     on_board = sum(1 for p in board if p.get("stack_play") and p.get("date") == iso and p.get("status") != "void")
-    room = sports.ncaab_stack_play_cap(iso) - stack_night_count(st.get("picks"), iso) - on_board
+    cap_ = sports.ncaab_stack_play_cap(iso, board, st.get("picks"))   # (🏀 12/23: no nightly cap unless its judge tripped)
+    room = cap_ - stack_night_count(st.get("picks"), iso) - on_board
     if room <= 0:
         return []
     injuries = dict(injuries or {})
@@ -2658,7 +2660,7 @@ def stack_night(games, model, injuries, st, now, cache=None, board_path=None):
     cache = cache if cache is not None else {}
     key = (day, "ncaab-inj")                                 # (a row built without college hoops' report is not the board's)
     if key not in cache:
-        cache[key] = sports.candidates(games, model, now, day, injuries)
+        cache[key] = sports.relist_hold(sports.candidates(games, model, now, day, injuries), games, now)   # (🔀 12/23)
     rows = [c for c in cache[key] if not any("(not in our data)" in w for w in c.get("waiting") or [])]
     try:                                                     # (the board's own holds - read, never written)
         sports.hold_memory(rows, {"hold_seen": copy.deepcopy((model or {}).get("hold_seen") or {})}, now, iso)
@@ -2703,6 +2705,7 @@ def stack_night(games, model, injuries, st, now, cache=None, board_path=None):
                "stack": c.get("spread_stack"), "stack_n": c.get("spread_stack_n"), "stack_1u": bool(one_u),
                "units": sports.NCAAB_STACK_1U_UNITS if one_u else sports.NCAAB_STACK_PLAY_UNITS,
                "bd_tags": list(leg.get("bd_tags") or []),
+               "nth": int(cap_ - room + 1),                  # (🏀 12/23: its place in the night - the no-cap judge)
                "posted": now.strftime("%Y-%m-%dT%H:%MZ"), "result": None}
         if why:
             row["why"] = why

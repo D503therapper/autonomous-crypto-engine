@@ -92,6 +92,7 @@ def second(league, games, now=None, days=None):
     under_odds}} - a second plain source's CURRENT pregame line on each upcoming game of this league. {} when the reads
     are off or nobody answered (then nothing is confirmed, and the stamp says so)."""
     if not ON[0] and GET is None:
+        _RAW.pop(league, None)
         return {}
     hit = _CACHE.get(league)
     if hit and time.time() - hit[0] < TTL and GET is None:
@@ -108,6 +109,7 @@ def second(league, games, now=None, days=None):
         for u in urls:
             rows += sd.parse_an(_get(u))
         _match(games, league, rows, "home_full", "away_full", "actionnetwork", out)
+        _RAW[league] = [("home_full", "away_full", "actionnetwork", rows)]   # (🔀 12/23: kept for by_team)
         sh.note("actionnetwork_pregame", bool(rows), n=len(rows),
                 how="plain request (v2 scoreboard, the consensus line) - the second look at a posted price"
                     + ("" if rows else " - answered with no priced game"))
@@ -117,11 +119,49 @@ def second(league, games, now=None, days=None):
     try:                                                     # 2. Action Network gave nothing for this league: BetRivers'
         if GET is None and not out:                          #    pregame list (moneylines) is the second look
             import sports_books
-            _match(games, league, sports_books.pregame(league), "home", "away", "betrivers", out)
+            br_ = sports_books.pregame(league)
+            _match(games, league, br_, "home", "away", "betrivers", out)
+            _RAW.setdefault(league, []).append(("home", "away", "betrivers", br_))
     except Exception:                                        # noqa: BLE001 (sports_books keeps its own status line)
         pass
     _CACHE[league] = (time.time(), out)
     return out
+
+
+_RAW = {}                     # league -> [(home key, away key, source, rows)] of the last second() read (by_team)
+
+
+def by_team(league, g, games=None, now=None):
+    """🔀 12/23 (a game ESPN re-listed with the prices left in their slots): the second source's moneyline ON EACH TEAM
+    of this game, whichever way round that source lists the two - {"home": american on g's home TEAM, "away": american
+    on g's away TEAM, "src"} or None when no second source lists the two teams inside 3 hours of the start (or the
+    reads are off). Names decide, never a slot. A plain request, the same read second() makes; games = the whole
+    slate (None = only what the last second() read kept)."""
+    try:
+        if games is not None:                                # (the whole slate, or the 10-minute cache would hold one game)
+            second(league, games, now)
+        t0 = _t(g["start"])
+    except Exception:                                        # noqa: BLE001 - quiet = nothing confirmed
+        return None
+    hn, an = g.get("home_name") or "", g.get("away_name") or ""
+    for hk, ak, src, rows in _RAW.get(league) or []:
+        for r in rows or []:
+            try:
+                if abs((t0 - _t(r["start"])).total_seconds()) > 3 * 3600:
+                    continue
+            except (KeyError, ValueError, TypeError):
+                continue
+            rh, ra = r.get(hk) or "", r.get(ak) or ""
+            if sd._same(hn, rh) and sd._same(an, ra):
+                h, a = r.get("ml_home"), r.get("ml_away")
+            elif sd._same(hn, ra) and sd._same(an, rh):      # (the source has the two teams the other way round)
+                h, a = r.get("ml_away"), r.get("ml_home")
+            else:
+                continue
+            if _p(h) is None or _p(a) is None:
+                continue
+            return {"home": int(h), "away": int(a), "src": src}
+    return None
 
 
 def confirm(leg, row):
