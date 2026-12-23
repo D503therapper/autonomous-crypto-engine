@@ -1700,6 +1700,14 @@ def check(pk, leg, lines, games=None, why="", where="render"):
                 or sell_numbers(new, leg, games)             # (🗣️ 11/22: a box-score line's numbers, re-derived)
             if dw:
                 new, w = "", "; ".join(y for y in (w, dw) if y)
+        if new and BOTTOM.match(new):                       # 🎬 12/23: the bottom line's reason is about the team the
+            try:                                            #  line under the pick is about (sports_breakdown_v24.
+                import sports_breakdown_v24 as _v24         #  bottom_fix - "Rockets been squeaking by." under a line
+                new, bw = _v24.bottom_fix(new, why or leg.get("why_line"), leg.get("team") or "", leg.get("opp") or "")   # about OUR close wins)
+            except Exception:                               # noqa: BLE001
+                bw = ""
+            if bw:
+                w = "; ".join(y for y in (w, bw) if y)
         if new and not BOTTOM.match(new):                   # 👍 11/18 (the owner on the Nuggets card: "a few things in
             aw = for_us(new, leg, why)                      #  the breakdown where it doesn't make the Nuggets look good")
             if aw:

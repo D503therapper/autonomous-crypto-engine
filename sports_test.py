@@ -37940,6 +37940,104 @@ def test_decisions_1223_the_spread_stack_play_has_no_nightly_cap_and_its_deep_pl
     assert 'sports.ncaab_stack_play_cap(iso, board, st.get("picks"))' in sn and '"nth": int(cap_ - room + 1)' in sn
 
 
+def test_daily_1223_board_check_the_bottom_lines_reason_is_about_the_team_the_line_under_the_pick_is_about():
+    """12/23 board check (the 76ers +181 ½u NBA floor card): under the pick "🎬 In games decided by 5 or less this year
+    76ers won all 6" and the bottom line said "Rockets been squeaking by." - the Rockets' last four wins were by 27, 11,
+    14 and 11. The bottom line's reason was read off the line's EMOJI, and 🎬 / 🧹 carry lines about either team. Now it
+    reads which team the line is about (sports_breakdown_v24.bottom_whose), and the page's check puts a posted card's
+    bottom line right on every render (bottom_fix in sports_card_check.check). Words only - never a pick."""
+    import sports_breakdown_v24 as v
+    import sports_card_check as cc
+    assert v.BOTTOM_WHOSE is True
+    ours = "🎬 In games decided by 5 or less this year 76ers won all 6. 76ers the side."
+    thin = "🎬 Rockets keep winning by 5 points or less: 6 of their 12 wins this year, the last two 108-106 and 99-97."
+    lose = "🎬 Rockets lost 5 of their 6 games decided by 5 or less this year. They don't finish."
+    assert v.bottom_whose("🎬", ours, "76ers", "Rockets") == "76ers win the close ones."
+    assert v.bottom_whose("🎬", thin, "76ers", "Rockets") == "Rockets been squeaking by."
+    assert v.bottom_whose("🎬", lose, "76ers", "Rockets") == "Rockets keep losing the close ones."
+    assert v.bottom_whose("🧹", "🧹 76ers ain't squeaking by: 4 straight wins by 10+.", "76ers", "Rockets") == "76ers been winning comfortable."
+    assert v.bottom_whose("🧹", "🧹 Rockets been getting run: 3 losses by 10+ in their last 5 games.", "76ers", "Rockets") == "Rockets been getting run."
+    assert v.bottom_whose("🧹", "🧹 Rockets lost 3 of their last 5 games by 10 or more.", "76ers", "Rockets") == "Rockets been getting run."
+    bad = "✅ Bottom line: 76ers (+181). Rockets been squeaking by. Small edge, small bet - half a unit."
+    new, why = v.bottom_fix(bad, ours, "76ers", "Rockets")
+    assert new == "✅ Bottom line: 76ers (+181). 76ers win the close ones. Small edge, small bet - half a unit." and why
+    assert v.bottom_fix(bad, thin, "76ers", "Rockets") == (bad, "")                        # the thin line: it stands
+    new, why = v.bottom_fix(bad, "🏟️ 76ers take care of home: 11-5 in their building so far.", "76ers", "Rockets")
+    assert "squeaking" not in new and new.startswith("✅ Bottom line: 76ers (+181). Small edge") and why   # no 🎬 line at all
+    new, why = v.bottom_fix("✅ Bottom line: 76ers (+181). Rockets been getting run. Give me 76ers.",
+                            "🧹 76ers won 4 of their last 5 games by 10 or more.", "76ers", "Rockets")
+    assert new == "✅ Bottom line: 76ers (+181). 76ers been winning comfortable. Give me 76ers." and why
+    # the card writer: the reason off the line under the pick
+    leg = {"why_line": ours, "team": "76ers", "opp": "Rockets", "league": "nba", "market": "ml", "odds": 181}
+    out = v.story_close(["🏟️ 76ers take care of home: 11-5 in their building so far.",
+                         "✅ Bottom line: 76ers (+181). Small edge, small bet - half a unit."], leg, "76ers", "Rockets",
+                        {"id": "nba:1", "league": "nba"}, "home")
+    assert "76ers win the close ones." in out[-1] and "squeaking" not in out[-1], out[-1]
+    # the page's check on the posted card
+    pk = {"date": "2026-12-23", "kind": "play", "tier": "value", "lean": False, "units": 0.5, "status": "open"}
+    leg = {"team": "76ers", "opp": "Rockets", "league": "nba", "market": "ml", "odds": 181, "side": "home",
+           "game_id": "nba:x", "why_line": ours, "tier": "value", "bv": 100}
+    got = cc.check(pk, leg, [bad], games={}, why=ours)
+    assert got and "76ers win the close ones." in got[-1] and "Rockets been squeaking by" not in got[-1], got
+
+
+def test_daily_1223_the_early_league_road_dog_is_closed_at_its_judge_and_the_two_record_leads_stay_tracker_only():
+    """12/23 daily studies S1 / S2 + the tracker. (1) The 12/5 lead "college hoops road dog in a league game before
+    Jan 1" reached its judge (at 40: +10% or better = the five checks) at 13-27, -19.7%: closed, it stops logging from
+    the 12/24 Pacific games. (2) The 12/22 audit's two record leads (the NFL dog facing a 65%+ team: 58 of 222 against
+    76.8; the dog under 40% facing a 65%+ team) on the seasons the audit never saw (results/studies/daily_1223/
+    s1_top_team.py - nflverse's closes 2006-22, the game files 2018-22): 280 of 837 against 281.2, and 180 of 638
+    against 193.4 across four leagues. Older seasons are a tiebreaker, never a reason to kill a lead by themselves (the
+    owner, 10/1) - the two tags KEEP LOGGING to their judges, tracker only, with a switch that is not set. A tracker
+    change only: no weight, read, pick, price or size moves."""
+    import sports
+    import sports_leads as sl
+    assert sl.RECORD_LEADS_OFF_FROM is None and sl.NCAAB_LEAGUE_ROAD_DOG_DEAD_FROM == "2026-12-24"
+    assert (sl.TOP_REC, sl.BAD_REC) == (0.65, 0.40)
+
+    def fin(i, day, home, away, hs, as_):
+        return {"id": f"nfl:p{i}", "league": "nfl", "status": "final", "stype": "2", "start": f"2026-{day}T18:00Z",
+                "home": home, "away": away, "home_score": str(hs), "away_score": str(as_)}
+    G = {}
+    for i, (day, h, a, hs, as_) in enumerate((                # TOP 5-1 (83%), DOG 2-4 (33%) - and ten games each for
+            ("09-13", "TOP", "X1", 30, 10), ("09-20", "TOP", "X2", 30, 10), ("09-27", "X3", "TOP", 10, 30),   # the bad-team tag
+            ("10-04", "TOP", "X4", 30, 10), ("10-11", "X5", "TOP", 30, 10), ("10-18", "TOP", "X6", 30, 10),
+            ("10-25", "TOP", "X7", 30, 10), ("11-01", "TOP", "X8", 30, 10), ("11-08", "TOP", "X9", 30, 10), ("11-15", "TOP", "Y1", 30, 10),
+            ("09-13", "DOG", "Z1", 10, 30), ("09-20", "DOG", "Z2", 30, 10), ("09-27", "Z3", "DOG", 30, 10),
+            ("10-04", "DOG", "Z4", 10, 30), ("10-11", "Z5", "DOG", 10, 30), ("10-18", "DOG", "Z6", 10, 30),
+            ("10-25", "DOG", "Z7", 10, 30), ("11-01", "DOG", "Z8", 10, 30), ("11-08", "DOG", "Z9", 10, 30), ("11-15", "DOG", "W1", 30, 10))):
+        G[f"nfl:p{i}"] = fin(i, day, h, a, hs, as_)
+    for gid, start in (("nfl:old", "2026-12-23T21:00Z"), ("nfl:new", "2026-12-24T21:00Z")):
+        G[gid] = {"id": gid, "league": "nfl", "status": "pre", "stype": "2", "start": start, "home": "TOP", "away": "DOG"}
+    keep = sl._GAMES.get("nfl")
+    try:
+        sl._GAMES["nfl"] = G
+        row = lambda gid: {**_cand("Dog", 240, 0.3, league="nfl"), "game_id": gid, "side": "away", "home": False,   # noqa: E731
+                           "start": G[gid]["start"], "team": "Dog", "opp": "Top"}
+        old, new = sl.audit_1222_tags(row("nfl:old"), sports), sl.audit_1222_tags(row("nfl:new"), sports)
+        for got in (old, new):                                                           # both leads keep logging
+            assert sl.NFL_DOG_AT_TOP_TAG in got and sl.BAD_AT_GOOD_TAG in got, got
+        try:
+            sl.RECORD_LEADS_OFF_FROM = "2026-12-24"                                       # the switch, were it ever set
+            got = sl.audit_1222_tags(row("nfl:new"), sports)
+            assert sl.NFL_DOG_AT_TOP_TAG not in got and sl.BAD_AT_GOOD_TAG not in got
+            assert sl.NFL_DOG_AT_TOP_TAG in sl.audit_1222_tags(row("nfl:old"), sports)
+        finally:
+            sl.RECORD_LEADS_OFF_FROM = None
+    finally:
+        if keep is None:
+            sl._GAMES.pop("nfl", None)
+        else:
+            sl._GAMES["nfl"] = keep
+    # the early league game's road dog: logged through the 12/23 games, closed after
+    dog = {"league": "ncaab", "market": "ml", "side": "away", "home": False, "odds": 110, "game_id": "ncaab:z",
+           "league_early": True, "start": "2026-12-23T23:00Z", "team": "A", "opp": "B"}
+    assert sl.daily_1205_tags(dog, sports) == [sl.NCAAB_LEAGUE_ROAD_DOG_TAG]
+    assert sl.daily_1205_tags({**dog, "start": "2026-12-24T23:00Z"}, sports) == []
+    home_sp = {**dog, "market": "spread", "side": "home", "home": True, "line": -2.5, "odds": -110, "start": "2026-12-24T23:00Z"}
+    assert sl.NCAAB_LEAGUE_HOME_SPREAD_TAG in sl.daily_1205_tags(home_sp, sports)       # the other lead (judge at 60) runs on
+
+
 if __name__ == "__main__":
     os.environ.pop("ODDS_API_KEY", None)                 # (11/2: tests never spend the owner's Odds API credits)
     import sports_http as _sh
