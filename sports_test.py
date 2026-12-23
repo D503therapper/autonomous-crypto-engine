@@ -9911,6 +9911,31 @@ def test_seen_all_allows_a_second_bye_past_midseason_10_28():
     assert v24.byes_ok(6) == 1 and v24.byes_ok(7) == 2 and v24.byes_ok(14) == 2
 
 
+def test_seen_all_a_full_season_on_file_is_complete_at_bowl_time_12_23():
+    """12/23: Oregon St / Stanford (7-5) and UTSA / Liberty (11-2) - every game on file - read as 'we don't hold all their
+    games this season' for their bowls: the idle weeks after the regular season were counted as missing games. 12 games on
+    file is a full season; a team with 11 on that calendar is still held, and midseason is judged as before."""
+    import sports_breakdown_v24 as v24
+    from datetime import date, timedelta
+    def g(d, h, a):
+        return {"start": f"{d.isoformat()}T19:00Z", "home": h, "away": a}
+    first, fin = date(2026, 9, 5), []
+    for wk in range(16):                                 # the busiest team: title game + playoff games, 16 on file
+        fin += [g(first + timedelta(days=7 * wk), f"busy{k}", f"opp{k}") for k in range(20)]
+    weeks = [w for w in range(13) if w != 5]             # 12 games in 13 weeks, one bye, no title game
+    fin += [g(first + timedelta(days=7 * w), "FULL", f"f{w}") for w in weeks]
+    fin += [g(first + timedelta(days=7 * w), "SHORT", f"s{w}") for w in weeks if w != 8]   # one game missing
+    bowl = v24._t("2026-12-24T00:30Z")
+    assert v24.seen_all(fin, "FULL", bowl, "ncaaf")
+    assert not v24.seen_all(fin, "SHORT", bowl, "ncaaf")
+    assert v24.NCAAF_FULL_SEASON == 12
+    keep, v24.NCAAF_FULL_SEASON = v24.NCAAF_FULL_SEASON, 99
+    try:
+        assert not v24.seen_all(fin, "FULL", bowl, "ncaaf")   # the bug: without the full-season count it was held
+    finally:
+        v24.NCAAF_FULL_SEASON = keep
+
+
 def test_small_slate_note():
     """10/2, the owner: "when there's small slates like this, we should put a disclaimer - small slate today, not many
     games on the board ... let's go to work." Under SMALL_SLATE real, priced games that day: the note, with the count."""
