@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-23T00:35Z",
+ "updated": "2026-12-23T00:55Z",
  "games": [
   {
    "id": "ncaab:401911387",
@@ -1159,129 +1159,34 @@
    }
   },
   {
-   "id": "ncaaf:401874411",
-   "league": "ncaaf",
-   "emoji": "\ud83c\udfc8",
-   "h1": {
-    "team": "Washington",
-    "p": 0.645,
-    "tie": 0.031,
-    "name": "1st half"
-   },
-   "sport": "College Football",
-   "season": "playoffs",
-   "start": "2026-12-23T01:30Z",
-   "away": "Arizona St",
-   "home": "Washington",
-   "why": "coin_flip",
-   "board": null,
-   "lean": {
-    "team": "Washington",
-    "opp": "Arizona St",
-    "market": "spread",
-    "line": -9.5,
-    "odds": -112,
-    "p": 0.502,
-    "win_p": 0.693,
-    "reasons": [
-     "the stronger team",
-     "sharp money moving this way"
-    ]
-   }
-  },
-  {
-   "id": "ncaab:401920574",
+   "id": "ncaab:401911831",
    "league": "ncaab",
    "emoji": "\ud83c\udfc0",
-   "h1": {
-    "team": "Xavier",
-    "p": 0.6,
-    "tie": 0.042,
-    "name": "1st half"
-   },
    "sport": "College Basketball",
    "season": "regular season",
-   "start": "2026-12-23T01:30Z",
-   "away": "Creighton",
-   "home": "Xavier",
-   "why": "tight",
+   "start": "2026-12-23T00:30Z",
+   "away": "Mercer",
+   "home": "Tennessee Tech",
+   "h1": null,
+   "why": "started",
+   "done": false,
    "board": null,
-   "lean": {
-    "team": "Xavier",
-    "opp": "Creighton",
-    "market": "ml",
-    "line": null,
-    "odds": -192,
-    "p": 0.658,
-    "win_p": 0.658,
-    "reasons": [
-     "opponent's body clock is off",
-     "wins inside - the glass / few 3s (beat its price 3 of 3 seasons)",
-     "the other side has beaten its spreads by 4.2 more a game this season - the market chases that too far (8 of 8 seasons)"
-    ]
-   }
+   "lean": null
   },
   {
-   "id": "ncaab:401920804",
+   "id": "ncaab:401911478",
    "league": "ncaab",
    "emoji": "\ud83c\udfc0",
-   "h1": {
-    "team": "Auburn",
-    "p": 0.934,
-    "tie": 0.013,
-    "name": "1st half"
-   },
    "sport": "College Basketball",
    "season": "regular season",
-   "start": "2026-12-23T01:30Z",
-   "away": "Lehigh",
-   "home": "Auburn",
-   "why": "tight",
+   "start": "2026-12-23T00:30Z",
+   "away": "UC San Diego",
+   "home": "San Jos\u00e9 St",
+   "h1": null,
+   "why": "started",
+   "done": false,
    "board": null,
-   "lean": {
-    "team": "Lehigh",
-    "opp": "Auburn",
-    "market": "spread",
-    "line": 29.5,
-    "odds": -106,
-    "p": 0.556,
-    "win_p": 0.019,
-    "reasons": [
-     "the other side has beaten its spreads by 4.7 more a game this season - the market chases that too far (8 of 8 seasons)"
-    ]
-   }
-  },
-  {
-   "id": "ncaab:401906813",
-   "league": "ncaab",
-   "emoji": "\ud83c\udfc0",
-   "h1": {
-    "team": "SMU",
-    "p": 0.577,
-    "tie": 0.042,
-    "name": "1st half"
-   },
-   "sport": "College Basketball",
-   "season": "regular season",
-   "start": "2026-12-23T01:30Z",
-   "away": "Oklahoma",
-   "home": "SMU",
-   "why": "tight",
-   "board": null,
-   "lean": {
-    "team": "SMU",
-    "opp": "Oklahoma",
-    "market": "ml",
-    "line": null,
-    "odds": -167,
-    "p": 0.63,
-    "win_p": 0.63,
-    "reasons": [
-     "the stronger team",
-     "sharp money moving this way",
-     "wins inside - the glass / few 3s (beat its price 3 of 3 seasons)"
-    ]
-   }
+   "lean": null
   },
   {
    "id": "ncaab:401922520",
@@ -1533,7 +1438,7 @@
    "emoji": "\ud83c\udfc0",
    "h1": {
     "team": "Pacific",
-    "p": 0.5,
+    "p": 0.489,
     "tie": 0.044,
     "name": "1st half"
    },
@@ -1549,13 +1454,13 @@
     "opp": "Sacramento St",
     "market": "ml",
     "line": null,
-    "odds": -132,
-    "p": 0.539,
-    "win_p": 0.539,
+    "odds": -125,
+    "p": 0.525,
+    "win_p": 0.525,
     "reasons": [
      "the stronger team",
-     "sharp money moving this way",
-     "wins inside - the glass / few 3s (beat its price 3 of 3 seasons)"
+     "wins inside - the glass / few 3s (beat its price 3 of 3 seasons)",
+     "out-rebounding people by +9.7 a game to their +0.0 - the books don't price the glass (5 of 5 seasons)"
     ]
    }
   },
@@ -1609,17 +1514,15 @@
    "why": "coin_flip",
    "board": null,
    "lean": {
-    "team": "USC",
-    "opp": "W Michigan",
+    "team": "W Michigan",
+    "opp": "USC",
     "market": "spread",
-    "line": -21.5,
-    "odds": -111,
-    "p": 0.503,
-    "win_p": 0.973,
+    "line": 22.5,
+    "odds": -114,
+    "p": 0.502,
+    "win_p": 0.027,
     "reasons": [
-     "the stronger team",
-     "rolling off a blowout win",
-     "opponent's body clock is off"
+     "off a tune-up against a school that isn't Division I while USC just played a real game - teams in that spot beat the spread in 8 of 9 seasons"
     ]
    }
   },
