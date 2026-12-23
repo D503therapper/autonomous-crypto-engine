@@ -54663,6 +54663,7 @@
     ],
     "day_game_me": false,
     "dec": 1.9523809523809523,
+    "decider": {},
     "def_first": false,
     "dog_ctx": {
      "cw5": 0,
@@ -54681,6 +54682,10 @@
     "fbs_game": null,
     "fired_on": null,
     "first_timer": false,
+    "flow": {
+     "a": "29,28",
+     "h": "31,42"
+    },
     "form_state": [
      -11.0,
      -1,
@@ -54757,7 +54762,7 @@
     "rep_off_wait": {},
     "rep_status": {},
     "rested_vs_b2b": false,
-    "result": null,
+    "result": "won",
     "revenge": false,
     "road_cm": -2.0,
     "road_games": 8,
@@ -54768,7 +54773,9 @@
     ],
     "roster_new": 0.264,
     "roster_tin": 0.426,
+    "score": "Northeastern 57 @ California 73",
     "season_games": null,
+    "settled": "2026-12-23T00:57Z",
     "side": "away",
     "sold": [
      "\ud83d\udc4c|120,327,13,37,102,326,31"
@@ -54803,17 +54810,19 @@
    }
   ],
   "p_hit": 0.489,
-  "pnl": 0.0,
+  "pnl": 95.24,
   "posted": "2026-12-22T16:00Z",
   "round": 1,
+  "settled": "2026-12-23T00:57Z",
   "stack_play": {
    "line": 16.5,
    "n": 2,
    "stack": 0.05
   },
   "stake": 100.0,
-  "status": "open",
-  "tier": "value"
+  "status": "won",
+  "tier": "value",
+  "units": 0.5
  },
  {
   "american": -105,
