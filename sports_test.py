@@ -7778,6 +7778,7 @@ def test_banged_up_count_reads_only_players_who_play():
         assert sports.out_count(g, "home", inj) == 1                         # one who plays counts (so does a QB)
         A._TEAM["ncaaf"] = {}                                                # no box scores: the old rule, minus
         assert sports.out_count(g, "home", inj) == 4                         # the season-long absence
+        A._TEAM["nhl"] = {}                                                  # (12/24: never the real hockey box scores)
         assert sports.out_count({**g, "league": "nhl"}, "home", {"nhl": {"1": walkons}}) == 3   # hockey: as before
     finally:
         A._TEAM.clear(); A._TEAM.update(keep)
