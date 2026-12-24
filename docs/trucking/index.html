@@ -150,7 +150,6 @@ dialog{background:var(--panel);color:var(--ink);border:1px solid #85444c;border-
 <dialog id="dlg"><form id="df"><h3 id="dh" style="font-size:28px"></h3><div id="dt" style="display:grid;gap:12px"><label>Left<input id="dleave" type="date"></label><label>Got back, blank if still out<input id="dback" type="date"></label></div>
 <div id="dl" style="display:grid;gap:12px"><label>Load rate<input id="drate" inputmode="decimal"></label></div>
 <p id="derr" role="alert"></p><div class="acts"><button id="dsave">Save</button><button type="button" id="dx">Cancel</button><button type="button" id="ddel">Delete</button></div></form></dialog>
-<dialog id="setup"><form id="sf"><h3 style="font-size:32px">Welcome to D503 Trucking</h3><p>Set it up once and it tracks your trips, days off and pay on this phone. Nobody else sees it.</p><label>Your name<input id="s-name" maxlength="40" autocomplete="name" required></label><div class="r"><label>Days off a year<input id="s-allow" type="number" inputmode="numeric" min="1" max="300" value="100" required></label><label>Your cut, percent<input id="s-pct" type="number" inputmode="decimal" min="1" max="100" step="any" value="30" required></label></div><button style="background:#fff4ee;color:#7a0d19">Start</button></form></dialog>
 <div id="toast" role="status" hidden><span id="tt"></span><button id="tu">Undo</button></div>
 
 <script>{
@@ -265,11 +264,8 @@ $('df').onsubmit=async e=>{e.preventDefault();const{kind,x}=edit,t=today();let n
  $('dlg').close();act(()=>put(kind,n),'Saved',x?()=>put(kind,x):()=>store.del(kind,n.id))};
 // self-hosted copy: every driver has their own log on their own phone
 function hosted(){
- const app=matchMedia('(display-mode: standalone)').matches||navigator.standalone,ask=()=>{if(!S.set.name)$('setup').showModal()};
  if('serviceWorker'in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
  navigator.storage?.persist?.().catch(()=>{});
- if(app)ask();
- $('sf').onsubmit=async e=>{e.preventDefault();const n=$('s-name').value.trim();if(!n)return;$('setup').close();await act(()=>store.put('settings','main',{...S.set,name:n,allow:Math.round(+$('s-allow').value),pct:+$('s-pct').value}),"You're set, "+n+'.')};
 }
 let seen=today();const tick=()=>{if(today()!==seen){seen=today();draw()}};setInterval(tick,30000);document.addEventListener('visibilitychange',tick);
 const hot=window.claude?.hot;hot?.snapshot?.(()=>({r:$('rate').value}));
