@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-24T01:20Z",
+ "updated": "2026-12-24T01:34Z",
  "games": [
   {
    "id": "ncaab:401920874",
@@ -86,8 +86,8 @@
    "away": "UTSA",
    "home": "Air Force",
    "h1": null,
-   "why": "started",
-   "done": false,
+   "why": "final",
+   "done": true,
    "board": null,
    "lean": null
   },
@@ -372,64 +372,6 @@
    "done": false,
    "board": null,
    "lean": null
-  },
-  {
-   "id": "ncaaf:401874414",
-   "league": "ncaaf",
-   "emoji": "\ud83c\udfc8",
-   "h1": {
-    "team": "Liberty",
-    "p": 0.539,
-    "tie": 0.033,
-    "name": "1st half"
-   },
-   "sport": "College Football",
-   "season": "playoffs",
-   "start": "2026-12-24T02:00Z",
-   "away": "Liberty",
-   "home": "New Mexico",
-   "why": "coin_flip",
-   "board": null,
-   "lean": {
-    "team": "Liberty",
-    "opp": "New Mexico",
-    "market": "ml",
-    "line": null,
-    "odds": -155,
-    "p": 0.532,
-    "win_p": 0.532,
-    "reasons": []
-   }
-  },
-  {
-   "id": "nba:401910183",
-   "league": "nba",
-   "emoji": "\ud83c\udfc0",
-   "h1": {
-    "team": "Suns",
-    "p": 0.503,
-    "tie": 0.037,
-    "name": "1st half"
-   },
-   "sport": "NBA",
-   "season": "regular season",
-   "start": "2026-12-24T02:00Z",
-   "away": "Pacers",
-   "home": "Suns",
-   "why": "coin_flip",
-   "board": null,
-   "lean": {
-    "team": "Suns",
-    "opp": "Pacers",
-    "market": "ml",
-    "line": null,
-    "odds": -124,
-    "p": 0.532,
-    "win_p": 0.532,
-    "reasons": [
-     "the stronger team"
-    ]
-   }
   },
   {
    "id": "nba:401910185",
