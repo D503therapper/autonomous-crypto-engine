@@ -1,17 +1,17 @@
 {
  "all": {
-  "n": 231,
+  "n": 232,
   "beat": 87,
   "same": 87,
-  "worse": 57,
-  "avg_pts": 0.39
+  "worse": 58,
+  "avg_pts": 0.38
  },
  "unit_plays": {
-  "n": 231,
+  "n": 232,
   "beat": 87,
   "same": 87,
-  "worse": 57,
-  "avg_pts": 0.39
+  "worse": 58,
+  "avg_pts": 0.38
  },
  "by_kind": {
   "dog": {
@@ -29,11 +29,11 @@
    "avg_pts": 0.94
   },
   "play": {
-   "n": 163,
+   "n": 164,
    "beat": 64,
    "same": 61,
-   "worse": 38,
-   "avg_pts": 0.42
+   "worse": 39,
+   "avg_pts": 0.4
   },
   "solo": {
    "n": 1,
@@ -52,11 +52,11 @@
    "avg_pts": 0.55
   },
   "nba": {
-   "n": 28,
+   "n": 29,
    "beat": 15,
    "same": 8,
-   "worse": 5,
-   "avg_pts": 0.89
+   "worse": 6,
+   "avg_pts": 0.77
   },
   "ncaab": {
    "n": 64,
@@ -3632,6 +3632,20 @@
    "pts": 0.0,
    "units": 0.5,
    "result": "won"
+  },
+  {
+   "date": "2026-12-23",
+   "kind": "play",
+   "lean": false,
+   "league": "nba",
+   "team": "76ers",
+   "market": "ml",
+   "line": null,
+   "odds": 181,
+   "close": 205,
+   "pts": -2.8,
+   "units": 0.5,
+   "result": "lost"
   }
  ]
 }
