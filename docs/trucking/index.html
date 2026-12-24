@@ -140,9 +140,7 @@ form{display:grid;gap:12px;align-content:start}form .r{display:grid;grid-templat
 <section class="band" style="background:var(--panel)"><div class="in split">
 <div><h2>Trip log</h2><ul class="list" id="tl"></ul><button id="tadd" style="margin-top:14px">Add a past trip</button></div>
 <div><h2>What a trip earns you</h2><div id="rule"></div>
-<div id="own" hidden><h2 style="margin-top:36px">Send to the office</h2><p class="soft" style="margin:6px 0 12px">Sends your days off and trips. Your pay stays private.</p><button id="rep">Send my report</button></div>
-<h2 style="margin-top:36px">Settings</h2><label id="nml" hidden style="margin-top:14px">Your name<input id="nm" maxlength="40" autocomplete="name"></label><div class="r" style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px"><label>Days off a year<input id="allow" type="number" inputmode="numeric" min="1" max="300"></label><label>Your cut, percent<input id="pct" type="number" inputmode="decimal" min="1" max="100" step="any"></label></div>
-<p class="soft" style="margin-top:12px">The day you leave and the day you get back count as work days. Full days in between trips count as days off. A new cut applies to loads you add after changing it. Pay is before taxes and deductions.</p><div id="bk" hidden><p class="soft" style="margin:12px 0">Your log lives only on this phone. Save a backup before you switch phones or delete the app.</p><div class="acts"><button id="bs">Save a backup</button><button id="bl">Load a backup</button></div><input id="bf" type="file" accept=".json,application/json" hidden></div></div></div></section>
+</div></div></section>
 
 <style>
 dialog{background:var(--panel);color:var(--ink);border:1px solid #85444c;border-radius:14px;width:min(420px,calc(100vw - 32px));padding:20px}dialog::backdrop{background:#000b}
@@ -223,7 +221,7 @@ function draw(){
  $('tl').innerHTML=c.trips.length?c.trips.map((x,i)=>{const l=un(x.leave),b=x.back?un(x.back):t,nx=c.trips[i+1],off=x.back?Math.max(0,(nx?un(nx.leave):t+1)-b-1):0,p=sum(L.filter(q=>of(q,x)));
   return`<li><span><b>${sd(l)} to ${x.back?sd(b):'now'}</b><small>${pl(b-l+1,'day')} out${x.back?`, then ${off} off`:''}</small></span><small>${p?usd(p):''}</small><button aria-label="Edit trip that left ${sd(l)}" data-t="${esc(x.id)}">Edit</button></li>`}).reverse().join(''):'<li><span>No trips yet. Tap Leave on trip when you head out.</span></li>';
  $('rule').innerHTML=[5,7,10,14,21].map(n=>{const o=n*c.q/(1-c.q);return`<div><b>${n} days out</b><span><i style="width:${n/29*100}%"></i><u style="width:${o/29*100}%">${r1(o)} off</u></span></div>`}).join('');
- if(document.activeElement!==$('allow'))$('allow').value=A;if(document.activeElement!==$('pct'))$('pct').value=pct();pre2()
+pre2()
 }
 function pre2(){const r=cents($('rate').value);T('cut',!r&&$('rate').value.trim()?'Type the rate as a number, like 2500':r?`Your ${pct()}% is ${usd(Math.round(r*pct()/100))}`:`You make ${pct()}% of the rate`);$('addload').disabled=!r||busy||!ready}
 
@@ -256,8 +254,6 @@ $('rate').oninput=pre2;
 $('lf').onsubmit=async e=>{e.preventDefault();const r=cents($('rate').value);if(!r)return;const x={id:nid(),rate:r,pct:pct(),date:iso(today()),trip:(c=>(c.open||c.last)?.id||null)(calc(today()))};
  if(await act(()=>put('loads',x),`${usd(cut(x))} added`,()=>store.del('loads',x.id))){$('lf').reset();pre2()}};
 $('lmore').onclick=()=>{all=!all;draw()};
-$('allow').onchange=e=>{const v=Math.round(+e.target.value);if(v>=1&&v<=300)act(()=>store.put('settings','main',{...S.set,allow:v}),'Saved');else e.target.value=allow()};
-$('pct').onchange=e=>{const v=+e.target.value;if(v>0&&v<=100)act(()=>store.put('settings','main',{...S.set,pct:v}),'Saved');else e.target.value=pct()};
 function open_(kind,x){edit={kind,x};T('derr','');$('dt').style.display=kind==='trips'?'grid':'none';$('dl').style.display=kind==='loads'?'grid':'none';$('ddel').hidden=!x;T('dh',(x?'Edit ':'Add ')+(kind==='trips'?'trip':'load'));
  $('dleave').value=x?.leave||'';$('dback').value=x?.back||'';$('drate').value=x?.rate?x.rate/100:'';$('dlg').showModal()}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-t],[data-l]');if(!b)return;const k=b.dataset.t?'trips':'loads',x=S[k].find(q=>q.id===(b.dataset.t||b.dataset.l));if(x)open_(k,x)});
@@ -269,20 +265,11 @@ $('df').onsubmit=async e=>{e.preventDefault();const{kind,x}=edit,t=today();let n
  $('dlg').close();act(()=>put(kind,n),'Saved',x?()=>put(kind,x):()=>store.del(kind,n.id))};
 // self-hosted copy: every driver has their own log on their own phone
 function hosted(){
- for(const i of['own','nml','bk'])$(i).hidden=false;
  const app=matchMedia('(display-mode: standalone)').matches||navigator.standalone,ask=()=>{if(!S.set.name)$('setup').showModal()};
  if('serviceWorker'in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
  navigator.storage?.persist?.().catch(()=>{});
  if(app)ask();
- $('nm').value=S.set.name||'';
- $('nm').onchange=e=>{const v=e.target.value.trim();if(v)act(()=>store.put('settings','main',{...S.set,name:v}),'Saved');else e.target.value=S.set.name||''};
- $('sf').onsubmit=async e=>{e.preventDefault();const n=$('s-name').value.trim();if(!n)return;$('setup').close();await act(()=>store.put('settings','main',{...S.set,name:n,allow:Math.round(+$('s-allow').value),pct:+$('s-pct').value}),"You're set, "+n+'.');$('nm').value=n};
- $('rep').onclick=async()=>{const c=calc(today()),o=c.open,tx=[`D503 Trucking report: ${S.set.name||'Driver'}, ${sd(c.t)} ${yearOf(c.t)}`,o?`On the road since ${sd(un(o.leave))} (day ${c.t-un(o.leave)+1})`:c.last?`Home since ${sd(un(c.last.back))}`:'No trips logged yet',`Days off in ${c.Y}: ${c.used} taken, ${Math.max(0,c.A-c.used)} left of ${c.A}`,...c.trips.filter(x=>x.back).slice(-6).map(x=>`Trip: ${sd(un(x.leave))} to ${sd(un(x.back))}, ${pl(un(x.back)-un(x.leave)+1,'day')}`)].join('\n');
-  try{if(navigator.share)await navigator.share({text:tx});else{await navigator.clipboard.writeText(tx);toast('Report copied. Paste it in a text.')}}catch(e){if(e.name!=='AbortError')toast("Couldn't send the report. Try again.")}};
- $('bs').onclick=async()=>{const f=new File([JSON.stringify({app:'d503-trucking',...S})],'D503-Trucking-backup.json',{type:'application/json'});
-  try{if(navigator.canShare?.({files:[f]}))await navigator.share({files:[f]});else{const a=document.createElement('a');a.href=URL.createObjectURL(f);a.download=f.name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),9000)}}catch(e){if(e.name!=='AbortError')toast("Couldn't save the backup. Try again.")}};
- $('bl').onclick=()=>$('bf').click();
- $('bf').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;try{const b=JSON.parse(await f.text()),ok=b.app==='d503-trucking'&&Array.isArray(b.trips)&&Array.isArray(b.loads)&&b.trips.every(okT)&&b.loads.every(okL);if(!ok)throw 0;const old={trips:S.trips,loads:S.loads,set:S.set},go=async v=>{save(v);$('nm').value=S.set.name||''};act(()=>go(b),'Backup loaded',()=>go(old))}catch{toast("That file isn't a D503 Trucking backup.")}}
+ $('sf').onsubmit=async e=>{e.preventDefault();const n=$('s-name').value.trim();if(!n)return;$('setup').close();await act(()=>store.put('settings','main',{...S.set,name:n,allow:Math.round(+$('s-allow').value),pct:+$('s-pct').value}),"You're set, "+n+'.')};
 }
 let seen=today();const tick=()=>{if(today()!==seen){seen=today();draw()}};setInterval(tick,30000);document.addEventListener('visibilitychange',tick);
 const hot=window.claude?.hot;hot?.snapshot?.(()=>({r:$('rate').value}));
