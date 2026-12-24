@@ -1,9 +1,9 @@
 {
- "at": "2026-12-24T10:34Z",
+ "at": "2026-12-24T10:59Z",
  "fixes": [],
  "problems": [],
  "ok": [
-  "live watcher fresh (8s)",
+  "live watcher fresh (6s)",
   "every finished pick graded",
   "scores route up (200)",
   "question box answers",
@@ -17,11 +17,16 @@
   "every upcoming game has its real teams",
   "studies ran 5h ago",
   "simulator ran 4h ago",
-  "engine ran 35 min ago",
+  "engine ran 59 min ago",
   "pacer running",
   "tennis slate on time"
  ],
  "history": [
+  {
+   "at": "2026-12-24T10:59Z",
+   "fixes": [],
+   "problems": []
+  },
   {
    "at": "2026-12-24T10:34Z",
    "fixes": [],
@@ -462,15 +467,6 @@
    "at": "2026-12-21T16:03Z",
    "fixes": [],
    "problems": []
-  },
-  {
-   "at": "2026-12-21T15:17Z",
-   "fixes": [
-    "simulator overdue (9h) - started sports_sims.yml"
-   ],
-   "problems": [
-    "simulator last ran 9h ago - restarted"
-   ]
   }
  ]
 }
