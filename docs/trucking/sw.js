@@ -1,5 +1,5 @@
 // Keeps D503 Trucking opening with no signal. Newest copy first, saved copy when offline.
-const C='d503-trucking-3';
+const C='d503-trucking-4';
 self.addEventListener('install',e=>{self.skipWaiting();e.waitUntil(caches.open(C).then(c=>c.addAll(['./','index.html','manifest.json','icon-192.png','icon-180.png'])))});
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(n=>n.startsWith('d503-trucking-')&&n!==C).map(n=>caches.delete(n)))).then(()=>clients.claim())));
 self.addEventListener('fetch',e=>{const q=e.request;if(q.method!=='GET'||q.url.includes('.workers.dev'))return;

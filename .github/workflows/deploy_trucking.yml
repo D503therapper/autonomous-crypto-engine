@@ -1,10 +1,11 @@
 # Deploys D503 Trucking's shared board (workers/trucking) to Cloudflare. Uses the same two Cloudflare repo secrets as
-# deploy_ask. Run by hand with reset = d503 or 20 when that driver forgot the code (the log is kept).
+# deploy_ask. Run by hand to put a board back the way it was: driver = d503 or 20, day = YYYY-MM-DD.
 name: deploy_trucking
 on:
   workflow_dispatch:
     inputs:
-      reset: { description: "Clear a driver's code, the log is kept (no / d503 / 20)", default: "no" }
+      driver: { description: "Whose board to put back (no / d503 / 20)", default: "no" }
+      day: { description: "The day to go back to (YYYY-MM-DD, before that day's first change)", default: "" }
   push:
     branches: [main]
     paths: ["workers/trucking/**", ".github/workflows/deploy_trucking.yml"]
@@ -20,7 +21,8 @@ jobs:
     env:
       CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
       CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-      RESET: ${{ inputs.reset }}
+      DRIVER: ${{ inputs.driver }}
+      DAY: ${{ inputs.day }}
     defaults: { run: { working-directory: workers/trucking } }
     steps:
       - uses: actions/checkout@v4
@@ -37,14 +39,14 @@ jobs:
           test -n "$url"
           for i in 1 2 3 4 5 6; do curl -fsS "$url/board" -o /tmp/b.json && break; sleep 5; done
           jq -e 'has("claimed")' /tmp/b.json >/dev/null && echo "board is up at $url"
-          # the live check, on its own test board: sign in, save, read back, refuse a stranger, clear the code
-          t="$url/test"; post() { curl -sS -X POST -d "$2" "$t$1"; }
-          for i in 1 2 3 4 5 6 7 8; do post /reset "{\"key\":\"$key\"}" | jq -e .ok >/dev/null 2>&1 && break; sleep 5; done
-          tok=$(post /signin "{\"code\":\"check-$RANDOM$RANDOM\"}" | jq -r .token)
-          post /ops "{\"token\":\"$tok\",\"ops\":[{\"c\":\"pays\",\"id\":\"chk\",\"v\":{\"amt\":25000,\"date\":\"2027-01-01\"}}]}" | jq -e '.pays[0].amt==25000' >/dev/null
-          curl -fsS "$t/board" | jq -e '.claimed and .pays[0].amt==25000' >/dev/null
-          post /ops '{"token":"stranger","ops":[]}' | jq -e '.error=="signin"' >/dev/null
-          post /reset "{\"key\":\"$key\"}" | jq -e .ok >/dev/null
-          echo "live check passed: saves, reads back, refuses a stranger"
-          case "$RESET" in d503) p="" ;; 20) p="/20" ;; *) exit 0 ;; esac
-          curl -fsS -X POST -d "{\"key\":\"$key\"}" "$url$p/reset"
+          # the live check, on its own test board: save, read back, refuse another site, take it off
+          t="$url/test"; site="https://d503therapper.github.io"; post() { curl -sS -X POST -H "Origin: $3" -d "$2" "$t$1"; }
+          add='{"ops":[{"c":"pays","id":"chk","v":{"amt":25000,"date":"2027-01-01"}}]}'
+          for i in 1 2 3 4 5 6 7 8; do post /ops "$add" "$site" | jq -e '.pays[0].amt==25000' >/dev/null 2>&1 && ok=1 && break; sleep 5; done
+          test -n "$ok"
+          curl -fsS "$t/board" | jq -e '.pays[0].amt==25000' >/dev/null
+          post /ops "$add" https://example.com | jq -e '.error=="no"' >/dev/null
+          post /ops '{"ops":[{"c":"pays","id":"chk","v":null}]}' "$site" | jq -e '.pays==[]' >/dev/null
+          echo "live check passed: saves, reads back, refuses another site"
+          case "$DRIVER" in d503) p="" ;; 20) p="/20" ;; *) exit 0 ;; esac
+          curl -fsS -X POST -d "$(jq -nc --arg k "$key" --arg d "$DAY" '{key:$k,day:$d}')" "$url$p/restore" >/dev/null && echo "put back $DRIVER as of $DAY"
