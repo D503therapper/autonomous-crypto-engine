@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-24T02:01Z",
+ "updated": "2026-12-24T02:24Z",
  "games": [
   {
    "id": "ncaab:401920874",
@@ -161,8 +161,8 @@
    "away": "Pistons",
    "home": "Hawks",
    "h1": null,
-   "why": "started",
-   "done": false,
+   "why": "final",
+   "done": true,
    "board": null,
    "lean": null
   },
@@ -374,6 +374,36 @@
    "lean": null
   },
   {
+   "id": "ncaaf:401874414",
+   "league": "ncaaf",
+   "emoji": "\ud83c\udfc8",
+   "sport": "College Football",
+   "season": "playoffs",
+   "start": "2026-12-24T02:00Z",
+   "away": "Liberty",
+   "home": "New Mexico",
+   "h1": null,
+   "why": "started",
+   "done": false,
+   "board": null,
+   "lean": null
+  },
+  {
+   "id": "nba:401910183",
+   "league": "nba",
+   "emoji": "\ud83c\udfc0",
+   "sport": "NBA",
+   "season": "regular season",
+   "start": "2026-12-24T02:00Z",
+   "away": "Pacers",
+   "home": "Suns",
+   "h1": null,
+   "why": "started",
+   "done": false,
+   "board": null,
+   "lean": null
+  },
+  {
    "id": "nba:401910185",
    "league": "nba",
    "emoji": "\ud83c\udfc0",
@@ -411,7 +441,7 @@
    "emoji": "\ud83c\udfc0",
    "h1": {
     "team": "Lakers",
-    "p": 0.543,
+    "p": 0.531,
     "tie": 0.036,
     "name": "1st half"
    },
@@ -420,16 +450,16 @@
    "start": "2026-12-24T03:00Z",
    "away": "Nuggets",
    "home": "Lakers",
-   "why": "tight",
+   "why": "no_value",
    "board": null,
    "lean": {
     "team": "Lakers",
     "opp": "Nuggets",
     "market": "ml",
     "line": null,
-    "odds": -160,
-    "p": 0.591,
-    "win_p": 0.591,
+    "odds": -148,
+    "p": 0.573,
+    "win_p": 0.573,
     "reasons": [
      "the stronger team",
      "they just lost Aaron Gordon (27.0 minutes a night) to another team - a team short a rotation man falls short of its number for about 10 games"
