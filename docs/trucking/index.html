@@ -83,11 +83,10 @@ body.road .dash,body.road .rig{animation-play-state:running}
 #leave{background:var(--road)}#back{background:var(--home)}
 .two #leave:disabled,.two #back:disabled{background:#3a171c;color:#b98a85}
 .two button:not(:disabled):active{transform:scale(.98)}
-#inst{background:#fff4ee;color:#2a1014;border-radius:12px;padding:16px;margin-bottom:22px}#inst[hidden]{display:none}#inst h3{font-size:26px}#inst p{margin:6px 0 12px}#inst button{color:#fff}
 #next{font-size:clamp(34px,9vw,52px)}
 </style>
 <section id="go"><div class="in"><div class="two"><button id="leave" disabled>Leave on trip</button><button id="back" disabled>Returned from trip</button></div>
-<div id="inst" hidden><h3>Put it on your Home Screen first</h3><p id="ih"></p><button id="iskip">Use it here instead</button></div><h2 id="next">Loading your log</h2><p id="why" class="soft" style="font-size:17px"></p></div></section>
+<h2 id="next">Loading your log</h2><p id="why" class="soft" style="font-size:17px"></p></div></section>
 
 <style>
 #cock{background:#0f0406;border-block:3px solid #6b747c}
@@ -274,8 +273,7 @@ function hosted(){
  const app=matchMedia('(display-mode: standalone)').matches||navigator.standalone,ask=()=>{if(!S.set.name)$('setup').showModal()};
  if('serviceWorker'in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
  navigator.storage?.persist?.().catch(()=>{});
- if(app)ask();else if(!S.set.name){$('inst').hidden=false;T('ih',/Android/.test(navigator.userAgent)?'In Chrome, tap the three dots, then Add to Home screen. Then open it from the truck icon. A log you start here may not carry over.':'In Safari, tap Share, then Add to Home Screen. Then open it from the truck icon. A log you start here will not carry over.')}
- $('iskip').onclick=()=>{$('inst').hidden=true;ask()};
+ if(app)ask();
  $('nm').value=S.set.name||'';
  $('nm').onchange=e=>{const v=e.target.value.trim();if(v)act(()=>store.put('settings','main',{...S.set,name:v}),'Saved');else e.target.value=S.set.name||''};
  $('sf').onsubmit=async e=>{e.preventDefault();const n=$('s-name').value.trim();if(!n)return;$('setup').close();await act(()=>store.put('settings','main',{...S.set,name:n,allow:Math.round(+$('s-allow').value),pct:+$('s-pct').value}),"You're set, "+n+'.');$('nm').value=n};
