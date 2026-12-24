@@ -11631,7 +11631,9 @@ def rule_check(picks, new, iso, games=None, day=None, now=None, injuries=None, r
     if report is not None:
         report.extend(rep)
     probs += sizing_check(new)
-    if games is not None and day is not None and day.weekday() in (0, 3):
+    if games is not None and day is not None and day.weekday() in (0, 3) and not LEANS_GONE:   # 🚫 12/24 board check: with
+        #   no leans (the owner, 11/16) a Monday / Thursday game gets a pick ONLY when it is a unit play, so a night game
+        #   with no pick breaks no rule - the line fired every run of an empty Thursday (Texans @ Eagles, 12/24), a false alarm
         for gid in night_games(games, day, picks, now or datetime.now(timezone.utc)):
             if gid not in _straight_games(picks, iso):
                 probs.append(f"Monday/Thursday NFL game {gid} has no pick yet")

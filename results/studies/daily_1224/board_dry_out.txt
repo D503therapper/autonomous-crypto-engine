@@ -1,0 +1,65 @@
+== 12/24, the 8 AM board (16:00 UTC), no injury lists (the morning's report is not kept)
+   ncaaf  Tulane            -108 vs Wyoming          read 0.489 needs 0.519 mkt 0.4956702459300312 own 0.4722 second_night None | under its price 
+   ncaaf  Wyoming           -112 vs Tulane           read 0.506 needs 0.528 mkt 0.5043297540699688 own 0.5278 second_night None | under its price 
+   ncaaf  UNLV              -205 vs San Diego St     read 0.595 needs 0.672 mkt 0.644729178800233 own 0.6926 second_night None | under its price | past -150
+   ncaaf  San Diego St      +170 vs UNLV             read 0.372 needs 0.370 mkt 0.35527082119976705 own 0.3074 second_night None | beats price 
+   nfl    Eagles            +248 vs Texans           read 0.296 needs 0.287 mkt 0.27618657937806873 own 0.4358 second_night None | beats price 
+   nfl    Texans            -305 vs Eagles           read 0.692 needs 0.753 mkt 0.7238134206219313 own 0.5642 second_night None | under its price | past -150
+   night game nfl:401873140 pool [('Eagles', 'ml', 248), ('Eagles', 'spread', -111), ('Texans', 'ml', -305), ('Texans', 'spread', -108)]
+      Eagles ml +248: good False real_value True tier lean hurt [] own_beats True fighting False trap False edge 0.03054878848184228
+      Eagles spread -111: good False real_value False tier lean hurt [] own_beats - fighting False trap None edge -0.029972283987304338
+      Texans ml -305: good False real_value False tier lean hurt [] own_beats False fighting True trap False edge -0.08142641731217837
+      Texans spread -108: good False real_value False tier lean hurt [] own_beats - fighting False trap None edge -0.05687203384681039
+   night_pick: None
+
+== 2026-12-25 NBA, the 8 AM board - the second-night hold (switch 2026-12-24)
+   nba    Knicks            +159 vs Spurs            read 0.365 needs 0.386 mkt 0.37079657332821886 own 0.3527 second_night False
+   nba    Spurs             -190 vs Knicks           read 0.629 needs 0.655 mkt 0.6292034266717812 own 0.6473 second_night False
+   nba    Celtics           -231 vs Heat             read 0.680 needs 0.698 mkt 0.670059110256078 own 0.7045 second_night False
+   nba    Heat              +191 vs Celtics          read 0.330 needs 0.344 mkt 0.329940889743922 own 0.2955 second_night False
+   nba    Lakers            -149 vs 76ers            read 0.550 needs 0.598 mkt 0.5738125802310654 own 0.6847 second_night False
+   nba    76ers             +125 vs Lakers           read 0.429 needs 0.444 mkt 0.4261874197689346 own 0.3153 second_night False
+   nba    Timberwolves      -214 vs Thunder          read 0.665 needs 0.682 mkt 0.6545350525898869 own 0.6474 second_night False
+   nba    Thunder           +178 vs Timberwolves     read 0.345 needs 0.360 mkt 0.34546494741011313 own 0.3526 second_night False
+   nba    Warriors          +123 vs Nuggets          read 0.424 needs 0.448 mkt 0.4303859477238532 own 0.3796 second_night False
+   nba    Nuggets           -146 vs Warriors         read 0.570 needs 0.593 mkt 0.5696140522761468 own 0.6204 second_night False
+   held off the 8 AM rows: [] | memory: []
+
+== 2026-12-23 NBA, the 8 AM board - the second-night hold (switch 2026-12-23)
+   nba    Hawks             -138 vs Pistons          read 0.566 needs 0.580 mkt 0.5560364124757499 own 0.5832 second_night False
+   nba    Pistons           +116 vs Hawks            read 0.443 needs 0.463 mkt 0.44396358752425014 own 0.4168 second_night True
+   nba    Magic             -166 vs Hornets          read 0.600 needs 0.624 mkt 0.5996387718242023 own 0.6565 second_night False
+   nba    Hornets           +140 vs Magic            read 0.399 needs 0.417 mkt 0.40036122817579767 own 0.3435 second_night False
+   nba    Wizards           +343 vs Cavaliers        read 0.216 needs 0.226 mkt 0.21686582779811034 own 0.3376 second_night True
+   nba    Cavaliers         -441 vs Wizards          read 0.783 needs 0.815 mkt 0.7831341722018896 own 0.6624 second_night False
+   nba    Celtics           -463 vs Trail Blazers    read 0.766 needs 0.822 mkt 0.7902024937209804 own 0.7175 second_night False
+   nba    Trail Blazers     +358 vs Celtics          read 0.213 needs 0.218 mkt 0.2097975062790196 own 0.2825 second_night False
+   nba    Nets              +391 vs Spurs            read 0.196 needs 0.204 mkt 0.1956822426332328 own 0.24 second_night False
+   nba    Spurs             -514 vs Nets             read 0.804 needs 0.837 mkt 0.8043177573667672 own 0.76 second_night False
+   nba    Heat              -345 vs Bulls            read 0.722 needs 0.775 mkt 0.7445758236712202 own 0.7593 second_night False
+   nba    Bulls             +276 vs Heat             read 0.257 needs 0.266 mkt 0.2554241763287798 own 0.2407 second_night False
+   nba    Knicks            -311 vs Jazz             read 0.705 needs 0.757 mkt 0.7270408840953165 own 0.7836 second_night False
+   nba    Jazz              +252 vs Knicks           read 0.274 needs 0.284 mkt 0.27295911590468347 own 0.2164 second_night False
+   nba    76ers             +205 vs Rockets          read 0.312 needs 0.328 mkt 0.3148540755108485 own 0.387 second_night False
+   nba    Rockets           -249 vs 76ers            read 0.695 needs 0.713 mkt 0.6851459244891516 own 0.613 second_night False
+   nba    Grizzlies         -230 vs Raptors          read 0.657 needs 0.697 mkt 0.6690070210631895 own 0.7218 second_night False
+   nba    Raptors           +190 vs Grizzlies        read 0.332 needs 0.345 mkt 0.33099297893681046 own 0.2782 second_night True
+   nba    Bucks             +393 vs Timberwolves     read 0.194 needs 0.203 mkt 0.19489482944333364 own 0.2045 second_night False
+   nba    Timberwolves      -517 vs Bucks            read 0.805 needs 0.838 mkt 0.8051051705566663 own 0.7955 second_night False
+   nba    Pelicans          +118 vs Thunder          read 0.433 needs 0.459 mkt 0.44020542920029354 own 0.4193 second_night False
+   nba    Thunder           -140 vs Pelicans         read 0.560 needs 0.583 mkt 0.5597945707997065 own 0.5807 second_night True
+   nba    Suns              -134 vs Pacers           read 0.549 needs 0.573 mkt 0.5494975164606677 own 0.6056 second_night False
+   nba    Pacers            +113 vs Suns             read 0.450 needs 0.469 mkt 0.4505024835393323 own 0.3944 second_night False
+   nba    Lakers            -148 vs Nuggets          read 0.573 needs 0.597 mkt 0.5731497418244406 own 0.6958 second_night False
+   nba    Nuggets           +125 vs Lakers           read 0.426 needs 0.444 mkt 0.42685025817555944 own 0.3042 second_night False
+   nba    Kings             +228 vs Mavericks        read 0.289 needs 0.305 mkt 0.2928631038852657 own 0.2923 second_night False
+   nba    Mavericks         -279 vs Kings            read 0.717 needs 0.736 mkt 0.7071368961147343 own 0.7077 second_night True
+   nba    Clippers          +180 vs Warriors         read 0.341 needs 0.357 mkt 0.3428509625784123 own 0.4853 second_night False
+   nba    Warriors          -217 vs Clippers         read 0.667 needs 0.685 mkt 0.6571490374215877 own 0.5147 second_night True
+      🗓️ second night: Pistons +116 waits for its report - not a board play until 12:00 PM PT (4 hours before the tip)
+      🗓️ second night: Wizards +343 waits for its report - not a board play until 12:00 PM PT (4 hours before the tip)
+      🗓️ second night: Raptors +190 waits for its report - not a board play until 1:00 PM PT (4 hours before the tip)
+   held off the 8 AM rows: ['Pistons', 'Wizards', 'Raptors'] | memory: ['nba:401910172|away', 'nba:401910174|home', 'nba:401910180|away']
+   Pistons: 4h05 before the tip on the rows False | 3h55 before True | morning price kept {'odds': 116, 'at': '2026-12-23T16:00Z'}
+   Wizards: 4h05 before the tip on the rows False | 3h55 before True | morning price kept {'odds': 343, 'at': '2026-12-23T16:00Z'}
+   Raptors: 4h05 before the tip on the rows False | 3h55 before True | morning price kept {'odds': 190, 'at': '2026-12-23T16:00Z'}
