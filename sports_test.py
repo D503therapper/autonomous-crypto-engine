@@ -38064,6 +38064,17 @@ def test_daily_1223_the_early_league_road_dog_is_closed_at_its_judge_and_the_two
     assert sl.NCAAB_LEAGUE_HOME_SPREAD_TAG in sl.daily_1205_tags(home_sp, sports)       # the other lead (judge at 60) runs on
 
 
+def test_fetch_pages_keeps_a_bowl_opt_out_tracker_whole_12_24():
+    """12/24: the page reader keeps only the lines near an injury word - "Transfer portal" is not one, so the bowl
+    trackers came back with the portal players' names cut off. A tracker / game report page is kept whole."""
+    sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "tools"))
+    import fetch_pages
+    for u in ("https://www.covers.com/ncaaf/bowl-game-opt-out-tracker", "https://www.theozarkedge.com/cfb/opt-outs/",
+              "https://kickoffstatus.com/games/2026-12-26-minnesota-at-ucf/"):
+        assert fetch_pages.key_for(u) is None, u
+    assert fetch_pages.key_for("https://www.si.com/college/pitt/some-story") is fetch_pages.KEY
+
+
 if __name__ == "__main__":
     os.environ.pop("ODDS_API_KEY", None)                 # (11/2: tests never spend the owner's Odds API credits)
     import sports_http as _sh
