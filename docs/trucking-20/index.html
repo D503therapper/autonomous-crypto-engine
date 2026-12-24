@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>20 Trucking</title>
+<meta name="claude:search" content="A trucker's night-highway cockpit for tracking trips, days off and load pay. Red and yellow air brake knobs log leaving and returning, a green overhead road sign gives the head-out date, and chrome gauges and an odometer show days off left and pay. Electric blue and chrome cabover semi truck lettered Gold Trans.">
+<link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-180.png"><link rel="manifest" href="manifest.json">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="20 Trucking"><meta name="theme-color" content="#050507">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Overpass:wght@700;800&family=Saira+Condensed:wght@600;800&family=Saira:wght@400;600&display=swap" media="print" onload="this.media='all'">
+<style>
+:root{color-scheme:dark;--bg:#08080a;--panel:#121216;--line:#34343c;--ink:#fff;--soft:#d8d2c4;--road:#37b4ff;--home:#2fe38d;--red:#ff3b30;--big:"Saira Condensed","Arial Narrow",sans-serif}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Saira,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,p{margin:0}h1,h2,h3{font-family:var(--big);font-weight:800;line-height:1.05}h2{font-size:34px}
+.band{padding:36px max(5vw,16px)}.in{max-width:1080px;margin:auto}.soft{color:var(--soft)}
+button,input{font:inherit;color:inherit}button{cursor:pointer;min-height:44px;border:1px solid #55555f;border-radius:8px;background:linear-gradient(#3a3a42,#1d1d22);padding:8px 16px;font-weight:600}
+button:disabled{cursor:default}:focus-visible{outline:3px solid #fff;outline-offset:2px}
+input{width:100%;min-height:46px;font-size:16px;background:#000;border:1px solid #77777f;border-radius:8px;padding:8px 12px;-webkit-appearance:none;appearance:none}
+label{display:block;font-size:15px;color:var(--soft)}label input{margin-top:4px;color:var(--ink)}
+.num{font-family:var(--big);font-weight:800;line-height:1;font-variant-numeric:tabular-nums}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+
+<style>
+#hero{position:relative;height:clamp(550px,68vh,660px);overflow:hidden;background:#050507}
+#sky{position:absolute;inset:0;width:100%;height:100%}
+#hero header{position:absolute;inset:14px 16px auto;text-align:center;z-index:3}
+#hero h1{font-size:clamp(36px,10vw,43px);background:linear-gradient(#fff,#a9dcff 45%,#1769d6 52%,#d5eeff);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 2px 0 #000)}
+#stat{font-size:17px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-shadow:0 1px 6px #000}
+#gantry{position:absolute;top:94px;left:50%;width:min(92%,470px);transform:translateX(-50%);z-index:2}
+#gantry::before{content:"";position:absolute;left:-60vw;right:-60vw;top:14px;height:9px;background:linear-gradient(#cfd6dc,#59626b);box-shadow:0 16px 0 -1px #59626b}
+#sign{position:relative;background:linear-gradient(#0a7a45,#04592f);border:3px solid #fff;outline:4px solid #04592f;border-radius:12px;padding:12px 16px 11px;text-align:center;font-family:Overpass,Saira,sans-serif;box-shadow:0 12px 26px #000a,inset 0 0 40px #0004}
+#next{text-wrap:balance;font:800 clamp(27px,7.8vw,38px)/1.08 Overpass,Saira,sans-serif}#why{font-weight:700;font-size:15px;line-height:1.3;margin-top:4px;text-wrap:balance}
+#rig{position:absolute;left:50%;bottom:-6px;width:min(94%,420px);transform:translateX(-50%);z-index:1}
+#rig svg{display:block;width:100%;overflow:visible}
+.puff{opacity:0}body.road .puff{animation:puff 2.4s ease-out infinite}.puff.b{animation-delay:1.1s!important}
+@keyframes puff{0%{opacity:.5;transform:translate(0,0) scale(.4)}100%{opacity:0;transform:translate(-14px,-70px) scale(2)}}
+body.road #rig svg{animation:idle .14s linear infinite alternate}@keyframes idle{to{transform:translateY(1px)}}
+.beam{opacity:.55}body.road .beam{opacity:1}
+</style>
+<div id="hero"><canvas id="sky" aria-hidden="true"></canvas><header><h1>20 Trucking</h1><p id="stat">Starting up</p></header>
+<div id="gantry"><div id="sign"><h2 id="next">Loading your log</h2><p id="why"></p></div></div>
+<div id="rig">
+<svg viewBox="0 0 400 372" role="img" aria-label="Electric blue and chrome flat-nose cabover semi truck coming head-on at night"><defs>
+<linearGradient id="chr" x2="0" y2="1"><stop stop-color="#fff"/><stop offset=".3" stop-color="#c9d6e2"/><stop offset=".48" stop-color="#7d90a3"/><stop offset=".52" stop-color="#14202c"/><stop offset=".7" stop-color="#7389a0"/><stop offset="1" stop-color="#f4f9ff"/></linearGradient>
+<linearGradient id="chv"><stop stop-color="#26313c"/><stop offset=".25" stop-color="#dfe9f2"/><stop offset=".4" stop-color="#fff"/><stop offset=".6" stop-color="#6c7f91"/><stop offset="1" stop-color="#101820"/></linearGradient>
+<linearGradient id="blu" x2="0" y2="1"><stop stop-color="#7fd0ff"/><stop offset=".12" stop-color="#1c7dff"/><stop offset=".5" stop-color="#0747c9"/><stop offset=".8" stop-color="#021f73"/><stop offset="1" stop-color="#0b4fd6"/></linearGradient>
+<linearGradient id="dk" x2="0" y2="1"><stop stop-color="#1d3c7d"/><stop offset="1" stop-color="#020b24"/></linearGradient>
+<linearGradient id="gls" x2=".7" y2="1"><stop stop-color="#8fb7d6"/><stop offset=".38" stop-color="#1a2f42"/><stop offset="1" stop-color="#03070c"/></linearGradient>
+<radialGradient id="glow"><stop stop-color="#fff"/><stop offset=".14" stop-color="#eef8ff" stop-opacity=".95"/><stop offset=".4" stop-color="#a9d8ff" stop-opacity=".35"/><stop offset="1" stop-color="#7cc4ff" stop-opacity="0"/></radialGradient>
+<radialGradient id="amb"><stop stop-color="#fff3c4"/><stop offset=".3" stop-color="#ffab1f" stop-opacity=".8"/><stop offset="1" stop-color="#ff8c00" stop-opacity="0"/></radialGradient>
+<radialGradient id="len"><stop stop-color="#fff"/><stop offset=".6" stop-color="#f4fbff"/><stop offset="1" stop-color="#b5cfe4"/></radialGradient>
+<g id="am"><circle r="13" fill="url(#amb)"/><rect x="-6" y="-3.5" width="12" height="7" rx="3.5" fill="#ffdf8a"/></g>
+<g id="side">
+ <path d="M66 24q-2-18-18-24l20-1q14 7 14 25V250H64Z" fill="url(#chv)"/><rect x="61" y="104" width="24" height="120" rx="4" fill="url(#chv)"/><path d="M66 114h14M66 125h14M66 136h14M66 147h14M66 158h14M66 169h14M66 180h14M66 191h14M66 202h14M66 213h14" stroke="#060a0f" stroke-width="4" stroke-linecap="round"/>
+ <path d="M96 92H38M96 150H38" stroke="#b5c4d2" stroke-width="4"/><rect x="24" y="80" width="24" height="82" rx="7" fill="url(#chv)"/><use href="#am" x="36" y="76"/>
+ <path d="M58 300h56v64q-5 8-28 8t-28-8Z" fill="#050506"/><path d="M64 330h44M64 344h44M64 358h44" stroke="#232930" stroke-width="4"/>
+ <path d="M136 22q0-9 9-9h18v9Z" fill="url(#chr)"/><rect x="129" y="8" width="16" height="16" rx="8" fill="url(#chr)"/><circle cx="137" cy="16" r="5" fill="#0a1420"/>
+</g></defs>
+<g class="puff" style="transform-origin:54px 0"><circle cx="54" cy="-6" r="13" fill="#bcd" opacity=".6"/></g><g class="puff b" style="transform-origin:346px 0"><circle cx="346" cy="-6" r="13" fill="#bcd" opacity=".6"/></g>
+<rect x="104" y="0" width="192" height="200" rx="10" fill="#01040d"/><rect x="109" y="4" width="182" height="190" rx="8" fill="url(#dk)" stroke="url(#chr)" stroke-width="2.5"/>
+<use href="#side"/><use href="#side" transform="translate(400) scale(-1 1)"/>
+<path d="M112 26H288q16 0 19 14L316 110V300H84V110L93 40q3-14 19-14Z" fill="url(#blu)"/>
+<path d="M112 26H288q16 0 19 14l2 14H91l2-14q3-14 19-14Z" fill="url(#dk)"/>
+<text x="200" y="50" text-anchor="middle" font-family="Saira Condensed,Arial Narrow,sans-serif" font-weight="800" font-size="25" letter-spacing="1" fill="#fff" textLength="150" lengthAdjust="spacingAndGlyphs">GOLD TRANS</text>
+<path d="M98 78H302l10 74H88Z" fill="#04090f"/><path d="M103 83H196V147H94Z" fill="url(#gls)"/><path d="M204 83H297l9 64H204Z" fill="url(#gls)"/><path d="M128 83h22l-26 64h-22ZM162 83h9l-24 64h-9ZM232 83h22l-22 64h-22ZM266 83h9l-20 64h-9Z" fill="#fff" opacity=".17"/>
+<path d="M112 150 178 128M222 128 288 150" stroke="#05080c" stroke-width="3.5"/>
+<path d="M90 60H310l7 25q-60-11-117-11T83 85Z" fill="url(#chr)" stroke="#0006"/>
+<use href="#am" x="112" y="28"/><use href="#am" x="156" y="25"/><use href="#am" x="200" y="24"/><use href="#am" x="244" y="25"/><use href="#am" x="288" y="28"/>
+<path d="M84 164H316" stroke="url(#chr)" stroke-width="7"/><path d="M84 164H316" stroke="#dfe9f2" stroke-width="3"/>
+<g id="fl"><path d="M84 176q40 16 66 8-18 12-8 20 12 8 26 0-14 20-34 20-22 0-50 14Z" fill="#fff"/><path d="M84 184q34 14 54 9-16 10-10 17 8 6 18 2-12 12-28 10-16-1-34 9Z" fill="#53c3ff"/><path d="M84 192q24 10 40 8-12 7-8 13-14 2-32 10Z" fill="#fff"/></g><use href="#fl" transform="translate(400) scale(-1 1)"/>
+<path d="M172 176H228q6 0 6 6v18q0 6-6 6H172q-6 0-6-6V182q0-6 6-6Z" fill="url(#chr)"/><text x="200" y="199" text-anchor="middle" font-family="Saira Condensed,Arial Narrow,sans-serif" font-weight="800" font-size="25" fill="#04122e">20</text>
+<rect x="160" y="212" width="80" height="90" rx="9" fill="url(#chr)"/><rect x="167" y="219" width="66" height="78" rx="4" fill="#03070c"/>
+<g fill="url(#chr)"><rect x="168" y="222" width="64" height="7"/><rect x="168" y="233" width="64" height="7"/><rect x="168" y="244" width="64" height="7"/><rect x="168" y="255" width="64" height="7"/><rect x="168" y="266" width="64" height="7"/><rect x="168" y="277" width="64" height="7"/><rect x="168" y="288" width="64" height="6"/></g>
+<g id="hl"><rect x="88" y="258" width="68" height="40" rx="7" fill="url(#chr)"/><rect x="93" y="264" width="27" height="28" rx="5" fill="url(#len)"/><rect x="124" y="264" width="27" height="28" rx="5" fill="url(#len)"/></g><use href="#hl" transform="translate(400) scale(-1 1)"/>
+<path d="M60 302H340q12 0 11 12l-5 38q-2 12-16 12H70q-14 0-16-12l-5-38q-1-12 11-12Z" fill="url(#chr)" stroke="#0008"/>
+<use href="#am" x="76" y="316"/><use href="#am" x="102" y="316"/><use href="#am" x="128" y="316"/><use href="#am" x="272" y="316"/><use href="#am" x="298" y="316"/><use href="#am" x="324" y="316"/>
+<rect x="158" y="314" width="84" height="35" rx="5" fill="#04122e" stroke="#dff1ff" stroke-width="3"/><text x="200" y="341" text-anchor="middle" font-family="Saira Condensed,Arial Narrow,sans-serif" font-weight="800" font-size="30" fill="#7fd0ff">20</text>
+<g fill="none" stroke="url(#chv)" stroke-width="7"><path d="M70 360V288q0-10 10-10M330 360V288q0-10-10-10"/></g>
+<g class="beam"><ellipse cx="122" cy="278" rx="150" ry="84" fill="url(#glow)"/><ellipse cx="278" cy="278" rx="150" ry="84" fill="url(#glow)"/></g></svg>
+
+</div></div>
+
+<style>
+#dash{background:radial-gradient(#1c1c20 1px,transparent 1.6px) 0 0/6px 6px,linear-gradient(#26262b,#0c0c0f 30%);border-top:4px solid #b9c1c8;box-shadow:0 -14px 30px #000;position:relative;z-index:4}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:14px;max-width:560px;margin:auto}
+.two button{position:relative;aspect-ratio:1;min-height:0;border:0;padding:0;background:none;font:800 clamp(21px,6vw,30px)/1 var(--big);transition:transform .15s}
+.two button::before,.two button::after{content:"";position:absolute;z-index:-1}
+.two{isolation:isolate}.two button{isolation:isolate}
+.two button::before{inset:4%;border-radius:50%;background:conic-gradient(#f6f8fa,#6b747c,#e8edf0,#4a525a,#f6f8fa,#6b747c,#dfe5e9,#4a525a,#f6f8fa);box-shadow:0 10px 22px #000c,inset 0 0 0 5px #0009}
+.two span{position:absolute;display:grid;place-items:center;text-align:center}
+#leave span{inset:18%;transform:rotate(45deg);border-radius:12px;background:linear-gradient(135deg,#ffe96b,#ffc400 45%,#c98800);color:#1a1200;box-shadow:inset 2px 2px 3px #fff9,inset -4px -4px 8px #7a4f00aa,0 8px 14px #000b}
+#leave b{transform:rotate(-45deg);font-weight:800;width:120%}
+#back span{inset:12%;background:linear-gradient(160deg,#ff6a5c,#e01212 45%,#8c0000);clip-path:polygon(29% 0,71% 0,100% 29%,100% 71%,71% 100%,29% 100%,0 71%,0 29%);color:#fff}#back b{font-weight:800}
+.two button:disabled span{filter:saturate(.45) brightness(.5)}.two button:disabled b{color:#fff;filter:brightness(1.9)}
+.two button:not(:disabled){filter:drop-shadow(0 0 16px #ffc40066)}#back:not(:disabled){filter:drop-shadow(0 0 16px #ff2a1a88)!important}
+.two button:not(:disabled):active{transform:scale(.94)}
+#own{background:#fff;color:#111;border-radius:14px;padding:18px;max-width:560px;margin:0 auto 22px}#own[hidden]{display:none}#own label{color:#111;font-weight:600}#own input{background:#fff;color:#111;border:2px solid #111}#ogo{background:#111;color:#7fd0ff;border:0;min-height:52px;font-size:18px}
+#sync{text-align:center;font-weight:600;margin-bottom:16px}body.view .two,body.view #lf,body.view #of,body.view #tadd,body.view .list button{display:none}body.view .gs{margin-top:0}
+.gs{display:grid;grid-template-columns:1fr 1fr;gap:clamp(8px,3vw,40px);max-width:820px;margin:30px auto 0}
+.g{text-align:center}.g svg{width:100%;display:block;filter:drop-shadow(0 8px 14px #000)}.g p{font-weight:600;margin-top:4px}
+.needle{transition:transform 1.1s cubic-bezier(.3,1.5,.5,1)}
+#pace{margin-top:26px}.bar{position:relative;height:24px;border-radius:5px;background:repeating-linear-gradient(90deg,#2b2b31 0 calc(4% - 3px),transparent calc(4% - 3px) 4%)}
+.bar i{position:absolute;inset:0;background:repeating-linear-gradient(90deg,var(--home) 0 calc(4% - 3px),transparent calc(4% - 3px) 4%);clip-path:inset(0 calc(100% - var(--w,0%)) 0 0)}.bar b{position:absolute;top:-6px;bottom:-6px;width:4px;margin-left:-2px;background:#fff}
+.keys{display:flex;flex-wrap:wrap;gap:4px 20px;margin-top:10px}
+</style>
+<section class="band" id="dash"><div class="in"><form id="own" hidden><h2 id="oh"></h2><p id="op"></p><label>Your code<input id="code" type="password" autocomplete="current-password" maxlength="60"></label><p id="oerr" role="alert"></p><button id="ogo"></button></form>
+<p id="sync" role="status" hidden></p><div class="two"><button id="leave" disabled><span><b>Leave<br>on trip</b></span></button><button id="back" disabled><span><b>Returned<br>from trip</b></span></button></div>
+<div class="gs"><div class="g"><svg id="g1" viewBox="0 0 200 200" role="img" aria-label="Days off left"></svg><p>Days off left</p></div>
+<div class="g"><svg id="g2" viewBox="0 0 200 200" role="img" aria-label="Current stretch"></svg><p id="g2l">Trip day</p></div></div>
+<div id="pace"><div class="bar"><i id="pu"></i><b id="pm" style="left:0"></b></div><div class="keys" id="pk"></div></div></div></section>
+
+<style>
+#pay{background:linear-gradient(#8fd6ff,#3ba3ff);color:#001228}#pay .soft{color:#00264f}
+.top{display:grid;gap:26px}@media(min-width:760px){.top{grid-template-columns:1fr 1fr;gap:48px}}
+#yp{display:flex;gap:2px;margin:12px 0 10px;padding:9px;background:#0b0b0d;border-radius:10px;box-shadow:inset 0 0 0 3px #8d959c,0 6px 14px #00336faa;font-size:clamp(24px,calc(80vw / var(--n,6)),62px)}
+#yp span{flex:1 1 0;text-align:center;padding:.14em 0;color:#fff;background:linear-gradient(#050505,#3b3b41 46%,#18181b 54%,#050505);border-radius:4px}#yp .p{flex:.42 1 0;background:none}
+.kv{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-top:2px solid #00122833}.kv b{font:800 24px/1.2 var(--big)}
+form{display:grid;gap:12px;align-content:start}
+#pay label{color:#001228;font-weight:600}#pay input{background:#f2faff;color:#001228;border:2px solid #001228}#rate{font:800 32px/1 var(--big);min-height:60px}#rate::placeholder{color:#45617c}
+#cut{font-size:18px;font-weight:600}#addload{background:#111114;color:#7fd0ff;border:0;min-height:54px;font-size:19px}
+#mo{display:grid;grid-template-columns:repeat(12,1fr);gap:4px;height:140px;margin-top:28px}
+#mo div{display:flex;flex-direction:column;justify-content:flex-end;text-align:center;font-size:13px;font-weight:600}#mo i{display:block;background:#001228;border-radius:3px 3px 0 0;min-height:3px}#mo .z i{background:#00122844}
+.list{list-style:none;margin:18px 0 0;padding:0}.list li{display:grid;grid-template-columns:1fr auto auto;gap:12px;align-items:center;border-top:1px solid var(--line);padding:11px 0}
+#pay .list li{border-color:#00122855}.list b{font:800 23px/1.15 var(--big);display:block}.list small{font-size:14px}#pay .list button,#lmore{background:#001228;color:#fff;border:0}
+</style>
+<section class="band" id="pay"><div class="in"><div class="top"><div>
+<h2 id="yl">Your pay this year</h2><p class="num" id="yp"></p><p class="soft" id="ys">Add a load and your cut shows here.</p>
+<div style="margin-top:16px"><div class="kv"><span>This trip</span><b id="kt">$0</b></div><div class="kv"><span>This month</span><b id="km">$0</b></div><div class="kv"><span>Average per load</span><b id="kl">None yet</b></div><div class="kv"><span>Average per day on the road</span><b id="kd">None yet</b></div></div></div>
+<form id="lf"><h3 style="font-size:28px">Add a load</h3><label>Load rate<input id="rate" inputmode="decimal" placeholder="$0" autocomplete="off"></label><p id="cut" aria-live="polite"></p><button id="addload" disabled>Add load</button></form></div>
+<div id="mo" role="img" aria-label="Pay by month"></div><ul class="list" id="ll"></ul><button id="lmore" hidden>Show all loads</button></div></section>
+
+<style>
+#yr{display:grid;gap:3px;margin-top:18px}.m{display:grid;grid-template-columns:34px repeat(31,1fr);gap:clamp(1px,.4vw,3px);align-items:center;font-size:14px;font-weight:600}
+.m i{height:clamp(15px,2.4vw,22px);background:#222228;border-radius:2px}.m .r{background:linear-gradient(#a6e0ff,#1e90ff)}.m .h{background:var(--home);border-radius:50%}.m .t{outline:2px solid #fff;outline-offset:1px}
+.dot{display:inline-block;width:12px;height:12px;margin-right:6px;background:var(--road);border-radius:2px}.dot.h{background:var(--home);border-radius:50%}
+#rule{display:grid;gap:9px;margin-top:16px}#rule div{display:grid;grid-template-columns:108px 1fr;gap:8px;align-items:center}#rule span{display:flex;height:36px}#rule i{background:linear-gradient(#a6e0ff,#1e90ff)}#rule u{text-decoration:none;background:var(--home);color:#02240f;font-weight:600;padding:5px 8px;white-space:nowrap;min-width:max-content}
+.split{display:grid;gap:36px}@media(min-width:760px){.split{grid-template-columns:1fr 1fr;gap:56px}}
+</style>
+<section class="band"><div class="in"><h2 id="yh">Your year</h2><div class="keys"><span><i class="dot"></i>On the road</span><span><i class="dot h"></i>Off</span></div><div id="yr" role="img" aria-label="Calendar of days on the road and days off. The trip log lists the same trips."></div></div></section>
+<section class="band" style="background:var(--panel);border-top:3px solid #b9c1c8"><div class="in split"><div><h2>Trip log</h2><ul class="list" id="tl"></ul><button id="tadd" style="margin-top:14px">Add a past trip</button></div>
+<div><h2>What a trip earns you</h2><div id="rule"></div></div></div><div class="in"><button id="sin" hidden style="margin-top:36px">Driver sign in</button></div></section>
+
+<style>
+dialog{background:#17171b;color:var(--ink);border:2px solid #b9c1c8;border-radius:14px;width:min(420px,calc(100vw - 32px));padding:20px}dialog::backdrop{background:#000c}
+#toast{position:fixed;left:16px;right:16px;bottom:18px;margin:auto;max-width:460px;background:#fff;color:#111;border-radius:10px;padding:10px 10px 10px 16px;display:flex;align-items:center;justify-content:space-between;gap:10px;z-index:9;font-weight:600}#toast[hidden]{display:none}#toast button{background:#111;color:#fff}
+.acts{display:flex;gap:10px;flex-wrap:wrap}#dsave{background:#7fd0ff;color:#001228;border:0}
+</style>
+<dialog id="dlg"><form id="df"><h3 id="dh" style="font-size:28px"></h3><div id="dt" style="display:grid;gap:12px"><label>Left<input id="dleave" type="date"></label><label>Got back, blank if still out<input id="dback" type="date"></label></div>
+<div id="dl" style="display:grid;gap:12px"><label>Load rate<input id="drate" inputmode="decimal"></label></div>
+<p id="derr" role="alert"></p><div class="acts"><button id="dsave">Save</button><button type="button" id="dx">Cancel</button><button type="button" id="ddel">Delete</button></div></form></dialog>
+<div id="toast" role="status" hidden><span id="tt"></span><button id="tu">Undo</button></div>
+
+<script>{
+const $=i=>document.getElementById(i),T=(i,s)=>$(i).textContent=s;
+const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt()+';');
+// dates are whole-day numbers so time zones and DST never shift a count
+const D=86400000,day=(y,m,d)=>Date.UTC(y,m,d)/D,today=()=>{const n=new Date;return day(n.getFullYear(),n.getMonth(),n.getDate())};
+const iso=n=>new Date(n*D).toISOString().slice(0,10),un=s=>/^\d{4}-\d\d-\d\d$/.test(s||'')?Date.parse(s)/D:null;
+const F=(n,o)=>new Intl.DateTimeFormat('en-US',{timeZone:'UTC',...o}).format(n*D),sd=n=>F(n,{month:'short',day:'numeric'}),wd=n=>F(n,{weekday:'short',month:'short',day:'numeric'});
+const yearOf=n=>new Date(n*D).getUTCFullYear(),pl=(n,w)=>n+' '+w+(n===1?'':'s'),r1=n=>Math.round(n*10)/10;
+const usd=c=>(c/100).toLocaleString('en-US',{style:'currency',currency:'USD',minimumFractionDigits:c%100?2:0,maximumFractionDigits:2});
+const cents=s=>{const m=/^(\d*\.?\d*)(k?)$/i.exec(String(s).replace(/[$,\s]/g,'')),v=m&&/\d/.test(m[1])?Math.round(+m[1]*(m[2]?1000:1)*100):0;return v<=1e9?v:0};
+const START=2027;
+const of=(l,x)=>l.trip?l.trip===x.id:l.date>=x.leave&&(!x.back||l.date<=x.back);
+let S={trips:[],loads:[],pays:[],set:{}},ready=0,busy=0,all=0,store,undo,edit,tm;
+const allow=()=>+S.set.allow||100,pct=()=>+S.set.pct||30,cut=l=>Math.round(l.rate*l.pct/100);
+
+function calc(t){
+ const Y=Math.max(START,yearOf(t)),a=day(Y,0,1),len=day(Y+1,0,1)-a,A=allow(),trips=[...S.trips].sort((x,y)=>x.leave.localeCompare(y.leave));
+ const road=new Set;trips.forEach(x=>{const e=x.back?un(x.back):t;for(let i=un(x.leave);i<=e;i++)road.add(i)});
+ const n=Math.max(0,t-a+1);let used=0;for(let i=a;i<=t;i++)if(!road.has(i))used++;
+ const open=trips.find(x=>!x.back),q=A/len,behind=n*q-used,k=Math.min(behind/(1-q),A-used,len-n),done=trips.filter(x=>x.back),last=done.at(-1);
+ return{t,Y,a,len,A,trips,road,n,used,open,q,behind,k,done,last}
+}
+function gauge(id,v,max,big,sub,col,marks,mark){
+ const an=x=>-135+270*Math.max(0,Math.min(1,x/max)),pt=(r,g)=>{g=(g-90)*Math.PI/180;return[(100+r*Math.cos(g)).toFixed(1),(100+r*Math.sin(g)).toFixed(1)]},arc=(r,p,q)=>`M${pt(r,p)}A${r} ${r} 0 ${q-p>180?1:0} 1 ${pt(r,q)}`;
+ let s=`<defs><linearGradient id="${id}b" x2="1" y2="1"><stop stop-color="#fff"/><stop offset=".3" stop-color="#8a949d"/><stop offset=".5" stop-color="#23282d"/><stop offset=".72" stop-color="#d5dce1"/><stop offset="1" stop-color="#59626a"/></linearGradient><radialGradient id="${id}f"><stop stop-color="#26262c"/><stop offset="1" stop-color="#030304"/></radialGradient><linearGradient id="${id}g" x2="0" y2="1"><stop stop-color="#fff" stop-opacity=".28"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient></defs>
+ <circle cx="100" cy="100" r="98" fill="url(#${id}b)"/><circle cx="100" cy="100" r="88" fill="#000"/><circle cx="100" cy="100" r="85" fill="url(#${id}f)"/><path d="${arc(77,-135,135)}" stroke="#36363d" stroke-width="8" fill="none"/>`;
+ if(v>0)s+=`<path d="${arc(77,-135,an(v))}" stroke="${col}" stroke-width="14" opacity=".25" fill="none"/><path d="${arc(77,-135,an(v))}" stroke="${col}" stroke-width="8" fill="none"/>`;
+ for(let i=0;i<=20;i++){const g=-135+13.5*i;s+=`<path d="M${pt(70,g)}L${pt(i%5?65:58,g)}" stroke="#fff" stroke-width="${i%5?1.4:3}"/>`}
+ marks.forEach((m,i)=>{const[x,y]=pt(46,-135+270*i/(marks.length-1));s+=`<text x="${x}" y="${+y+5}" text-anchor="middle" font-size="14" font-weight="600" fill="#fff">${m}</text>`});
+ if(mark>0)s+=`<path d="M${pt(82,an(mark))}L${pt(64,an(mark))}" stroke="#fff" stroke-width="5"/>`;
+ const old=$(id).dataset.a||-135;$(id).dataset.a=an(v);
+ s+=`<g class="needle" style="transform-origin:100px 100px;transform:rotate(${old}deg)"><path d="M96.5 112 99 30h2L103.500 112Z" fill="#ff3b30"/></g><circle cx="100" cy="100" r="11" fill="url(#${id}b)"/><circle cx="100" cy="100" r="6" fill="#111"/><text x="100" y="151" text-anchor="middle" font-family="Saira Condensed,Arial Narrow,sans-serif" font-weight="800" font-size="40" fill="#fff">${big}</text><text x="100" y="169" text-anchor="middle" font-size="13" fill="#fff">${sub}</text><path d="M22 84a80 80 0 0 1 156 0q-78-34-156 0Z" fill="url(#${id}g)"/>`;
+ $(id).innerHTML=s;$(id).setAttribute('aria-label',big+' '+sub);requestAnimationFrame(()=>requestAnimationFrame(()=>{const e=$(id).querySelector('.needle');if(e)e.style.transform=`rotate(${an(v)}deg)`}))
+}
+// pay odometer
+function odo(c){const s=usd(c);$('yp').style.setProperty('--n',s.replace(/[$,.]/g,'').length+1.6);$('yp').setAttribute('role','img');$('yp').setAttribute('aria-label',s);$('yp').innerHTML=[...s].map(x=>`<span class="${/\d/.test(x)?'':'p'}">${x}</span>`).join('')}
+// night highway
+const scene=(()=>{const c=$('sky'),x=c.getContext('2d'),still=matchMedia('(prefers-reduced-motion:reduce)').matches;let w,h,o=0,k=0,on=false,last=0,vis=true;
+ const rnd=(s=>()=>(s=s*16807%2147483647)/2147483647)(77),stars=Array.from({length:110},()=>[rnd(),rnd()*.5,rnd()*1.3+.4]),city=Array.from({length:46},()=>[rnd(),rnd()*.075+.02,rnd()*.028+.014]),win=Array.from({length:150},()=>[rnd(),rnd(),rnd()]);
+ function paint(){if(!w||!h)return;const H=h*.58,cx=w/2,road=document.body.classList.contains('road');let g=x.createLinearGradient(0,0,0,H);(road?[[0,'#03040b'],[.55,'#0b1533'],[.85,'#3a1c55'],[1,'#b0402f']]:[[0,'#0a1430'],[.45,'#3b2a63'],[.75,'#c4553c'],[1,'#ffc25a']]).forEach(a=>g.addColorStop(...a));x.fillStyle=g;x.fillRect(0,0,w,H+1);
+  x.fillStyle='#fff';for(const[a,b,r]of stars){x.globalAlpha=(1-b*1.7)*(road?.9:.45);x.fillRect(a*w,b*h,r,r)}x.globalAlpha=1;
+  g=x.createRadialGradient(cx,H,0,cx,H,w*.75);g.addColorStop(0,road?'#ff8a3a99':'#fff0b0dd');g.addColorStop(1,'#ff7a0000');x.fillStyle=g;x.fillRect(0,0,w,H);
+  x.fillStyle=road?'#120f22':'#3a1f3c';x.beginPath();x.moveTo(0,H);[[0,.13],[.1,.2],[.2,.11],[.31,.17],[.42,.06],[.58,.05],[.7,.15],[.82,.22],[.93,.12],[1,.17]].forEach(([a,b])=>x.lineTo(a*w,H-b*h));x.lineTo(w,H);x.fill();
+  x.fillStyle='#07070d';city.forEach(([a,b,d])=>x.fillRect(a*w,H-b*h,d*w+2,b*h));x.fillStyle='#ffd27a';win.forEach(([a,b,d],i)=>{const t=city[i%46];if(d>.35)x.fillRect(t[0]*w+a*t[2]*w,H-b*t[1]*h,1.6,1.6)});
+  g=x.createLinearGradient(0,H,0,h);g.addColorStop(0,'#1a1416');g.addColorStop(1,'#060607');x.fillStyle=g;x.fillRect(0,H,w,h-H);
+  const z=t=>H+(h-H)*t*t,X=(u,t)=>cx+u*w*(.05+t*t*1.25);
+  const quad=(u1,u2,a,b,col)=>{x.fillStyle=col;x.beginPath();x.moveTo(X(u1,a),z(a));x.lineTo(X(u2,a),z(a));x.lineTo(X(u2,b),z(b));x.lineTo(X(u1,b),z(b));x.fill()};
+  quad(-.62,.62,0,1.02,'#101013');quad(-.6,-.585,0,1.02,'#fff');quad(.585,.6,0,1.02,'#fff');
+  for(let i=0;i<9;i++){const a=(i+o)/9,b=Math.min(1.02,a+.055);quad(-.335,-.32,a,b,'#ffd35c');quad(.32,.335,a,b,'#ffd35c');for(const s of[-1,1]){const r=1+a*3;x.fillStyle='#ff9d1c';x.fillRect(X(s*.68,a)-r/2,z(a)-r*5,r,r*2)}}
+  if(road)for(let i=0;i<12;i++){const t=(win[i][0]+k*(.7+win[i][1]*.5))%1,e=Math.min(1,t+.12+t*.2);x.globalAlpha=.15+t*.75;quad(-.86-win[i][2]*.4,-.85-win[i][2]*.4,t,e,'#fff4d0');quad(.86+win[i][1]*.4,.87+win[i][1]*.4,1-t,Math.max(0,1-t-.12),'#ff2a1f');x.globalAlpha=1}
+  g=x.createLinearGradient(0,h*.8,0,h);g.addColorStop(0,'#0000');g.addColorStop(1,'#000c');x.fillStyle=g;x.fillRect(0,h*.8,w,h*.2)}
+ function loop(t){if(!on)return;const d=Math.min(50,t-last);last=t;k+=d/520;o=k%1;if(vis&&!document.hidden)paint();requestAnimationFrame(loop)}
+ function size(){const d=Math.min(2,devicePixelRatio||1),b=c.getBoundingClientRect();w=b.width;h=b.height;c.width=w*d;c.height=h*d;x.setTransform(d,0,0,d,0,0);paint()}
+ const heroSize=new ResizeObserver(size);heroSize.observe(c);const heroSeen=new IntersectionObserver(e=>vis=e[0].isIntersecting);heroSeen.observe(c);
+ return()=>{const go=document.body.classList.contains('road')&&!still;if(go&&!on){on=true;last=performance.now();requestAnimationFrame(loop)}else if(!go){on=false;if(w)paint()}}})();
+function draw(){
+ if(!ready)return;
+ const c=calc(today()),{t,A,k,used,open,behind}=c,pre=c.n===0,kd=Math.max(0,Math.round(k)),rest=Math.max(0,c.a+c.len-1-t);
+ document.body.className=open?'road':'home';mode();scene();$('leave').disabled=busy||!!open;$('back').disabled=busy||!open;
+ const td=open?Math.max(1,t-un(open.leave)+1):0,hd=c.last?Math.max(0,t-un(c.last.back)):c.n;
+ const who=S.set.name?String(S.set.name).trim().split(/\s+/)[0].slice(0,16)+': ':'';T('stat',who+(open?`On the road, day ${td}`:c.last||!pre?`Home, ${hd?pl(hd,'day')+' off':'just got back'}`:'Parked and ready'));
+ let h,w;
+ if(pre){h=`${A} days off start Jan 1`;w=`${pl(c.a-t,'day')} to go. You can log trips and loads now; days off count from January 1, ${c.Y}.`}
+ else if(used>=A){h='Days off all used';w=used>A?`You're ${pl(used-A,'day')} over your ${A} for ${c.Y}.`:`That's all ${A} for ${c.Y}.`}
+ else if(open){h=kd?`${pl(kd,'day')} off earned`:'Keep rolling';w=kd?`Come home today, stay off through ${wd(t+kd)}.`:behind<-1?`You've taken ${r1(-behind)} more days off than your pace, so this trip is catching you up.`:'Your next days off build up as this trip goes on.'}
+ else if(kd){h=`Head out ${wd(t+kd+1)}`;w=kd>=rest?`You can stay home the rest of ${c.Y}.`:`${pl(kd,'more day')} at home and you're right on pace.`}
+ else{h='Time to roll';w=behind<-2?`You've taken ${r1(-behind)} more days off than your pace. A longer trip evens it out.`:'Right on pace. The next trip earns your next days off.'}
+ if(!pre&&rest<=31&&used<A&&!(kd>=rest&&!open))w+=` You still have ${pl(A-used,'day')} off to use by December 31.`;
+ T('next',h);T('why',w);
+ const left=Math.max(0,A-used);
+ gauge('g1',left,A,left,'of '+A,'#2fe38d',[0,'','½','','F']);
+ if(open){const m=Math.max(14,Math.ceil(td/7)*7);gauge('g2',td,m,td,td===1?'day out':'days out','#37b4ff',[0,'',m/2,'',m]);T('g2l','This trip')}
+ else{const tot=hd+kd,m=Math.max(8,Math.ceil(tot/4)*4);gauge('g2',hd,m,hd,kd?`of ${tot} days off`:hd===1?'day off':'days off','#2fe38d',[0,'',m/2,'',m],kd?tot:0);T('g2l','This time home')}
+ const earned=c.n*c.q;$('pu').style.setProperty('--w',Math.min(100,used/A*100)+'%');$('pm').style.left=Math.min(100,earned/A*100)+'%';
+ T('pk','');[`${used} taken`,`${r1(earned)} earned so far (white line)`,c.n>=90&&c.done.filter(x=>un(x.back)>=c.a).length>2?`Heading for about ${Math.round(used/c.n*c.len)} by year end`:''].filter(Boolean).forEach(x=>{const s=document.createElement('span');s.textContent=x;$('pk').append(s)});
+ // pay
+ const y=yearOf(t),mo=new Date(t*D).getUTCMonth(),L=[...S.loads].sort((p,q)=>q.date.localeCompare(p.date)||q.id.localeCompare(p.id)),yl=L.filter(l=>+l.date.slice(0,4)===y),sum=a=>a.reduce((s,l)=>s+cut(l),0),gross=yl.reduce((s,l)=>s+l.rate,0);
+ T('yl',`${document.body.classList.contains('view')?'Pay':'Your pay'} in ${y}`);odo(sum(yl));T('ys',yl.length?`From ${usd(gross)} in rates on ${pl(yl.length,'load')}`:'Add a load and your cut shows here.');
+ const cur=open||c.last,inT=l=>of(l,cur);$('kt').previousSibling.textContent=open||!cur?'This trip':'Last trip';
+ T('kt',usd(cur?sum(L.filter(inT)):0));T('km',usd(sum(yl.filter(l=>+l.date.slice(5,7)===mo+1))));T('kl',yl.length?usd(Math.round(sum(yl)/yl.length)):'None yet');
+ let rd=0;c.road.forEach(d=>{if(yearOf(d)===y&&d<=t)rd++});const tp=sum(yl.filter(l=>c.trips.some(x=>of(l,x))));T('kd',rd&&tp?usd(Math.round(tp/rd)):'None yet');
+ const ms=Array.from({length:12},(_,i)=>sum(yl.filter(l=>+l.date.slice(5,7)===i+1))),mx=Math.max(...ms,1);
+ $('mo').hidden=!yl.length;$('mo').style.display=yl.length?'':'none';$('mo').setAttribute('aria-label','Pay by month: '+ms.map((v,i)=>v?sd(day(y,i,1)).slice(0,3)+' '+usd(v):'').filter(Boolean).join(', '));$('mo').innerHTML=ms.map((v,i)=>`<div class="${v?'':'z'}">${v?(v>=100000?(v>=1e6?Math.round(v/1e5):r1(v/1e5))+'k':Math.round(v/100)):''}<i style="height:${v/mx*72}%"></i>${'JFMAMJJASOND'[i]}</div>`).join('');
+ $('ll').innerHTML=(all?L:L.slice(0,5)).map(l=>`<li><span><b>${usd(cut(l))}</b><small>${esc(l.pct)}% of ${usd(l.rate)}</small></span><small></small><button aria-label="Edit load, ${usd(l.rate)}" data-l="${esc(l.id)}">Edit</button></li>`).join('');
+ $('lmore').hidden=L.length<=5;T('lmore',all?'Show fewer':`Show all ${L.length} loads`);
+ // year map
+ T('yh',`Your ${c.Y}`);let h2='';for(let m=0;m<12;m++){const f=day(c.Y,m,1),e=day(c.Y,m+1,1);h2+=`<div class="m">${sd(f).slice(0,3)}`;for(let d=f;d<e;d++)h2+=`<i class="${d>t?'':c.road.has(d)?'r':'h'}${d===t?' t':''}" title="${sd(d)}"></i>`;h2+='</div>'}$('yr').innerHTML=h2;
+ $('tl').innerHTML=c.trips.length?c.trips.map((x,i)=>{const l=un(x.leave),b=x.back?un(x.back):t,nx=c.trips[i+1],off=x.back?Math.max(0,(nx?un(nx.leave):t+1)-b-1):0,p=sum(L.filter(q=>of(q,x)));
+  return`<li><span><b>${sd(l)} to ${x.back?sd(b):'now'}</b><small>${pl(b-l+1,'day')} out${x.back?`, then ${off} off`:''}</small></span><small>${p?usd(p):''}</small><button aria-label="Edit trip that left ${sd(l)}" data-t="${esc(x.id)}">Edit</button></li>`}).reverse().join(''):'<li><span>No trips yet. Tap Leave on trip when you head out.</span></li>';
+ $('rule').innerHTML=[5,7,10,14,21].map(n=>{const o=n*c.q/(1-c.q);return`<div><b>${n} days out</b><span><i style="width:${n/29*100}%"></i><u style="width:${o/29*100}%">${r1(o)} off</u></span></div>`}).join('');
+pre2()
+}
+function pre2(){const r=cents($('rate').value);T('cut',!r&&$('rate').value.trim()?'Type the rate as a number, like 2500':r?`Your ${pct()}% is ${usd(Math.round(r*pct()/100))}`:`You make ${pct()}% of the rate`);$('addload').disabled=!r||busy||!ready}
+
+// One shared board. Everyone with the link reads it; only phones signed in with the driver's code can change it.
+// A signed-in phone saves here first and sends when there is signal, so nothing is lost on the road.
+const API='https://d503-trucking.issatruestoryofficial.workers.dev/20',KEY='20trucking',ls=(k,v)=>{try{if(v===undefined)return JSON.parse(localStorage[KEY+k]||'null');if(v===null)delete localStorage[KEY+k];else localStorage[KEY+k]=JSON.stringify(v)}catch(e){if(v!==undefined)throw e;return null}};
+function shared(){
+ let tok=ls('-token'),claimed=ls('-claimed'),sending=0,again=0,opening=0,at=ls('-at');
+ const mine=()=>clean(ls('')),q=()=>{const v=ls('-queue');return Array.isArray(v)?v:[]},apply=(v,ops)=>{v={trips:v.trips,loads:v.loads,pays:v.pays,set:v.set||{}};for(const o of ops)v[o.c]=[...v[o.c].filter(x=>x.id!==o.id),...(o.v?[{...o.v,id:o.id}]:[])];return v};
+ const load=()=>{S=tok?mine():claimed?clean(ls('-view')):mine()};
+ const call=async(p,b)=>{const c=new AbortController,t=setTimeout(()=>c.abort(),12000);try{const r=await fetch(API+p,{signal:c.signal,cache:'no-store',...(b?{method:'POST',body:JSON.stringify(b)}:{})});return{status:r.status,...await r.json()}}finally{clearTimeout(t)}};
+ const ui=down=>{document.body.classList.toggle('view',!tok);$('own').hidden=!!tok||!(opening||claimed===false);$('sin').hidden=!!tok||claimed!==true||!!opening;
+  T('oh',claimed?'Driver sign in':'Make this your board');T('op',claimed?'Enter your code to log trips and loads.':'Make up a code only you know, 4 characters or more. Your phone can log things, and everyone else can only look.');T('ogo',claimed?'Sign in':'Save my code');$('code').autocomplete=claimed?'current-password':'new-password';
+  const n=q().length,when=at?new Date(at).toLocaleString('en-US',{month:'short',day:'numeric',hour:'numeric',minute:'2-digit'}):'';
+  const m=tok?(n&&down?`${pl(n,'change')} saved on this phone. ${n===1?'It goes':'They go'} to everyone when you have signal.`:''):claimed?(down?(when?`No signal. Last update ${when}.`:'No signal. Try again in a minute.'):'View only. Updates by itself.'):claimed==null?(down?'No signal. Try again in a minute.':'Loading the board'):'';
+  T('sync',m);$('sync').hidden=!m};
+ mode=()=>{ui(isDown)};let isDown=0;
+ const took=r=>{claimed=r.claimed;ls('-claimed',claimed);at=Date.now();ls('-at',at);const v=clean(r);if(tok)ls('',apply(v,q()));else if(claimed)ls('-view',v);load();isDown=0;ui();draw()};
+ async function sync(){
+  if(sending){again=1;return}sending=1;
+  try{const ops=q().slice(0,500),r=tok&&ops.length?await call('/ops',{token:tok,ops}):await call('/board');
+   if(r.status===401){tok=null;ls('-token',null);opening=1;claimed=true;load();ui();draw();toast('Sign in again to send your changes.')}
+   else if(r.status===200){if(tok&&ops.length){const sent=new Set(ops.map(o=>o.k));ls('-queue',q().filter(o=>!sent.has(o.k)));if(q().length)again=1}took(r)}
+   else throw 0}
+  catch{isDown=1;ui(1)}
+  sending=0;if(again){again=0;sync()}}
+ const change=async(c,id,v)=>{if(!tok)throw 0;const o={k:nid(),c,id,v};const next=apply(mine(),[o]);ls('-queue',[...q(),o]);ls('',next);S=clean(next);sync()};
+ store={put:(c,id,v)=>change(c,id,v),del:(c,id)=>change(c,id,null)};
+ $('sin').onclick=()=>{opening=1;ui(isDown);$('code').focus()};
+ $('own').onsubmit=async e=>{e.preventDefault();const code=$('code').value.trim();if(code.length<4){T('oerr','Use at least 4 characters.');return}T('oerr','');$('ogo').disabled=true;
+  try{const r=await call('/signin',{code});
+   if(r.token){const old=mine(),have=new Set([...r.trips,...r.loads,...r.pays].map(x=>x.id)),had=q();
+    // anything already logged on this phone goes up to the board
+    if(!had.length)ls('-queue',['trips','loads','pays'].flatMap(c=>old[c].filter(x=>!have.has(x.id)).map(({id,...v})=>({k:nid(),c,id,v}))));
+    tok=r.token;ls('-token',tok);opening=0;$('code').value='';took(r);toast("You're in. Everyone sees what you log.");sync()}
+   else T('oerr',r.error==='wrong'?"That code isn't right.":r.error==='wait'?'Too many tries. Wait an hour and try again.':"That didn't work. Try again.")}
+  catch{T('oerr','No signal. Try again in a minute.')}$('ogo').disabled=false};
+ addEventListener('online',sync);document.addEventListener('visibilitychange',()=>{if(!document.hidden)sync()});setInterval(()=>{if(!document.hidden)sync()},20000);
+ addEventListener('storage',e=>{if(e.key?.startsWith(KEY)){tok=ls('-token');claimed=ls('-claimed');load();ui(isDown);draw()}});
+ load();ui();sync();
+}
+let mode=()=>{};
+const okT=x=>x&&typeof x.id==='string'&&un(x.leave)!=null&&yearOf(un(x.leave))>=2020&&(x.back==null||un(x.back)>=un(x.leave)),okL=x=>x&&typeof x.id==='string'&&typeof x.rate==='number'&&x.rate>0&&typeof x.pct==='number'&&x.pct>0&&x.pct<=100&&un(x.date)!=null;
+const okP=x=>x&&typeof x.id==='string'&&typeof x.amt==='number'&&x.amt>0&&un(x.date)!=null;
+const clean=v=>{const a=(x,f)=>Array.isArray(x)?x.filter(f):[];v=v&&typeof v==='object'?v:{};return{trips:a(v.trips,okT),loads:a(v.loads,okL),pays:a(v.pays,okP),set:v.set&&typeof v.set==='object'&&!Array.isArray(v.set)?v.set:{}}};
+// storage: the artifact's database, or this phone when self-hosted
+async function boot(){
+ if(window.claude?.use){
+  const slow=setTimeout(()=>{if(!ready){T('next',"Can't reach your log");T('why','Check your signal and reopen the app. Nothing saved is lost.')}},10000);
+  const db=await claude.use('db');if(!db){clearTimeout(slow);T('stat','Not connected');T('next','Sign in to use your log');T('why','Open this in the Claude app while signed in and online.');return}
+  store={put:(c,id,v)=>db.doc(c+'/'+id).set(v),del:(c,id)=>db.doc(c+'/'+id).delete()};
+  const got={},ok=k=>{got[k]=1;if(got.trips&&got.loads&&got.settings){ready=1;clearTimeout(slow)}draw()},bad=()=>{if(!ready){T('next',"Can't open your log");T('why','Close the app and open it again.')}else toast('Lost connection. Reopen the app.')};
+  for(const k of['trips','loads','pays'])db.collection(k).onSnapshot(s=>{const v=s.docs.map(d=>({...d.data(),id:d.id})).filter({trips:okT,loads:okL,pays:okP}[k]);if(s.metadata?.fromCache&&!v.length&&!got[k])return;S[k]=v;ok(k)},bad);
+  db.doc('settings/main').onSnapshot(s=>{if(s.metadata?.fromCache&&!s.exists&&!got.settings)return;S.set=s.exists?s.data():{};ok('settings')},bad)
+ }else{
+  shared();
+  ready=1;draw();hosted()
+ }
+}
+async function act(fn,msg,un_){if(busy||!ready)return false;busy=1;draw();let ok=true;try{await fn();toast(msg,un_)}catch(e){ok=false;toast(window.claude?.use?"That didn't save. Check your signal and try again.":"That didn't save. Your phone's storage may be full.")}busy=0;draw();return ok}
+function toast(m,u){T('tt',m);undo=u;$('tu').hidden=!u;$('toast').hidden=false;clearTimeout(tm);tm=setTimeout(()=>$('toast').hidden=true,u?9000:5000)}
+const strip=({id,...v})=>v,put=(c,x)=>store.put(c,x.id,strip(x)),nid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+$('tu').onclick=()=>{const u=undo;undo=null;if(u)act(u,'Undone')};
+$('leave').onclick=()=>{const c=calc(today());if(c.open)return;if(c.last&&un(c.last.back)>c.t){toast('Your last trip ends in the future. Fix it in the trip log.');return}const x={id:nid(),leave:iso(c.t),back:null};act(()=>put('trips',x),'Left today. Drive safe.',()=>store.del('trips',x.id))};
+$('back').onclick=()=>{const c=calc(today()),o=c.open;if(o)act(()=>put('trips',{...o,back:iso(c.t)}),'Welcome home.',()=>put('trips',o))};
+$('rate').oninput=pre2;
+$('lf').onsubmit=async e=>{e.preventDefault();const r=cents($('rate').value);if(!r)return;const x={id:nid(),rate:r,pct:pct(),date:iso(today()),trip:(c=>(c.open||c.last)?.id||null)(calc(today()))};
+ if(await act(()=>put('loads',x),`${usd(cut(x))} added`,()=>store.del('loads',x.id))){$('lf').reset();pre2()}};
+$('lmore').onclick=()=>{all=!all;draw()};
+function open_(kind,x){edit={kind,x};T('derr','');$('dt').style.display=kind==='trips'?'grid':'none';$('dl').style.display=kind==='loads'?'grid':'none';$('ddel').hidden=!x;T('dh',(x?'Edit ':'Add ')+(kind==='trips'?'trip':'load'));
+ $('dleave').value=x?.leave||'';$('dback').value=x?.back||'';$('drate').value=x?.rate?x.rate/100:'';$('dlg').showModal()}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-t],[data-l]');if(!b)return;const k=b.dataset.t?'trips':'loads',x=S[k].find(q=>q.id===(b.dataset.t||b.dataset.l));if(x)open_(k,x)});
+$('tadd').onclick=()=>open_('trips');$('dx').onclick=()=>$('dlg').close();
+$('ddel').onclick=async()=>{const{kind,x}=edit;$('dlg').close();act(()=>store.del(kind,x.id),'Deleted',()=>put(kind,x))};
+$('df').onsubmit=async e=>{e.preventDefault();const{kind,x}=edit,t=today();let n;
+ if(kind==='trips'){const l=un($('dleave').value),b=$('dback').value?un($('dback').value):null,err=l==null?'Pick the day you left.':yearOf(l)<2020?'Check the year.':l>t||b>t?"Dates can't be in the future.":b!=null&&b<l?'You got back before you left. Check the dates.':S.trips.some(o=>o.id!==x?.id&&(b==null&&!o.back||l<(o.back?un(o.back):t+1)&&(b??t+1)>un(o.leave)))?'That overlaps another trip.':'';if(err){T('derr',err);return}n={...x,id:x?.id||nid(),leave:iso(l),back:b==null?null:iso(b)}}
+ else{const r=cents($('drate').value);if(!r){T('derr','Enter the load rate.');return}n={...x,rate:r}}
+ $('dlg').close();act(()=>put(kind,n),'Saved',x?()=>put(kind,x):()=>store.del(kind,n.id))};
+// self-hosted copy: every driver has their own log on their own phone
+function hosted(){
+ if('serviceWorker'in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
+ navigator.storage?.persist?.().catch(()=>{});
+}
+let seen=today();const tick=()=>{if(today()!==seen){seen=today();draw()}};setInterval(tick,30000);document.addEventListener('visibilitychange',tick);
+const hot=window.claude?.hot;hot?.snapshot?.(()=>({r:$('rate').value}));
+hot?.ready?.(d=>{if(d?.r!=null){$('rate').value=d.r;pre2()}});
+boot();
+}</script></body></html>

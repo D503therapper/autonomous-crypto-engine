@@ -67,7 +67,7 @@ export class Board {
   }
 }
 // one board a driver, each with its own code: /board is D503's, /20/board is 20's
-export const BOARDS = { "": "gold-trans", "/20": "gold-trans-20" };
+export const BOARDS = { "": "gold-trans", "/20": "gold-trans-20", "/test": "deploy-check" };
 export const boardOf = (path) => { const m = /^(\/\w+)?(\/(?:board|signin|ops|reset))$/.exec(path), n = m && BOARDS[m[1] ?? ""]; return n ? { name: n, path: m[2] } : null; };
 export default {
   async fetch(req, env) {

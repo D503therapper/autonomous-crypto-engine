@@ -37,5 +37,14 @@ jobs:
           test -n "$url"
           for i in 1 2 3 4 5 6; do curl -fsS "$url/board" -o /tmp/b.json && break; sleep 5; done
           jq -e 'has("claimed")' /tmp/b.json >/dev/null && echo "board is up at $url"
+          # the live check, on its own test board: sign in, save, read back, refuse a stranger, clear the code
+          t="$url/test"; post() { curl -sS -X POST -d "$2" "$t$1"; }
+          for i in 1 2 3 4 5 6 7 8; do post /reset "{\"key\":\"$key\"}" | jq -e .ok >/dev/null 2>&1 && break; sleep 5; done
+          tok=$(post /signin "{\"code\":\"check-$RANDOM$RANDOM\"}" | jq -r .token)
+          post /ops "{\"token\":\"$tok\",\"ops\":[{\"c\":\"pays\",\"id\":\"chk\",\"v\":{\"amt\":25000,\"date\":\"2027-01-01\"}}]}" | jq -e '.pays[0].amt==25000' >/dev/null
+          curl -fsS "$t/board" | jq -e '.claimed and .pays[0].amt==25000' >/dev/null
+          post /ops '{"token":"stranger","ops":[]}' | jq -e '.error=="signin"' >/dev/null
+          post /reset "{\"key\":\"$key\"}" | jq -e .ok >/dev/null
+          echo "live check passed: saves, reads back, refuses a stranger"
           case "$RESET" in d503) p="" ;; 20) p="/20" ;; *) exit 0 ;; esac
           curl -fsS -X POST -d "{\"key\":\"$key\"}" "$url$p/reset"
