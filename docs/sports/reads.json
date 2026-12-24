@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-23T23:38Z",
+ "updated": "2026-12-24T00:21Z",
  "games": [
   {
    "id": "ncaab:401920874",
@@ -122,186 +122,105 @@
    "lean": null
   },
   {
-   "id": "nba:401910177",
+   "id": "nba:401910174",
    "league": "nba",
    "emoji": "\ud83c\udfc0",
-   "h1": {
-    "team": "Heat",
-    "p": 0.635,
-    "tie": 0.034,
-    "name": "1st half"
-   },
    "sport": "NBA",
    "season": "regular season",
-   "start": "2026-12-24T00:30Z",
-   "away": "Bulls",
-   "home": "Heat",
-   "why": "coin_flip",
+   "start": "2026-12-24T00:00Z",
+   "away": "Cavaliers",
+   "home": "Wizards",
+   "h1": null,
+   "why": "started",
+   "done": false,
    "board": null,
-   "lean": {
-    "team": "Heat",
-    "opp": "Bulls",
-    "market": "spread",
-    "line": -8.5,
-    "odds": -115,
-    "p": 0.5,
-    "win_p": 0.721,
-    "reasons": [
-     "the stronger team"
-    ]
-   }
+   "lean": null
   },
   {
-   "id": "nba:401910178",
+   "id": "nba:401910173",
    "league": "nba",
    "emoji": "\ud83c\udfc0",
-   "h1": {
-    "team": "Knicks",
-    "p": 0.628,
-    "tie": 0.034,
-    "name": "1st half"
-   },
    "sport": "NBA",
    "season": "regular season",
-   "start": "2026-12-24T00:30Z",
-   "away": "Jazz",
-   "home": "Knicks",
-   "why": "coin_flip",
+   "start": "2026-12-24T00:00Z",
+   "away": "Hornets",
+   "home": "Magic",
+   "h1": null,
+   "why": "started",
+   "done": false,
    "board": null,
-   "lean": {
-    "team": "Knicks",
-    "opp": "Jazz",
-    "market": "spread",
-    "line": -8.5,
-    "odds": -108,
-    "p": 0.5,
-    "win_p": 0.712,
-    "reasons": [
-     "the stronger team"
-    ]
-   }
+   "lean": null
+  },
+  {
+   "id": "nba:401910172",
+   "league": "nba",
+   "emoji": "\ud83c\udfc0",
+   "sport": "NBA",
+   "season": "regular season",
+   "start": "2026-12-24T00:00Z",
+   "away": "Pistons",
+   "home": "Hawks",
+   "h1": null,
+   "why": "started",
+   "done": false,
+   "board": null,
+   "lean": null
+  },
+  {
+   "id": "ncaab:401911194",
+   "league": "ncaab",
+   "emoji": "\ud83c\udfc0",
+   "sport": "College Basketball",
+   "season": "regular season",
+   "start": "2026-12-24T00:00Z",
+   "away": "SE Louisiana",
+   "home": "Dayton",
+   "h1": null,
+   "why": "started",
+   "done": false,
+   "board": null,
+   "lean": null
+  },
+  {
+   "id": "ncaab:401920863",
+   "league": "ncaab",
+   "emoji": "\ud83c\udfc0",
+   "sport": "College Basketball",
+   "season": "regular season",
+   "start": "2026-12-24T00:00Z",
+   "away": "WVU Tech",
+   "home": "Marshall",
+   "h1": null,
+   "why": "started",
+   "done": false,
+   "board": null,
+   "lean": null
   },
   {
    "id": "nba:401910179",
    "league": "nba",
    "emoji": "\ud83c\udfc0",
-   "h1": {
-    "team": "Rockets",
-    "p": 0.591,
-    "tie": 0.035,
-    "name": "1st half"
-   },
    "sport": "NBA",
    "season": "regular season",
    "start": "2026-12-24T00:30Z",
    "away": "Rockets",
    "home": "76ers",
+   "h1": null,
    "why": "on_board",
+   "done": false,
    "board": "play",
    "lean": {
-    "team": "Rockets",
-    "opp": "76ers",
+    "team": "76ers",
+    "opp": "Rockets",
     "market": "ml",
     "line": null,
-    "odds": -218,
-    "p": 0.668,
-    "win_p": 0.668,
+    "odds": 181,
+    "p": 0.339,
+    "win_p": 0.339,
     "reasons": [
-     "the stronger team",
-     "sharp money moving this way",
-     "wins inside - the glass / few 3s (beat its price 3 of 3 seasons)"
-    ]
-   }
-  },
-  {
-   "id": "nba:401910176",
-   "league": "nba",
-   "emoji": "\ud83c\udfc0",
-   "h1": {
-    "team": "Spurs",
-    "p": 0.695,
-    "tie": 0.031,
-    "name": "1st half"
-   },
-   "sport": "NBA",
-   "season": "regular season",
-   "start": "2026-12-24T00:30Z",
-   "away": "Spurs",
-   "home": "Nets",
-   "why": "coin_flip",
-   "board": null,
-   "lean": {
-    "team": "Spurs",
-    "opp": "Nets",
-    "market": "spread",
-    "line": -11.5,
-    "odds": -107,
-    "p": 0.5,
-    "win_p": 0.799,
-    "reasons": [
-     "the stronger team",
-     "they just lost Michael Porter Jr. (34.7 minutes a night) to another team - a team short a rotation man falls short of its number for about 10 games"
-    ]
-   }
-  },
-  {
-   "id": "ncaaf:401915245",
-   "league": "ncaaf",
-   "emoji": "\ud83c\udfc8",
-   "h1": {
-    "team": "Oregon St",
-    "p": 0.49,
-    "tie": 0.034,
-    "name": "1st half"
-   },
-   "sport": "College Football",
-   "season": "playoffs",
-   "start": "2026-12-24T00:30Z",
-   "away": "Stanford",
-   "home": "Oregon St",
-   "why": "coin_flip",
-   "board": null,
-   "lean": {
-    "team": "Oregon St",
-    "opp": "Stanford",
-    "market": "ml",
-    "line": null,
-    "odds": -118,
-    "p": 0.508,
-    "win_p": 0.508,
-    "reasons": [
-     "rolling off a blowout win"
-    ]
-   }
-  },
-  {
-   "id": "nba:401910175",
-   "league": "nba",
-   "emoji": "\ud83c\udfc0",
-   "h1": {
-    "team": "Celtics",
-    "p": 0.668,
-    "tie": 0.033,
-    "name": "1st half"
-   },
-   "sport": "NBA",
-   "season": "regular season",
-   "start": "2026-12-24T00:30Z",
-   "away": "Trail Blazers",
-   "home": "Celtics",
-   "why": "coin_flip",
-   "board": null,
-   "lean": {
-    "team": "Celtics",
-    "opp": "Trail Blazers",
-    "market": "spread",
-    "line": -10.5,
-    "odds": -108,
-    "p": 0.5,
-    "win_p": 0.765,
-    "reasons": [
-     "the stronger team"
-    ]
+     "the NBA dog score backs it: +2.5 (our read -0.5 points on the price, every NBA dog study weighed on a 15-game slate)"
+    ],
+    "result": null
    }
   },
   {
@@ -340,7 +259,7 @@
    "emoji": "\ud83c\udfc0",
    "h1": {
     "team": "Grizzlies",
-    "p": 0.6,
+    "p": 0.608,
     "tie": 0.035,
     "name": "1st half"
    },
@@ -356,9 +275,9 @@
     "opp": "Raptors",
     "market": "ml",
     "line": null,
-    "odds": -251,
-    "p": 0.674,
-    "win_p": 0.674,
+    "odds": -265,
+    "p": 0.685,
+    "win_p": 0.685,
     "reasons": [
      "the stronger team",
      "opponent on a back-to-back",
@@ -387,9 +306,9 @@
     "team": "Seton Hall",
     "opp": "St John's",
     "market": "spread",
-    "line": 7.5,
-    "odds": -103,
-    "p": 0.53,
+    "line": 8.5,
+    "odds": -119,
+    "p": 0.535,
     "win_p": 0.228,
     "reasons": [
      "St John's is a top-25 team on the road in Nov-Dec - those lost to the number 7 of 8 seasons (-19%)"
