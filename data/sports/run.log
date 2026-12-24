@@ -1,39 +1,3 @@
-   ncaaf injury page: 138 schools (588 players), 138 matched, 0 unmatched
-   ncaab web injuries: only 5 rows - not used
-   ncaab injury page: 49 stale rows dropped (a note dated before a game the player played since)
-   ncaab injury page: 365 schools (182 players), 365 matched, 0 unmatched
-   no units on Florida St: missing S. Abaev, C. Paul, A. Swinton
-   no units on Kansas: missing D. Parker Jr., M. Council Jr., G. Mordini
-   no units on South Florida: missing J. Lewis, A. Dancler
-   no units on Missouri: missing J. Carey, A. Boateng
-   no units on Wisconsin: missing J. Ball, L. Fenderson, J. Manchester
-   no units on Islanders: missing Bo Horvat, Mitchell Chaffee
-   🏒 units stay on Bruins: missing Will Borgen, Hampus Lindholm, Nikita Zadorov - none of them a top ice-time man, a top scorer or the #1 goalie (weighed, never a block - 12/15)
-   no units on Penguins: missing Samuel Girard, Evgeni Malkin, Rickard Rakell, Blake Lizotte
-   🏒 units stay on Sabres: missing Jiri Kulich, Jason Zucker - none of them a top ice-time man, a top scorer or the #1 goalie (weighed, never a block - 12/15)
-   🏒 units stay on Jets: missing Tyrel Bauer, Elias Salomonsson - none of them a top ice-time man, a top scorer or the #1 goalie (weighed, never a block - 12/15)
-   no units on Stars: missing Tyler Seguin, Mikko Rantanen
-   🏒 units stay on Ducks: missing Jeff Malott, Troy Terry, Tim Washe - none of them a top ice-time man, a top scorer or the #1 goalie (weighed, never a block - 12/15)
-DATA GAP (no pick on this game): Washington: we don't hold all their games this season
-   🏀 NBA floor: no play - Pistons +100: waiting on John Collins (F) questionable; Warriors +123: waiting on Naji Marshall game-time decision
-tennis sync: 74224 matches stored, 18 calls, 0 failed
-tennis study ATP: 26345 rated matches, acc 0.6455 (surface ratings alone 0.6435), loss 0.6296 vs 0.6308, own weights [-0.004, 0.826, 0.073, 0.158, 0.42, 0.05, 0.049]
-tennis study ATP life factors vs current loss 0.6296: experience 0.6289 (+0.69 mnats, z 0.8), age 0.6283 (+1.33 mnats, z 0.94), young_vs_aging 0.6293 (+0.34 mnats, z 0.84), last_match 0.6265 (+3.06 mnats, z 2.16), streaks 0.6299 (-0.27 mnats, z -0.26), first_set 0.6289 (+0.66 mnats, z 0.99), injury 0.6306 (-1.03 mnats, z -1.59), travel 0.6296 (+0.02 mnats, z 0.43) -> KEPT last_match · 2000/2000 graded matches have both ages
-tennis study WTA: 31005 rated matches, acc 0.643 (surface ratings alone 0.643), loss 0.6236 vs 0.6237, own weights [0.005, 0.905, 0.001, -0.076, 0.296, 0.024, -0.198]
-tennis study WTA life factors vs current loss 0.6236: experience 0.6213 (+2.26 mnats, z 1.3), age 0.6228 (+0.82 mnats, z 1.04), young_vs_aging 0.6232 (+0.35 mnats, z 2.35), last_match 0.6233 (+0.24 mnats, z 0.24), streaks 0.6234 (+0.14 mnats, z 0.3), first_set 0.6233 (+0.23 mnats, z 0.5), injury 0.6231 (+0.49 mnats, z 0.84), travel 0.6237 (-0.11 mnats, z -0.64) -> KEPT young_vs_aging · 2000/2000 graded matches have both ages
-tennis odds: THE ODDS API FAILED (odds api sports list: HTTP Error 401: Unauthorized)
-tennis first-set lines: 0 first-set winner markets seen (0 matches with any set market)
-tennis odds: no new prices this run - the last prices stay (odds api: odds api sports list: HTTP Error 401: Unauthorized)
-1H line log: 59 rows (55 with a 1st-half line) from 105 AN games
-source check (3.8s): plain requests answered by 246 of 249 sources - quiet: espn_depth_ncaaf, rotowire_ncaab, rotowire_ncaaf
-CARD AUDIT: SHORT on the Buffalo card (2026-12-22): a short card: 4 fact lines on a unit play, the floor is 6 - the engine holds no more facts for this side (a new season, a team we don't fully see, or a side with little going for it but the price) - ""
-CARD AUDIT: SHORT on the Louisiana card (2026-12-22): a short card: 4 fact lines on a unit play, the floor is 6 - the engine holds no more facts for this side (a new season, a team we don't fully see, or a side with little going for it but the price) - ""
-CARD AUDIT: SHORT on the Northeastern card (2026-12-22): a short card: 2 fact lines on a unit play, the floor is 6 - the engine holds no more facts for this side (a new season, a team we don't fully see, or a side with little going for it but the price) - ""
-CARD AUDIT: SHORT on the Norfolk St card (2026-12-22): a short card: 4 fact lines on a unit play, the floor is 6 - the engine holds no more facts for this side (a new season, a team we don't fully see, or a side with little going for it but the price) - ""
-sync: 135415 games stored, 52 calls, 0 failed, 9s
-odds history: 0 games got odds, 55 calls, 0 failed, 4s
-player stats: 1 box scores added, 1 to fetch, 0 failed, 1s
-weather: 32 games got weather, 0 new stadiums located, 38s
 4th-down rates: 32 NFL teams
 news: 21 new drama tags
 goalies: 11 games on the page, 11 matched, 16 confirmed
@@ -2998,3 +2962,39 @@ tennis first-set lines: 0 first-set winner markets seen (0 matches with any set 
 tennis odds: no new prices this run - the last prices stay (odds api: odds api sports list: HTTP Error 401: Unauthorized)
 1H line log: 2 rows (2 with a 1st-half line) from 5 AN games
 source check (6.8s): plain requests answered by 251 of 254 sources - quiet: espn_depth_ncaaf, rotowire_ncaab, rotowire_ncaaf
+sync: 135458 games stored, 52 calls, 0 failed, 10s
+odds history: 0 games got odds, 55 calls, 0 failed, 6s
+player stats: 0 box scores added, 0 to fetch, 0 failed, 1s
+weather: 29 games got weather, 0 new stadiums located, 3s
+4th-down rates: 32 NFL teams
+news: 21 new drama tags
+goalies: 0 games on the page, 0 matched, 0 confirmed
+qb depth charts: {'ncaaf': 0} read, 0s
+nfl starters (snap counts): 0 teams read
+nba rosters: 30 teams as of 2026-12-24, 0 failed, 0 moves
+beat the close: unit plays 87 of 232 better than the close, avg +0.4 pts
+public splits: 58 upcoming games
+   ncaaf web injuries: only 5 rows - not used
+   ncaaf injury page: 227 stale rows dropped (a note dated before a game the player played since)
+   ncaaf injury page: 138 schools (588 players), 138 matched, 0 unmatched
+   one voice: the main read fights Nebraska 124 (43.1% vs the 44.6% the price needs) - no early play
+   ncaaf web injuries: only 5 rows - not used
+   ncaaf injury page: 227 stale rows dropped (a note dated before a game the player played since)
+   ncaaf injury page: 138 schools (588 players), 138 matched, 0 unmatched
+   ncaab web injuries: only 5 rows - not used
+   ncaab injury page: 52 stale rows dropped (a note dated before a game the player played since)
+   ncaab injury page: 365 schools (182 players), 365 matched, 0 unmatched
+FACTOR NOTE: 27 stale opening line(s) replaced by the first price we saw that week: Texans @ Eagles: open -130 -> 252; Illinois @ North Carolina: open -134 -> -250; Minnesota @ UCF: open -111 -> -162
+CHECKER SELF-TEST: all 12 checks caught their problem
+2026-12-24: nothing clears the value bar - no leans either (LEANS_GONE)
+   ⭐ no best pick today - no unit play whose read beats its price (we don't force one)
+tennis sync: 74224 matches stored, 18 calls, 0 failed
+tennis study ATP: 26345 rated matches, acc 0.6455 (surface ratings alone 0.6435), loss 0.6296 vs 0.6308, own weights [-0.004, 0.826, 0.073, 0.158, 0.42, 0.05, 0.049]
+tennis study ATP life factors vs current loss 0.6296: experience 0.6289 (+0.69 mnats, z 0.8), age 0.6283 (+1.33 mnats, z 0.94), young_vs_aging 0.6293 (+0.34 mnats, z 0.84), last_match 0.6265 (+3.06 mnats, z 2.16), streaks 0.6299 (-0.27 mnats, z -0.26), first_set 0.6289 (+0.66 mnats, z 0.99), injury 0.6306 (-1.03 mnats, z -1.59), travel 0.6296 (+0.02 mnats, z 0.43) -> KEPT last_match · 2000/2000 graded matches have both ages
+tennis study WTA: 31005 rated matches, acc 0.643 (surface ratings alone 0.643), loss 0.6236 vs 0.6237, own weights [0.005, 0.905, 0.001, -0.076, 0.296, 0.024, -0.198]
+tennis study WTA life factors vs current loss 0.6236: experience 0.6213 (+2.26 mnats, z 1.3), age 0.6228 (+0.82 mnats, z 1.04), young_vs_aging 0.6232 (+0.35 mnats, z 2.35), last_match 0.6233 (+0.24 mnats, z 0.24), streaks 0.6234 (+0.14 mnats, z 0.3), first_set 0.6233 (+0.23 mnats, z 0.5), injury 0.6231 (+0.49 mnats, z 0.84), travel 0.6237 (-0.11 mnats, z -0.64) -> KEPT young_vs_aging · 2000/2000 graded matches have both ages
+tennis odds: THE ODDS API FAILED (odds api sports list: HTTP Error 401: Unauthorized)
+tennis first-set lines: 0 first-set winner markets seen (0 matches with any set market)
+tennis odds: no new prices this run - the last prices stay (odds api: odds api sports list: HTTP Error 401: Unauthorized)
+1H line log: 0 rows (0 with a 1st-half line) from 5 AN games
+source check (5.6s): plain requests answered by 251 of 254 sources - quiet: espn_depth_ncaaf, rotowire_ncaab, rotowire_ncaaf
