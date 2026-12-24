@@ -21,14 +21,12 @@ label{display:block;font-size:15px;color:var(--soft)}label input{margin-top:4px;
 </style></head><body>
 
 <style>
-#hero{position:relative;height:clamp(550px,68vh,660px);overflow:hidden;background:#050507}
+#hero{position:relative;height:calc(100px + min(94vw,420px)*.93);overflow:hidden;background:#050507}
 #sky{position:absolute;inset:0;width:100%;height:100%}
 #hero header{position:absolute;inset:14px 16px auto;text-align:center;z-index:3}
 #hero h1{font-size:clamp(36px,10vw,43px);background:linear-gradient(#fff,#a9dcff 45%,#1769d6 52%,#d5eeff);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 2px 0 #000)}
 #stat{font-size:17px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-shadow:0 1px 6px #000}
-#gantry{position:absolute;top:94px;left:50%;width:min(92%,470px);transform:translateX(-50%);z-index:2}
-#gantry::before{content:"";position:absolute;left:-60vw;right:-60vw;top:14px;height:9px;background:linear-gradient(#cfd6dc,#59626b);box-shadow:0 16px 0 -1px #59626b}
-#sign{position:relative;background:linear-gradient(#0a7a45,#04592f);border:3px solid #fff;outline:4px solid #04592f;border-radius:12px;padding:12px 16px 11px;text-align:center;font-family:Overpass,Saira,sans-serif;box-shadow:0 12px 26px #000a,inset 0 0 40px #0004}
+#sign{max-width:470px;margin:26px auto 4px;background:linear-gradient(#0a7a45,#04592f);border:3px solid #fff;outline:4px solid #04592f;border-radius:12px;padding:12px 16px 11px;text-align:center;font-family:Overpass,Saira,sans-serif;box-shadow:0 12px 26px #000a,inset 0 0 40px #0004}
 #next{text-wrap:balance;font:800 clamp(27px,7.8vw,38px)/1.08 Overpass,Saira,sans-serif}#why{font-weight:700;font-size:15px;line-height:1.3;margin-top:4px;text-wrap:balance}
 #rig{position:absolute;left:50%;bottom:-6px;width:min(94%,420px);transform:translateX(-50%);z-index:1}
 #rig svg{display:block;width:100%;overflow:visible}
@@ -38,7 +36,6 @@ body.road #rig svg{animation:idle .14s linear infinite alternate}@keyframes idle
 .beam{opacity:.55}body.road .beam{opacity:1}
 </style>
 <div id="hero"><canvas id="sky" aria-hidden="true"></canvas><header><h1>20 Trucking</h1><p id="stat">Starting up</p></header>
-<div id="gantry"><div id="sign"><h2 id="next">Loading your log</h2><p id="why"></p></div></div>
 <div id="rig">
 <svg viewBox="0 0 400 372" role="img" aria-label="Electric blue and chrome flat-nose cabover semi truck coming head-on at night"><defs>
 <linearGradient id="chr" x2="0" y2="1"><stop stop-color="#fff"/><stop offset=".3" stop-color="#c9d6e2"/><stop offset=".48" stop-color="#7d90a3"/><stop offset=".52" stop-color="#14202c"/><stop offset=".7" stop-color="#7389a0"/><stop offset="1" stop-color="#f4f9ff"/></linearGradient>
@@ -102,6 +99,7 @@ body.road #rig svg{animation:idle .14s linear infinite alternate}@keyframes idle
 .keys{display:flex;flex-wrap:wrap;gap:4px 20px;margin-top:10px}
 </style>
 <section class="band" id="dash"><div class="in"><p id="sync" role="status" hidden></p><div class="two"><button id="leave" disabled><span><b>Leave<br>on trip</b></span></button><button id="back" disabled><span><b>Returned<br>from trip</b></span></button></div>
+<div id="sign"><h2 id="next">Loading your log</h2><p id="why"></p></div>
 <div class="gs"><div class="g"><svg id="g1" viewBox="0 0 200 200" role="img" aria-label="Days off left"></svg><p>Days off left</p></div>
 <div class="g"><svg id="g2" viewBox="0 0 200 200" role="img" aria-label="Current stretch"></svg><p id="g2l">Trip day</p></div></div>
 <div id="pace"><div class="bar"><i id="pu"></i><b id="pm" style="left:0"></b></div><div class="keys" id="pk"></div></div></div></section>
@@ -306,7 +304,10 @@ $('df').onsubmit=async e=>{e.preventDefault();const{kind,x}=edit,t=today();let n
  $('dlg').close();act(()=>put(kind,n),'Saved',x?()=>put(kind,x):()=>store.del(kind,n.id))};
 // self-hosted copy: every driver has their own log on their own phone
 function hosted(){
- if('serviceWorker'in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
+ if('serviceWorker'in navigator&&location.protocol==='https:'){const sw=navigator.serviceWorker,had=sw.controller;let done=0;
+  // a new version takes over by itself, unless something is half typed
+  sw.addEventListener('controllerchange',()=>{if(had&&!done&&![...document.querySelectorAll('input')].some(e=>e.value&&e.offsetParent)){done=1;location.reload()}});
+  sw.register('sw.js',{updateViaCache:'none'}).then(g=>document.addEventListener('visibilitychange',()=>{if(!document.hidden)g.update().catch(()=>{})})).catch(()=>{})}
  navigator.storage?.persist?.().catch(()=>{});
 }
 let seen=today();const tick=()=>{if(today()!==seen){seen=today();draw()}};setInterval(tick,30000);document.addEventListener('visibilitychange',tick);
