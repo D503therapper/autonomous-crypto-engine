@@ -1,9 +1,28 @@
 {
-  "cash": 443.59232485588336,
-  "positions": {},
+  "cash": 44.359232485588336,
+  "positions": {
+    "META": {
+      "qty": 0.2690718648567119,
+      "entry": 741.8707499999999,
+      "cost": 199.6165461851475,
+      "peak": 741.8707499999999,
+      "stop": 0.0,
+      "took_profit": false,
+      "opened": 1798122600000
+    },
+    "NFLX": {
+      "qty": 3.05678675582399,
+      "entry": 65.30273850631714,
+      "cost": 199.6165461851475,
+      "peak": 65.30273850631714,
+      "stop": 0.0,
+      "took_profit": false,
+      "opened": 1798122600000
+    }
+  },
   "peak_equity": 523.2814996389046,
   "cooldown": {},
   "halted": false,
   "halt_until": 0,
-  "last_rebalance_week": "2026-12-23"
+  "last_rebalance_week": "2026-12-24"
 }
