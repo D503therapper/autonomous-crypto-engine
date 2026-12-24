@@ -1,0 +1,41 @@
+# Deploys D503 Trucking's shared board (workers/trucking) to Cloudflare. Uses the same two Cloudflare repo secrets as
+# deploy_ask. Run by hand with reset = d503 or 20 when that driver forgot the code (the log is kept).
+name: deploy_trucking
+on:
+  workflow_dispatch:
+    inputs:
+      reset: { description: "Clear a driver's code, the log is kept (no / d503 / 20)", default: "no" }
+  push:
+    branches: [main]
+    paths: ["workers/trucking/**", ".github/workflows/deploy_trucking.yml"]
+permissions:
+  contents: read
+concurrency:
+  group: deploy-trucking
+  cancel-in-progress: false
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+      RESET: ${{ inputs.reset }}
+    defaults: { run: { working-directory: workers/trucking } }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: "22" }
+      - run: node --test
+      - run: |
+          set -o pipefail
+          npx --yes wrangler@4 deploy 2>&1 | tee /tmp/deploy.log
+          key=$(printf 'd503-trucking|%s|%s' "$CLOUDFLARE_ACCOUNT_ID" "$CLOUDFLARE_API_TOKEN" | sha256sum | cut -d' ' -f1)
+          echo "::add-mask::$key"
+          printf '%s' "$key" | npx --yes wrangler@4 secret put ADMIN_KEY
+          url=$(grep -oE 'https://[a-zA-Z0-9.-]+\.workers\.dev' /tmp/deploy.log | head -1)
+          test -n "$url"
+          for i in 1 2 3 4 5 6; do curl -fsS "$url/board" -o /tmp/b.json && break; sleep 5; done
+          jq -e 'has("claimed")' /tmp/b.json >/dev/null && echo "board is up at $url"
+          case "$RESET" in d503) p="" ;; 20) p="/20" ;; *) exit 0 ;; esac
+          curl -fsS -X POST -d "{\"key\":\"$key\"}" "$url$p/reset"

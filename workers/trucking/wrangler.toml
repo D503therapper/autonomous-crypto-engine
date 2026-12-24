@@ -1,0 +1,13 @@
+# D503 Trucking's shared board (docs/trucking): one log everyone with the link can see, only the driver can change.
+# Separate from the engine's own Worker (workers/ask) and shares nothing with it.
+name = "d503-trucking"
+main = "src/index.js"
+compatibility_date = "2026-09-01"
+
+[[durable_objects.bindings]]
+name = "BOARD"
+class_name = "Board"
+
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["Board"]
