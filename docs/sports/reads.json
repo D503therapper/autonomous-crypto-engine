@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-24T02:24Z",
+ "updated": "2026-12-24T02:29Z",
  "games": [
   {
    "id": "ncaab:401920874",
@@ -131,8 +131,8 @@
    "away": "Cavaliers",
    "home": "Wizards",
    "h1": null,
-   "why": "started",
-   "done": false,
+   "why": "final",
+   "done": true,
    "board": null,
    "lean": null
   },
@@ -402,69 +402,6 @@
    "done": false,
    "board": null,
    "lean": null
-  },
-  {
-   "id": "nba:401910185",
-   "league": "nba",
-   "emoji": "\ud83c\udfc0",
-   "h1": {
-    "team": "Mavericks",
-    "p": 0.622,
-    "tie": 0.034,
-    "name": "1st half"
-   },
-   "sport": "NBA",
-   "season": "regular season",
-   "start": "2026-12-24T03:00Z",
-   "away": "Mavericks",
-   "home": "Kings",
-   "why": "tight",
-   "board": null,
-   "lean": {
-    "team": "Mavericks",
-    "opp": "Kings",
-    "market": "ml",
-    "line": null,
-    "odds": -270,
-    "p": 0.711,
-    "win_p": 0.711,
-    "reasons": [
-     "the stronger team",
-     "sharp money moving this way",
-     "wins inside - the glass / few 3s (beat its price 3 of 3 seasons)"
-    ]
-   }
-  },
-  {
-   "id": "nba:401910184",
-   "league": "nba",
-   "emoji": "\ud83c\udfc0",
-   "h1": {
-    "team": "Lakers",
-    "p": 0.531,
-    "tie": 0.036,
-    "name": "1st half"
-   },
-   "sport": "NBA",
-   "season": "regular season",
-   "start": "2026-12-24T03:00Z",
-   "away": "Nuggets",
-   "home": "Lakers",
-   "why": "no_value",
-   "board": null,
-   "lean": {
-    "team": "Lakers",
-    "opp": "Nuggets",
-    "market": "ml",
-    "line": null,
-    "odds": -148,
-    "p": 0.573,
-    "win_p": 0.573,
-    "reasons": [
-     "the stronger team",
-     "they just lost Aaron Gordon (27.0 minutes a night) to another team - a team short a rotation man falls short of its number for about 10 games"
-    ]
-   }
   },
   {
    "id": "nba:401910186",
