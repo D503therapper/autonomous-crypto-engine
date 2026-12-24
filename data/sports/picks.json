@@ -55690,9 +55690,20 @@
      false,
      1
     ],
+    "fresh": [
+     "\ud83d\udd04 Update: Jalen Carter is active for the Eagles."
+    ],
     "g_role_me": null,
     "g_role_opp": null,
     "game_id": "nfl:401873140",
+    "gameday": {
+     "Henry To'oTo'o": "inactive",
+     "Jalen Carter": "active",
+     "Marlin Klein": "inactive",
+     "Riq Woolen": "inactive",
+     "Tommy Togiai": "inactive",
+     "Will Shipley": "inactive"
+    },
     "games_in": null,
     "home": true,
     "hot_key": false,
@@ -55700,6 +55711,10 @@
     "hrs_opp": null,
     "hurt": [],
     "hurt_weighed": [],
+    "inj_now": {
+     "away": "\ud83d\ude91 Texans out: DT Tommy Togiai (starting defensive tackle), LB Henry To'oTo'o (starting linebacker) \u00b7 questionable: WR Tank Dell (starter).",
+     "home": "\ud83d\ude91 Eagles out: CB Riq Woolen (starting corner), RB Will Shipley (starter) \u00b7 questionable: DT Jalen Carter (starting defensive tackle)."
+    },
     "inj_ok": false,
     "inj_src": {
      "Ed Ingram": [
@@ -55806,10 +55821,11 @@
      "opponent on a short week",
      "cold-weather edge"
     ],
+    "rep_off_wait": {},
     "rep_status": {
      "Ed Ingram": "out",
      "Henry To'oTo'o": "out",
-     "Jalen Carter": "q",
+     "Jalen Carter": "in",
      "Joe Milton III": "out",
      "Marlin Klein": "out",
      "Riq Woolen": "out",
@@ -55818,6 +55834,7 @@
      "Will Shipley": "out"
     },
     "rested_vs_b2b": false,
+    "result": null,
     "revenge": false,
     "road_opener": false,
     "season_games": null,
@@ -55831,6 +55848,9 @@
      "\ud83e\uddfe Texans won 1 of 7 against teams with a winning record this year.",
      "\ud83c\udfac Texans lost 8 of their 10 games decided by 7 or less this year. They don't finish.",
      "\ud83c\udf9f\ufe0f Texans failed to cover in 5 of their last 6 games."
+    ],
+    "stale": [
+     "Jalen Carter"
     ],
     "start": "2026-12-25T01:15Z",
     "stype": "2",
