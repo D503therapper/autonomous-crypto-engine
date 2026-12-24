@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-24T18:17Z",
+ "updated": "2026-12-24T18:40Z",
  "games": [
   {
    "id": "ncaaf:401874415",
@@ -70,7 +70,7 @@
    "emoji": "\ud83c\udfc8",
    "h1": {
     "team": "Texans",
-    "p": 0.623,
+    "p": 0.621,
     "tie": 0.037,
     "name": "1st half"
    },
@@ -79,19 +79,18 @@
    "start": "2026-12-25T01:15Z",
    "away": "Texans",
    "home": "Eagles",
-   "why": "coin_flip",
+   "why": "no_value",
    "board": null,
    "lean": {
-    "team": "Eagles",
-    "opp": "Texans",
-    "market": "spread",
-    "line": 6.5,
-    "odds": -111,
-    "p": 0.51,
-    "win_p": 0.296,
+    "team": "Texans",
+    "opp": "Eagles",
+    "market": "ml",
+    "line": null,
+    "odds": -298,
+    "p": 0.688,
+    "win_p": 0.688,
     "reasons": [
-     "opponent on a short week",
-     "cold-weather edge"
+     "the stronger team"
     ]
    }
   },
