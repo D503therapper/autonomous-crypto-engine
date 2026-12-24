@@ -55347,6 +55347,12 @@
     ],
     "day_game_me": false,
     "dec": 2.81,
+    "decider": {
+     "h": "65-47",
+     "s": "124-97",
+     "type": "blowout",
+     "win": "away"
+    },
     "depth_gap": 1,
     "dog_ctx": {
      "cw5": 1,
@@ -55399,6 +55405,10 @@
     "fired_on": null,
     "first_timer": false,
     "floor_score": 2.54,
+    "flow": {
+     "a": "27,38,32,27",
+     "h": "20,27,20,30"
+    },
     "form_state": [
      -11.0,
      -1,
@@ -55499,11 +55509,13 @@
      "LeBron James": "out"
     },
     "rested_vs_b2b": false,
-    "result": null,
+    "result": "lost",
     "revenge": false,
     "road_opener": false,
+    "score": "Rockets 124 @ 76ers 97",
     "season_games": 29,
     "second_night": false,
+    "settled": "2026-12-24T03:10Z",
     "short_night": false,
     "side": "home",
     "sold": [],
@@ -55529,11 +55541,13 @@
    }
   ],
   "p_hit": 0.3386,
-  "pnl": 0.0,
+  "pnl": -100.0,
   "posted": "2026-12-23T16:00Z",
   "round": 1,
+  "settled": "2026-12-24T03:10Z",
   "stake": 100.0,
-  "status": "open",
-  "tier": "value"
+  "status": "lost",
+  "tier": "value",
+  "units": 0.5
  }
 ]
