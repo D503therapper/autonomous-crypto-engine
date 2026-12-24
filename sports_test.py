@@ -38064,6 +38064,36 @@ def test_daily_1223_the_early_league_road_dog_is_closed_at_its_judge_and_the_two
     assert sl.NCAAB_LEAGUE_HOME_SPREAD_TAG in sl.daily_1205_tags(home_sp, sports)       # the other lead (judge at 60) runs on
 
 
+def test_daily_1224_board_check_an_empty_thursday_is_no_rule_break_and_the_nba_floors_judge_acts_at_its_20th():
+    """12/24 daily studies, the board check. (1) Christmas Eve's board was EMPTY by the rules - Texans @ Eagles was the
+    Thursday NFL game, no side a unit play - and every run printed "RULE CHECK: Monday/Thursday NFL game ... has no
+    pick yet". With no leans (the owner, 11/16) a Monday / Thursday game gets a pick ONLY when it is a unit play, so a
+    night game with no pick breaks no rule: the line is gone while LEANS_GONE is on (a catch that fires every run is a
+    bug). Words in the run log only - no pick, price or size. (2) The NBA floor stands 6-13 at 19 of its 20-play judge
+    (NBA_FLOOR_QUIT: 20 graded under 35% won = no more posts): a win on the 20th is 7-13 = 35.0%, NOT under - it
+    stays; a loss is 6-14 - it is off, by itself."""
+    import sports
+    from datetime import date, datetime, timezone
+    g = {"nfl:tnf": {"id": "nfl:tnf", "league": "nfl", "status": "pre", "stype": "2", "start": "2026-12-25T01:15Z",
+                     "home": "PHI", "away": "HOU", "home_name": "Eagles", "away_name": "Texans"}}
+    day, now = date(2026, 12, 24), datetime(2026, 12, 24, 16, 0, tzinfo=timezone.utc)
+    assert day.weekday() == 3 and sports.night_games(g, day, [], now) == ["nfl:tnf"]
+    keep = sports.LEANS_GONE
+    try:
+        sports.LEANS_GONE = True                              # the live board (the suite runs its older tests with leans on)
+        assert not any("has no pick yet" in x for x in sports.rule_check([], [], "2026-12-24", g, day, now))
+        sports.LEANS_GONE = False                             # the old board (a lean was owed): the check still speaks
+        assert any("has no pick yet" in x for x in sports.rule_check([], [], "2026-12-24", g, day, now))
+    finally:
+        sports.LEANS_GONE = keep
+    assert sports.NBA_FLOOR_QUIT == (20, 0.35)
+    fl = lambda st: {"date": "2026-12-01", "status": st, "floor": {"nba": True}, "legs": []}   # noqa: E731
+    at19 = [fl("won")] * 6 + [fl("lost")] * 13
+    assert sports.nba_floor_record(at19) == (6, 13) and not sports.nba_floor_quit(at19)
+    assert not sports.nba_floor_quit(at19 + [fl("won")])       # 7-13 = 35.0%: not under 35% - the floor stays
+    assert sports.nba_floor_quit(at19 + [fl("lost")])          # 6-14: off, no more posts
+
+
 def test_fetch_pages_keeps_a_bowl_opt_out_tracker_whole_12_24():
     """12/24: the page reader keeps only the lines near an injury word - "Transfer portal" is not one, so the bowl
     trackers came back with the portal players' names cut off. A tracker / game report page is kept whole."""
