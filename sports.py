@@ -2104,7 +2104,7 @@ def make_board(cands, lock_game=None, allow_lean=False, avoid=(), core=None, fix
     #                                                   the last unpicked game of a 3-game day read as a "one-game day")
         solo = max((c for c in cands if good(c) and c["odds"] >= MAX_FAV), key=lambda c: (round(c["p"] * 50), c["edge"]),
                    default=None)
-        if solo is None:                                      # a one-game day (Monday/Thursday night) ALWAYS gets a pick:
+        if solo is None and not solo_lean_gone(cands):        # a one-game day (Monday/Thursday night) ALWAYS gets a pick:
             solo = max((c for c in cands if c["odds"] >= MAX_FAV and not c.get("trap") and not fighting(c)
                         and not (c["market"] == "spread" and c.get("edge_own") is None and abs(c["p"] - 0.5) < 0.005)),
                        key=lambda c: (c["p"], c["edge"]), default=None)   # the side likeliest to win (a lean)
@@ -3734,6 +3734,20 @@ def read_of(c):
 
 
 SOLO_UNITS_FROM = "2026-10-02"   # one-game days: the pick always carries units (the owner, 10/1) - from tomorrow on
+
+SOLO_LEAN_OFF_FROM = "2026-12-25"   # 🚫 12/24 board check: the Eagles +6 (-106) went up at 23:43 UTC as the "one-game
+#   pick" at ½u on a 49% cover read - the bowls had started, Texans @ Eagles was the last game left, and the one-game-day
+#   path still fell back to "the side likeliest to win (a lean)" and sized it like a unit play. Leans are out of
+#   existence (11/16, LEANS_GONE): from the 12/25 games a one-game day posts a pick only when a side passes good() -
+#   a real value play - never the fallback lean. None = the old fallback.
+
+
+def solo_lean_gone(cands):
+    """True = the one-game day's fallback lean is OFF (LEANS_GONE and the game's day is on / after SOLO_LEAN_OFF_FROM)."""
+    if not (LEANS_GONE and SOLO_LEAN_OFF_FROM):
+        return False
+    days = {pt_day(c) or "" for c in cands if isinstance(c, dict)}
+    return bool(days) and min(days) >= SOLO_LEAN_OFF_FROM
 MONEY_CHECK_FROM = "2026-10-01"   # picks posted from here on (a posted, graded pick's units never change after the fact)
 
 

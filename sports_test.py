@@ -38104,6 +38104,40 @@ def test_fetch_pages_keeps_a_bowl_opt_out_tracker_whole_12_24():
     assert fetch_pages.key_for("https://www.si.com/college/pitt/some-story") is fetch_pages.KEY
 
 
+
+def test_board_1224_a_one_game_day_never_posts_the_fallback_lean_from_the_12_25_games():
+    """12/24 board check: the Eagles +6 (-106) went up at 23:43 UTC at half a unit as the "one-game pick" on a 49% cover
+    read - the bowls had started, Texans @ Eagles was the last game left, and the one-game-day path still fell back to
+    "the side likeliest to win (a lean)". Leans are out of existence (11/16): from the 12/25 games a one-game day posts
+    a pick only when a side is a real value play; the posted Eagles pick stays."""
+    def two(start):
+        h = dict(_cand("tnf", -106, 0.491, "spread", 6.0, "nfl"), side="home", start=start)
+        a = dict(_cand("tnf", -114, 0.509, "spread", -6.0, "nfl"), side="away", start=start)
+        return [h, a]
+    saved_lg = sports.LEANS_GONE
+    sports.LEANS_GONE = True                                    # (the suite runs older tests with leans switched on)
+    try:
+        _board_1224_body(two)
+    finally:
+        sports.LEANS_GONE = saved_lg
+    print("ok test_board_1224_a_one_game_day_never_posts_the_fallback_lean_from_the_12_25_games")
+
+
+def _board_1224_body(two):
+    old = sports.make_board(two("2026-12-25T01:15Z"))          # a 5:15 PM PT 12/24 game - the old fallback still runs
+    assert old["solo"], "before 12/25 the one-game day's fallback is unchanged"
+    new = sports.make_board(two("2026-12-26T01:15Z"))          # a 12/25 Pacific game
+    assert not any(new.get(k) for k in ("lock", "dog", "solo")), new
+    sure = sports.make_board([dict(_cand("tnf2", -130, 0.60, league="nfl"), start="2026-12-26T01:15Z"),
+                              dict(_cand("tnf2", 110, 0.40, league="nfl"), side="away", start="2026-12-26T01:15Z")])
+    assert sure["lock"], "a real Lock-grade side on a one-game day still posts"
+    saved = sports.SOLO_LEAN_OFF_FROM
+    try:
+        sports.SOLO_LEAN_OFF_FROM = None
+        assert sports.make_board(two("2026-12-26T01:15Z"))["solo"], "None = the old fallback"
+    finally:
+        sports.SOLO_LEAN_OFF_FROM = saved
+
 if __name__ == "__main__":
     os.environ.pop("ODDS_API_KEY", None)                 # (11/2: tests never spend the owner's Odds API credits)
     import sports_http as _sh
