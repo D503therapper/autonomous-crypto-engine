@@ -98,6 +98,7 @@ def tally(tr):
     return out
 
 
+ARGUES = True          # 🎲 12/25: the card line is said only when the counts it says argue for our side (False = as before)
 COUNT_MIN = 4          # a card names the plays only when both teams have this many go-able 4th downs this season
 
 
@@ -118,7 +119,13 @@ def card_line(us, them):
     a, b = plays(us), plays(them)
     if not a or not b or a[1] < COUNT_MIN or b[1] < COUNT_MIN:
         return ""
-    last = f" (last season {a[2]} of {a[3]} vs {b[2]} of {b[3]})" if a[3] and b[3] else ""
+    if ARGUES and not a[0] * b[1] > b[0] * a[1]:             # 🎲 12/25 board check (the Rams +166 card: "Rams went for
+        return ""                                            #  it 4 of 7 times, Seahawks 3 of 5" - the plays the line
+    #                                                           SAYS were the other coach's edge; the weight read a
+    #                                                           smoothed rate with last season in it): the line is said
+    #                                                           only when this season's own counts argue for `us`
+    last = f" (last season {a[2]} of {a[3]} vs {b[2]} of {b[3]})" if a[3] and b[3] and \
+        (not ARGUES or a[2] * b[3] > b[2] * a[3]) else ""    # (...and last season's only when they argue too)
     return (f"🎲 4th and short between their own 40 and the other 30 this season: {us} went for it {a[0]} of {a[1]} "
             f"times, {them} {b[0]} of {b[1]}{last}.")
 

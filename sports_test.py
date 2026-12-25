@@ -38163,6 +38163,112 @@ def test_board_1224_the_lean_backstop_pulls_any_lean_before_it_posts_from_the_12
         sports.LEANS_GONE = saved
     print("ok test_board_1224_the_lean_backstop_pulls_any_lean_before_it_posts_from_the_12_25_games")
 
+
+def test_daily_1225_lean_sweep_no_path_posts_a_lean_in_disguise_from_the_12_25_games():
+    """12/25 lean sweep (the owner, 12/24: "We are not doing leans I told you that" - the Eagles +6 went up at half a
+    unit as the one-game pick on a 49% read). Beside the two 12/24 fixes, every other path a lean-grade side could ride
+    in on is shut from the 12/25 games: (1) the one-game pool holds only lock / value grade sides - a 53-56% favorite
+    (good(), but leg_tier "lean" - a strong lean) is never the one-game pick; (2) a one-game pick is under the money
+    check like every other unit play (it was exempt: "a one-game day always carries units"); (3) a night pick still
+    waiting on news at its deadline is HELD, never flipped to a lean; (4) a one-game pick flagged a lean carries no
+    units (it got half a unit whatever its flag said, so nothing ever stripped it); (5) the backstop reads play / lock
+    kinds too; (6) the hockey fallback Dog - a studied unit play - is labeled a value play, never tier "lean" on a
+    play with units. A 12/24 pick, the owner's own post and a real unit play are untouched; posted picks stay."""
+    st = "2026-12-26T01:15Z"
+    keep = (sports.LEANS_GONE, sports.SOLO_LEAN_OFF_FROM)
+    sports.LEANS_GONE = True                                    # (the suite runs its older tests with leans on)
+    try:
+        strong = [dict(_cand("tnf", -130, 0.54, league="nfl"), start=st),
+                  dict(_cand("tnf", 110, 0.46, league="nfl"), side="away", start=st)]
+        assert sports.good(strong[0]) and sports.leg_tier(strong[0]) == "lean"
+        assert not sports.solo_real(strong[0]) and sports.solo_real(_cand("tnf", -130, 0.60, league="nfl"))
+        assert not any(sports.make_board(strong).get(k) for k in ("lock", "dog", "solo")), "a strong lean is no one-game pick"
+        old = [dict(c, start="2026-12-25T01:15Z") for c in strong]         # a 12/24 Pacific game: as it was
+        assert sports.make_board(old)["solo"]
+        sports.SOLO_LEAN_OFF_FROM = None
+        assert sports.make_board(strong)["solo"], "None = the old one-game pick"
+        sports.SOLO_LEAN_OFF_FROM = keep[1]
+        assert sports.lean_off("2026-12-25") and not sports.lean_off("2026-12-24")
+        # (2) the money check: a one-game pick whose read does not beat its price never carries units
+        leg = dict(_cand("tnf", -148, 0.59, league="nfl"), start=st, tier="lock")
+        assert not sports.beats_price(leg)
+        solo = {"date": "2026-12-25", "kind": "solo", "tier": "lock", "lean": False, "status": "open", "legs": [leg]}
+        assert sports.units_for(solo)
+        new, picks = [solo], [solo]
+        probs = sports.rule_check(picks, new, "2026-12-25")
+        assert any("doesn't beat" in x for x in probs) and not new and not picks, probs
+        early = {**solo, "date": "2026-12-24"}
+        new, picks = [early], [early]
+        sports.rule_check(picks, new, "2026-12-24")
+        assert new and picks, "a one-game pick before the 12/25 games keeps its old rule"
+        # (4) a one-game pick flagged a lean carries nothing - so it is a lean, and it is stripped
+        flagged = {**solo, "lean": True, "tier": "lean", "legs": [dict(leg, tier="lean")]}
+        assert sports.units_for(flagged) == 0 and sports.is_lean_pick(flagged)
+        assert sports.units_for({**flagged, "date": "2026-12-24"}), "a posted 12/24 pick keeps its units"
+        # (5) the backstop reads the play / lock kinds too; a Dog and a real unit play are never touched
+        for k in ("solo", "night", "play", "lock"):
+            assert sports.lean_gone_pick({**solo, "kind": k, "tier": "lean", "legs": [dict(leg, tier="lean")]}), k
+        assert not sports.lean_gone_pick({**solo, "kind": "dog", "tier": "lean", "legs": [dict(leg, tier="lean")]})
+        assert not sports.lean_gone_pick({**solo, "kind": "play", "tier": "value", "legs": [dict(leg, tier="value")]})
+        # (6) the hockey fallback Dog's leg: a unit play is labeled a value play
+        fb = dict(_cand("nhl1", 120, 0.44, league="nhl"), reasons=[], start=st)
+        assert sports.leg_tier(fb) == "lean"
+        assert sports.dog_leg_tier(fb, "2026-12-25") == "value" and sports.dog_leg_tier(fb, "2026-12-24") == "lean"
+        # (3) the night pick waiting on news at its deadline: held, never a lean
+        import inspect
+        src = inspect.getsource(sports.rule_check)
+        assert "not lean_off(pk.get(\"date\"))" in src, "the night-game flip to a lean is shut from the 12/25 games"
+        nleg = dict(_cand("mnf", -130, 0.60, league="nfl"), start=st, tier="lock", waiting=["QB questionable"])
+        night = {"date": "2026-12-25", "kind": "night", "tier": "lock", "lean": False, "status": "open", "legs": [nleg]}
+        real = sports.pick_checks
+        sports.pick_checks = lambda *a, **k: [("waiting", "fail", "QB questionable")]
+        try:
+            new, picks = [night], [night]
+            probs = sports.rule_check(picks, new, "2026-12-25")
+            assert not new and not picks and not night.get("lean") and night["tier"] == "lock", probs
+            n24 = {**night, "date": "2026-12-24", "legs": [dict(nleg)]}
+            new, picks = [n24], [n24]
+            sports.LEANS_GONE = False                          # (the old board: the flip still runs before the date)
+            sports.rule_check(picks, new, "2026-12-24")
+            assert n24.get("lean") is True
+        finally:
+            sports.pick_checks = real
+    finally:
+        sports.LEANS_GONE, sports.SOLO_LEAN_OFF_FROM = keep
+
+
+
+def test_daily_1225_board_check_the_fourth_down_line_is_said_only_when_its_counts_argue_for_us():
+    """12/25 board check, the Rams +166 card: "4th and short ... this season: Rams went for it 4 of 7 times, Seahawks 3
+    of 5 (last season 8 of 9 vs 3 of 8)" - the plays the line SAYS were the other coach's edge (the weight behind it
+    reads a smoothed rate with last season in it). A count is said only when it argues for our side: the pool asks
+    first (sports_go4.ARGUES), last season's counts ride along only when they argue too, and the page's check cuts
+    the line on a card already up. The weight itself is untouched; the pick, price and units never move."""
+    import sports_go4 as g4
+    import sports_card_check as cc
+    keep = dict(g4._CACHE)
+    try:
+        g4._CACHE["d"] = {"counts": {"Rams": [4, 7], "Seahawks": [3, 5], "Giants": [4, 5], "Commanders": [3, 6], "Bears": [5, 6]},
+                          "counts_prev": {"Rams": [8, 9], "Seahawks": [3, 8], "Giants": [2, 9], "Commanders": [4, 6], "Bears": [1, 9]}}
+        assert g4.card_line("Rams", "Seahawks") == "", "4 of 7 against 3 of 5 does not argue for the Rams"
+        assert g4.card_line("Giants", "Commanders") == ("🎲 4th and short between their own 40 and the other 30 this season: "
+                                                        "Giants went for it 4 of 5 times, Commanders 3 of 6.")   # last season didn't argue
+        assert "(last season" not in g4.card_line("Bears", "Commanders")
+        g4.ARGUES = False
+        assert g4.card_line("Rams", "Seahawks").endswith("(last season 8 of 9 vs 3 of 8).")   # the switch: as before
+    finally:
+        g4.ARGUES = True
+        g4._CACHE.clear()
+        g4._CACHE.update(keep)
+    leg = {"team": "Rams", "opp": "Seahawks", "league": "nfl"}
+    bad = ("🎲 4th and short between their own 40 and the other 30 this season: Rams went for it 4 of 7 times, "
+           "Seahawks 3 of 5 (last season 8 of 9 vs 3 of 8).")
+    good = bad.replace("4 of 7", "6 of 7")
+    assert cc.go4_nothing(bad, leg) and not cc.go4_nothing(good, leg)
+    assert cc.for_us(bad, leg) == cc.Q_NOTHING and cc.for_us(good, leg) == ""
+    assert not cc.go4_nothing("🧳 Rams are 4-2 away from home.", leg)
+
+
 if __name__ == "__main__":
     os.environ.pop("ODDS_API_KEY", None)                 # (11/2: tests never spend the owner's Odds API credits)
     import sports_http as _sh

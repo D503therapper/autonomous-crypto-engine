@@ -2364,7 +2364,7 @@ def for_us(line, leg, why=""):
         return Q_OPP
     if NOTHING.search(t) and "plus money" not in t.lower():
         return Q_NOTHING
-    if even_site(t, leg):
+    if even_site(t, leg) or go4_nothing(t, leg):
         return Q_NOTHING
     if CARD_JARGON.search(t) and '"' not in t and "“" not in t:
         return Q_JARGON
@@ -2442,6 +2442,27 @@ def even_site(line, leg):
     if not t.startswith(("🏟", "🧳")) or not us or us not in t or (them and them in t) or not _SITE_W.search(t):
         return False
     return any(a == b for a, b in _SITE_REC.findall(t))
+
+
+_GO4 = re.compile(r"this season: (.+?) went for it (\d+) of (\d+) times, (.+?) (\d+) of (\d+)")
+
+
+def go4_nothing(line, leg):
+    """🎲 12/25 board check (the Rams +166 card: "Rams went for it 4 of 7 times, Seahawks 3 of 5"): a 4th-down line
+    whose own counts do not argue for our side says nothing for it - cut on every render (the pool asks first now,
+    sports_go4.ARGUES). Ours first and the bigger share = it stays."""
+    t = str(line or "")
+    if not t.startswith("🎲"):
+        return False
+    m = _GO4.search(t)
+    if not m:
+        return False
+    us = str((leg or {}).get("team") or "")
+    a, b, c, d = (int(m.group(i)) for i in (2, 3, 5, 6))
+    if not b or not d:
+        return True
+    ours_first = bool(us) and (us in m.group(1) or m.group(1) in us)
+    return not (a * d > c * b) if ours_first else not (c * b > a * d)
 
 
 def their_good_news(line, leg):
