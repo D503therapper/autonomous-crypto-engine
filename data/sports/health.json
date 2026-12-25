@@ -1,9 +1,10 @@
 {
- "at": "2026-12-25T23:06Z",
+ "at": "2026-12-25T23:14Z",
  "fixes": [],
- "problems": [],
+ "problems": [
+  "live board unreadable: HTTP Error 503: Backend.max_conn reached"
+ ],
  "ok": [
-  "live watcher fresh (278s)",
   "every finished pick graded",
   "scores route up (200)",
   "question box answers",
@@ -17,14 +18,21 @@
   "all 3 backup sources answering",
   "every live bet today saved",
   "every upcoming game has its real teams",
-  "studies ran 0h ago",
-  "simulator ran 4h ago",
-  "engine ran 65 min ago",
+  "studies ran 1h ago",
+  "simulator ran 0h ago",
+  "engine ran 7 min ago",
   "pacer running",
   "tennis slate on time",
   "main board up"
  ],
  "history": [
+  {
+   "at": "2026-12-25T23:14Z",
+   "fixes": [],
+   "problems": [
+    "live board unreadable: HTTP Error 503: Backend.max_conn reached"
+   ]
+  },
   {
    "at": "2026-12-25T23:06Z",
    "fixes": [],
@@ -411,11 +419,6 @@
   },
   {
    "at": "2026-12-23T05:32Z",
-   "fixes": [],
-   "problems": []
-  },
-  {
-   "at": "2026-12-23T04:52Z",
    "fixes": [],
    "problems": []
   }
