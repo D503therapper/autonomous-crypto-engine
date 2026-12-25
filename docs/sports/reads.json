@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-25T19:19Z",
+ "updated": "2026-12-25T19:51Z",
  "games": [
   {
    "id": "nba:401909097",
@@ -11,8 +11,8 @@
    "away": "Spurs",
    "home": "Knicks",
    "h1": null,
-   "why": "started",
-   "done": false,
+   "why": "final",
+   "done": true,
    "board": null,
    "lean": null
   },
@@ -25,6 +25,21 @@
    "start": "2026-12-25T18:00Z",
    "away": "Packers",
    "home": "Bears",
+   "h1": null,
+   "why": "started",
+   "done": false,
+   "board": null,
+   "lean": null
+  },
+  {
+   "id": "nba:401909098",
+   "league": "nba",
+   "emoji": "\ud83c\udfc0",
+   "sport": "NBA",
+   "season": "regular season",
+   "start": "2026-12-25T19:30Z",
+   "away": "Heat",
+   "home": "Celtics",
    "h1": null,
    "why": "started",
    "done": false,
@@ -99,7 +114,7 @@
    "emoji": "\ud83c\udfc0",
    "h1": {
     "team": "Timberwolves",
-    "p": 0.572,
+    "p": 0.557,
     "tie": 0.036,
     "name": "1st half"
    },
@@ -116,8 +131,8 @@
     "market": "ml",
     "line": null,
     "odds": -185,
-    "p": 0.633,
-    "win_p": 0.633,
+    "p": 0.613,
+    "win_p": 0.613,
     "reasons": [
      "the stronger team",
      "sharp money moving this way",
@@ -131,7 +146,7 @@
    "emoji": "\ud83c\udfc8",
    "h1": {
     "team": "Seahawks",
-    "p": 0.578,
+    "p": 0.579,
     "tie": 0.038,
     "name": "1st half"
    },
@@ -147,9 +162,9 @@
     "opp": "Rams",
     "market": "ml",
     "line": null,
-    "odds": -194,
-    "p": 0.641,
-    "win_p": 0.641,
+    "odds": -196,
+    "p": 0.643,
+    "win_p": 0.643,
     "reasons": [
      "the stronger team",
      "better QB play lately",
