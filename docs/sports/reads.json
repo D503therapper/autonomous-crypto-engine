@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-24T21:47Z",
+ "updated": "2026-12-25T01:02Z",
  "games": [
   {
    "id": "ncaaf:401874415",
@@ -11,8 +11,8 @@
    "away": "Wyoming",
    "home": "Tulane",
    "h1": null,
-   "why": "started",
-   "done": false,
+   "why": "final",
+   "done": true,
    "board": null,
    "lean": null
   },
@@ -20,62 +20,43 @@
    "id": "ncaaf:401874416",
    "league": "ncaaf",
    "emoji": "\ud83c\udfc8",
-   "h1": {
-    "team": "UNLV",
-    "p": 0.584,
-    "tie": 0.033,
-    "name": "1st half"
-   },
    "sport": "College Football",
    "season": "playoffs",
    "start": "2026-12-25T00:00Z",
    "away": "San Diego St",
    "home": "UNLV",
-   "why": "tight",
+   "h1": null,
+   "why": "started",
+   "done": false,
    "board": null,
-   "lean": {
-    "team": "UNLV",
-    "opp": "San Diego St",
-    "market": "ml",
-    "line": null,
-    "odds": -238,
-    "p": 0.622,
-    "win_p": 0.622,
-    "reasons": [
-     "the stronger team",
-     "sharp money moving this way",
-     "better QB play lately"
-    ]
-   }
+   "lean": null
   },
   {
    "id": "nfl:401873140",
    "league": "nfl",
    "emoji": "\ud83c\udfc8",
-   "h1": {
-    "team": "Texans",
-    "p": 0.62,
-    "tie": 0.037,
-    "name": "1st half"
-   },
    "sport": "NFL",
    "season": "regular season",
    "start": "2026-12-25T01:15Z",
    "away": "Texans",
    "home": "Eagles",
-   "why": "no_value",
-   "board": null,
+   "h1": null,
+   "why": "on_board",
+   "done": false,
+   "board": "solo",
    "lean": {
-    "team": "Texans",
-    "opp": "Eagles",
-    "market": "ml",
-    "line": null,
-    "odds": -293,
-    "p": 0.687,
-    "win_p": 0.687,
+    "team": "Eagles",
+    "opp": "Texans",
+    "market": "spread",
+    "line": 6.0,
+    "odds": -106,
+    "p": 0.491,
+    "win_p": 0.491,
     "reasons": [
-     "the stronger team"
-    ]
+     "opponent on a short week",
+     "cold-weather edge"
+    ],
+    "result": null
    }
   },
   {
@@ -115,7 +96,7 @@
    "emoji": "\ud83c\udfc8",
    "h1": {
     "team": "Bears",
-    "p": 0.57,
+    "p": 0.572,
     "tie": 0.038,
     "name": "1st half"
    },
@@ -131,9 +112,9 @@
     "opp": "Packers",
     "market": "ml",
     "line": null,
-    "odds": -170,
-    "p": 0.63,
-    "win_p": 0.63,
+    "odds": -173,
+    "p": 0.633,
+    "win_p": 0.633,
     "reasons": [
      "the stronger team",
      "opponent on a short week"
@@ -178,7 +159,7 @@
    "emoji": "\ud83c\udfc8",
    "h1": {
     "team": "Bills",
-    "p": 0.574,
+    "p": 0.576,
     "tie": 0.038,
     "name": "1st half"
    },
@@ -194,9 +175,9 @@
     "opp": "Broncos",
     "market": "ml",
     "line": null,
-    "odds": -180,
-    "p": 0.624,
-    "win_p": 0.624,
+    "odds": -182,
+    "p": 0.626,
+    "win_p": 0.626,
     "reasons": [
      "sharp money moving this way",
      "the stronger team",
@@ -210,8 +191,8 @@
    "emoji": "\ud83c\udfc0",
    "h1": {
     "team": "Lakers",
-    "p": 0.516,
-    "tie": 0.037,
+    "p": 0.529,
+    "tie": 0.036,
     "name": "1st half"
    },
    "sport": "NBA",
@@ -226,9 +207,9 @@
     "opp": "76ers",
     "market": "ml",
     "line": null,
-    "odds": -149,
-    "p": 0.552,
-    "win_p": 0.552,
+    "odds": -162,
+    "p": 0.571,
+    "win_p": 0.571,
     "reasons": [
      "the stronger team"
     ]
@@ -240,7 +221,7 @@
    "emoji": "\ud83c\udfc0",
    "h1": {
     "team": "Timberwolves",
-    "p": 0.601,
+    "p": 0.593,
     "tie": 0.035,
     "name": "1st half"
    },
@@ -256,9 +237,9 @@
     "opp": "Thunder",
     "market": "ml",
     "line": null,
-    "odds": -226,
-    "p": 0.676,
-    "win_p": 0.676,
+    "odds": -213,
+    "p": 0.663,
+    "win_p": 0.663,
     "reasons": [
      "the stronger team",
      "sharp money moving this way",
@@ -288,7 +269,7 @@
     "opp": "Rams",
     "market": "ml",
     "line": null,
-    "odds": -210,
+    "odds": -209,
     "p": 0.656,
     "win_p": 0.656,
     "reasons": [
@@ -304,7 +285,7 @@
    "emoji": "\ud83c\udfc0",
    "h1": {
     "team": "Nuggets",
-    "p": 0.532,
+    "p": 0.573,
     "tie": 0.036,
     "name": "1st half"
    },
@@ -320,11 +301,12 @@
     "opp": "Warriors",
     "market": "ml",
     "line": null,
-    "odds": -146,
-    "p": 0.57,
-    "win_p": 0.57,
+    "odds": -191,
+    "p": 0.631,
+    "win_p": 0.631,
     "reasons": [
      "the stronger team",
+     "sharp money moving this way",
      "rolling off a blowout win"
     ]
    }
