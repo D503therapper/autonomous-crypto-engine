@@ -1,38 +1,3 @@
-mlb|streak: following hit 53.7% vs 53.6% the price said over 10773 (edge +0.6% older, -0.4% newer, z 0.16) -> watch only
-mlb|rate: following hit 60.7% vs 59.5% the price said over 5362 (edge +0.0% older, +2.3% newer, z 1.73) -> watch only
-nhl|streak: following hit 56.7% vs 55.4% the price said over 5338 (edge +1.3% older, +1.3% newer, z 1.98) -> watch only
-nhl|rate: following hit 61.9% vs 60.8% the price said over 5779 (edge -0.0% older, +2.1% newer, z 1.65) -> watch only
-proven: ncaab|rate|fav_cover, ncaaf|rate|total
-ACTIVE ncaab big favorite: home team wins 1064-232 (prices said 1053.9) (27 straight) -> coin flip · next: UC Davis @ Seattle U, Cal Poly @ UNLV, N Dakota St @ CSU Northridge
-ACTIVE mlb monday: over 146-116 (6 straight) -> coin flip
-ACTIVE nfl away favorite: over 51-40 (7 straight) -> coin flip · next: Texans @ Eagles, Bills @ Broncos, Bengals @ Colts
-ACTIVE ncaaf big favorite: favorites win 606-141 (prices said 610.4) (9 straight) -> coin flip · next: UTSA @ Air Force, East Carolina @ South Carolina
-ACTIVE ncaab friday: underdogs cover 148-123 (5 straight) -> coin flip
-ACTIVE ncaaf saturday: over 319-309 (7 straight) -> coin flip · next: Virginia @ Northwestern, James Madison @ Pitt, Illinois @ North Carolina
-ACTIVE ncaab wednesday: favorites win 242-70 (prices said 237.3) (6 straight) -> coin flip · next: NJIT @ Wagner, Ohio @ Robert Morris, Georgetown @ UConn
-ACTIVE ncaaf home favorite: favorites win 601-194 (prices said 594.2) (6 straight) -> coin flip · next: UTSA @ Air Force, Stanford @ Oregon St, San Diego St @ UNLV
-totals study: {'nfl': (0.5394, False), 'ncaaf': (0.5106, False), 'nba': (0.5194, False), 'ncaab': (0.5224, False), 'mlb': (0.4862, False), 'nhl': (0.4874, False)}
-public splits: 56 upcoming games
-self-check: 314 graded picks - we said 48%, they hit 53% (hitting at or above what we said)
-  drama:none: 288 graded, said 48%, hit 54% - hitting at or above what we said
-  source:pregame: 287 graded, said 47%, hit 53% - hitting at or above what we said
-  market:ml: 262 graded, said 47%, hit 52% - hitting at or above what we said
-  label:parlay leg: 216 graded, said 47%, hit 56% - hitting at or above what we said
-  price:+101..+179: 164 graded, said 46%, hit 46% - a little below what we said - within noise
-  ctx:game:conf: 116 graded, said 45%, hit 46% - hitting at or above what we said (report only: forward-only tag)
-  price:-149..-101: 114 graded, said 54%, hit 68% - hitting at or above what we said
-  ctx:game:nonconf: 108 graded, said 47%, hit 58% - hitting at or above what we said (report only: forward-only tag)
-  league:ncaab: 88 graded, said 46%, hit 57% - hitting at or above what we said
-  league:nhl: 82 graded, said 48%, hit 55% - hitting at or above what we said
-  league:ncaaf: 52 graded, said 45%, hit 38% - a little below what we said - within noise
-  market:spread: 52 graded, said 50%, hit 56% - hitting at or above what we said
-  label:dog: 50 graded, said 42%, hit 38% - a little below what we said - within noise
-  ctx:game:div: 47 graded, said 49%, hit 49% - a little below what we said - within noise (report only: forward-only tag)
-  ctx:us:trip1000: 43 graded, said 46%, hit 46% - hitting at or above what we said (report only: forward-only tag)
-  ctx:them:trip1000: 36 graded, said 45%, hit 67% - only 36 graded - report only (report only: forward-only tag)
-  league:nfl: 33 graded, said 54%, hit 58% - only 33 graded - report only
-  ctx:us:road3in6: 32 graded, said 47%, hit 75% - only 32 graded - report only (report only: forward-only tag)
-  ctx:them:week3000: 29 graded, said 46%, hit 48% - only 29 graded - report only (report only: forward-only tag)
   league:nba: 28 graded, said 41%, hit 36% - only 28 graded - report only
   price:+180+: 28 graded, said 31%, hit 29% - only 28 graded - report only
   label:live: 27 graded, said 57%, hit 52% - only 27 graded - report only
@@ -2998,3 +2963,38 @@ tennis first-set lines: 0 first-set winner markets seen (0 matches with any set 
 tennis odds: no new prices this run - the last prices stay (odds api: odds api sports list: HTTP Error 401: Unauthorized)
 1H line log: 5 rows (5 with a 1st-half line) from 5 AN games
 source check (3.3s): plain requests answered by 251 of 254 sources - quiet: espn_depth_ncaaf, rotowire_ncaab, rotowire_ncaaf
+sync: 135507 games stored, 52 calls, 0 failed, 7s
+odds history: 0 games got odds, 55 calls, 0 failed, 3s
+player stats: 0 box scores added, 0 to fetch, 0 failed, 1s
+weather: 29 games got weather, 0 new stadiums located, 17s
+4th-down rates: 32 NFL teams
+news: 21 new drama tags
+goalies failed to load: HTTP Error 403: Forbidden
+qb depth charts: {} read, 0s
+nfl starters (snap counts): 0 teams read
+nba rosters: 30 teams as of 2026-12-24, 0 failed, 0 moves
+beat the close: unit plays 87 of 232 better than the close, avg +0.4 pts
+public splits: 69 upcoming games
+   ncaaf web injuries: only 5 rows - not used
+   ncaaf injury page: 227 stale rows dropped (a note dated before a game the player played since)
+   ncaaf injury page: 138 schools (588 players), 138 matched, 0 unmatched
+   one voice: the main read fights Nebraska 124 (43.1% vs the 44.6% the price needs) - no early play
+   ncaab web injuries: only 5 rows - not used
+   ncaab injury page: 52 stale rows dropped (a note dated before a game the player played since)
+   ncaab injury page: 365 schools (182 players), 365 matched, 0 unmatched
+   ncaaf web injuries: only 5 rows - not used
+   ncaaf injury page: 227 stale rows dropped (a note dated before a game the player played since)
+   ncaaf injury page: 138 schools (588 players), 138 matched, 0 unmatched
+   ncaab web injuries: only 5 rows - not used
+   ncaab injury page: 52 stale rows dropped (a note dated before a game the player played since)
+   ncaab injury page: 365 schools (182 players), 365 matched, 0 unmatched
+tennis sync: 74224 matches stored, 18 calls, 0 failed
+tennis study ATP: 26345 rated matches, acc 0.6455 (surface ratings alone 0.6435), loss 0.6296 vs 0.6308, own weights [-0.004, 0.826, 0.073, 0.158, 0.42, 0.05, 0.049]
+tennis study ATP life factors vs current loss 0.6296: experience 0.6289 (+0.69 mnats, z 0.8), age 0.6283 (+1.33 mnats, z 0.94), young_vs_aging 0.6293 (+0.34 mnats, z 0.84), last_match 0.6265 (+3.06 mnats, z 2.16), streaks 0.6299 (-0.27 mnats, z -0.26), first_set 0.6289 (+0.66 mnats, z 0.99), injury 0.6306 (-1.03 mnats, z -1.59), travel 0.6296 (+0.02 mnats, z 0.43) -> KEPT last_match · 2000/2000 graded matches have both ages
+tennis study WTA: 31005 rated matches, acc 0.643 (surface ratings alone 0.643), loss 0.6236 vs 0.6237, own weights [0.005, 0.905, 0.001, -0.076, 0.296, 0.024, -0.198]
+tennis study WTA life factors vs current loss 0.6236: experience 0.6213 (+2.26 mnats, z 1.3), age 0.6228 (+0.82 mnats, z 1.04), young_vs_aging 0.6232 (+0.35 mnats, z 2.35), last_match 0.6233 (+0.24 mnats, z 0.24), streaks 0.6234 (+0.14 mnats, z 0.3), first_set 0.6233 (+0.23 mnats, z 0.5), injury 0.6231 (+0.49 mnats, z 0.84), travel 0.6237 (-0.11 mnats, z -0.64) -> KEPT young_vs_aging · 2000/2000 graded matches have both ages
+tennis odds: THE ODDS API FAILED (odds api sports list: HTTP Error 401: Unauthorized)
+tennis first-set lines: 0 first-set winner markets seen (0 matches with any set market)
+tennis odds: no new prices this run - the last prices stay (odds api: odds api sports list: HTTP Error 401: Unauthorized)
+1H line log: 5 rows (5 with a 1st-half line) from 5 AN games
+source check (4.9s): plain requests answered by 250 of 254 sources - quiet: dailyfaceoff, espn_depth_ncaaf, rotowire_ncaab, rotowire_ncaaf
