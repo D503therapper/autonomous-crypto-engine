@@ -2102,8 +2102,8 @@ def make_board(cands, lock_game=None, allow_lean=False, avoid=(), core=None, fix
         cands = [c for c in cands if c["game_id"] not in avoid]   # that was already a unit play - double units)
     if len(slate_games) == 1 and len({c["game_id"] for c in cands}) == 1:   # a one-game day: one PICK OF THE DAY
     #                                                   the last unpicked game of a 3-game day read as a "one-game day")
-        solo = max((c for c in cands if good(c) and c["odds"] >= MAX_FAV), key=lambda c: (round(c["p"] * 50), c["edge"]),
-                   default=None)
+        solo = max((c for c in cands if good(c) and c["odds"] >= MAX_FAV and solo_real(c, cands)),
+                   key=lambda c: (round(c["p"] * 50), c["edge"]), default=None)   # (🚫 12/25: never a lean-grade side)
         if solo is None and not solo_lean_gone(cands):        # a one-game day (Monday/Thursday night) ALWAYS gets a pick:
             solo = max((c for c in cands if c["odds"] >= MAX_FAV and not c.get("trap") and not fighting(c)
                         and not (c["market"] == "spread" and c.get("edge_own") is None and abs(c["p"] - 0.5) < 0.005)),
@@ -3754,7 +3754,36 @@ def lean_gone_pick(pk):
     legs = pk.get("legs") or [{}]
     if pk.get("lean") or pk.get("kind") == "lean":
         return True
-    return pk.get("kind") in ("solo", "night") and (pk.get("tier") == "lean" or all(x.get("tier") == "lean" for x in legs))
+    return pk.get("kind") in LEAN_BACKSTOP_KINDS and (pk.get("tier") == "lean" or all(x.get("tier") == "lean" for x in legs))
+
+
+LEAN_BACKSTOP_KINDS = ("solo", "night", "play", "lock")   # 🚫 12/25 lean sweep: the backstop reads every straight kind a
+#   lean-grade leg could ride in on (the Dog of the Day is left out: the hockey fallback Dog is a studied unit play that
+#   does not pass good() - its leg is labeled a value play from 12/25, dog_leg_tier). Was ("solo", "night").
+
+
+def lean_off(day):
+    """🚫 Is `day` (a Pacific game day, ISO) on / after the day the last lean paths were shut (SOLO_LEAN_OFF_FROM)?"""
+    return bool(LEANS_GONE and SOLO_LEAN_OFF_FROM and (day or "") >= SOLO_LEAN_OFF_FROM)
+
+
+def solo_real(c, cands=None):
+    """🚫 12/25 lean sweep: a one-game day's pick is a REAL play or nothing. good() lets a 53-56% favorite through and
+    leg_tier calls that side "lean" (a strong lean) - the one-game path picked it by win % ahead of a real value side,
+    sized it like a unit play, and (from 12/25) the backstop then pulled it and the day posted nothing. From the
+    12/25 games the one-game pool holds only lock / value grade sides. Before that date: every good() side, as it was."""
+    if cands is not None and not solo_lean_gone(cands):
+        return True
+    return leg_tier(c) in ("lock", "value")
+
+
+def dog_leg_tier(leg, iso):
+    """🚫 12/25 lean sweep: the label on a Dog of the Day's leg. The hockey fallback Dog (best_hockey_dog - a studied
+    unit play, score 3+ and its own read 2+ over the market) does not pass good(), so leg_tier called its leg "lean"
+    and the pick's tier read "lean" on a play carrying units (the Avalanche +100, 12/18). A Dog always carries units -
+    from the 12/25 games its leg is never labeled a lean. The pick, price and units are untouched."""
+    t = leg_tier(leg)
+    return "value" if t == "lean" and lean_off(iso) else t
 
 
 def solo_lean_gone(cands):
@@ -4496,7 +4525,9 @@ def _units_uncapped(pk):
         return solo_units_1031(pk)                           # 💰 10/30 SIZING: a one-game day's / a night game's unit
         #                                                      pick - never Kelly on the read again (it put 3-5u on the
         #                                                      big-edge reads, the worst ones)
-    if kind == "solo" and (pk.get("date") or "") >= SOLO_UNITS_FROM:   # (the owner, 10/1: "on a one-game day we always
+    if kind == "solo" and (pk.get("date") or "") >= SOLO_UNITS_FROM and not (pk.get("lean") and lean_off(pk.get("date"))):   # (🚫 12/25
+        #   lean sweep: a one-game pick FLAGGED a lean got ½u here whatever its flag said - so it was never a "no-units
+        #   lean" and nothing stripped it; from the 12/25 games it carries none) (the owner, 10/1: "on a one-game day we always
         t_ = pick_tier({**pk, "lean": False})                #  put units on" - a Lock or a value play, never a lean)
         u_ = _sized("lock" if t_ == "lock" else "value", legs[0]) or 0.5
         return 0.5 if (pk.get("date") or "") >= THIN_FROM and thin_edge(legs[0]) else u_   # (10/2 audit: a small edge
@@ -11556,7 +11587,8 @@ def rule_check(picks, new, iso, games=None, day=None, now=None, injuries=None, r
         except Exception as e:                               # noqa: BLE001 - stale / false data never posts
             chk = [("checker", "fail", f"the check itself failed: {str(e)[:80]}")]
         fails = [(n, w) for n, r, w in chk if r == "fail"]
-        if fails and pk.get("kind") == "night" and not pk.get("lean") and all(n == "waiting" for n, _ in fails):
+        if fails and pk.get("kind") == "night" and not pk.get("lean") and all(n == "waiting" for n, _ in fails) \
+                and not lean_off(pk.get("date")):            # (🚫 12/25 lean sweep: no flip to a lean - the pick is held)
             pk["lean"] = True                                # (🏈 Monday / Thursday: the game still gets its pick - a
             pk.pop("lean_units", None)                       #  lean, no units, while it waits on news)
             l["tier"] = pk["tier"] = "lean"
@@ -11611,7 +11643,7 @@ def rule_check(picks, new, iso, games=None, day=None, now=None, injuries=None, r
         elif pk.get("ncaab_play") and not ((l.get("ncaab_read") or 0) * (l.get("dec") or 0) > 1):
             why = "a college hoops play whose whole read doesn't beat the price"   # (🏀 11/3: its read is ncaab_read)
         elif units_for(pk) and not beats_price(l) and (pk.get("date") or "") >= MONEY_CHECK_FROM \
-                and pk.get("kind") != "solo" and not l.get("near_price") and not pk.get("ncaab_play") \
+                and (pk.get("kind") != "solo" or lean_off(pk.get("date"))) and not l.get("near_price") and not pk.get("ncaab_play") \
                 and not pk.get("forced") and not pk.get("stack_play") \
                 and not (pk.get("kind") == "play" and (pk.get("floor") or pk.get("nba_fav"))):   # (a one-game day's pick /
             #                                                  the always-a-Lock backup always carry units - the owner; 10/27:
@@ -12103,7 +12135,7 @@ def post_board(games, model, picks, now, day, force=False):
             continue
         for leg in b["legs"]:                                 # (10/29 sweep: the label BEFORE the write-up - the card's
             leg["tier"] = ("lean" if (bool(b.get("lean")) or replacing) else "lock" if kind == "lock"   # bottom line
-                           else leg_tier(leg))                #  reads it; it was set after dress(), so a Lock's first
+                           else dog_leg_tier(leg, iso) if kind == "dog" else leg_tier(leg))                #  reads it; it was set after dress(), so a Lock's first
         dress(b)                                              #  card had a value play's closer until the next rewrite)
         pk = {"date": iso, "kind": kind, "posted": now.strftime("%Y-%m-%dT%H:%MZ"),
               "round": sum(p["date"] == iso and p["kind"] == kind and p["status"] != "waiting" for p in picks) + 1,
@@ -12112,7 +12144,8 @@ def post_board(games, model, picks, now, day, force=False):
               "lean": bool(b.get("lean")) or replacing}     # a replacement (after a play's graded) is always a LEAN:
                                                             # the lock/value grades are the opening board's calls only
         for leg in pk["legs"]:
-            leg["tier"] = "lean" if pk["lean"] else "lock" if kind == "lock" else leg_tier(leg)
+            leg["tier"] = ("lean" if pk["lean"] else "lock" if kind == "lock" else dog_leg_tier(leg, iso) if kind == "dog"
+                           else leg_tier(leg))
             if pk["lean"]:                                    # no edge = no hype: an honest lean read
                 leg["breakdown"] = sports_breakdown.lean_tone(leg.get("breakdown"), leg, f"{iso}{kind}")
         pk["tier"] = pick_tier({**pk, "tier": None})
