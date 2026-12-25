@@ -3742,6 +3742,21 @@ SOLO_LEAN_OFF_FROM = "2026-12-25"   # 🚫 12/24 board check: the Eagles +6 (-10
 #   a real value play - never the fallback lean. None = the old fallback.
 
 
+def lean_gone_pick(pk):
+    """🚫 THE LEAN BACKSTOP (the owner, 12/24: "We are not doing leans I told you that"): from SOLO_LEAN_OFF_FROM no
+    lean ever posts - a pick flagged a lean, or a one-game / night pick whose tier is lean (the fallback "side likeliest
+    to win" that never passed good()), is pulled before it posts. The owner's own posts and parlays are never touched;
+    a posted pick stays (rule_check only sees picks about to go up)."""
+    if not (LEANS_GONE and SOLO_LEAN_OFF_FROM) or not isinstance(pk, dict) or pk.get("owner_post"):
+        return False
+    if pk.get("kind") in PARLAY_KINDS or (pk.get("date") or "") < SOLO_LEAN_OFF_FROM:
+        return False
+    legs = pk.get("legs") or [{}]
+    if pk.get("lean") or pk.get("kind") == "lean":
+        return True
+    return pk.get("kind") in ("solo", "night") and (pk.get("tier") == "lean" or all(x.get("tier") == "lean" for x in legs))
+
+
 def solo_lean_gone(cands):
     """True = the one-game day's fallback lean is OFF (LEANS_GONE and the game's day is on / after SOLO_LEAN_OFF_FROM)."""
     if not (LEANS_GONE and SOLO_LEAN_OFF_FROM):
@@ -11555,6 +11570,9 @@ def rule_check(picks, new, iso, games=None, day=None, now=None, injuries=None, r
                     "checks": {n: (r if not w else f"{r}: {w}") for n, r, w in chk}})
         if why:
             pass
+        elif lean_gone_pick(pk):
+            why = "a lean - leans are out of existence (the owner, 11/16 / 12/24)"   # (🚫 the backstop: the Eagles +6 of
+            #                                                  12/24 went up as a one-game "pick" on a 49% read)
         elif l.get("market") == "ml" and (l.get("odds") or 0) < MAX_FAV:
             why = "past -150"
         elif l.get("league") in ("nhl", "mlb") and l.get("market") not in ("ml", "total"):

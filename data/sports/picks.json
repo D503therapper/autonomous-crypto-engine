@@ -55637,6 +55637,7 @@
     ],
     "day_game_me": false,
     "dec": 1.9433962264150944,
+    "decider": {},
     "depth_gap": 3,
     "depth_pts": 3.0,
     "dog_ctx": {
@@ -55683,6 +55684,10 @@
     "fbs_game": null,
     "fired_on": null,
     "first_timer": false,
+    "flow": {
+     "a": "7,3,0,7",
+     "h": "0,7,3,3"
+    },
     "form_state": [
      -8.0,
      -3,
@@ -55835,10 +55840,12 @@
      "Will Shipley": "out"
     },
     "rested_vs_b2b": false,
-    "result": null,
+    "result": "won",
     "revenge": false,
     "road_opener": false,
+    "score": "Texans 17 @ Eagles 13",
     "season_games": null,
+    "settled": "2026-12-25T04:16Z",
     "side": "home",
     "sold": [],
     "spare": [
@@ -55872,11 +55879,13 @@
   ],
   "midday": true,
   "p_hit": 0.4913,
-  "pnl": 0.0,
+  "pnl": 94.34,
   "posted": "2026-12-24T23:43Z",
   "round": 1,
+  "settled": "2026-12-25T04:16Z",
   "stake": 100.0,
-  "status": "open",
-  "tier": "lean"
+  "status": "won",
+  "tier": "lean",
+  "units": 0.5
  }
 ]

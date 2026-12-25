@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-25T01:02Z",
+ "updated": "2026-12-25T04:17Z",
  "games": [
   {
    "id": "ncaaf:401874415",
@@ -26,8 +26,8 @@
    "away": "San Diego St",
    "home": "UNLV",
    "h1": null,
-   "why": "started",
-   "done": false,
+   "why": "final",
+   "done": true,
    "board": null,
    "lean": null
   },
@@ -42,7 +42,7 @@
    "home": "Eagles",
    "h1": null,
    "why": "on_board",
-   "done": false,
+   "done": true,
    "board": "solo",
    "lean": {
     "team": "Eagles",
@@ -56,7 +56,7 @@
      "opponent on a short week",
      "cold-weather edge"
     ],
-    "result": null
+    "result": "won"
    }
   },
   {
@@ -113,8 +113,8 @@
     "market": "ml",
     "line": null,
     "odds": -173,
-    "p": 0.633,
-    "win_p": 0.633,
+    "p": 0.632,
+    "win_p": 0.632,
     "reasons": [
      "the stronger team",
      "opponent on a short week"
@@ -159,7 +159,7 @@
    "emoji": "\ud83c\udfc8",
    "h1": {
     "team": "Bills",
-    "p": 0.576,
+    "p": 0.572,
     "tie": 0.038,
     "name": "1st half"
    },
@@ -175,9 +175,9 @@
     "opp": "Broncos",
     "market": "ml",
     "line": null,
-    "odds": -182,
-    "p": 0.626,
-    "win_p": 0.626,
+    "odds": -177,
+    "p": 0.621,
+    "win_p": 0.621,
     "reasons": [
      "sharp money moving this way",
      "the stronger team",
@@ -190,9 +190,9 @@
    "league": "nba",
    "emoji": "\ud83c\udfc0",
    "h1": {
-    "team": "Lakers",
-    "p": 0.529,
-    "tie": 0.036,
+    "team": "76ers",
+    "p": 0.494,
+    "tie": 0.037,
     "name": "1st half"
    },
    "sport": "NBA",
@@ -200,18 +200,18 @@
    "start": "2026-12-25T22:00Z",
    "away": "76ers",
    "home": "Lakers",
-   "why": "no_value",
+   "why": "coin_flip",
    "board": null,
    "lean": {
-    "team": "Lakers",
-    "opp": "76ers",
+    "team": "76ers",
+    "opp": "Lakers",
     "market": "ml",
     "line": null,
-    "odds": -162,
-    "p": 0.571,
-    "win_p": 0.571,
+    "odds": -114,
+    "p": 0.513,
+    "win_p": 0.513,
     "reasons": [
-     "the stronger team"
+     "sharp money moving this way"
     ]
    }
   },
@@ -253,7 +253,7 @@
    "emoji": "\ud83c\udfc8",
    "h1": {
     "team": "Seahawks",
-    "p": 0.589,
+    "p": 0.587,
     "tie": 0.038,
     "name": "1st half"
    },
@@ -269,9 +269,9 @@
     "opp": "Rams",
     "market": "ml",
     "line": null,
-    "odds": -209,
-    "p": 0.656,
-    "win_p": 0.656,
+    "odds": -207,
+    "p": 0.654,
+    "win_p": 0.654,
     "reasons": [
      "the stronger team",
      "better QB play lately",
