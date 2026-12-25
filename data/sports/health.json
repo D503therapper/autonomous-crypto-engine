@@ -1,29 +1,39 @@
 {
- "at": "2026-12-24T23:17Z",
+ "at": "2026-12-25T00:50Z",
  "fixes": [],
- "problems": [],
+ "problems": [
+  "double check: PRICE NOT CONFIRMED - Eagles card (2026-12-24): the price -106 - posted +6 (-106), Action Network's consensus line has +6.5 (-108)"
+ ],
  "ok": [
-  "live watcher fresh (83s)",
+  "live watcher fresh (6s)",
   "every finished pick graded",
   "scores route up (200)",
   "question box answers",
-  "card audit: 0 live cards, 0 lines - nothing false, outdated or senseless",
-  "double check: 0 injury / starter / price claims on 0 live cards - 0 confirmed by a second source, 0 single-sourced, 0 waiting on a game-day word",
+  "card audit: 1 live cards, 11 lines - nothing false, outdated or senseless",
+  "double check: 10 injury / starter / price claims on 1 live cards - 0 confirmed by a second source, 8 single-sourced, 1 waiting on a game-day word \u00b7 single: Eagles card (2026-12-24): Joe Milton III out - only ESPN says so; Eagles card (2026-12-24): Saquon Barkley out - only ESPN says so; Eagles card (2026-12-24): Riq Woolen out - only ESPN says so; Eagles card (2026-12-24): Will Shipley out - only ESPN says so \u00b7 waiting: Eagles card (2026-12-24): Jalen Carter questionable - no game-day word on him yet - the card says game-time, never out",
+  "card quality: 100/100 on 1 live cards (bad lines the write-up put on them: 0, thin cards: 0, fact lines a card: 9.0, unit cards under the floor: 0)",
   "slate check: all 2 of today's games named, priced and looked at",
   "no failed workflows",
   "alerts: engine key works",
   "tennis live prices: 0 live lines, 0 fresh",
-  "all 1 backup sources answering",
+  "all 2 backup sources answering",
   "every live bet today saved",
   "every upcoming game has its real teams",
-  "studies ran 1h ago",
-  "simulator ran 0h ago",
-  "engine ran 12 min ago",
+  "studies ran 2h ago",
+  "simulator ran 2h ago",
+  "engine ran 8 min ago",
   "pacer running",
   "tennis slate on time",
   "main board up"
  ],
  "history": [
+  {
+   "at": "2026-12-25T00:50Z",
+   "fixes": [],
+   "problems": [
+    "double check: PRICE NOT CONFIRMED - Eagles card (2026-12-24): the price -106 - posted +6 (-106), Action Network's consensus line has +6.5 (-108)"
+   ]
+  },
   {
    "at": "2026-12-24T23:17Z",
    "fixes": [],
@@ -449,11 +459,6 @@
   },
   {
    "at": "2026-12-22T06:18Z",
-   "fixes": [],
-   "problems": []
-  },
-  {
-   "at": "2026-12-22T05:49Z",
    "fixes": [],
    "problems": []
   }
