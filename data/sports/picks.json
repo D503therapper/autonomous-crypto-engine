@@ -55986,9 +55986,18 @@
      true,
      0
     ],
+    "fresh": [
+     "\ud83d\udd04 Update: Josh Jobe is active for the Seahawks - he's not out.",
+     "\ud83d\udd04 Update: Zach Charbonnet is active for the Seahawks - he's not out."
+    ],
     "g_role_me": null,
     "g_role_opp": null,
     "game_id": "nfl:401873143",
+    "gameday": {
+     "Josh Jobe": "active",
+     "Omar Speights": "inactive",
+     "Zach Charbonnet": "active"
+    },
     "games_in": null,
     "home": false,
     "hot_key": false,
@@ -55996,6 +56005,10 @@
     "hrs_opp": null,
     "hurt": [],
     "hurt_weighed": [],
+    "inj_now": {
+     "away": "",
+     "home": "\ud83d\ude91 Seahawks out: CB Josh Jobe (starting corner), RB Zach Charbonnet (starter)."
+    },
     "inj_ok": true,
     "inj_src": {
      "Josh Jobe": [
@@ -56077,10 +56090,10 @@
     ],
     "rep_off_wait": {},
     "rep_status": {
-     "Josh Jobe": "out",
+     "Josh Jobe": "in",
      "Omar Speights": "out",
      "Warren McClendon Jr.": "out",
-     "Zach Charbonnet": "out"
+     "Zach Charbonnet": "in"
     },
     "rested_vs_b2b": false,
     "result": null,
@@ -56091,6 +56104,10 @@
     "sold": [],
     "spare": [
      "\ud83d\udcaf 349 yards on the ground for Blake Corum in Rams' last 3 games."
+    ],
+    "stale": [
+     "Josh Jobe",
+     "Zach Charbonnet"
     ],
     "start": "2026-12-26T01:15Z",
     "stype": "2",
