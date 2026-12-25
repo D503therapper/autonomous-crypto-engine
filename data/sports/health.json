@@ -1,9 +1,9 @@
 {
- "at": "2026-12-25T20:49Z",
+ "at": "2026-12-25T22:21Z",
  "fixes": [],
  "problems": [],
  "ok": [
-  "live watcher fresh (252s)",
+  "live watcher fresh (283s)",
   "every finished pick graded",
   "scores route up (200)",
   "question box answers",
@@ -14,17 +14,22 @@
   "no failed workflows",
   "alerts: engine key works",
   "tennis live prices: 0 live lines, 0 fresh",
-  "all 4 backup sources answering",
+  "all 3 backup sources answering",
   "every live bet today saved",
   "every upcoming game has its real teams",
-  "studies ran 2h ago",
-  "simulator ran 2h ago",
-  "engine ran 8 min ago",
+  "studies ran 4h ago",
+  "simulator ran 3h ago",
+  "engine ran 19 min ago",
   "pacer running",
   "tennis slate on time",
   "main board up"
  ],
  "history": [
+  {
+   "at": "2026-12-25T22:21Z",
+   "fixes": [],
+   "problems": []
+  },
   {
    "at": "2026-12-25T20:49Z",
    "fixes": [],
@@ -413,13 +418,6 @@
    "at": "2026-12-23T03:20Z",
    "fixes": [],
    "problems": []
-  },
-  {
-   "at": "2026-12-23T02:58Z",
-   "fixes": [],
-   "problems": [
-    "sources down (the backups took over): betrivers:ncaab:1028740801 HTTP 404"
-   ]
   }
  ]
 }
