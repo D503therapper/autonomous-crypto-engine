@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-25T19:51Z",
+ "updated": "2026-12-25T22:01Z",
  "games": [
   {
    "id": "nba:401909097",
@@ -26,8 +26,8 @@
    "away": "Packers",
    "home": "Bears",
    "h1": null,
-   "why": "started",
-   "done": false,
+   "why": "final",
+   "done": true,
    "board": null,
    "lean": null
   },
@@ -50,63 +50,16 @@
    "id": "nfl:401873142",
    "league": "nfl",
    "emoji": "\ud83c\udfc8",
-   "h1": {
-    "team": "Bills",
-    "p": 0.568,
-    "tie": 0.038,
-    "name": "1st half"
-   },
    "sport": "NFL",
    "season": "regular season",
    "start": "2026-12-25T21:30Z",
    "away": "Bills",
    "home": "Broncos",
-   "why": "tight",
+   "h1": null,
+   "why": "started",
+   "done": false,
    "board": null,
-   "lean": {
-    "team": "Bills",
-    "opp": "Broncos",
-    "market": "ml",
-    "line": null,
-    "odds": -169,
-    "p": 0.613,
-    "win_p": 0.613,
-    "reasons": [
-     "the stronger team",
-     "sharp money moving this way",
-     "opponent drama: illness"
-    ]
-   }
-  },
-  {
-   "id": "nba:401909099",
-   "league": "nba",
-   "emoji": "\ud83c\udfc0",
-   "h1": {
-    "team": "Lakers",
-    "p": 0.489,
-    "tie": 0.037,
-    "name": "1st half"
-   },
-   "sport": "NBA",
-   "season": "regular season",
-   "start": "2026-12-25T22:00Z",
-   "away": "76ers",
-   "home": "Lakers",
-   "why": "coin_flip",
-   "board": null,
-   "lean": {
-    "team": "Lakers",
-    "opp": "76ers",
-    "market": "ml",
-    "line": null,
-    "odds": -117,
-    "p": 0.511,
-    "win_p": 0.511,
-    "reasons": [
-     "the stronger team"
-    ]
-   }
+   "lean": null
   },
   {
    "id": "nba:401909100",
@@ -146,7 +99,7 @@
    "emoji": "\ud83c\udfc8",
    "h1": {
     "team": "Seahawks",
-    "p": 0.579,
+    "p": 0.588,
     "tie": 0.038,
     "name": "1st half"
    },
@@ -162,9 +115,9 @@
     "opp": "Rams",
     "market": "ml",
     "line": null,
-    "odds": -196,
-    "p": 0.643,
-    "win_p": 0.643,
+    "odds": -213,
+    "p": 0.656,
+    "win_p": 0.656,
     "reasons": [
      "the stronger team",
      "better QB play lately",
@@ -240,7 +193,7 @@
    "emoji": "\ud83c\udfc8",
    "h1": {
     "team": "James Madison",
-    "p": 0.61,
+    "p": 0.614,
     "tie": 0.032,
     "name": "1st half"
    },
@@ -256,9 +209,9 @@
     "opp": "Pitt",
     "market": "ml",
     "line": null,
-    "odds": -218,
-    "p": 0.618,
-    "win_p": 0.618,
+    "odds": -225,
+    "p": 0.623,
+    "win_p": 0.623,
     "reasons": [
      "the stronger team",
      "sharp money moving this way",
@@ -304,7 +257,7 @@
    "emoji": "\ud83c\udfc8",
    "h1": {
     "team": "Bengals",
-    "p": 0.663,
+    "p": 0.662,
     "tie": 0.035,
     "name": "1st half"
    },
@@ -322,7 +275,7 @@
     "line": 8.5,
     "odds": -114,
     "p": 0.514,
-    "win_p": 0.245,
+    "win_p": 0.246,
     "reasons": [
      "sharp money moving this way"
     ]
@@ -408,7 +361,7 @@
     "opp": "Devils",
     "market": "spread",
     "line": 1.5,
-    "odds": -218,
+    "odds": -205,
     "p": 0.645,
     "win_p": 0.426,
     "reasons": []
@@ -644,7 +597,7 @@
     "line": 7.0,
     "odds": -107,
     "p": 0.5,
-    "win_p": 0.264,
+    "win_p": 0.265,
     "reasons": []
    }
   },
