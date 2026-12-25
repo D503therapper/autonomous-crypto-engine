@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-25T18:33Z",
+ "updated": "2026-12-25T19:51Z",
  "games": [
   {
    "id": "nba:401909097",
@@ -11,8 +11,8 @@
    "away": "Spurs",
    "home": "Knicks",
    "h1": null,
-   "why": "started",
-   "done": false,
+   "why": "final",
+   "done": true,
    "board": null,
    "lean": null
   },
@@ -35,33 +35,16 @@
    "id": "nba:401909098",
    "league": "nba",
    "emoji": "\ud83c\udfc0",
-   "h1": {
-    "team": "Celtics",
-    "p": 0.604,
-    "tie": 0.035,
-    "name": "1st half"
-   },
    "sport": "NBA",
    "season": "regular season",
    "start": "2026-12-25T19:30Z",
    "away": "Heat",
    "home": "Celtics",
-   "why": "tight",
+   "h1": null,
+   "why": "started",
+   "done": false,
    "board": null,
-   "lean": {
-    "team": "Celtics",
-    "opp": "Heat",
-    "market": "ml",
-    "line": null,
-    "odds": -230,
-    "p": 0.68,
-    "win_p": 0.68,
-    "reasons": [
-     "the stronger team",
-     "sharp money moving this way",
-     "wins inside - the glass / few 3s (beat its price 3 of 3 seasons)"
-    ]
-   }
+   "lean": null
   },
   {
    "id": "nfl:401873142",
@@ -85,7 +68,7 @@
     "opp": "Broncos",
     "market": "ml",
     "line": null,
-    "odds": -168,
+    "odds": -169,
     "p": 0.613,
     "win_p": 0.613,
     "reasons": [
@@ -101,7 +84,7 @@
    "emoji": "\ud83c\udfc0",
    "h1": {
     "team": "Lakers",
-    "p": 0.484,
+    "p": 0.489,
     "tie": 0.037,
     "name": "1st half"
    },
@@ -117,9 +100,9 @@
     "opp": "76ers",
     "market": "ml",
     "line": null,
-    "odds": -112,
-    "p": 0.504,
-    "win_p": 0.504,
+    "odds": -117,
+    "p": 0.511,
+    "win_p": 0.511,
     "reasons": [
      "the stronger team"
     ]
@@ -131,7 +114,7 @@
    "emoji": "\ud83c\udfc0",
    "h1": {
     "team": "Timberwolves",
-    "p": 0.572,
+    "p": 0.557,
     "tie": 0.036,
     "name": "1st half"
    },
@@ -148,8 +131,8 @@
     "market": "ml",
     "line": null,
     "odds": -185,
-    "p": 0.633,
-    "win_p": 0.633,
+    "p": 0.613,
+    "win_p": 0.613,
     "reasons": [
      "the stronger team",
      "sharp money moving this way",
@@ -163,7 +146,7 @@
    "emoji": "\ud83c\udfc8",
    "h1": {
     "team": "Seahawks",
-    "p": 0.58,
+    "p": 0.579,
     "tie": 0.038,
     "name": "1st half"
    },
@@ -179,9 +162,9 @@
     "opp": "Rams",
     "market": "ml",
     "line": null,
-    "odds": -197,
-    "p": 0.644,
-    "win_p": 0.644,
+    "odds": -196,
+    "p": 0.643,
+    "win_p": 0.643,
     "reasons": [
      "the stronger team",
      "better QB play lately",
@@ -339,7 +322,7 @@
     "line": 8.5,
     "odds": -114,
     "p": 0.514,
-    "win_p": 0.244,
+    "win_p": 0.245,
     "reasons": [
      "sharp money moving this way"
     ]
