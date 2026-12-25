@@ -38138,6 +38138,31 @@ def _board_1224_body(two):
     finally:
         sports.SOLO_LEAN_OFF_FROM = saved
 
+
+def test_board_1224_the_lean_backstop_pulls_any_lean_before_it_posts_from_the_12_25_games():
+    """The owner, 12/24: "We are not doing leans I told you that." Beside the one-game-day fix, the pre-post rule check
+    pulls any lean from the 12/25 games - a pick flagged a lean, or a one-game / night pick whose tier is lean. A unit
+    play, a 12/24 pick and the owner's own post are untouched."""
+    saved = sports.LEANS_GONE
+    sports.LEANS_GONE = True
+    try:
+        leg = dict(_cand("tnf", -106, 0.491, "spread", 6.0, "nfl"), start="2026-12-26T01:15Z", tier="lean")
+        solo = {"date": "2026-12-25", "kind": "solo", "tier": "lean", "lean": False, "status": "open", "legs": [leg]}
+        assert sports.lean_gone_pick(solo)
+        assert sports.lean_gone_pick({**solo, "kind": "night"})
+        assert sports.lean_gone_pick({**solo, "kind": "play", "lean": True})
+        assert not sports.lean_gone_pick({**solo, "date": "2026-12-24"}), "a pick before the 12/25 games is untouched"
+        assert not sports.lean_gone_pick({**solo, "owner_post": True}), "the owner's own post is his"
+        unit = {"date": "2026-12-25", "kind": "play", "tier": "value", "lean": False, "status": "open",
+                "legs": [dict(leg, tier="value")]}
+        assert not sports.lean_gone_pick(unit), "a unit play is never a lean"
+        new, picks = [solo], [solo]
+        probs = sports.rule_check(picks, new, "2026-12-25")
+        assert probs and not new and not picks, "the lean never posts"
+    finally:
+        sports.LEANS_GONE = saved
+    print("ok test_board_1224_the_lean_backstop_pulls_any_lean_before_it_posts_from_the_12_25_games")
+
 if __name__ == "__main__":
     os.environ.pop("ODDS_API_KEY", None)                 # (11/2: tests never spend the owner's Odds API credits)
     import sports_http as _sh
