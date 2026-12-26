@@ -234,6 +234,7 @@
    "strength": 5.65,
    "trend": "favorites win",
    "upcoming": [
+    "ncaaf:401874418",
     "ncaaf:401874419",
     "ncaaf:401874424",
     "ncaaf:401874427",
@@ -241,6 +242,7 @@
     "ncaaf:401874342"
    ],
    "upcoming_names": [
+    "James Madison @ Pitt",
     "Illinois @ North Carolina",
     "East Carolina @ South Carolina",
     "Louisville @ Auburn",
@@ -283,6 +285,7 @@
    "strength": 4.14,
    "trend": "home team wins",
    "upcoming": [
+    "ncaaf:401874418",
     "ncaaf:401874419",
     "ncaaf:401874424",
     "ncaaf:401874427",
@@ -290,6 +293,7 @@
     "ncaaf:401874342"
    ],
    "upcoming_names": [
+    "James Madison @ Pitt",
     "Illinois @ North Carolina",
     "East Carolina @ South Carolina",
     "Louisville @ Auburn",
@@ -1240,11 +1244,13 @@
    "upcoming": [
     "nba:401910187",
     "nba:401910189",
+    "nba:401910192",
     "nba:401910194"
    ],
    "upcoming_names": [
     "Trail Blazers @ Wizards",
     "Pacers @ Jazz",
+    "Pistons @ Bulls",
     "Grizzlies @ Clippers"
    ],
    "verdict": "coin flip"
@@ -1803,6 +1809,40 @@
    "families": [
     "rate"
    ],
+   "league": "nfl",
+   "outcome": "fav_ml",
+   "price_said": 89.9,
+   "record": "88-44",
+   "season": 2026,
+   "side": 1,
+   "situation": "home favorite",
+   "streak": 2,
+   "strength": -0.36,
+   "trend": "favorites win",
+   "upcoming": [
+    "nfl:401873147",
+    "nfl:401873148",
+    "nfl:401873149",
+    "nfl:401873151",
+    "nfl:401873152",
+    "nfl:401873155",
+    "nfl:401873156"
+   ],
+   "upcoming_names": [
+    "Commanders @ Vikings",
+    "Cardinals @ Saints",
+    "Browns @ Ravens",
+    "Patriots @ Jets",
+    "Titans @ Raiders",
+    "Giants @ Lions",
+    "Ravens @ Bengals"
+   ],
+   "verdict": "coin flip"
+  },
+  {
+   "families": [
+    "rate"
+   ],
    "league": "ncaaf",
    "outcome": "fav_ml",
    "price_said": 15.8,
@@ -1866,40 +1906,6 @@
    ],
    "upcoming_names": [
     "Grizzlies @ Clippers"
-   ],
-   "verdict": "coin flip"
-  },
-  {
-   "families": [
-    "rate"
-   ],
-   "league": "nfl",
-   "outcome": "fav_ml",
-   "price_said": 89.2,
-   "record": "87-44",
-   "season": 2026,
-   "side": 1,
-   "situation": "home favorite",
-   "streak": 1,
-   "strength": -0.43,
-   "trend": "favorites win",
-   "upcoming": [
-    "nfl:401873147",
-    "nfl:401873148",
-    "nfl:401873149",
-    "nfl:401873151",
-    "nfl:401873152",
-    "nfl:401873155",
-    "nfl:401873156"
-   ],
-   "upcoming_names": [
-    "Commanders @ Vikings",
-    "Cardinals @ Saints",
-    "Browns @ Ravens",
-    "Patriots @ Jets",
-    "Titans @ Raiders",
-    "Giants @ Lions",
-    "Ravens @ Bengals"
    ],
    "verdict": "coin flip"
   },
@@ -2091,8 +2097,8 @@
    "hit": 0.6912,
    "hit_new": 0.6943,
    "hit_old": 0.6882,
-   "n": 249182,
-   "n_new": 124591,
+   "n": 249183,
+   "n_new": 124592,
    "n_old": 124591,
    "said": 0.6826,
    "status": "watch only",
@@ -2773,35 +2779,35 @@
   },
   "nfl|all": {
    "edge": 0.0002,
-   "edge_new": 0.0004,
-   "edge_old": -0.0001,
+   "edge_new": 0.0005,
+   "edge_old": -0.0,
    "from": "2018-09-10",
-   "hit": 0.6378,
+   "hit": 0.6379,
    "hit_new": 0.639,
-   "hit_old": 0.6366,
-   "n": 6077,
+   "hit_old": 0.6367,
+   "n": 6078,
    "n_new": 3039,
-   "n_old": 3038,
+   "n_old": 3039,
    "said": 0.6376,
    "status": "watch only",
    "to": "2026-12-25",
-   "z": 0.03
+   "z": 0.04
   },
   "nfl|rate": {
-   "edge": 0.002,
-   "edge_new": 0.0016,
+   "edge": 0.0021,
+   "edge_new": 0.0017,
    "edge_old": 0.0025,
    "from": "2018-09-10",
    "hit": 0.6548,
-   "hit_new": 0.6614,
+   "hit_new": 0.6615,
    "hit_old": 0.6482,
-   "n": 4394,
-   "n_new": 2197,
+   "n": 4395,
+   "n_new": 2198,
    "n_old": 2197,
    "said": 0.6527,
    "status": "watch only",
    "to": "2026-12-25",
-   "z": 0.3
+   "z": 0.31
   },
   "nfl|rate|fav_cover": {
    "edge": 0.0303,
@@ -2820,20 +2826,20 @@
    "z": 1.13
   },
   "nfl|rate|fav_ml": {
-   "edge": 0.001,
-   "edge_new": 0.0097,
-   "edge_old": -0.0076,
+   "edge": 0.0011,
+   "edge_new": 0.0098,
+   "edge_old": -0.0075,
    "from": "2018-09-10",
-   "hit": 0.6971,
+   "hit": 0.6972,
    "hit_new": 0.6981,
-   "hit_old": 0.6961,
-   "n": 3219,
+   "hit_old": 0.6963,
+   "n": 3220,
    "n_new": 1610,
-   "n_old": 1609,
+   "n_old": 1610,
    "said": 0.6961,
    "status": "watch only",
    "to": "2026-12-25",
-   "z": 0.13
+   "z": 0.14
   },
   "nfl|rate|home": {
    "edge": 0.0041,
@@ -3099,9 +3105,9 @@
    "hit": 0.7117,
    "hit_new": 0.715,
    "hit_old": 0.7084,
-   "n": 174423,
+   "n": 174424,
    "n_new": 87212,
-   "n_old": 87211,
+   "n_old": 87212,
    "said": 0.702,
    "status": "watch only",
    "to": "2026-12-25",
@@ -3128,12 +3134,12 @@
    "edge_new": 0.0101,
    "edge_old": 0.0091,
    "from": "2018-03-31",
-   "hit": 0.7387,
+   "hit": 0.7388,
    "hit_new": 0.7408,
    "hit_old": 0.7367,
-   "n": 122197,
+   "n": 122198,
    "n_new": 61099,
-   "n_old": 61098,
+   "n_old": 61099,
    "said": 0.7291,
    "status": "watch only",
    "to": "2026-12-25",
@@ -3257,7 +3263,7 @@
   "nba": 35037,
   "ncaab": 148677,
   "ncaaf": 32137,
-  "nfl": 6077,
+  "nfl": 6078,
   "nhl": 11119
  },
  "proven": [
@@ -3271,5 +3277,5 @@
   "streak": 5,
   "z": 1.64
  },
- "updated": "2026-12-26T03:42Z"
+ "updated": "2026-12-26T04:50Z"
 }
