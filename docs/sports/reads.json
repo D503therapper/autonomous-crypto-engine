@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-26T02:12Z",
+ "updated": "2026-12-26T02:37Z",
  "games": [
   {
    "id": "nba:401909097",
@@ -126,7 +126,7 @@
    "emoji": "\ud83c\udfc0",
    "h1": {
     "team": "Nuggets",
-    "p": 0.549,
+    "p": 0.542,
     "tie": 0.036,
     "name": "1st half"
    },
@@ -142,9 +142,9 @@
     "opp": "Warriors",
     "market": "ml",
     "line": null,
-    "odds": -162,
-    "p": 0.594,
-    "win_p": 0.594,
+    "odds": -155,
+    "p": 0.584,
+    "win_p": 0.584,
     "reasons": [
      "the stronger team",
      "sharp money moving this way",
@@ -183,12 +183,43 @@
    }
   },
   {
+   "id": "nba:401910187",
+   "league": "nba",
+   "emoji": "\ud83c\udfc0",
+   "h1": {
+    "team": "Trail Blazers",
+    "p": 0.587,
+    "tie": 0.035,
+    "name": "1st half"
+   },
+   "sport": "NBA",
+   "season": "regular season",
+   "start": "2026-12-26T18:00Z",
+   "away": "Trail Blazers",
+   "home": "Wizards",
+   "why": "tight",
+   "board": null,
+   "lean": {
+    "team": "Trail Blazers",
+    "opp": "Wizards",
+    "market": "ml",
+    "line": null,
+    "odds": -210,
+    "p": 0.661,
+    "win_p": 0.661,
+    "reasons": [
+     "the stronger team",
+     "wins inside - the glass / few 3s (beat its price 3 of 3 seasons)"
+    ]
+   }
+  },
+  {
    "id": "ncaaf:401874418",
    "league": "ncaaf",
    "emoji": "\ud83c\udfc8",
    "h1": {
     "team": "James Madison",
-    "p": 0.614,
+    "p": 0.626,
     "tie": 0.032,
     "name": "1st half"
    },
@@ -204,13 +235,44 @@
     "opp": "Pitt",
     "market": "ml",
     "line": null,
-    "odds": -225,
-    "p": 0.623,
-    "win_p": 0.623,
+    "odds": -245,
+    "p": 0.637,
+    "win_p": 0.637,
     "reasons": [
      "the stronger team",
      "sharp money moving this way",
      "rolling off a blowout win"
+    ]
+   }
+  },
+  {
+   "id": "nba:401910188",
+   "league": "nba",
+   "emoji": "\ud83c\udfc0",
+   "h1": {
+    "team": "Hawks",
+    "p": 0.551,
+    "tie": 0.036,
+    "name": "1st half"
+   },
+   "sport": "NBA",
+   "season": "regular season",
+   "start": "2026-12-26T20:30Z",
+   "away": "Hornets",
+   "home": "Hawks",
+   "why": "tight",
+   "board": null,
+   "lean": {
+    "team": "Hawks",
+    "opp": "Hornets",
+    "market": "ml",
+    "line": null,
+    "odds": -178,
+    "p": 0.603,
+    "win_p": 0.603,
+    "reasons": [
+     "the stronger team",
+     "wins inside - the glass / few 3s (beat its price 3 of 3 seasons)"
     ]
    }
   },
@@ -277,6 +339,37 @@
    }
   },
   {
+   "id": "nba:401910189",
+   "league": "nba",
+   "emoji": "\ud83c\udfc0",
+   "h1": {
+    "team": "Pacers",
+    "p": 0.534,
+    "tie": 0.036,
+    "name": "1st half"
+   },
+   "sport": "NBA",
+   "season": "regular season",
+   "start": "2026-12-26T22:00Z",
+   "away": "Pacers",
+   "home": "Jazz",
+   "why": "tight",
+   "board": null,
+   "lean": {
+    "team": "Pacers",
+    "opp": "Jazz",
+    "market": "ml",
+    "line": null,
+    "odds": -148,
+    "p": 0.573,
+    "win_p": 0.573,
+    "reasons": [
+     "the stronger team",
+     "rolling off a blowout win"
+    ]
+   }
+  },
+  {
    "id": "ncaaf:401874420",
    "league": "ncaaf",
    "emoji": "\ud83c\udfc8",
@@ -332,6 +425,37 @@
     "p": 0.691,
     "win_p": 0.472,
     "reasons": []
+   }
+  },
+  {
+   "id": "nba:401910190",
+   "league": "nba",
+   "emoji": "\ud83c\udfc0",
+   "h1": {
+    "team": "Nets",
+    "p": 0.523,
+    "tie": 0.037,
+    "name": "1st half"
+   },
+   "sport": "NBA",
+   "season": "regular season",
+   "start": "2026-12-26T23:00Z",
+   "away": "Pelicans",
+   "home": "Nets",
+   "why": "tight",
+   "board": null,
+   "lean": {
+    "team": "Nets",
+    "opp": "Pelicans",
+    "market": "ml",
+    "line": null,
+    "odds": -141,
+    "p": 0.562,
+    "win_p": 0.562,
+    "reasons": [
+     "the stronger team",
+     "they just lost Trey Murphy III (33.6 minutes a night) to another team - a team short a rotation man falls short of its number for about 10 games"
+    ]
    }
   },
   {
@@ -458,8 +582,8 @@
    "emoji": "\ud83c\udfd2",
    "h1": {
     "team": "Hurricanes",
-    "p": 0.494,
-    "tie": 0.281,
+    "p": 0.501,
+    "tie": 0.279,
     "name": "1st period"
    },
    "sport": "NHL",
@@ -475,8 +599,38 @@
     "market": "spread",
     "line": -1.5,
     "odds": -130,
-    "p": 0.578,
-    "win_p": 0.771,
+    "p": 0.592,
+    "win_p": 0.78,
+    "reasons": [
+     "the stronger team"
+    ]
+   }
+  },
+  {
+   "id": "nba:401910191",
+   "league": "nba",
+   "emoji": "\ud83c\udfc0",
+   "h1": {
+    "team": "Magic",
+    "p": 0.531,
+    "tie": 0.036,
+    "name": "1st half"
+   },
+   "sport": "NBA",
+   "season": "regular season",
+   "start": "2026-12-27T00:00Z",
+   "away": "Raptors",
+   "home": "Magic",
+   "why": "tight",
+   "board": null,
+   "lean": {
+    "team": "Magic",
+    "opp": "Raptors",
+    "market": "ml",
+    "line": null,
+    "odds": -148,
+    "p": 0.573,
+    "win_p": 0.573,
     "reasons": [
      "the stronger team"
     ]
@@ -599,6 +753,38 @@
    }
   },
   {
+   "id": "nba:401910193",
+   "league": "nba",
+   "emoji": "\ud83c\udfc0",
+   "h1": {
+    "team": "Mavericks",
+    "p": 0.534,
+    "tie": 0.036,
+    "name": "1st half"
+   },
+   "sport": "NBA",
+   "season": "regular season",
+   "start": "2026-12-27T01:00Z",
+   "away": "Suns",
+   "home": "Mavericks",
+   "why": "tight",
+   "board": null,
+   "lean": {
+    "team": "Mavericks",
+    "opp": "Suns",
+    "market": "ml",
+    "line": null,
+    "odds": -160,
+    "p": 0.579,
+    "win_p": 0.579,
+    "reasons": [
+     "the stronger team",
+     "wins inside - the glass / few 3s (beat its price 3 of 3 seasons)",
+     "they just lost Jalen Green (26.9 minutes a night) to another team - a team short a rotation man falls short of its number for about 10 games"
+    ]
+   }
+  },
+  {
    "id": "nhl:401893002",
    "league": "nhl",
    "emoji": "\ud83c\udfd2",
@@ -685,6 +871,38 @@
     "p": 0.687,
     "win_p": 0.471,
     "reasons": []
+   }
+  },
+  {
+   "id": "nba:401910194",
+   "league": "nba",
+   "emoji": "\ud83c\udfc0",
+   "h1": {
+    "team": "Grizzlies",
+    "p": 0.653,
+    "tie": 0.033,
+    "name": "1st half"
+   },
+   "sport": "NBA",
+   "season": "regular season",
+   "start": "2026-12-27T03:30Z",
+   "away": "Grizzlies",
+   "home": "Clippers",
+   "why": "coin_flip",
+   "board": null,
+   "lean": {
+    "team": "Grizzlies",
+    "opp": "Clippers",
+    "market": "spread",
+    "line": -8.5,
+    "odds": -117,
+    "p": 0.5,
+    "win_p": 0.744,
+    "reasons": [
+     "the stronger team",
+     "rolling off a blowout win",
+     "they just lost Rui Hachimura (30.4 minutes a night) to another team - a team short a rotation man falls short of its number for about 10 games"
+    ]
    }
   }
  ]
