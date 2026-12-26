@@ -1,13 +1,13 @@
 {
- "updated": "2026-12-26T16:01Z",
+ "updated": "2026-12-26T16:11Z",
  "games": [
   {
    "id": "ncaaf:401874417",
    "league": "ncaaf",
    "emoji": "\ud83c\udfc8",
    "h1": {
-    "team": "Northwestern",
-    "p": 0.487,
+    "team": "Virginia",
+    "p": 0.483,
     "tie": 0.034,
     "name": "1st half"
    },
@@ -23,12 +23,13 @@
     "opp": "Northwestern",
     "market": "spread",
     "line": 1.5,
-    "odds": -118,
+    "odds": -122,
     "p": 0.509,
-    "win_p": 0.49,
+    "win_p": 0.5,
     "reasons": [
      "rolling off a blowout win",
-     "opponent's body clock is off"
+     "opponent's body clock is off",
+     "the stronger team"
     ]
    }
   },
@@ -38,7 +39,7 @@
    "emoji": "\ud83c\udfc0",
    "h1": {
     "team": "Trail Blazers",
-    "p": 0.604,
+    "p": 0.599,
     "tie": 0.035,
     "name": "1st half"
    },
@@ -54,9 +55,9 @@
     "opp": "Wizards",
     "market": "ml",
     "line": null,
-    "odds": -237,
-    "p": 0.685,
-    "win_p": 0.685,
+    "odds": -229,
+    "p": 0.679,
+    "win_p": 0.679,
     "reasons": [
      "the stronger team",
      "wins inside - the glass / few 3s (beat its price 3 of 3 seasons)"
@@ -69,7 +70,7 @@
    "emoji": "\ud83c\udfc8",
    "h1": {
     "team": "James Madison",
-    "p": 0.663,
+    "p": 0.669,
     "tie": 0.03,
     "name": "1st half"
    },
@@ -87,7 +88,7 @@
     "line": -8.5,
     "odds": -108,
     "p": 0.514,
-    "win_p": 0.679,
+    "win_p": 0.686,
     "reasons": [
      "the stronger team",
      "sharp money moving this way",
@@ -101,7 +102,7 @@
    "emoji": "\ud83c\udfc0",
    "h1": {
     "team": "Hawks",
-    "p": 0.58,
+    "p": 0.579,
     "tie": 0.036,
     "name": "1st half"
    },
@@ -118,8 +119,8 @@
     "market": "ml",
     "line": null,
     "odds": -216,
-    "p": 0.645,
-    "win_p": 0.645,
+    "p": 0.644,
+    "win_p": 0.644,
     "reasons": [
      "the stronger team",
      "sharp money moving this way",
@@ -133,7 +134,7 @@
    "emoji": "\ud83c\udfc8",
    "h1": {
     "team": "North Carolina",
-    "p": 0.622,
+    "p": 0.628,
     "tie": 0.032,
     "name": "1st half"
    },
@@ -145,18 +146,14 @@
    "why": "coin_flip",
    "board": null,
    "lean": {
-    "team": "North Carolina",
-    "opp": "Illinois",
-    "market": "ml",
-    "line": null,
-    "odds": -290,
-    "p": 0.666,
-    "win_p": 0.666,
-    "reasons": [
-     "sharp money moving this way",
-     "rolling off a blowout win",
-     "opponent's body clock is off"
-    ]
+    "team": "Illinois",
+    "opp": "North Carolina",
+    "market": "spread",
+    "line": 7.5,
+    "odds": -108,
+    "p": 0.509,
+    "win_p": 0.292,
+    "reasons": []
    }
   },
   {
@@ -183,7 +180,7 @@
     "line": 9.5,
     "odds": -112,
     "p": 0.517,
-    "win_p": 0.225,
+    "win_p": 0.224,
     "reasons": []
    }
   },
@@ -434,8 +431,8 @@
    "emoji": "\ud83c\udfd2",
    "h1": {
     "team": "Hurricanes",
-    "p": 0.501,
-    "tie": 0.279,
+    "p": 0.505,
+    "tie": 0.278,
     "name": "1st period"
    },
    "sport": "NHL",
@@ -451,8 +448,8 @@
     "market": "spread",
     "line": -1.5,
     "odds": -135,
-    "p": 0.592,
-    "win_p": 0.78,
+    "p": 0.601,
+    "win_p": 0.787,
     "reasons": [
      "the stronger team"
     ]
@@ -503,8 +500,8 @@
    "start": "2026-12-27T00:00Z",
    "away": "Red Wings",
    "home": "Predators",
-   "why": "tight",
-   "board": null,
+   "why": "on_board",
+   "board": "play",
    "lean": {
     "team": "Red Wings",
     "opp": "Predators",
@@ -524,7 +521,7 @@
    "emoji": "\ud83c\udfc8",
    "h1": {
     "team": "UCF",
-    "p": 0.542,
+    "p": 0.546,
     "tie": 0.033,
     "name": "1st half"
    },
@@ -540,9 +537,9 @@
     "opp": "Minnesota",
     "market": "ml",
     "line": null,
-    "odds": -180,
-    "p": 0.571,
-    "win_p": 0.571,
+    "odds": -185,
+    "p": 0.576,
+    "win_p": 0.576,
     "reasons": [
      "sharp money moving this way"
     ]
@@ -646,7 +643,7 @@
    "emoji": "\ud83c\udfc0",
    "h1": {
     "team": "Mavericks",
-    "p": 0.522,
+    "p": 0.521,
     "tie": 0.037,
     "name": "1st half"
    },
@@ -663,8 +660,8 @@
     "market": "ml",
     "line": null,
     "odds": -146,
-    "p": 0.56,
-    "win_p": 0.56,
+    "p": 0.559,
+    "win_p": 0.559,
     "reasons": [
      "the stronger team",
      "wins inside - the glass / few 3s (beat its price 3 of 3 seasons)",
@@ -830,7 +827,7 @@
    "emoji": "\ud83c\udfc8",
    "h1": {
     "team": "Buccaneers",
-    "p": 0.541,
+    "p": 0.54,
     "tie": 0.039,
     "name": "1st half"
    },
@@ -847,8 +844,8 @@
     "market": "ml",
     "line": null,
     "odds": -173,
-    "p": 0.569,
-    "win_p": 0.569,
+    "p": 0.568,
+    "win_p": 0.568,
     "reasons": []
    }
   },
@@ -922,7 +919,7 @@
    "emoji": "\ud83c\udfc8",
    "h1": {
     "team": "Panthers",
-    "p": 0.533,
+    "p": 0.537,
     "tie": 0.039,
     "name": "1st half"
    },
@@ -938,9 +935,9 @@
     "opp": "Steelers",
     "market": "ml",
     "line": null,
-    "odds": -150,
-    "p": 0.577,
-    "win_p": 0.577,
+    "odds": -154,
+    "p": 0.563,
+    "win_p": 0.563,
     "reasons": [
      "sharp money moving this way"
     ]
@@ -982,8 +979,8 @@
    "emoji": "\ud83c\udfd2",
    "h1": {
     "team": "Flyers",
-    "p": 0.38,
-    "tie": 0.299,
+    "p": 0.394,
+    "tie": 0.298,
     "name": "1st period"
    },
    "sport": "NHL",
@@ -998,9 +995,9 @@
     "opp": "Flyers",
     "market": "spread",
     "line": 1.5,
-    "odds": -227,
-    "p": 0.656,
-    "win_p": 0.438,
+    "odds": -192,
+    "p": 0.627,
+    "win_p": 0.407,
     "reasons": []
    }
   },
@@ -1072,7 +1069,7 @@
    "emoji": "\ud83c\udfd2",
    "h1": {
     "team": "Blues",
-    "p": 0.359,
+    "p": 0.374,
     "tie": 0.299,
     "name": "1st period"
    },
@@ -1088,9 +1085,9 @@
     "opp": "Blues",
     "market": "spread",
     "line": 1.5,
-    "odds": -278,
-    "p": 0.702,
-    "win_p": 0.483,
+    "odds": -218,
+    "p": 0.673,
+    "win_p": 0.454,
     "reasons": []
    }
   },
@@ -1100,8 +1097,8 @@
    "emoji": "\ud83c\udfd2",
    "h1": {
     "team": "Oilers",
-    "p": 0.386,
-    "tie": 0.298,
+    "p": 0.401,
+    "tie": 0.297,
     "name": "1st period"
    },
    "sport": "NHL",
@@ -1116,9 +1113,9 @@
     "opp": "Oilers",
     "market": "spread",
     "line": 1.5,
-    "odds": -227,
-    "p": 0.644,
-    "win_p": 0.426,
+    "odds": -192,
+    "p": 0.614,
+    "win_p": 0.395,
     "reasons": []
    }
   },
@@ -1186,7 +1183,7 @@
    "emoji": "\ud83c\udfd2",
    "h1": {
     "team": "Stars",
-    "p": 0.371,
+    "p": 0.363,
     "tie": 0.299,
     "name": "1st period"
    },
@@ -1202,9 +1199,9 @@
     "opp": "Stars",
     "market": "spread",
     "line": 1.5,
-    "odds": -263,
-    "p": 0.674,
-    "win_p": 0.457,
+    "odds": -245,
+    "p": 0.687,
+    "win_p": 0.472,
     "reasons": []
    }
   },
