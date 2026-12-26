@@ -1229,7 +1229,8 @@ def parse_injuries(payload, league=None):
                 det = i.get("details") or {}
                 note = " ".join(str(x) for x in (i.get("longComment"), i.get("shortComment"), det.get("detail"),
                                                  det.get("returnDate") and f"return {det.get('returnDate')}") if x)
-                notes[_plain(a.get("displayName"))] = {"status": status, "note": note}
+                notes[_plain(a.get("displayName"))] = {"status": status, "note": note,
+                                                       "date": str(i.get("date") or "")}   # (🩹 12/26: the row's own date)
             if not any(s in status for s in SHORT_TERM + UNSURE + LONG_OUT):
                 continue
             rows.append((a.get("displayName") or "?", (a.get("position") or {}).get("abbreviation") or "",
