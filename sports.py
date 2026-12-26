@@ -454,6 +454,40 @@ REST_REASON_FROM = "2026-11-16"   # 🛌 11/15 FABLE FULL ENGINE AUDIT: the owne
 #   "better rested" is no named reason in those leagues; football keeps it. No unit pick since 10/20 stood on it alone.
 
 
+TRAVEL_REASON_FROM = "2026-12-27"   # 🕐 12/26 daily studies (the board check + S1 - Minnesota +150 ½u, the daily floor's
+TRAVEL_REASON_MIN = 0.6             #   fallback play, went up on ONE named reason, "opponent's body clock is off": a bowl in
+#   Tempe, UCF two time zones from home and Minnesota one. The factor is the zones THEY crossed minus the zones WE
+#   crossed, a third a zone, and the reason fired at 0.05 - any gap at all, a neutral site included - so one hour more
+#   than us read as jet lag and the card said "Body-clock problems for UCF - they're off their home time zone" about
+#   a game we flew to as well. The 11/11 check fixed the same claim on a card (Milwaukee -> Ann Arbor, one hour). S1
+#   (results/studies/daily_1226/s1_body_clock_gap.py - every dog +100..+350 at the close 2018-26 by the gap, the
+#   two college leagues being the ones whose fitted travel weight lets the reason fire): a gap of ONE zone is at its
+#   price (college football 192 of 516 against 177.9, college hoops 761 of 2,009 against 736.0, the halves flipping);
+#   at a NEUTRAL SITE a gap of two or more runs UNDER its price (66 of 211 against 77.3 in the five leagues, both
+#   halves down; college football 4 of 19); the one place the claim holds is a college football HOME dog whose
+#   visitor crossed two or more (62 of 139 against 48.3, both halves up). For a game on / after this Pacific day
+#   "opponent's body clock is off" is a NAMED reason (and so a line on the card, and a reason a floor play can
+#   stand on) only on a true home floor - never at a neutral site, where both teams travel - and only when the other
+#   team crossed TWO OR MORE time zones more than we did (0.6 of the factor's thirds). The weight in the read is
+#   untouched (the fit's business) - only the claim needs a real gap, like the cold (COLD_NAME_MIN) and the thin air
+#   (ALT_REASON_MIN). A posted pick stays. None in TRAVEL_REASON_FROM = as before.
+
+
+def travel_no_reason(gap, g):
+    """🕐 12/26: True when "opponent's body clock is off" may not be SAID for game g - a neutral site, or a gap `gap`
+    (the zones they crossed minus the zones we crossed, in thirds) under TRAVEL_REASON_MIN - for a game on / after
+    TRAVEL_REASON_FROM. A game we can't date reads as before."""
+    if not TRAVEL_REASON_FROM or not g:
+        return False
+    try:
+        day = pt_day(g)
+    except Exception:                                        # noqa: BLE001 - can't date it = the old rule
+        return False
+    if not day or day < TRAVEL_REASON_FROM:
+        return False
+    return str(g.get("neutral")) == "1" or gap < TRAVEL_REASON_MIN
+
+
 ALT_REASON_MIN = 0.3   # 🏔️ 11/19 sweep: "altitude edge" is a NAMED reason (and a line on the card) only when the other
 #   team really climbs - 300+ meters (about 1,000 feet) above its own home - and never at a neutral site, where both
 #   teams climb. It fired at 50 meters: "UTEP gotta breathe 3,900 feet up" at New Mexico St (El Paso sits 3,700 feet
@@ -576,6 +610,8 @@ def _reasons(side, f, g, league, params, p_side=None):
         if f.get(name, 0) * s > (COLD_NAME_MIN if name == "cold" else 0.05) and w.get(name, 0) >= 0.1:
             if name == "alt" and (str((g or {}).get("neutral")) == "1" or f.get(name, 0) * s < ALT_REASON_MIN):
                 continue                                     # 🏔️ 11/19 sweep: see ALT_REASON_MIN
+            if name == "travel" and travel_no_reason(f.get(name, 0) * s, g):
+                continue                                     # 🕐 12/26 board check: see TRAVEL_REASON_MIN
             out.append((0.4 + w[name] * abs(f[name]), label))
     if w.get("letdown", 0) <= -0.1 and f.get("letdown", 0) * s < 0:      # blowout winners keep rolling (NFL/NBA)
         out.append((0.4 - w["letdown"], "rolling off a blowout win"))
@@ -10588,6 +10624,31 @@ def source_check(leg, g, injuries):
             print(f"🔁 sources disagree ({leg.get('team')} card): {n_}")
 
 
+INJ_SAID = True         # 🩹 12/26 daily studies (S2 - the Rams +166 card of 12/25 said "the Seahawks gotta play without RB
+#   Zach Charbonnet"; he and CB Josh Jobe were active at the kick). Every posted NFL leg with a game-day word on file:
+#   the men a card had OUT for OUR side sat 10 of 10; the men it had out for THEIR side - the ones that argue for the
+#   pick - PLAYED 6 of 15 (Seahawks 12/7 and 12/25, Ravens 12/20; ESPN's feed alone each time, each a named reason on
+#   the card, two of them men back from weeks out). The official word "out" plays 0 times in 100 (10/30), so the feed's
+#   row was not this week's word - and nothing on disk says what it was: the raw status and the row's date were never
+#   kept. From now a posted leg keeps them for every man it lists out (leg["inj_said"] {man: {"status", "date"}} - ESPN's
+#   own row at the post), so the next one that plays can be read against the team's last game. A stamp only - no
+#   pick, read, card line, price or size moves; no rule is written on a guess about the feed. False = no stamp.
+
+
+def inj_said(leg):
+    """🩹 12/26: {man the card lists out: {"status", "date"}} - the injury feed's own row on him at the post (its raw
+    status word and the row's date), off sd.INJ_NOTES. A man the feed's notes don't hold is left out; {} = nothing."""
+    notes = (getattr(sd, "INJ_NOTES", {}) or {}).get(leg.get("league")) or {}
+    out = {}
+    for key in ("outs", "opp_outs"):
+        for x in leg.get(key) or []:
+            nm = _named(x)
+            row = notes.get(sd._plain(nm)) if nm else None
+            if row:
+                out[nm] = {"status": str(row.get("status") or ""), "date": str(row.get("date") or "")}
+    return out
+
+
 def men_sides(leg, g, injuries):
     """{man the card's report-status names: 'home' / 'away'} - kept on the leg so the game-day read knows whose list to
     look him up on even after the report drops him."""
@@ -12048,6 +12109,13 @@ def post_board(games, model, picks, now, day, force=False):
                 source_check(leg, g, injuries)
             except Exception as e:                              # noqa: BLE001 - never blocks a card
                 print(f"source check failed: {str(e)[:60]}")
+            try:                                                # (🩹 12/26: the feed's own row on each man listed out)
+                if INJ_SAID:
+                    said_ = inj_said(leg)
+                    if said_:
+                        leg["inj_said"] = said_
+            except Exception:                                   # noqa: BLE001 - a stamp never blocks a card
+                pass
             try:                                                # (11/17: the report's word on every man the card names)
                 leg["rep_status"] = card_report_status(leg, g, injuries)
                 leg["men_side"] = men_sides(leg, g, injuries)

@@ -38270,6 +38270,69 @@ def test_daily_1225_board_check_the_fourth_down_line_is_said_only_when_its_count
     assert not cc.go4_nothing("🧳 Rams are 4-2 away from home.", leg)
 
 
+def test_daily_1226_board_check_the_body_clock_is_a_named_reason_only_on_a_home_floor_at_two_zones_from_the_12_27_games():
+    """12/26 DAILY STUDIES (the board check + S1): Minnesota +150 ½u, the daily floor's fallback play, went up on ONE
+    named reason - "opponent's body clock is off" - at a bowl in Tempe: UCF two time zones from home, Minnesota one.
+    The reason fired on any gap at all, a neutral site included. For a game on / after sports.TRAVEL_REASON_FROM it
+    is a named reason only on a true home floor and only when the other team crossed two or more zones more than we
+    did; the weight in the read is untouched; a game before the date (the posted Minnesota pick) reads as before."""
+    assert sports.TRAVEL_REASON_FROM == "2026-12-27" and abs(sports.TRAVEL_REASON_MIN - 0.6) < 1e-9
+    base = {"elo_pts": 0.0, "elo_raw": 0.0, "form": 0.0, "rest": 0.0, "b2b": 0.0, "inj": 0.0, "key": 0.0}
+    params = {"weights": {"travel": 0.2}}
+    label = "opponent's body clock is off"
+
+    def said(side, travel, neutral, start):
+        g = {"id": "g", "neutral": neutral, "start": start}
+        return label in sports._reasons(side, dict(base, travel=travel), g, "ncaaf", params)
+    new, old = "2026-12-28T00:30Z", "2026-12-27T00:30Z"       # (00:30 UTC on 12/27 is still the 12/26 Pacific day)
+    assert said("away", -1 / 3, "1", old), "the 12/26 bowl (the posted Minnesota pick) reads as it did"
+    assert not said("away", -1 / 3, "1", new), "a neutral site: both teams travel - never a body-clock reason"
+    assert not said("away", -1.0, "1", new), "a neutral site, three zones more: still never"
+    assert not said("home", 1 / 3, "0", new), "a home floor, the visitor one zone from home: one hour is no jet lag"
+    assert said("home", 2 / 3, "0", new), "a home floor, the visitor two zones from home: the reason stands"
+    assert said("home", 1.0, "0", new)
+    assert sports.travel_no_reason(1 / 3, {"id": "g", "neutral": "0", "start": new})
+    assert not sports.travel_no_reason(1 / 3, None), "no game to date = the old rule"
+    keep = sports.TRAVEL_REASON_FROM
+    try:
+        sports.TRAVEL_REASON_FROM = None                     # the off switch
+        assert said("away", -1 / 3, "1", new) and said("home", 1 / 3, "0", new)
+    finally:
+        sports.TRAVEL_REASON_FROM = keep
+    # the other reasons are untouched: the thin air still needs its real climb and never a neutral site
+    g = {"id": "g", "neutral": "0", "start": new}
+    assert "altitude edge" in sports._reasons("home", dict(base, alt=0.5), g, "ncaaf", {"weights": {"alt": 0.25}})
+
+
+def test_daily_1226_a_posted_leg_keeps_the_injury_feeds_own_row_on_every_man_it_lists_out():
+    """12/26 DAILY STUDIES (S2): the Rams +166 card of 12/25 said "the Seahawks gotta play without RB Zach Charbonnet"
+    - the feed alone had him and CB Josh Jobe out at 8 AM and both were active at the kick; on the posted NFL legs the
+    men listed out for THEIR side played 6 of 15. Nothing on disk says what the feed's row was. From now the parse
+    keeps each row's own date and a posted leg keeps the raw status + date for every man it lists out
+    (leg["inj_said"]). A stamp only."""
+    payload = {"injuries": [{"id": "26", "displayName": "Seattle Seahawks", "injuries": [
+        {"status": "Out", "date": "2026-12-18T19:05Z", "athlete": {"displayName": "Zach Qqqback", "position": {"abbreviation": "RB"}}},
+        {"status": "Questionable", "date": "2026-12-23T21:00Z", "athlete": {"displayName": "Sam Qqqcorner", "position": {"abbreviation": "CB"}}},
+        {"status": "Out", "athlete": {"displayName": "Old Qqqrow", "position": {"abbreviation": "G"}}}]}]}
+    keep = dict(sd.INJ_NOTES)
+    try:
+        rows = sd.parse_injuries(payload, "nfl")
+        assert ("Zach Qqqback", "RB", "Out") in rows["26"], "the rows themselves are as before"
+        n = sd.INJ_NOTES["nfl"]
+        assert n["zach qqqback"]["date"] == "2026-12-18T19:05Z" and n["zach qqqback"]["status"] == "out"
+        assert n["old qqqrow"]["date"] == "", "a row with no date keeps an empty one"
+        leg = {"league": "nfl", "outs": ["Old Qqqrow (G)"], "opp_outs": ["Zach Qqqback (RB)", "RB Nobody Qqqhere"]}
+        got = sports.inj_said(leg)
+        assert got == {"Old Qqqrow": {"status": "out", "date": ""},
+                       "Zach Qqqback": {"status": "out", "date": "2026-12-18T19:05Z"}}, got
+        assert sports.inj_said({"league": "nhl", "outs": ["Zach Qqqback (RB)"]}) == {}, "another league's notes are not read"
+        assert sports.inj_said({"league": "nfl"}) == {}
+        assert sports.INJ_SAID is True
+    finally:
+        sd.INJ_NOTES.clear()
+        sd.INJ_NOTES.update(keep)
+
+
 if __name__ == "__main__":
     os.environ.pop("ODDS_API_KEY", None)                 # (11/2: tests never spend the owner's Odds API credits)
     import sports_http as _sh

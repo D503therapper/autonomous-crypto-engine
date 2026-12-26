@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-26T18:08Z",
+ "updated": "2026-12-26T18:15Z",
  "games": [
   {
    "id": "ncaaf:401874417",
@@ -10,6 +10,21 @@
    "start": "2026-12-26T17:00Z",
    "away": "Virginia",
    "home": "Northwestern",
+   "h1": null,
+   "why": "started",
+   "done": false,
+   "board": null,
+   "lean": null
+  },
+  {
+   "id": "nba:401910187",
+   "league": "nba",
+   "emoji": "\ud83c\udfc0",
+   "sport": "NBA",
+   "season": "regular season",
+   "start": "2026-12-26T18:00Z",
+   "away": "Trail Blazers",
+   "home": "Wizards",
    "h1": null,
    "why": "started",
    "done": false,
@@ -114,7 +129,7 @@
    "emoji": "\ud83c\udfc8",
    "h1": {
     "team": "Bengals",
-    "p": 0.679,
+    "p": 0.678,
     "tie": 0.034,
     "name": "1st half"
    },
@@ -835,7 +850,7 @@
    "emoji": "\ud83c\udfc8",
    "h1": {
     "team": "Chargers",
-    "p": 0.598,
+    "p": 0.597,
     "tie": 0.037,
     "name": "1st half"
    },
@@ -851,9 +866,9 @@
     "opp": "Dolphins",
     "market": "ml",
     "line": null,
-    "odds": -214,
-    "p": 0.655,
-    "win_p": 0.655,
+    "odds": -211,
+    "p": 0.652,
+    "win_p": 0.652,
     "reasons": [
      "the stronger team",
      "better rested",
