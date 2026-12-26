@@ -1,31 +1,63 @@
 {
- "at": "2026-12-26T15:27Z",
- "bad_cards": 0,
- "by_class": {},
- "cards": 0,
- "double_check": {
-  "cards": 0,
-  "claims": 0,
-  "confirmed": 0,
-  "disagree": [],
-  "single": [],
-  "unconfirmed": [],
-  "waiting": []
+ "at": "2026-12-26T16:02Z",
+ "bad_cards": 1,
+ "by_class": {
+  "short": 1
  },
- "lines": 0,
- "problems": [],
+ "cards": 1,
+ "double_check": {
+  "cards": 1,
+  "claims": 10,
+  "confirmed": 1,
+  "disagree": [],
+  "single": [
+   "Minnesota card (2026-12-26): Drake Lindsey out - only the official report says so",
+   "Minnesota card (2026-12-26): John Nestor out - only the official report says so",
+   "Minnesota card (2026-12-26): Michael Merdinger out - only the official report says so",
+   "Minnesota card (2026-12-26): Owen Lansu out - only the official report says so",
+   "Minnesota card (2026-12-26): Antione Jackson out - only the official report says so",
+   "Minnesota card (2026-12-26): Isaiah Nixon out - only the official report says so",
+   "Minnesota card (2026-12-26): Tackett Curtis out - only the official report says so",
+   "Minnesota card (2026-12-26): Owen Spell out - only the official report says so"
+  ],
+  "unconfirmed": [],
+  "waiting": [
+   "Minnesota card (2026-12-26): Anthony Smith questionable - no game-day word on him yet - the card says game-time, never out"
+  ]
+ },
+ "lines": 6,
+ "problems": [
+  {
+   "class": "short",
+   "date": "2026-12-26",
+   "kind": "play",
+   "league": "ncaaf",
+   "line": "",
+   "team": "Minnesota",
+   "why": "a short card: 4 fact lines on a unit play, the floor is 6 - the engine holds no more facts for this side (a new season, a team we don't fully see, or a side with little going for it but the price)"
+  }
+ ],
  "quality": {
-  "avg_facts": 0,
-  "cards": 0,
-  "cards_that_say_why": 0,
-  "matchup_lines": 0,
+  "avg_facts": 4.0,
+  "cards": 1,
+  "cards_that_say_why": 1,
+  "matchup_lines": 3,
   "no_why": [],
-  "reason_lines": 0,
+  "reason_lines": 1,
   "score": 100,
-  "short": [],
+  "short": [
+   {
+    "date": "2026-12-26",
+    "facts": 4,
+    "floor": 6,
+    "league": "ncaaf",
+    "team": "Minnesota",
+    "why": "the engine holds no more facts for this side (a new season, a team we don't fully see, or a side with little going for it but the price)"
+   }
+  ],
   "shown": {},
   "thin": 0,
-  "under_floor": 0,
+  "under_floor": 1,
   "worst": [],
   "written": {}
  },

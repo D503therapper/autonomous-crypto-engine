@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-26T15:58Z",
+ "updated": "2026-12-26T16:01Z",
  "games": [
   {
    "id": "ncaaf:401874417",
@@ -23,7 +23,7 @@
     "opp": "Northwestern",
     "market": "spread",
     "line": 1.5,
-    "odds": -122,
+    "odds": -118,
     "p": 0.509,
     "win_p": 0.49,
     "reasons": [
@@ -69,7 +69,7 @@
    "emoji": "\ud83c\udfc8",
    "h1": {
     "team": "James Madison",
-    "p": 0.669,
+    "p": 0.663,
     "tie": 0.03,
     "name": "1st half"
    },
@@ -87,7 +87,7 @@
     "line": -8.5,
     "odds": -108,
     "p": 0.514,
-    "win_p": 0.686,
+    "win_p": 0.679,
     "reasons": [
      "the stronger team",
      "sharp money moving this way",
@@ -133,7 +133,7 @@
    "emoji": "\ud83c\udfc8",
    "h1": {
     "team": "North Carolina",
-    "p": 0.629,
+    "p": 0.622,
     "tie": 0.032,
     "name": "1st half"
    },
@@ -145,14 +145,18 @@
    "why": "coin_flip",
    "board": null,
    "lean": {
-    "team": "Illinois",
-    "opp": "North Carolina",
-    "market": "spread",
-    "line": 7.5,
-    "odds": -108,
-    "p": 0.509,
-    "win_p": 0.291,
-    "reasons": []
+    "team": "North Carolina",
+    "opp": "Illinois",
+    "market": "ml",
+    "line": null,
+    "odds": -290,
+    "p": 0.666,
+    "win_p": 0.666,
+    "reasons": [
+     "sharp money moving this way",
+     "rolling off a blowout win",
+     "opponent's body clock is off"
+    ]
    }
   },
   {
@@ -161,7 +165,7 @@
    "emoji": "\ud83c\udfc8",
    "h1": {
     "team": "Bengals",
-    "p": 0.677,
+    "p": 0.679,
     "tie": 0.034,
     "name": "1st half"
    },
@@ -179,7 +183,7 @@
     "line": 9.5,
     "odds": -112,
     "p": 0.517,
-    "win_p": 0.227,
+    "win_p": 0.225,
     "reasons": []
    }
   },
@@ -220,7 +224,7 @@
    "emoji": "\ud83c\udfc8",
    "h1": {
     "team": "Marshall",
-    "p": 0.584,
+    "p": 0.583,
     "tie": 0.033,
     "name": "1st half"
    },
@@ -237,8 +241,8 @@
     "market": "ml",
     "line": null,
     "odds": -198,
-    "p": 0.587,
-    "win_p": 0.587,
+    "p": 0.586,
+    "win_p": 0.586,
     "reasons": [
      "sharp money moving this way"
     ]
@@ -520,7 +524,7 @@
    "emoji": "\ud83c\udfc8",
    "h1": {
     "team": "UCF",
-    "p": 0.547,
+    "p": 0.542,
     "tie": 0.033,
     "name": "1st half"
    },
@@ -529,18 +533,17 @@
    "start": "2026-12-27T00:30Z",
    "away": "Minnesota",
    "home": "UCF",
-   "why": "no_value",
-   "board": null,
+   "why": "on_board",
+   "board": "play",
    "lean": {
     "team": "UCF",
     "opp": "Minnesota",
     "market": "ml",
     "line": null,
-    "odds": -185,
-    "p": 0.578,
-    "win_p": 0.578,
+    "odds": -180,
+    "p": 0.571,
+    "win_p": 0.571,
     "reasons": [
-     "better QB play lately",
      "sharp money moving this way"
     ]
    }
@@ -581,8 +584,8 @@
    "emoji": "\ud83c\udfc8",
    "h1": {
     "team": "Vikings",
-    "p": 0.639,
-    "tie": 0.036,
+    "p": 0.655,
+    "tie": 0.035,
     "name": "1st half"
    },
    "sport": "NFL",
@@ -593,15 +596,16 @@
    "why": "coin_flip",
    "board": null,
    "lean": {
-    "team": "Commanders",
-    "opp": "Vikings",
+    "team": "Vikings",
+    "opp": "Commanders",
     "market": "spread",
-    "line": 7.0,
-    "odds": -105,
+    "line": -7.0,
+    "odds": -114,
     "p": 0.5,
-    "win_p": 0.256,
+    "win_p": 0.745,
     "reasons": [
-     "revenge game"
+     "the stronger team",
+     "sharp money moving this way"
     ]
    }
   },
@@ -642,7 +646,7 @@
    "emoji": "\ud83c\udfc0",
    "h1": {
     "team": "Mavericks",
-    "p": 0.521,
+    "p": 0.522,
     "tie": 0.037,
     "name": "1st half"
    },
@@ -763,7 +767,7 @@
    "emoji": "\ud83c\udfc0",
    "h1": {
     "team": "Grizzlies",
-    "p": 0.658,
+    "p": 0.659,
     "tie": 0.033,
     "name": "1st half"
    },
@@ -947,8 +951,8 @@
    "league": "nfl",
    "emoji": "\ud83c\udfc8",
    "h1": {
-    "team": "Jets",
-    "p": 0.49,
+    "team": "Patriots",
+    "p": 0.486,
     "tie": 0.039,
     "name": "1st half"
    },
@@ -963,11 +967,13 @@
     "team": "Patriots",
     "opp": "Jets",
     "market": "spread",
-    "line": 3.0,
-    "odds": -117,
-    "p": 0.519,
-    "win_p": 0.48,
-    "reasons": []
+    "line": 2.5,
+    "odds": -106,
+    "p": 0.52,
+    "win_p": 0.506,
+    "reasons": [
+     "the stronger team"
+    ]
    }
   },
   {
