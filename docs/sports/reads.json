@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-26T00:39Z",
+ "updated": "2026-12-26T00:40Z",
  "games": [
   {
    "id": "nba:401909097",
@@ -80,32 +80,29 @@
    "id": "nfl:401873143",
    "league": "nfl",
    "emoji": "\ud83c\udfc8",
-   "h1": {
-    "team": "Seahawks",
-    "p": 0.581,
-    "tie": 0.038,
-    "name": "1st half"
-   },
    "sport": "NFL",
    "season": "regular season",
    "start": "2026-12-26T01:15Z",
    "away": "Rams",
    "home": "Seahawks",
+   "h1": null,
    "why": "on_board",
+   "done": false,
    "board": "play",
    "lean": {
-    "team": "Seahawks",
-    "opp": "Rams",
+    "team": "Rams",
+    "opp": "Seahawks",
     "market": "ml",
     "line": null,
-    "odds": -204,
-    "p": 0.645,
-    "win_p": 0.645,
+    "odds": 166,
+    "p": 0.341,
+    "win_p": 0.341,
     "reasons": [
-     "the stronger team",
-     "better QB play lately",
-     "cold-weather edge"
-    ]
+     "sharp money moving this way",
+     "opponent missing key players: RB Zach Charbonnet (their read -1)",
+     "opponent the more banged-up side: 2 regulars out to 1 for us"
+    ],
+    "result": null
    }
   },
   {
