@@ -1139,6 +1139,34 @@
    "families": [
     "rate"
    ],
+   "league": "nba",
+   "outcome": "fav_ml",
+   "price_said": 128.0,
+   "record": "133-64",
+   "season": 2026,
+   "side": 1,
+   "situation": "away favorite",
+   "streak": 2,
+   "strength": 0.77,
+   "trend": "favorites win",
+   "upcoming": [
+    "nba:401910187",
+    "nba:401910189",
+    "nba:401910192",
+    "nba:401910194"
+   ],
+   "upcoming_names": [
+    "Trail Blazers @ Wizards",
+    "Pacers @ Jazz",
+    "Pistons @ Bulls",
+    "Grizzlies @ Clippers"
+   ],
+   "verdict": "coin flip"
+  },
+  {
+   "families": [
+    "rate"
+   ],
    "league": "ncaab",
    "outcome": "home",
    "price_said": 210.5,
@@ -1224,34 +1252,6 @@
     "Pacific Union @ UC Davis",
     "NW Indian @ Idaho St",
     "Cornell @ Washington"
-   ],
-   "verdict": "coin flip"
-  },
-  {
-   "families": [
-    "rate"
-   ],
-   "league": "nba",
-   "outcome": "fav_ml",
-   "price_said": 127.4,
-   "record": "132-64",
-   "season": 2026,
-   "side": 1,
-   "situation": "away favorite",
-   "streak": 1,
-   "strength": 0.71,
-   "trend": "favorites win",
-   "upcoming": [
-    "nba:401910187",
-    "nba:401910189",
-    "nba:401910192",
-    "nba:401910194"
-   ],
-   "upcoming_names": [
-    "Trail Blazers @ Wizards",
-    "Pacers @ Jazz",
-    "Pistons @ Bulls",
-    "Grizzlies @ Clippers"
    ],
    "verdict": "coin flip"
   },
@@ -2097,9 +2097,9 @@
    "hit": 0.6912,
    "hit_new": 0.6943,
    "hit_old": 0.6882,
-   "n": 249183,
-   "n_new": 124592,
-   "n_old": 124591,
+   "n": 249185,
+   "n_new": 124593,
+   "n_old": 124592,
    "said": 0.6826,
    "status": "watch only",
    "to": "2026-12-25",
@@ -2251,35 +2251,35 @@
   },
   "nba|all": {
    "edge": -0.0023,
-   "edge_new": -0.0022,
+   "edge_new": -0.0021,
    "edge_old": -0.0024,
    "from": "2018-10-18",
    "hit": 0.6623,
    "hit_new": 0.6677,
    "hit_old": 0.657,
-   "n": 35037,
-   "n_new": 17519,
-   "n_old": 17518,
+   "n": 35039,
+   "n_new": 17520,
+   "n_old": 17519,
    "said": 0.6646,
    "status": "watch only",
    "to": "2026-12-25",
-   "z": -0.95
+   "z": -0.94
   },
   "nba|rate": {
    "edge": -0.003,
    "edge_new": -0.0033,
    "edge_old": -0.0028,
    "from": "2018-10-18",
-   "hit": 0.6827,
+   "hit": 0.6828,
    "hit_new": 0.6876,
    "hit_old": 0.6779,
-   "n": 24860,
-   "n_new": 12430,
+   "n": 24861,
+   "n_new": 12431,
    "n_old": 12430,
    "said": 0.6858,
    "status": "watch only",
    "to": "2026-12-25",
-   "z": -1.08
+   "z": -1.07
   },
   "nba|rate|fav_cover": {
    "edge": -0.0318,
@@ -2299,14 +2299,14 @@
   },
   "nba|rate|fav_ml": {
    "edge": -0.0028,
-   "edge_new": -0.0035,
+   "edge_new": -0.0034,
    "edge_old": -0.0022,
    "from": "2018-10-18",
    "hit": 0.7027,
    "hit_new": 0.706,
    "hit_old": 0.6994,
-   "n": 21318,
-   "n_new": 10659,
+   "n": 21319,
+   "n_new": 10660,
    "n_old": 10659,
    "said": 0.7055,
    "status": "watch only",
@@ -2346,20 +2346,20 @@
    "z": 0.83
   },
   "nba|streak": {
-   "edge": -0.0005,
+   "edge": -0.0004,
    "edge_new": -0.0006,
    "edge_old": -0.0003,
    "from": "2018-10-19",
    "hit": 0.6125,
    "hit_new": 0.6154,
-   "hit_old": 0.6095,
-   "n": 10177,
+   "hit_old": 0.6096,
+   "n": 10178,
    "n_new": 5089,
-   "n_old": 5088,
+   "n_old": 5089,
    "said": 0.6129,
    "status": "watch only",
    "to": "2026-12-25",
-   "z": -0.1
+   "z": -0.09
   },
   "nba|streak|fav_cover": {
    "edge": -0.0111,
@@ -2394,20 +2394,20 @@
    "z": -0.91
   },
   "nba|streak|home": {
-   "edge": 0.0052,
-   "edge_new": 0.0042,
+   "edge": 0.0055,
+   "edge_new": 0.0047,
    "edge_old": 0.0062,
    "from": "2018-10-25",
-   "hit": 0.5751,
-   "hit_new": 0.5592,
+   "hit": 0.5754,
+   "hit_new": 0.5598,
    "hit_old": 0.5909,
-   "n": 1452,
-   "n_new": 726,
+   "n": 1453,
+   "n_new": 727,
    "n_old": 726,
    "said": 0.5699,
    "status": "watch only",
    "to": "2026-12-25",
-   "z": 0.45
+   "z": 0.47
   },
   "nba|streak|total": {
    "edge": 0.0178,
@@ -3105,8 +3105,8 @@
    "hit": 0.7117,
    "hit_new": 0.715,
    "hit_old": 0.7084,
-   "n": 174424,
-   "n_new": 87212,
+   "n": 174425,
+   "n_new": 87213,
    "n_old": 87212,
    "said": 0.702,
    "status": "watch only",
@@ -3131,14 +3131,14 @@
   },
   "rate|fav_ml": {
    "edge": 0.0096,
-   "edge_new": 0.0101,
+   "edge_new": 0.0102,
    "edge_old": 0.0091,
    "from": "2018-03-31",
    "hit": 0.7388,
    "hit_new": 0.7408,
    "hit_old": 0.7367,
-   "n": 122198,
-   "n_new": 61099,
+   "n": 122199,
+   "n_new": 61100,
    "n_old": 61099,
    "said": 0.7291,
    "status": "watch only",
@@ -3185,9 +3185,9 @@
    "hit": 0.6436,
    "hit_new": 0.6486,
    "hit_old": 0.6385,
-   "n": 74759,
+   "n": 74760,
    "n_new": 37380,
-   "n_old": 37379,
+   "n_old": 37380,
    "said": 0.6374,
    "status": "watch only",
    "to": "2026-12-25",
@@ -3230,16 +3230,16 @@
    "edge_new": 0.0048,
    "edge_old": 0.0099,
    "from": "2018-04-15",
-   "hit": 0.6262,
+   "hit": 0.6263,
    "hit_new": 0.6427,
    "hit_old": 0.6098,
-   "n": 14485,
+   "n": 14486,
    "n_new": 7243,
-   "n_old": 7242,
+   "n_old": 7243,
    "said": 0.6189,
    "status": "watch only",
    "to": "2026-12-25",
-   "z": 2.07
+   "z": 2.08
   },
   "streak|total": {
    "edge": 0.0022,
@@ -3260,7 +3260,7 @@
  },
  "follow_ups": {
   "mlb": 16135,
-  "nba": 35037,
+  "nba": 35039,
   "ncaab": 148677,
   "ncaaf": 32137,
   "nfl": 6078,
@@ -3277,5 +3277,5 @@
   "streak": 5,
   "z": 1.64
  },
- "updated": "2026-12-26T05:37Z"
+ "updated": "2026-12-26T07:03Z"
 }
