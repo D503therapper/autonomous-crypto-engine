@@ -213694,3 +213694,22 @@ DEX: $950.63 (-49.37) · Scammed: 1 (-$25.00)
    social heat top: TRUMP 40 (40/0/0), TAO 37 (37/0/0), HYPE 35 (35/0/0), VVV 33 (32/0/1), SOL 32 (32/0/0)
 /opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/yfinance/scrapers/quote.py:52: DeprecationWarning: 'Ticker.fast_info' is deprecated, use 'Ticker.info' instead.
   warnings.warn("'Ticker.fast_info' is deprecated, use 'Ticker.info' instead.", DeprecationWarning)
+/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/yfinance/scrapers/quote.py:52: DeprecationWarning: 'Ticker.fast_info' is deprecated, use 'Ticker.info' instead.
+  warnings.warn("'Ticker.fast_info' is deprecated, use 'Ticker.info' instead.", DeprecationWarning)
+   scanner: 935 tickers, sample: {'i': 'BTC_USD', 'h': '50266.27', 'l': '48609.79', 'a': '49407.63', 'v': '4310.7553', 'vv': '213111156.44', 'c': '-0.0069', 'b': '49407.62', 'k': '49407.63', 'oi': '0', 't': 1798293621285}
+   dex scanner: 2,246 pools (solana 1,597 / base 347 / ethereum 302), refresh cycle n/a (hot n/a), 0 calls (0 feed, 429s 0, failed 0), 0 refreshed (0 no pair), +0 added / -0 dropped (dead 0, stale 0, cap 0), movers 0 + warming 0 -> queued 0, screened 0 (passed 0), bought 0
+   dex screen: REJECT DYPE@ethereum liq $110,787 - creator_percent 40%; top-10 holders 100%; lp locked 0% < 95%
+   dex screen: REJECT USFF@solana liq $12,224,513 - top-10 holders 100%; lp holders unknown
+   dex screen: REJECT USFF@solana liq $32,128,494 - top-10 holders 100%; lp holders unknown
+[2026-12-26 14:05 UTC] crypto/early_mover equity $0.00 (-100.0%) 0 open  market DOWN
+[2026-12-26 14:05 UTC] crypto/mover     equity $62.91 (-87.4%) 1 open  market DOWN
+[2026-12-26 14:05 UTC] crypto/announce  equity $480.79 (-3.8%) 0 open  market DOWN
+[2026-12-26 14:05 UTC] crypto/chaser    equity $500.00 (+0.0%) 0 open  market DOWN
+[2026-12-26 14:05 UTC] crypto/social_heat equity $269.97 (-46.0%) 2 open  market DOWN
+[2026-12-26 14:05 UTC] crypto/breakout10 equity $385.19 (-23.0%) 0 open  market DOWN
+[2026-12-26 14:05 UTC] crypto/momentum  equity $418.69 (-16.3%) 0 open  market DOWN
+[2026-12-26 14:05 UTC] crypto/breakout  equity $477.30 (-4.5%) 0 open  market DOWN
+[2026-12-26 14:05 UTC] crypto/hold_btc  equity $314.81 (-37.0%) 1 open  market DOWN
+   social heat top: TRUMP 40 (40/0/0), TAO 37 (37/0/0), HYPE 35 (35/0/0), VVV 33 (32/0/1), SOL 32 (32/0/0)
+/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/yfinance/scrapers/quote.py:52: DeprecationWarning: 'Ticker.fast_info' is deprecated, use 'Ticker.info' instead.
+  warnings.warn("'Ticker.fast_info' is deprecated, use 'Ticker.info' instead.", DeprecationWarning)
