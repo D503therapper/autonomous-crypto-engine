@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-26T15:27Z",
+ "updated": "2026-12-26T15:57Z",
  "games": [
   {
    "id": "ncaaf:401874417",
@@ -7,7 +7,7 @@
    "emoji": "\ud83c\udfc8",
    "h1": {
     "team": "Northwestern",
-    "p": 0.49,
+    "p": 0.487,
     "tie": 0.034,
     "name": "1st half"
    },
@@ -23,9 +23,9 @@
     "opp": "Northwestern",
     "market": "spread",
     "line": 1.5,
-    "odds": -112,
+    "odds": -122,
     "p": 0.509,
-    "win_p": 0.483,
+    "win_p": 0.49,
     "reasons": [
      "rolling off a blowout win",
      "opponent's body clock is off"
@@ -69,7 +69,7 @@
    "emoji": "\ud83c\udfc8",
    "h1": {
     "team": "James Madison",
-    "p": 0.664,
+    "p": 0.669,
     "tie": 0.03,
     "name": "1st half"
    },
@@ -87,7 +87,7 @@
     "line": -8.5,
     "odds": -108,
     "p": 0.514,
-    "win_p": 0.68,
+    "win_p": 0.686,
     "reasons": [
      "the stronger team",
      "sharp money moving this way",
@@ -133,7 +133,7 @@
    "emoji": "\ud83c\udfc8",
    "h1": {
     "team": "North Carolina",
-    "p": 0.623,
+    "p": 0.629,
     "tie": 0.032,
     "name": "1st half"
    },
@@ -142,21 +142,17 @@
    "start": "2026-12-26T20:30Z",
    "away": "Illinois",
    "home": "North Carolina",
-   "why": "no_value",
+   "why": "coin_flip",
    "board": null,
    "lean": {
-    "team": "North Carolina",
-    "opp": "Illinois",
-    "market": "ml",
-    "line": null,
-    "odds": -290,
-    "p": 0.668,
-    "win_p": 0.668,
-    "reasons": [
-     "sharp money moving this way",
-     "rolling off a blowout win",
-     "opponent's body clock is off"
-    ]
+    "team": "Illinois",
+    "opp": "North Carolina",
+    "market": "spread",
+    "line": 7.5,
+    "odds": -108,
+    "p": 0.509,
+    "win_p": 0.291,
+    "reasons": []
    }
   },
   {
@@ -254,7 +250,7 @@
    "emoji": "\ud83c\udfd2",
    "h1": {
     "team": "Panthers",
-    "p": 0.359,
+    "p": 0.353,
     "tie": 0.299,
     "name": "1st period"
    },
@@ -263,17 +259,19 @@
    "start": "2026-12-26T23:00Z",
    "away": "Lightning",
    "home": "Panthers",
-   "why": "no_value",
+   "why": "tight",
    "board": null,
    "lean": {
     "team": "Lightning",
     "opp": "Panthers",
     "market": "spread",
     "line": 1.5,
-    "odds": -245,
-    "p": 0.701,
-    "win_p": 0.483,
-    "reasons": []
+    "odds": -258,
+    "p": 0.711,
+    "win_p": 0.494,
+    "reasons": [
+     "sharp money moving this way"
+    ]
    }
   },
   {
@@ -492,7 +490,7 @@
    "emoji": "\ud83c\udfd2",
    "h1": {
     "team": "Predators",
-    "p": 0.381,
+    "p": 0.374,
     "tie": 0.299,
     "name": "1st period"
    },
@@ -501,7 +499,7 @@
    "start": "2026-12-27T00:00Z",
    "away": "Red Wings",
    "home": "Predators",
-   "why": "no_value",
+   "why": "tight",
    "board": null,
    "lean": {
     "team": "Red Wings",
@@ -509,9 +507,11 @@
     "market": "spread",
     "line": 1.5,
     "odds": -218,
-    "p": 0.66,
-    "win_p": 0.442,
-    "reasons": []
+    "p": 0.673,
+    "win_p": 0.454,
+    "reasons": [
+     "sharp money moving this way"
+    ]
    }
   },
   {
@@ -520,7 +520,7 @@
    "emoji": "\ud83c\udfc8",
    "h1": {
     "team": "UCF",
-    "p": 0.543,
+    "p": 0.547,
     "tie": 0.033,
     "name": "1st half"
    },
@@ -536,9 +536,9 @@
     "opp": "Minnesota",
     "market": "ml",
     "line": null,
-    "odds": -180,
-    "p": 0.573,
-    "win_p": 0.573,
+    "odds": -185,
+    "p": 0.578,
+    "win_p": 0.578,
     "reasons": [
      "better QB play lately",
      "sharp money moving this way"
@@ -611,7 +611,7 @@
    "emoji": "\ud83c\udfc0",
    "h1": {
     "team": "Pistons",
-    "p": 0.557,
+    "p": 0.567,
     "tie": 0.036,
     "name": "1st half"
    },
@@ -627,9 +627,9 @@
     "opp": "Bulls",
     "market": "ml",
     "line": null,
-    "odds": -173,
-    "p": 0.609,
-    "win_p": 0.609,
+    "odds": -185,
+    "p": 0.623,
+    "win_p": 0.623,
     "reasons": [
      "sharp money moving this way",
      "the stronger team"
@@ -642,8 +642,8 @@
    "emoji": "\ud83c\udfc0",
    "h1": {
     "team": "Mavericks",
-    "p": 0.53,
-    "tie": 0.036,
+    "p": 0.521,
+    "tie": 0.037,
     "name": "1st half"
    },
    "sport": "NBA",
@@ -658,9 +658,9 @@
     "opp": "Suns",
     "market": "ml",
     "line": null,
-    "odds": -155,
-    "p": 0.573,
-    "win_p": 0.573,
+    "odds": -146,
+    "p": 0.56,
+    "win_p": 0.56,
     "reasons": [
      "the stronger team",
      "wins inside - the glass / few 3s (beat its price 3 of 3 seasons)",
@@ -778,8 +778,8 @@
     "team": "Grizzlies",
     "opp": "Clippers",
     "market": "spread",
-    "line": -8.5,
-    "odds": -112,
+    "line": -9.5,
+    "odds": -104,
     "p": 0.5,
     "win_p": 0.751,
     "reasons": [
