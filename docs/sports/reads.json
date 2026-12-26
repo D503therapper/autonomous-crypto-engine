@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-26T22:20Z",
+ "updated": "2026-12-26T22:45Z",
  "games": [
   {
    "id": "ncaaf:401874417",
@@ -120,65 +120,19 @@
    }
   },
   {
-   "id": "nhl:401892994",
-   "league": "nhl",
-   "emoji": "\ud83c\udfd2",
-   "h1": {
-    "team": "Lightning",
-    "p": 0.36,
-    "tie": 0.299,
-    "name": "1st period"
-   },
-   "sport": "NHL",
-   "season": "regular season",
-   "start": "2026-12-26T23:00Z",
-   "away": "Lightning",
-   "home": "Panthers",
-   "why": "tight",
+   "id": "ncaaf:401874420",
+   "league": "ncaaf",
+   "emoji": "\ud83c\udfc8",
+   "sport": "College Football",
+   "season": "playoffs",
+   "start": "2026-12-26T22:30Z",
+   "away": "Marshall",
+   "home": "C Michigan",
+   "h1": null,
+   "why": "started",
+   "done": false,
    "board": null,
-   "lean": {
-    "team": "Lightning",
-    "opp": "Panthers",
-    "market": "spread",
-    "line": 1.5,
-    "odds": -285,
-    "p": 0.734,
-    "win_p": 0.523,
-    "reasons": [
-     "sharp money moving this way"
-    ]
-   }
-  },
-  {
-   "id": "nba:401910190",
-   "league": "nba",
-   "emoji": "\ud83c\udfc0",
-   "h1": {
-    "team": "Nets",
-    "p": 0.515,
-    "tie": 0.037,
-    "name": "1st half"
-   },
-   "sport": "NBA",
-   "season": "regular season",
-   "start": "2026-12-26T23:00Z",
-   "away": "Pelicans",
-   "home": "Nets",
-   "why": "coin_flip",
-   "board": null,
-   "lean": {
-    "team": "Nets",
-    "opp": "Pelicans",
-    "market": "ml",
-    "line": null,
-    "odds": -134,
-    "p": 0.549,
-    "win_p": 0.549,
-    "reasons": [
-     "the stronger team",
-     "they just lost Trey Murphy III (33.6 minutes a night) to another team - a team short a rotation man falls short of its number for about 10 games"
-    ]
-   }
+   "lean": null
   },
   {
    "id": "nhl:401892996",
@@ -452,7 +406,7 @@
    "emoji": "\ud83c\udfc8",
    "h1": {
     "team": "Vikings",
-    "p": 0.647,
+    "p": 0.648,
     "tie": 0.036,
     "name": "1st half"
    },
@@ -470,7 +424,7 @@
     "line": -7.0,
     "odds": -109,
     "p": 0.5,
-    "win_p": 0.735,
+    "win_p": 0.736,
     "reasons": [
      "the stronger team",
      "sharp money moving this way"
@@ -483,7 +437,7 @@
    "emoji": "\ud83c\udfc0",
    "h1": {
     "team": "Pistons",
-    "p": 0.562,
+    "p": 0.567,
     "tie": 0.036,
     "name": "1st half"
    },
@@ -499,9 +453,9 @@
     "opp": "Bulls",
     "market": "ml",
     "line": null,
-    "odds": -179,
-    "p": 0.616,
-    "win_p": 0.616,
+    "odds": -185,
+    "p": 0.623,
+    "win_p": 0.623,
     "reasons": [
      "sharp money moving this way",
      "the stronger team"
@@ -514,7 +468,7 @@
    "emoji": "\ud83c\udfc0",
    "h1": {
     "team": "Mavericks",
-    "p": 0.517,
+    "p": 0.521,
     "tie": 0.037,
     "name": "1st half"
    },
@@ -530,9 +484,9 @@
     "opp": "Suns",
     "market": "ml",
     "line": null,
-    "odds": -140,
-    "p": 0.552,
-    "win_p": 0.552,
+    "odds": -146,
+    "p": 0.558,
+    "win_p": 0.558,
     "reasons": [
      "the stronger team",
      "wins inside - the glass / few 3s (beat its price 3 of 3 seasons)",
