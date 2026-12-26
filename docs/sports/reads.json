@@ -1,14 +1,29 @@
 {
- "updated": "2026-12-26T17:02Z",
+ "updated": "2026-12-26T17:16Z",
  "games": [
+  {
+   "id": "ncaaf:401874417",
+   "league": "ncaaf",
+   "emoji": "\ud83c\udfc8",
+   "sport": "College Football",
+   "season": "playoffs",
+   "start": "2026-12-26T17:00Z",
+   "away": "Virginia",
+   "home": "Northwestern",
+   "h1": null,
+   "why": "started",
+   "done": false,
+   "board": null,
+   "lean": null
+  },
   {
    "id": "nba:401910187",
    "league": "nba",
    "emoji": "\ud83c\udfc0",
    "h1": {
     "team": "Trail Blazers",
-    "p": 0.599,
-    "tie": 0.035,
+    "p": 0.64,
+    "tie": 0.034,
     "name": "1st half"
    },
    "sport": "NBA",
@@ -16,19 +31,19 @@
    "start": "2026-12-26T18:00Z",
    "away": "Trail Blazers",
    "home": "Wizards",
-   "why": "tight",
+   "why": "coin_flip",
    "board": null,
    "lean": {
     "team": "Trail Blazers",
     "opp": "Wizards",
-    "market": "ml",
-    "line": null,
-    "odds": -229,
-    "p": 0.679,
-    "win_p": 0.679,
+    "market": "spread",
+    "line": -7.5,
+    "odds": -117,
+    "p": 0.5,
+    "win_p": 0.725,
     "reasons": [
      "the stronger team",
-     "wins inside - the glass / few 3s (beat its price 3 of 3 seasons)"
+     "sharp money moving this way"
     ]
    }
   },
@@ -70,7 +85,7 @@
    "emoji": "\ud83c\udfc0",
    "h1": {
     "team": "Hawks",
-    "p": 0.579,
+    "p": 0.584,
     "tie": 0.036,
     "name": "1st half"
    },
@@ -86,9 +101,9 @@
     "opp": "Hornets",
     "market": "ml",
     "line": null,
-    "odds": -216,
-    "p": 0.644,
-    "win_p": 0.644,
+    "odds": -223,
+    "p": 0.651,
+    "win_p": 0.651,
     "reasons": [
      "the stronger team",
      "sharp money moving this way",
@@ -130,7 +145,7 @@
    "emoji": "\ud83c\udfc8",
    "h1": {
     "team": "Bengals",
-    "p": 0.679,
+    "p": 0.68,
     "tie": 0.034,
     "name": "1st half"
    },
@@ -607,7 +622,7 @@
    "emoji": "\ud83c\udfc0",
    "h1": {
     "team": "Mavericks",
-    "p": 0.521,
+    "p": 0.516,
     "tie": 0.037,
     "name": "1st half"
    },
@@ -623,9 +638,9 @@
     "opp": "Suns",
     "market": "ml",
     "line": null,
-    "odds": -146,
-    "p": 0.559,
-    "win_p": 0.559,
+    "odds": -140,
+    "p": 0.552,
+    "win_p": 0.552,
     "reasons": [
      "the stronger team",
      "wins inside - the glass / few 3s (beat its price 3 of 3 seasons)",
