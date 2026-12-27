@@ -87,6 +87,29 @@ def keep_posted(rows, before):
     #   posted the same minute shared one key - the merge kept the Steelers and dropped the Kraken; the game is in it)
 
 
+NEWS_KEYS = ("stale", "fresh", "gameday", "rep_status", "confirmed", "inj_now", "on_report", "rep_off_wait", "added_outs",
+             "added_side", "stale_lines", "men_side", "src_notes", "facts_at")   # sports.fresh_card_facts' fields on a leg
+
+
+def _newest_card_news(out, news):
+    """🧾 12/27 THE BREAKDOWN TRUTH SWEEP: two jobs write picks.json (the hourly run, the live watcher's card news) and
+    the copy that was "ours" won the whole pick - so a job that loaded the file BEFORE the other one wrote "Mike Evans
+    is inactive" put its older words back over the newer ones until the next run found them again (the early plays got
+    this fix on 11/19 - _newest_watch). The card-news fields of an UNGRADED leg come from the copy that was re-read
+    last (leg["facts_at"], stamped by every fresh_card_facts pass). The pick, its side, price, units and grade are
+    never touched - the words only."""
+    for k, p in out.items():
+        for leg in p.get("legs") or []:
+            src = news.get((k, leg.get("game_id")))
+            if not src or src is leg or leg.get("result") or str(src.get("facts_at") or "") <= str(leg.get("facts_at") or ""):
+                continue
+            for f in NEWS_KEYS:
+                if f in src:
+                    leg[f] = src[f]
+                else:
+                    leg.pop(f, None)
+
+
 def merge_picks(ours, theirs, base=None):
     # (10/1 audit) three-way: a pick that was in the base and one side deleted stays deleted - unless the other side
     # changed it since (graded it, say): then it's kept. Without the base, a pulled pick came back on the next merge.
@@ -99,10 +122,15 @@ def merge_picks(ours, theirs, base=None):
                 gone.add(k)
     out = {}
     late = set()                                             # (date, posted) of a run that re-posted a pick already up
+    news = {}                                                # 🧾 12/27: (pick, game) -> the copy of the leg re-read last
     for p in (ours or []) + (theirs or []):
         k = _pkey(p)
         if k in gone:
             continue
+        for leg in p.get("legs") or []:
+            at = str(leg.get("facts_at") or "")
+            if at and at > str((news.get((k, leg.get("game_id"))) or {}).get("facts_at") or ""):
+                news[(k, leg.get("game_id"))] = leg
         old = out.get(k)
         if old is not None and _straight(p) and _straight(old) and (p.get("date") or "") >= STALE_FROM \
                 and p.get("posted") and old.get("posted") and p["posted"] != old["posted"]:
@@ -115,6 +143,7 @@ def merge_picks(ours, theirs, base=None):
                 (RANK.get(p.get("status"), 0) == RANK.get(old.get("status"), 0)
                  and sum(bool(l.get("result")) for l in p.get("legs") or []) > sum(bool(l.get("result")) for l in old.get("legs") or [])):
             out[k] = p
+    _newest_card_news(out, news)
     for p in out.values():                                   # a parlay never carries the same game twice (a merge once
         seen, legs = set(), []                               # stitched the Marlins into an 8-leg twice)
         for leg in p.get("legs") or []:

@@ -2758,6 +2758,11 @@ def out_men(leg, games=None):
     gone = lambda n: rep.get(n) == "out" if n in rep else n not in stale     # noqa: E731
     ours = {n: p for n, p in _name_pos(list(leg.get("outs") or []) + list(leg.get("absent") or [])).items() if gone(n)}
     theirs = {n: p for n, p in _name_pos(leg.get("opp_outs")).items() if gone(n)}
+    try:                                                     # 🧾 12/27: their UNSURE men weigh nothing in "who is the
+        soft = set(unsure_out(leg))                          #  more short-handed side" (unsure_out is defined below)
+        theirs = {n: p for n, p in theirs.items() if n not in soft}
+    except Exception:                                        # noqa: BLE001
+        pass
     us, opp = str(leg.get("team") or ""), str(leg.get("opp") or "")
     said = {}
     for x in leg.get("fresh") or []:
@@ -3008,6 +3013,34 @@ def covers_fight(line, leg):
     return "", Q_COVERS
 
 
+UNSURE_ARG = True               # 🧾 12/27 THE BREAKDOWN TRUTH SWEEP: on our NFL cards the men ESPN's feed ALONE had "out" for the
+#   OTHER team played 6 of 19 (Bradford and Price 12/7, Martin and Wiggins 12/20, Jobe and Charbonnet 12/25) - and the
+#   cards argued on them (the line under the Rams +166: "the Seahawks gotta play without RB Zach Charbonnet"). The read stopped leaning on them on
+#   12/27 (sports.OPP_OUT_SURE_FROM - the leg carries their names, leg["opp_out_soft"]); the CARD stops too: no body
+#   line and no line under the pick says such a man is gone, and he weighs nothing in "they are the more short-handed
+#   side", until the game-day list confirms him (inactive / not dressed). The 🚑 header still lists him - that is what
+#   the report says. False = as before.
+Q_UNSURE = "argues on a man whose 'out' is one feed's word alone - no line until the game-day list confirms him"
+QUALITY["incoherent"] = QUALITY["incoherent"] + (Q_UNSURE,)
+
+
+def unsure_out(leg):
+    """The other side's men whose "out" is not sure (leg["opp_out_soft"]) and whom game day has not confirmed out."""
+    if not UNSURE_ARG:
+        return []
+    gd = leg.get("gameday") or {}
+    return [n for n in leg.get("opp_out_soft") or [] if n and gd.get(n) not in ("inactive", "not dressed")]
+
+
+def unsure_arg(line, leg):
+    """Does this line say one of the other side's UNSURE men is gone? (never a 🔄 update, never the 🚑 header list)"""
+    t = str(line or "")
+    men = unsure_out(leg)
+    if not men or not t or t.startswith("🔄"):
+        return False
+    return bool(_has(men, t)) and bool(GONE_SAID.search(t))
+
+
 def coherent_line(line, leg, cx, st):
     """One breakdown line against the whole card (st = card_state): (the line as it may stand or '', why)."""
     t = str(line or "")
@@ -3017,6 +3050,8 @@ def coherent_line(line, leg, cx, st):
         return bottom_coherent(t, leg, cx, st["inj_ok"])
     if our_outs_line(t, leg, st["ours"]):
         return "", Q_OURS
+    if unsure_arg(t, leg):
+        return "", Q_UNSURE
     new, w = out_plays(t, leg, st["men"])
     if w:
         t = new
@@ -3054,6 +3089,8 @@ def one_coherent(line, leg, cx, st, lean=False):
         return t, ""
     if our_outs_line(t, leg, st["ours"]):
         return "", Q_OURS
+    if unsure_arg(t, leg):
+        return "", Q_UNSURE
     new, w = out_plays(t, leg, st["men"])
     if w:
         return "", w

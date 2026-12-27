@@ -38787,6 +38787,360 @@ def test_b2b_1227_both_played_yesterday_is_no_back_to_back_edge_from_the_12_28_g
         assert "rest_gap" in inspect.getsource(fn) or "_b2b_gap" in inspect.getsource(fn)
 
 
+
+def _truth_1227_box(tid, men):
+    """A live box score the way ESPN's summary answers: {name: minutes}."""
+    return {"boxscore": {"players": [{"team": {"id": tid}, "statistics": [{"keys": ["minutes", "points"], "athletes": [
+        {"athlete": {"displayName": n}, "starter": False, "stats": [str(m), "4"]} for n, m in men.items()]}]}]}}
+
+
+def test_truth_1227_a_man_the_card_added_as_out_who_plays_is_corrected_by_the_box_score():
+    """12/27 - THE BREAKDOWN TRUTH SWEEP (the owner: "Need to fix all the fucking breakdowns and get the correct
+    information"). The 12/12 Magic card said "🔄 Update: Franz Wagner is out for the Magic too." - he played, and the
+    card never said so: a man the card ADDED after it posted was on no watch list (the game-day read looked up the
+    posted who's-out lists only), and once the game was on the live watcher stopped re-reading a card with no
+    questionable man. Now the added men are watched like every other man the card has out, the watcher keeps re-reading
+    a started game for GAMEDAY_OUT_MIN minutes while a man it has out has no game-day word, and the box score's word
+    replaces the old line. The pick never moves."""
+    import copy
+    import sports_gameday as gd
+    import sports_card_check as cc
+    g = {"id": "nba:77", "league": "nba", "status": "live", "home": "19", "away": "20", "home_name": "Magic",
+         "away_name": "76ers", "start": _acc1123_soon(-20)}
+    leg = {"game_id": "nba:77", "league": "nba", "team": "Magic", "opp": "76ers", "side": "home", "market": "ml", "odds": -130,
+           "outs": ["Paolo Banchero (F)"], "opp_outs": ["Dean Wade (F)"], "added_outs": ["Franz Wagner"],
+           "fresh": ["🔄 Update: Franz Wagner is out for the Magic too."], "rep_status": {"Paolo Banchero": "out", "Dean Wade": "out"},
+           "men_side": {"Paolo Banchero": "home", "Dean Wade": "away"}, "on_report": ["Dean Wade", "Paolo Banchero"],
+           "breakdown": ["📋 76ers sit 9-14. Losing record."], "injury_alerts": []}
+    posted = copy.deepcopy(leg)
+    inj = {"nba": {"19": [("Paolo Banchero", "F", "Out"), ("Franz Wagner", "F", "Out")], "20": [("Dean Wade", "F", "Out")]}}
+    assert sports.TRUTH_1227 and sports.added_sides(leg, g) == {"Franz Wagner": "home"}
+    assert any("Franz Wagner" in x for x in dict((t, m) for t, m, q in cc.out_chips(leg))["Magic"])
+    keep = (gd.GET, gd.ON[0], sports.TRUTH_1227)
+    try:
+        gd.GET = lambda url: _truth_1227_box("19", {"Franz Wagner": 9, "Jalen Suggs": 8})
+        gd.ON[0] = False
+        sports.TRUTH_1227 = False                            # as before: the added man is never looked up
+        old = copy.deepcopy(leg)
+        sports.fresh_card_facts({g["id"]: g}, [old], inj)
+        assert old["fresh"] == posted["fresh"] and "Franz Wagner" not in (old.get("gameday") or {})
+        sports.TRUTH_1227 = True
+        gd._CACHE.clear()
+        sports.fresh_card_facts({g["id"]: g}, [leg], inj)
+        assert "🔄 Update: Franz Wagner is playing for the Magic - he's not out." in leg["fresh"], leg["fresh"]
+        assert not any("is out for the Magic too" in x for x in leg["fresh"]), leg["fresh"]
+        assert leg["gameday"].get("Franz Wagner") == "playing" and leg.get("facts_at"), leg.get("gameday")
+        assert not any("Franz Wagner" in x for x in dict((t, m) for t, m, q in cc.out_chips(leg))["Magic"])
+        assert any("Banchero" in x for x in dict((t, m) for t, m, q in cc.out_chips(leg))["Magic"])   # still out: still listed
+        for k in ("odds", "side", "team", "market"):
+            assert leg[k] == posted[k]
+        # the live watcher: a started game with a man out and no game-day word is re-read for the first 75 minutes
+        pk = {"status": "open", "legs": [copy.deepcopy(posted)]}
+        now = datetime.now(timezone.utc)
+        assert sports_live.out_unsettled(pk["legs"][0]) == ["Paolo Banchero", "Dean Wade", "Franz Wagner"]
+        assert sports_live.card_news_due({g["id"]: g}, [pk], now) == pk["legs"]
+        late = {**g, "start": _acc1123_soon(-(sports_live.GAMEDAY_OUT_MIN + 10))}
+        assert sports_live.card_news_due({g["id"]: late}, [pk], now) == []
+        pk["legs"][0]["gameday"] = {"Paolo Banchero": "playing", "Dean Wade": "playing", "Franz Wagner": "playing"}
+        assert sports_live.card_news_due({g["id"]: g}, [pk], now) == []          # every man spoken for: nothing to re-read
+    finally:
+        gd.GET, gd.ON[0], sports.TRUTH_1227 = keep
+        gd._CACHE.clear()
+    print("ok test_truth_1227_a_man_the_card_added_as_out_who_plays_is_corrected_by_the_box_score")
+
+
+def test_truth_1227_the_game_day_list_reads_a_lineman_and_a_man_not_on_it_is_out():
+    """12/27 - THE BREAKDOWN TRUTH SWEEP. Two holes in the NFL game-day read: (1) the 12/7 Cowboys card said "LT
+    Overton is off the injury report now" and "T.J. Bass is off the injury report now" - neither was on the game-day
+    list and both sat: a man the report dropped was never looked up, and the list had no word for a man it doesn't
+    carry; (2) the 12/6 Panthers card's two questionable linemen were never settled - the list names a man by his short
+    name ("Walker") and the full name came only off the box-score files, where a lineman never is. Now: on a real, filed
+    list a man NO entry could be is "not on the game-day roster - he's out"; a bare last name is the card's man when it
+    is the only entry with that last name; two men with the name = no word (never a guess); a side we don't know = no
+    word; an answer that isn't an inactives list still says nothing."""
+    import copy
+    import sports_gameday as gd
+    import sports_card_check as cc
+    g = {"id": "nfl:5", "league": "nfl", "status": "pre", "home": "6", "away": "26", "home_name": "Cowboys",
+         "away_name": "Seahawks", "start": _acc1123_soon(60)}
+    leg = {"game_id": "nfl:5", "league": "nfl", "team": "Cowboys", "opp": "Seahawks", "side": "home", "market": "ml", "odds": 130,
+           "outs": ["LT Overton (DE)", "Jake Ferguson (TE)"], "opp_outs": ["Abraham Lucas (OT)"], "waiting": [],
+           "our_q": "OT Rasheed Walker (starting tackle)", "stale": ["LT Overton"],
+           "fresh": ["🔄 Update: LT Overton is off the injury report now."],
+           "rep_status": {"Jake Ferguson": "out", "Abraham Lucas": "out", "Rasheed Walker": "q"},
+           "men_side": {"LT Overton": "home", "Jake Ferguson": "home", "Abraham Lucas": "away", "Rasheed Walker": "home"},
+           "on_report": ["Abraham Lucas", "Jake Ferguson", "LT Overton", "Rasheed Walker"],
+           "breakdown": ["📋 Seahawks sit 5-8. Losing record."]}
+    posted = copy.deepcopy(leg)
+    inj = {"nfl": {"6": [("Jake Ferguson", "TE", "Out"), ("Rasheed Walker", "OT", "Questionable")],
+                   "26": [("Abraham Lucas", "OT", "Out")]}}
+    keep = (gd.GET, gd.ON[0], gd.ROSTER_WHOLE, sports.TRUTH_1227)
+
+    def filed(url):                                          # the Cowboys' list: no Overton at all, "Walker" active
+        if "/competitors/6/" in url:
+            return _acc1123_roster(["Walker", "D. Prescott"], ["Ferguson", "A One", "B Two", "C Three"])
+        return _acc1123_roster(["Darnold"], ["Lucas", "D Four", "E Five", "F Six"])
+    try:
+        gd.ON[0] = False
+        gd.GET = filed
+        assert not any("Overton" in x for x in dict((t, m) for t, m, q in cc.out_chips(leg))["Cowboys"])   # the stale word
+        sports.fresh_card_facts({g["id"]: g}, [leg], inj)
+        assert "🔄 Update: LT Overton is not on the game-day roster for the Cowboys - he's out." in leg["fresh"], leg["fresh"]
+        assert not any("off the injury report" in x for x in leg["fresh"]), leg["fresh"]
+        assert "LT Overton" not in leg["stale"] and leg["rep_status"]["LT Overton"] == "out"
+        assert any("Overton" in x for x in dict((t, m) for t, m, q in cc.out_chips(leg))["Cowboys"]), "he is OUT: on the list again"
+        assert "🔄 Update: Rasheed Walker is active for the Cowboys." in leg["fresh"], leg["fresh"]     # the lineman, settled
+        assert leg["gameday"] == {"LT Overton": "not dressed", "Rasheed Walker": "active", "Jake Ferguson": "inactive",
+                                  "Abraham Lucas": "inactive"}, leg["gameday"]
+        assert dict((t, q) for t, m, q in cc.out_chips(leg))["Cowboys"] == ""          # nobody left on the ❓ line
+        for k in ("odds", "side", "team", "market"):
+            assert leg[k] == posted[k]
+        # the words, one by one
+        got = gd.read(g)
+        assert gd.word(got, "home", "Rasheed Walker") == ("active", "the game-day inactives list")
+        assert gd.word(got, "home", "LT Overton") == (gd.NOT_DRESSED, "the game-day roster")
+        assert gd.word(got, "home", "Dak Prescott")[0] == "active" and gd.word(got, "home", "Jake Ferguson")[0] == "inactive"
+        assert gd.word(got, "home", "Walker") == ("active", "the game-day inactives list") or gd.word(got, "home", "Walker")[0] == "active"
+        two = {"home": {"R. Walker": "active", "K. Walker": "inactive", "Smith": "active"},
+               "listed": {"home": ["R. Walker", "K. Walker", "Smith"]}, "src": {}}
+        assert gd.word(two, "home", "Rasheed Walker")[0] == "active"            # the usual matcher: the initial agrees
+        two["home"] = {"Walker": "active", "Walker Jr.": "inactive"}
+        two["listed"]["home"] = ["Walker", "Walker Jr."]
+        assert gd.word(two, "home", "Rasheed Walker") == (None, None), "two men with the name: never a guess"
+        assert gd.word({"home": {"T. Smith": "active"}, "listed": {"home": ["T. Smith"]}, "src": {}}, "home", "Jaylon Smith") == (None, None)
+        assert gd.word({"home": {"Tootoo": "inactive"}, "listed": {"home": ["Tootoo"]}, "src": {}}, "home", "Henry To'oTo'o")[0] == "inactive"
+        assert gd.word({"home": {"Smith": "active"}, "src": {}}, "home", "LT Overton") == (None, None), "no filed list: no word"
+        # a side we don't know: "not on the list" is never a word
+        l2 = copy.deepcopy(posted)
+        l2["men_side"] = {}
+        l2["rep_status"] = {"Mystery Man": "q"}
+        gd._CACHE.clear()
+        sports.fresh_card_facts({g["id"]: g}, [l2], {})         # (no report this run: nothing says whose man he is)
+        assert "Mystery Man" not in (l2.get("gameday") or {}), l2.get("gameday")
+        # switched off: as before - the lineman unmatched, the dropped man never looked up
+        gd.ROSTER_WHOLE = False
+        sports.TRUTH_1227 = False
+        l3 = copy.deepcopy(posted)
+        gd._CACHE.clear()
+        sports.fresh_card_facts({g["id"]: g}, [l3], inj)
+        assert "🔄 Update: LT Overton is off the injury report now." in l3["fresh"] and "Rasheed Walker" not in (l3.get("gameday") or {})
+    finally:
+        gd.GET, gd.ON[0], gd.ROSTER_WHOLE, sports.TRUTH_1227 = keep
+        gd._CACHE.clear()
+    print("ok test_truth_1227_the_game_day_list_reads_a_lineman_and_a_man_not_on_it_is_out")
+
+
+def test_truth_1227_their_top_scorer_who_sat_the_last_game_and_plays_tonight_gets_an_update():
+    """12/27 - THE BREAKDOWN TRUTH SWEEP: the college hoops 🪑 reason ("UTEP played their last game without Cam
+    McDaniels, their top scorer") was TRUE on all 14 cards since 12/1 - and on 4 of them he played that night (Colorado
+    12/1, NC A&T and Southern Miss 12/5, Charleston 12/14) with the card still selling his absence. Once the game is on
+    and the box score shows him, the card says so and the 🪑 line comes off; he never shows as "out"."""
+    import sports_gameday as gd
+    import sports_dashboard as dash
+    g = {"id": "ncaab:9", "league": "ncaab", "status": "live", "home": "38", "away": "2638", "home_name": "Colorado",
+         "away_name": "UTEP", "start": _acc1123_soon(-15)}
+    leg = {"game_id": "ncaab:9", "league": "ncaab", "team": "Colorado", "opp": "UTEP", "side": "home", "market": "spread",
+           "line": -9.5, "odds": -110, "outs": [], "opp_outs": [], "opp_top_out_who": ["Cam McDaniels", 17.0],
+           "breakdown": ["🪑 UTEP played their last game without Cam McDaniels, their top scorer (17.0 a game).",
+                         "🧲 Colorado out-rebound teams by 5 a game against D1 teams."]}
+    keep = (gd.GET, gd.ON[0])
+    try:
+        gd.ON[0] = False
+        gd.GET = lambda url: _truth_1227_box("2638", {"Somebody Else": 12})
+        sports.fresh_card_facts({g["id"]: g}, [leg], {})
+        assert not leg.get("fresh") and not leg.get("gameday"), "not in the box score yet: no word"
+        gd.GET = lambda url: _truth_1227_box("2638", {"Cam McDaniels": 7, "Somebody Else": 12})
+        gd._CACHE.clear()
+        sports.fresh_card_facts({g["id"]: g}, [leg], {})
+        assert leg["fresh"] == ["🔄 Update: Cam McDaniels is playing for UTEP tonight."], leg.get("fresh")
+        shown = dash.fresh_lines(leg, leg["breakdown"])
+        assert not any(x.startswith("🪑") for x in shown) and any("is playing for UTEP tonight" in x for x in shown), shown
+        assert any(x.startswith("🧲") for x in shown)
+        n = list(leg["fresh"])
+        sports.fresh_card_facts({g["id"]: g}, [leg], {})
+        assert leg["fresh"] == n                              # said once
+    finally:
+        gd.GET, gd.ON[0] = keep
+        gd._CACHE.clear()
+    print("ok test_truth_1227_their_top_scorer_who_sat_the_last_game_and_plays_tonight_gets_an_update")
+
+
+def test_truth_1227_the_hourly_check_names_a_live_card_whose_word_the_newest_source_says_is_wrong():
+    """12/27 - THE BREAKDOWN TRUTH SWEEP (the owner: "My buddy says that Mike Evans is out. The engine says he's in.
+    This is a bug that we need to fix that makes us look like clowns."). The standing audit read a card's lines against
+    the game files; nothing set the card's WHO-PLAYS words against the newest source, and a card whose game had started
+    was not audited at all. sports_verify.wrong_words does, on every live card (before and during the game): a word the
+    game-day read contradicts, "off the injury report" for a man the report still lists, two words on one man, and a
+    watch that has not re-read the card - each a PROBLEM on the hourly check that names the card and the man. A clean
+    card says nothing. An older ⚠️ alert about a man game day has spoken for is not shown."""
+    import sports_verify as sv
+    import sports_dashboard as dash
+    g = {"id": "nfl:8", "league": "nfl", "status": "pre", "home": "12", "away": "25", "home_name": "Chiefs",
+         "away_name": "49ers", "start": _acc1123_soon(50)}
+    now = datetime.now(timezone.utc)
+    at = lambda m: (now - timedelta(minutes=m)).strftime("%Y-%m-%dT%H:%MZ")   # noqa: E731
+    base = {"game_id": "nfl:8", "league": "nfl", "team": "49ers", "opp": "Chiefs", "side": "away", "market": "ml", "odds": -149,
+            "outs": ["Mike Evans (WR)"], "opp_outs": ["Felix Anudike-Uzomah (DE)"], "facts_at": at(5),
+            "rep_status": {"Mike Evans": "out", "Felix Anudike-Uzomah": "out"}}
+    pk = {"status": "open", "date": "2026-12-27", "legs": [base]}
+    inj = {"nfl": {"25": [("Mike Evans", "WR", "Out")], "12": [("Felix Anudike-Uzomah", "DE", "Out")]}}
+    assert sv.TRUTH and sv.wrong_words(pk, base, g, inj, now) == []                       # a clean card
+    # (1) the Mike Evans card: "is active" on the card, the inactives list says inactive
+    evans = {**base, "stale": ["Mike Evans"], "fresh": ["🔄 Update: Mike Evans is active for the 49ers - he's not out."],
+             "gameday": {"Mike Evans": "inactive"}}
+    w = sv.wrong_words(pk, evans, g, inj, now)
+    assert len(w) == 1 and "Mike Evans" in w[0] and "active" in w[0] and "inactive" in w[0], w
+    # (2) listed out, the game-day read has him active, and the card never took him off its list
+    w = sv.wrong_words(pk, {**base, "gameday": {"Felix Anudike-Uzomah": "active"}}, g, inj, now)
+    assert len(w) == 1 and "Felix Anudike-Uzomah" in w[0] and "who's-out list" in w[0], w
+    assert sv.wrong_words(pk, {**base, "gameday": {"Felix Anudike-Uzomah": "active"}, "stale": ["Felix Anudike-Uzomah"]}, g, inj, now) == []
+    # (3) "off the injury report now" - the report still has him
+    off = {**base, "stale": ["Mike Evans"], "fresh": ["🔄 Update: Mike Evans is off the injury report now."]}
+    w = sv.wrong_words(pk, off, g, inj, now)
+    assert len(w) == 1 and "off the injury report" in w[0] and "out now" in w[0], w
+    assert sv.wrong_words(pk, off, g, {"nfl": {"25": [("Somebody Else", "WR", "Out")], "12": []}}, now) == []   # really off it
+    assert sv.wrong_words(pk, off, g, {"nfl": {"25": [], "12": []}}, now) == [], "an empty report is a hiccup, never a claim"
+    assert sv.wrong_words(pk, off, g, None, now) == []                                   # no report this run: nothing claimed
+    # (4) two words on one man: the alert and the update line
+    two = {**base, "fresh": ["🔄 Update: Dre Greenlaw is OUT now for the 49ers."],
+           "injury_alerts": ["Dre Greenlaw (49ers LB) is now questionable — our pick: 49ers ML"]}
+    assert any("two words on one man" in x and "Dre Greenlaw" in x for x in sv.wrong_words(pk, two, g, inj, now))
+    # ... and once the game-day read has spoken for him the older alert is not shown at all
+    assert dash.alerts_shown({**two, "gameday": {"Dre Greenlaw": "inactive"}}) == []
+    assert dash.alerts_shown(two) == two["injury_alerts"]
+    # (5) the watch is behind: the card's words not re-read for over two hours with the game an hour out
+    w = sv.wrong_words(pk, {**base, "facts_at": at(sv.STALE_MIN + 20)}, g, inj, now)
+    assert len(w) == 1 and "re-read" in w[0] and "the watch is behind" in w[0], w
+    far = {**g, "start": _acc1123_soon(60 * (sv.NEAR_H + 2))}
+    assert sv.wrong_words(pk, {**base, "facts_at": at(sv.STALE_MIN + 20)}, far, inj, now) == []      # hours out: the hourly run has it
+    assert sv.wrong_words(pk, evans, {**g, "status": "final"}, inj, now) == []                     # a finished game is the grader's
+    # a started game is read too (the old audit stopped at the start)
+    assert sv.wrong_words(pk, evans, {**g, "status": "live", "start": _acc1123_soon(-30)}, inj, now)
+    # the report, the health line and the run log
+    pk2 = {"status": "open", "date": "2026-12-27", "legs": [evans]}
+    rep = sv.report([pk, pk2], {g["id"]: g}, now, injuries=inj)
+    assert len(rep["wrong"]) == 1 and rep["wrong"][0].startswith("49ers card (2026-12-27): Mike Evans"), rep["wrong"]
+    probs, ok = sv.health_lines(rep)
+    assert any(x.startswith("double check: WRONG WORD ON A LIVE CARD - 49ers card (2026-12-27): Mike Evans") for x in probs), probs
+    assert not any("WRONG WORD" in x for x in sv.health_lines(sv.report([pk], {g["id"]: g}, now, injuries=inj))[0])
+    tools = os.path.join(os.path.dirname(os.path.abspath(__file__)), "tools")
+    if tools not in sys.path:
+        sys.path.insert(0, tools)
+    import card_audit as ca
+    assert ca.words({"problems": [], "double_check": rep})[0].startswith("WRONG WORD ON A LIVE CARD - 49ers card")
+    keep = sv.TRUTH
+    try:
+        sv.TRUTH = False
+        assert sv.wrong_words(pk, evans, g, inj, now) == []
+    finally:
+        sv.TRUTH = keep
+    print("ok test_truth_1227_the_hourly_check_names_a_live_card_whose_word_the_newest_source_says_is_wrong")
+
+
+def test_truth_1227_two_jobs_writing_the_board_keep_the_newest_card_words():
+    """12/27 - THE BREAKDOWN TRUTH SWEEP: two jobs write picks.json (the hourly run and the live watcher's card news).
+    The merge kept the copy that was "ours" whole - so a job that loaded the file before the other one wrote "Mike
+    Evans is inactive" put its older words back over the newer ones (the early plays got this fix on 11/19). The
+    card-news fields of an ungraded leg now come from the copy re-read LAST (leg["facts_at"]); the pick, its price, its
+    units and a graded leg are never touched."""
+    tools = os.path.join(os.path.dirname(os.path.abspath(__file__)), "tools")
+    if tools not in sys.path:
+        sys.path.insert(0, tools)
+    import merge_json
+    leg = {"game_id": "nfl:8", "league": "nfl", "team": "49ers", "side": "away", "market": "ml", "odds": -149,
+           "outs": ["Mike Evans (WR)"], "breakdown": ["📋 line"]}
+    old = {"date": "2026-12-27", "kind": "lock", "status": "open", "posted": "2026-12-27T16:00Z", "units": 0.5, "american": -149,
+           "legs": [{**leg, "facts_at": "2026-12-27T19:40Z", "stale": ["Mike Evans"], "gameday": {"Mike Evans": "active"},
+                     "fresh": ["🔄 Update: Mike Evans is active for the 49ers - he's not out."], "confirmed": ["X"]}]}
+    new = {**old, "legs": [{**leg, "facts_at": "2026-12-27T20:10Z", "stale": [], "gameday": {"Mike Evans": "inactive"},
+                            "fresh": ["🔄 Update: Mike Evans is inactive for the 49ers - he's out."]}]}
+    import copy
+    for ours, theirs in ((old, new), (new, old)):                       # whichever copy is "ours": the newest words stay
+        out = merge_json.merge_picks([copy.deepcopy(ours)], [copy.deepcopy(theirs)])
+        assert len(out) == 1
+        l = out[0]["legs"][0]
+        assert l["gameday"] == {"Mike Evans": "inactive"} and l["fresh"] == new["legs"][0]["fresh"], l
+        assert l["stale"] == [] and "confirmed" not in l and l["facts_at"] == "2026-12-27T20:10Z"
+        assert out[0]["units"] == 0.5 and out[0]["american"] == -149 and l["odds"] == -149 and l["side"] == "away"
+    # a graded leg is history: its words stay as they were graded
+    done = {**old, "status": "won", "legs": [{**old["legs"][0], "result": "won"}]}
+    out = merge_json.merge_picks([copy.deepcopy(done)], [copy.deepcopy(new)])
+    assert out[0]["legs"][0]["gameday"] == {"Mike Evans": "active"} and out[0]["legs"][0]["result"] == "won"
+    # no stamp on either copy: as before
+    a, b = copy.deepcopy(old), copy.deepcopy(new)
+    a["legs"][0].pop("facts_at"); b["legs"][0].pop("facts_at")
+    assert merge_json.merge_picks([a], [b])[0]["legs"][0]["gameday"] == {"Mike Evans": "active"}
+    print("ok test_truth_1227_two_jobs_writing_the_board_keep_the_newest_card_words")
+
+
+def test_truth_1227_an_unsure_out_on_the_other_side_is_no_line_on_the_card_until_game_day_confirms_him():
+    """12/27 - THE BREAKDOWN TRUTH SWEEP: on our NFL cards the men ESPN's feed ALONE had "out" for the other team
+    played 6 of 19 (Bradford / Price 12/7, Martin / Wiggins 12/20, Jobe / Charbonnet 12/25) and the cards argued on
+    them - "the Seahawks gotta play without RB Zach Charbonnet" under the Rams +166. The read stopped leaning on
+    such a man on 12/27 (leg["opp_out_soft"]); the card stops too: no body line and no line under the pick says he is
+    gone, and he weighs nothing in "they are the more short-handed side", until the game-day list confirms him."""
+    import sports_card_check as cc
+    leg = {"league": "nfl", "team": "Rams", "opp": "Seahawks", "side": "away", "market": "ml", "odds": 166,
+           "outs": [], "opp_outs": ["Zach Charbonnet (RB)", "Abraham Lucas (OT)"], "opp_out_soft": ["Zach Charbonnet"],
+           "rep_status": {"Zach Charbonnet": "out", "Abraham Lucas": "out"}}
+    lead = "🚑 Plus money on Rams, we'll take our shot — the Seahawks gotta play without RB Zach Charbonnet."
+    body = "📉 Seahawks lose Zach Charbonnet - 612 yards in his 12 games this year."
+    assert cc.UNSURE_ARG and cc.unsure_out(leg) == ["Zach Charbonnet"]
+    assert cc.unsure_arg(lead, leg) and cc.unsure_arg(body, leg)
+    assert not cc.unsure_arg("🔄 Update: Zach Charbonnet is OUT now for the Seahawks.", leg)       # news is news
+    assert not cc.unsure_arg("📉 Seahawks lose Abraham Lucas, their starting tackle.", leg)        # a sure man
+    assert not cc.unsure_arg("💯 Zach Charbonnet has 3 TDs in his last 3 games.", leg)             # not said gone
+    st = cc.card_state(leg)
+    assert "Zach Charbonnet" not in st["theirs"] and "Abraham Lucas" in st["theirs"], st
+    cx = {"lean": False, "thin": False, "market": "ml"}
+    assert cc.coherent_line(body, leg, cx, st) == ("", cc.Q_UNSURE)
+    assert cc.one_coherent(lead, leg, cx, st) == ("", cc.Q_UNSURE)
+    assert cc.Q_UNSURE in cc.QUALITY["incoherent"]
+    sure = {**leg, "gameday": {"Zach Charbonnet": "inactive"}}                                    # the list confirms him
+    assert cc.unsure_out(sure) == [] and not cc.unsure_arg(body, sure)
+    assert "Zach Charbonnet" in cc.card_state(sure)["theirs"]
+    assert not cc.unsure_arg(body, {**leg, "opp_out_soft": []})                                   # a leg with none: as before
+    keep = cc.UNSURE_ARG
+    try:
+        cc.UNSURE_ARG = False
+        assert not cc.unsure_arg(lead, leg) and "Zach Charbonnet" in cc.card_state(leg)["theirs"]
+    finally:
+        cc.UNSURE_ARG = keep
+    print("ok test_truth_1227_an_unsure_out_on_the_other_side_is_no_line_on_the_card_until_game_day_confirms_him")
+
+
+def test_truth_1227_a_final_the_feed_corrected_after_the_grade_is_re_read_and_the_grade_stays():
+    """12/27 - THE BREAKDOWN TRUTH SWEEP: the 12/5 Youngstown St card's review says "won 69-59" - the game file says
+    69-57 (the feed corrected the final after the grade; 2 of 294 graded cards). A graded moneyline leg takes the file's
+    score when the same team still won; the grade and the units never move; a correction that flips the winner is left
+    alone and said loud; a spread / total leg, a tie that is no final and an old card are never touched."""
+    g = {"id": "ncaab:1", "league": "ncaab", "status": "final", "home_name": "Robert Morris", "away_name": "Youngstown St",
+         "home_score": "57", "away_score": "69"}
+    day = datetime.now(timezone.utc).strftime("%Y-%m-%d")
+    mk = lambda **k: {"date": day, "status": "won", "units": 1, "legs": [{"game_id": "ncaab:1", "team": "Youngstown St",   # noqa: E731
+                      "side": "away", "market": "ml", "odds": 102, "result": "won", "score": "Youngstown St 69 @ Robert Morris 59", **k}]}
+    said = []
+    pk = mk()
+    assert sports.sync_final_scores([pk], {"ncaab:1": g}, said.append) == pk["legs"]
+    assert pk["legs"][0]["score"] == "Youngstown St 69 @ Robert Morris 57" and pk["legs"][0]["result"] == "won" and pk["units"] == 1
+    assert len(said) == 1 and "the grade stays" in said[0]
+    assert sports.sync_final_scores([pk], {"ncaab:1": g}, said.append) == []                       # in step now
+    flip = mk()
+    assert sports.sync_final_scores([flip], {"ncaab:1": {**g, "home_score": "70"}}, said.append) == []
+    assert flip["legs"][0]["score"].endswith("59") and "different winner" in said[-1]
+    for other in (mk(market="spread"), mk(result=None), {**mk(), "date": "2026-01-01"}):
+        assert sports.sync_final_scores([other], {"ncaab:1": g}, None) == [] and other["legs"][0]["score"].endswith("59")
+    assert sports.sync_final_scores([mk()], {"ncaab:1": {**g, "status": "live"}}, None) == []
+    assert sports.sync_final_scores([mk()], {"ncaab:1": {**g, "home_score": "69"}}, None) == []    # a tie is no final here
+    keep = sports.TRUTH_1227
+    try:
+        sports.TRUTH_1227 = False
+        assert sports.sync_final_scores([mk()], {"ncaab:1": g}, None) == []
+    finally:
+        sports.TRUTH_1227 = keep
+    print("ok test_truth_1227_a_final_the_feed_corrected_after_the_grade_is_re_read_and_the_grade_stays")
+
+
 if __name__ == "__main__":
     os.environ.pop("ODDS_API_KEY", None)                 # (11/2: tests never spend the owner's Odds API credits)
     import sports_http as _sh

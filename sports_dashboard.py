@@ -1011,6 +1011,21 @@ def latest_alerts(alerts):
     return out[::-1]
 
 
+def alerts_shown(leg):
+    """🧾 12/27 THE BREAKDOWN TRUTH SWEEP: a card's ⚠️ INJURY ALERT lines as they may show - each man's newest alert
+    (latest_alerts), and never an alert about a man the GAME-DAY read has since spoken for (the inactives list / the box
+    score outranks the report: "X is now questionable" beside "🔄 Update: X is active" was two words on one man)."""
+    out = latest_alerts(leg.get("injury_alerts"))
+    try:
+        import sports
+        if not getattr(sports, "TRUTH_1227", True):
+            return out
+    except Exception:                                        # noqa: BLE001
+        pass
+    said = set(leg.get("gameday") or {})
+    return [a for a in out if str(a).split(" (", 1)[0].split(" is ", 1)[0] not in said]
+
+
 def _leg(leg, tagged=False, review="", units=None, pk=None):
     import sports
     lg = sd.LEAGUES[leg["league"]]
@@ -1056,7 +1071,7 @@ def _leg(leg, tagged=False, review="", units=None, pk=None):
             if q_ and tm_ and not res:                        #  playing" - the header read "Panthers out: Okereke ·
                 outs += f'<div class="outs">❓ {E(tm_)} questionable (may still play): {E(q_)}</div>'   #  questionable: Waller"
             #                                                    on ONE line; a questionable man has his own ❓ line now)'
-    alerts_ = latest_alerts(leg.get("injury_alerts"))
+    alerts_ = alerts_shown(leg)
     if alerts_ and not res:                                  # a status changed after we posted it: loud, right on the card
         outs += "".join(f'<div class="outs">⚠️ INJURY ALERT: {E(a)}</div>' for a in alerts_[-3:])
         #   (10/6, the owner: no goalie confirmations on the cards - the engine weighs them, the card doesn't say it)

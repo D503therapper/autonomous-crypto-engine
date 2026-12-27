@@ -1,0 +1,84 @@
+{
+ "board": {
+  "cards": 96,
+  "cards_with_claims": 40,
+  "out_claims": 114,
+  "out_right": 112,
+  "out_played_said": 2,
+  "out_played_never_said": 0,
+  "out_nobox": 0,
+  "out_played_not_on_report": 0,
+  "q_claims": 4,
+  "q_played": 1,
+  "q_sat": 3,
+  "q_resolved_on_card": 1,
+  "q_never_resolved": 3,
+  "q_nobox": 0,
+  "lineup_claims": 5,
+  "lineup_right": 5,
+  "lineup_sat": 0,
+  "goalie_claims": 12,
+  "goalie_right": 9,
+  "goalie_wrong_said": 3,
+  "goalie_wrong_never_said": 0,
+  "goalie_nobox": 0,
+  "qb_claims": 5,
+  "qb_right": 5,
+  "qb_wrong_said": 0,
+  "qb_wrong_never_said": 0,
+  "qb_nobox": 0,
+  "upd_plays": 3,
+  "upd_plays_right": 1,
+  "upd_out": 25,
+  "upd_out_right": 24,
+  "upd_goalie": 13,
+  "upd_goalie_right": 13,
+  "price_legs": 58,
+  "price_on_tape": 58,
+  "price_tape_same": 57,
+  "price_tape_off": 1,
+  "price_no_tape": 0,
+  "price_in_open_close": 57,
+  "price_outside_open_close": 1,
+  "price_second_source_saved": 58
+ },
+ "early": {
+  "plays": 22,
+  "nba_out_over": 1,
+  "out_men": 3,
+  "out_men_sat": 3,
+  "out_men_played": 0,
+  "played_and_card_said_back": 0,
+  "price_legs": 1,
+  "price_tape_same": 1,
+  "price_tape_off": 0,
+  "price_no_tape": 0
+ }
+}
+
+  3  questionable - the card never said how it ended (sat)
+       2026-12-06 nfl   Panthers: Rasheed Walker
+       2026-12-06 nfl   Panthers: Monroe Freeling
+       2026-12-26 ncaaf Minnesota: EDGE Anthony Smith
+
+  3  goalie named, another man started - the card said so before the start
+       2026-12-15 nhl   Flames: Colten Ellis -> Ukko-Pekka Luukkonen
+       2026-12-18 nhl   Avalanche: Brandon Bussi -> Pyotr Kochetkov
+       2026-12-20 nhl   Ducks: Tristan Jarry -> Devon Levi
+
+  2  update said 'expected to play' - he SAT
+       2026-12-07 nfl   Cowboys: LT Overton
+       2026-12-07 nfl   Cowboys: T.J. Bass
+
+  2  out, played - the card said so before the start
+       2026-12-07 nba   Pelicans: Stephen Curry (Warriors)
+       2026-12-26 ncaaf Minnesota: Isaiah Nixon (UCF)
+
+  1  update said OUT - he PLAYED
+       2026-12-12 nba   Magic: Franz Wagner
+
+  1  price not the tape's at the post
+       2026-12-20 ncaab FAU: posted 187 at 2026-12-20T16:00Z, tape -229 (2026-12-20T14:18Z), next -219 (2026-12-20T22:41Z)
+
+  1  price outside the open-to-close range by 3+ points
+       2026-12-27 nfl   49ers: posted -149, open 130, close -123

@@ -44,6 +44,14 @@ ROSTER_FROM_MIN = 88          # 🔁 12/27 (the 49ers Lock card: "Mike Evans is 
 #   INACTIVE): the NFL files its inactives 90 minutes before kickoff. The 19:40 UTC read of the 21:25 game came 105 minutes
 #   out, when only a few pre-declared men carried didNotPlay - the check took everyone else as "active". The game-day
 #   roster speaks only from ROSTER_FROM_MIN minutes before the start (None = as before); earlier = no word.
+ROSTER_WHOLE = True           # 🧾 12/27 THE BREAKDOWN TRUTH SWEEP: the list names a man by his SHORT name ("Walker", "T. Smith")
+#   and the full name came only off our box-score files - so a lineman (never in a box score) could not be matched and a
+#   man who was not dressed at all had no word: the 12/6 Panthers card's two questionable linemen were never settled, and
+#   the 12/7 Cowboys card said "off the injury report now" of LT Overton and T.J. Bass, who were not on the game-day list
+#   and sat. With a real, filed list in hand: (1) a bare last name on it is the card's man when it is the ONLY entry with
+#   that last name on that team's list and no other entry could be him; (2) a man NO entry on the list could be is NOT
+#   DRESSED - the word "not dressed" (said as "not on the game-day roster"). False = as before.
+NOT_DRESSED = "not dressed"
 TTL = 240                     # one read per game at most every 4 minutes (never hammer the feed)
 _CACHE = {}                   # game id -> (read at, result)
 POSITIVE = ("active", "starting", "playing")
@@ -211,6 +219,8 @@ def read(g, now=None):
             for nm, w in men.items():
                 out[side][nm] = w
                 out["src"][nm] = "the game-day inactives list"
+            if men:
+                out.setdefault("listed", {})[side] = list(men)   # (🧾 12/27: this side's list is real and filed)
             got += bool(men)
         if got:
             sh.note("espn_gameday_roster", True, n=got, how="plain request - the NFL game-day roster (inactives)")
@@ -237,9 +247,44 @@ def read(g, now=None):
     return out
 
 
+_SUFFIX = ("jr", "sr", "ii", "iii", "iv", "v")
+
+
+def _parts(name):
+    """A name's plain words, accents and punctuation gone, a Jr. / III dropped: "Henry To'oTo'o" -> ['henry', 'tootoo']."""
+    import re
+    import unicodedata
+    t = unicodedata.normalize("NFKD", str(name or "")).encode("ascii", "ignore").decode().lower()
+    return [x for x in re.sub(r"[^a-z ]", "", t.replace("-", "")).split() if x not in _SUFFIX]
+
+
+def _last(name):
+    p = _parts(name)
+    return p[-1] if p else ""
+
+
+def _is_him(entry, name):
+    """A list entry with this man's last name that nothing says is another man: a bare last name ("Walker"), an initial
+    that agrees ("R. Walker" - Rasheed Walker), first names that open the same ("Cam" / "Cameron")."""
+    e, n = _parts(entry), _parts(name)
+    if not e or len(n) < 2 or e[-1] != n[-1]:
+        return False
+    return len(e) == 1 or e[0][:1] == n[0][:1]
+
+
 def word(got, side, name):
-    """(word, source) the game-day read has on this man for this side - (None, None) when it doesn't speak for him."""
-    for nm, w in ((got or {}).get(side) or {}).items():
+    """(word, source) the game-day read has on this man for this side - (None, None) when it doesn't speak for him.
+    🧾 12/27 (ROSTER_WHOLE): on a side whose game-day list is real and filed, a bare last name is him when exactly one
+    entry on the list could be, and a man no entry could be is 'not dressed'."""
+    men = (got or {}).get(side) or {}
+    for nm, w in men.items():
         if same(nm, name):
             return w, ((got or {}).get("src") or {}).get(nm)
+    listed = ((got or {}).get("listed") or {}).get(side) if ROSTER_WHOLE else None
+    if listed and len(_parts(name)) > 1:
+        kin = [nm for nm in listed if _last(nm) == _last(name)]      # every entry with his last name
+        if not kin:
+            return NOT_DRESSED, "the game-day roster"                # (no entry could be him: he isn't dressed)
+        if len(kin) == 1 and _is_him(kin[0], name) and men.get(kin[0]) in ("active", "inactive"):
+            return men[kin[0]], "the game-day inactives list"
     return None, None
