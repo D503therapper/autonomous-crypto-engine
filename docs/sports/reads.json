@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-27T00:38Z",
+ "updated": "2026-12-27T01:04Z",
  "games": [
   {
    "id": "ncaaf:401874417",
@@ -435,7 +435,7 @@
    "emoji": "\ud83c\udfc8",
    "h1": {
     "team": "Ravens",
-    "p": 0.518,
+    "p": 0.516,
     "tie": 0.039,
     "name": "1st half"
    },
@@ -451,12 +451,11 @@
     "opp": "Browns",
     "market": "ml",
     "line": null,
-    "odds": -160,
-    "p": 0.555,
-    "win_p": 0.555,
+    "odds": -157,
+    "p": 0.552,
+    "win_p": 0.552,
     "reasons": [
-     "sharp money moving this way",
-     "revenge game"
+     "sharp money moving this way"
     ]
    }
   },
@@ -483,8 +482,8 @@
     "market": "ml",
     "line": null,
     "odds": -171,
-    "p": 0.567,
-    "win_p": 0.567,
+    "p": 0.566,
+    "win_p": 0.566,
     "reasons": []
    }
   },
@@ -516,7 +515,7 @@
     "reasons": [
      "the stronger team",
      "sharp money moving this way",
-     "opponent drama: suspension"
+     "better QB play lately"
     ]
    }
   },
@@ -526,7 +525,7 @@
    "emoji": "\ud83c\udfc8",
    "h1": {
     "team": "Chargers",
-    "p": 0.596,
+    "p": 0.595,
     "tie": 0.037,
     "name": "1st half"
    },
@@ -558,7 +557,7 @@
    "emoji": "\ud83c\udfc8",
    "h1": {
     "team": "Panthers",
-    "p": 0.535,
+    "p": 0.534,
     "tie": 0.039,
     "name": "1st half"
    },
@@ -575,8 +574,8 @@
     "market": "ml",
     "line": null,
     "odds": -152,
-    "p": 0.579,
-    "win_p": 0.579,
+    "p": 0.559,
+    "win_p": 0.559,
     "reasons": [
      "sharp money moving this way"
     ]
@@ -662,9 +661,9 @@
     "opp": "Thunder",
     "market": "spread",
     "line": -13.5,
-    "odds": -112,
+    "odds": -116,
     "p": 0.5,
-    "win_p": 0.847,
+    "win_p": 0.848,
     "reasons": [
      "sharp money moving this way",
      "the stronger team",
@@ -687,7 +686,7 @@
    "start": "2026-12-27T21:05Z",
    "away": "Titans",
    "home": "Raiders",
-   "why": "coin_flip",
+   "why": "no_value",
    "board": null,
    "lean": {
     "team": "Raiders",
@@ -708,7 +707,7 @@
    "emoji": "\ud83c\udfc8",
    "h1": {
     "team": "49ers",
-    "p": 0.607,
+    "p": 0.606,
     "tie": 0.037,
     "name": "1st half"
    },
@@ -788,6 +787,36 @@
     "p": 0.614,
     "win_p": 0.395,
     "reasons": []
+   }
+  },
+  {
+   "id": "nba:401910196",
+   "league": "nba",
+   "emoji": "\ud83c\udfc0",
+   "h1": {
+    "team": "Cavaliers",
+    "p": 0.68,
+    "tie": 0.032,
+    "name": "1st half"
+   },
+   "sport": "NBA",
+   "season": "regular season",
+   "start": "2026-12-27T23:00Z",
+   "away": "Wizards",
+   "home": "Cavaliers",
+   "why": "coin_flip",
+   "board": null,
+   "lean": {
+    "team": "Cavaliers",
+    "opp": "Wizards",
+    "market": "spread",
+    "line": -11.5,
+    "odds": -110,
+    "p": 0.5,
+    "win_p": 0.78,
+    "reasons": [
+     "the stronger team"
+    ]
    }
   },
   {

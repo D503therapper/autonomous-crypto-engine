@@ -15,8 +15,12 @@
    "streak": 25,
    "strength": 13.59,
    "trend": "favorites win",
-   "upcoming": [],
-   "upcoming_names": [],
+   "upcoming": [
+    "ncaab:401906799"
+   ],
+   "upcoming_names": [
+    "Campbell @ Mississippi St"
+   ],
    "verdict": "coin flip"
   },
   {
@@ -212,11 +216,13 @@
    "trend": "underdogs cover",
    "upcoming": [
     "nba:401910194",
-    "nba:401910195"
+    "nba:401910195",
+    "nba:401910196"
    ],
    "upcoming_names": [
     "Grizzlies @ Clippers",
-    "Thunder @ Rockets"
+    "Thunder @ Rockets",
+    "Wizards @ Cavaliers"
    ],
    "verdict": "coin flip"
   },
@@ -307,6 +313,67 @@
   },
   {
    "families": [
+    "streak",
+    "rate"
+   ],
+   "league": "nfl",
+   "outcome": "fav_ml",
+   "price_said": 61.4,
+   "record": "66-29",
+   "season": 2026,
+   "side": 1,
+   "situation": "away favorite",
+   "streak": 5,
+   "strength": 3.5,
+   "trend": "favorites win",
+   "upcoming": [
+    "nfl:401873144",
+    "nfl:401873146",
+    "nfl:401873150",
+    "nfl:401873153",
+    "nfl:401873154",
+    "nfl:401873158"
+   ],
+   "upcoming_names": [
+    "Panthers @ Steelers",
+    "Buccaneers @ Falcons",
+    "Chargers @ Dolphins",
+    "49ers @ Chiefs",
+    "Jaguars @ Cowboys",
+    "Chiefs @ Chargers"
+   ],
+   "verdict": "coin flip"
+  },
+  {
+   "families": [
+    "streak"
+   ],
+   "league": "nfl",
+   "outcome": "home",
+   "price_said": 35.5,
+   "record": "39-51",
+   "season": 2026,
+   "side": 0,
+   "situation": "big favorite",
+   "streak": 5,
+   "strength": 3.39,
+   "trend": "road team wins",
+   "upcoming": [
+    "nfl:401873148",
+    "nfl:401873155",
+    "nfl:401873160",
+    "nfl:401873158"
+   ],
+   "upcoming_names": [
+    "Cardinals @ Saints",
+    "Giants @ Lions",
+    "Commanders @ Jaguars",
+    "Chiefs @ Chargers"
+   ],
+   "verdict": "coin flip"
+  },
+  {
+   "families": [
     "rate"
    ],
    "league": "nhl",
@@ -320,13 +387,11 @@
    "strength": 3.29,
    "trend": "favorites win",
    "upcoming": [
-    "nhl:401892998",
     "nhl:401893002",
     "nhl:401893003",
     "nhl:401893004"
    ],
    "upcoming_names": [
-    "Blue Jackets @ Capitals",
     "Canucks @ Flames",
     "Mammoth @ Kings",
     "Golden Knights @ Sharks"
@@ -528,27 +593,25 @@
    "trend": "favorites win",
    "upcoming": [
     "nhl:401893006",
-    "nhl:401893008",
-    "nhl:401893009",
-    "nhl:401893010",
     "nhl:401893015",
     "nhl:401893021",
     "nhl:401893022",
     "nhl:401893023",
     "nhl:401893024",
-    "nhl:401893025"
+    "nhl:401893025",
+    "nhl:401893033",
+    "nhl:401893034"
    ],
    "upcoming_names": [
     "Oilers @ Blue Jackets",
-    "Stars @ Canadiens",
-    "Bruins @ Devils",
-    "Senators @ Islanders",
     "Oilers @ Capitals",
     "Predators @ Lightning",
     "Red Wings @ Rangers",
     "Hurricanes @ Penguins",
     "Golden Knights @ Blackhawks",
-    "Sharks @ Flames"
+    "Sharks @ Flames",
+    "Kraken @ Canucks",
+    "Maple Leafs @ Kings"
    ],
    "verdict": "coin flip"
   },
@@ -793,7 +856,8 @@
     "ncaaf:401874320",
     "ncaaf:401874342",
     "ncaaf:401874433",
-    "ncaaf:401923399"
+    "ncaaf:401923399",
+    "ncaaf:401874395"
    ],
    "upcoming_names": [
     "East Carolina @ South Carolina",
@@ -801,7 +865,8 @@
     "Iowa @ Notre Dame",
     "BYU @ Georgia",
     "Memphis @ Louisiana Tech",
-    "Ohio @ N Dakota St"
+    "Ohio @ N Dakota St",
+    "Iowa State @ LSU"
    ],
    "verdict": "coin flip"
   },
@@ -881,8 +946,20 @@
    "streak": 0,
    "strength": 1.17,
    "trend": "favorites win",
-   "upcoming": [],
-   "upcoming_names": [],
+   "upcoming": [
+    "nhl:401893030",
+    "nhl:401893031",
+    "nhl:401893032",
+    "nhl:401893033",
+    "nhl:401893034"
+   ],
+   "upcoming_names": [
+    "Capitals @ Islanders",
+    "Sabres @ Panthers",
+    "Oilers @ Bruins",
+    "Kraken @ Canucks",
+    "Maple Leafs @ Kings"
+   ],
    "verdict": "coin flip"
   },
   {
@@ -977,36 +1054,6 @@
    "families": [
     "rate"
    ],
-   "league": "nfl",
-   "outcome": "fav_ml",
-   "price_said": 60.6,
-   "record": "65-29",
-   "season": 2026,
-   "side": 1,
-   "situation": "away favorite",
-   "streak": 4,
-   "strength": 0.96,
-   "trend": "favorites win",
-   "upcoming": [
-    "nfl:401873144",
-    "nfl:401873146",
-    "nfl:401873150",
-    "nfl:401873153",
-    "nfl:401873154"
-   ],
-   "upcoming_names": [
-    "Panthers @ Steelers",
-    "Buccaneers @ Falcons",
-    "Chargers @ Dolphins",
-    "49ers @ Chiefs",
-    "Jaguars @ Cowboys"
-   ],
-   "verdict": "coin flip"
-  },
-  {
-   "families": [
-    "rate"
-   ],
    "league": "ncaab",
    "outcome": "home",
    "price_said": 1073.8,
@@ -1017,8 +1064,12 @@
    "streak": 1,
    "strength": 0.94,
    "trend": "home team wins",
-   "upcoming": [],
-   "upcoming_names": [],
+   "upcoming": [
+    "ncaab:401906799"
+   ],
+   "upcoming_names": [
+    "Campbell @ Mississippi St"
+   ],
    "verdict": "coin flip"
   },
   {
@@ -1035,8 +1086,110 @@
    "streak": 4,
    "strength": 0.83,
    "trend": "favorites win",
-   "upcoming": [],
-   "upcoming_names": [],
+   "upcoming": [
+    "ncaab:401925736",
+    "ncaab:401911837",
+    "ncaab:401926066",
+    "ncaab:401929052",
+    "ncaab:401927750",
+    "ncaab:401921291",
+    "ncaab:401921271",
+    "ncaab:401918097",
+    "ncaab:401921891",
+    "ncaab:401921248",
+    "ncaab:401920580",
+    "ncaab:401918096",
+    "ncaab:401924926",
+    "ncaab:401920581",
+    "ncaab:401921892",
+    "ncaab:401925667",
+    "ncaab:401919216",
+    "ncaab:401911838",
+    "ncaab:401911836",
+    "ncaab:401911835",
+    "ncaab:401929422",
+    "ncaab:401927339",
+    "ncaab:401927338",
+    "ncaab:401927337",
+    "ncaab:401927336",
+    "ncaab:401927334",
+    "ncaab:401925644",
+    "ncaab:401920780",
+    "ncaab:401919219",
+    "ncaab:401919218",
+    "ncaab:401919217",
+    "ncaab:401919215",
+    "ncaab:401919214",
+    "ncaab:401911834",
+    "ncaab:401918098",
+    "ncaab:401927748",
+    "ncaab:401926160",
+    "ncaab:401927751",
+    "ncaab:401927340",
+    "ncaab:401927335",
+    "ncaab:401922245",
+    "ncaab:401920899",
+    "ncaab:401920579",
+    "ncaab:401918099",
+    "ncaab:401921017",
+    "ncaab:401929414",
+    "ncaab:401911577",
+    "ncaab:401911563",
+    "ncaab:401927749",
+    "ncaab:401929195"
+   ],
+   "upcoming_names": [
+    "Toledo @ Michigan",
+    "Chattanooga @ W Carolina",
+    "New Haven @ Nebraska",
+    "Culver Stock @ W Illinois",
+    "Temple @ Rice",
+    "Army @ Holy Cross",
+    "Boston U @ Loyola MD",
+    "Stanford @ Notre Dame",
+    "Oregon @ Ohio State",
+    "Lafayette @ Navy",
+    "Seton Hall @ DePaul",
+    "California @ North Carolina",
+    "American @ Lehigh",
+    "St John's @ Providence",
+    "USC @ Purdue",
+    "Talladega @ Alabama St",
+    "N Illinois @ Youngstown St",
+    "Tennessee Tech @ Wofford",
+    "Furman @ VMI",
+    "ETSU @ Mercer",
+    "Thomas @ Florida A&M",
+    "Saint Louis @ Fordham",
+    "Richmond @ George Mason",
+    "Rhode Island @ Saint Joseph's",
+    "La Salle @ Dayton",
+    "Davidson @ Duquesne",
+    "William Carey @ Alabama A&M",
+    "Colgate @ Bucknell",
+    "Robert Morris @ Purdue FW",
+    "Wright St @ Cleveland St",
+    "IU Indy @ N Kentucky",
+    "Milwaukee @ Detroit Mercy",
+    "Green Bay @ Oakland",
+    "The Citadel @ UNC Greensboro",
+    "Duke @ Georgia Tech",
+    "Tulane @ UAB",
+    "Covenant @ Samford",
+    "South Florida @ Tulsa",
+    "VCU @ St Bonaventure",
+    "G Washington @ Loyola Chicago",
+    "Stetson @ Little Rock",
+    "Colorado St @ Wisconsin",
+    "Xavier @ Georgetown",
+    "Louisville @ Virginia Tech",
+    "Lincoln (MO) @ Kansas City",
+    "Minn Morris @ North Dakota",
+    "Morehead St @ UT Martin",
+    "Lindenwood @ SIUE",
+    "East Carolina @ Memphis",
+    "West Oregon @ Oregon St"
+   ],
    "verdict": "coin flip"
   },
   {
@@ -1137,6 +1290,28 @@
    ],
    "league": "nba",
    "outcome": "fav_ml",
+   "price_said": 129.2,
+   "record": "134-65",
+   "season": 2026,
+   "side": 1,
+   "situation": "away favorite",
+   "streak": 1,
+   "strength": 0.72,
+   "trend": "favorites win",
+   "upcoming": [
+    "nba:401910194"
+   ],
+   "upcoming_names": [
+    "Grizzlies @ Clippers"
+   ],
+   "verdict": "coin flip"
+  },
+  {
+   "families": [
+    "rate"
+   ],
+   "league": "nba",
+   "outcome": "fav_ml",
    "price_said": 82.4,
    "record": "86-36",
    "season": 2026,
@@ -1148,50 +1323,34 @@
    "upcoming": [
     "nba:401910196",
     "nba:401910197",
-    "nba:401910199",
+    "nba:401910200",
     "nba:401910201",
     "nba:401910202",
+    "nba:401910203",
     "nba:401910205",
     "nba:401910206",
     "nba:401910208",
     "nba:401910209",
-    "nba:401910210"
+    "nba:401910210",
+    "nba:401910222",
+    "nba:401910223",
+    "nba:401910225"
    ],
    "upcoming_names": [
     "Wizards @ Cavaliers",
     "Hornets @ Heat",
-    "Bucks @ Magic",
+    "Jazz @ Kings",
     "Trail Blazers @ Pistons",
     "Hawks @ Spurs",
+    "Pacers @ Nuggets",
     "76ers @ Clippers",
     "Grizzlies @ Lakers",
     "Cavaliers @ Celtics",
     "Warriors @ Suns",
-    "Timberwolves @ Nuggets"
-   ],
-   "verdict": "coin flip"
-  },
-  {
-   "families": [
-    "rate"
-   ],
-   "league": "nba",
-   "outcome": "fav_ml",
-   "price_said": 128.7,
-   "record": "133-65",
-   "season": 2026,
-   "side": 1,
-   "situation": "away favorite",
-   "streak": 0,
-   "strength": 0.66,
-   "trend": "favorites win",
-   "upcoming": [
-    "nba:401910192",
-    "nba:401910194"
-   ],
-   "upcoming_names": [
-    "Pistons @ Bulls",
-    "Grizzlies @ Clippers"
+    "Timberwolves @ Nuggets",
+    "Celtics @ Bulls",
+    "76ers @ Suns",
+    "Rockets @ Warriors"
    ],
    "verdict": "coin flip"
   },
@@ -1228,7 +1387,6 @@
    "strength": 0.54,
    "trend": "favorites win",
    "upcoming": [
-    "ncaaf:401874422",
     "ncaaf:401874423",
     "ncaaf:401915453",
     "ncaaf:401874424",
@@ -1240,10 +1398,10 @@
     "ncaaf:401874431",
     "ncaaf:401874320",
     "ncaaf:401874342",
-    "ncaaf:401923399"
+    "ncaaf:401923399",
+    "ncaaf:401874395"
    ],
    "upcoming_names": [
-    "Minnesota @ UCF",
     "Army @ Virginia Tech",
     "Duke @ Arizona",
     "East Carolina @ South Carolina",
@@ -1255,7 +1413,8 @@
     "Baylor @ Missouri",
     "Iowa @ Notre Dame",
     "BYU @ Georgia",
-    "Ohio @ N Dakota St"
+    "Ohio @ N Dakota St",
+    "Iowa State @ LSU"
    ],
    "verdict": "coin flip"
   },
@@ -1310,16 +1469,16 @@
    "strength": 0.27,
    "trend": "favorites win",
    "upcoming": [
-    "ncaaf:401874422",
     "ncaaf:401874432",
     "ncaaf:401874433",
-    "ncaaf:401923399"
+    "ncaaf:401923399",
+    "ncaaf:401874395"
    ],
    "upcoming_names": [
-    "Minnesota @ UCF",
     "Oklahoma @ Wisconsin",
     "Memphis @ Louisiana Tech",
-    "Ohio @ N Dakota St"
+    "Ohio @ N Dakota St",
+    "Iowa State @ LSU"
    ],
    "verdict": "coin flip"
   },
@@ -1577,25 +1736,25 @@
    ],
    "league": "nfl",
    "outcome": "fav_ml",
-   "price_said": 68.3,
-   "record": "68-21",
+   "price_said": 69.1,
+   "record": "69-21",
    "season": 2026,
    "side": 1,
    "situation": "big favorite",
-   "streak": 1,
-   "strength": -0.08,
+   "streak": 2,
+   "strength": -0.03,
    "trend": "favorites win",
    "upcoming": [
-    "nfl:401873147",
     "nfl:401873148",
     "nfl:401873155",
-    "nfl:401873160"
+    "nfl:401873160",
+    "nfl:401873158"
    ],
    "upcoming_names": [
-    "Commanders @ Vikings",
     "Cardinals @ Saints",
     "Giants @ Lions",
-    "Commanders @ Jaguars"
+    "Commanders @ Jaguars",
+    "Chiefs @ Chargers"
    ],
    "verdict": "coin flip"
   },
@@ -1664,7 +1823,6 @@
    "strength": -0.36,
    "trend": "favorites win",
    "upcoming": [
-    "nfl:401873147",
     "nfl:401873148",
     "nfl:401873149",
     "nfl:401873151",
@@ -1674,7 +1832,6 @@
     "nfl:401873160"
    ],
    "upcoming_names": [
-    "Commanders @ Vikings",
     "Cardinals @ Saints",
     "Browns @ Ravens",
     "Patriots @ Jets",
@@ -1715,6 +1872,28 @@
    "families": [
     "rate"
    ],
+   "league": "nba",
+   "outcome": "fav_ml",
+   "price_said": 37.3,
+   "record": "36-19",
+   "season": 2026,
+   "side": 1,
+   "situation": "saturday",
+   "streak": 1,
+   "strength": -0.39,
+   "trend": "favorites win",
+   "upcoming": [
+    "nba:401910194"
+   ],
+   "upcoming_names": [
+    "Grizzlies @ Clippers"
+   ],
+   "verdict": "coin flip"
+  },
+  {
+   "families": [
+    "rate"
+   ],
    "league": "ncaaf",
    "outcome": "fav_ml",
    "price_said": 614.1,
@@ -1731,7 +1910,8 @@
     "ncaaf:401874320",
     "ncaaf:401874342",
     "ncaaf:401874433",
-    "ncaaf:401923399"
+    "ncaaf:401923399",
+    "ncaaf:401874395"
    ],
    "upcoming_names": [
     "East Carolina @ South Carolina",
@@ -1739,7 +1919,8 @@
     "Iowa @ Notre Dame",
     "BYU @ Georgia",
     "Memphis @ Louisiana Tech",
-    "Ohio @ N Dakota St"
+    "Ohio @ N Dakota St",
+    "Iowa State @ LSU"
    ],
    "verdict": "coin flip"
   },
@@ -1901,11 +2082,13 @@
    "trend": "favorites win",
    "upcoming": [
     "nba:401910194",
-    "nba:401910195"
+    "nba:401910195",
+    "nba:401910196"
    ],
    "upcoming_names": [
     "Grizzlies @ Clippers",
-    "Thunder @ Rockets"
+    "Thunder @ Rockets",
+    "Wizards @ Cavaliers"
    ],
    "verdict": "coin flip"
   },
@@ -1923,8 +2106,12 @@
    "streak": 2,
    "strength": -0.65,
    "trend": "favorites win",
-   "upcoming": [],
-   "upcoming_names": [],
+   "upcoming": [
+    "ncaab:401906799"
+   ],
+   "upcoming_names": [
+    "Campbell @ Mississippi St"
+   ],
    "verdict": "coin flip"
   },
   {
@@ -1959,8 +2146,110 @@
    "streak": 1,
    "strength": -1.38,
    "trend": "home team wins",
-   "upcoming": [],
-   "upcoming_names": [],
+   "upcoming": [
+    "ncaab:401925736",
+    "ncaab:401911837",
+    "ncaab:401926066",
+    "ncaab:401929052",
+    "ncaab:401927750",
+    "ncaab:401921291",
+    "ncaab:401921271",
+    "ncaab:401918097",
+    "ncaab:401921891",
+    "ncaab:401921248",
+    "ncaab:401920580",
+    "ncaab:401918096",
+    "ncaab:401924926",
+    "ncaab:401920581",
+    "ncaab:401921892",
+    "ncaab:401925667",
+    "ncaab:401919216",
+    "ncaab:401911838",
+    "ncaab:401911836",
+    "ncaab:401911835",
+    "ncaab:401929422",
+    "ncaab:401927339",
+    "ncaab:401927338",
+    "ncaab:401927337",
+    "ncaab:401927336",
+    "ncaab:401927334",
+    "ncaab:401925644",
+    "ncaab:401920780",
+    "ncaab:401919219",
+    "ncaab:401919218",
+    "ncaab:401919217",
+    "ncaab:401919215",
+    "ncaab:401919214",
+    "ncaab:401911834",
+    "ncaab:401918098",
+    "ncaab:401927748",
+    "ncaab:401926160",
+    "ncaab:401927751",
+    "ncaab:401927340",
+    "ncaab:401927335",
+    "ncaab:401922245",
+    "ncaab:401920899",
+    "ncaab:401920579",
+    "ncaab:401918099",
+    "ncaab:401921017",
+    "ncaab:401929414",
+    "ncaab:401911577",
+    "ncaab:401911563",
+    "ncaab:401927749",
+    "ncaab:401929195"
+   ],
+   "upcoming_names": [
+    "Toledo @ Michigan",
+    "Chattanooga @ W Carolina",
+    "New Haven @ Nebraska",
+    "Culver Stock @ W Illinois",
+    "Temple @ Rice",
+    "Army @ Holy Cross",
+    "Boston U @ Loyola MD",
+    "Stanford @ Notre Dame",
+    "Oregon @ Ohio State",
+    "Lafayette @ Navy",
+    "Seton Hall @ DePaul",
+    "California @ North Carolina",
+    "American @ Lehigh",
+    "St John's @ Providence",
+    "USC @ Purdue",
+    "Talladega @ Alabama St",
+    "N Illinois @ Youngstown St",
+    "Tennessee Tech @ Wofford",
+    "Furman @ VMI",
+    "ETSU @ Mercer",
+    "Thomas @ Florida A&M",
+    "Saint Louis @ Fordham",
+    "Richmond @ George Mason",
+    "Rhode Island @ Saint Joseph's",
+    "La Salle @ Dayton",
+    "Davidson @ Duquesne",
+    "William Carey @ Alabama A&M",
+    "Colgate @ Bucknell",
+    "Robert Morris @ Purdue FW",
+    "Wright St @ Cleveland St",
+    "IU Indy @ N Kentucky",
+    "Milwaukee @ Detroit Mercy",
+    "Green Bay @ Oakland",
+    "The Citadel @ UNC Greensboro",
+    "Duke @ Georgia Tech",
+    "Tulane @ UAB",
+    "Covenant @ Samford",
+    "South Florida @ Tulsa",
+    "VCU @ St Bonaventure",
+    "G Washington @ Loyola Chicago",
+    "Stetson @ Little Rock",
+    "Colorado St @ Wisconsin",
+    "Xavier @ Georgetown",
+    "Louisville @ Virginia Tech",
+    "Lincoln (MO) @ Kansas City",
+    "Minn Morris @ North Dakota",
+    "Morehead St @ UT Martin",
+    "Lindenwood @ SIUE",
+    "East Carolina @ Memphis",
+    "West Oregon @ Oregon St"
+   ],
    "verdict": "coin flip"
   }
  ],
@@ -1973,13 +2262,13 @@
    "hit": 0.6912,
    "hit_new": 0.6942,
    "hit_old": 0.6882,
-   "n": 249208,
-   "n_new": 124604,
-   "n_old": 124604,
+   "n": 249212,
+   "n_new": 124606,
+   "n_old": 124606,
    "said": 0.6826,
    "status": "watch only",
    "to": "2026-12-26",
-   "z": 9.95
+   "z": 9.96
   },
   "mlb|all": {
    "edge": 0.0043,
@@ -2126,36 +2415,36 @@
    "z": 0.99
   },
   "nba|all": {
-   "edge": -0.0024,
+   "edge": -0.0023,
    "edge_new": -0.0024,
    "edge_old": -0.0023,
    "from": "2018-10-18",
    "hit": 0.6623,
    "hit_new": 0.6675,
    "hit_old": 0.6571,
-   "n": 35045,
-   "n_new": 17523,
-   "n_old": 17522,
+   "n": 35047,
+   "n_new": 17524,
+   "n_old": 17523,
    "said": 0.6646,
    "status": "watch only",
    "to": "2026-12-26",
-   "z": -0.98
+   "z": -0.97
   },
   "nba|rate": {
    "edge": -0.0031,
-   "edge_new": -0.0034,
-   "edge_old": -0.0029,
+   "edge_new": -0.0033,
+   "edge_old": -0.003,
    "from": "2018-10-18",
-   "hit": 0.6826,
-   "hit_new": 0.6875,
-   "hit_old": 0.6778,
-   "n": 24865,
-   "n_new": 12433,
-   "n_old": 12432,
+   "hit": 0.6827,
+   "hit_new": 0.6876,
+   "hit_old": 0.6777,
+   "n": 24867,
+   "n_new": 12434,
+   "n_old": 12433,
    "said": 0.6858,
    "status": "watch only",
    "to": "2026-12-26",
-   "z": -1.12
+   "z": -1.1
   },
   "nba|rate|fav_cover": {
    "edge": -0.0318,
@@ -2175,19 +2464,19 @@
   },
   "nba|rate|fav_ml": {
    "edge": -0.0029,
-   "edge_new": -0.0037,
+   "edge_new": -0.0036,
    "edge_old": -0.0022,
    "from": "2018-10-18",
    "hit": 0.7026,
    "hit_new": 0.7057,
    "hit_old": 0.6995,
-   "n": 21323,
-   "n_new": 10662,
-   "n_old": 10661,
+   "n": 21325,
+   "n_new": 10663,
+   "n_old": 10662,
    "said": 0.7055,
    "status": "watch only",
    "to": "2026-12-26",
-   "z": -0.97
+   "z": -0.96
   },
   "nba|rate|home": {
    "edge": -0.0035,
@@ -2654,36 +2943,36 @@
    "z": -0.31
   },
   "nfl|all": {
-   "edge": 0.0002,
-   "edge_new": 0.0005,
-   "edge_old": -0.0,
+   "edge": 0.0003,
+   "edge_new": 0.0008,
+   "edge_old": -0.0002,
    "from": "2018-09-10",
-   "hit": 0.6379,
-   "hit_new": 0.639,
-   "hit_old": 0.6367,
-   "n": 6078,
-   "n_new": 3039,
-   "n_old": 3039,
-   "said": 0.6376,
+   "hit": 0.638,
+   "hit_new": 0.6395,
+   "hit_old": 0.6365,
+   "n": 6080,
+   "n_new": 3040,
+   "n_old": 3040,
+   "said": 0.6377,
    "status": "watch only",
-   "to": "2026-12-25",
-   "z": 0.04
+   "to": "2026-12-26",
+   "z": 0.05
   },
   "nfl|rate": {
-   "edge": 0.0021,
-   "edge_new": 0.0017,
-   "edge_old": 0.0025,
+   "edge": 0.0022,
+   "edge_new": 0.0018,
+   "edge_old": 0.0026,
    "from": "2018-09-10",
-   "hit": 0.6548,
-   "hit_new": 0.6615,
-   "hit_old": 0.6482,
-   "n": 4395,
-   "n_new": 2198,
-   "n_old": 2197,
-   "said": 0.6527,
+   "hit": 0.655,
+   "hit_new": 0.6617,
+   "hit_old": 0.6483,
+   "n": 4397,
+   "n_new": 2199,
+   "n_old": 2198,
+   "said": 0.6528,
    "status": "watch only",
-   "to": "2026-12-25",
-   "z": 0.31
+   "to": "2026-12-26",
+   "z": 0.32
   },
   "nfl|rate|fav_cover": {
    "edge": 0.0303,
@@ -2702,20 +2991,20 @@
    "z": 1.13
   },
   "nfl|rate|fav_ml": {
-   "edge": 0.0011,
+   "edge": 0.0013,
    "edge_new": 0.0098,
-   "edge_old": -0.0075,
+   "edge_old": -0.0073,
    "from": "2018-09-10",
-   "hit": 0.6972,
-   "hit_new": 0.6981,
-   "hit_old": 0.6963,
-   "n": 3220,
-   "n_new": 1610,
-   "n_old": 1610,
+   "hit": 0.6974,
+   "hit_new": 0.6983,
+   "hit_old": 0.6965,
+   "n": 3222,
+   "n_new": 1611,
+   "n_old": 1611,
    "said": 0.6961,
    "status": "watch only",
-   "to": "2026-12-25",
-   "z": 0.14
+   "to": "2026-12-26",
+   "z": 0.16
   },
   "nfl|rate|home": {
    "edge": 0.0041,
@@ -2981,13 +3270,13 @@
    "hit": 0.7116,
    "hit_new": 0.7149,
    "hit_old": 0.7084,
-   "n": 174439,
-   "n_new": 87220,
-   "n_old": 87219,
+   "n": 174443,
+   "n_new": 87222,
+   "n_old": 87221,
    "said": 0.702,
    "status": "watch only",
    "to": "2026-12-26",
-   "z": 9.5
+   "z": 9.51
   },
   "rate|fav_cover": {
    "edge": -0.0124,
@@ -3013,9 +3302,9 @@
    "hit": 0.7387,
    "hit_new": 0.7407,
    "hit_old": 0.7367,
-   "n": 122211,
-   "n_new": 61106,
-   "n_old": 61105,
+   "n": 122215,
+   "n_new": 61108,
+   "n_old": 61107,
    "said": 0.7291,
    "status": "watch only",
    "to": "2026-12-26",
@@ -3136,10 +3425,10 @@
  },
  "follow_ups": {
   "mlb": 16135,
-  "nba": 35045,
+  "nba": 35047,
   "ncaab": 148677,
   "ncaaf": 32154,
-  "nfl": 6078,
+  "nfl": 6080,
   "nhl": 11119
  },
  "proven": [
@@ -3153,5 +3442,5 @@
   "streak": 5,
   "z": 1.64
  },
- "updated": "2026-12-27T00:04Z"
+ "updated": "2026-12-27T01:03Z"
 }
