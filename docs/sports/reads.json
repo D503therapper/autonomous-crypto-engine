@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-27T23:23Z",
+ "updated": "2026-12-27T23:28Z",
  "games": [
   {
    "id": "nfl:401873149",
@@ -343,154 +343,31 @@
    "lean": null
   },
   {
-   "id": "nhl:401893009",
-   "league": "nhl",
-   "emoji": "\ud83c\udfd2",
-   "h1": {
-    "team": "Devils",
-    "p": 0.403,
-    "tie": 0.297,
-    "name": "1st period"
-   },
-   "sport": "NHL",
-   "season": "regular season",
-   "start": "2026-12-28T00:00Z",
-   "away": "Bruins",
-   "home": "Devils",
-   "why": "tight",
-   "board": null,
-   "lean": {
-    "team": "Bruins",
-    "opp": "Devils",
-    "market": "spread",
-    "line": 1.5,
-    "odds": -148,
-    "p": 0.616,
-    "win_p": 0.397,
-    "reasons": [
-     "proven spot: played yesterday (nba/nhl/ncaab)"
-    ]
-   }
-  },
-  {
-   "id": "nba:401910202",
-   "league": "nba",
-   "emoji": "\ud83c\udfc0",
-   "h1": {
-    "team": "Spurs",
-    "p": 0.57,
-    "tie": 0.036,
-    "name": "1st half"
-   },
-   "sport": "NBA",
-   "season": "regular season",
-   "start": "2026-12-28T00:00Z",
-   "away": "Hawks",
-   "home": "Spurs",
-   "why": "no_value",
-   "board": null,
-   "lean": {
-    "team": "Spurs",
-    "opp": "Hawks",
-    "market": "ml",
-    "line": null,
-    "odds": -191,
-    "p": 0.631,
-    "win_p": 0.631,
-    "reasons": [
-     "the stronger team",
-     "opponent on a back-to-back"
-    ]
-   }
-  },
-  {
-   "id": "nhl:401893010",
-   "league": "nhl",
-   "emoji": "\ud83c\udfd2",
-   "h1": {
-    "team": "Senators",
-    "p": 0.455,
-    "tie": 0.289,
-    "name": "1st period"
-   },
-   "sport": "NHL",
-   "season": "regular season",
-   "start": "2026-12-28T00:00Z",
-   "away": "Senators",
-   "home": "Islanders",
-   "why": "tight",
-   "board": null,
-   "lean": {
-    "team": "Senators",
-    "opp": "Islanders",
-    "market": "ml",
-    "line": null,
-    "odds": -198,
-    "p": 0.714,
-    "win_p": 0.714,
-    "reasons": [
-     "sharp money moving this way",
-     "the stronger team",
-     "proven spot: played yesterday (nba/nhl/ncaab)"
-    ]
-   }
-  },
-  {
-   "id": "nhl:401893008",
-   "league": "nhl",
-   "emoji": "\ud83c\udfd2",
-   "h1": {
-    "team": "Stars",
-    "p": 0.394,
-    "tie": 0.298,
-    "name": "1st period"
-   },
-   "sport": "NHL",
-   "season": "regular season",
-   "start": "2026-12-28T00:00Z",
-   "away": "Stars",
-   "home": "Canadiens",
-   "why": "no_value",
-   "board": null,
-   "lean": {
-    "team": "Canadiens",
-    "opp": "Stars",
-    "market": "spread",
-    "line": 1.5,
-    "odds": -270,
-    "p": 0.627,
-    "win_p": 0.407,
-    "reasons": []
-   }
-  },
-  {
    "id": "nba:401910201",
    "league": "nba",
    "emoji": "\ud83c\udfc0",
-   "h1": {
-    "team": "Pistons",
-    "p": 0.492,
-    "tie": 0.037,
-    "name": "1st half"
-   },
    "sport": "NBA",
    "season": "regular season",
    "start": "2026-12-28T00:00Z",
    "away": "Trail Blazers",
    "home": "Pistons",
+   "h1": null,
    "why": "on_board",
+   "done": false,
    "board": "dog",
    "lean": {
-    "team": "Pistons",
-    "opp": "Trail Blazers",
+    "team": "Trail Blazers",
+    "opp": "Pistons",
     "market": "ml",
     "line": null,
-    "odds": -120,
-    "p": 0.515,
-    "win_p": 0.515,
+    "odds": 105,
+    "p": 0.47,
+    "win_p": 0.47,
     "reasons": [
-     "the stronger team"
-    ]
+     "sharp money moving this way",
+     "opponent on a back-to-back"
+    ],
+    "result": null
    }
   },
   {
