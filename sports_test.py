@@ -38689,6 +38689,102 @@ def test_board_1227_the_nfl_inactives_list_speaks_only_once_filed_and_the_newest
         gd.GET, gd.ON[0] = saved[0], saved[1]
         gd._CACHE.clear(); gd._CACHE.update(saved[2]); gd._NAMES.clear(); gd._NAMES.update(saved[3])
     print("ok test_board_1227_the_nfl_inactives_list_speaks_only_once_filed_and_the_newest_word_wins")
+def test_b2b_1227_both_played_yesterday_is_no_back_to_back_edge_from_the_12_28_games():
+    """12/27 (the owner, on the Trail Blazers +105 Dog whose reason read "opponent on a back-to-back": "Yo, the Blazers
+    played yesterday too. Look at the engine saying that the Pistons are on a back-to-back when the Blazers are too ...
+    That ain't no edge."). The Pistons played 23 hours before the tip, the Blazers 30 (a 1 PM Eastern game) - one hour
+    past the 29-hour clock, so the reason, the dog score's +3, the read's b2b weight and the card all took the Blazers
+    as rested. From the 12/28 Pacific games the edge is a REST GAP: it counts only when OUR last game started 36 hours
+    or more before this one. Ours at 30h / theirs at 23h = no reason, no flag (so no +3, no max play), a 0 feature, no
+    card line; ours at 48h / theirs at 23h = the edge stands; a game before the switch and the switch off = as before."""
+    import inspect
+    import sports_form
+    import sports_card_check as cc
+    import sports_breakdown_v24 as v24
+    assert sports_form.REST_GAP_FROM == "2026-12-28" and sports_form.REST_GAP_CARD_FROM == "2026-12-27"
+    assert sports_form.pt_day("2026-12-28T00:00Z") == "2026-12-27" and sports_form.pt_day("2026-12-29T00:00Z") == "2026-12-28"
+    start = "2026-12-29T00:00Z"                                # the same shape a day later - the first day of the rule
+    day30, night48, opp23 = "2026-12-27T18:00Z", "2026-12-27T00:00Z", "2026-12-28T01:00Z"
+    for lg in ("nba", "nhl"):
+        both = {(lg, "us"): [day30], (lg, "them"): [opp23]}
+        gap = {(lg, "us"): [night48], (lg, "them"): [opp23]}
+        assert not sports_form.played_yesterday(both, lg, "us", start)            # 30 hours: no back-to-back by the clock
+        assert not sports_form.rested_vs_b2b(both, lg, "us", "them", start)       # ... and no rest gap either
+        assert sports_form.rested_vs_b2b(gap, lg, "us", "them", start)            # 48 hours against 23: the edge stands
+        assert sports_form.rested_vs_b2b({(lg, "them"): [opp23]}, lg, "us", "them", start)   # no last game on file: rested
+        assert not sports_form.rested_vs_b2b(gap, lg, "them", "us", start)        # never the tired side's edge
+        old = {(lg, "us"): ["2026-12-26T18:00Z"], (lg, "them"): ["2026-12-27T01:00Z"]}     # the Blazers' own game: the
+        assert sports_form.rested_vs_b2b(old, lg, "us", "them", "2026-12-28T00:00Z")       # 12/27 Pacific day - as posted
+    assert sports_form.rest_gap(start, 30.0) is False and sports_form.rest_gap(start, 36.0) and sports_form.rest_gap(start, None)
+    assert sports_form.rest_gap("2026-12-28T00:00Z", 30.0)                           # before the switch
+    assert not sports_form.rest_gap("2026-12-28T00:00Z", 30.0, sports_form.REST_GAP_CARD_FROM)   # the card rule: a day sooner
+    # the read's feature: 0 when both played yesterday, the gap when one really rested, the old read before the switch
+    assert sm._b2b_gap(start, 30 / 24, 23 / 24) == 0.0 and sm._b2b_gap(start, 23 / 24, 30 / 24) == 0.0
+    assert sm._b2b_gap(start, 2.0, 23 / 24) == 1.0 and sm._b2b_gap(start, 23 / 24, 2.0) == -1.0
+    assert sm._b2b_gap(start, 23 / 24, 23 / 24) == 0.0 and sm._b2b_gap(start, 3.0, 2.0) == 0.0
+    assert sm._b2b_gap("2026-12-28T00:00Z", 30 / 24, 23 / 24) == 1.0
+    # the named reason
+    f = {"elo_pts": 0, "form": 0.0, "rest": 0.0, "b2b": -1.0, "inj": 0.0, "key": 0.0, "revenge": 0, "letdown": 0}
+    g = {"id": "nba:x", "league": "nba", "start": start, "home": "them", "away": "us",
+         "ml_home": "-125", "ml_away": "105", "ml_home_open": "-125", "ml_away_open": "105"}
+    w = {"weights": {"b2b": 0.3}}
+    keep_ls = dict(sports.LAST_STARTS)
+    keep_from, keep_card = sports_form.REST_GAP_FROM, sports_form.REST_GAP_CARD_FROM
+    try:
+        sports.LAST_STARTS.clear()
+        sports.LAST_STARTS.update({("nba", "us"): [day30], ("nba", "them"): [opp23]})
+        assert "opponent on a back-to-back" not in sports._reasons("away", f, g, "nba", w)
+        sports.LAST_STARTS[("nba", "us")] = [night48]
+        assert "opponent on a back-to-back" in sports._reasons("away", f, g, "nba", w)
+        sports.LAST_STARTS[("nba", "us")] = [day30]
+        sports_form.REST_GAP_FROM = None                       # the switch off: the 29-hour clock alone
+        assert "opponent on a back-to-back" in sports._reasons("away", f, g, "nba", w)
+        assert sports_form.rested_vs_b2b(sports.LAST_STARTS, "nba", "us", "them", start)
+        assert sm._b2b_gap(start, 30 / 24, 23 / 24) == 1.0
+    finally:
+        sports_form.REST_GAP_FROM = keep_from
+        sports.LAST_STARTS.clear()
+        sports.LAST_STARTS.update(keep_ls)
+    # the +3 and the 💎 ride the flag: no flag, no max play - whatever the score
+    leg = {"league": "nhl", "market": "ml", "odds": 120, "start": start, "dog_score": 12.0, "hrs_me": 48.0, "rested_vs_b2b": True}
+    assert sports.max_play_leg(leg) and not sports.max_play_leg({**leg, "rested_vs_b2b": False, "hrs_me": 30.0})
+    assert "rested against a team that played last night" not in sports.hockey_dog_facts({**leg, "rested_vs_b2b": False})
+    # the card: no line calls them the tired side when we played yesterday too - at the pool and on every render
+    games = dict(_cc_games())
+    for i, st in (("4", "2026-12-27T18:00Z"), ("5", "2026-12-28T01:00Z")):         # the Wild 30 hours back, the Kings 23
+        games["nhl:" + i] = {**games["nhl:" + i], "start": st}
+    games["nhl:9"] = {**games["nhl:9"], "start": start}
+    leg = {"game_id": "nhl:9", "side": "home", "team": "Wild", "opp": "Kings", "league": "nhl", "market": "ml", "odds": 105}
+    said = ("😴 Kings played last night.", "😴 Second night of a back-to-back for Kings.", "😮‍💨 The Kings are on a back-to-back.",
+            "⏳ Kings played yesterday, a 3-2 win over the Ducks, and now they gotta do it again.")
+    cc.reset()
+    t = v24._t(start)
+    assert v24.no_rest_gap(t, [games["nhl:4"]])
+    for x in said:
+        assert cc.no_rest_gap(x, leg, games) == cc.Q_NO_GAP, x
+    assert cc.no_rest_gap("🧲 The glass is ours: Wild plus 3 rebounds a game.", leg, games) == ""
+    assert cc.no_rest_gap("😮‍💨 Wild take this one — the Kings are right back at it after playing last night.", leg, games)
+    assert cc.no_gap_bottom("✅ Bottom line: Wild (+105). Kings played last night. Put the homies on Wild.", leg, games) == (
+        "✅ Bottom line: Wild (+105). Put the homies on Wild.", cc.Q_NO_GAP)       # the bottom line keeps the pick
+    assert cc.check_one({}, leg, "😴 Kings played last night.", games) == ""        # ... on every render
+    assert cc.check({}, leg, ["✅ Bottom line: Wild (+105). Kings played last night. Put the homies on Wild."], games)[-1] \
+        == "✅ Bottom line: Wild (+105). Put the homies on Wild."
+    games["nhl:4"] = {**games["nhl:4"], "start": "2026-12-27T00:00Z"}             # the Wild 48 hours back: the line stands
+    cc.reset()
+    assert not v24.no_rest_gap(t, [games["nhl:4"]])
+    for x in said:
+        assert cc.no_rest_gap(x, leg, games) == "", x
+    games["nhl:4"] = {**games["nhl:4"], "start": "2026-12-27T18:00Z"}
+    try:
+        sports_form.REST_GAP_CARD_FROM = None                  # off: the 11/28 "their half only" rule again
+        cc.reset()
+        assert cc.no_rest_gap(said[0], leg, games) == "" and not v24.no_rest_gap(t, [games["nhl:4"]])
+    finally:
+        sports_form.REST_GAP_CARD_FROM = keep_card
+        cc.reset()
+    for fn in (sports._reasons, sm.Elo.features):
+        assert "rest_gap" in inspect.getsource(fn) or "_b2b_gap" in inspect.getsource(fn)
+
 
 if __name__ == "__main__":
     os.environ.pop("ODDS_API_KEY", None)                 # (11/2: tests never spend the owner's Odds API credits)

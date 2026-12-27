@@ -1272,6 +1272,51 @@ def played_last_night(line, leg, games):
     return ""
 
 
+NO_GAP_ANY = re.compile(B2B_ANY.pattern + r"|after playing (?:last night|yesterday|earlier today)|right back at it|"
+                        r"on tired legs|second (?:night|game) in (?:a row|two (?:days|nights))", re.I)
+Q_NO_GAP = "calls them the tired side - we played yesterday too (inside 36 hours): no rest gap, no line"
+
+
+def no_rest_gap(line, leg, games):
+    """😮‍💨 12/27 (the owner on the Trail Blazers +105 card: "the Blazers played yesterday too ... That ain't no edge") -
+    '' or why not: a line that says the OTHER team played last night / is on a back-to-back, on a game from the
+    sports_form.REST_GAP_CARD_FROM Pacific day, when OUR last game started inside sports_form.DAY_GAME_HOURS too. Both
+    played yesterday - nobody is the tired side, so the line comes off whole (the 11/28 "their half only" rule stays for
+    older cards). The pick, its price and its units never change."""
+    t = str(line or "")
+    if not DERIVED_CHECK or not games or not NO_GAP_ANY.search(t) or '"' in t:
+        return ""
+    try:
+        import sports_form
+        g = games.get(leg.get("game_id"))
+        f = team_facts(games, leg, "us")
+        if not g or not f or f.get("unseen") or f.get("hours") is None:
+            return ""
+        if sports_form.rest_gap(g["start"], f["hours"], sports_form.REST_GAP_CARD_FROM):
+            return ""
+        us = str(leg.get("team") or "")
+        names = [n for m in B2B_SAID.finditer(t) for n in m.groups() if n]
+        if names and all(us and (n == us or n.endswith(" " + us) or us.endswith(" " + n)) for n in names):
+            return ""                                        # a line about OUR back-to-back is another rule's
+    except Exception:                                        # noqa: BLE001
+        return ""
+    return Q_NO_GAP
+
+
+def no_gap_bottom(line, leg, games):
+    """😮‍💨 12/27: the bottom line's turn - the sentence that calls them the tired side comes out, the pick and the rest of
+    the line stay ("✅ Bottom line: Trail Blazers (+105). Pistons played last night. Put the homies on Trail Blazers."
+    -> "... (+105). Put the homies on Trail Blazers.") -> (the line, what was caught)."""
+    why = no_rest_gap(line, leg, games)
+    if not why:
+        return line, ""
+    parts = re.split(r"(?<=[.!?])\s+", str(line))
+    kept = [x for i, x in enumerate(parts) if i == 0 or not NO_GAP_ANY.search(x)]
+    if len(kept) == len(parts):                              # it sits in the head with the pick: cut the clause only
+        kept[0] = re.sub(r"\s*[-,;:]\s*[^.!?]*(?:" + NO_GAP_ANY.pattern + r")[^.!?]*", "", kept[0], flags=re.I)
+    return " ".join(kept), why
+
+
 Q_US_YDAY = "says we rested - we played the day before too (their half of the back-to-back stays)"
 _WE_RESTED = (r"(?:\s*(?:[;,]|\band\b|-(?: and)?))?\s*(?:a night off for (?:the )?{us}|(?:[Tt]he )?{us} (?:didn't|had the night off|"
               r"rested|are rested|(?:had|sat|on|come in on) (?:a|an|one|two|\d+) (?:extra )?(?:day|night)s?"
@@ -1691,6 +1736,14 @@ def check(pk, leg, lines, games=None, why="", where="render"):
             pw = who_plays(new, leg, games, where) or played_anyway(new, leg, games)
             if pw:
                 new, w = "", "; ".join(y for y in (w, pw) if y)
+        if new and not BOTTOM.match(new):                   # 😮‍💨 12/27: both played yesterday - no tired side
+            nw = no_rest_gap(new, leg, games)
+            if nw:
+                new, w = "", "; ".join(y for y in (w, nw) if y)
+        if new and BOTTOM.match(new):                       # 😮‍💨 12/27: ... the bottom line loses the sentence
+            new, nw = no_gap_bottom(new, leg, games)
+            if nw:
+                w = "; ".join(y for y in (w, nw) if y)
         if new and not BOTTOM.match(new):                   # 😮‍💨 11/28: we played yesterday too - their half only
             new, yw = we_played_too(new, leg, games)
             if yw:
@@ -1870,6 +1923,10 @@ def check_one(pk, leg, line, games=None, where="render"):
         pw = who_plays(new, leg, games, where) or played_anyway(new, leg, games)
         if pw:
             new, w = "", add(pw)
+    if new:                                                  # 😮‍💨 12/27: both played yesterday - no tired side
+        nw = no_rest_gap(new, leg, games)
+        if nw:
+            new, w = "", add(nw)
     if new:                                                  # 😮‍💨 11/28: we played yesterday too - their half only
         new, yw = we_played_too(new, leg, games)
         if yw:

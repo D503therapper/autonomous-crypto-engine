@@ -953,7 +953,10 @@ def _why_fallback(leg, pk=None):
     rs = leg.get("reasons") or []
     for r in [x for x in rs if x != "sharp money moving this way"] + [x for x in rs if x == "sharp money moving this way"]:
         if r in WHY_TAG:
-            return WHY_TAG[r].format(us=leg["team"], opp=leg["opp"])
+            t = WHY_TAG[r].format(us=leg["team"], opp=leg["opp"])
+            if r == "opponent on a back-to-back" and sports_card_check.no_rest_gap(t, leg, _GAMES_[0]):
+                continue                                     # 😮‍💨 12/27: we played yesterday too - no tired side
+            return t
     return ""
 
 

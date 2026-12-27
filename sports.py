@@ -590,7 +590,7 @@ def _reasons(side, f, g, league, params, p_side=None):
     if f["rest"] * 7 * s >= 2 and counts("rest") and not rest_no_reason(league, g):   # a real rest gap only (one extra
         #   day means nothing; 11/15 audit: in the every-other-night leagues never a reason at all - REST_REASON_FROM)
         out.append((f["rest"] * 7 * s / 3, "better rested"))
-    if f["b2b"] * s > 0 and counts("b2b"):
+    if f["b2b"] * s > 0 and counts("b2b") and rest_gap_ok(league, g, side):   # 😮‍💨 12/27: both played yesterday = no edge
         out.append((0.8, "opponent on a back-to-back"))
     if f["inj"] * 5 * s >= 1 and counts("inj"):
         out.append((f["inj"] * 5 * s / 3, "opponent missing key players"))
@@ -678,6 +678,16 @@ def key_label(reasons, opp_key_out, day):
     if opp_key_out and not any(str(r).startswith(plain + ":") for r in reasons):
         return reasons
     return [r for r in reasons if r != plain]
+
+
+def rest_gap_ok(league, g, side):
+    """😮‍💨 12/27 (the Trail Blazers +105 Dog - "the Blazers played yesterday too ... That ain't no edge"): may this side
+    claim "opponent on a back-to-back" - from sports_form.REST_GAP_FROM only when its OWN last game started
+    sports_form.DAY_GAME_HOURS (36) or more before this one. No game row / no last game on file = the old answer."""
+    try:
+        return sports_form.rest_gap(g["start"], sports_form.hours_since(LAST_STARTS, league, g[side], g["start"]))
+    except (KeyError, TypeError):
+        return True
 
 
 POS_BY_DEFAULT = {"form": 1.0, "rest": 1.0, "b2b": 1.0, "inj": 1.0, "key": 1.0}   # no learned weights at hand (a bare
@@ -1486,8 +1496,8 @@ def candidates(games, model, now=None, day=None, injuries=None):
                     "hrs_me": sports_form.hours_since(LAST_STARTS, lg, g[side], g["start"]) if lg in sports_form.B2B_LEAGUES else None,
                     "hrs_opp": sports_form.hours_since(LAST_STARTS, lg, g[other], g["start"]) if lg in sports_form.B2B_LEAGUES else None,
                     "day_game_me": lg in sports_form.B2B_LEAGUES and sports_form.off_day_game(LAST_STARTS, lg, g[side], g["start"]),   # ☀️ 11/29
-                    "rested_vs_b2b": lg in sports_form.B2B_LEAGUES and sports_form.played_yesterday(LAST_STARTS, lg, g[other], g["start"])
-                    and not sports_form.played_yesterday(LAST_STARTS, lg, g[side], g["start"]),
+                    "rested_vs_b2b": lg in sports_form.B2B_LEAGUES   # 😮‍💨 12/27: a REST GAP - never when we played a day
+                    and sports_form.rested_vs_b2b(LAST_STARTS, lg, g[side], g[other], g["start"]),   # game yesterday too
                     "tired_vs_rested": lg in sports_form.B2B_LEAGUES and sports_form.played_yesterday(LAST_STARTS, lg, g[side], g["start"])
                     and not sports_form.played_yesterday(LAST_STARTS, lg, g[other], g["start"]),
                     "dog_ctx": _dog_ctx(lg, g[side], g[other]),

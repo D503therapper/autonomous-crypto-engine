@@ -163,6 +163,20 @@ def p_home(r_home, r_away, hfa, neutral=False):
     return 1 / (1 + 10 ** (-((r_home - r_away) + (0 if neutral else hfa)) / 400))
 
 
+def _b2b_gap(start, rh_d, ra_d):
+    """The back-to-back feature, home minus away rest read: +1 when only the away team played inside 1.2 days, -1 when
+    only the home team did. 😮‍💨 12/27 (sports_form.REST_GAP_FROM - the Trail Blazers +105: the Pistons 23 hours back, the
+    Blazers 30, a day game yesterday): from that Pacific day the edge is a REST GAP - when the other team's last game
+    started inside sports_form.DAY_GAME_HOURS too, both played yesterday and the feature is 0. Games before it (every
+    game the weights were fit on) read as they always did."""
+    b = float(ra_d <= 1.2) - float(rh_d <= 1.2)
+    if b:
+        import sports_form
+        if not sports_form.rest_gap(start, max(rh_d, ra_d) * 24):
+            return 0.0
+    return b
+
+
 class Elo:
     """Ratings + everything the features need about each team's recent games."""
 
@@ -234,7 +248,7 @@ class Elo:
             "elo_raw": rh - ra,                    # (11/4: the ratings alone, no home edge - "the stronger team" needs it)
             "form": form(g["home"]) - form(g["away"]),
             "rest": (rh_d - ra_d) / 7,
-            "b2b": float(ra_d <= 1.2) - float(rh_d <= 1.2),     # + when only the away team is on a back-to-back
+            "b2b": _b2b_gap(g["start"], rh_d, ra_d),            # + when only the away team is on a back-to-back
             "inj": (ia - ih) / 5,
             "key": KEY_EDGE.get(g["id"], 0.0),
             "revenge": revenge(h, a) - revenge(a, h),

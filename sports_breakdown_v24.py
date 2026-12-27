@@ -83,6 +83,22 @@ US_YDAY = True         # 😮‍💨 11/28 (the full sweep - the 💎 Flames +15
 #   the read, the weights and the pick are untouched. False = the old words.
 
 
+def no_rest_gap(start, ours):
+    """😮‍💨 12/27 (the owner on the Trail Blazers +105 card - the Pistons 23 hours back, the Blazers 30: "the Blazers played
+    yesterday too ... That ain't no edge"): did OUR team's last game start inside sports_form.DAY_GAME_HOURS (36) of this
+    one, for a game from the sports_form.REST_GAP_CARD_FROM Pacific day? Then both played yesterday and NO card line
+    says the other side is the tired one - not even their half (this replaces US_YDAY's "their half only" from that
+    day). Words only here; the read's own switch is sports_form.REST_GAP_FROM."""
+    try:
+        import sports_form
+        if not ours:
+            return False
+        hrs = (start - _t(ours[-1]["start"])).total_seconds() / 3600
+        return not sports_form.rest_gap(f"{start:%Y-%m-%dT%H:%MZ}", hrs, sports_form.REST_GAP_CARD_FROM)
+    except Exception:                                     # noqa: BLE001
+        return False
+
+
 def we_played_yday(start, ours):
     """Did OUR team play the day before this game too (its last game one Pacific calendar day back or less)? Then no
     card line may say we rested / had the night off - only that THEY played last night."""
@@ -1626,7 +1642,9 @@ def breakdown(leg, games, elo, injuries, used=None):
     if ours and theirs:
         d_us, d_them = _days(start, _t(ours[-1]["start"])), _days(start, _t(theirs[-1]["start"]))
         h_us, h_them = [(start - _t(x[-1]["start"])).total_seconds() / 3600 for x in (ours, theirs)]
-        if h_them <= B2B_HOURS < h_us:                       # (10/15 truth audit: "Short rest for the Bruins" with two
+        if h_them <= B2B_HOURS and no_rest_gap(start, ours):   # (😮‍💨 12/27: we played inside 36 hours too - both played
+            pass                                             #  yesterday, nobody is the tired side: no line)
+        elif h_them <= B2B_HOURS < h_us:                       # (10/15 truth audit: "Short rest for the Bruins" with two
             #   nights off - a 47-hour gap truncated to 1 "day"; a back-to-back is the next night, by the clock)
             out.append(v.say("b2b", [f"😴 {them} played last night.",          # (11/28: we played yesterday too -
                                       f"😴 Second night of a back-to-back for {them}.",   # their half only, US_YDAY)
@@ -1718,7 +1736,7 @@ def breakdown(leg, games, elo, injuries, used=None):
            if not _stale(games, lg, oid, r[0], leg["start"])]                   #  games is never the one-liner's edge)
     _ku = sd.team_key_out(inj, tid, us, lg) if inj else []
     _b2b = bool(ours and theirs) and (start - _t(theirs[-1]["start"])).total_seconds() / 3600 <= B2B_HOURS \
-        < (start - _t(ours[-1]["start"])).total_seconds() / 3600
+        < (start - _t(ours[-1]["start"])).total_seconds() / 3600 and not no_rest_gap(start, ours)   # (😮‍💨 12/27)
     _gap_d = (_days(start, _t(ours[-1]["start"])) - _days(start, _t(theirs[-1]["start"]))) if ours and theirs else 0
     _bench = None
     if lg == "nba":                                       # (the roster read's bench numbers - a fact for a thin card)
@@ -3903,7 +3921,7 @@ def more_facts(leg, v, g, us, them, the_us, the_them, pro, tid, oid, start, s_ou
         h_them = (start - _t(theirs[-1]["start"])).total_seconds() / 3600
         h_us = (start - _t(ours[-1]["start"])).total_seconds() / 3600
         rested = any(str(x)[:1] in "🛌😴" for x in out) or "days off" in body or "days of rest" in body or "more days" in body
-        if h_them <= B2B_HOURS < h_us and not rested:
+        if h_them <= B2B_HOURS < h_us and not rested and not no_rest_gap(start, ours):   # (😮‍💨 12/27: a rest gap only)
             b = _said(theirs[-1], oid, pro)
             add.append(v.say("f_b2b", [f"⏳ {them} played last night - a {b}.",       # (11/28: we played yesterday too -
                                        f"⏳ Second night in a row for {them}, fresh off a {b}.",   # their half only)
