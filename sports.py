@@ -1376,6 +1376,33 @@ def candidates(games, model, now=None, day=None, injuries=None):
             depth = {s_: min(DEPTH_OL_CAP, round(depth[s_] + ol_pts[s_], 6)) for s_ in ("home", "away")}
         if depth["home"] or depth["away"]:
             ph_own = min(0.99, max(0.01, ph_own - depth["home"] + depth["away"]))
+        # 🩹 12/27 THE PROFIT OVERHAUL: the OTHER side's unsure "out" (the feed's lone word - opp_out_soft) lifts nobody.
+        # For each side: what its own read and its named reasons got from the men across who are not SURE to sit - the
+        # absence points, the depth weight both ways, the thin line - comes back off THAT side's read (soft_lift), and
+        # its reasons read the report without them (sure_view). Our own men out still count in full.
+        soft = {s_: opp_out_soft(g, s_, injuries) if injuries else [] for s_ in ("home", "away")}
+        soft_lift, sure_view = {"home": 0.0, "away": 0.0}, {}
+        for s_ in ("home", "away"):
+            o_ = "away" if s_ == "home" else "home"
+            if not soft[o_]:
+                continue
+            try:
+                inj_s = sure_injuries(injuries, g, o_, soft[o_])
+                a_s = sports_absences.penalty(games, g, o_, inj_s, skip_qb=bool(key_out[o_]))
+                a_s = (a_s[0] * ab_share, a_s[1])
+                n_s = out_count(g, o_, inj_s)
+                nol_s = ol_out(g, o_, inj_s) if lg == "nfl" and oline_on(pt_day(g)) and weighed[o_] else 0
+                is_dog = lambda sd_: mkt is not None and (mkt if sd_ == "home" else 1 - mkt) < 0.5   # noqa: E731
+                d_o = depth_penalty(lg, n_s, n_out[s_], pt_day(g)) if weighed[o_] else 0.0       # theirs, sure men only
+                olp = ol_gap_penalty(lg, nol_s, n_ol[s_], pt_day(g), dog=is_dog(o_))
+                d_o = min(DEPTH_OL_CAP, round(d_o + olp, 6)) if olp else d_o
+                d_me = depth_penalty(lg, n_out[s_], n_s, pt_day(g)) if weighed[s_] else 0.0      # ours, against their sure count
+                olm = ol_gap_penalty(lg, n_ol[s_], nol_s, pt_day(g), dog=is_dog(s_))
+                d_me = min(DEPTH_OL_CAP, round(d_me + olm, 6)) if olm else d_me
+                soft_lift[s_] = round(max(0.0, absent[o_][0] - a_s[0]) + max(0.0, depth[o_] - d_o) + max(0.0, d_me - depth[s_]), 6)
+                sure_view[o_] = (a_s, d_o, n_s, nol_s, olp)
+            except Exception as e:                    # noqa: BLE001 - never blocks the board: the read as it was
+                print(f"sure-out read failed ({g.get(o_ + '_name')}): {str(e)[:80]}")
         # the studies' PROVEN angles (context factors, situational spots, the explorer): the single strongest one
         try:
             cx = _index(games, "context").facts(g)
@@ -1471,15 +1498,25 @@ def candidates(games, model, now=None, day=None, injuries=None):
                     "talk_theirs": [{"kind": e["kind"], "headline": e.get("headline", "")} for e in talk[other][:2]]}
             if base["their_drama"]:
                 base["reasons"] = base["reasons"] + [f"opponent drama: {base['their_drama'][0]['kind']}"]
-            base["reasons"] = base["reasons"] + absence_reasons(lg, absent[other], depth[other], n_out[side], n_out[other],
-                                                                g[other + "_name"],   # (10/28: a fact the own read counts)
-                                                                ol=(n_ol[other], n_ol[side]) if ol_pts[other] else None)
+            if other in sure_view:                        # 🩹 12/27: their unsure men are no reason of ours
+                sv = sure_view[other]
+                base["reasons"] = base["reasons"] + absence_reasons(lg, sv[0], sv[1], n_out[side], sv[2], g[other + "_name"],
+                                                                    ol=(sv[3], n_ol[side]) if sv[4] else None)
+                base["opp_out_soft"] = list(soft[other])
+                if soft_lift[side]:
+                    base["soft_lift"] = round(soft_lift[side] * 100, 2)   # (points of win chance taken back off the own read)
+            else:
+                base["reasons"] = base["reasons"] + absence_reasons(lg, absent[other], depth[other], n_out[side], n_out[other],
+                                                                    g[other + "_name"],   # (10/28: a fact the own read counts)
+                                                                    ol=(n_ol[other], n_ol[side]) if ol_pts[other] else None)
             base["reasons"] = key_label(base["reasons"], key_out[other], pt_day(g))   # (11/15: never off a raw count)
             # how far the money has run AWAY from this side since the open (no-vig points; + = against it)
             if absent[side][1]:                           # (who's missing, for the card / the journal)
                 base["absent"] = absent[side][1]
             if absent[other][0] or absent[side][0]:       # 💎 11/23: what the absence points put on (+) / took off (-)
                 base["absent_lift"] = round((absent[other][0] - absent[side][0]) * 100, 2)   # this side's own read
+                if other in sure_view:                    # 🩹 12/27: their unsure men put nothing on it
+                    base["absent_lift"] = round((sure_view[other][0][0] - absent[side][0]) * 100, 2)
             if depth[side]:                               # (the depth weight that moved the read, for the journal)
                 base["depth_pts"] = round(depth[side] * 100, 1)
             if weighed[side] and weighed[other]:          # (11/11 THE BOOK: regulars out beyond the opponent's - the
@@ -1497,6 +1534,8 @@ def candidates(games, model, now=None, day=None, injuries=None):
                     if p < m_side <= (ph if side == "home" else 1 - ph):   # (college football's -6 put every favorite
                         p = m_side                        # 6-8 points under the line: "overpriced" across the board)
             p_own = ph_own if side == "home" else 1 - ph_own
+            if soft_lift[side]:                           # 🩹 12/27: the lift from their unsure "out" comes back off
+                p_own = min(0.99, max(0.01, p_own - soft_lift[side]))
             vd = VALUE_DOG.get(lg)                        # 🐶 a proven value dog: our own read 10-15 pts over the price
             p_mk = mkt if side == "home" else 1 - mkt
             value_dog = bool(vd and mkt is not None and 100 <= odds <= VALUE_DOG_MAX and vd[0] <= p_own - p_mk < vd[1])
@@ -4023,6 +4062,121 @@ def star_half_dog_record(picks):
             l_ += 1
             net -= u
     return w, l_, round(net, 2)
+
+
+# ======================================================================================================================
+# 💰 12/27 - THE PROFIT OVERHAUL (results/studies/overhaul_1227/README.md; the owner, 12/27: "The engine is starting to
+# not be profitable ... run as many studies as it needs to, run through and fix the engine to where it can be profitable
+# and maximize profit in units ... Just wire it in"). The live record through 12/26 (o1_live / o2_portfolio): 131-135,
+# +1.3u on 227.5u since 10/25; our average bet is worth -2.9% at the no-vig close - no kind beats the close by the vig,
+# so a kind is kept on what it WINS against its price with a read the replay backs at the close, and cut when it loses
+# to its price with a read that shows nothing:
+#   KEEPS  hockey (35-20, +12.5u, z +2.5 - its weighed read is the one read that beats the close in train, held and
+#          this season), the college hoops spread stack (28-19, the one kind that also beats its close, t +2.0), the
+#          altitude over (15-12; 9 of 9 seasons), the college hoops slot dog (18-14, +5.2u), NBA favorites (4-2).
+#   OFF    (1) THE CORE BOARD: every FOOTBALL board side, moneyline or spread (NFL + college moneylines: 11-40-1 live, -16.1u where
+#          the prices expected 19.7 wins, z -2.6; the weighed read's slope against the close this season -0.47 NFL /
+#          -0.20 college, the own read 0.0 / -0.4 over three seasons) and every NBA moneyline DOG (10-22 live where the
+#          prices expected 12.7; the NBA floor 6-13; the NBA dog score 4+ is 4-12 on the tracker; the weighed read's slope
+#          +0.37, z 0.7). They beat the close by under a point and pay two points of vig - a coin at a price.
+#          (2) THE FLOOR'S FALLBACK: a dog the floor's own rules turn away (or a dog score under 0) no longer goes up
+#          "so the day has one unit play" - its replay pool is 52-63, +0.2% (a coin that pays the vig), and the thin-day
+#          study (11/20) found the next side in line on a thin day a coin or a loser in every cut. THIS CHANGES THE
+#          OWNER'S 11/4 "PLAYS EVERY DAY" RULE: a day with no real play posts none (the page already says so).
+#   Every switch is dated from the 12/28 Pacific games (None = off); nothing posted is touched; no size was raised (no
+#   kind's bigger size is backed against the close - hockey's ½u plays run 2.5 standard errors ABOVE their own replay).
+#   A cut kind comes back only through the five checks on new games at a Monday review; the tracker logs every side
+#   before the board drops it, so the record of each cut kind runs on.
+# ======================================================================================================================
+OVERHAUL_1227_FROM = "2026-12-28"
+CORE_FROM = OVERHAUL_1227_FROM               # 🎯 the core board (None = every league's moneylines again)
+CORE_ML_OFF = ("nfl", "ncaaf")               #    no board / early SIDE play - moneyline or spread, either side (the
+#                                                 Monday / Thursday night pick was a football side too); totals stay
+CORE_DOG_OFF = ("nba",)                      #    no board / early moneyline DOG (+100 or longer); favorites stay
+FLOOR_FALLBACK_OFF_FROM = OVERHAUL_1227_FROM   # 💰 no forced floor play on a day with no unit play (None = the 10/29 fallback)
+OPP_OUT_SURE_FROM = OVERHAUL_1227_FROM       # 🩹 the OTHER side's "out" lifts our read only when it is SURE (None = off)
+OPP_OUT_SURE_LEAGUES = ("nfl",)              #    where the feed's lone "out" was measured wrong: theirs played 6 of 15
+
+
+def core_off(c):
+    """🎯 (12/27) '' or why this side is off the board from CORE_FROM: a football side (moneyline or spread, either
+    side), an NBA moneyline dog. Totals, hockey, college hoops (the spread stack play too) and NBA favorites are never
+    touched; a game before the date or a side with no start reads '' (the old board)."""
+    mk = c.get("market", "ml")
+    if not CORE_FROM or mk not in ("ml", "spread") or (pt_day(c) or "") < CORE_FROM:
+        return ""
+    lg = c.get("league")
+    if lg in CORE_ML_OFF:
+        return "football sides are off the board (12/27)"
+    if mk != "ml":
+        return ""
+    if lg in CORE_DOG_OFF and (c.get("odds") or 0) >= 100:
+        return "NBA moneyline dogs are off the board (12/27)"
+    return ""
+
+
+def core_board(cands, say=print):
+    """🎯 (12/27) the board's rows without the sides THE CORE BOARD turns off (core_off). One log line a call."""
+    out, n = [], {}
+    for c in cands or []:
+        why = core_off(c)
+        if why:
+            n[why] = n.get(why, 0) + 1
+            continue
+        out.append(c)
+    if n and say:
+        say("   🎯 the core board: " + "; ".join(f"{k} - {v} side{'s' if v != 1 else ''}" for k, v in sorted(n.items())))
+    return out
+
+
+def floor_fallback_off(iso):
+    """💰 (12/27) is the floor's forced play - a dog the floor turns away, or a dog score under 0, posted only so the
+    day has one unit play - OFF for the board of `iso`?"""
+    return bool(FLOOR_FALLBACK_OFF_FROM and (iso or "") >= FLOOR_FALLBACK_OFF_FROM)
+
+
+def out_is_sure(lg, g, side, row):
+    """🩹 (12/27) is this man's "out" a word the read may lean on when he is on the OTHER team? Yes when he is on a
+    long list (injured reserve / suspended / out for the season), when the official report has him out, or when two
+    sources do. The injury feed's lone short-term "out" / "doubtful" is NOT: on our NFL cards those men played 6 of 15
+    (12/26 daily S2) - each one a named reason for the pick."""
+    st = str(row[2] if len(row) > 2 else "").lower()
+    if any(x in st for x in sd.LONG_OUT):
+        return True
+    try:
+        src = sd.sources_of(lg, g[side], g.get(side + "_name"), row[0])
+    except Exception:                                        # noqa: BLE001 - no source book = the feed's word alone
+        src = {}
+    outs = [k for k, v in (src or {}).items() if sd.status_class(v) == "out"]
+    return "official" in outs or len(outs) >= 2
+
+
+def opp_out_soft(g, side, injuries):
+    """🩹 (12/27) the men on `side`'s injury list whose short-term "out" is NOT sure (out_is_sure) - the ones the team
+    across may not lean on. [] outside OPP_OUT_SURE_LEAGUES, before OPP_OUT_SURE_FROM, or with no report."""
+    lg = g.get("league")
+    if not OPP_OUT_SURE_FROM or lg not in OPP_OUT_SURE_LEAGUES or (pt_day(g) or "") < OPP_OUT_SURE_FROM:
+        return []
+    inj = (injuries or {}).get(lg)
+    if not inj:
+        return []
+    return [r[0] for r in sd.team_injuries(inj, g[side], g.get(side + "_name")) if not out_is_sure(lg, g, side, r)]
+
+
+def sure_injuries(injuries, g, side, soft):
+    """🩹 (12/27) the injury report with `side`'s unsure men (names in `soft`) taken off - what the team ACROSS may
+    read. A copy: the report itself is never changed."""
+    lg = g.get("league")
+    inj = (injuries or {}).get(lg)
+    if not inj or not soft:
+        return injuries
+    rows = sd._team_rows(inj, g[side], g.get(side + "_name"))
+    drop = {sd._plain(n_) for n_ in soft}
+    new = dict(inj)
+    for k, v in inj.items():
+        if v is rows:
+            new[k] = [r for r in rows if sd._plain(r[0]) not in drop]
+    return {**injuries, lg: new}
 
 
 def second_night_opens(c):
@@ -12069,6 +12223,8 @@ def post_board(games, model, picks, now, day, force=False):
     all_cands = relist_hold(second_night_hold(all_cands, now, model, say=None), games, now, seen=relist_seen_)   # a game
     #                                                          ESPN re-listed with the prices left in their slots takes
     #                                                          no new play until a second source confirms them by team
+    cands = core_board(cands)                                # 🎯 12/27 THE PROFIT OVERHAUL: football moneylines and NBA
+    all_cands = core_board(all_cands, say=None)              # moneyline dogs are off the board (the tracker logged them above)
     settled = [c for c in cands if not c["waiting"]]
     elo = None
     used = {t for p in picks if p["date"] == iso for l in p["legs"] for t in l.get("bd_tags", [])}   # the board's memory
@@ -12344,6 +12500,11 @@ def post_board(games, model, picks, now, day, force=False):
                 break
             if c["waiting"] and not (kind == "lean" and not waiting_on(games[c["game_id"]], injuries, maybe=False)):
                 continue                                     # (a lean waits only on a verified starter - 10/2)
+            if kind == "floor" and floor_fallback_off(iso) and (c.get("floor_fallback") or (
+                    c.get("floor_score") if c.get("floor_score") is not None else -99) < FLOOR_SECOND_SCORE):
+                print(f"   floor: {c.get('team')} {c.get('odds')} sits out - "     # 💰 12/27: no forced play on a thin day
+                      f"{c.get('floor_fallback') or 'a dog score under ' + format(FLOOR_SECOND_SCORE, 'g')} (no fallback play from 12/28)")
+                continue
             if kind == "floor" and c.get("floor_fallback") and iso >= FLOOR_V2_FROM:   # 💰 10/29 (night): a dog that sits
                 if unit_plays_today(picks, iso) >= FLOOR_FALLBACK_MIN:   # out the floor goes up only so the day has ONE
                     print(f"   floor: {c.get('team')} {c.get('odds')} sits out - {c['floor_fallback']}")   # unit play

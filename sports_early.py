@@ -597,6 +597,17 @@ def exam_honest(c, games, model, injuries, now, cache=None):
     return ok
 
 
+def core_off(c):
+    """🎯 (12/27 THE PROFIT OVERHAUL) '' or why an early SIDE play is off: the board's own rule (sports.core_off - a
+    football side, an NBA moneyline dog, a game on / after sports.CORE_FROM). A total never; the college hoops
+    night-before stack play (a hoops spread) is not football and is never touched."""
+    try:
+        import sports
+        return sports.core_off(c)
+    except Exception:                                # noqa: BLE001 - a check that can't run stops nothing
+        return ""
+
+
 def one_voice(c, games, model, injuries, now, cache=None):
     """🗣️ May this early play post? True for a total and for a game before ONE_VOICE_FROM (the old rule); else only
     when the main read is at or over what the price needs. Stamps the play with the two numbers (c['main'],
@@ -640,6 +651,8 @@ def post(games, model, now=None, injuries=None, trap=None, path=None, ping=None,
             continue                                 # one early dog per game, posted = final
         if spot_off(c.get("spot"), c.get("start")) or spot_quit(st, c.get("spot")):
             continue                                 # ⏸️ a paused spot (the owner, 10/14) / a quit one never posts
+        if core_off(c):
+            continue                                 # 🎯 12/27 THE PROFIT OVERHAUL: off the board = off the early box
         if not early_ok(c, games, injuries, now):
             continue
         if not one_voice(c, games, model, injuries, now, voice):

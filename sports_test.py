@@ -38332,6 +38332,171 @@ def test_daily_1226_a_posted_leg_keeps_the_injury_feeds_own_row_on_every_man_it_
         sd.INJ_NOTES.update(keep)
 
 
+def _overhaul_1227_on():
+    """(the suite runs the older tests with the 12/27 switches off - they check the boards written before; these
+    tests switch them on to the shipped date and put them back)"""
+    keep = (sports.CORE_FROM, sports.FLOOR_FALLBACK_OFF_FROM, sports.OPP_OUT_SURE_FROM)
+    sports.CORE_FROM = sports.FLOOR_FALLBACK_OFF_FROM = sports.OPP_OUT_SURE_FROM = sports.OVERHAUL_1227_FROM
+    return keep
+
+
+def test_overhaul_1227_the_core_board_takes_no_football_moneyline_and_no_nba_dog_from_the_12_28_games():
+    """12/27 - THE PROFIT OVERHAUL (results/studies/overhaul_1227): since 10/25 the board's football moneylines went
+    11-40-1 where the prices expected 19.7 wins and its NBA moneyline dogs 10-22 where they expected 12.7 - both beat
+    the close by under a point and pay two points of vig, and the reads behind them show nothing against the close
+    this season. From the 12/28 Pacific games a football side (moneyline or spread) and an NBA moneyline dog are off
+    the board and off the early box; hockey, college hoops, NBA favorites, the hoops spread stack and every total stay; the
+    tracker logs every side BEFORE the board drops it. None = the old board."""
+    import inspect
+    import sports_early
+    src = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "sports.py"), encoding="utf-8").read()
+    assert 'OVERHAUL_1227_FROM = "2026-12-28"' in src and "CORE_FROM = OVERHAUL_1227_FROM " in src       # the shipped date
+    assert sports.CORE_ML_OFF == ("nfl", "ncaaf") and sports.CORE_DOG_OFF == ("nba",)
+    keep = _overhaul_1227_on()
+    try:
+        def c(team, odds, league, market="ml", start="2026-12-29T01:00Z"):
+            return {**_cand(team, odds, 0.5, market=market, league=league), "team": team, "start": start}
+        off = [c("Packers", -130, "nfl"), c("Bears", 120, "nfl"), c("Army", 140, "ncaaf"), c("Duke", -140, "ncaaf"),
+               c("Bears", -110, "nfl", market="spread"), c("Jazz", 150, "nba")]            # (the night pick's spread too)
+        on = [c("Celtics", -140, "nba"), c("Flames", 120, "nhl"), c("Bruins", -130, "nhl"), c("Niagara", 110, "ncaab"),
+              c("Buffalo", -110, "ncaab", market="spread"), c("Jazz", -110, "nba", market="total"), c("Bears", -110, "nfl", market="total"),
+              c("Jazz", -110, "nba", market="spread"),
+              c("Bears", 120, "nfl", start="2026-12-28T01:00Z"),               # 5 PM PT on 12/27 - the day before the rule
+              c("Jazz", 150, "nba", start="2026-12-28T03:00Z")]
+        assert all(sports.core_off(x) for x in off) and not any(sports.core_off(x) for x in on)
+        assert "football" in sports.core_off(off[0]) and "NBA moneyline dogs" in sports.core_off(off[5])
+        said = []
+        assert sports.core_board(off + on, say=said.append) == on
+        assert len(said) == 1 and "the core board" in said[0] and "5 sides" in said[0] and "1 side" in said[0]
+        assert sports.core_board(on, say=said.append) == on and len(said) == 1          # nothing off = nothing said
+        # the early box asks the same rule for a side play; a total (the Europe under, the overs) never
+        assert sports_early.core_off({"league": "nfl", "market": "ml", "odds": 130, "start": "2026-12-29T01:00Z", "spot": "bye"})
+        assert sports_early.core_off({"league": "nba", "market": "ml", "odds": 120, "start": "2026-12-29T01:00Z", "spot": "nba_open"})
+        assert not sports_early.core_off({"league": "nba", "market": "ml", "odds": -120, "start": "2026-12-29T01:00Z", "spot": "nba_open"})
+        assert not sports_early.core_off({"league": "nfl", "market": "total", "odds": -110, "start": "2026-12-29T01:00Z"})
+        assert "if core_off(c):" in inspect.getsource(sports_early.post)
+        # the board drops them AFTER the tracker has logged every side and after the holds, before anything is picked
+        pb = inspect.getsource(sports.post_board)
+        assert pb.index("sports_leads.log(iso, cands") < pb.index("second_night_hold(cands, now, model)") \
+            < pb.index("cands = core_board(cands)") < pb.index("settled = [c for c in cands")
+        assert "all_cands = core_board(all_cands, say=None)" in pb                       # the night pick's pool too
+        sports.CORE_FROM = None
+        assert not any(sports.core_off(x) for x in off) and sports.core_board(off + on, say=said.append) == off + on
+    finally:
+        sports.CORE_FROM, sports.FLOOR_FALLBACK_OFF_FROM, sports.OPP_OUT_SURE_FROM = keep
+
+
+def test_overhaul_1227_the_floor_never_forces_a_play_on_a_thin_day_from_the_12_28_games():
+    """12/27 - THE PROFIT OVERHAUL: the floor's fallback (a dog the floor's own rules turn away, or a dog score under
+    0, posted only "so the day has one unit play") is a coin that pays the vig - its replay pool 52-63, +0.2%, the 11/20
+    thin-day study the same - so from the 12/28 board it does not post: a day with no real play posts none. This
+    changes the owner's 11/4 "plays every day" rule (Fable's call, 12/27). The regular floor play is untouched."""
+    import inspect
+    src = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "sports.py"), encoding="utf-8").read()
+    assert "FLOOR_FALLBACK_OFF_FROM = OVERHAUL_1227_FROM " in src
+    keep = _overhaul_1227_on()
+    try:
+        assert sports.floor_fallback_off("2026-12-28") and sports.floor_fallback_off("2027-01-05")
+        assert not sports.floor_fallback_off("2026-12-27") and not sports.floor_fallback_off("")
+        pb = inspect.getsource(sports.post_board)
+        new = 'if kind == "floor" and floor_fallback_off(iso) and (c.get("floor_fallback") or ('
+        old = 'if kind == "floor" and c.get("floor_fallback") and iso >= FLOOR_V2_FROM:'
+        assert new in pb and pb.index(new) < pb.index(old)       # asked first: the skipped dog and the dog under 0 sit out
+        cut = pb[pb.index(new):pb.index(old)]
+        assert "FLOOR_SECOND_SCORE" in cut and "continue" in cut and "no fallback play from 12/28" in cut
+        # the floor's own list is unchanged: the dogs it likes first, the ones it turns away flagged behind them
+        a = {**_cand("a", 120, 0.44, league="nhl"), "edge_own": -0.02}
+        b = {**_cand("b", 140, 0.40, league="ncaaf"), "edge_own": -0.02}
+        k = (sports.dog_score, sports.fighting)
+        try:
+            sports.dog_score = lambda c: 4.0
+            sports.fighting = lambda c: False
+            got = sports.floor_plays([a, b], set())
+        finally:
+            sports.dog_score, sports.fighting = k
+        assert [c["game_id"] for c in got] == ["a", "b"] and not got[0].get("floor_fallback") and got[1].get("floor_fallback")
+        sports.FLOOR_FALLBACK_OFF_FROM = None
+        assert not sports.floor_fallback_off("2026-12-28")
+    finally:
+        sports.CORE_FROM, sports.FLOOR_FALLBACK_OFF_FROM, sports.OPP_OUT_SURE_FROM = keep
+
+
+def test_overhaul_1227_an_unsure_out_on_the_other_side_lifts_nobody_from_the_12_28_games():
+    """12/27 - THE PROFIT OVERHAUL, the injury leak (12/26 daily S2: on our NFL cards the men the feed alone had OUT
+    for the OTHER team played 6 of 15 - Charbonnet and Jobe on the Rams +166 card - and ours sat 10 of 10; the legs
+    whose named reason was the other side's injuries went 5-13-1 outside hockey). From the 12/28 games, in the NFL, a
+    man on the other team whose short-term "out" is the feed's word alone gives our side nothing: no points on our own
+    read, no "opponent missing key players" / "more banged-up side" reason. An out is SURE on a long list (injured
+    reserve), on the official report, or on two sources. Our own men out still count in full."""
+    import sports_absences
+    g0 = {"league": "nfl", "home": "1", "away": "2", "home_name": "Seahawks", "away_name": "Rams", "start": "2026-12-29T01:15Z"}
+    row = ("Zach Charbonnet", "RB", "Out")
+    keep = _overhaul_1227_on()
+    keep_src = dict(sd.INJ_SRC)
+    try:
+        sd.INJ_SRC.clear()
+        sd.INJ_SRC["nfl"] = {"1": [["Zach Charbonnet", {"espn": "Out"}]]}
+        assert sports.OPP_OUT_SURE_LEAGUES == ("nfl",)
+        assert not sports.out_is_sure("nfl", g0, "home", row)                              # the feed alone: not sure
+        assert sports.out_is_sure("nfl", g0, "home", ("Zach Charbonnet", "RB", "Injured Reserve"))
+        sd.INJ_SRC["nfl"] = {"1": [["Zach Charbonnet", {"espn": "Out", "rotowire": "Out"}]]}
+        assert sports.out_is_sure("nfl", g0, "home", row)                                  # two sources
+        sd.INJ_SRC["nfl"] = {"1": [["Zach Charbonnet", {"official": "Out"}]]}
+        assert sports.out_is_sure("nfl", g0, "home", row)                                  # the official report
+        sd.INJ_SRC["nfl"] = {"1": [["Zach Charbonnet", {"espn": "Out", "rotowire": "Questionable"}]]}
+        assert not sports.out_is_sure("nfl", g0, "home", row)                              # one out, one questionable
+        sd.INJ_SRC["nfl"] = {"1": [["Zach Charbonnet", {"espn": "Out"}]]}
+        inj = {"nfl": {"1": [row, ("Sure Man", "WR", "Injured Reserve")], "2": [("Our Man", "CB", "Out")]}}
+        assert sports.opp_out_soft(g0, "home", inj) == ["Zach Charbonnet"]
+        assert sports.opp_out_soft({**g0, "start": "2026-12-27T21:00Z"}, "home", inj) == []    # before the date
+        assert sports.opp_out_soft({**g0, "league": "nhl"}, "home", {"nhl": inj["nfl"]}) == []  # the NFL only
+        got = sports.sure_injuries(inj, g0, "home", ["Zach Charbonnet"])
+        assert got["nfl"]["1"] == [("Sure Man", "WR", "Injured Reserve")] and got["nfl"]["2"] == inj["nfl"]["2"]
+        assert inj["nfl"]["1"][0] == row                                                   # the report itself is never changed
+        # through the board: the same game with the feed's lone "out" across - the day before and from 12/28
+        games, _ = fake_league("nfl")
+        model = {"params": {"nfl": {**sm.tune(games, "nfl", day="2026-12-20"), "trust": 1.0, "cal": 0.0, "hdog": 0.0, "move_w": 0.0}}, "log": []}
+        last = max(games.values(), key=lambda g: g["start"])
+        k2 = (sports_absences.penalty, sports.early_trust, sports.out_count, sports.waiting_on, sports.hurt, sports.depth_weighed,
+              sports.absence_share)
+        out = {}
+        try:
+            has = lambda inj_, g, side: any(r[0] == "Zach Charbonnet" for r in sd._team_rows((inj_ or {}).get("nfl"), g[side], g[side + "_name"]))   # noqa: E731
+            sports_absences.penalty = lambda gm, g, side, inj_, skip_qb=False: (0.03, ["RB Zach Charbonnet"]) if has(inj_, g, side) else (0.0, [])
+            sports.out_count = lambda g, side, inj_: 2 if has(inj_, g, side) else 0
+            sports.early_trust = lambda *a, **k: 1.0
+            sports.waiting_on = lambda *a, **k: []
+            sports.hurt = lambda *a, **k: []
+            sports.depth_weighed = lambda g, side: True
+            sports.absence_share = lambda lg, params, day="": 1.0
+            for day in ("2026-12-27", "2026-12-28"):
+                g = {**last, "id": "nfl:soft", "status": "pre", "home_score": "", "away_score": "", "start": f"{day}T21:25Z",
+                     "ml_home": "-140", "ml_away": "120", "ml_home_open": "-140", "ml_away_open": "120", "stype": "2"}
+                gs = {**games, g["id"]: g}
+                sd.INJ_SRC["nfl"] = {str(g["home"]): [["Zach Charbonnet", {"espn": "Out"}]]}
+                now = datetime.strptime(f"{day}T16:00", "%Y-%m-%dT%H:%M").replace(tzinfo=timezone.utc)
+                cs = [c for c in sports.candidates(gs, model, now, now.astimezone(sports.PT).date(), {"nfl": {g["home"]: [row]}})
+                      if c["game_id"] == "nfl:soft" and c["market"] == "ml"]
+                out[day] = {c["side"]: c for c in cs}
+        finally:
+            (sports_absences.penalty, sports.early_trust, sports.out_count, sports.waiting_on, sports.hurt, sports.depth_weighed,
+             sports.absence_share) = k2
+        own = lambda c: (c["edge_own"] + 1) / c["dec"]                                     # noqa: E731
+        before, after = out["2026-12-27"], out["2026-12-28"]
+        assert any("opponent missing key players: RB Zach Charbonnet" in r for r in before["away"]["reasons"])
+        assert any("more banged-up side" in r for r in before["away"]["reasons"])
+        assert not any("Charbonnet" in str(r) or "banged-up" in str(r) for r in after["away"]["reasons"])   # no reason of ours
+        assert after["away"]["opp_out_soft"] == ["Zach Charbonnet"] and after["away"]["soft_lift"] >= 4.9   # 3 + 2 regulars' worth
+        assert abs((own(before["away"]) - own(after["away"])) * 100 - after["away"]["soft_lift"]) < 0.2     # the lift came back off
+        assert abs(own(after["home"]) - own(before["home"])) < 1e-6                        # their OWN read still counts him out
+        assert after["home"].get("absent") == ["RB Zach Charbonnet"]                        # the card still knows who's listed
+        assert "soft_lift" not in before["away"] and "opp_out_soft" not in before["away"]
+    finally:
+        sd.INJ_SRC.clear()
+        sd.INJ_SRC.update(keep_src)
+        sports.CORE_FROM, sports.FLOOR_FALLBACK_OFF_FROM, sports.OPP_OUT_SURE_FROM = keep
+
+
 if __name__ == "__main__":
     os.environ.pop("ODDS_API_KEY", None)                 # (11/2: tests never spend the owner's Odds API credits)
     import sports_http as _sh
@@ -38366,6 +38531,9 @@ if __name__ == "__main__":
     import sports_starters               # (11/19: never the real snap-count file, never a real download)
     sports_starters.PATH = os.path.join(tempfile.mkdtemp(), "nfl_snaps.json")
     sports_starters.ON[0] = False
+    sports.CORE_FROM = sports.FLOOR_FALLBACK_OFF_FROM = sports.OPP_OUT_SURE_FROM = None   # (12/27 THE PROFIT OVERHAUL:
+    #   the older tests build boards with football moneylines / NBA dogs / the floor's fallback on whatever day they
+    #   run; test_overhaul_1227_* switch the three on to the shipped date and check them)
     sports.LEANS_GONE = False            # (11/16: leans are OFF in the engine - the older tests check the lean mechanics
     #                                      written before; test_owner_1116_leans_* switches it on and checks it's all gone)
     import sports_players as _spl                        # (10/2: only a VERIFIED starter is key; the older tests list
