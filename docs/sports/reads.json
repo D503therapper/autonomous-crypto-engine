@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-27T19:59Z",
+ "updated": "2026-12-27T21:40Z",
  "games": [
   {
    "id": "nfl:401873149",
@@ -11,8 +11,8 @@
    "away": "Browns",
    "home": "Ravens",
    "h1": null,
-   "why": "started",
-   "done": false,
+   "why": "final",
+   "done": true,
    "board": null,
    "lean": null
   },
@@ -26,8 +26,8 @@
    "away": "Buccaneers",
    "home": "Falcons",
    "h1": null,
-   "why": "started",
-   "done": false,
+   "why": "final",
+   "done": true,
    "board": null,
    "lean": null
   },
@@ -41,8 +41,8 @@
    "away": "Cardinals",
    "home": "Saints",
    "h1": null,
-   "why": "started",
-   "done": false,
+   "why": "final",
+   "done": true,
    "board": null,
    "lean": null
   },
@@ -56,8 +56,8 @@
    "away": "Chargers",
    "home": "Dolphins",
    "h1": null,
-   "why": "started",
-   "done": false,
+   "why": "final",
+   "done": true,
    "board": null,
    "lean": null
   },
@@ -71,8 +71,8 @@
    "away": "Panthers",
    "home": "Steelers",
    "h1": null,
-   "why": "started",
-   "done": false,
+   "why": "final",
+   "done": true,
    "board": null,
    "lean": null
   },
@@ -86,8 +86,8 @@
    "away": "Patriots",
    "home": "Jets",
    "h1": null,
-   "why": "started",
-   "done": false,
+   "why": "final",
+   "done": true,
    "board": null,
    "lean": null
   },
@@ -101,6 +101,81 @@
    "away": "Cleary",
    "home": "Duquesne",
    "h1": null,
+   "why": "final",
+   "done": true,
+   "board": null,
+   "lean": null
+  },
+  {
+   "id": "nhl:401893005",
+   "league": "nhl",
+   "emoji": "\ud83c\udfd2",
+   "sport": "NHL",
+   "season": "regular season",
+   "start": "2026-12-27T20:00Z",
+   "away": "Flyers",
+   "home": "Blackhawks",
+   "h1": null,
+   "why": "started",
+   "done": false,
+   "board": null,
+   "lean": null
+  },
+  {
+   "id": "ncaab:401911260",
+   "league": "ncaab",
+   "emoji": "\ud83c\udfc0",
+   "sport": "College Basketball",
+   "season": "regular season",
+   "start": "2026-12-27T20:00Z",
+   "away": "Missouri Bapt",
+   "home": "Saint Louis",
+   "h1": null,
+   "why": "started",
+   "done": false,
+   "board": null,
+   "lean": null
+  },
+  {
+   "id": "ncaab:401928799",
+   "league": "ncaab",
+   "emoji": "\ud83c\udfc0",
+   "sport": "College Basketball",
+   "season": "regular season",
+   "start": "2026-12-27T20:30Z",
+   "away": "Lady of Lake",
+   "home": "Sam Houston",
+   "h1": null,
+   "why": "started",
+   "done": false,
+   "board": null,
+   "lean": null
+  },
+  {
+   "id": "nba:401910195",
+   "league": "nba",
+   "emoji": "\ud83c\udfc0",
+   "sport": "NBA",
+   "season": "regular season",
+   "start": "2026-12-27T20:30Z",
+   "away": "Thunder",
+   "home": "Rockets",
+   "h1": null,
+   "why": "started",
+   "done": false,
+   "board": null,
+   "lean": null
+  },
+  {
+   "id": "ncaab:401920083",
+   "league": "ncaab",
+   "emoji": "\ud83c\udfc0",
+   "sport": "College Basketball",
+   "season": "regular season",
+   "start": "2026-12-27T21:00Z",
+   "away": "McDaniel",
+   "home": "George Mason",
+   "h1": null,
    "why": "started",
    "done": false,
    "board": null,
@@ -110,90 +185,56 @@
    "id": "nfl:401873152",
    "league": "nfl",
    "emoji": "\ud83c\udfc8",
-   "h1": {
-    "team": "Raiders",
-    "p": 0.508,
-    "tie": 0.039,
-    "name": "1st half"
-   },
    "sport": "NFL",
    "season": "regular season",
    "start": "2026-12-27T21:05Z",
    "away": "Titans",
    "home": "Raiders",
+   "h1": null,
    "why": "on_board",
+   "done": false,
    "board": "play",
    "lean": {
-    "team": "Raiders",
-    "opp": "Titans",
+    "team": "Titans",
+    "opp": "Raiders",
     "market": "ml",
     "line": null,
-    "odds": -151,
-    "p": 0.541,
-    "win_p": 0.541,
+    "odds": 131,
+    "p": 0.434,
+    "win_p": 0.434,
     "reasons": [
-     "the stronger team"
-    ]
+     "opponent the more banged-up side: 2 regulars out to 1 for us"
+    ],
+    "result": null
    }
   },
   {
    "id": "nfl:401873153",
    "league": "nfl",
    "emoji": "\ud83c\udfc8",
-   "h1": {
-    "team": "49ers",
-    "p": 0.594,
-    "tie": 0.037,
-    "name": "1st half"
-   },
    "sport": "NFL",
    "season": "regular season",
    "start": "2026-12-27T21:25Z",
    "away": "49ers",
    "home": "Chiefs",
+   "h1": null,
    "why": "on_board",
+   "done": false,
    "board": "lock",
    "lean": {
     "team": "49ers",
     "opp": "Chiefs",
     "market": "ml",
     "line": null,
-    "odds": -143,
-    "p": 0.642,
-    "win_p": 0.642,
+    "odds": -149,
+    "p": 0.649,
+    "win_p": 0.649,
     "reasons": [
      "the stronger team",
      "better QB play lately",
      "better rested"
-    ]
-   }
-  },
-  {
-   "id": "nhl:401893007",
-   "league": "nhl",
-   "emoji": "\ud83c\udfd2",
-   "h1": {
-    "team": "Blues",
-    "p": 0.374,
-    "tie": 0.299,
-    "name": "1st period"
-   },
-   "sport": "NHL",
-   "season": "regular season",
-   "start": "2026-12-27T22:00Z",
-   "away": "Rangers",
-   "home": "Blues",
-   "why": "no_value",
-   "board": null,
-   "lean": {
-    "team": "Rangers",
-    "opp": "Blues",
-    "market": "spread",
-    "line": 1.5,
-    "odds": -225,
-    "p": 0.672,
-    "win_p": 0.453,
-    "reasons": []
+    ],
+    "result": null
    }
   },
   {
@@ -295,7 +336,7 @@
    "emoji": "\ud83c\udfc0",
    "h1": {
     "team": "Knicks",
-    "p": 0.664,
+    "p": 0.66,
     "tie": 0.033,
     "name": "1st half"
    },
@@ -313,7 +354,7 @@
     "line": -10.5,
     "odds": -114,
     "p": 0.5,
-    "win_p": 0.759,
+    "win_p": 0.754,
     "reasons": [
      "the stronger team",
      "opponent on a back-to-back",
@@ -419,7 +460,7 @@
    "emoji": "\ud83c\udfc0",
    "h1": {
     "team": "Spurs",
-    "p": 0.57,
+    "p": 0.548,
     "tie": 0.036,
     "name": "1st half"
    },
@@ -435,9 +476,9 @@
     "opp": "Hawks",
     "market": "ml",
     "line": null,
-    "odds": -191,
-    "p": 0.631,
-    "win_p": 0.631,
+    "odds": -166,
+    "p": 0.6,
+    "win_p": 0.6,
     "reasons": [
      "the stronger team",
      "opponent on a back-to-back"
@@ -482,7 +523,7 @@
    "emoji": "\ud83c\udfd2",
    "h1": {
     "team": "Stars",
-    "p": 0.395,
+    "p": 0.394,
     "tie": 0.298,
     "name": "1st period"
    },
@@ -510,7 +551,7 @@
    "emoji": "\ud83c\udfc0",
    "h1": {
     "team": "Pistons",
-    "p": 0.496,
+    "p": 0.492,
     "tie": 0.037,
     "name": "1st half"
    },
@@ -526,9 +567,9 @@
     "opp": "Trail Blazers",
     "market": "ml",
     "line": null,
-    "odds": -124,
-    "p": 0.521,
-    "win_p": 0.521,
+    "odds": -120,
+    "p": 0.515,
+    "win_p": 0.515,
     "reasons": [
      "the stronger team"
     ]
@@ -571,8 +612,8 @@
    "emoji": "\ud83c\udfc0",
    "h1": {
     "team": "Nuggets",
-    "p": 0.663,
-    "tie": 0.033,
+    "p": 0.682,
+    "tie": 0.032,
     "name": "1st half"
    },
    "sport": "NBA",
@@ -586,14 +627,14 @@
     "team": "Nuggets",
     "opp": "Pacers",
     "market": "spread",
-    "line": -10.5,
-    "odds": -115,
+    "line": -11.5,
+    "odds": -111,
     "p": 0.5,
-    "win_p": 0.759,
+    "win_p": 0.783,
     "reasons": [
      "the stronger team",
-     "opponent on a back-to-back",
-     "altitude edge"
+     "sharp money moving this way",
+     "opponent on a back-to-back"
     ]
    }
   },
@@ -603,7 +644,7 @@
    "emoji": "\ud83c\udfc8",
    "h1": {
     "team": "Jaguars",
-    "p": 0.601,
+    "p": 0.595,
     "tie": 0.037,
     "name": "1st half"
    },
@@ -619,9 +660,9 @@
     "opp": "Cowboys",
     "market": "ml",
     "line": null,
-    "odds": -179,
-    "p": 0.652,
-    "win_p": 0.652,
+    "odds": -174,
+    "p": 0.643,
+    "win_p": 0.643,
     "reasons": [
      "the stronger team"
     ]
@@ -664,7 +705,7 @@
    "emoji": "\ud83c\udfc0",
    "h1": {
     "team": "76ers",
-    "p": 0.671,
+    "p": 0.672,
     "tie": 0.033,
     "name": "1st half"
    },
@@ -680,9 +721,9 @@
     "opp": "Clippers",
     "market": "spread",
     "line": -9.5,
-    "odds": -107,
+    "odds": -114,
     "p": 0.5,
-    "win_p": 0.766,
+    "win_p": 0.767,
     "reasons": [
      "the stronger team",
      "opponent on a back-to-back",
@@ -819,7 +860,7 @@
    "emoji": "\ud83c\udfc8",
    "h1": {
     "team": "Arizona",
-    "p": 0.645,
+    "p": 0.65,
     "tie": 0.031,
     "name": "1st half"
    },
@@ -837,7 +878,7 @@
     "line": -9.5,
     "odds": -110,
     "p": 0.504,
-    "win_p": 0.693,
+    "win_p": 0.699,
     "reasons": [
      "the stronger team",
      "sharp money moving this way",
@@ -1041,9 +1082,9 @@
     "team": "Campbell",
     "opp": "Mississippi St",
     "market": "spread",
-    "line": 16.5,
-    "odds": -110,
-    "p": 0.537,
+    "line": 17.5,
+    "odds": -115,
+    "p": 0.542,
     "win_p": 0.05,
     "reasons": []
    }
@@ -1113,8 +1154,8 @@
    "emoji": "\ud83c\udfd2",
    "h1": {
     "team": "Jets",
-    "p": 0.381,
-    "tie": 0.299,
+    "p": 0.385,
+    "tie": 0.298,
     "name": "1st period"
    },
    "sport": "NHL",
@@ -1130,8 +1171,8 @@
     "market": "spread",
     "line": 1.5,
     "odds": -198,
-    "p": 0.659,
-    "win_p": 0.441,
+    "p": 0.65,
+    "win_p": 0.433,
     "reasons": []
    }
   },

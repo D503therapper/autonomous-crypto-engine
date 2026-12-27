@@ -1,30 +1,43 @@
 {
- "at": "2026-12-27T19:59Z",
+ "at": "2026-12-27T21:38Z",
  "fixes": [],
- "problems": [],
+ "problems": [
+  "sources down (the backups took over): betrivers:nfl:1028825154 HTTP 404"
+ ],
  "ok": [
-  "live watcher fresh (21s)",
+  "live watcher fresh (111s)",
   "every finished pick graded",
   "scores route up (200)",
   "question box answers",
-  "card audit: 3 live cards, 37 lines - nothing false, outdated or senseless",
+  "card audit: 2 live cards, 24 lines - nothing false, outdated or senseless",
   "double check: 15 injury / starter / price claims on 3 live cards - 6 confirmed by a second source, 9 single-sourced, 0 waiting on a game-day word \u00b7 single: 49ers card (2026-12-27): Isaac Guerendo out - only ESPN says so; Trail Blazers card (2026-12-27): Robert Williams III out - only ESPN says so; Trail Blazers card (2026-12-27): Damian Lillard out - only ESPN says so; Trail Blazers card (2026-12-27): Vit Krejci out - only ESPN says so",
-  "card quality: 100/100 on 3 live cards (bad lines the write-up put on them: 0, thin cards: 0, fact lines a card: 7.7, unit cards under the floor: 0)",
+  "card quality: 100/100 on 2 live cards (bad lines the write-up put on them: 0, thin cards: 0, fact lines a card: 8.0, unit cards under the floor: 0)",
   "slate check: all 32 of today's games named, priced and looked at",
   "no failed workflows",
   "alerts: engine key works",
   "tennis live prices: 0 live lines, 0 fresh",
-  "all 2 backup sources answering",
   "every live bet today saved",
   "every upcoming game has its real teams",
-  "studies ran 2h ago",
-  "simulator ran 2h ago",
-  "engine ran 29 min ago",
+  "studies ran 4h ago",
+  "simulator ran 3h ago",
+  "engine ran 33 min ago",
   "pacer running",
   "tennis slate on time",
   "main board up"
  ],
  "history": [
+  {
+   "at": "2026-12-27T21:38Z",
+   "fixes": [],
+   "problems": [
+    "sources down (the backups took over): betrivers:nfl:1028825154 HTTP 404"
+   ]
+  },
+  {
+   "at": "2026-12-27T21:32Z",
+   "fixes": [],
+   "problems": []
+  },
   {
    "at": "2026-12-27T19:59Z",
    "fixes": [],
@@ -421,16 +434,6 @@
   },
   {
    "at": "2026-12-25T10:14Z",
-   "fixes": [],
-   "problems": []
-  },
-  {
-   "at": "2026-12-25T08:40Z",
-   "fixes": [],
-   "problems": []
-  },
-  {
-   "at": "2026-12-25T07:54Z",
    "fixes": [],
    "problems": []
   }
