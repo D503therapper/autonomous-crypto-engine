@@ -3811,6 +3811,9 @@ def read_of(c):
 
 SOLO_UNITS_FROM = "2026-10-02"   # one-game days: the pick always carries units (the owner, 10/1) - from tomorrow on
 
+GAMEDAY_REREAD_FROM = True   # 🔁 12/27 (the 49ers Lock: "Mike Evans is active ... he's not out" - he was inactive): a
+#   game-day word stuck the first time it was read; now every man not yet confirmed inactive is read again on each run
+#   inside the game-day window and the newest word replaces the old (False = as before).
 SOLO_LEAN_OFF_FROM = "2026-12-25"   # 🚫 12/24 board check: the Eagles +6 (-106) went up at 23:43 UTC as the "one-game
 #   pick" at ½u on a 49% cover read - the bowls had started, Texans @ Eagles was the last game left, and the one-game-day
 #   path still fell back to "the side likeliest to win (a lean)" and sized it like a unit play. Leans are out of
@@ -13270,7 +13273,10 @@ def fresh_card_facts(games, legs, injuries):
             for nm, c in (leg.get("rep_status") or {}).items():
                 if c in ("q", "out") and (c == "q" or nm not in watch):
                     watch[nm] = (sides_.get(nm) or (watch.get(nm) or (None,))[0], c)
-            todo = [nm for nm in watch if nm and nm not in gday and (nm not in stale or watch[nm][1] == "q")]
+            todo = [nm for nm in watch if nm and (nm not in gday or (GAMEDAY_REREAD_FROM and gday.get(nm) != "inactive"))
+                    and (nm not in stale or watch[nm][1] == "q" or nm in gday)]   # (🔁 12/27: a man the game-day read
+            #   called active is read again while the window is open - the newest word wins; Mike Evans read "active"
+            #   off a list filed early, then sat)
             if todo and leg.get("side") in ("home", "away") and sports_gameday.due(g):
                 got = sports_gameday.read(g)
                 the_ = "the " if leg["league"] in sd.PRO else ""
@@ -13285,11 +13291,19 @@ def fresh_card_facts(games, legs, injuries):
                             break
                     if not w_:
                         continue
+                    if gday.get(nm) == w_:
+                        continue                             # (the same word again: nothing new)
+                    flipped = nm in gday                     # (🔁 12/27: an earlier game-day word is being corrected)
                     gday[nm] = w_
                     tn = g[side_ + "_name"]
                     if w_ == "inactive":
-                        if was_ == "out":
+                        if was_ == "out" and not flipped:
                             continue                         # (listed out and on the inactives list: confirmed)
+                        if was_ == "out" and flipped:        # (the earlier "active" line was wrong: take it off,
+                            fresh = [x for x in fresh if f"Update: {nm} is " not in x] + \
+                                [f"🔄 Update: {nm} is inactive for {the_}{tn} - he's out."]
+                            rs_[nm] = "out"
+                            continue
                         msg = f"🔄 Update: {nm} is OUT now for {the_}{tn}."
                         rs_[nm] = "out"
                     else:

@@ -38656,6 +38656,40 @@ def test_daily_1227_board_check_a_suspended_coach_is_no_hold_on_who_plays():
         sports.LAST_STARTS.update(keep_ls)
 
 
+
+def test_board_1227_the_nfl_inactives_list_speaks_only_once_filed_and_the_newest_word_wins():
+    """12/27, the owner: "My buddy says that Mike Evans is out. The engine says he's in." The 49ers Lock card said
+    "Mike Evans is active for the 49ers - he's not out": the 19:40 UTC read of the 21:25 game came 105 minutes out, before
+    the NFL filed its inactives (90 minutes before kickoff), when only a few men carried didNotPlay - everyone else read
+    "active", and the word stuck. The roster now speaks only from ROSTER_FROM_MIN minutes out, and a game-day word is
+    read again while the window is open (sports.GAMEDAY_REREAD_FROM)."""
+    import sports_gameday as gd
+    from datetime import datetime, timezone, timedelta
+    start = datetime(2026, 12, 27, 21, 25, tzinfo=timezone.utc)
+    g = {"id": "nfl:1", "league": "nfl", "status": "pre", "start": "2026-12-27T21:25Z", "home": "12", "away": "25"}
+    ent = [{"displayName": f"P{i}", "playerId": i, "didNotPlay": False} for i in range(50)]
+    ent += [{"displayName": "Evans", "playerId": 16737, "didNotPlay": True},
+            {"displayName": "Puni", "playerId": 2, "didNotPlay": True}, {"displayName": "Lenoir", "playerId": 3, "didNotPlay": True}]
+    saved = (gd.GET, gd.ON[0], dict(gd._CACHE), dict(gd._NAMES))
+    try:
+        gd.GET = lambda url: {"entries": ent}
+        gd.ON[0] = False
+        gd._NAMES.clear(); gd._NAMES[("nfl", "2026")] = {"16737": "Mike Evans"}
+        early = start - timedelta(minutes=105)
+        assert not gd.roster_filed(g, early), "105 minutes out the inactives are not filed"
+        gd._CACHE.clear()
+        assert gd.read(g, early) == {}, "no roster word before the list is filed"
+        late = start - timedelta(minutes=60)
+        assert gd.roster_filed(g, late)
+        gd._CACHE.clear()
+        got = gd.read(g, late)
+        assert got and any(w == "inactive" for side in ("home", "away") for w in got[side].values())
+        assert sports.GAMEDAY_REREAD_FROM, "a game-day word is read again while the window is open"
+    finally:
+        gd.GET, gd.ON[0] = saved[0], saved[1]
+        gd._CACHE.clear(); gd._CACHE.update(saved[2]); gd._NAMES.clear(); gd._NAMES.update(saved[3])
+    print("ok test_board_1227_the_nfl_inactives_list_speaks_only_once_filed_and_the_newest_word_wins")
+
 if __name__ == "__main__":
     os.environ.pop("ODDS_API_KEY", None)                 # (11/2: tests never spend the owner's Odds API credits)
     import sports_http as _sh
