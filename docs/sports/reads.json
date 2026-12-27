@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-27T02:28Z",
+ "updated": "2026-12-27T02:31Z",
  "games": [
   {
    "id": "ncaaf:401874417",
@@ -174,8 +174,8 @@
    "away": "Devils",
    "home": "Sabres",
    "h1": null,
-   "why": "started",
-   "done": false,
+   "why": "final",
+   "done": true,
    "board": null,
    "lean": null
   },
@@ -916,8 +916,8 @@
    "emoji": "\ud83c\udfd2",
    "h1": {
     "team": "Devils",
-    "p": 0.423,
-    "tie": 0.294,
+    "p": 0.39,
+    "tie": 0.298,
     "name": "1st period"
    },
    "sport": "NHL",
@@ -925,19 +925,19 @@
    "start": "2026-12-28T00:00Z",
    "away": "Bruins",
    "home": "Devils",
-   "why": "no_value",
+   "why": "tight",
    "board": null,
    "lean": {
-    "team": "Devils",
-    "opp": "Bruins",
-    "market": "ml",
-    "line": null,
-    "odds": -205,
-    "p": 0.648,
-    "win_p": 0.648,
+    "team": "Bruins",
+    "opp": "Devils",
+    "market": "spread",
+    "line": 1.5,
+    "odds": -148,
+    "p": 0.641,
+    "win_p": 0.423,
     "reasons": [
-     "the stronger team",
-     "sharp money moving this way"
+     "opponent on a back-to-back",
+     "proven spot: played yesterday (nba/nhl/ncaab)"
     ]
    }
   },
