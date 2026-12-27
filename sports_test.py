@@ -38497,6 +38497,165 @@ def test_overhaul_1227_an_unsure_out_on_the_other_side_lifts_nobody_from_the_12_
         sports.CORE_FROM, sports.FLOOR_FALLBACK_OFF_FROM, sports.OPP_OUT_SURE_FROM = keep
 
 
+def test_daily_1227_the_early_spots_own_path_asks_the_core_rule_before_a_football_spot_or_an_nba_opening_dog_posts():
+    """12/27 daily studies (the first core board's dry run - results/studies/daily_1227/early_dry.py): the overhaul put
+    THE CORE BOARD's rule on the exam scan's loop of sports_early.post only. The football spots (the bye dog, the Monday
+    night dog, East-West) and the 🏀 NBA opening-line play post on the SPOTS' OWN loop, which never asked - the dry run
+    for the night of 12/27 had Texans +182 at the Packers (the Monday night dog, 1/4) at the pre-post check with the core
+    rule saying "off" and nobody asking. Both loops ask now: a football spot and an NBA opening-line DOG on / after the
+    12/28 Pacific day never post; an NBA opening-line FAVORITE, a total and a game before the date are untouched."""
+    import inspect
+    import json as _j
+    import sports_early as se
+    src = inspect.getsource(se.post)
+    assert src.count("if core_off(c):") == 2                                     # the exam scan's loop AND the spots' loop
+    assert src.index("nba_open_scan(games, st, now, injuries, have)") < src.rindex("if core_off(c):") < src.index("if room <= 0:")
+    row = {"opp": "x", "opp_odds": -170, "fades": [], "score": 0.06, "own": 0.42, "mkt": 0.39, "why": "x", "whys": ["x"]}
+    mnf = {**row, "game_id": "nfl:7", "league": "nfl", "side": "away", "team": "Texans", "odds": 182,
+           "start": "2027-01-05T01:15Z", "spot": "mnf", "spots": ["mnf"]}
+    old = {**mnf, "game_id": "nfl:6", "team": "Titans", "start": "2026-12-28T01:00Z"}       # 5 PM PT on 12/27: before the rule
+    dog = {**row, "game_id": "nba:7", "league": "nba", "side": "home", "team": "Grizzlies", "odds": 146,
+           "start": "2026-12-30T01:00Z", "spot": "nba_open", "spots": ["nba_open"], "date": "2026-12-29"}
+    fav = {**dog, "game_id": "nba:8", "team": "Celtics", "odds": -120, "opp_odds": 100}
+    tot = {"game_id": "nfl:7", "league": "nfl", "market": "total", "side": "under", "line": 41.5, "odds": -110,
+           "start": "2027-01-05T01:15Z", "spot": "euro_under", "spots": ["euro_under"], "team": "Under 41.5",
+           "posted": "2026-12-27T18:00Z", "result": None, "units": 0.5}
+    keep = (sports.candidates, se.spot_scan, se.with_book_lines, se.ON, se.scan, se.nba_open_scan, se.early_ok,
+            se.min_one, se.euro_unders, se.alt_overs, se.one_voice, se.spot_quit, set(se.CORE_SAID))
+    sw = _overhaul_1227_on()
+
+    def run(cands=(), nba=(), tots=()):
+        se.spot_scan = lambda *a, **k: [dict(c) for c in cands]
+        se.nba_open_scan = lambda *a, **k: [dict(c) for c in nba]
+        se.euro_unders = lambda *a, **k: [dict(c) for c in tots]
+        with tempfile.TemporaryDirectory() as dd:
+            path = os.path.join(dd, "early.json")
+            _j.dump({"picks": []}, open(path, "w"))
+            new = se.post({}, {}, now=datetime(2026, 12, 27, 18, tzinfo=timezone.utc), injuries={}, path=path, ping=None)
+            return sorted(c["team"] for c in new)
+    try:
+        se.ON = True
+        se.with_book_lines = lambda games, st, now, lines: games
+        se.scan = se.min_one = se.alt_overs = lambda *a, **k: []
+        se.early_ok = se.one_voice = lambda *a, **k: True
+        se.spot_quit = lambda *a, **k: False
+        assert run([mnf]) == [] and run(nba=[dog]) == []                         # off the board = off the early box
+        assert ("nfl:7", "mnf") in se.CORE_SAID                                  # (and the log said why, once)
+        assert run([old]) == ["Titans"]                                          # a game before 12/28 is the old box
+        assert run(nba=[fav]) == ["Celtics"]                                     # NBA favorites stay
+        assert run([mnf], nba=[dog, fav], tots=[tot]) == ["Celtics", "Under 41.5"]   # a total is never a side
+        sports.CORE_FROM = None                                                  # the switch off = the old box
+        assert run([mnf], nba=[dog]) == ["Grizzlies", "Texans"]
+    finally:
+        (sports.candidates, se.spot_scan, se.with_book_lines, se.ON, se.scan, se.nba_open_scan, se.early_ok,
+         se.min_one, se.euro_unders, se.alt_overs, se.one_voice, se.spot_quit) = keep[:-1]
+        se.CORE_SAID.clear(); se.CORE_SAID.update(keep[-1])
+        sports.CORE_FROM, sports.FLOOR_FALLBACK_OFF_FROM, sports.OPP_OUT_SURE_FROM = sw
+
+
+def test_daily_1227_the_second_night_hold_says_nothing_about_a_dog_the_core_board_drops():
+    """12/27 daily studies (the first core board's dry run): the 🗓️ second-night hold reads NBA moneyline dogs only -
+    the sides THE CORE BOARD takes off on the very next line. With the core on, the 8 AM log would still say "Wizards
+    +313 waits for its report - not a board play until 11:00 AM PT" about a side that is never a board play again, and
+    remember a morning price nobody reads. A dog the core drops passes through the hold unsaid (core_board drops it);
+    with the core off the hold is exactly as built."""
+    am8 = datetime(2026, 12, 29, 16, 0, tzinfo=timezone.utc)
+
+    def c(team, odds, sn=True, league="nba"):
+        return {**_cand(team, odds, 0.47, league=league), "team": team, "start": "2026-12-30T03:00Z", "second_night": sn,
+                "side": "home", "waiting": []}
+    rows = [c("Nuggets", 105), c("Suns", -125), c("Flames", 120, league="nhl")]
+    sw = _overhaul_1227_on()
+    try:
+        said, model = [], {}
+        out = sports.second_night_hold(rows, am8, model, say=said.append)
+        assert out == rows and said == [] and not model.get("second_night_seen")     # nothing held, said or remembered
+        assert sports.core_board(out, say=said.append) == rows[1:] and len(said) == 1 and "NBA moneyline dogs" in said[0]
+        sports.CORE_FROM = None                                                       # the core off: the hold as built
+        said, model = [], {}
+        assert sports.second_night_hold(rows, am8, model, say=said.append) == rows[1:]
+        assert len(said) == 1 and "Nuggets +105 waits for its report" in said[0] and model["second_night_seen"]
+    finally:
+        sports.CORE_FROM, sports.FLOOR_FALLBACK_OFF_FROM, sports.OPP_OUT_SURE_FROM = sw
+
+
+def test_daily_1227_board_check_a_record_that_opens_its_own_sentence_is_never_read_as_a_score():
+    """12/27 daily studies (yesterday's review - the Pacers -134 card, pick_audit 12/26): the page's check read "🗑️ Jazz
+    is about to get their cheeks clapped. 8-23 — they been complete ass." as "a 8-23 score for Jazz that isn't in their
+    last 6 games" - "clapped" made the RECORD a score - and cut a true line (the Jazz were 8-23). A record that opens
+    its own sentence with a dash and "they" after it is a record; a wrong one in that shape is still caught, and a real
+    score is still a score."""
+    import sports_card_check as cc
+    games = _cc_games()
+    leg = {"game_id": "nhl:9", "side": "home", "team": "Wild", "opp": "Kings", "league": "nhl", "market": "ml"}
+    for x in ("🗑️ Kings are about to get their cheeks clapped. 2-0 — they been complete ass.",
+              "🗑️ Kings is about to get their cheeks clapped. 2-0 — they been complete ass."):
+        assert cc.facts(x, leg, games) == "", (x, cc.facts(x, leg, games))
+    assert "Kings 4-9" in cc.facts("🗑️ Kings are about to get their cheeks clapped. 4-9 — they been complete ass.", leg, games)
+    assert "last game" in cc.facts("📅 Last time out: Wild W 5-2 vs Sharks.", leg, games)             # a wrong score: caught
+
+
+def test_daily_1227_the_hot_hockey_dogs_weight_has_a_judge_on_fresh_rows_and_moves_nothing():
+    """12/27 daily studies S1 (results/studies/daily_1227/s1_hot_hockey_dog.py): the 10/29 hot hockey dog -2 never had
+    a judge, and its tag reached 30 graded with the faded dogs winning 19-11. Every close 2018-26: 271-451, -12.2% on
+    722 against -4.8% for the other dogs; the season the study never saw 27-29, +12.3% on 56 (a random 56 of the old
+    ones as good 87 of 2,000). The weight STAYS (-2) and gets a judge that reads fresh rows only - a new tag from the
+    12/28 games, at 40 graded: over +5% = the -2 comes off. A log: no read, pick, price or size moves."""
+    import sports_form
+    import sports_leads as sl
+    assert sports.NHL_HOT_DOG_W == 2 and sports_form.HOT_DOG_FADE == {"nhl": 3}            # the weight is as built
+    assert sl.DAILY_1227_FROM == "2026-12-28" and "games from 12/28" in sl.NHL_HOT_DOG_JUDGE_TAG
+    hot = {"league": "nhl", "market": "ml", "odds": 130, "start": "2026-12-29T03:00Z", "form_state": (2, 3, 120, True, 0)}
+    assert sports.hot_dog(hot) and sl.daily_1227_tags(hot, sports) == [sl.NHL_HOT_DOG_JUDGE_TAG]
+    for other in ({**hot, "form_state": (2, 2, 120, True, 0)},                             # a 2-game streak
+                  {**hot, "odds": -120}, {**hot, "odds": 400},                             # a favorite, a dog past +350
+                  {**hot, "league": "nba"}, {**hot, "market": "spread"},
+                  {**hot, "start": "2026-12-28T03:00Z"}):                                  # 7 PM PT on 12/27 - before it
+        assert sl.daily_1227_tags(other, sports) == [], other
+    assert sl.counts(sl.NHL_HOT_DOG_JUDGE_TAG, 130)
+    src = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "sports_leads.py"), encoding="utf-8").read()
+    assert "t += daily_1227_tags(c, sports)" in src and "At 40 graded: over +5% = the" in src
+    keep = sl.DAILY_1227_FROM
+    try:
+        sl.DAILY_1227_FROM = None
+        assert sl.daily_1227_tags(hot, sports) == []
+    finally:
+        sl.DAILY_1227_FROM = keep
+
+
+def test_daily_1227_board_check_a_suspended_coach_is_no_hold_on_who_plays():
+    """12/27 daily studies (the 12/28 dry run): "no units on LSU: a suspension in the news since their last game - who
+    plays is unknown" stood on "No. 4 LSU plays without suspended coach Will Wade in 83-66 victory over
+    Louisiana-Lafayette". The 12/6 hold is for a PLAYER the box scores can't have seen sit; a coach who sits is no man
+    missing from the floor. A headline that says the suspended one is the coach is no pre-post hold; a player's
+    suspension - "Coach Smith suspends guard X" too - still is."""
+    keep_ls = dict(sports.LAST_STARTS)
+    try:
+        sports.LAST_STARTS.clear()
+        sports.LAST_STARTS[("ncaab", "t99x")] = ["2026-12-23T00:00Z"]          # (a made-up id: no row in the coach table)
+        c = {"league": "ncaab", "team_id": "t99x", "team": "LSU", "start": "2026-12-29T01:00Z", "market": "ml"}
+        coach = ("2026-12-23", "No. 4 LSU plays without suspended coach Will Wade in 83-66 victory over Louisiana-Lafayette")
+        assert sports.susp_fresh(c, [coach], c["start"]) is None
+        for h in ("LSU coach Will Wade suspended two games by SEC", "Coach Wade serving a suspension as LSU hosts Tulane",
+                  "SEC announces suspension of head coach Will Wade", "LSU wins again during coach's suspension"):
+            assert sports.susp_fresh(c, [("2026-12-23", h)], c["start"]) is None, h
+        for h in ("LSU suspends guard for two games", "Coach Wade suspends two LSU starters after fight",
+                  "9 ejected, 6 suspended as benches clear in wild LSU-Tulane brawl"):
+            assert sports.susp_fresh(c, [("2026-12-23", h)], c["start"]) == h, h
+        player = ("2026-12-24", "LSU suspends guard for two games")
+        assert sports.susp_fresh(c, [coach, player], c["start"]) == player[1]      # the player's headline still holds
+        # the headline that never says "coach": the coach table's own name for the side decides
+        named = "LSU (12-0) beats Louisiana-Lafayette in first game without suspended Will Wade"
+        cc = dict(c, coach_name="Will Wade")
+        assert sports.susp_is_coach(named, "Will Wade") and sports.susp_fresh(cc, [("2026-12-23", named)], c["start"]) is None
+        assert sports.susp_fresh(dict(c, coach_name="Matt McMahon"), [("2026-12-23", named)], c["start"]) == named   # not the coach
+        assert not sports.susp_is_coach("Wade suspends two LSU starters after fight", "Will Wade")   # he did the suspending
+        assert not sports.susp_is_coach(named, "") and sports.susp_is_coach("Wade's suspension upheld by SEC", "Will Wade")
+    finally:
+        sports.LAST_STARTS.clear()
+        sports.LAST_STARTS.update(keep_ls)
+
+
 if __name__ == "__main__":
     os.environ.pop("ODDS_API_KEY", None)                 # (11/2: tests never spend the owner's Odds API credits)
     import sports_http as _sh

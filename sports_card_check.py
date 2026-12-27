@@ -745,6 +745,10 @@ def facts(line, leg, games):
         elif re.match(r"\s*(?:fool you|looks? even|on paper)", after, re.I) or re.search(r"(?:don'?t let|records? (?:look|say)[\w ]*?)\s*$", before, re.I):
             kind = "rec"                                     # (11/19 sweep: "Don't let 5-5 fool you — Iowa State took those
             #   L's from Iowa, Utah ..." - "took" made the RECORD a score "that isn't in their last 6 games"; a true line cut)
+        elif re.search(r"[.!?]\s*$", before) and re.match(r"\s*[—–-]\s*(?:they|that'?s|that is)\b", after, re.I):
+            kind = "rec"                                     # (12/27 daily: "🗑️ Jazz are about to get their cheeks clapped.
+            #   8-23 — they been complete ass." - the record opens its OWN sentence and the dash says whose it is; "clapped"
+            #   made it "a 8-23 score for Jazz that isn't in their last 6 games" and a true line came off the Pacers card)
         elif SCORE_AFTER.search(after[:20]) or SCORE_BEFORE.search(before[-45:]) or (max(a, b) > 30 and leg.get("league") != "mlb") \
                 or (SCORE_VERB.search(t) and not re.search(r"\b(?:is|are|sit|sits|come in|comes in|at|record)\s*$", before)
                     and not re.match(r"\s*(?:at home|on the road|away|in their|for\b|,|;|\.|\s*$| vs \d| against \d| to \d| to \w+'? \d)", after)):

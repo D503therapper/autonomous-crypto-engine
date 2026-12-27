@@ -582,6 +582,7 @@ def tags(c, sports):
     t += daily_1219_tags(c, sports)                          # 12/19 daily studies: the first-half moneyline's lean on a college hoops dog (two LEADS)
     t += daily_1221_tags(c, sports)                          # 12/21 DAILY: the NBA back-to-back spot by the dog's own top-3 scorers (LEADS)
     t += audit_1222_tags(c, sports)                          # 12/22 FULL AUDIT: the cut weights' records, the NBA -1's judge + five LEADS
+    t += daily_1227_tags(c, sports)                          # 12/27 DAILY: the hot hockey dog's -2 gets a judge on fresh rows
     t += daily_1119_tags(c, sports)                          # 11/19 daily studies: the NHL dog off a wire-to-wire win vs
     #                                                          a team that never led, the hoops two-scorer dog (two LEADS)
     return t + sharp
@@ -770,6 +771,31 @@ RECORD_LEADS_OFF_FROM = None   # ⚖️ 12/23 daily studies S1 / S2 (results/stu
 NCAAB_LEAGUE_ROAD_DOG_DEAD_FROM = "2026-12-24"   # ⚖️ 12/23 (the tracker): the 12/5 lead "college hoops road dog in a league
 #   game before Jan 1" reached its judge - "at 40: +10% or better = the five checks" - at 13-27, -19.7% (the prices
 #   expected 14.9 wins). Not +10%: the lead is closed, never a weight; it stops logging (None = it logs again).
+
+
+DAILY_1227_FROM = "2026-12-28"   # ⚖️ 12/27 daily studies S1 (results/studies/daily_1227/s1_hot_hockey_dog.py): THE HOT HOCKEY
+#   DOG'S -2 (10/29, sports.NHL_HOT_DOG_W) HAD NO JUDGE, and its tag "NHL dog on a 3+ game win streak (fade)" reached 30
+#   graded with the faded dogs WINNING (19-11, +42.9%). Every close 2018-26: the dog on a 3+ streak 271-451, -12.2% on
+#   722 against -4.8% for every other dog (z -2.0 on wins; 7 of 8 seasons under the other dogs, three of them by a real
+#   margin - 2020-21, 2021-22, 2024-25). The season the study never saw: 27-29, +12.3% on 56 against -14.7% for the
+#   other dogs - a random 56 of the old hot dogs do as well 87 of 2,000 times, and 2025-26 was level too (+0.7% on 116).
+#   Not enough to take a built weight off, too much to leave it unjudged - and a judge that counts the 30 rows already
+#   seen is a decision made in advance. So the judge reads FRESH rows only:
+NHL_HOT_DOG_JUDGE_TAG = "NHL dog on a 3+ game win streak, games from 12/28 (the -2's judge)"   # At 40 graded: over +5% = the
+#   -2 comes off (sports.NHL_HOT_DOG_W -> a dated 0); -10% or worse = it stays and the judge is closed; between = it
+#   stays and reads again at 80. The old tag keeps logging. Never read by the board.
+
+
+def daily_1227_tags(c, sports):
+    """12/27 daily studies: the hot hockey dog's own judge, on the rows from the 12/28 games - a log, never a rule."""
+    try:
+        if not DAILY_1227_FROM or (sports.pt_day(c) or "") < DAILY_1227_FROM or c.get("market", "ml") != "ml":
+            return []
+        if c.get("league") == "nhl" and 100 <= (c.get("odds") or 0) <= 350 and sports.hot_dog(c):
+            return [NHL_HOT_DOG_JUDGE_TAG]
+    except Exception:                                        # noqa: BLE001 - a tag never breaks the tracker
+        pass
+    return []
 
 
 def _rec_now(c, side_team):
