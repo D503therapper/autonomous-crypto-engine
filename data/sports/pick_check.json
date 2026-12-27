@@ -1,54 +1,13 @@
 {
- "day": "2026-12-26",
+ "day": "2026-12-27",
  "picks": {
-  "play|ncaaf:401874422|away|ml": {
-   "key": "play|ncaaf:401874422|away|ml",
-   "kind": "floor",
-   "team": "Minnesota",
-   "odds": 150,
-   "league": "ncaaf",
+  "lock|nfl:401873153|away|ml": {
+   "key": "lock|nfl:401873153|away|ml",
+   "kind": "lock",
+   "team": "49ers",
+   "odds": -149,
+   "league": "nfl",
    "units": 0.5,
-   "lean": false,
-   "held": false,
-   "why": "",
-   "checks": {
-    "game": "pass",
-    "read": "pass",
-    "price_fresh": "pass",
-    "injuries": "pass",
-    "college_games": "pass",
-    "neutral_site": "warn: dropped a home line at a neutral site: \ud83c\udfc6 Minnesota got a 13-10 win over Iowa at home this year. They can play with real",
-    "price_2nd": "pass",
-    "card": "pass"
-   }
-  },
-  "play|nhl:401893000|away|ml": {
-   "key": "play|nhl:401893000|away|ml",
-   "kind": "floor",
-   "team": "Red Wings",
-   "odds": 114,
-   "league": "nhl",
-   "units": 0.5,
-   "lean": false,
-   "held": false,
-   "why": "",
-   "checks": {
-    "game": "pass",
-    "read": "pass",
-    "price_fresh": "pass",
-    "injuries": "pass",
-    "goalies": "pass",
-    "price_2nd": "pass",
-    "card": "pass"
-   }
-  },
-  "play|nba:401910189|away|ml": {
-   "key": "play|nba:401910189|away|ml",
-   "kind": "nbafav",
-   "team": "Pacers",
-   "odds": -134,
-   "league": "nba",
-   "units": 1.0,
    "lean": false,
    "held": false,
    "why": "",
@@ -60,8 +19,27 @@
     "price_2nd": "pass",
     "card": "fixed: 1 line(s) rewritten or dropped"
    }
+  },
+  "play|nfl:401873152|away|ml": {
+   "key": "play|nfl:401873152|away|ml",
+   "kind": "floor",
+   "team": "Titans",
+   "odds": 131,
+   "league": "nfl",
+   "units": 0.5,
+   "lean": false,
+   "held": false,
+   "why": "",
+   "checks": {
+    "game": "pass",
+    "read": "pass",
+    "price_fresh": "pass",
+    "injuries": "pass",
+    "price_2nd": "pass",
+    "card": "pass"
+   }
   }
  },
- "updated": "2026-12-26T21:22Z",
+ "updated": "2026-12-27T16:00Z",
  "held": []
 }
