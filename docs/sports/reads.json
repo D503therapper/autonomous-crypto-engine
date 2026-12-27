@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-27T22:13Z",
+ "updated": "2026-12-27T22:24Z",
  "games": [
   {
    "id": "nfl:401873149",
@@ -146,8 +146,8 @@
    "away": "Lady of Lake",
    "home": "Sam Houston",
    "h1": null,
-   "why": "started",
-   "done": false,
+   "why": "final",
+   "done": true,
    "board": null,
    "lean": null
   },
@@ -238,12 +238,27 @@
    }
   },
   {
+   "id": "nhl:401893007",
+   "league": "nhl",
+   "emoji": "\ud83c\udfd2",
+   "sport": "NHL",
+   "season": "regular season",
+   "start": "2026-12-27T22:00Z",
+   "away": "Rangers",
+   "home": "Blues",
+   "h1": null,
+   "why": "started",
+   "done": false,
+   "board": null,
+   "lean": null
+  },
+  {
    "id": "nba:401910199",
    "league": "nba",
    "emoji": "\ud83c\udfc0",
    "h1": {
     "team": "Magic",
-    "p": 0.628,
+    "p": 0.632,
     "tie": 0.034,
     "name": "1st half"
    },
@@ -259,9 +274,9 @@
     "opp": "Bucks",
     "market": "spread",
     "line": -8.5,
-    "odds": -108,
+    "odds": -113,
     "p": 0.5,
-    "win_p": 0.712,
+    "win_p": 0.718,
     "reasons": [
      "the stronger team",
      "sharp money moving this way",
@@ -447,7 +462,7 @@
     "market": "spread",
     "line": 1.5,
     "odds": -148,
-    "p": 0.615,
+    "p": 0.616,
     "win_p": 0.397,
     "reasons": [
      "proven spot: played yesterday (nba/nhl/ncaab)"
@@ -661,8 +676,8 @@
     "market": "ml",
     "line": null,
     "odds": -176,
-    "p": 0.647,
-    "win_p": 0.647,
+    "p": 0.654,
+    "win_p": 0.654,
     "reasons": [
      "the stronger team"
     ]
@@ -705,7 +720,7 @@
    "emoji": "\ud83c\udfc0",
    "h1": {
     "team": "76ers",
-    "p": 0.672,
+    "p": 0.668,
     "tie": 0.033,
     "name": "1st half"
    },
@@ -721,9 +736,9 @@
     "opp": "Clippers",
     "market": "spread",
     "line": -9.5,
-    "odds": -108,
+    "odds": -112,
     "p": 0.5,
-    "win_p": 0.767,
+    "win_p": 0.762,
     "reasons": [
      "the stronger team",
      "opponent on a back-to-back",
@@ -817,7 +832,7 @@
     "market": "spread",
     "line": 1.5,
     "odds": -205,
-    "p": 0.659,
+    "p": 0.66,
     "win_p": 0.441,
     "reasons": []
    }
@@ -1170,7 +1185,7 @@
     "market": "spread",
     "line": 1.5,
     "odds": -198,
-    "p": 0.65,
+    "p": 0.651,
     "win_p": 0.433,
     "reasons": []
    }
@@ -1243,7 +1258,7 @@
    "emoji": "\ud83c\udfc8",
    "h1": {
     "team": "Lions",
-    "p": 0.631,
+    "p": 0.632,
     "tie": 0.036,
     "name": "1st half"
    },
@@ -1323,8 +1338,8 @@
     "market": "ml",
     "line": null,
     "odds": -230,
-    "p": 0.687,
-    "win_p": 0.687,
+    "p": 0.686,
+    "win_p": 0.686,
     "reasons": [
      "the stronger team",
      "sharp money moving this way"
