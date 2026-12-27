@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-27T09:31Z",
+ "updated": "2026-12-27T10:07Z",
  "games": [
   {
    "id": "nfl:401873149",
@@ -38,7 +38,7 @@
    "emoji": "\ud83c\udfc8",
    "h1": {
     "team": "Buccaneers",
-    "p": 0.541,
+    "p": 0.547,
     "tie": 0.039,
     "name": "1st half"
    },
@@ -54,9 +54,9 @@
     "opp": "Falcons",
     "market": "ml",
     "line": null,
-    "odds": -172,
-    "p": 0.567,
-    "win_p": 0.567,
+    "odds": -181,
+    "p": 0.577,
+    "win_p": 0.577,
     "reasons": []
    }
   },
@@ -156,7 +156,7 @@
    "emoji": "\ud83c\udfc8",
    "h1": {
     "team": "Jets",
-    "p": 0.481,
+    "p": 0.482,
     "tie": 0.039,
     "name": "1st half"
    },
@@ -174,7 +174,7 @@
     "line": 2.5,
     "odds": -106,
     "p": 0.518,
-    "win_p": 0.499,
+    "win_p": 0.498,
     "reasons": []
    }
   },
@@ -365,8 +365,8 @@
    "emoji": "\ud83c\udfc0",
    "h1": {
     "team": "Heat",
-    "p": 0.65,
-    "tie": 0.033,
+    "p": 0.646,
+    "tie": 0.034,
     "name": "1st half"
    },
    "sport": "NBA",
@@ -383,7 +383,7 @@
     "line": -9.5,
     "odds": -110,
     "p": 0.5,
-    "win_p": 0.742,
+    "win_p": 0.736,
     "reasons": [
      "the stronger team",
      "opponent on a back-to-back"
@@ -887,6 +887,34 @@
    }
   },
   {
+   "id": "nhl:401893012",
+   "league": "nhl",
+   "emoji": "\ud83c\udfd2",
+   "h1": {
+    "team": "Wild",
+    "p": 0.371,
+    "tie": 0.299,
+    "name": "1st period"
+   },
+   "sport": "NHL",
+   "season": "regular season",
+   "start": "2026-12-28T19:00Z",
+   "away": "Golden Knights",
+   "home": "Wild",
+   "why": "no_value",
+   "board": null,
+   "lean": {
+    "team": "Golden Knights",
+    "opp": "Wild",
+    "market": "spread",
+    "line": 1.5,
+    "odds": -244,
+    "p": 0.679,
+    "win_p": 0.46,
+    "reasons": []
+   }
+  },
+  {
    "id": "ncaab:401911388",
    "league": "ncaab",
    "emoji": "\ud83c\udfc0",
@@ -949,6 +977,120 @@
    }
   },
   {
+   "id": "nhl:401893016",
+   "league": "nhl",
+   "emoji": "\ud83c\udfd2",
+   "h1": {
+    "team": "Hurricanes",
+    "p": 0.442,
+    "tie": 0.291,
+    "name": "1st period"
+   },
+   "sport": "NHL",
+   "season": "regular season",
+   "start": "2026-12-29T00:00Z",
+   "away": "Lightning",
+   "home": "Hurricanes",
+   "why": "no_value",
+   "board": null,
+   "lean": {
+    "team": "Hurricanes",
+    "opp": "Lightning",
+    "market": "ml",
+    "line": null,
+    "odds": -250,
+    "p": 0.685,
+    "win_p": 0.685,
+    "reasons": [
+     "the stronger team"
+    ]
+   }
+  },
+  {
+   "id": "nhl:401893015",
+   "league": "nhl",
+   "emoji": "\ud83c\udfd2",
+   "h1": {
+    "team": "Capitals",
+    "p": 0.393,
+    "tie": 0.298,
+    "name": "1st period"
+   },
+   "sport": "NHL",
+   "season": "regular season",
+   "start": "2026-12-29T00:00Z",
+   "away": "Oilers",
+   "home": "Capitals",
+   "why": "no_value",
+   "board": null,
+   "lean": {
+    "team": "Oilers",
+    "opp": "Capitals",
+    "market": "spread",
+    "line": 1.5,
+    "odds": -192,
+    "p": 0.635,
+    "win_p": 0.416,
+    "reasons": []
+   }
+  },
+  {
+   "id": "nhl:401893014",
+   "league": "nhl",
+   "emoji": "\ud83c\udfd2",
+   "h1": {
+    "team": "Panthers",
+    "p": 0.387,
+    "tie": 0.298,
+    "name": "1st period"
+   },
+   "sport": "NHL",
+   "season": "regular season",
+   "start": "2026-12-29T00:00Z",
+   "away": "Predators",
+   "home": "Panthers",
+   "why": "no_value",
+   "board": null,
+   "lean": {
+    "team": "Predators",
+    "opp": "Panthers",
+    "market": "spread",
+    "line": 1.5,
+    "odds": -213,
+    "p": 0.647,
+    "win_p": 0.429,
+    "reasons": []
+   }
+  },
+  {
+   "id": "nhl:401893013",
+   "league": "nhl",
+   "emoji": "\ud83c\udfd2",
+   "h1": {
+    "team": "Sabres",
+    "p": 0.371,
+    "tie": 0.299,
+    "name": "1st period"
+   },
+   "sport": "NHL",
+   "season": "regular season",
+   "start": "2026-12-29T00:00Z",
+   "away": "Red Wings",
+   "home": "Sabres",
+   "why": "no_value",
+   "board": null,
+   "lean": {
+    "team": "Red Wings",
+    "opp": "Sabres",
+    "market": "spread",
+    "line": 1.5,
+    "odds": -244,
+    "p": 0.679,
+    "win_p": 0.46,
+    "reasons": []
+   }
+  },
+  {
    "id": "ncaab:401906799",
    "league": "ncaab",
    "emoji": "\ud83c\udfc0",
@@ -973,6 +1115,34 @@
     "odds": -112,
     "p": 0.537,
     "win_p": 0.062,
+    "reasons": []
+   }
+  },
+  {
+   "id": "nhl:401893017",
+   "league": "nhl",
+   "emoji": "\ud83c\udfd2",
+   "h1": {
+    "team": "Jets",
+    "p": 0.375,
+    "tie": 0.299,
+    "name": "1st period"
+   },
+   "sport": "NHL",
+   "season": "regular season",
+   "start": "2026-12-29T01:00Z",
+   "away": "Sharks",
+   "home": "Jets",
+   "why": "no_value",
+   "board": null,
+   "lean": {
+    "team": "Sharks",
+    "opp": "Jets",
+    "market": "spread",
+    "line": 1.5,
+    "odds": -227,
+    "p": 0.671,
+    "win_p": 0.452,
     "reasons": []
    }
   },
@@ -1034,6 +1204,36 @@
     "reasons": [
      "the stronger team",
      "better QB play lately"
+    ]
+   }
+  },
+  {
+   "id": "nhl:401893018",
+   "league": "nhl",
+   "emoji": "\ud83c\udfd2",
+   "h1": {
+    "team": "Kings",
+    "p": 0.419,
+    "tie": 0.295,
+    "name": "1st period"
+   },
+   "sport": "NHL",
+   "season": "regular season",
+   "start": "2026-12-29T02:30Z",
+   "away": "Kings",
+   "home": "Canucks",
+   "why": "no_value",
+   "board": null,
+   "lean": {
+    "team": "Kings",
+    "opp": "Canucks",
+    "market": "ml",
+    "line": null,
+    "odds": -192,
+    "p": 0.649,
+    "win_p": 0.649,
+    "reasons": [
+     "the stronger team"
     ]
    }
   }

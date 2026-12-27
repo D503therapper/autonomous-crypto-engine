@@ -2,15 +2,15 @@
  "rule": "plain requests only - no browser User-Agent, no Referer / Origin (the owner's no-disguise rule, 11/2)",
  "sources": {
   "actionnetwork_h1": {
-   "at": "2026-12-27T09:03Z",
+   "at": "2026-12-27T10:07Z",
    "how": "plain request",
-   "n": 5,
+   "n": 7,
    "ok": true
   },
   "actionnetwork_odds": {
-   "at": "2026-12-27T09:02Z",
+   "at": "2026-12-27T10:06Z",
    "how": "plain request (v2 scoreboard)",
-   "n": 1160,
+   "n": 1167,
    "ok": true
   },
   "actionnetwork_pregame": {
@@ -20,22 +20,22 @@
    "ok": true
   },
   "actionnetwork_splits": {
-   "at": "2026-12-27T09:03Z",
+   "at": "2026-12-27T10:06Z",
    "how": "plain request",
    "n": 0,
    "ok": true
   },
   "betrivers": {
-   "at": "2026-12-27T09:03Z",
+   "at": "2026-12-27T10:07Z",
+   "err": "HTTP 410",
    "how": "plain request",
-   "n": 12,
-   "ok": true
+   "ok": false
   },
   "betrivers:pre:ncaaf": {
-   "at": "2026-12-27T09:03Z",
-   "err": null,
-   "n": 0,
-   "ok": true
+   "at": "2026-12-27T10:06Z",
+   "err": "HTTP 410",
+   "n": null,
+   "ok": false
   },
   "betrivers:pre:ncaaf:1026229718": {
    "at": "2026-12-07T13:29Z",
@@ -1442,19 +1442,19 @@
    "ok": true
   },
   "betrivers_nfl": {
-   "at": "2026-12-27T09:03Z",
+   "at": "2026-12-27T10:07Z",
+   "err": "HTTP 410",
    "how": "plain request",
-   "n": 26,
-   "ok": true
+   "ok": false
   },
   "bovada": {
-   "at": "2026-12-27T09:03Z",
+   "at": "2026-12-27T10:07Z",
    "how": "plain request",
-   "n": 12,
+   "n": 13,
    "ok": true
   },
   "bovada_nfl": {
-   "at": "2026-12-27T09:04Z",
+   "at": "2026-12-27T10:07Z",
    "how": "plain request",
    "n": 10,
    "ok": true
@@ -1466,13 +1466,13 @@
    "ok": true
   },
   "covers_ncaaf": {
-   "at": "2026-12-27T09:03Z",
+   "at": "2026-12-27T10:06Z",
    "how": "plain request",
    "n": 138,
    "ok": true
   },
   "dailyfaceoff": {
-   "at": "2026-12-27T09:02Z",
+   "at": "2026-12-27T10:06Z",
    "how": "plain request",
    "n": 7,
    "ok": true
@@ -1484,16 +1484,18 @@
    "ok": true
   },
   "espn_depth_ncaaf": {
-   "at": "2026-12-27T07:17Z",
-   "how": "plain request - the team depth charts (who starts at QB); no chart came back (2 empty) - the QB falls back to the box-score rule, never a guess",
+   "at": "2026-12-27T10:06Z",
+   "err": "HTTP 403",
+   "how": "plain request - the team depth charts (who starts at QB); no chart came back (0 empty) - the QB falls back to the box-score rule, never a guess",
    "n": 0,
    "ok": false
   },
   "espn_depth_nfl": {
-   "at": "2026-12-27T08:21Z",
-   "how": "plain request - the team depth charts (who starts at QB)",
-   "n": 5,
-   "ok": true
+   "at": "2026-12-27T10:06Z",
+   "err": "HTTP 403",
+   "how": "plain request - the team depth charts (who starts at QB); no chart came back (0 empty) - the QB falls back to the box-score rule, never a guess",
+   "n": 0,
+   "ok": false
   },
   "espn_gameday_box": {
    "at": "2026-12-27T02:14Z",
@@ -1520,12 +1522,12 @@
    "ok": false
   },
   "rotowire_ncaaf": {
-   "at": "2026-12-27T09:03Z",
+   "at": "2026-12-27T10:06Z",
    "how": "plain request - under 20 rows, not used (the other college injury sources carry it)",
    "n": 5,
    "ok": false
   }
  },
  "ua": "D503-sports-engine/1.0 (personal picks dashboard)",
- "updated": "2026-12-27T09:04Z"
+ "updated": "2026-12-27T10:07Z"
 }
