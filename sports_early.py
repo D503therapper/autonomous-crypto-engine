@@ -597,6 +597,9 @@ def exam_honest(c, games, model, injuries, now, cache=None):
     return ok
 
 
+CORE_SAID = set()                                    # (game, spot) the core rule's log line was printed for - once a process
+
+
 def core_off(c):
     """🎯 (12/27 THE PROFIT OVERHAUL) '' or why an early SIDE play is off: the board's own rule (sports.core_off - a
     football side, an NBA moneyline dog, a game on / after sports.CORE_FROM). A total never; the college hoops
@@ -704,6 +707,13 @@ def post(games, model, now=None, injuries=None, trap=None, path=None, ping=None,
                 min_one(games, st, now, injuries, own_of, have) + nba_open_scan(games, st, now, injuries, have):
             if c["game_id"] in have or spot_off(c.get("spot"), c.get("start")) or spot_quit(st, c.get("spot")):
                 continue                                     # (10/26: a paused spot never posts on this path either)
+            if core_off(c):                                  # 🎯 12/27 daily: THE SPOTS' OWN PATH asks the core rule too -
+                if (c["game_id"], c.get("spot")) not in CORE_SAID:   # the overhaul put it on the exam scan's loop only,
+                    CORE_SAID.add((c["game_id"], c.get("spot")))     # and the football spots (the bye dog, the Monday
+                    print(f"   🎯 the core board: {c.get('team')} {c.get('odds')} ({c.get('spot')}) - "   # night dog,
+                          f"{core_off(c)} - no early play", flush=True)   # East-West) and the NBA opening-line dog post
+                continue                                     # HERE: the 12/28 dry run had Texans +182 (Monday night,
+            #                                                  1/4) at the pre-post check with nobody asking
             if room <= 0:
                 break                                        # (10/1 audit: never past 2 a week, both paths together)
             if not early_ok(c, games, injuries, now):

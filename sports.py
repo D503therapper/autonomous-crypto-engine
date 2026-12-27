@@ -15,6 +15,7 @@ import itertools
 import copy
 import json
 import os
+import re
 import sys
 import time
 import urllib.request
@@ -4201,7 +4202,9 @@ def second_night_hold(cands, now, model=None, say=print):
     seen = model.setdefault("second_night_seen", {}) if isinstance(model, dict) else {}
     out = []
     for c in cands or []:
-        t = second_night_opens(c)
+        t = None if core_off(c) else second_night_opens(c)   # 🎯 12/27 daily: a dog THE CORE BOARD drops on the next line
+        #   is not "waiting for its report" - no "not a board play until 11:00 AM" line about a side that never will be
+        #   one, no morning price remembered (the hold reads NBA dogs only, so under the core it has nobody to hold)
         key = f"{c.get('game_id')}|{c.get('side')}"
         if t is None:
             out.append(c)
@@ -8019,6 +8022,17 @@ SUSP_HOLD_FROM = "2026-12-07"   # 🚫 12/6 daily studies (the board check): A S
 #   their suspension stays the reason it was. None = off.
 
 
+SUSP_COACH = re.compile(r"suspended (?:(?:head|assistant|interim|associate head) )?coach\b|\b[Cc]oach(?:'s|’s)? suspension\b|"
+                        r"suspension (?:of|for) (?:(?:head|assistant|interim) )?coach\b|"
+                        r"\b[Cc]oach [A-Z][\w.'-]+(?: [A-Z][\w.'-]+)? (?:(?:is|was|has been|gets) suspended\b|"
+                        r"(?:serves|serving|begins|starts) (?:a |his )?suspension\b|"
+                        r"suspended (?:by|for|indefinitely|(?:\d+|one|two|three|four|five) games?)\b)")
+#   🚫 12/27 daily (the 12/28 dry run): "no units on LSU: a suspension in the news since their last game - who plays is
+#   unknown" stood on "No. 4 LSU plays without suspended coach Will Wade in 83-66 victory over Louisiana-Lafayette". A
+#   COACH who sits is no man missing from the floor: who plays is known. The headline stays the turmoil fact it was;
+#   it is no pre-post hold. ("Coach Smith suspends guard X" is still a player's suspension.)
+
+
 def susp_fresh(c, events, start):
     """🚫 12/6: the newest suspension headline about this side's own team that its box scores can't have seen yet -
     dated on / after the US Eastern day of the team's last game before `start` (events: [(date, headline)]). None when
@@ -8033,8 +8047,35 @@ def susp_fresh(c, events, start):
             last = (datetime.strptime(max(prev)[:16], "%Y-%m-%dT%H:%M") - timedelta(hours=5)).date().isoformat()
         except ValueError:
             last = max(prev)[:10]
-    fresh = sorted((d, h) for d, h in events if d >= last)
+    coach = susp_coach_name(c, start)
+    fresh = sorted((d, h) for d, h in events if d >= last and not susp_is_coach(h, coach))   # (12/27: a coach's is no hold)
     return fresh[-1][1] if fresh else None
+
+
+def susp_coach_name(c, start):
+    """The side's head coach by the coach table ('' = not on file) - for susp_is_coach."""
+    if c.get("coach_name"):
+        return str(c["coach_name"])
+    try:
+        import sports_ncaab_coaches as nc
+        return str((nc.state(c.get("team_id"), start) or {}).get("coach") or "")
+    except Exception:                                        # noqa: BLE001 - unknown is "no coach on file"
+        return ""
+
+
+def susp_is_coach(headline, coach=""):
+    """🚫 12/27: does this suspension headline say the suspended one is the COACH - by the word (SUSP_COACH), or by the
+    head coach's own name where the table holds it ("in first game without suspended Will Wade")? A headline where the
+    coach is the one doing the suspending ("Wade suspends two starters") is a player's."""
+    h = str(headline or "")
+    if SUSP_COACH.search(h):
+        return True
+    last = (coach or "").split()[-1] if (coach or "").split() else ""
+    if len(last) < 3 or last not in h:
+        return False
+    n = re.escape(last)
+    return bool(re.search(rf"suspended (?:[A-Z][\w.'-]+ )?{n}\b|\b{n}(?:'s|’s)? suspension\b|"
+                          rf"\b{n} (?:is|was|has been|gets) suspended\b|without (?:[A-Z][\w.'-]+ )?{n}\b", h))
 
 
 def susp_hold(cands):

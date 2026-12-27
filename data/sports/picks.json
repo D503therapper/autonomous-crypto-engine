@@ -57621,13 +57621,338 @@
   "tier": "value"
  },
  {
+  "american": 105,
   "date": "2026-12-27",
-  "deadline": "2026-12-27T21:00Z",
+  "dec": 2.05,
   "kind": "dog",
-  "legs": [],
-  "status": "waiting",
-  "waiting": [
-   "John Collins (F) questionable"
-  ]
+  "lean": false,
+  "legs": [
+   {
+    "ats_run": -1,
+    "b2b_me": false,
+    "bd_tags": [
+     "cx_trip_home:1",
+     "b2b:1",
+     "w_rest:88",
+     "sell_paint:0",
+     "sell_glass:1",
+     "sell_line:0",
+     "sell_defense:2",
+     "m_common:1",
+     "f_site:2",
+     "f_theirL:2",
+     "bottom_so:4",
+     "fill_star:0",
+     "fill_pts:1",
+     "fill_l10_t:0",
+     "deep_late:2",
+     "deep_late_t:1",
+     "deep_start:0",
+     "deep_close_t:1",
+     "deep_depth:2"
+    ],
+    "big_cover": false,
+    "breakdown": [
+     "\ud83c\udfa8 Trail Blazers wall off the rim: only 38% of the points they give up come in the paint this year, one of the lowest shares in the league. Pistons get 46 a game in there.",
+     "\ud83e\udd4a The Pistons got smacked 129-102 by the Hawks inside their last 5.",
+     "\ud83e\uddf2 The glass is ours: Trail Blazers plus 3 rebounds a game this year, Pistons minus 5.",
+     "\ud83d\udee1\ufe0f Pistons shoot 46% from the field this year and now they get the Trail Blazers defense, holding teams to 44%.",
+     "\ud83c\udf81 Trail Blazers get to the line 26 times a game this year and Pistons put teams on the line 25 times a night.",
+     "\ud83d\udd01 Same opponent, two results - Trail Blazers got a 108-100 win over the Pacers (12/17); Pistons took a 122-108 loss to 'em (12/13).",
+     "\ud83e\uddf3 The Pistons back home tonight after 3 road games in 6 days.",
+     "\ud83c\udfc0 Trail Blazers: their bench outscored teams by 4 a game last season - deep squad \u00b7 8 guys play real minutes.",
+     "\u2705 Bottom line: Trail Blazers (+105). Pistons played last night. Put the homies on Trail Blazers."
+    ],
+    "bv": 100,
+    "coach": [
+     null,
+     true
+    ],
+    "country": "",
+    "ctx": [
+     {
+      "dir": null,
+      "k": "trip",
+      "mi": 0,
+      "road6": 3,
+      "who": "them",
+      "wk": 3685
+     }
+    ],
+    "ctx_tags": [
+     "game:nonconf",
+     "them:road3in6",
+     "them:week3000",
+     "us:road3in6"
+    ],
+    "day_game_me": true,
+    "dec": 2.05,
+    "depth_gap": 0,
+    "dog_ctx": {
+     "cw5": 1,
+     "hits_top": false,
+     "opp_won": true,
+     "won": false
+    },
+    "dog_more": {
+     "blew_lead": false,
+     "comeback": false,
+     "games_in": 31,
+     "last_margin": -10.0,
+     "last_ot": false,
+     "last_pts": 113.0,
+     "last_upset": false,
+     "last_year_wp": 0.512,
+     "lose_streak": 3,
+     "opp_blew_lead": false,
+     "opp_comeback": false,
+     "opp_heavy_last": false,
+     "opp_last_margin": 9.0,
+     "opp_last_ot": false,
+     "opp_last_pts": 115.0,
+     "opp_last_upset": false,
+     "opp_pace": 96.85,
+     "opp_rest": 0,
+     "pace": 102.95,
+     "record": [
+      17,
+      14
+     ],
+     "rest": 1,
+     "slate": 12,
+     "spread_gap": -0.0163,
+     "total": 218.5,
+     "total_vs_league": -5.0,
+     "win_streak": 0
+    },
+    "dog_p": 0.5285,
+    "dog_score": 6.01,
+    "drift": -0.0457,
+    "edge": -0.03713141442816814,
+    "edge_own": -0.03954786240784425,
+    "elo_edge": -110.5,
+    "elo_raw": -70.5,
+    "fact": "The Pistons played last night.",
+    "facts": [
+     [
+      "The Pistons played last night.",
+      "The Pistons are on the second night of a back-to-back.",
+      "Second night in a row for the Pistons.",
+      "The Pistons are right back at it after playing last night."
+     ]
+    ],
+    "fbs_game": null,
+    "fired_on": null,
+    "first_timer": false,
+    "form_state": [
+     -10.0,
+     -3,
+     -308,
+     false,
+     0
+    ],
+    "g_role_me": null,
+    "g_role_opp": null,
+    "game_id": "nba:401910201",
+    "games_in": null,
+    "home": false,
+    "hot_key": false,
+    "hrs_me": 30.0,
+    "hrs_opp": 23.0,
+    "hurt": [],
+    "hurt_weighed": [],
+    "inj_ok": true,
+    "inj_said": {
+     "Cade Cunningham": {
+      "date": "2026-12-26T22:11Z",
+      "status": "out"
+     },
+     "Damian Lillard": {
+      "date": "2026-12-15T20:08Z",
+      "status": "out"
+     },
+     "Jalen Duren": {
+      "date": "2026-12-27T18:33Z",
+      "status": "out"
+     },
+     "John Collins": {
+      "date": "2026-12-27T18:36Z",
+      "status": "out"
+     },
+     "Robert Williams III": {
+      "date": "2026-12-27T18:25Z",
+      "status": "out"
+     },
+     "Shaedon Sharpe": {
+      "date": "2026-08-24T20:23Z",
+      "status": "out"
+     },
+     "Taurean Prince": {
+      "date": "2026-12-27T18:43Z",
+      "status": "out"
+     },
+     "Vit Krejci": {
+      "date": "2026-11-11T19:56Z",
+      "status": "out"
+     }
+    },
+    "inj_src": {
+     "Cade Cunningham": [
+      "espn"
+     ],
+     "Damian Lillard": [
+      "espn"
+     ],
+     "Jalen Duren": [
+      "espn"
+     ],
+     "John Collins": [
+      "espn"
+     ],
+     "Robert Williams III": [
+      "espn"
+     ],
+     "Shaedon Sharpe": [
+      "espn"
+     ],
+     "Taurean Prince": [
+      "espn"
+     ],
+     "Vit Krejci": [
+      "espn"
+     ]
+    },
+    "intl": false,
+    "is_lean": false,
+    "key_edge": null,
+    "key_out_me": false,
+    "key_seen": {},
+    "league": "nba",
+    "line": null,
+    "lost_last": false,
+    "market": "ml",
+    "men_side": {
+     "Cade Cunningham": "home",
+     "Damian Lillard": "away",
+     "Jalen Duren": "home",
+     "John Collins": "home",
+     "Robert Williams III": "away",
+     "Shaedon Sharpe": "away",
+     "Taurean Prince": "home",
+     "Vit Krejci": "away"
+    },
+    "mkt_trend": 0.1132,
+    "n1_sat": null,
+    "neutral": false,
+    "neutral_back": null,
+    "odds": 105,
+    "on_report": [
+     "Cade Cunningham",
+     "Damian Lillard",
+     "Jalen Duren",
+     "John Collins",
+     "Robert Williams III",
+     "Shaedon Sharpe",
+     "Taurean Prince",
+     "Vit Krejci"
+    ],
+    "opp": "Pistons",
+    "opp_b2b_first": "night",
+    "opp_first_night_m": 9,
+    "opp_games_in": null,
+    "opp_lost_last": false,
+    "opp_ot_last": null,
+    "opp_outs": [
+     "John Collins (F)",
+     "Taurean Prince (F)",
+     "Jalen Duren (C)",
+     "Cade Cunningham (G)"
+    ],
+    "ot_last": null,
+    "our_drama": [],
+    "outs": [
+     "Robert Williams III (C)",
+     "Damian Lillard (G)",
+     "Vit Krejci (G)",
+     "Shaedon Sharpe (G)"
+    ],
+    "outshot_me": false,
+    "outshot_opp": false,
+    "p": 0.46969199296186925,
+    "p_market": 0.4684232538686742,
+    "paint_shut": true,
+    "pdo": null,
+    "pdo_parts": null,
+    "price_2nd": {
+     "at": "2026-12-27T19:03Z",
+     "odds": 102,
+     "ok": true,
+     "src": "actionnetwork"
+    },
+    "public": "fade",
+    "pyth_luck": null,
+    "raw_own": 0.4552,
+    "reasons": [
+     "sharp money moving this way",
+     "opponent on a back-to-back"
+    ],
+    "rep_status": {
+     "Cade Cunningham": "out",
+     "Damian Lillard": "out",
+     "Jalen Duren": "out",
+     "John Collins": "out",
+     "Robert Williams III": "out",
+     "Shaedon Sharpe": "out",
+     "Taurean Prince": "out",
+     "Vit Krejci": "out"
+    },
+    "rested_vs_b2b": true,
+    "result": null,
+    "revenge": false,
+    "road_opener": false,
+    "season_games": 31,
+    "second_night": false,
+    "side": "away",
+    "sold": [
+     "\ud83c\udfa8|38,46"
+    ],
+    "spare": [
+     "\ud83d\udcca Last 3 for Pistons: 115 scored a game, 117 given up.",
+     "\u23f1\ufe0f 6 of the last 10 times out, Trail Blazers won the 4th quarter.",
+     "\u23f1\ufe0f Pistons got outscored in the 4th quarter in 7 of their last 10.",
+     "\ud83d\udd90\ufe0f Depth: 6 guys in double figures for Trail Blazers over their last 10 games.",
+     "\ud83c\udfac In games decided by 5 or less this year Pistons lost 4 of 5.",
+     "\ud83d\uddd3\ufe0f Pistons won only 4 of their last 10.",
+     "\ud83c\udfc1 Trail Blazers won the 1st quarter in 6 of their last 10 games. They come out ready.",
+     "\ud83d\udcaf Deni Avdija is giving Trail Blazers 21 a night over the last 10 games he's played."
+    ],
+    "start": "2026-12-28T00:00Z",
+    "stype": "2",
+    "talk_ours": [],
+    "talk_theirs": [],
+    "team": "Trail Blazers",
+    "team_id": "22",
+    "their_drama": [],
+    "tier": "value",
+    "tired_vs_rested": false,
+    "top_sat_last": 1,
+    "trap": false,
+    "upset_victim": true,
+    "vs_home_l3": false,
+    "vs_paint_shut": false,
+    "vs_upset_victim": false,
+    "waiting": [],
+    "why_key": "w_rest",
+    "why_line": "\ud83d\ude2e\u200d\ud83d\udca8 Trail Blazers take this one \u2014 the Pistons are right back at it after playing last night."
+   }
+  ],
+  "midday": true,
+  "p_hit": 0.4697,
+  "pnl": 0.0,
+  "posted": "2026-12-27T19:03Z",
+  "round": 1,
+  "stake": 100.0,
+  "status": "open",
+  "tier": "value"
  }
 ]
