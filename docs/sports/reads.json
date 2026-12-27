@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-27T00:06Z",
+ "updated": "2026-12-27T00:37Z",
  "games": [
   {
    "id": "ncaaf:401874417",
@@ -102,7 +102,7 @@
    "home": "Jazz",
    "h1": null,
    "why": "on_board",
-   "done": false,
+   "done": true,
    "board": "play",
    "lean": {
     "team": "Pacers",
@@ -116,7 +116,7 @@
      "the stronger team",
      "rolling off a blowout win"
     ],
-    "result": null
+    "result": "won"
    }
   },
   {
@@ -158,6 +158,96 @@
    "start": "2026-12-26T23:00Z",
    "away": "Pelicans",
    "home": "Nets",
+   "h1": null,
+   "why": "started",
+   "done": false,
+   "board": null,
+   "lean": null
+  },
+  {
+   "id": "nhl:401892996",
+   "league": "nhl",
+   "emoji": "\ud83c\udfd2",
+   "sport": "NHL",
+   "season": "regular season",
+   "start": "2026-12-27T00:00Z",
+   "away": "Devils",
+   "home": "Sabres",
+   "h1": null,
+   "why": "started",
+   "done": false,
+   "board": null,
+   "lean": null
+  },
+  {
+   "id": "nhl:401892995",
+   "league": "nhl",
+   "emoji": "\ud83c\udfd2",
+   "sport": "NHL",
+   "season": "regular season",
+   "start": "2026-12-27T00:00Z",
+   "away": "Islanders",
+   "home": "Bruins",
+   "h1": null,
+   "why": "started",
+   "done": false,
+   "board": null,
+   "lean": null
+  },
+  {
+   "id": "nhl:401893001",
+   "league": "nhl",
+   "emoji": "\ud83c\udfd2",
+   "sport": "NHL",
+   "season": "regular season",
+   "start": "2026-12-27T00:00Z",
+   "away": "Jets",
+   "home": "Wild",
+   "h1": null,
+   "why": "started",
+   "done": false,
+   "board": null,
+   "lean": null
+  },
+  {
+   "id": "nhl:401892997",
+   "league": "nhl",
+   "emoji": "\ud83c\udfd2",
+   "sport": "NHL",
+   "season": "regular season",
+   "start": "2026-12-27T00:00Z",
+   "away": "Maple Leafs",
+   "home": "Canadiens",
+   "h1": null,
+   "why": "started",
+   "done": false,
+   "board": null,
+   "lean": null
+  },
+  {
+   "id": "nhl:401892999",
+   "league": "nhl",
+   "emoji": "\ud83c\udfd2",
+   "sport": "NHL",
+   "season": "regular season",
+   "start": "2026-12-27T00:00Z",
+   "away": "Penguins",
+   "home": "Hurricanes",
+   "h1": null,
+   "why": "started",
+   "done": false,
+   "board": null,
+   "lean": null
+  },
+  {
+   "id": "nba:401910191",
+   "league": "nba",
+   "emoji": "\ud83c\udfc0",
+   "sport": "NBA",
+   "season": "regular season",
+   "start": "2026-12-27T00:00Z",
+   "away": "Raptors",
+   "home": "Magic",
    "h1": null,
    "why": "started",
    "done": false,
@@ -216,129 +306,6 @@
      "opponent's body clock is off"
     ],
     "result": null
-   }
-  },
-  {
-   "id": "nhl:401892998",
-   "league": "nhl",
-   "emoji": "\ud83c\udfd2",
-   "h1": {
-    "team": "Capitals",
-    "p": 0.411,
-    "tie": 0.296,
-    "name": "1st period"
-   },
-   "sport": "NHL",
-   "season": "regular season",
-   "start": "2026-12-27T01:00Z",
-   "away": "Blue Jackets",
-   "home": "Capitals",
-   "why": "no_value",
-   "board": null,
-   "lean": {
-    "team": "Capitals",
-    "opp": "Blue Jackets",
-    "market": "ml",
-    "line": null,
-    "odds": -185,
-    "p": 0.626,
-    "win_p": 0.626,
-    "reasons": [
-     "the stronger team"
-    ]
-   }
-  },
-  {
-   "id": "nfl:401873147",
-   "league": "nfl",
-   "emoji": "\ud83c\udfc8",
-   "h1": {
-    "team": "Vikings",
-    "p": 0.646,
-    "tie": 0.036,
-    "name": "1st half"
-   },
-   "sport": "NFL",
-   "season": "regular season",
-   "start": "2026-12-27T01:00Z",
-   "away": "Commanders",
-   "home": "Vikings",
-   "why": "coin_flip",
-   "board": null,
-   "lean": {
-    "team": "Commanders",
-    "opp": "Vikings",
-    "market": "spread",
-    "line": 7.0,
-    "odds": -110,
-    "p": 0.5,
-    "win_p": 0.264,
-    "reasons": [
-     "revenge game"
-    ]
-   }
-  },
-  {
-   "id": "nba:401910192",
-   "league": "nba",
-   "emoji": "\ud83c\udfc0",
-   "h1": {
-    "team": "Pistons",
-    "p": 0.568,
-    "tie": 0.036,
-    "name": "1st half"
-   },
-   "sport": "NBA",
-   "season": "regular season",
-   "start": "2026-12-27T01:00Z",
-   "away": "Pistons",
-   "home": "Bulls",
-   "why": "tight",
-   "board": null,
-   "lean": {
-    "team": "Pistons",
-    "opp": "Bulls",
-    "market": "ml",
-    "line": null,
-    "odds": -186,
-    "p": 0.624,
-    "win_p": 0.624,
-    "reasons": [
-     "sharp money moving this way",
-     "the stronger team"
-    ]
-   }
-  },
-  {
-   "id": "nba:401910193",
-   "league": "nba",
-   "emoji": "\ud83c\udfc0",
-   "h1": {
-    "team": "Mavericks",
-    "p": 0.521,
-    "tie": 0.037,
-    "name": "1st half"
-   },
-   "sport": "NBA",
-   "season": "regular season",
-   "start": "2026-12-27T01:00Z",
-   "away": "Suns",
-   "home": "Mavericks",
-   "why": "tight",
-   "board": null,
-   "lean": {
-    "team": "Mavericks",
-    "opp": "Suns",
-    "market": "ml",
-    "line": null,
-    "odds": -146,
-    "p": 0.558,
-    "win_p": 0.558,
-    "reasons": [
-     "the stronger team",
-     "wins inside - the glass / few 3s (beat its price 3 of 3 seasons)",
-     "they just lost Jalen Green (26.9 minutes a night) to another team - a team short a rotation man falls short of its number for about 10 games"
-    ]
    }
   },
   {
@@ -436,7 +403,7 @@
    "emoji": "\ud83c\udfc0",
    "h1": {
     "team": "Grizzlies",
-    "p": 0.663,
+    "p": 0.67,
     "tie": 0.033,
     "name": "1st half"
    },
@@ -454,11 +421,11 @@
     "line": -9.5,
     "odds": -109,
     "p": 0.5,
-    "win_p": 0.757,
+    "win_p": 0.766,
     "reasons": [
      "the stronger team",
-     "rolling off a blowout win",
-     "they just lost Rui Hachimura (30.4 minutes a night) to another team - a team short a rotation man falls short of its number for about 10 games"
+     "sharp money moving this way",
+     "rolling off a blowout win"
     ]
    }
   },
@@ -869,7 +836,7 @@
    "start": "2026-12-28T00:00Z",
    "away": "Senators",
    "home": "Islanders",
-   "why": "no_value",
+   "why": "tight",
    "board": null,
    "lean": {
     "team": "Senators",
