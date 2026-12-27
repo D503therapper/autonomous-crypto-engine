@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-27T13:52Z",
+ "updated": "2026-12-27T14:09Z",
  "games": [
   {
    "id": "nfl:401873149",
@@ -66,7 +66,7 @@
    "emoji": "\ud83c\udfc8",
    "h1": {
     "team": "Saints",
-    "p": 0.63,
+    "p": 0.634,
     "tie": 0.036,
     "name": "1st half"
    },
@@ -84,7 +84,7 @@
     "line": 7.0,
     "odds": -107,
     "p": 0.506,
-    "win_p": 0.267,
+    "win_p": 0.261,
     "reasons": []
    }
   },
@@ -94,7 +94,7 @@
    "emoji": "\ud83c\udfc8",
    "h1": {
     "team": "Chargers",
-    "p": 0.601,
+    "p": 0.602,
     "tie": 0.037,
     "name": "1st half"
    },
@@ -110,9 +110,9 @@
     "opp": "Dolphins",
     "market": "ml",
     "line": null,
-    "odds": -219,
-    "p": 0.659,
-    "win_p": 0.659,
+    "odds": -220,
+    "p": 0.661,
+    "win_p": 0.661,
     "reasons": [
      "the stronger team",
      "better rested",
@@ -126,7 +126,7 @@
    "emoji": "\ud83c\udfc8",
    "h1": {
     "team": "Panthers",
-    "p": 0.533,
+    "p": 0.541,
     "tie": 0.039,
     "name": "1st half"
    },
@@ -142,9 +142,9 @@
     "opp": "Steelers",
     "market": "ml",
     "line": null,
-    "odds": -151,
-    "p": 0.556,
-    "win_p": 0.556,
+    "odds": -160,
+    "p": 0.568,
+    "win_p": 0.568,
     "reasons": [
      "sharp money moving this way"
     ]
@@ -274,7 +274,7 @@
    "emoji": "\ud83c\udfc8",
    "h1": {
     "team": "49ers",
-    "p": 0.602,
+    "p": 0.601,
     "tie": 0.037,
     "name": "1st half"
    },
@@ -290,7 +290,7 @@
     "opp": "Chiefs",
     "market": "ml",
     "line": null,
-    "odds": -150,
+    "odds": -149,
     "p": 0.653,
     "win_p": 0.653,
     "reasons": [
@@ -334,8 +334,8 @@
    "emoji": "\ud83c\udfc0",
    "h1": {
     "team": "Magic",
-    "p": 0.617,
-    "tie": 0.035,
+    "p": 0.621,
+    "tie": 0.034,
     "name": "1st half"
    },
    "sport": "NBA",
@@ -343,16 +343,16 @@
    "start": "2026-12-27T23:00Z",
    "away": "Bucks",
    "home": "Magic",
-   "why": "no_value",
+   "why": "coin_flip",
    "board": null,
    "lean": {
     "team": "Magic",
     "opp": "Bucks",
-    "market": "ml",
-    "line": null,
-    "odds": -298,
-    "p": 0.697,
-    "win_p": 0.697,
+    "market": "spread",
+    "line": -8.5,
+    "odds": -104,
+    "p": 0.5,
+    "win_p": 0.703,
     "reasons": [
      "the stronger team",
      "opponent drama: suspension"
@@ -520,8 +520,8 @@
    "emoji": "\ud83c\udfd2",
    "h1": {
     "team": "Devils",
-    "p": 0.407,
-    "tie": 0.296,
+    "p": 0.403,
+    "tie": 0.297,
     "name": "1st period"
    },
    "sport": "NHL",
@@ -529,19 +529,18 @@
    "start": "2026-12-28T00:00Z",
    "away": "Bruins",
    "home": "Devils",
-   "why": "no_value",
+   "why": "tight",
    "board": null,
    "lean": {
-    "team": "Devils",
-    "opp": "Bruins",
-    "market": "ml",
-    "line": null,
-    "odds": -205,
-    "p": 0.618,
-    "win_p": 0.618,
+    "team": "Bruins",
+    "opp": "Devils",
+    "market": "spread",
+    "line": 1.5,
+    "odds": -148,
+    "p": 0.616,
+    "win_p": 0.398,
     "reasons": [
-     "the stronger team",
-     "sharp money moving this way"
+     "proven spot: played yesterday (nba/nhl/ncaab)"
     ]
    }
   },
@@ -705,7 +704,7 @@
    "emoji": "\ud83c\udfc0",
    "h1": {
     "team": "Nuggets",
-    "p": 0.654,
+    "p": 0.659,
     "tie": 0.033,
     "name": "1st half"
    },
@@ -720,10 +719,10 @@
     "team": "Nuggets",
     "opp": "Pacers",
     "market": "spread",
-    "line": -9.5,
-    "odds": -114,
+    "line": -10.5,
+    "odds": -106,
     "p": 0.5,
-    "win_p": 0.747,
+    "win_p": 0.753,
     "reasons": [
      "the stronger team",
      "opponent on a back-to-back",
@@ -737,7 +736,7 @@
    "emoji": "\ud83c\udfc8",
    "h1": {
     "team": "Jaguars",
-    "p": 0.598,
+    "p": 0.6,
     "tie": 0.037,
     "name": "1st half"
    },
@@ -753,9 +752,9 @@
     "opp": "Cowboys",
     "market": "ml",
     "line": null,
-    "odds": -174,
-    "p": 0.647,
-    "win_p": 0.647,
+    "odds": -178,
+    "p": 0.651,
+    "win_p": 0.651,
     "reasons": [
      "the stronger team"
     ]
@@ -1116,6 +1115,37 @@
     "p": 0.537,
     "win_p": 0.062,
     "reasons": []
+   }
+  },
+  {
+   "id": "ncaab:401917946",
+   "league": "ncaab",
+   "emoji": "\ud83c\udfc0",
+   "h1": {
+    "team": "C Arkansas",
+    "p": 0.829,
+    "tie": 0.026,
+    "name": "1st half"
+   },
+   "sport": "College Basketball",
+   "season": "regular season",
+   "start": "2026-12-29T00:30Z",
+   "away": "Stetson",
+   "home": "C Arkansas",
+   "why": "coin_flip",
+   "board": null,
+   "lean": {
+    "team": "C Arkansas",
+    "opp": "Stetson",
+    "market": "spread",
+    "line": -13.5,
+    "odds": -113,
+    "p": 0.521,
+    "win_p": 0.908,
+    "reasons": [
+     "the stronger team",
+     "their top scorer Collin Kuhl (18.1 a game) is in his second game back after sitting 3 - the books price him all the way back and that side came up short 5 of 5 seasons (-25% against the number)"
+    ]
    }
   },
   {
