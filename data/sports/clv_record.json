@@ -1,17 +1,17 @@
 {
  "all": {
-  "n": 233,
-  "beat": 87,
-  "same": 87,
+  "n": 236,
+  "beat": 89,
+  "same": 88,
   "worse": 59,
-  "avg_pts": 0.37
+  "avg_pts": 0.39
  },
  "unit_plays": {
-  "n": 233,
-  "beat": 87,
-  "same": 87,
+  "n": 236,
+  "beat": 89,
+  "same": 88,
   "worse": 59,
-  "avg_pts": 0.37
+  "avg_pts": 0.39
  },
  "by_kind": {
   "dog": {
@@ -29,11 +29,11 @@
    "avg_pts": 0.94
   },
   "play": {
-   "n": 165,
-   "beat": 64,
-   "same": 61,
+   "n": 168,
+   "beat": 66,
+   "same": 62,
    "worse": 40,
-   "avg_pts": 0.39
+   "avg_pts": 0.41
   },
   "solo": {
    "n": 1,
@@ -52,11 +52,11 @@
    "avg_pts": 0.55
   },
   "nba": {
-   "n": 29,
+   "n": 30,
    "beat": 15,
-   "same": 8,
+   "same": 9,
    "worse": 6,
-   "avg_pts": 0.77
+   "avg_pts": 0.74
   },
   "ncaab": {
    "n": 64,
@@ -66,11 +66,11 @@
    "avg_pts": 0.39
   },
   "ncaaf": {
-   "n": 45,
-   "beat": 10,
+   "n": 46,
+   "beat": 11,
    "same": 24,
    "worse": 11,
-   "avg_pts": 0.17
+   "avg_pts": 0.21
   },
   "nfl": {
    "n": 20,
@@ -80,11 +80,11 @@
    "avg_pts": 0.39
   },
   "nhl": {
-   "n": 73,
-   "beat": 26,
+   "n": 74,
+   "beat": 27,
    "same": 29,
    "worse": 18,
-   "avg_pts": 0.32
+   "avg_pts": 0.35
   }
  },
  "lock_by_size": {
@@ -3673,6 +3673,48 @@
    "pts": -0.6,
    "units": 0.5,
    "result": "lost"
+  },
+  {
+   "date": "2026-12-26",
+   "kind": "play",
+   "lean": false,
+   "league": "ncaaf",
+   "team": "Minnesota",
+   "market": "ml",
+   "line": null,
+   "odds": 150,
+   "close": 140,
+   "pts": 1.7,
+   "units": 0.5,
+   "result": "lost"
+  },
+  {
+   "date": "2026-12-26",
+   "kind": "play",
+   "lean": false,
+   "league": "nhl",
+   "team": "Red Wings",
+   "market": "ml",
+   "line": null,
+   "odds": 114,
+   "close": 105,
+   "pts": 2.1,
+   "units": 0.5,
+   "result": "lost"
+  },
+  {
+   "date": "2026-12-26",
+   "kind": "play",
+   "lean": false,
+   "league": "nba",
+   "team": "Pacers",
+   "market": "ml",
+   "line": null,
+   "odds": -134,
+   "close": -134,
+   "pts": 0.0,
+   "units": 1.0,
+   "result": "won"
   }
  ]
 }

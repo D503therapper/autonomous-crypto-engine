@@ -56192,6 +56192,7 @@
     ],
     "day_game_me": false,
     "dec": 2.5,
+    "decider": {},
     "depth_gap": -1,
     "dog_ctx": {
      "cw5": 0,
@@ -56236,10 +56237,20 @@
     "first_timer": false,
     "floor_fallback": "college football sits out the floor",
     "floor_score": -6.0,
+    "flow": {
+     "a": "3,0,0,0",
+     "h": "0,10,7,7"
+    },
     "form_state": null,
+    "fresh": [
+     "\ud83d\udd04 Update: Isaiah Nixon is playing for UCF - he's not out."
+    ],
     "g_role_me": null,
     "g_role_opp": null,
     "game_id": "ncaaf:401874422",
+    "gameday": {
+     "Isaiah Nixon": "playing"
+    },
     "games_in": null,
     "home": false,
     "hot_key": false,
@@ -56247,6 +56258,10 @@
     "hrs_opp": null,
     "hurt": [],
     "hurt_weighed": [],
+    "inj_now": {
+     "away": "\ud83d\ude91 Minnesota out: QB Drake Lindsey (starter), CB John Nestor (starter) \u00b7 questionable: EDGE Anthony Smith (starter).",
+     "home": "\ud83d\ude91 UCF out: CB Antione Jackson (starter), EDGE Isaiah Nixon (starter), LB Tackett Curtis (starter)."
+    },
     "inj_ok": false,
     "inj_src": {
      "Antione Jackson": [
@@ -56363,7 +56378,7 @@
      "Anthony Smith": "q",
      "Antione Jackson": "out",
      "Drake Lindsey": "out",
-     "Isaiah Nixon": "out",
+     "Isaiah Nixon": "in",
      "John Nestor": "out",
      "Michael Merdinger": "out",
      "Owen Lansu": "out",
@@ -56371,13 +56386,18 @@
      "Tackett Curtis": "out"
     },
     "rested_vs_b2b": false,
-    "result": null,
+    "result": "lost",
     "revenge": false,
     "road_opener": false,
+    "score": "Minnesota 3 @ UCF 24",
     "season_games": null,
+    "settled": "2026-12-27T03:49Z",
     "side": "away",
     "sold": [],
     "spare": [],
+    "stale": [
+     "Isaiah Nixon"
+    ],
     "start": "2026-12-27T00:30Z",
     "stype": "3",
     "talk_ours": [],
@@ -56395,12 +56415,14 @@
    }
   ],
   "p_hit": 0.3868,
-  "pnl": 0.0,
+  "pnl": -100.0,
   "posted": "2026-12-26T16:00Z",
   "round": 1,
+  "settled": "2026-12-27T03:49Z",
   "stake": 100.0,
-  "status": "open",
-  "tier": "value"
+  "status": "lost",
+  "tier": "value",
+  "units": 0.5
  },
  {
   "american": 114,
@@ -56414,6 +56436,9 @@
   "lean": false,
   "legs": [
    {
+    "added_outs": [
+     "Viktor Arvidsson"
+    ],
     "ats_run": 0,
     "b2b_me": false,
     "bd_tags": [
@@ -56451,6 +56476,10 @@
      null,
      false
     ],
+    "confirmed": [
+     "Michal Postava",
+     "Juuse Saros"
+    ],
     "country": "USA",
     "ctx": [],
     "ctx_tags": [
@@ -56458,6 +56487,7 @@
     ],
     "day_game_me": false,
     "dec": 2.1399999999999997,
+    "decider": {},
     "dog_ctx": {
      "cw5": 0,
      "hits_top": false,
@@ -56495,12 +56525,21 @@
     "fired_on": null,
     "first_timer": false,
     "floor_score": 4.52,
+    "flow": {
+     "a": "0,0,1",
+     "h": "0,0,3"
+    },
     "form_state": [
      3.0,
      2,
      -170,
      true,
      0
+    ],
+    "fresh": [
+     "\u2705 Update: Michal Postava is confirmed in net for the Red Wings.",
+     "\u2705 Update: Juuse Saros is confirmed in net for the Predators.",
+     "\ud83d\udd04 Update: Viktor Arvidsson is out for the Red Wings too."
     ],
     "g_role_me": null,
     "g_role_opp": true,
@@ -56512,6 +56551,10 @@
     "hrs_opp": 95.0,
     "hurt": [],
     "hurt_weighed": [],
+    "inj_now": {
+     "away": "",
+     "home": ""
+    },
     "inj_ok": true,
     "inj_src": {},
     "intl": false,
@@ -56568,10 +56611,12 @@
     "rep_off_wait": {},
     "rep_status": {},
     "rested_vs_b2b": false,
-    "result": null,
+    "result": "lost",
     "revenge": false,
     "road_opener": false,
+    "score": "Red Wings 1 @ Predators 3",
     "season_games": null,
+    "settled": "2026-12-27T02:40Z",
     "shelled": false,
     "side": "away",
     "sold": [],
@@ -56583,6 +56628,7 @@
      "\ud83d\udcaf Lucas Raymond has 11 points in Red Wings' last 10 games."
     ],
     "special_top": false,
+    "stale": [],
     "start": "2026-12-27T00:00Z",
     "stype": "2",
     "talk_ours": [],
@@ -56605,12 +56651,14 @@
   ],
   "midday": true,
   "p_hit": 0.4537,
-  "pnl": 0.0,
+  "pnl": -100.0,
   "posted": "2026-12-26T16:08Z",
   "round": 1,
+  "settled": "2026-12-27T02:40Z",
   "stake": 100.0,
-  "status": "open",
-  "tier": "value"
+  "status": "lost",
+  "tier": "value",
+  "units": 0.5
  },
  {
   "american": -134,
@@ -56685,6 +56733,7 @@
     ],
     "day_game_me": false,
     "dec": 1.7462686567164178,
+    "decider": {},
     "depth_gap": -1,
     "dog_ctx": {
      "cw5": 0,
@@ -56757,6 +56806,10 @@
     "fbs_game": null,
     "fired_on": null,
     "first_timer": false,
+    "flow": {
+     "a": "27,34,36,21",
+     "h": "17,32,34,31"
+    },
     "form_state": [
      29.0,
      1,
@@ -56847,6 +56900,7 @@
     "neutral": false,
     "neutral_back": null,
     "odds": -134,
+    "off_wait": {},
     "on_report": [
      "Ben Sheppard",
      "Darryn Peterson",
@@ -56899,6 +56953,7 @@
      "the stronger team",
      "rolling off a blowout win"
     ],
+    "rep_off_wait": {},
     "rep_status": {
      "Ben Sheppard": "out",
      "Darryn Peterson": "out",
@@ -56908,11 +56963,13 @@
      "Tyrese Haliburton": "out"
     },
     "rested_vs_b2b": false,
-    "result": null,
+    "result": "won",
     "revenge": false,
     "road_opener": false,
+    "score": "Pacers 118 @ Jazz 114",
     "season_games": 30,
     "second_night": false,
+    "settled": "2026-12-27T00:36Z",
     "side": "away",
     "sold": [
      "\ud83e\udde4|15,17"
@@ -56955,11 +57012,13 @@
    "off_blowout": 0.02
   },
   "p_hit": 0.5507,
-  "pnl": 0.0,
+  "pnl": 74.63,
   "posted": "2026-12-26T21:22Z",
   "round": 1,
+  "settled": "2026-12-27T00:36Z",
   "stake": 100.0,
-  "status": "open",
-  "tier": "value"
+  "status": "won",
+  "tier": "value",
+  "units": 1.0
  }
 ]
