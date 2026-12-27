@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-26T23:52Z",
+ "updated": "2026-12-27T00:06Z",
  "games": [
   {
    "id": "ncaaf:401874417",
@@ -195,28 +195,27 @@
    "id": "ncaaf:401874422",
    "league": "ncaaf",
    "emoji": "\ud83c\udfc8",
-   "h1": {
-    "team": "UCF",
-    "p": 0.529,
-    "tie": 0.034,
-    "name": "1st half"
-   },
    "sport": "College Football",
    "season": "playoffs",
    "start": "2026-12-27T00:30Z",
    "away": "Minnesota",
    "home": "UCF",
+   "h1": null,
    "why": "on_board",
+   "done": false,
    "board": "play",
    "lean": {
-    "team": "UCF",
-    "opp": "Minnesota",
+    "team": "Minnesota",
+    "opp": "UCF",
     "market": "ml",
     "line": null,
-    "odds": -166,
-    "p": 0.556,
-    "win_p": 0.556,
-    "reasons": []
+    "odds": 150,
+    "p": 0.387,
+    "win_p": 0.387,
+    "reasons": [
+     "opponent's body clock is off"
+    ],
+    "result": null
    }
   },
   {
@@ -528,8 +527,8 @@
    "emoji": "\ud83c\udfc8",
    "h1": {
     "team": "Saints",
-    "p": 0.629,
-    "tie": 0.036,
+    "p": 0.623,
+    "tie": 0.037,
     "name": "1st half"
    },
    "sport": "NFL",
@@ -537,16 +536,16 @@
    "start": "2026-12-27T18:00Z",
    "away": "Cardinals",
    "home": "Saints",
-   "why": "no_value",
+   "why": "tight",
    "board": null,
    "lean": {
     "team": "Saints",
     "opp": "Cardinals",
     "market": "ml",
     "line": null,
-    "odds": -284,
-    "p": 0.711,
-    "win_p": 0.711,
+    "odds": -272,
+    "p": 0.703,
+    "win_p": 0.703,
     "reasons": [
      "the stronger team",
      "sharp money moving this way",
@@ -680,8 +679,8 @@
    "emoji": "\ud83c\udfc0",
    "h1": {
     "team": "Rockets",
-    "p": 0.621,
-    "tie": 0.034,
+    "p": 0.738,
+    "tie": 0.029,
     "name": "1st half"
    },
    "sport": "NBA",
@@ -689,20 +688,20 @@
    "start": "2026-12-27T20:30Z",
    "away": "Thunder",
    "home": "Rockets",
-   "why": "tight",
+   "why": "coin_flip",
    "board": null,
    "lean": {
     "team": "Rockets",
     "opp": "Thunder",
-    "market": "ml",
-    "line": null,
-    "odds": -292,
-    "p": 0.702,
-    "win_p": 0.702,
+    "market": "spread",
+    "line": -13.5,
+    "odds": -112,
+    "p": 0.5,
+    "win_p": 0.847,
     "reasons": [
+     "sharp money moving this way",
      "the stronger team",
-     "rolling off a blowout win",
-     "wins inside - the glass / few 3s (beat its price 3 of 3 seasons)"
+     "rolling off a blowout win"
     ]
    }
   },
@@ -953,7 +952,7 @@
    "emoji": "\ud83c\udfc8",
    "h1": {
     "team": "Jaguars",
-    "p": 0.62,
+    "p": 0.616,
     "tie": 0.037,
     "name": "1st half"
    },
@@ -969,12 +968,11 @@
     "opp": "Cowboys",
     "market": "ml",
     "line": null,
-    "odds": -209,
-    "p": 0.68,
-    "win_p": 0.68,
+    "odds": -202,
+    "p": 0.674,
+    "win_p": 0.674,
     "reasons": [
-     "the stronger team",
-     "sharp money moving this way"
+     "the stronger team"
     ]
    }
   }
