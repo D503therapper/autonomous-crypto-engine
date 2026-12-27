@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-27T03:40Z",
+ "updated": "2026-12-27T03:41Z",
  "games": [
   {
    "id": "ncaaf:401874417",
@@ -318,8 +318,8 @@
    "away": "Blue Jackets",
    "home": "Capitals",
    "h1": null,
-   "why": "started",
-   "done": false,
+   "why": "final",
+   "done": true,
    "board": null,
    "lean": null
   },
@@ -407,6 +407,21 @@
    "start": "2026-12-27T03:00Z",
    "away": "Mammoth",
    "home": "Kings",
+   "h1": null,
+   "why": "started",
+   "done": false,
+   "board": null,
+   "lean": null
+  },
+  {
+   "id": "nba:401910194",
+   "league": "nba",
+   "emoji": "\ud83c\udfc0",
+   "sport": "NBA",
+   "season": "regular season",
+   "start": "2026-12-27T03:30Z",
+   "away": "Grizzlies",
+   "home": "Clippers",
    "h1": null,
    "why": "started",
    "done": false,
@@ -871,8 +886,8 @@
    "emoji": "\ud83c\udfd2",
    "h1": {
     "team": "Oilers",
-    "p": 0.4,
-    "tie": 0.297,
+    "p": 0.433,
+    "tie": 0.293,
     "name": "1st period"
    },
    "sport": "NHL",
@@ -880,17 +895,21 @@
    "start": "2026-12-27T23:00Z",
    "away": "Oilers",
    "home": "Blue Jackets",
-   "why": "no_value",
+   "why": "tight",
    "board": null,
    "lean": {
-    "team": "Blue Jackets",
-    "opp": "Oilers",
-    "market": "spread",
-    "line": 1.5,
-    "odds": -180,
-    "p": 0.615,
-    "win_p": 0.395,
-    "reasons": []
+    "team": "Oilers",
+    "opp": "Blue Jackets",
+    "market": "ml",
+    "line": null,
+    "odds": -162,
+    "p": 0.675,
+    "win_p": 0.675,
+    "reasons": [
+     "the stronger team",
+     "opponent on a back-to-back",
+     "sharp money moving this way"
+    ]
    }
   },
   {
