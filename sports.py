@@ -3821,6 +3821,19 @@ def read_of(c):
 
 SOLO_UNITS_FROM = "2026-10-02"   # one-game days: the pick always carries units (the owner, 10/1) - from tomorrow on
 
+TRUTH_1227 = True   # 🧾 12/27 THE BREAKDOWN TRUTH SWEEP (the owner: "Need to fix all the fucking breakdowns and get the correct
+#   information"; results/studies/truth_1227/README.md - the 96 cards of 12/1-12/27, every who-plays word against the box
+#   scores and the game-day lists). The words that were wrong came from six holes in the watch, each closed here (False =
+#   as before): (1) a man the card ADDED after posting ("X is out for the Magic too" - Franz Wagner, 12/12: he played and
+#   the card never said so) was on no watch list - he is watched like every other man the card has out; (2) a man the
+#   report DROPPED ("off the injury report now" - LT Overton and T.J. Bass on the 12/7 Cowboys card: neither was dressed)
+#   was never looked up on the game-day list - he is, and a man not on it is said "not on the game-day roster - he's
+#   out"; (3) the game-day list could not match a lineman's short name, so a questionable lineman was never settled
+#   (sports_gameday.ROSTER_WHOLE); (4) their top scorer who "sat out their last game" (the 🪑 reason) and is PLAYING
+#   tonight (4 of 14 since 12/1) gets a 🔄 line; (5) an older ⚠️ INJURY ALERT about a man the game-day read has since
+#   spoken for stayed beside the new word - the game-day word retires it; (6) every pass stamps the leg (facts_at) so
+#   the standing audit can say when a live card's words were last re-read and a merge between two jobs keeps the NEWEST
+#   words (tools/merge_json._newest_card_news). Facts on the card only - never a pick, a price or a size.
 GAMEDAY_REREAD_FROM = True   # 🔁 12/27 (the 49ers Lock: "Mike Evans is active ... he's not out" - he was inactive): a
 #   game-day word stuck the first time it was read; now every man not yet confirmed inactive is read again on each run
 #   inside the game-day window and the newest word replaces the old (False = as before).
@@ -11099,9 +11112,56 @@ def _final_at():
         return {}
 
 
+SCORE_SYNC_DAYS = 45       # 🧾 12/27: how far back a graded card's final score is re-read against the game file
+
+
+def sync_final_scores(picks, games, say=print):
+    """🧾 12/27 THE BREAKDOWN TRUTH SWEEP: a graded card keeps the score it was graded on, and the feed sometimes
+    corrects a final minutes later - the 12/5 Youngstown St card says "won 69-59", the game file says 69-57 (2 of the
+    294 graded cards; neither grade moves). A graded MONEYLINE leg whose score line no longer matches the file's final
+    takes the file's score - ONLY when the same team still won (the grade, the units and the record are never touched;
+    a correction that would change who won is said loud and left for a person). -> the legs it re-read."""
+    if not TRUTH_1227:
+        return []
+    import re
+    out = []
+    floor = (datetime.now(timezone.utc) - timedelta(days=SCORE_SYNC_DAYS)).strftime("%Y-%m-%d")
+    for pk in picks or []:
+        if (pk.get("date") or "") < floor:
+            continue
+        for leg in pk.get("legs") or []:
+            g = (games or {}).get(leg.get("game_id"))
+            sc = str(leg.get("score") or "")
+            if not g or not sc or leg.get("result") not in ("won", "lost") or leg.get("market") != "ml" \
+                    or g.get("status") != "final" or sd.tie_not_final(g):
+                continue
+            m = re.search(r" (\d+) @ .+ (\d+)$", sc)
+            try:
+                fa, fh = int(float(g["away_score"])), int(float(g["home_score"]))
+            except (KeyError, TypeError, ValueError):
+                continue
+            if not m or (int(m.group(1)), int(m.group(2))) == (fa, fh):
+                continue
+            a, h = int(m.group(1)), int(m.group(2))
+            if (a > h) != (fa > fh) or fa == fh or a == h:
+                if say:
+                    say(f"🧾 SCORE CHECK: {leg.get('team')} ({pk.get('date')}) was graded on {sc} - the game file now says "
+                        f"{fa}-{fh}, a different winner: LEFT ALONE, look at it")
+                continue
+            leg["score"] = f'{g["away_name"]} {fa} @ {g["home_name"]} {fh}'
+            out.append(leg)
+            if say:
+                say(f"🧾 score re-read: {leg.get('team')} ({pk.get('date')}) {sc} -> {leg['score']} (the grade stays)")
+    return out
+
+
 def grade(picks, games, now=None):
     now = now or datetime.now(timezone.utc)
     sync_sides([l for pk in picks for l in pk["legs"]], games)   # 🔀 11/24: the pick is the team, never the label
+    try:
+        sync_final_scores(picks, games)                      # 🧾 12/27: a final the feed corrected after the grade
+    except Exception as e:                                   # noqa: BLE001 - never blocks a grade
+        print(f"score re-read failed: {str(e)[:80]}")
     settled = []
     stamp = now.strftime("%Y-%m-%dT%H:%MZ")
     ended = _final_at()
@@ -13149,6 +13209,24 @@ def goalie_said_yday(body, nm):
     return bool(re.search(rf"{n} was in net for [^.;]*?{_GOALIE_YDAY}|used {n} {_GOALIE_YDAY}|{n} played {_GOALIE_YDAY}", str(body)))
 
 
+def added_sides(leg, g):
+    """🧾 12/27: {man: 'home' / 'away'} for the men a card ADDED after it posted ("🔄 Update: X is out for the Magic
+    too.") - the side read off the update line's own team name, else off men_side. A man with no side is left out."""
+    import re
+    out = {}
+    names = {g.get("home_name"): "home", g.get("away_name"): "away"}
+    said = {}
+    for x in leg.get("fresh") or []:
+        m = re.match(r"^🔄 Update: (.+?) is out for (?:the )?(.+?) too\.$", str(x))
+        if m:
+            said[m.group(1)] = names.get(m.group(2))
+    for nm in leg.get("added_outs") or []:
+        s_ = said.get(nm) or (leg.get("added_side") or {}).get(nm) or (leg.get("men_side") or {}).get(nm)
+        if s_ in ("home", "away"):
+            out[nm] = s_
+    return out
+
+
 def fresh_card_facts(games, legs, injuries):
     """🔄 THE CARD KEEPS UP WITH THE NEWS (11/12 - Victor: "One of the write ups has bad information ... outdated
     information", the owner: "Skattebo is playing" / "JJ is playing as well"). A card is written when it posts and its
@@ -13260,6 +13338,7 @@ def fresh_card_facts(games, legs, injuries):
                                     and not any(r[0] in str(x) for x in fresh + list(leg.get("breakdown") or [])):
                                 fresh.append(f"🔄 Update: {r[0]} is out for {the_}{g[s_ + '_name']} too.")
                                 added.append(r[0])
+                                leg.setdefault("added_side", {})[r[0]] = s_   # (🧾 12/27: fresh keeps 5 lines - the side stays)
                                 named.append(r[0])
                     if added:
                         leg["added_outs"] = added
@@ -13283,8 +13362,25 @@ def fresh_card_facts(games, legs, injuries):
             for nm, c in (leg.get("rep_status") or {}).items():
                 if c in ("q", "out") and (c == "q" or nm not in watch):
                     watch[nm] = (sides_.get(nm) or (watch.get(nm) or (None,))[0], c)
+            if TRUTH_1227:                                   # 🧾 12/27: the men the card added after it posted, and
+                for nm, s_ in added_sides(leg, g).items():   #  their top scorer the 🪑 reason says sat the last game
+                    watch.setdefault(nm, (s_, "out"))
+                for x in fresh:                              # ... and a man the report dropped (questionable, then
+                    if x.startswith("🔄 Update: ") and x.endswith(" is off the injury report now."):   # "off the report")
+                        nm = x[len("🔄 Update: "):-len(" is off the injury report now.")]
+                        watch.setdefault(nm, (sides_.get(nm), "off"))
+                who_ = leg.get("opp_top_out_who")
+                who_ = who_[0] if isinstance(who_, (list, tuple)) and who_ else who_
+                if isinstance(who_, str) and who_ and leg.get("league") in ("ncaab", "nba") \
+                        and any(who_ in str(x) for x in list(leg.get("breakdown") or []) + [leg.get("why_line") or ""]):
+                    watch.setdefault(who_, (other_, "sat"))
+            if TRUTH_1227:                                   # 🧾 12/27: a man the card had out whom the game-day read
+                card_out_ = {_named(x) for k_ in ("outs", "absent", "opp_outs") for x in leg.get(k_) or []}
+                for nm in [n_ for n_ in stale if n_ in card_out_                       # confirmed OUT is no stale
+                           and gday.get(n_) in ("inactive", sports_gameday.NOT_DRESSED)]:   # name - the card's lines
+                    stale = [x_ for x_ in stale if x_ != nm]   # about him stand (Evans: "active", then inactive)
             todo = [nm for nm in watch if nm and (nm not in gday or (GAMEDAY_REREAD_FROM and gday.get(nm) != "inactive"))
-                    and (nm not in stale or watch[nm][1] == "q" or nm in gday)]   # (🔁 12/27: a man the game-day read
+                    and (TRUTH_1227 or nm not in stale or watch[nm][1] == "q" or nm in gday)]   # (🔁 12/27: a man the game-day read
             #   called active is read again while the window is open - the newest word wins; Mike Evans read "active"
             #   off a list filed early, then sat)
             if todo and leg.get("side") in ("home", "away") and sports_gameday.due(g):
@@ -13296,6 +13392,8 @@ def fresh_card_facts(games, legs, injuries):
                     w_ = None
                     for s_ in ([side_] if side_ in ("home", "away") else ["home", "away"]):
                         w_ = sports_gameday.word(got, s_, nm)[0]
+                        if w_ == sports_gameday.NOT_DRESSED and (not TRUTH_1227 or side_ not in ("home", "away")):
+                            w_ = None                        # (🧾 "not on the list" is a word only on a side we KNOW is his)
                         if w_:
                             side_ = s_
                             break
@@ -13304,15 +13402,45 @@ def fresh_card_facts(games, legs, injuries):
                     if gday.get(nm) == w_:
                         continue                             # (the same word again: nothing new)
                     flipped = nm in gday                     # (🔁 12/27: an earlier game-day word is being corrected)
+                    if was_ == "sat":                        # 🧾 12/27: the 🪑 man - only "he is playing tonight" is news
+                        if w_ not in ("starting", "playing"):
+                            continue
+                        gday[nm] = w_
+                        if nm not in stale:
+                            stale.append(nm)
+                        fresh = [x for x in fresh if f"Update: {nm} is " not in x] + \
+                            [f"🔄 Update: {nm} is {w_} for {the_}{g[side_ + '_name']} tonight."]
+                        continue
                     gday[nm] = w_
                     tn = g[side_ + "_name"]
+                    if TRUTH_1227 and leg.get("injury_alerts"):   # 🧾 12/27: the game-day word retires an older ⚠️
+                        left_ = [a_ for a_ in leg["injury_alerts"] if not str(a_).startswith((f"{nm} (", f"{nm} is "))]
+                        if left_ != leg["injury_alerts"]:    #  alert about the same man - never two words on one man
+                            leg["injury_alerts"] = left_
+                    if w_ == sports_gameday.NOT_DRESSED:     # 🧾 12/27: a real, filed list with no entry that could be
+                        said_off = any(f"Update: {nm} is off the injury report" in x for x in fresh)   # him - he's out
+                        rs_[nm] = "out"
+                        if was_ == "out" and not flipped and not said_off:
+                            continue                         # (listed out and not dressed: confirmed, nothing to say)
+                        if nm in stale and was_ == "out":
+                            stale = [x_ for x_ in stale if x_ != nm]   # (he is OUT: the card's lines about him stand again)
+                        elif was_ != "out" and nm not in stale:
+                            stale.append(nm)                 # (a game-time man settled: off the ❓ line, the update shows)
+                        fresh = [x for x in fresh if f"Update: {nm} is " not in x] + \
+                            [f"🔄 Update: {nm} is not on the game-day roster for {the_}{tn} - he's out."]
+                        offw.pop(nm, None)
+                        continue
                     if w_ == "inactive":
                         if was_ == "out" and not flipped:
                             continue                         # (listed out and on the inactives list: confirmed)
-                        if was_ == "out" and flipped:        # (the earlier "active" line was wrong: take it off,
+                        if was_ == "out" and (flipped or (TRUTH_1227 and any(
+                                f"Update: {nm} is off the injury report" in x for x in fresh))):
+                            # (the earlier "active" / "off the injury report" line was wrong: take it off,
                             fresh = [x for x in fresh if f"Update: {nm} is " not in x] + \
                                 [f"🔄 Update: {nm} is inactive for {the_}{tn} - he's out."]
                             rs_[nm] = "out"
+                            if TRUTH_1227 and nm in stale:
+                                stale = [x_ for x_ in stale if x_ != nm]   # (🧾 he is OUT: his lines stand again)
                             continue
                         msg = f"🔄 Update: {nm} is OUT now for {the_}{tn}."
                         rs_[nm] = "out"
@@ -13329,6 +13457,8 @@ def fresh_card_facts(games, legs, injuries):
                 leg["gameday"] = gday
         except Exception as e:                               # noqa: BLE001 - never blocks the board
             print(f"game-day check failed: {str(e)[:60]}")
+        if TRUTH_1227 and (inj is not None or leg.get("gameday")):   # 🧾 12/27: when this card's words were last re-read
+            leg["facts_at"] = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%MZ")   # (the audit + the merge read it)
         pre = g.get("status") == "pre"                   # (11/18: after the tip only the injury report keeps watching -
         #                                                  the QB call / goalie projection are pre-game reads)
         if pre and leg["league"] in ("nfl", "ncaaf"):       # 🏈 11/16: a quarterback the card gives numbers for who is
@@ -13466,8 +13596,8 @@ def add_breakdowns(games, model, picks):
             st_ = card_report_status(leg, games[leg["game_id"]], injuries)   # word as it reads now - never a made-up
             if st_ is not None:                                               # "update" off the old card's stamp)
                 for nm_, w_ in (leg.get("gameday") or {}).items():           # (🔁 11/23: the game-day word stays the
-                    if nm_ in st_ or w_ == "inactive":                       #  word - never back to the report's)
-                        st_[nm_] = "out" if w_ == "inactive" else "in"
+                    if nm_ in st_ or w_ in ("inactive", "not dressed"):      #  word - never back to the report's)
+                        st_[nm_] = "out" if w_ in ("inactive", "not dressed") else "in"
                 leg["rep_status"] = st_
                 leg["men_side"] = men_sides(leg, games[leg["game_id"]], injuries)
                 leg.pop("stale_lines", None)

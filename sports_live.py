@@ -2265,6 +2265,22 @@ CARD_NEWS_AHEAD_H = 4         # ruled to play ... always up to date"): while the
 #                               (the hourly engine run did it alone - a goalie confirmed at 3:10 showed at 4:00)
 
 
+GAMEDAY_OUT_MIN = 75          # 🧾 12/27: how long after the start a card with a man OUT (no game-day word yet) is re-read
+
+
+def out_unsettled(leg):
+    """🧾 12/27: the men a card has out (its lists, the ones it added, their top scorer the 🪑 line says sat the last
+    game) the game-day read has not spoken for yet."""
+    import sports
+    gd = leg.get("gameday") or {}
+    men = [sports._named(x) for k in ("outs", "opp_outs", "absent") for x in leg.get(k) or []] + list(leg.get("added_outs") or [])
+    who = leg.get("opp_top_out_who")
+    who = who[0] if isinstance(who, (list, tuple)) and who else who
+    if isinstance(who, str) and who:
+        men.append(who)
+    return [n for n in dict.fromkeys(men) if n and n not in gd]
+
+
 def card_news_due(games, picks, now=None):
     """The open posted legs whose games haven't started and start within CARD_NEWS_AHEAD_H hours."""
     import sports
@@ -2288,6 +2304,9 @@ def card_news_due(games, picks, now=None):
                     c == "q" and n not in (l.get("gameday") or {}) for n, c in (l.get("rep_status") or {}).items()):
                 out.append(l)                                # 🟢 11/23: a man still on the card's ❓ game-time line
                 #   after the start - the live box score settles him ("is playing"), so the card keeps being re-read
+            elif -GAMEDAY_OUT_MIN * 60 <= ahead < 0 and getattr(sports, "TRUTH_1227", False) and out_unsettled(l):
+                out.append(l)                                # 🧾 12/27: ... and a man the card has OUT with no game-day
+                #   word yet - if he is playing, the box score shows him inside the first hour (Franz Wagner, 12/12)
     return out
 
 

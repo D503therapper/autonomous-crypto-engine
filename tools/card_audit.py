@@ -449,7 +449,7 @@ def run(picks, early, games, injuries=None, since=None, as_shown=True, live_only
         rep["by_class"][p["class"]] = rep["by_class"].get(p["class"], 0) + 1
     try:                                                     # 🔁 11/23 DOUBLE-CHECKED, EVERY SOURCE: every injury /
         import sports_verify                                 # starter / price claim on a live card with what backs it -
-        rep["double_check"] = sports_verify.report(picks, games)   # tools/health.py says it every hour
+        rep["double_check"] = sports_verify.report(picks, games, injuries=injuries)   # tools/health.py says it every hour
     except Exception as e:                                   # noqa: BLE001 - the audit never breaks a run
         rep["double_check"] = {"error": str(e)[:80]}
     rep["quality"] = {"score": round(Q["sum"] / Q["n"]) if Q["n"] else 100, "cards": Q["n"], "thin": Q["thin"],
@@ -474,7 +474,8 @@ def words(rep, n=8):
     """The report as PROBLEM lines (the hourly bug check prints these). Lingo catches the check already rewrites on the
     page are not problems - only what a reader would still see wrong."""
     real = [p for p in rep.get("problems") or [] if p.get("class") != "lingo"]
-    return [f"{p['class'].upper()} on the {p['team']} card ({p['date']}): {p['why']} - \"{p['line'][:120]}\"" for p in real[:n]]
+    wrong = [f"WRONG WORD ON A LIVE CARD - {x}" for x in ((rep.get("double_check") or {}).get("wrong") or [])[:n]]   # 🧾 12/27
+    return wrong + [f"{p['class'].upper()} on the {p['team']} card ({p['date']}): {p['why']} - \"{p['line'][:120]}\"" for p in real[:n]]
 
 
 if __name__ == "__main__":

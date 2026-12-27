@@ -13,6 +13,41 @@ same idea (another cut, another sport, or our own line history). The owner, 10/1
 going back so far isn't helping" - so (3) is judged on the LAST 3 SEASONS + this one; older seasons are only a
 tiebreaker, never a reason to kill a lead on their own. (1) never bends - tonight's take-backs were leaks, not old data.
 
+## 12/27 - THE BREAKDOWN TRUTH SWEEP (the owner, 12/27, after the Mike Evans card and the Blazers card in one afternoon: "Need to fix all the fucking breakdowns and get the correct information. This is bullshit."): EVERY CARD SINCE 12/1 READ AGAINST WHAT HAPPENED - 0 WRONG NUMBERS, 24 WRONG WHO-PLAYS WORDS ON 13 CARDS, 11 NEVER CORRECTED; TEN ROOT CAUSES, EACH FIXED IN THE WATCH (NOT THE LINE); 🧾 THE HOURLY CHECK NOW READS EVERY LIVE CARD'S WHO-PLAYS WORD AGAINST THE NEWEST SOURCE, BEFORE AND DURING THE GAME
+
+results/studies/truth_1227/README.md (the table of every wrong word, the scripts, the CLAUDE.md bullet written out - NOT added). Tests test_truth_1227_* (seven). No pick, price or size logic moved; no posted pick touched. No request went out (ESPN is not reachable from the session - see "not verified live").
+
+**What was read:** 96 board cards (59 college hoops, 18 hockey, 9 NFL, 8 NBA, 2 college football) + 22 early plays, 12/1-12/27 - every man named out / questionable / active / in net at the post and in every update line against the box score, the starters and the game-day word; every rest line against the clock; every number re-derived as of its own game (tools/card_audit.py --since).
+
+**The count.** NUMBERS CLEAN: 904 lines as shown - records, streaks, last scores, scoring, the trip, the meeting, the box-score stats - 0 false (one graded review carries a score the feed corrected after the grade: Youngstown St "won 69-59", the file 69-57; 2 of 294 graded score lines ever). REST WORDS: 9 cards, 1 wrong (the Blazers - fixed today). THE 🪑 REASON: 14 of 14 true. **WHO PLAYS: 24 wrong words on 13 cards, 11 never corrected (+ 1 graded score line):**
+
+| root cause | wrong | never corrected |
+|---|---|---|
+| ESPN's feed alone had the OTHER team's man "out" (NFL) - theirs played 6 of 19, ours sat 13 of 13 | 6 | 0 (the inactives list, ~85 min before kickoff, after 8+ hours wrong) |
+| the game-day list read before it was filed ("active" - Mike Evans and six more, 12/27) | 7 | 0 (fixed on main today) |
+| a man the card ADDED after posting was on no watch list (Franz Wagner "is out too", 12/12 - he played) | 1 | 1 |
+| "off the injury report now" was the last word - nothing looked on game day (LT Overton, T.J. Bass, 12/7 - not dressed) | 2 | 2 |
+| the game-day list could not match a lineman's short name (two questionable Panthers linemen, 12/6) | 2 | 2 |
+| the 🪑 man played that night and the card kept selling his absence | 4 | 4 |
+| an ⚠️ alert never settled (Blackwood "day-to-day", 12/3) | 1 | 1 |
+| no source at all (a college defender, 12/26) | 1 | 1 |
+| (not a who-plays word) a grade's score the feed corrected later | 1 in December (2 of 294 ever) | 1 |
+
+Two more causes with no countable line: once a game started the live watcher only re-read a card with a QUESTIONABLE man (a man listed out who played waited for the hourly run), and the merge between the two jobs that write picks.json kept one copy whole (older words could overwrite newer ones for a run - the early plays had this bug on 11/19).
+
+**BUILT (switches: sports.TRUTH_1227, sports_gameday.ROSTER_WHOLE, sports_card_check.UNSURE_ARG, sports_verify.TRUTH - each False = as before):**
+1. EVERY MAN A CARD HAS OUT IS WATCHED: the ones it added ("is out too"), a man the report dropped, their 🪑 top scorer - sports.fresh_card_facts / added_sides. Wagner now reads "🔄 Update: Franz Wagner is playing for the Magic - he's not out."; the 🪑 man "is playing for UTEP tonight." and the 🪑 line comes off.
+2. THE WHOLE GAME-DAY LIST (sports_gameday.word): on a real, filed NFL list a bare last name is the card's man when it is the only entry with that last name (two = no word); a man no entry could be is NOT DRESSED - "is not on the game-day roster for the Cowboys - he's out." (replaces "off the injury report now"). Never on a side we don't know is his.
+3. AFTER THE START the live watcher re-reads a card for 75 minutes while a man it has out has no game-day word (sports_live.out_unsettled / GAMEDAY_OUT_MIN).
+4. ONE WORD A MAN: the game-day word retires an older ⚠️ alert (sports_dashboard.alerts_shown); a man the list confirmed OUT after a wrong "active" is no stale name; the merge keeps the card words re-read LAST (leg["facts_at"], tools/merge_json._newest_card_news - the pick, price, units and a graded leg never touched).
+5. AN UNSURE "OUT" ACROSS IS NO CARD ARGUMENT (NFL, leg["opp_out_soft"] from the 12/27 overhaul): no body line / line under the pick says he is gone, no weight in "the more short-handed side", until game day confirms him; the 🚑 header still lists him (sports_card_check.unsure_arg / Q_UNSURE).
+6. A GRADED MONEYLINE CARD'S SCORE FOLLOWS A CORRECTED FINAL when the same team still won (sports.sync_final_scores in grade; a flipped winner is left alone, loud).
+7. 🧾 THE STANDING CHECK (sports_verify.wrong_words -> card_audit.json "double_check"."wrong" -> tools/health.py "double check: WRONG WORD ON A LIVE CARD", and a CARD AUDIT line in the run log): every live card BEFORE AND DURING the game (the old audit stopped at the start and never read the header lists) - a word the game-day read contradicts, "off the report" for a man still on it, "active" for a man the report has out, two words on one man, a card whose words were not re-read for 130 minutes inside 3 hours of its game.
+
+**Today's live cards (results/studies/truth_1227/live.out, a dry run):** nothing wrong by the new check; one pass of the fixed watch puts Evans, Puni, Anudike-Uzomah and the four Titans / Raiders men back as plain OUT (still "stale" names from the early read). The cards are corrected by the next engine pass - picks.json and the page are not in this commit.
+
+**NOT VERIFIED LIVE:** the whole-list read is written to the roster shape recorded on 11/26 and tested on fixtures - no ESPN request could be made here. No NFL card posts from 12/28 (the core board), so its first live pass waits for football; the box-score paths (NBA / hockey / college) run tonight. **STILL OPEN:** a college defender's game-day status has no source; the pros' statuses before game day are still ESPN's feed alone (said every hour). **DON'T RE-RUN** the 12/1-12/27 read without new cards; a new who-plays bug = a root cause on this list + a rule in the watch / the hourly check.
+
 ## 12/27 - THE DAY-GAME BACK-TO-BACK (the owner, 12/27, on the Trail Blazers +105 Dog: "Yo, the Blazers played yesterday too. Look at the engine saying that the Pistons are on a back-to-back when the Blazers are too. What the fuck? That ain't no edge."): THE BACK-TO-BACK EDGE IS A REST GAP - FROM THE 12/28 GAMES IT COUNTS ONLY WHEN OUR OWN LAST GAME STARTED 36+ HOURS BACK; BOTH PLAYED YESTERDAY = NO REASON, NO +3, NO b2b WEIGHT IN THE READ, NO 💎, NO CARD LINE
 
 **He is right, and the 11/29 study had already said so - it was wired into one place only.** The Pistons' last game started 23 hours before the tip (a real back-to-back). The Blazers' started 30 hours before it - a 1 PM Eastern game in Washington - one hour past the 29-hour clock (sports_form.B2B_HOURS), so the engine read them as RESTED: the leg carried rested_vs_b2b, the dog score took the +3 (6.01 against the NBA gate of 4 - **without the 3 it is 3.01 and the Blazers are not the Dog**), the own read took its b2b weight (the model's feature fires at 1.2 days = 28.8 hours), the named reason said "opponent on a back-to-back" and the card's bottom line said "Pistons played last night". The 11/29 daily study (S1 / S2, the 💎 Flames +154) found the day-game side is not rested - and took only the 💎 label off it (sports.max_play_rested); the +3, the reason, the read and the cards were left reading the 29-hour clock alone. The 11/28 card rule (US_YDAY) even kept "their half" of the line on purpose.
