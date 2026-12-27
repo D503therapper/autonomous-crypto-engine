@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-27T05:46Z",
+ "updated": "2026-12-27T05:54Z",
  "games": [
   {
    "id": "ncaaf:401874417",
@@ -423,8 +423,8 @@
    "away": "Grizzlies",
    "home": "Clippers",
    "h1": null,
-   "why": "started",
-   "done": false,
+   "why": "final",
+   "done": true,
    "board": null,
    "lean": null
   },
@@ -1227,8 +1227,8 @@
    "emoji": "\ud83c\udfc0",
    "h1": {
     "team": "76ers",
-    "p": 0.649,
-    "tie": 0.034,
+    "p": 0.65,
+    "tie": 0.033,
     "name": "1st half"
    },
    "sport": "NBA",
@@ -1248,8 +1248,8 @@
     "win_p": 0.74,
     "reasons": [
      "the stronger team",
-     "rolling off a blowout win",
-     "they just lost Rui Hachimura (30.4 minutes a night) to another team - a team short a rotation man falls short of its number for about 10 games"
+     "opponent on a back-to-back",
+     "rolling off a blowout win"
     ]
    }
   },
@@ -1259,7 +1259,7 @@
    "emoji": "\ud83c\udfc0",
    "h1": {
     "team": "Lakers",
-    "p": 0.502,
+    "p": 0.511,
     "tie": 0.037,
     "name": "1st half"
    },
@@ -1276,10 +1276,11 @@
     "market": "ml",
     "line": null,
     "odds": -131,
-    "p": 0.531,
-    "win_p": 0.531,
+    "p": 0.545,
+    "win_p": 0.545,
     "reasons": [
-     "the stronger team"
+     "the stronger team",
+     "opponent on a back-to-back"
     ]
    }
   }
