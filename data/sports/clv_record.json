@@ -1,17 +1,17 @@
 {
  "all": {
-  "n": 234,
-  "beat": 87,
+  "n": 235,
+  "beat": 88,
   "same": 88,
   "worse": 59,
-  "avg_pts": 0.37
+  "avg_pts": 0.38
  },
  "unit_plays": {
-  "n": 234,
-  "beat": 87,
+  "n": 235,
+  "beat": 88,
   "same": 88,
   "worse": 59,
-  "avg_pts": 0.37
+  "avg_pts": 0.38
  },
  "by_kind": {
   "dog": {
@@ -29,11 +29,11 @@
    "avg_pts": 0.94
   },
   "play": {
-   "n": 166,
-   "beat": 64,
+   "n": 167,
+   "beat": 65,
    "same": 62,
    "worse": 40,
-   "avg_pts": 0.39
+   "avg_pts": 0.4
   },
   "solo": {
    "n": 1,
@@ -80,11 +80,11 @@
    "avg_pts": 0.39
   },
   "nhl": {
-   "n": 73,
-   "beat": 26,
+   "n": 74,
+   "beat": 27,
    "same": 29,
    "worse": 18,
-   "avg_pts": 0.32
+   "avg_pts": 0.35
   }
  },
  "lock_by_size": {
@@ -3671,6 +3671,20 @@
    "odds": 166,
    "close": 170,
    "pts": -0.6,
+   "units": 0.5,
+   "result": "lost"
+  },
+  {
+   "date": "2026-12-26",
+   "kind": "play",
+   "lean": false,
+   "league": "nhl",
+   "team": "Red Wings",
+   "market": "ml",
+   "line": null,
+   "odds": 114,
+   "close": 105,
+   "pts": 2.1,
    "units": 0.5,
    "result": "lost"
   },
