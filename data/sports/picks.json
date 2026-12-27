@@ -57456,9 +57456,22 @@
      true,
      2
     ],
+    "fresh": [
+     "\ud83d\udd04 Update: John Franklin-Myers is active for the Titans - he's not out.",
+     "\ud83d\udd04 Update: Carnell Tate is active for the Titans - he's not out.",
+     "\ud83d\udd04 Update: Jeremy Chinn is active for the Raiders - he's not out.",
+     "\ud83d\udd04 Update: Michael Mayer is active for the Raiders - he's not out."
+    ],
     "g_role_me": null,
     "g_role_opp": null,
     "game_id": "nfl:401873152",
+    "gameday": {
+     "Carnell Tate": "active",
+     "Jeremy Chinn": "active",
+     "John Franklin-Myers": "active",
+     "Michael Mayer": "active",
+     "Truman Jones": "inactive"
+    },
     "games_in": null,
     "home": false,
     "hot_key": false,
@@ -57466,6 +57479,10 @@
     "hrs_opp": null,
     "hurt": [],
     "hurt_weighed": [],
+    "inj_now": {
+     "away": "\ud83d\ude91 Titans out: DE John Franklin-Myers (starting defensive lineman), WR Carnell Tate (starter).",
+     "home": "\ud83d\ude91 Raiders out: S Jeremy Chinn (starting safety), TE Michael Mayer (starting tight end) \u00b7 questionable: DE Maxx Crosby (starting defensive end)."
+    },
     "inj_ok": false,
     "inj_said": {
      "Carnell Tate": {
@@ -57572,10 +57589,10 @@
     ],
     "rep_off_wait": {},
     "rep_status": {
-     "Carnell Tate": "out",
-     "Jeremy Chinn": "out",
-     "John Franklin-Myers": "out",
-     "Michael Mayer": "out",
+     "Carnell Tate": "in",
+     "Jeremy Chinn": "in",
+     "John Franklin-Myers": "in",
+     "Michael Mayer": "in",
      "Truman Jones": "out"
     },
     "rested_vs_b2b": false,
@@ -57593,6 +57610,12 @@
      "\ud83c\udfc1 The first half, last 5 games: Raiders gave up 72 points and scored 49.",
      "\ud83c\udf9f\ufe0f Raiders didn't cover the spread in 4 of their last 6. The book keeps asking too much of 'em.",
      "\ud83d\udcaf Tony Pollard has run for 310 yards over Titans' last 3 games."
+    ],
+    "stale": [
+     "John Franklin-Myers",
+     "Carnell Tate",
+     "Jeremy Chinn",
+     "Michael Mayer"
     ],
     "start": "2026-12-27T21:05Z",
     "stype": "2",
