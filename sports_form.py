@@ -260,6 +260,54 @@ def off_day_game(starts, league, team, start):
     return hrs is not None and B2B_HOURS < hrs < DAY_GAME_HOURS
 
 
+REST_GAP_FROM = "2026-12-28"      # 😮‍💨 12/27 - THE DAY-GAME BACK-TO-BACK (the owner, on the Trail Blazers +105 Dog whose reason
+REST_GAP_CARD_FROM = "2026-12-27"  # read "opponent on a back-to-back": "Yo, the Blazers played yesterday too ... That ain't no
+#   edge."). The Pistons played 23 hours before the tip, the Blazers 30 (a 1 PM Eastern game in Washington) - one hour
+#   past the 29-hour clock, so every read but the 💎 max play's took the Blazers as RESTED: the named reason, the dog
+#   score's +3, the own read's b2b weight, the card. THE BACK-TO-BACK EDGE IS A REST GAP: from the games of the
+#   REST_GAP_FROM Pacific day it counts for a side only when that side's OWN last game started DAY_GAME_HOURS (36) or
+#   more before this one (or it has none on file). Both played yesterday = no gap: no reason, no +3, no b2b weight in
+#   the read, no max play, no card line that calls them the tired side (the card rule from the REST_GAP_CARD_FROM games
+#   - words on a posted card may update, the pick never does). ZEROED, NOT FLIPPED: the day-game side is not read as
+#   "tired" against a team with a full day off - 22 of 65 against 30.0 expected is a tracker lead (judge at 30,
+#   sports_leads.NHL_DAY_GAME_FADE_TAG), and against a back-to-back side it won 23 of 43 where the close expected 20.3,
+#   so the real back-to-back side keeps its own -3 (tired_vs_rested). None = off (the 29-hour clock alone).
+#   results/studies/b2b_1227/README.md.
+
+
+def pt_day(start):
+    """The Pacific game day (YYYY-MM-DD) of a start like 2026-12-28T00:00Z - "" when it can't be read."""
+    from datetime import datetime, timedelta, timezone
+    try:
+        from zoneinfo import ZoneInfo
+        return datetime.strptime(str(start)[:16], "%Y-%m-%dT%H:%M").replace(tzinfo=timezone.utc) \
+            .astimezone(ZoneInfo("America/Los_Angeles")).date().isoformat()
+    except (TypeError, ValueError):
+        return ""
+    except Exception:                                        # noqa: BLE001 - no zone file: the winter offset
+        try:
+            return (datetime.strptime(str(start)[:16], "%Y-%m-%dT%H:%M") - timedelta(hours=8)).date().isoformat()
+        except (TypeError, ValueError):
+            return ""
+
+
+def rest_gap(start, hrs_us, frm=""):
+    """😮‍💨 12/27: is there a REST GAP for our side to claim against a team on a back-to-back - our own last game started
+    DAY_GAME_HOURS or more before this one (None = none on file = rested)? Before the switch date (frm, default
+    REST_GAP_FROM; None = off) always True - the 29-hour clock alone decides, as before."""
+    frm = REST_GAP_FROM if frm == "" else frm
+    if not frm or pt_day(start) < frm:
+        return True
+    return hrs_us is None or hrs_us >= DAY_GAME_HOURS
+
+
+def rested_vs_b2b(starts, league, us, them, start):
+    """Is `us` rested against `them` on a back-to-back: they played inside B2B_HOURS, we didn't - and from REST_GAP_FROM
+    we didn't play a day game yesterday either (rest_gap)."""
+    return bool(played_yesterday(starts, league, them, start) and not played_yesterday(starts, league, us, start)
+                and rest_gap(start, hours_since(starts, league, us, start)))
+
+
 # PUCK LUCK (9/30 study, every NHL box score 2021-26, closing prices): PDO = shooting % + save % over the last 10 games
 # (x1000; 1000 = average, it always comes back). A dog whose luck's been BAD (<= 985): -0.9% (4 of 5 seasons better than
 # the -5.8% every dog does); luck's been GOOD (>= 1015): -10.3% (worse 4 of 5). The books over-rate a lucky team.

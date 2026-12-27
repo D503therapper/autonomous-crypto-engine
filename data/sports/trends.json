@@ -229,16 +229,15 @@
    ],
    "league": "nfl",
    "outcome": "fav_ml",
-   "price_said": 117.3,
-   "record": "126-49",
+   "price_said": 117.9,
+   "record": "127-49",
    "season": 2026,
    "side": 1,
    "situation": "sunday day",
-   "streak": 8,
-   "strength": 5.43,
+   "streak": 9,
+   "strength": 5.99,
    "trend": "favorites win",
    "upcoming": [
-    "nfl:401873153",
     "nfl:401873159",
     "nfl:401873161",
     "nfl:401873162",
@@ -247,10 +246,11 @@
     "nfl:401873165",
     "nfl:401873166",
     "nfl:401873167",
-    "nfl:401873168"
+    "nfl:401873168",
+    "nfl:401873169",
+    "nfl:401873170"
    ],
    "upcoming_names": [
-    "49ers @ Chiefs",
     "Rams @ Buccaneers",
     "Bills @ Dolphins",
     "Colts @ Browns",
@@ -259,7 +259,9 @@
     "Giants @ Cowboys",
     "Steelers @ Titans",
     "Seahawks @ Panthers",
-    "Raiders @ Cardinals"
+    "Raiders @ Cardinals",
+    "Lions @ Bears",
+    "Eagles @ 49ers"
    ],
    "verdict": "coin flip"
   },
@@ -279,7 +281,6 @@
    "strength": 5.22,
    "trend": "favorites win",
    "upcoming": [
-    "nfl:401873153",
     "nfl:401873154",
     "nfl:401873159",
     "nfl:401873161",
@@ -290,7 +291,6 @@
     "nfl:401873168"
    ],
    "upcoming_names": [
-    "49ers @ Chiefs",
     "Jaguars @ Cowboys",
     "Rams @ Buccaneers",
     "Bills @ Dolphins",
@@ -1029,7 +1029,6 @@
    "strength": 1.06,
    "trend": "favorites win",
    "upcoming": [
-    "nhl:401893007",
     "nhl:401893006",
     "nhl:401893008",
     "nhl:401893009",
@@ -1037,7 +1036,6 @@
     "nhl:401893011"
    ],
    "upcoming_names": [
-    "Rangers @ Blues",
     "Oilers @ Blue Jackets",
     "Stars @ Canadiens",
     "Bruins @ Devils",
@@ -1850,6 +1848,42 @@
    "families": [
     "rate"
    ],
+   "league": "nfl",
+   "outcome": "fav_ml",
+   "price_said": 92.5,
+   "record": "91-45",
+   "season": 2026,
+   "side": 1,
+   "situation": "home favorite",
+   "streak": 3,
+   "strength": -0.28,
+   "trend": "favorites win",
+   "upcoming": [
+    "nfl:401873155",
+    "nfl:401873156",
+    "nfl:401873160",
+    "nfl:401873158",
+    "nfl:401873164",
+    "nfl:401873165",
+    "nfl:401873169",
+    "nfl:401873170"
+   ],
+   "upcoming_names": [
+    "Giants @ Lions",
+    "Ravens @ Bengals",
+    "Commanders @ Jaguars",
+    "Chiefs @ Chargers",
+    "Saints @ Falcons",
+    "Giants @ Cowboys",
+    "Lions @ Bears",
+    "Eagles @ 49ers"
+   ],
+   "verdict": "coin flip"
+  },
+  {
+   "families": [
+    "rate"
+   ],
    "league": "ncaaf",
    "outcome": "fav_ml",
    "price_said": 15.8,
@@ -1869,38 +1903,6 @@
     "East Carolina @ South Carolina",
     "Oklahoma St @ Clemson",
     "Houston @ Oregon"
-   ],
-   "verdict": "coin flip"
-  },
-  {
-   "families": [
-    "rate"
-   ],
-   "league": "nfl",
-   "outcome": "fav_ml",
-   "price_said": 91.9,
-   "record": "90-45",
-   "season": 2026,
-   "side": 1,
-   "situation": "home favorite",
-   "streak": 2,
-   "strength": -0.37,
-   "trend": "favorites win",
-   "upcoming": [
-    "nfl:401873155",
-    "nfl:401873156",
-    "nfl:401873160",
-    "nfl:401873158",
-    "nfl:401873164",
-    "nfl:401873165"
-   ],
-   "upcoming_names": [
-    "Giants @ Lions",
-    "Ravens @ Bengals",
-    "Commanders @ Jaguars",
-    "Chiefs @ Chargers",
-    "Saints @ Falcons",
-    "Giants @ Cowboys"
    ],
    "verdict": "coin flip"
   },
@@ -2296,9 +2298,9 @@
    "hit": 0.6912,
    "hit_new": 0.6942,
    "hit_old": 0.6882,
-   "n": 249261,
-   "n_new": 124631,
-   "n_old": 124630,
+   "n": 249263,
+   "n_new": 124632,
+   "n_old": 124631,
    "said": 0.6826,
    "status": "watch only",
    "to": "2026-12-27",
@@ -2977,36 +2979,36 @@
    "z": -0.34
   },
   "nfl|all": {
-   "edge": 0.0008,
-   "edge_new": 0.0017,
-   "edge_old": -0.0001,
+   "edge": 0.001,
+   "edge_new": 0.0019,
+   "edge_old": 0.0,
    "from": "2018-09-10",
-   "hit": 0.6385,
-   "hit_new": 0.6402,
-   "hit_old": 0.6368,
-   "n": 6097,
-   "n_new": 3049,
-   "n_old": 3048,
+   "hit": 0.6386,
+   "hit_new": 0.6403,
+   "hit_old": 0.6369,
+   "n": 6099,
+   "n_new": 3050,
+   "n_old": 3049,
    "said": 0.6377,
    "status": "watch only",
    "to": "2026-12-27",
-   "z": 0.14
+   "z": 0.17
   },
   "nfl|rate": {
-   "edge": 0.0027,
-   "edge_new": 0.0037,
-   "edge_old": 0.0018,
+   "edge": 0.0029,
+   "edge_new": 0.0044,
+   "edge_old": 0.0015,
    "from": "2018-09-10",
-   "hit": 0.6556,
-   "hit_new": 0.6639,
-   "hit_old": 0.6472,
-   "n": 4410,
-   "n_new": 2205,
-   "n_old": 2205,
+   "hit": 0.6557,
+   "hit_new": 0.6646,
+   "hit_old": 0.6469,
+   "n": 4412,
+   "n_new": 2206,
+   "n_old": 2206,
    "said": 0.6528,
    "status": "watch only",
    "to": "2026-12-27",
-   "z": 0.4
+   "z": 0.43
   },
   "nfl|rate|fav_cover": {
    "edge": 0.0303,
@@ -3025,20 +3027,20 @@
    "z": 1.13
   },
   "nfl|rate|fav_ml": {
-   "edge": 0.002,
-   "edge_new": 0.011,
-   "edge_old": -0.007,
+   "edge": 0.0022,
+   "edge_new": 0.0112,
+   "edge_old": -0.0067,
    "from": "2018-09-10",
-   "hit": 0.698,
-   "hit_new": 0.6996,
-   "hit_old": 0.6964,
-   "n": 3235,
-   "n_new": 1618,
-   "n_old": 1617,
-   "said": 0.696,
+   "hit": 0.6982,
+   "hit_new": 0.6998,
+   "hit_old": 0.6965,
+   "n": 3237,
+   "n_new": 1619,
+   "n_old": 1618,
+   "said": 0.6959,
    "status": "watch only",
    "to": "2026-12-27",
-   "z": 0.25
+   "z": 0.28
   },
   "nfl|rate|home": {
    "edge": 0.0041,
@@ -3304,13 +3306,13 @@
    "hit": 0.7117,
    "hit_new": 0.7149,
    "hit_old": 0.7085,
-   "n": 174483,
-   "n_new": 87242,
-   "n_old": 87241,
+   "n": 174485,
+   "n_new": 87243,
+   "n_old": 87242,
    "said": 0.702,
    "status": "watch only",
    "to": "2026-12-27",
-   "z": 9.54
+   "z": 9.55
   },
   "rate|fav_cover": {
    "edge": -0.0124,
@@ -3329,16 +3331,16 @@
    "z": -1.09
   },
   "rate|fav_ml": {
-   "edge": 0.0096,
+   "edge": 0.0097,
    "edge_new": 0.0101,
    "edge_old": 0.0092,
    "from": "2018-03-31",
    "hit": 0.7387,
    "hit_new": 0.7407,
    "hit_old": 0.7368,
-   "n": 122253,
-   "n_new": 61127,
-   "n_old": 61126,
+   "n": 122255,
+   "n_new": 61128,
+   "n_old": 61127,
    "said": 0.7291,
    "status": "watch only",
    "to": "2026-12-27",
@@ -3462,7 +3464,7 @@
   "nba": 35057,
   "ncaab": 148677,
   "ncaaf": 32163,
-  "nfl": 6097,
+  "nfl": 6099,
   "nhl": 11132
  },
  "proven": [
@@ -3476,5 +3478,5 @@
   "streak": 5,
   "z": 1.64
  },
- "updated": "2026-12-27T21:17Z"
+ "updated": "2026-12-27T22:11Z"
 }

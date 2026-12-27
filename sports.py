@@ -590,7 +590,7 @@ def _reasons(side, f, g, league, params, p_side=None):
     if f["rest"] * 7 * s >= 2 and counts("rest") and not rest_no_reason(league, g):   # a real rest gap only (one extra
         #   day means nothing; 11/15 audit: in the every-other-night leagues never a reason at all - REST_REASON_FROM)
         out.append((f["rest"] * 7 * s / 3, "better rested"))
-    if f["b2b"] * s > 0 and counts("b2b"):
+    if f["b2b"] * s > 0 and counts("b2b") and rest_gap_ok(league, g, side):   # 😮‍💨 12/27: both played yesterday = no edge
         out.append((0.8, "opponent on a back-to-back"))
     if f["inj"] * 5 * s >= 1 and counts("inj"):
         out.append((f["inj"] * 5 * s / 3, "opponent missing key players"))
@@ -678,6 +678,16 @@ def key_label(reasons, opp_key_out, day):
     if opp_key_out and not any(str(r).startswith(plain + ":") for r in reasons):
         return reasons
     return [r for r in reasons if r != plain]
+
+
+def rest_gap_ok(league, g, side):
+    """😮‍💨 12/27 (the Trail Blazers +105 Dog - "the Blazers played yesterday too ... That ain't no edge"): may this side
+    claim "opponent on a back-to-back" - from sports_form.REST_GAP_FROM only when its OWN last game started
+    sports_form.DAY_GAME_HOURS (36) or more before this one. No game row / no last game on file = the old answer."""
+    try:
+        return sports_form.rest_gap(g["start"], sports_form.hours_since(LAST_STARTS, league, g[side], g["start"]))
+    except (KeyError, TypeError):
+        return True
 
 
 POS_BY_DEFAULT = {"form": 1.0, "rest": 1.0, "b2b": 1.0, "inj": 1.0, "key": 1.0}   # no learned weights at hand (a bare
@@ -1486,8 +1496,8 @@ def candidates(games, model, now=None, day=None, injuries=None):
                     "hrs_me": sports_form.hours_since(LAST_STARTS, lg, g[side], g["start"]) if lg in sports_form.B2B_LEAGUES else None,
                     "hrs_opp": sports_form.hours_since(LAST_STARTS, lg, g[other], g["start"]) if lg in sports_form.B2B_LEAGUES else None,
                     "day_game_me": lg in sports_form.B2B_LEAGUES and sports_form.off_day_game(LAST_STARTS, lg, g[side], g["start"]),   # ☀️ 11/29
-                    "rested_vs_b2b": lg in sports_form.B2B_LEAGUES and sports_form.played_yesterday(LAST_STARTS, lg, g[other], g["start"])
-                    and not sports_form.played_yesterday(LAST_STARTS, lg, g[side], g["start"]),
+                    "rested_vs_b2b": lg in sports_form.B2B_LEAGUES   # 😮‍💨 12/27: a REST GAP - never when we played a day
+                    and sports_form.rested_vs_b2b(LAST_STARTS, lg, g[side], g[other], g["start"]),   # game yesterday too
                     "tired_vs_rested": lg in sports_form.B2B_LEAGUES and sports_form.played_yesterday(LAST_STARTS, lg, g[side], g["start"])
                     and not sports_form.played_yesterday(LAST_STARTS, lg, g[other], g["start"]),
                     "dog_ctx": _dog_ctx(lg, g[side], g[other]),
@@ -3811,6 +3821,9 @@ def read_of(c):
 
 SOLO_UNITS_FROM = "2026-10-02"   # one-game days: the pick always carries units (the owner, 10/1) - from tomorrow on
 
+GAMEDAY_REREAD_FROM = True   # 🔁 12/27 (the 49ers Lock: "Mike Evans is active ... he's not out" - he was inactive): a
+#   game-day word stuck the first time it was read; now every man not yet confirmed inactive is read again on each run
+#   inside the game-day window and the newest word replaces the old (False = as before).
 SOLO_LEAN_OFF_FROM = "2026-12-25"   # 🚫 12/24 board check: the Eagles +6 (-106) went up at 23:43 UTC as the "one-game
 #   pick" at ½u on a 49% cover read - the bowls had started, Texans @ Eagles was the last game left, and the one-game-day
 #   path still fell back to "the side likeliest to win (a lean)" and sized it like a unit play. Leans are out of
@@ -13270,7 +13283,10 @@ def fresh_card_facts(games, legs, injuries):
             for nm, c in (leg.get("rep_status") or {}).items():
                 if c in ("q", "out") and (c == "q" or nm not in watch):
                     watch[nm] = (sides_.get(nm) or (watch.get(nm) or (None,))[0], c)
-            todo = [nm for nm in watch if nm and nm not in gday and (nm not in stale or watch[nm][1] == "q")]
+            todo = [nm for nm in watch if nm and (nm not in gday or (GAMEDAY_REREAD_FROM and gday.get(nm) != "inactive"))
+                    and (nm not in stale or watch[nm][1] == "q" or nm in gday)]   # (🔁 12/27: a man the game-day read
+            #   called active is read again while the window is open - the newest word wins; Mike Evans read "active"
+            #   off a list filed early, then sat)
             if todo and leg.get("side") in ("home", "away") and sports_gameday.due(g):
                 got = sports_gameday.read(g)
                 the_ = "the " if leg["league"] in sd.PRO else ""
@@ -13285,11 +13301,19 @@ def fresh_card_facts(games, legs, injuries):
                             break
                     if not w_:
                         continue
+                    if gday.get(nm) == w_:
+                        continue                             # (the same word again: nothing new)
+                    flipped = nm in gday                     # (🔁 12/27: an earlier game-day word is being corrected)
                     gday[nm] = w_
                     tn = g[side_ + "_name"]
                     if w_ == "inactive":
-                        if was_ == "out":
+                        if was_ == "out" and not flipped:
                             continue                         # (listed out and on the inactives list: confirmed)
+                        if was_ == "out" and flipped:        # (the earlier "active" line was wrong: take it off,
+                            fresh = [x for x in fresh if f"Update: {nm} is " not in x] + \
+                                [f"🔄 Update: {nm} is inactive for {the_}{tn} - he's out."]
+                            rs_[nm] = "out"
+                            continue
                         msg = f"🔄 Update: {nm} is OUT now for {the_}{tn}."
                         rs_[nm] = "out"
                     else:

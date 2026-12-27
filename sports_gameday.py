@@ -40,6 +40,10 @@ ROSTER_MIN, ROSTER_MAX = 40, 80     # a real NFL game-day list: the 53 + the pra
 INACT_MIN, INACT_MAX = 2, 14        # ...with a handful inactive. Anything else = not an inactives list = no word
 AHEAD_MIN = {"nfl": 110, "ncaaf": 45, "nba": 50, "ncaab": 40, "nhl": 40, "mlb": 40}   # how early before the start it's worth a read
 AFTER_MIN = 150               # ...and how long after: by then the box score has every man who is going to play
+ROSTER_FROM_MIN = 88          # 🔁 12/27 (the 49ers Lock card: "Mike Evans is active for the 49ers - he's not out" - he was
+#   INACTIVE): the NFL files its inactives 90 minutes before kickoff. The 19:40 UTC read of the 21:25 game came 105 minutes
+#   out, when only a few pre-declared men carried didNotPlay - the check took everyone else as "active". The game-day
+#   roster speaks only from ROSTER_FROM_MIN minutes before the start (None = as before); earlier = no word.
 TTL = 240                     # one read per game at most every 4 minutes (never hammer the feed)
 _CACHE = {}                   # game id -> (read at, result)
 POSITIVE = ("active", "starting", "playing")
@@ -159,6 +163,18 @@ def due(g, now=None):
     return -AFTER_MIN <= mins <= AHEAD_MIN.get(g.get("league"), 40)
 
 
+def roster_filed(g, now=None):
+    """Is the NFL inactives list filed for this game (ROSTER_FROM_MIN minutes before the start or later)?"""
+    if not ROSTER_FROM_MIN:
+        return True
+    now = now or datetime.now(timezone.utc)
+    try:
+        t = datetime.strptime(g["start"][:16], "%Y-%m-%dT%H:%M").replace(tzinfo=timezone.utc)
+    except (ValueError, KeyError, TypeError):
+        return False
+    return (t - now).total_seconds() / 60 <= ROSTER_FROM_MIN
+
+
 def started(g, now=None):
     """Past the scheduled start (by the clock - the game file may still say 'pre' for a few minutes)."""
     now = now or datetime.now(timezone.utc)
@@ -180,7 +196,7 @@ def read(g, now=None):
         return hit[1]
     lg, eid = g.get("league"), gid.split(":", 1)[-1]
     out = {"home": {}, "away": {}, "src": {}}
-    if lg in ROSTER_LEAGUES:
+    if lg in ROSTER_LEAGUES and roster_filed(g, now):
         got = 0
         sport, lg_ = sd.LEAGUES[lg][0].split("/")
         for side in ("home", "away"):
