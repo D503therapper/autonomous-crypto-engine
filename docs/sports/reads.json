@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-27T02:37Z",
+ "updated": "2026-12-27T02:42Z",
  "games": [
   {
    "id": "ncaaf:401874417",
@@ -189,8 +189,8 @@
    "away": "Islanders",
    "home": "Bruins",
    "h1": null,
-   "why": "started",
-   "done": false,
+   "why": "final",
+   "done": true,
    "board": null,
    "lean": null
   },
@@ -265,7 +265,7 @@
    "home": "Predators",
    "h1": null,
    "why": "on_board",
-   "done": false,
+   "done": true,
    "board": "play",
    "lean": {
     "team": "Red Wings",
@@ -278,7 +278,7 @@
     "reasons": [
      "sharp money moving this way"
     ],
-    "result": null
+    "result": "lost"
    }
   },
   {
@@ -916,8 +916,8 @@
    "emoji": "\ud83c\udfd2",
    "h1": {
     "team": "Devils",
-    "p": 0.39,
-    "tie": 0.298,
+    "p": 0.407,
+    "tie": 0.296,
     "name": "1st period"
    },
    "sport": "NHL",
@@ -925,19 +925,19 @@
    "start": "2026-12-28T00:00Z",
    "away": "Bruins",
    "home": "Devils",
-   "why": "tight",
+   "why": "no_value",
    "board": null,
    "lean": {
-    "team": "Bruins",
-    "opp": "Devils",
-    "market": "spread",
-    "line": 1.5,
-    "odds": -148,
-    "p": 0.641,
-    "win_p": 0.423,
+    "team": "Devils",
+    "opp": "Bruins",
+    "market": "ml",
+    "line": null,
+    "odds": -205,
+    "p": 0.618,
+    "win_p": 0.618,
     "reasons": [
-     "opponent on a back-to-back",
-     "proven spot: played yesterday (nba/nhl/ncaab)"
+     "the stronger team",
+     "sharp money moving this way"
     ]
    }
   },
@@ -978,8 +978,8 @@
    "emoji": "\ud83c\udfd2",
    "h1": {
     "team": "Senators",
-    "p": 0.423,
-    "tie": 0.294,
+    "p": 0.455,
+    "tie": 0.289,
     "name": "1st period"
    },
    "sport": "NHL",
@@ -995,11 +995,12 @@
     "market": "ml",
     "line": null,
     "odds": -198,
-    "p": 0.656,
-    "win_p": 0.656,
+    "p": 0.714,
+    "win_p": 0.714,
     "reasons": [
      "sharp money moving this way",
-     "the stronger team"
+     "the stronger team",
+     "opponent on a back-to-back"
     ]
    }
   },
