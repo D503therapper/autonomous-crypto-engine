@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-27T02:16Z",
+ "updated": "2026-12-27T02:28Z",
  "games": [
   {
    "id": "ncaaf:401874417",
@@ -249,8 +249,8 @@
    "away": "Raptors",
    "home": "Magic",
    "h1": null,
-   "why": "started",
-   "done": false,
+   "why": "final",
+   "done": true,
    "board": null,
    "lean": null
   },
@@ -367,95 +367,6 @@
    "done": false,
    "board": null,
    "lean": null
-  },
-  {
-   "id": "nhl:401893002",
-   "league": "nhl",
-   "emoji": "\ud83c\udfd2",
-   "h1": {
-    "team": "Flames",
-    "p": 0.408,
-    "tie": 0.296,
-    "name": "1st period"
-   },
-   "sport": "NHL",
-   "season": "regular season",
-   "start": "2026-12-27T03:00Z",
-   "away": "Canucks",
-   "home": "Flames",
-   "why": "no_value",
-   "board": null,
-   "lean": {
-    "team": "Flames",
-    "opp": "Canucks",
-    "market": "ml",
-    "line": null,
-    "odds": -180,
-    "p": 0.619,
-    "win_p": 0.619,
-    "reasons": [
-     "the stronger team",
-     "sharp money moving this way"
-    ]
-   }
-  },
-  {
-   "id": "nhl:401893004",
-   "league": "nhl",
-   "emoji": "\ud83c\udfd2",
-   "h1": {
-    "team": "Golden Knights",
-    "p": 0.403,
-    "tie": 0.297,
-    "name": "1st period"
-   },
-   "sport": "NHL",
-   "season": "regular season",
-   "start": "2026-12-27T03:00Z",
-   "away": "Golden Knights",
-   "home": "Sharks",
-   "why": "no_value",
-   "board": null,
-   "lean": {
-    "team": "Golden Knights",
-    "opp": "Sharks",
-    "market": "ml",
-    "line": null,
-    "odds": -166,
-    "p": 0.617,
-    "win_p": 0.617,
-    "reasons": [
-     "the stronger team"
-    ]
-   }
-  },
-  {
-   "id": "nhl:401893003",
-   "league": "nhl",
-   "emoji": "\ud83c\udfd2",
-   "h1": {
-    "team": "Mammoth",
-    "p": 0.376,
-    "tie": 0.299,
-    "name": "1st period"
-   },
-   "sport": "NHL",
-   "season": "regular season",
-   "start": "2026-12-27T03:00Z",
-   "away": "Mammoth",
-   "home": "Kings",
-   "why": "no_value",
-   "board": null,
-   "lean": {
-    "team": "Kings",
-    "opp": "Mammoth",
-    "market": "spread",
-    "line": 1.5,
-    "odds": -250,
-    "p": 0.664,
-    "win_p": 0.446,
-    "reasons": []
-   }
   },
   {
    "id": "nba:401910194",
@@ -822,7 +733,7 @@
    "emoji": "\ud83c\udfc0",
    "h1": {
     "team": "Magic",
-    "p": 0.63,
+    "p": 0.629,
     "tie": 0.034,
     "name": "1st half"
    },
@@ -840,7 +751,7 @@
     "line": -7.5,
     "odds": -111,
     "p": 0.5,
-    "win_p": 0.715,
+    "win_p": 0.714,
     "reasons": [
      "the stronger team",
      "sharp money moving this way",
