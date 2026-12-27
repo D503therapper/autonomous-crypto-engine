@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-27T21:19Z",
+ "updated": "2026-12-27T21:35Z",
  "games": [
   {
    "id": "nfl:401873149",
@@ -11,8 +11,8 @@
    "away": "Browns",
    "home": "Ravens",
    "h1": null,
-   "why": "started",
-   "done": false,
+   "why": "final",
+   "done": true,
    "board": null,
    "lean": null
   },
@@ -235,34 +235,6 @@
      "better rested"
     ],
     "result": null
-   }
-  },
-  {
-   "id": "nhl:401893007",
-   "league": "nhl",
-   "emoji": "\ud83c\udfd2",
-   "h1": {
-    "team": "Blues",
-    "p": 0.374,
-    "tie": 0.299,
-    "name": "1st period"
-   },
-   "sport": "NHL",
-   "season": "regular season",
-   "start": "2026-12-27T22:00Z",
-   "away": "Rangers",
-   "home": "Blues",
-   "why": "no_value",
-   "board": null,
-   "lean": {
-    "team": "Rangers",
-    "opp": "Blues",
-    "market": "spread",
-    "line": 1.5,
-    "odds": -225,
-    "p": 0.672,
-    "win_p": 0.453,
-    "reasons": []
    }
   },
   {
@@ -579,7 +551,7 @@
    "emoji": "\ud83c\udfc0",
    "h1": {
     "team": "Pistons",
-    "p": 0.496,
+    "p": 0.492,
     "tie": 0.037,
     "name": "1st half"
    },
@@ -595,9 +567,9 @@
     "opp": "Trail Blazers",
     "market": "ml",
     "line": null,
-    "odds": -124,
-    "p": 0.521,
-    "win_p": 0.521,
+    "odds": -120,
+    "p": 0.515,
+    "win_p": 0.515,
     "reasons": [
      "the stronger team"
     ]
@@ -656,7 +628,7 @@
     "opp": "Pacers",
     "market": "spread",
     "line": -11.5,
-    "odds": -115,
+    "odds": -111,
     "p": 0.5,
     "win_p": 0.783,
     "reasons": [
@@ -749,7 +721,7 @@
     "opp": "Clippers",
     "market": "spread",
     "line": -9.5,
-    "odds": -110,
+    "odds": -114,
     "p": 0.5,
     "win_p": 0.767,
     "reasons": [
