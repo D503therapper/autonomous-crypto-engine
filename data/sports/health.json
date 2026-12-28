@@ -1,11 +1,9 @@
 {
- "at": "2026-12-28T00:52Z",
+ "at": "2026-12-28T01:29Z",
  "fixes": [],
- "problems": [
-  "sources down (the backups took over): betrivers:nhl:1028410782 HTTP 404"
- ],
+ "problems": [],
  "ok": [
-  "live watcher fresh (5s)",
+  "live watcher fresh (12s)",
   "every finished pick graded",
   "scores route up (200)",
   "question box answers",
@@ -16,16 +14,22 @@
   "no failed workflows",
   "alerts: engine key works",
   "tennis live prices: 0 live lines, 0 fresh",
+  "all 8 backup sources answering",
   "every live bet today saved",
   "every upcoming game has its real teams",
   "studies ran 3h ago",
-  "simulator ran 2h ago",
-  "engine ran 34 min ago",
+  "simulator ran 3h ago",
+  "engine ran 6 min ago",
   "pacer running",
   "tennis slate on time",
   "main board up"
  ],
  "history": [
+  {
+   "at": "2026-12-28T01:29Z",
+   "fixes": [],
+   "problems": []
+  },
   {
    "at": "2026-12-28T00:52Z",
    "fixes": [],
@@ -431,11 +435,6 @@
   },
   {
    "at": "2026-12-25T13:10Z",
-   "fixes": [],
-   "problems": []
-  },
-  {
-   "at": "2026-12-25T12:43Z",
    "fixes": [],
    "problems": []
   }
