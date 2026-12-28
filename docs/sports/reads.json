@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-28T21:04Z",
+ "updated": "2026-12-28T21:41Z",
  "games": [
   {
    "id": "ncaab:401926823",
@@ -101,8 +101,8 @@
    "away": "Golden Knights",
    "home": "Wild",
    "h1": null,
-   "why": "started",
-   "done": false,
+   "why": "final",
+   "done": true,
    "board": null,
    "lean": null
   },
@@ -195,65 +195,6 @@
    "done": false,
    "board": null,
    "lean": null
-  },
-  {
-   "id": "ncaab:401911388",
-   "league": "ncaab",
-   "emoji": "\ud83c\udfc0",
-   "h1": {
-    "team": "Old Dominion",
-    "p": 0.816,
-    "tie": 0.028,
-    "name": "1st half"
-   },
-   "sport": "College Basketball",
-   "season": "regular season",
-   "start": "2026-12-28T22:00Z",
-   "away": "Charleston So",
-   "home": "Old Dominion",
-   "why": "coin_flip",
-   "board": null,
-   "lean": {
-    "team": "Old Dominion",
-    "opp": "Charleston So",
-    "market": "spread",
-    "line": -10.5,
-    "odds": -118,
-    "p": 0.512,
-    "win_p": 0.898,
-    "reasons": [
-     "the stronger team",
-     "off a tune-up against a school that isn't Division I while Charleston So just played a real game - teams in that spot beat the spread in 8 of 9 seasons"
-    ]
-   }
-  },
-  {
-   "id": "ncaaf:401915453",
-   "league": "ncaaf",
-   "emoji": "\ud83c\udfc8",
-   "h1": {
-    "team": "Arizona",
-    "p": 0.687,
-    "tie": 0.029,
-    "name": "1st half"
-   },
-   "sport": "College Football",
-   "season": "playoffs",
-   "start": "2026-12-28T22:00Z",
-   "away": "Duke",
-   "home": "Arizona",
-   "why": "coin_flip",
-   "board": null,
-   "lean": {
-    "team": "Duke",
-    "opp": "Arizona",
-    "market": "spread",
-    "line": 13.5,
-    "odds": -115,
-    "p": 0.501,
-    "win_p": 0.232,
-    "reasons": []
-   }
   },
   {
    "id": "ncaab:401911400",
@@ -494,7 +435,7 @@
    "emoji": "\ud83c\udfc0",
    "h1": {
     "team": "Raptors",
-    "p": 0.545,
+    "p": 0.55,
     "tie": 0.036,
     "name": "1st half"
    },
@@ -510,9 +451,9 @@
     "opp": "Pelicans",
     "market": "ml",
     "line": null,
-    "odds": -173,
-    "p": 0.594,
-    "win_p": 0.594,
+    "odds": -179,
+    "p": 0.602,
+    "win_p": 0.602,
     "reasons": [
      "the stronger team",
      "wins inside - the glass / few 3s (beat its price 3 of 3 seasons)",
@@ -526,8 +467,8 @@
    "emoji": "\ud83c\udfc0",
    "h1": {
     "team": "C Arkansas",
-    "p": 0.848,
-    "tie": 0.024,
+    "p": 0.844,
+    "tie": 0.025,
     "name": "1st half"
    },
    "sport": "College Basketball",
@@ -541,10 +482,10 @@
     "team": "C Arkansas",
     "opp": "Stetson",
     "market": "spread",
-    "line": -14.5,
-    "odds": -106,
-    "p": 0.517,
-    "win_p": 0.924,
+    "line": -13.5,
+    "odds": -115,
+    "p": 0.521,
+    "win_p": 0.921,
     "reasons": [
      "the stronger team",
      "sharp money moving this way",
@@ -710,7 +651,7 @@
    "emoji": "\ud83c\udfc8",
    "h1": {
     "team": "Lions",
-    "p": 0.656,
+    "p": 0.654,
     "tie": 0.035,
     "name": "1st half"
    },
@@ -726,9 +667,9 @@
     "opp": "Giants",
     "market": "spread",
     "line": -7.0,
-    "odds": -110,
+    "odds": -113,
     "p": 0.502,
-    "win_p": 0.746,
+    "win_p": 0.743,
     "reasons": [
      "the stronger team",
      "sharp money moving this way"
@@ -850,9 +791,9 @@
     "team": "Cornell",
     "opp": "Washington",
     "market": "spread",
-    "line": 16.5,
-    "odds": -118,
-    "p": 0.532,
+    "line": 15.5,
+    "odds": -103,
+    "p": 0.527,
     "win_p": 0.064,
     "reasons": []
    }
@@ -1402,7 +1343,7 @@
    "emoji": "\ud83c\udfd2",
    "h1": {
     "team": "Golden Knights",
-    "p": 0.415,
+    "p": 0.414,
     "tie": 0.295,
     "name": "1st period"
    },
