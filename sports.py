@@ -1851,6 +1851,132 @@ NFL_DOG_GATE_WEIGHED = None            # - the Dog of the Day, the one-game-day 
 #   something on honest dials, and those drop the winning favorites).
 
 
+# ======================================================================================================================
+# 🏆 12/28 - PICK WINNERS IN EVERY SPORT (the owner, 12/27 night: "You can't just take out sports, though ... We're not
+#   removing these sports because we've been losing. That's not okay. We need to pick winners."; results/studies/
+#   winners_1228/README.md, SPORTS_FINDINGS "12/28 - PICK WINNERS IN EVERY SPORT"). The core board is OFF (CORE_FROM
+#   None): football and the NBA dog post again. What sorts their winners from their losers, on every board day 2018-26
+#   rebuilt with today's code at the closing price (football: winners_1228/rig.py; the NBA: rebuild_1228's rows):
+#   (1) A FOOTBALL DOG IS PICKED ON ITS STUDIES, NOT ON THE OLD OWN READ. The dog score is the own read over the close
+#       plus the studies. A point of the STUDY part is worth +1.03 points of win chance in the NFL (z +3.1, both halves)
+#       and +0.91 in college (z +3.2, both halves); a point of the own-read term is worth -0.35 / -0.06 - noise - and
+#       the live boards' NFL Dogs cleared the gate of 8 on that term alone (the three since 11/1: study parts 4.0 / 3.3 /
+#       5.1, own-read terms +5.4 / +6.5 / +2.6). THE NFL: the dog whose study part is 5+ (never a trap, never fighting)
+#       46-62, +23.0% (2018-21 +14.6% / 2022-26 +30.0%, 8 of 9 seasons, a price-matched random set as good 34 of 2,000,
+#       a point worse than the close +19.4%) against 15-25, -8.8% for today's gate (score 8+ and the own read over the
+#       price); inside the 5+ dogs the ones the old own read likes 12-26 -16.4%, the ones it doesn't 43-42 +46.3% - the
+#       own-read rule kept the losers. From the date the NFL Dog gate is the STUDY PART at NFL 5+ and the own-read rule
+#       is off there (WINNERS_STUDY_ONLY). COLLEGE FOOTBALL: today's gate works (99-120 +18.9%) and stays; the dogs it
+#       turns away whose study part is 4+ went 53-43, +38.5% (both halves, 5 of 2,000) - they post too (either gate).
+#       The studies a dog carries are its named reason (score_reason) - the no-reason ones win as often.
+#   (2) THE NFL DOG OF THE DAY THROUGH THE STUDY GATE IS ½u (stamped at the post, pk["nfl_dog_units"]) - NOT the 10/30
+#       price split's 2u. The rig run again on this code (winners_1228/f4_after): the board's NFL Dog of the Day is
+#       24-41, -7.0% (the Dog pool takes a dog under +200 first) while the runner-up it posts beside it is 21-19,
+#       +73.9% (both halves) - the gate's edge sits in the ROAD dog (40-49; +200..+350 on the road 19-22, +63.8%, both
+#       halves, 7 of 9 seasons) and not in the short one (+100..+199: 25-31, +5.6%) or the home one (6-13). No cell
+#       of it earns a bigger size than the runner-up's ½u, and a dog at +200 or longer is ½u by the 12/22 cap already:
+#       Dog and runner-up both ½u = the pool's +23%. The 2u would have sat on its weakest cell.
+#   (3) THE DAILY FLOOR'S NFL DOG NEEDS A STUDY PART OF 2+ (floor_skip - under it a fallback, never posted while the
+#       forced play is off): the floor's NFL dogs under 2 went 50-107, -13.4% (both halves down), 2+ 70-91 +13.8%.
+#   (4) AN NFL FAVORITE WHOSE READ SITS 5+ POINTS OVER THE NO-VIG CLOSE IS NOT LOCK-GRADE (lock_ok): Lock-grade NFL
+#       favorites under 5 over 56-37 +2.8%, 5+ over 4-10 -49.3%; every NFL favorite at any price with it won 64 of 106
+#       where the close expected 72.3 (-17.4%, both halves). The old-fit read that far over an NFL price is the read
+#       being wrong (the 12/27 49ers -149 Lock sat 7.9 over with Mike Evans already off the read - closed -123, lost).
+#       College runs the other way (5+ over 28-16) - untouched.
+#   (5) THE NBA DOG GATE IS 3 (was 4): the day's best NBA dog at +100..+199 with a score of 3+ went 132-133, +18.4%
+#       (2018-22 +12.5% / 2023-26 +33.6%, 7 of 9 seasons, 3 of 2,000, a point worse +15.7%, ESPN's open +41.3% on 74)
+#       against 79-86 +14.0% at 4+ (50 of 2,000); the 3..4 band rode the ½u NBA floor at 46-42 +23.1% while the floor's
+#       0..3 dogs are a coin (171-243, about -1%). The sizes are the NBA Dog's own (1u own read over the price, else ½u).
+#   Every rule is dated from the 12/29 Pacific games; None = all five off (the 12/27 rules as they were, with the core
+#   board's own switch apart). Nothing posted is touched. THIS SEASON IS BELOW THE REPLAY in every one of these cells
+#   (NFL study 5+ 5-4, college 4+ 8-13, the NBA 3+ dog 3-10) - the Monday review reads each against its replay.
+# ======================================================================================================================
+WINNERS_1228_FROM = "2026-12-29"
+WINNERS_STUDY_GATE = {"nfl": 5.0, "ncaaf": 4.0}   # the dog score's STUDY part that clears the football Dog gate
+WINNERS_STUDY_ONLY = ("nfl",)                     # where it REPLACES the score gate and the own-read rule (college: either)
+NFL_DOG_UNITS_1229 = 0.5                          # the NFL Dog through the study gate (stamped at the post)
+NFL_FLOOR_STUDY_MIN_1229 = 2.0                    # the floor's NFL dog: the study part it needs (under = a fallback)
+NFL_LOCK_OVER_MAX_1229 = 5.0                      # an NFL favorite's read this many points over the no-vig close: no Lock
+NBA_DOG_GATE_1229 = 3.0                           # the NBA Dog gate from the date (NBA_DOG_GATE before)
+
+
+def winners_on(c):
+    """🏆 (12/28) is this side's game on / after WINNERS_1228_FROM (its Pacific day)? No start = the old rules."""
+    return bool(WINNERS_1228_FROM) and (pt_day(c) or "") >= WINNERS_1228_FROM
+
+
+def dog_study_part(c):
+    """The dog score's STUDY part - the whole score minus its own-read term - or None when it can't be read."""
+    try:
+        return round(dog_score(c) - dog_score_base(c), 2)
+    except (KeyError, TypeError, ZeroDivisionError):
+        return None
+
+
+def study_gate_ok(c):
+    """🏆 (12/28) a football moneyline dog whose STUDY part clears WINNERS_STUDY_GATE for its league, a game on / after
+    WINNERS_1228_FROM. The studies together, never one of them (each sits inside STUDY_CAP)."""
+    if c.get("market", "ml") != "ml" or c.get("league") not in WINNERS_STUDY_GATE or not winners_on(c):
+        return False
+    st = dog_study_part(c)
+    return st is not None and st >= WINNERS_STUDY_GATE[c["league"]]
+
+
+def study_only(c):
+    """🏆 (12/28) is this a league where the study gate REPLACES the score gate and the own-read rule (the NFL)?"""
+    return c.get("league") in WINNERS_STUDY_ONLY and winners_on(c)
+
+
+def dog_rank(c):
+    """What orders the Dog pool: the dog score - in a study-only league (the NFL from 12/29) its study part."""
+    if study_only(c):
+        st = dog_study_part(c)
+        if st is not None:
+            return st
+    return dog_score(c)
+
+
+def nfl_lock_over(c):
+    """🏆 (12/28) an NFL moneyline favorite whose read (the weighed read, else the win %) sits NFL_LOCK_OVER_MAX_1229+
+    points over the books' no-vig number, a game on / after WINNERS_1228_FROM: never Lock-grade."""
+    if c.get("league") != "nfl" or c.get("market", "ml") != "ml" or (c.get("odds") or 0) >= 100 \
+            or c.get("p_market") is None or not winners_on(c):
+        return False
+    r = c.get("w_p") if c.get("w_p") is not None else c.get("p")
+    return r is not None and (r - c["p_market"]) * 100 >= NFL_LOCK_OVER_MAX_1229
+
+
+def nba_dog_gate(c):
+    """The NBA Dog gate for this side: NBA_DOG_GATE_1229 from WINNERS_1228_FROM, NBA_DOG_GATE before."""
+    return NBA_DOG_GATE_1229 if winners_on(c) else NBA_DOG_GATE
+
+
+def nfl_floor_study_off(c):
+    """🏆 (12/28) an NFL moneyline dog whose study part is under NFL_FLOOR_STUDY_MIN_1229, a game on / after
+    WINNERS_1228_FROM - the daily floor skips it (floor_skip)."""
+    if c.get("league") != "nfl" or c.get("market", "ml") != "ml" or (c.get("odds") or 0) < 100 or not winners_on(c):
+        return False
+    st = dog_study_part(c)
+    return st is None or st < NFL_FLOOR_STUDY_MIN_1229
+
+
+def mark_winners_1228(new, iso):
+    """🏆 (12/28) stamp the size on an NFL Dog of the Day posted in THIS run through the study gate: pk["nfl_dog_units"]
+    = NFL_DOG_UNITS_1229 (dog_units). Never a pick already up, never the owner's own post,
+    never a lean. Returns the picks it stamped."""
+    out = []
+    for pk in new or []:
+        legs = pk.get("legs") or []
+        if pk.get("kind") != "dog" or pk.get("lean") or pk.get("status") != "open" or len(legs) != 1 \
+                or pk.get("owner_post") or pk.get("units_posted") is not None or pk.get("max_play"):
+            continue
+        l = legs[0]
+        if l.get("league") == "nfl" and study_only(l) and l.get("study_gate") is not None:
+            pk["nfl_dog_units"] = NFL_DOG_UNITS_1229
+            out.append(pk)
+    return out
+
+
 def football_weighed(c, part):
     """🏈 Football's money check reads the weighed read for this side (part "dog" / "fav") - FOOTBALL_CHECK_FROM on."""
     return part in FOOTBALL_CHECK_PARTS and c.get("league") in ("nfl", "ncaaf") and pt_day(c) >= FOOTBALL_CHECK_FROM
@@ -1873,7 +1999,12 @@ def dog_own_ok(c):
     """The 10/23 plan's own-read rule for EVERY path to the Dog of the Day (and a dog_play): a dog whose OWN ratings read
     sits under the price is never the Dog (own over +12% / +8.7% blind on 254; under -8% / -11.6% on 133). 10/24 audit: the
     rule lived inside dog_gate only - a dog carried by a PROVEN angle (good() through proven(c)) walked past it.
-    10/27: per sport (DOG_OWN_RULE) - hockey against the no-vig market, the NBA none, the rest against the real price."""
+    10/27: per sport (DOG_OWN_RULE) - hockey against the no-vig market, the NBA none, the rest against the real price.
+    🏆 12/28: a football dog through the study gate passes (study_gate_ok); in the NFL nothing else does (study_only)."""
+    if study_gate_ok(c):
+        return True
+    if study_only(c):
+        return False
     if DOG_NEEDS_OWN and football_weighed(c, "dog") and not weighed_dog_beats(c):
         return False                                         # (🏈 11/12 daily: a football dog's studies have to beat the
         #                                                      price on the close too - FOOTBALL_CHECK_FROM)
@@ -1894,12 +2025,20 @@ def dog_gate(c):
     its OWN ratings read beats the price too (own over +12% / +8.7% blind, under -8% / -11.6%)."""
     if c.get("market") != "ml" or not 100 <= c.get("odds", 0) <= DAILY_DOG_MAX or c.get("trap") or fighting(c):
         return False
+    if study_gate_ok(c):                                     # 🏆 12/28: a football dog on its STUDIES - the read its units
+        st = dog_study_part(c)                               #    ride on is the no-vig close + the study part
+        c["dog_p"] = round(min(0.95, (c.get("p_market") or 1 / c["dec"]) + st / 100), 4)
+        c["dog_score"] = round(dog_score(c), 2)
+        c["study_gate"] = st
+        return True
+    if study_only(c):
+        return False
     if not dog_own_ok(c):
         return False
     lg = c.get("league")
     if lg in ("nfl", "nhl", "ncaaf", "nba"):
         sc = round(dog_score(c), 2)
-        gate = {"nfl": DOG_GATE, "nhl": NHL_DOG_GATE, "ncaaf": NCAAF_DOG_GATE, "nba": NBA_DOG_GATE}[lg]
+        gate = {"nfl": DOG_GATE, "nhl": NHL_DOG_GATE, "ncaaf": NCAAF_DOG_GATE, "nba": nba_dog_gate(c)}[lg]
         if lg == "nfl" and NFL_DOG_GATE_WEIGHED is not None and football_weighed(c, "dog"):
             gate = NFL_DOG_GATE_WEIGHED
         if sc >= gate:
@@ -2024,6 +2163,15 @@ def score_reason(c):
             over = (f"our read {round((own - c['p_market']) * 100, 1):+g} points on the price" if own is not None   # night
                     and c.get("p_market") is not None else "our read against the price")       # said "12-game slate")
             c["reasons"] = [f"the NBA dog score backs it: +{sc:g} ({over}, every NBA dog study weighed{why})"]
+        return
+    if study_gate_ok(c):                                     # 🏆 12/28: the studies a football dog carries ARE its reason
+        st = dog_study_part(c)
+        why = dog_study_facts(c)
+        fact = ("; ".join(why) + " - " if why else "") + f"the dog studies add up to +{st:g} points on this price"
+        c["score_fact"] = fact
+        c["reasons"] = [fact]
+        return
+    if study_only(c):
         return
     gate = {"nfl": DOG_GATE, "ncaaf": NCAAF_DOG_GATE}[lg]
     if sc < gate or not dog_own_ok(c) or c.get("edge_own") is None or c.get("p_market") is None:
@@ -2283,7 +2431,7 @@ def make_board(cands, lock_game=None, allow_lean=False, avoid=(), core=None, fix
                 and c.get("league") not in DOG_LEAGUES_OFF]   # (10/30 sizing: no college hoops Dog) (10/24 audit:
         #                                                  the own-read rule holds for a proven-angle dog too - it only lived in dog_gate)
         regular = [c for c in dogs if c["odds"] < BIG_DOG]
-        dog = max(regular, key=lambda c: (dog_score(c), c["edge"])) if regular else None
+        dog = max(regular, key=lambda c: (dog_rank(c), c["edge"])) if regular else None   # (🏆 12/28: the NFL by its studies)
         big = [c for c in dogs if c["odds"] >= BIG_DOG and c["p"] >= BIG_DOG_MIN_P
                and c["edge"] >= (dog["edge"] if dog else 0) + BIG_DOG_EXTRA_EDGE]
         if big:
@@ -3627,7 +3775,8 @@ def lock_no_dog(c):
 
 def lock_ok(c):
     """A LOCK: a real play the engine gives 56%+ to win (the study: those hit ~56-60%), never plus money past +125."""
-    return c["odds"] <= PLUS_LOCK_MAX and (c.get("p") or 0) >= LOCK_P and not nba_week_one(c)
+    return c["odds"] <= PLUS_LOCK_MAX and (c.get("p") or 0) >= LOCK_P and not nba_week_one(c) \
+        and not nfl_lock_over(c)                             # (🏆 12/28: an NFL read 5+ points over the close is no Lock)
 
 
 def leg_tier(c):
@@ -4131,11 +4280,10 @@ def star_half_dog_record(picks):
 #   before the board drops it, so the record of each cut kind runs on.
 # ======================================================================================================================
 OVERHAUL_1227_FROM = "2026-12-28"
-CORE_FROM = None                             # 🎯 the core board - OFF FROM THE 12/28 BOARD, before it ever ran (the owner,
-#   12/27 night: "You can't just take out sports ... We're betting all these sports that I said. We're not removing
-#   these sports because we've been losing. That's not okay. We need to pick winners."): football sides and NBA dogs
-#   are back on the board and the early box; the fix is picking winners inside each sport, never dropping one.
-#   (OVERHAUL_1227_FROM here = the core board again; CORE_ML_OFF / CORE_DOG_OFF kept for the tests and the record.)
+CORE_FROM = None                             # 🎯 the core board - OFF 12/28 (the owner, 12/27 night: "You can't just take out
+#   sports ... We're not removing these sports because we've been losing. That's not okay. We need to pick winners.") -
+#   football and the NBA dog are back on the board; a whole sport / kind is never cut again (WINNERS_1228_FROM below
+#   picks the winners inside each). OVERHAUL_1227_FROM = the date it ran for (nothing posted under it).
 CORE_ML_OFF = ("nfl", "ncaaf")               #    no board / early SIDE play - moneyline or spread, either side (the
 #                                                 Monday / Thursday night pick was a football side too); totals stay
 CORE_DOG_OFF = ("nba",)                      #    no board / early moneyline DOG (+100 or longer); favorites stay
@@ -4910,6 +5058,8 @@ def dog_units(pk):
     if day >= SIZING_1031_FROM and lg != "nba":              # 💰 10/30 SIZING: by the price - 2u at +100..+150, ½u longer
         if lg in DOG_LEAGUES_OFF:                            # (never posted - no college hoops Dog; its old ½u if one is)
             return DOG_UNITS_BY.get(lg, DOG_UNITS)
+        if pk.get("nfl_dog_units") is not None and lg == "nfl":   # 🏆 12/28: the NFL Dog through the study gate - ½u
+            return pk["nfl_dog_units"]                       #    (stamped at the post)
         if dog_fallback_half(pk):                            # 🏒 12/21 WEEKLY REVIEW: the hockey Dog through the fallback
             return NHL_FALLBACK_UNITS_1221                   #    at +100..+150 is ½u (stamped at the post)
         if pk.get("long_1u") and lg in NCAAF_DOG_LONG_LEAGUES and (leg.get("odds") or 0) > DOG_SHORT_MAX:
@@ -8897,7 +9047,7 @@ def dog_plays(cands, avoid):
             and c.get("league") in dog_play_leagues(c) and not nba_half_dog_capped(c)   # (11/11: NBA ½u dogs to +199)
             and not c.get("trap") and good(c) and beats_price(c) and dog_score(c) > 0 and dog_gate(dict(c))]
     out, seen = [], set(avoid)
-    for c in sorted(pool, key=lambda c: (-dog_score(c), -c["edge"])):
+    for c in sorted(pool, key=lambda c: (-dog_rank(c), -c["edge"])):
         if c["game_id"] not in seen:
             seen.add(c["game_id"])
             out.append(c)
@@ -8931,6 +9081,8 @@ def floor_skip(c):
                 else "college football sits out the floor")
     if nfl_home_floor_off(c):                                # (🏈 11/14 football studies R6: the NFL HOME dog)
         return "an NFL home dog sits out the floor (the books' home dogs lose to their price)"
+    if nfl_floor_study_off(c):                               # (🏆 12/28: the floor's NFL dog needs its studies behind it)
+        return f"an NFL dog the studies don't back (a study part under {NFL_FLOOR_STUDY_MIN_1229:g})"
     if FLOOR_THIN_ONLY and not thin_edge(c):
         return "our raw read likes it more than the full read does"
     return None
@@ -12872,6 +13024,9 @@ def post_board(games, model, picks, now, day, force=False):
         new.append(pk)
     for d17 in mark_dogs_1117(new, iso):                      # 🐶 11/17: a college football Dog past +150 posted this run - 1u
         print(f"   🐶 college football Dog at {d17['legs'][0].get('odds')}: {units_for(d17):g}u (the 11/17 size - was ½u past +{DOG_SHORT_MAX})")
+    for w28 in mark_winners_1228(new, iso):                   # 🏆 12/28: an NFL Dog through the study gate posted this run
+        print(f"   🏆 NFL Dog {w28['legs'][0].get('team')} {w28['legs'][0].get('odds')} on its studies (study part "
+              f"+{w28['legs'][0].get('study_gate'):g}): {units_for(w28):g}u (the 12/28 size - was 2u at +100..+{DOG_SHORT_MAX})")
     for p17 in mark_profit_1117(new, iso):                    # 💰 11/17 max profit: a college football thin Lock posted this run - 1u
         print(f"   🔒 college football thin Lock {p17['legs'][0].get('team')} {p17['legs'][0].get('odds')}: {units_for(p17):g}u (the 11/17 max-profit size - was ½u)")
     mx = mark_max(new, picks, iso)                            # 💎 THE MAX PLAY (11/16): a hockey Dog posted this run on the
