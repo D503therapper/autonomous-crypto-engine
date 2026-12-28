@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-28T01:24Z",
+ "updated": "2026-12-28T01:26Z",
  "games": [
   {
    "id": "nfl:401873149",
@@ -262,8 +262,8 @@
    "away": "Bucks",
    "home": "Magic",
    "h1": null,
-   "why": "started",
-   "done": false,
+   "why": "final",
+   "done": true,
    "board": null,
    "lean": null
   },
@@ -474,69 +474,6 @@
    "done": false,
    "board": null,
    "lean": null
-  },
-  {
-   "id": "nba:401910205",
-   "league": "nba",
-   "emoji": "\ud83c\udfc0",
-   "h1": {
-    "team": "76ers",
-    "p": 0.69,
-    "tie": 0.032,
-    "name": "1st half"
-   },
-   "sport": "NBA",
-   "season": "regular season",
-   "start": "2026-12-28T02:00Z",
-   "away": "76ers",
-   "home": "Clippers",
-   "why": "coin_flip",
-   "board": null,
-   "lean": {
-    "team": "76ers",
-    "opp": "Clippers",
-    "market": "spread",
-    "line": -10.5,
-    "odds": -114,
-    "p": 0.5,
-    "win_p": 0.791,
-    "reasons": [
-     "the stronger team",
-     "sharp money moving this way",
-     "opponent on a back-to-back"
-    ]
-   }
-  },
-  {
-   "id": "nba:401910206",
-   "league": "nba",
-   "emoji": "\ud83c\udfc0",
-   "h1": {
-    "team": "Grizzlies",
-    "p": 0.504,
-    "tie": 0.037,
-    "name": "1st half"
-   },
-   "sport": "NBA",
-   "season": "regular season",
-   "start": "2026-12-28T02:00Z",
-   "away": "Grizzlies",
-   "home": "Lakers",
-   "why": "coin_flip",
-   "board": null,
-   "lean": {
-    "team": "Grizzlies",
-    "opp": "Lakers",
-    "market": "ml",
-    "line": null,
-    "odds": -123,
-    "p": 0.529,
-    "win_p": 0.529,
-    "reasons": [
-     "sharp money moving this way",
-     "rolling off a blowout win"
-    ]
-   }
   },
   {
    "id": "ncaaf:401874423",
