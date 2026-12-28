@@ -4922,7 +4922,11 @@ def units_for(pk):
     if cap is not None and u and u > cap and not graded \
             and not (pk.get("units_posted") is not None and (pk.get("date") or "") >= KEEP_UNITS_FROM):   # own read 6c+ over
         return cap                                           #    the price / a dog at +200 or longer: ½u; a price no second
-    return u                                                 #    source lists: 1u) - the ⭐ never raises past it
+    #                                                             source lists: 1u) - the ⭐ never raises past it
+    if u and u > TOP_UNITS_1229 and max_3u(pk.get("date")) and not graded \
+            and not (pk.get("owner_post") and pk.get("units") is not None):
+        return TOP_UNITS_1229                                # 💎 12/28, the owner: 3u is the top size on the board
+    return u
 
 
 def _units_base(pk):
@@ -4949,6 +4953,8 @@ def _units_uncapped(pk):
     if pk.get("units_posted") is not None and (pk.get("date") or "") >= KEEP_UNITS_FROM:
         return pk["units_posted"]                            # (11/11: the Dog upgrade - both picks keep the units they
         #                                                      were posted at, never re-sized hours after people bet them)
+    if max_3u_pick(pk) and (pk.get("ncaab_max") or (pk.get("date") or "") >= MAX_PLAY_FROM):
+        return MAX_3U_UNITS                                  # 💎 12/28, the owner: "Max play is 3 units" - stamped at the post
     if kind in ("solo", "night") and (pk.get("date") or "") >= SIZING_1031_FROM and not pk.get("lean"):
         return solo_units_1031(pk)                           # 💰 10/30 SIZING: a one-game day's / a night game's unit
         #                                                      pick - never Kelly on the read again (it put 3-5u on the
@@ -5529,6 +5535,81 @@ MAX_PLAY_RESTED_FROM = "2026-11-30"   # ☀️ 11/29 daily studies S1 (the open 
 #   keeps its units (the Flames' 2u stays). None = as before (the owner's option).
 
 
+MAX_3U_FROM = "2026-12-29"    # 💎 12/28, THE OWNER'S RULE ("Max play is 3 units" - his order, not a study's verdict; with
+MAX_3U_UNITS = 3.0            # "We should still have 1 and 2 unit plays but need to have an edge on good angle";
+TOP_UNITS_1229 = 3.0          # results/studies/units_1228/, SPORTS_FINDINGS "12/28 - 1u AND 2u PLAYS ON A REAL EDGE"). For a
+#   pick dated on / after this Pacific game day (None = off - the 11/25 sizes and the 5u cap again):
+#   (1) ANY PLAY LABELED 💎 MAX PLAY IS 3u - the hockey max play (2u since 11/25) and the college hoops max play (2u).
+#       The size is STAMPED on the pick when it posts (pk["max_3u"] - mark_max / mark_max_3u); a posted pick keeps its
+#       units (a max play dated before keeps its 2u).
+#   (2) 3u IS THE TOP SIZE ON THE BOARD - it replaces the 5u cap (UNIT_MAX); nothing dated from here sizes past it
+#       (units_for; the owner's own post and a graded pick keep theirs). The tiers: ½u / 1u / 2u / 3u = the max play.
+#   (3) THE LABEL SITS ONLY WHERE THE 3u DOES (Fable's part - which spots earn the label):
+#       - hockey: the spot it has (the Dog of the Day, rested, the favorite played last night, a dog score of 8+) and
+#         NEVER a play a 12/22 size cap holds - a dog at +200 or longer, the raw own read 6c+ over the price (that Dog
+#         posts at its own capped size with no label: 3-0 on the rig, live those caps' plays are 4-22 / 1-19). Where the
+#         label may sit the spot is 23-18, +23.6% at the close on today's code (both halves; with the 2020-23 paid-odds
+#         rig 34-24 at the morning price); at 3u +29.0u on 123u in nine seasons, its worst stretch -9.5u (three in a
+#         row), about 6-12 a season. Live 0-2.
+#       - college hoops: the max play it has, BOTH TEAMS 10+ GAMES IN (under 10 the play still posts at its 1u, with
+#         no 💎 - a label that means 3u is never on a 1u bet): 27-12, +19.1% as it posts (one a night; every passing
+#         side 35-13), at 3u +22.3u on 117u in three seasons, worst stretch -10.8u. Live 1-1.
+#       - a max play whose price no second source lists (the 12/22 1u cap) shows NO label (max_label) - it is a 1u bet.
+#       - NO OTHER SPOT EARNS IT. The nearest: the gated hockey Dog / runner-up whose study angles add to 10+ before
+#         the cap with the line-move points left out - 31-18, +47.5% (placebo 55 of 2,000 against the other gated
+#         dogs) - but the angles in that sum were FIT on these same seasons, the 10 was read off the table, its first
+#         half is 9-9 and the Dog alone loses there; it is the 12/22 audit's tracker lead (sports_leads
+#         NHL_UNCAPPED_HI_TAG, judge at 40) and stays one. College football's short Dog (37-21 on the rig, live football
+#         far under its replay, the season over), the NBA (no cell with a dose), the NFL: nothing.
+#   The 1u and 2u tiers stand where they are - each sits on a cell that wins more than the plays a size below it in
+#   both halves (u1 / u5): 2u the gated hockey Dog / runner-up at +100..+150 and the college football Dog at
+#   +100..+150; 1u the hockey favorite value play, the NBA favorite play, the college hoops slot dog, the college
+#   football Dog past +150 and Lock. No ½u group earned a bigger size and no 1u / 2u group is on nothing.
+#   The quit rules stand (hockey 25 graded under 44%, college hoops 25 under 60%).
+
+
+def max_3u(day):
+    """💎 the owner's 12/28 rule: is a max play dated `day` (its Pacific game day) 3u, and 3u the board's top size?"""
+    return bool(MAX_3U_FROM and (day or "") >= MAX_3U_FROM)
+
+
+def max_3u_pick(pk):
+    """💎 a max play carrying the owner's 3u: tagged max_play / ncaab_max AND stamped max_3u when it posted - a stamp on
+    anything else, a lean or a parlay is ignored."""
+    return bool(pk.get("max_3u") and (pk.get("max_play") or pk.get("ncaab_max")) and not pk.get("lean")
+                and pk.get("kind") not in PARLAY_KINDS and len(pk.get("legs") or []) == 1)
+
+
+def max_label(pk):
+    """💎 does this pick show the MAX PLAY label (the card, the page, the record line)? Dated before MAX_3U_FROM: every
+    pick tagged max_play / ncaab_max, as it was. From it: only a max play that really carries the 3u - stamped max_3u
+    at the post and not held under it by a 12/22 size cap. A graded pick is read by the units it was graded at."""
+    if not (pk.get("max_play") or pk.get("ncaab_max")) or pk.get("lean"):
+        return False
+    if not max_3u(pk.get("date")):
+        return True
+    return bool(max_3u_pick(pk) and (units_for(pk) or 0) >= MAX_3U_UNITS)
+
+
+def top_units(day):
+    """The biggest size a pick dated `day` can carry: TOP_UNITS_1229 (3u) from MAX_3U_FROM, UNIT_MAX (5u) before."""
+    return TOP_UNITS_1229 if max_3u(day) else UNIT_MAX
+
+
+def mark_max_3u(pk, iso):
+    """💎 stamp the owner's 3u on a COLLEGE HOOPS max play posted in THIS run (pk["max_3u"]): a pick dated on / after
+    MAX_3U_FROM, both teams 10+ games in (ncaab_early_lock - under it the play keeps its 1u and shows no 💎). Never a
+    pick already up, never a lean, never the owner's own post. True when stamped."""
+    legs = pk.get("legs") or []
+    if not max_3u(pk.get("date") or iso) or not pk.get("ncaab_max") or pk.get("lean") or len(legs) != 1 \
+            or pk.get("owner_post") or pk.get("units_posted") is not None or pk.get("status") not in (None, "open"):
+        return False
+    if ncaab_early_lock(legs[0]) == "half":
+        return False
+    pk["max_3u"] = True
+    return True
+
+
 def max_play_rested(leg):
     """☀️ Is the max play's "rested" true: from MAX_PLAY_RESTED_FROM a dog that played a day game yesterday (its last
     game started inside sports_form.DAY_GAME_HOURS - leg["day_game_me"] / leg["hrs_me"]) is not rested."""
@@ -5541,6 +5622,8 @@ def max_play_rested(leg):
 def max_play_units(day=""):
     """💎 the max play's units for a pick dated `day`: MAX_PLAY_UNITS (3u) before MAX_PLAY_2U_FROM, MAX_PLAY_UNITS_1125 (2u)
     from it (None = 3u always). The pick's date decides - a posted pick keeps its units."""
+    if max_3u(day):                                          # 💎 12/28, the owner: "Max play is 3 units"
+        return MAX_3U_UNITS
     return MAX_PLAY_UNITS_1125 if MAX_PLAY_2U_FROM and (day or "") >= MAX_PLAY_2U_FROM else MAX_PLAY_UNITS
 
 
@@ -5597,6 +5680,13 @@ def mark_max(new, picks, iso):
                 or pk.get("owner_post") or pk.get("units_posted") is not None:
             continue
         if max_play_leg(legs[0]) and not fighting(legs[0]):
+            if max_3u(pk.get("date") or iso):                # 💎 12/28, the owner: every max play is 3u - so the label
+                hold = audit_cap_why(legs[0], pk.get("date") or iso)   # never goes on a play a 12/22 cap holds (a dog at
+                if hold:                                     # +200 or longer, the raw own read 6c+ over the price): that
+                    print(f"   💎 no max play: {legs[0].get('team')} {legs[0].get('odds')} is the spot, but "   # Dog posts
+                          f"{hold[0][2]} - a max play is {MAX_3U_UNITS:g}u, so it posts as the Dog at its own size")   # at its own size
+                    continue
+                pk["max_3u"] = True                          # (the size, stamped at the post - a posted pick keeps its units)
             pk["max_play"] = True
             return pk
     return None
@@ -12357,6 +12447,8 @@ def sizing_check(new):
             want = (0, 0) if k != "solo" else (0.5, UNIT_MAX)
         elif pk.get("units_posted") is not None and (pk.get("date") or "") >= KEEP_UNITS_FROM:
             want = (pk["units_posted"],) * 2                 # (11/11: a Dog upgrade keeps the units both were posted at)
+        elif max_3u_pick(pk):
+            want = (MAX_3U_UNITS,) * 2                       # 💎 (12/28, the owner: a max play is 3u - stamped at the post)
         elif k in ("play", "lock") and pk.get("ncaab_max") and (pk.get("date") or "") >= NCAAB_MAX_PLAY_FROM:
             want = (ncaab_max_play_units(l),) * 2                  # 💎 (11/16: the college hoops max play, 2u; 1u before game 10)
         elif k == "play" and pk.get("stack_play"):
@@ -12391,6 +12483,8 @@ def sizing_check(new):
         cap_ = audit_cap(pk)                                 # 🧾 12/22 audit: a size cap stamped at the post
         if want and cap_ is not None and not (pk.get("owner_post") and pk.get("units") is not None):
             want = (min(want[0], cap_), min(want[1], cap_))
+        if want and max_3u(pk.get("date")) and not (pk.get("owner_post") and pk.get("units") is not None):
+            want = (min(want[0], TOP_UNITS_1229), min(want[1], TOP_UNITS_1229))   # 💎 (12/28: 3u is the top size)
         if want and not want[0] <= u <= want[1]:
             out.append(f"sizing: {k} {l.get('team')} {l.get('odds')} at {u:g}u - the unit system says "
                        f"{want[0]:g}u" + (f"-{want[1]:g}u" if want[1] != want[0] else ""))
@@ -12781,6 +12875,7 @@ def post_board(games, model, picks, now, day, force=False):
             l_ = pk["legs"][0]                               # 💎 11/16: today's Lock IS the college hoops max play - the
             pk["ncaab_max"] = {"read": l_.get("w_p"), "p": l_.get("p"), "lock": True}   # label and its size ride on the Lock
             l_["ncaab_max"] = True
+            mark_max_3u(pk, iso)                             # 💎 12/28, the owner: a max play is 3u (both teams 10+ games in)
             ncaab_max_closer(pk)
             print(f"   💎 max play: the Lock of the Day {l_.get('team')} {l_.get('odds')} - {units_for(pk):g}u")
         if LEANS_GONE and is_lean_pick(pk):                  # 🚫 11/16: a slot with no unit play stays empty - never a lean
@@ -12960,6 +13055,7 @@ def post_board(games, model, picks, now, day, force=False):
                 pk["ncaab_max"] = {"read": leg.get("w_p"), "p": leg.get("p"), "own": round((leg["edge_own"] + 1) / leg["dec"], 4),
                                   "need": round(1 / leg["dec"], 4)}
                 leg["tier"], pk["tier"], leg["ncaab_max"] = "value", "value", True
+                mark_max_3u(pk, iso)                         # 💎 12/28, the owner: a max play is 3u (both teams 10+ games in)
                 ncaab_max_closer(pk)
                 r_ = ncaab_max_play_record(picks)
                 print(f"   💎 max play: {leg.get('team')} {leg.get('odds')} - the weighed read {leg.get('w_p'):.3f} vs {1 / leg['dec']:.3f} "
