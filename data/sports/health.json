@@ -1,11 +1,11 @@
 {
- "at": "2026-12-28T18:44Z",
+ "at": "2026-12-28T19:30Z",
  "fixes": [],
  "problems": [
+  "live board unreadable: HTTP Error 503: Backend.max_conn reached",
   "card audit: SHORT CARD - Lightning (2026-12-28): a short card: 4 fact lines on a unit play, the floor is 6 - the engine holds no more facts for this side (a new season, a team we don't fully see, or a side with little going for it but the price)"
  ],
  "ok": [
-  "live watcher fresh (5s)",
   "every finished pick graded",
   "scores route up (200)",
   "question box answers",
@@ -15,17 +15,25 @@
   "no failed workflows",
   "alerts: engine key works",
   "tennis live prices: 0 live lines, 0 fresh",
-  "all 1 backup sources answering",
+  "all 4 backup sources answering",
   "every live bet today saved",
   "every upcoming game has its real teams",
-  "studies ran 3h ago",
-  "simulator ran 2h ago",
-  "engine ran 40 min ago",
+  "studies ran 4h ago",
+  "simulator ran 3h ago",
+  "engine ran 20 min ago",
   "pacer running",
   "tennis slate on time",
   "main board up"
  ],
  "history": [
+  {
+   "at": "2026-12-28T19:30Z",
+   "fixes": [],
+   "problems": [
+    "live board unreadable: HTTP Error 503: Backend.max_conn reached",
+    "card audit: SHORT CARD - Lightning (2026-12-28): a short card: 4 fact lines on a unit play, the floor is 6 - the engine holds no more facts for this side (a new season, a team we don't fully see, or a side with little going for it but the price)"
+   ]
+  },
   {
    "at": "2026-12-28T18:44Z",
    "fixes": [],
@@ -436,11 +444,6 @@
   },
   {
    "at": "2026-12-26T06:00Z",
-   "fixes": [],
-   "problems": []
-  },
-  {
-   "at": "2026-12-26T05:14Z",
    "fixes": [],
    "problems": []
   }
