@@ -1,19 +1,19 @@
 {
- "at": "2026-12-28T15:40Z",
+ "at": "2026-12-28T16:26Z",
  "fixes": [
-  "studies overdue (10h) - started sports_studies.yml"
+  "simulator overdue (9h) - started sports_sims.yml"
  ],
  "problems": [
-  "studies last ran 10h ago - restarted"
+  "card audit: SHORT CARD - Lightning (2026-12-28): a short card: 4 fact lines on a unit play, the floor is 6 - the engine holds no more facts for this side (a new season, a team we don't fully see, or a side with little going for it but the price)",
+  "simulator last ran 9h ago - restarted"
  ],
  "ok": [
-  "live watcher fresh (11s)",
+  "live watcher fresh (7s)",
   "every finished pick graded",
   "scores route up (200)",
   "question box answers",
-  "card audit: 3 live cards, 13 lines - nothing false, outdated or senseless",
-  "double check: 0 injury / starter / price claims on 0 live cards - 0 confirmed by a second source, 0 single-sourced, 0 waiting on a game-day word",
-  "card quality: 100/100 on 3 live cards (bad lines the write-up put on them: 0, thin cards: 0, fact lines a card: 0.0, unit cards under the floor: 0)",
+  "double check: 2 injury / starter / price claims on 1 live cards - 1 confirmed by a second source, 1 single-sourced, 0 waiting on a game-day word \u00b7 single: Lightning card (2026-12-28): Yanni Gourde out - only ESPN says so",
+  "card quality: 100/100 on 4 live cards (bad lines the write-up put on them: 0, thin cards: 0, fact lines a card: 1.0, unit cards under the floor: 1)",
   "slate check: all 49 of today's games named, priced and looked at",
   "no failed workflows",
   "alerts: engine key works",
@@ -21,12 +21,23 @@
   "all 1 backup sources answering",
   "every live bet today saved",
   "every upcoming game has its real teams",
-  "simulator ran 8h ago",
-  "engine ran 34 min ago",
+  "studies ran 1h ago",
+  "engine ran 13 min ago",
   "pacer running",
-  "tennis slate on time"
+  "tennis slate on time",
+  "main board up"
  ],
  "history": [
+  {
+   "at": "2026-12-28T16:26Z",
+   "fixes": [
+    "simulator overdue (9h) - started sports_sims.yml"
+   ],
+   "problems": [
+    "card audit: SHORT CARD - Lightning (2026-12-28): a short card: 4 fact lines on a unit play, the floor is 6 - the engine holds no more facts for this side (a new season, a team we don't fully see, or a side with little going for it but the price)",
+    "simulator last ran 9h ago - restarted"
+   ]
+  },
   {
    "at": "2026-12-28T15:40Z",
    "fixes": [
@@ -426,11 +437,6 @@
   },
   {
    "at": "2026-12-26T03:03Z",
-   "fixes": [],
-   "problems": []
-  },
-  {
-   "at": "2026-12-26T01:31Z",
    "fixes": [],
    "problems": []
   }
