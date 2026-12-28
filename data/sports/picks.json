@@ -57753,6 +57753,7 @@
     ],
     "day_game_me": true,
     "dec": 2.05,
+    "decider": {},
     "depth_gap": 0,
     "dog_ctx": {
      "cw5": 1,
@@ -57811,6 +57812,10 @@
     "fbs_game": null,
     "fired_on": null,
     "first_timer": false,
+    "flow": {
+     "a": "14,26,25,32",
+     "h": "34,31,22,17"
+    },
     "form_state": [
      -10.0,
      -3,
@@ -57983,11 +57988,13 @@
      "Vit Krejci": "out"
     },
     "rested_vs_b2b": true,
-    "result": null,
+    "result": "lost",
     "revenge": false,
     "road_opener": false,
+    "score": "Trail Blazers 97 @ Pistons 104",
     "season_games": 31,
     "second_night": false,
+    "settled": "2026-12-28T02:30Z",
     "side": "away",
     "sold": [
      "\ud83c\udfa8|38,46"
@@ -58025,11 +58032,13 @@
   ],
   "midday": true,
   "p_hit": 0.4697,
-  "pnl": 0.0,
+  "pnl": -100.0,
   "posted": "2026-12-27T19:03Z",
   "round": 1,
+  "settled": "2026-12-28T02:30Z",
   "stake": 100.0,
-  "status": "open",
-  "tier": "value"
+  "status": "lost",
+  "tier": "value",
+  "units": 0.5
  }
 ]
