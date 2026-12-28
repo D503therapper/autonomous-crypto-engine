@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-28T05:11Z",
+ "updated": "2026-12-28T05:44Z",
  "games": [
   {
    "id": "nfl:401873149",
@@ -882,7 +882,7 @@
    "emoji": "\ud83c\udfc0",
    "h1": {
     "team": "Raptors",
-    "p": 0.581,
+    "p": 0.572,
     "tie": 0.036,
     "name": "1st half"
    },
@@ -898,9 +898,9 @@
     "opp": "Pelicans",
     "market": "ml",
     "line": null,
-    "odds": -218,
-    "p": 0.646,
-    "win_p": 0.646,
+    "odds": -205,
+    "p": 0.633,
+    "win_p": 0.633,
     "reasons": [
      "the stronger team",
      "wins inside - the glass / few 3s (beat its price 3 of 3 seasons)",
@@ -993,7 +993,7 @@
     "opp": "Jets",
     "market": "spread",
     "line": 1.5,
-    "odds": -198,
+    "odds": -205,
     "p": 0.651,
     "win_p": 0.433,
     "reasons": []
@@ -1126,6 +1126,37 @@
    }
   },
   {
+   "id": "nba:401910209",
+   "league": "nba",
+   "emoji": "\ud83c\udfc0",
+   "h1": {
+    "team": "Suns",
+    "p": 0.65,
+    "tie": 0.033,
+    "name": "1st half"
+   },
+   "sport": "NBA",
+   "season": "regular season",
+   "start": "2026-12-29T02:00Z",
+   "away": "Warriors",
+   "home": "Suns",
+   "why": "coin_flip",
+   "board": null,
+   "lean": {
+    "team": "Suns",
+    "opp": "Warriors",
+    "market": "spread",
+    "line": -10.5,
+    "odds": -105,
+    "p": 0.5,
+    "win_p": 0.742,
+    "reasons": [
+     "the stronger team",
+     "opponent on a back-to-back"
+    ]
+   }
+  },
+  {
    "id": "nhl:401893018",
    "league": "nhl",
    "emoji": "\ud83c\udfd2",
@@ -1182,6 +1213,38 @@
     "p": 0.533,
     "win_p": 0.079,
     "reasons": []
+   }
+  },
+  {
+   "id": "nba:401910210",
+   "league": "nba",
+   "emoji": "\ud83c\udfc0",
+   "h1": {
+    "team": "Nuggets",
+    "p": 0.563,
+    "tie": 0.036,
+    "name": "1st half"
+   },
+   "sport": "NBA",
+   "season": "regular season",
+   "start": "2026-12-29T03:30Z",
+   "away": "Timberwolves",
+   "home": "Nuggets",
+   "why": "tight",
+   "board": null,
+   "lean": {
+    "team": "Nuggets",
+    "opp": "Timberwolves",
+    "market": "ml",
+    "line": null,
+    "odds": -203,
+    "p": 0.621,
+    "win_p": 0.621,
+    "reasons": [
+     "the stronger team",
+     "altitude edge",
+     "rolling off a blowout win"
+    ]
    }
   }
  ]
