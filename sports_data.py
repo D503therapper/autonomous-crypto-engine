@@ -907,7 +907,15 @@ WEB_PAGE = {"ncaaf": "https://www.covers.com/sport/football/ncaaf/injuries",
 #                                       ones with nobody hurt included ("No injuries to report.") - Rotowire's college
 #                                       football feed only carries a handful of rows (7 on 10/3), so football reads this
 WEB_MIN_TEAMS = 20                     # fewer schools than this = a broken read, never 'these teams are healthy'
-_STATUS = re.compile(r"^(Out|Doubtful|Questionable|Probable|Day-To-Day|Suspended|Injured Reserve)\b[^-]*?(?: - |$)", re.I)
+_STATUS = re.compile(r"^(Out|Doubtful|Questionable|Probable|Day-To-Day|Suspended|Injured Reserve|IR|Game Time Decision|PUP|NFI)"
+                     r"\b[^-]*?(?: - |$)", re.I)   # (12/28: the pro pages' own words - IR, a game-time decision)
+_PAGE_NICK = {}        # team name on the page -> the line after it (a pro page: city, then nickname), last parse
+
+
+def _status_word(st):
+    """The page's status in the report's own words: 'IR' / 'IR-LT' / 'PUP' / 'NFI' = Injured Reserve (a long list)."""
+    t = str(st or "").strip()
+    return "Injured Reserve" if re.match(r"^(IR|PUP|NFI)\b", t, re.I) else t
 
 
 def _page_lines(url):
@@ -920,27 +928,33 @@ def _page_lines(url):
         return fp.text_of(r.read().decode("utf-8", "replace"))
 
 
-def parse_team_page(lines):
+def parse_team_page(lines, pro=False):
     """Covers' injury page (as text lines) -> {school: [(player, pos, status)]}: a school's block starts at its
     'Status' header (the school name is the line after the '">' marker a few lines up), then player / position / 'Out -
     Undisclosed' rows; 'No injuries to report.' = listed, nobody hurt. A block with no school name is skipped - never
     guessed."""
     out, cur = {}, None
     _PAGE_DATE.clear()
+    _PAGE_NICK.clear()
     for i, x in enumerate(lines):
         if x == "Status":
             mk = [j for j in range(max(0, i - 8), i) if lines[j].endswith('">')]    # code | `"> | School | Mascot | (1) |
             nm = lines[mk[-1] + 1] if mk else ""                                     # Player | POS | Status
             cur = nm if nm and nm not in ("Player", "POS", "Status") and re.search(r"[A-Za-z]", nm) else None
+            if cur and pro and mk and mk[-1] + 2 < i:        # (12/28: a pro page says the city, then the nickname -
+                nx = lines[mk[-1] + 2]                       #  two teams share 'Los Angeles' / 'New York': the block
+                if nx not in ("Player", "POS", "Status") and re.search(r"[A-Za-z]", nx) and not nx.startswith("("):
+                    _PAGE_NICK[cur + " " + nx] = nx          #  is keyed by both, never by the city alone)
+                    cur = cur + " " + nx
             #     (the line after the marker IS the school - the code sits before it; 10/4: all-caps schools like
             #      LSU / USC / BYU were skipped)
             if cur:
                 out.setdefault(cur, [])
             continue
-        if cur and i >= 2 and _STATUS.match(x) and re.fullmatch(r"[A-Z]{1,4}", lines[i - 1]) \
+        if cur and i >= 2 and _STATUS.match(x) and re.fullmatch(r"[A-Z]{1,4}(?:[/-][A-Z]{1,3})?", lines[i - 1]) \
                 and re.match(r"^[A-Z][\w'.\-]*\.? [A-Z]", lines[i - 2]):   # (10/4: 'Jean-Luc', 'José' are players too -
             #                                                                 a dropped row read as 'nobody hurt')
-            out[cur].append((lines[i - 2], lines[i - 1], x.split(" - ")[0].strip()))
+            out[cur].append((lines[i - 2], lines[i - 1], _status_word(x.split(" - ")[0].strip())))
             d = re.match(r"^\(\s*(?:[A-Z][a-z]{2}, )?([A-Z][a-z]{2}) (\d{1,2})\)", " ".join(lines[i + 1:i + 3]))
             if d:                                            # the note's date: "(" | "Sat, Oct 17)" (10/31 - stale_rows)
                 _PAGE_DATE[(cur, lines[i - 2])] = (d.group(1), int(d.group(2)))
@@ -1047,6 +1061,138 @@ def page_injuries(league, names, get=None, now=None):
     return out
 
 
+# 🔁 12/28 THE DEEP REBUILD - A SECOND SOURCE FOR THE PROS (the owner: "It makes these mistakes on the breakdowns of
+#   who's out"; the 11/23 rule's last open line: "still single-sourced: the pros' injury statuses before game day -
+#   ESPN's feed alone"; 12/27: the men that feed alone had out for the OTHER team played 6 of 15 on our NFL cards).
+#   The same public page the college reads already use (covers_ncaab / covers_ncaaf answer a plain request every run),
+#   the pro leagues' pages - one page a league, every team, read as itself (sports_http.HDR), parsed by the same
+#   parser. It is a WITNESS, never a new list: its rows go in INJ_SRC under "covers" beside ESPN's and are NOT merged
+#   into the rows the read weighs - so it can only make a claim more careful (two sources agree = sure; one out, one
+#   questionable = the cautious word; a man it still lists is never "off the injury report"), never add one.
+#   A page that doesn't answer, comes back thin or names fewer than PRO_MIN_TEAMS teams we can place goes QUIET
+#   (source_status.json "covers_<league>"; SRC_OK) and the pros read as before, said single-sourced on the health line.
+PRO_PAGE = {"nba": "https://www.covers.com/sport/basketball/nba/injuries",
+            "nhl": "https://www.covers.com/sport/hockey/nhl/injuries",
+            "nfl": "https://www.covers.com/sport/football/nfl/injuries"}
+PRO_PAGE_FROM = "2026-12-29"           # the first Pacific day the pro pages are read (None = off)
+PRO_MIN_TEAMS = 20                     # fewer teams placed than this = a broken read - quiet, never "nobody hurt"
+SRC_OK = {}                            # {league: {source: True / False}} - which sources ANSWERED on the last read
+
+
+def second_source_ok(league):
+    """Did a second source (not ESPN's feed) answer for this league on the last injury read?"""
+    return any(v for k, v in (SRC_OK.get(league) or {}).items() if k != "espn")
+
+
+def _pro_team(page_name, nick, by):
+    """The one team of ours a pro page's block is: the page says 'Atlanta' + 'Hawks' (or 'Atlanta Hawks'), our games
+    say 'Hawks'. A name that fits two of ours, or none, is None - never guessed."""
+    cands = [_wn(x) for x in (page_name if nick and page_name.endswith(nick) else (f"{page_name} {nick}" if nick else ""),
+                              nick or "", page_name) if x]
+    for c in cands:
+        hit = {tid for k, tid in by.items() if c == k or c.endswith(" " + k)}
+        if len(hit) == 1:
+            return hit.pop()
+    return None
+
+
+def pro_page_injuries(league, names, get=None, now=None):
+    """🔁 12/28: the public pro injury page (PRO_PAGE) -> {ESPN team id: [(player, pos, status)]} for every team it
+    names (an empty list = listed, nobody hurt). None = QUIET (off, no answer, a thin read) - never 'nobody hurt'."""
+    url = PRO_PAGE.get(league)
+    if not url:
+        return None
+    if get is None:
+        today = ((now or datetime.now(timezone.utc)).astimezone(PT_)).date().isoformat()
+        if not PRO_PAGE_FROM or today < PRO_PAGE_FROM:
+            return None
+    import sports_http as sh
+    src = f"covers_{league}"
+    how = "plain request - the second source on the pros' injury statuses"
+    try:
+        lines = get(url) if get else _page_lines(url)
+        teams = parse_team_page(lines, pro=True)
+        nick = dict(_PAGE_NICK)
+    except Exception as e:                                   # noqa: BLE001 - a missed read never blocks the board
+        print(f"   {league} second injury source: {str(e)[:100]}")
+        sh.note(src, False, err=sh.err_text(e), how=how + " (quiet: the feed's word stands alone, said so)")
+        return None
+    by = {}
+    for tid, nm in names.items():
+        by.setdefault(_wn(nm), tid)
+    out, miss, stale_n = {}, set(), 0
+    for team, rows in teams.items():
+        tid = _pro_team(team, nick.get(team), by)
+        if tid is None:
+            miss.add(team)
+            continue
+        old_ = stale_rows(league, tid, team, rows, now)
+        if old_:
+            stale_n += len(old_)
+            rows = [r for r in rows if r not in old_]
+        out.setdefault(str(tid), []).extend(rows)
+    if len(out) < PRO_MIN_TEAMS:
+        print(f"   {league} second injury source: only {len(out)} teams placed of {len(teams)} on the page - not used "
+              f"({len(lines)} lines, starts: {' | '.join(lines[:3])[:120]})")
+        sh.note(src, False, n=len(out), how=how + f" - under {PRO_MIN_TEAMS} teams placed, not used")
+        return None
+    sh.note(src, True, n=len(out), how=how)
+    print(f"   {league} second injury source: {len(out)} teams ({sum(map(len, out.values()))} men)"
+          + (f", {stale_n} stale rows dropped" if stale_n else "")
+          + (f", {len(miss)} not placed ({', '.join(sorted(miss)[:4])})" if miss else ""))
+    return out
+
+
+PRO_PAGE_PATH = os.path.join(DATA, "second_src.json")   # the last good read a league: {"<league>": {"at", "teams"}}
+PRO_PAGE_EVERY_MIN = 25                # the live watcher reads injuries every few minutes - the page is asked at most
+PRO_PAGE_KEEP_MIN = 90                 # this often; a read that fails falls back on a copy no older than this, then QUIET
+
+
+def second_source(league, names, now=None, get=None):
+    """🔁 12/28: pro_page_injuries behind a small file memory - one plain request a league every PRO_PAGE_EVERY_MIN
+    minutes at most (never a page hammered by the 5-minute watcher). None = quiet."""
+    if league not in PRO_PAGE:
+        return None
+    now = now or datetime.now(timezone.utc)
+    if get is None and (not PRO_PAGE_FROM or now.astimezone(PT_).date().isoformat() < PRO_PAGE_FROM):
+        return None
+    try:
+        with open(PRO_PAGE_PATH) as f:
+            mem = json.load(f)
+    except (OSError, ValueError):
+        mem = {}
+    cur = mem.get(league) or {}
+
+    def age():
+        try:
+            return (now - datetime.strptime(cur["at"], "%Y-%m-%dT%H:%MZ").replace(tzinfo=timezone.utc)).total_seconds() / 60
+        except (KeyError, ValueError, TypeError):
+            return 1e9
+    old = {k: [tuple(r) for r in v] for k, v in (cur.get("teams") or {}).items()}
+    if cur.get("teams") and 0 <= age() < PRO_PAGE_EVERY_MIN:
+        return old
+    got = pro_page_injuries(league, names, get=get, now=now)
+    if got is None:
+        return old if cur.get("teams") and 0 <= age() < PRO_PAGE_KEEP_MIN else None
+    mem[league] = {"at": now.strftime("%Y-%m-%dT%H:%MZ"), "teams": got}
+    try:
+        with open(PRO_PAGE_PATH + ".tmp", "w") as f:
+            json.dump(mem, f)
+        os.replace(PRO_PAGE_PATH + ".tmp", PRO_PAGE_PATH)
+    except OSError:
+        pass
+    return got
+
+
+def still_listed(league, team_id, team_name, name):
+    """🔁 12/28: is this man on ANY source's injury list right now (out, doubtful, questionable, day-to-day)? A man one
+    source dropped and another still lists is never 'off the injury report' and never 'plays'."""
+    try:
+        return any(status_class(v) for v in sources_of(league, team_id, team_name, name).values())
+    except Exception:                                        # noqa: BLE001 - can't tell = not listed (the old answer)
+        return False
+
+
 _NAMES = {}
 
 
@@ -1075,12 +1221,18 @@ SRC_WORD = {"espn": "ESPN", "rotowire": "Rotowire", "covers": "Covers", "officia
 def _same_man(a, b):
     """Two report spellings of one man: the same plain name, or the same last name + first initial when one of them is
     an initial ('J. Knuth' = 'Jacob Knuth' - Covers' page abbreviates)."""
-    a, b = _plain(a).split(), _plain(b).split()
+    a, b = _fold(a).split(), _fold(b).split()         # (12/28: 'Tim Stützle' on one source is 'Tim Stutzle' on another)
     if not a or not b:
         return False
     if a == b:
         return True
     return len(a) > 1 and len(b) > 1 and a[-1] == b[-1] and a[0][:1] == b[0][:1] and (len(a[0]) == 1 or len(b[0]) == 1)
+
+
+def _fold(name):
+    """_plain without the accents - two sources' spellings of one man compare equal."""
+    import unicodedata
+    return _plain(unicodedata.normalize("NFKD", str(name or "")).encode("ascii", "ignore").decode())
 
 
 def _src_note(league, src, teams):
@@ -1165,8 +1317,17 @@ def fetch_injuries(league):
     INJ_SRC[league] = {}
     _src_note(league, "espn", got)
     espn_down = got is None
+    SRC_OK[league] = {"espn": not espn_down}
     if espn_down and league in PRO:
         return None
+    if league in PRO_PAGE and got:                       # 🔁 12/28: the pros' second source - a witness beside the
+        try:                                             # feed, never merged into the rows the read weighs
+            pro_ = second_source(league, team_names(league))
+        except Exception as e:                           # noqa: BLE001 - never blocks the injury read
+            print(f"   {league} second injury source failed: {str(e)[:100]}")
+            pro_ = None
+        SRC_OK[league]["covers"] = pro_ is not None
+        _src_note(league, "covers", pro_ or {})
     if espn_down:                                        # (10/10) college: ESPN's feed is ~3 teams on a good day - its
         got = {}                                         # failing never throws away Rotowire's report / the official
     #                                                      reports below; None only when NONE of the reads came back

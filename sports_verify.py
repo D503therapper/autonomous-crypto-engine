@@ -406,7 +406,11 @@ def report(picks, games, now=None, injuries=None):
     """The double-check report on the live cards (open picks whose games haven't ended):
     {"cards", "claims", "confirmed", "single": [...], "disagree": [...], "unconfirmed": [...], "waiting": [...]}."""
     rep = {"cards": 0, "claims": 0, "confirmed": 0, "single": [], "disagree": [], "unconfirmed": [], "waiting": [],
-           "wrong": []}
+           "wrong": [], "quiet": []}
+    try:                                                     # 🔁 12/28: a pro league with a live card whose second
+        rep["quiet"] = quiet_second(picks, games, now)       # injury source did not answer - said, every hour
+    except Exception:                                        # noqa: BLE001 - the audit never breaks a run
+        pass
     for pk in picks or []:
         if pk.get("status") != "open":
             continue
@@ -429,6 +433,34 @@ def report(picks, games, now=None, injuries=None):
     return rep
 
 
+def quiet_second(picks, games, now=None):
+    """🔁 12/28 THE DEEP REBUILD: the pro leagues with a live card whose SECOND injury source (sports_data.PRO_PAGE)
+    did not answer on its last read -> ["nba: <why>"]. [] before PRO_PAGE_FROM. The feed's word stands alone there -
+    the board reads as before, and the bug check names the league until the page answers again."""
+    today = ((now or datetime.now(timezone.utc)) - timedelta(hours=8)).date().isoformat()
+    if not getattr(sd, "PRO_PAGE_FROM", None) or today < sd.PRO_PAGE_FROM:
+        return []
+    lgs = sorted({leg.get("league") for pk in picks or [] if pk.get("status") == "open" for leg in pk.get("legs") or []
+                  if leg.get("league") in sd.PRO_PAGE and ((games or {}).get(leg.get("game_id")) or {}).get("status") != "final"})
+    if not lgs:
+        return []
+    import sports_http as sh
+    try:
+        with open(sh.PATH) as f:
+            seen = (json.load(f) or {}).get("sources") or {}
+    except (OSError, ValueError):
+        seen = {}
+    seen = {**seen, **sh.SEEN}
+    out = []
+    for lg in lgs:
+        row = seen.get(f"covers_{lg}")
+        if not row:
+            out.append(f"{lg}: never read")
+        elif not row.get("ok"):
+            out.append(f"{lg}: {row.get('err') or row.get('how') or 'no answer'} (last try {row.get('at')})"[:160])
+    return out
+
+
 def health_lines(rep):
     """(problems, ok) lines for the hourly health check from a report()."""
     probs, ok = [], []
@@ -438,6 +470,8 @@ def health_lines(rep):
         probs.append(f"double check: WRONG WORD ON A LIVE CARD - {x}"[:300])
     for x in (rep.get("disagree") or [])[:6]:
         probs.append(f"double check: SOURCES DISAGREE - {x}"[:240])
+    for x in (rep.get("quiet") or [])[:4]:                   # 🔁 12/28
+        probs.append(f"double check: SECOND INJURY SOURCE QUIET - {x} - the feed's word stands alone on those cards"[:260])
     for x in (rep.get("unconfirmed") or [])[:6]:
         probs.append(f"double check: PRICE NOT CONFIRMED - {x}"[:240])
     n1, nw = len(rep.get("single") or []), len(rep.get("waiting") or [])

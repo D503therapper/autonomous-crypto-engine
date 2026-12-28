@@ -1117,6 +1117,15 @@ def open_leagues(st=None):
     return {p.get("league") for p in st.get("picks") or [] if not p.get("result") and p.get("market") != "total"} - {None}
 
 
+def _second_lists(g, name):
+    """🔁 12/28: does a source other than the feed still list this man for either team (sports.second_still_lists)?"""
+    try:
+        import sports as _s
+        return bool(g) and _s.second_still_lists(g, name)
+    except Exception:                                        # noqa: BLE001 - can't tell = the old answer
+        return False
+
+
 def watch(st, games, injuries, now=None):
     """🚑 THE EARLY CARD KEEPS UP WITH THE INJURY NEWS (11/18 - Victor: "It gives out plays hella early but we don't even
     know injuries yet"). An early play posts days before the week's injury reports, so every run until its game ENDS
@@ -1149,8 +1158,9 @@ def watch(st, games, injuries, now=None):
                     for n, h in how.items():
                         if h == "listed" or n in (p.get("back") or []):
                             ok.append(n)                     # (the report says so in words / already cleared twice)
-                        elif g.get("status") == "pre" and wait.get(n):
-                            ok.append(n)                     # (11/18: off the report two runs in a row, before the tip)
+                        elif g.get("status") == "pre" and wait.get(n) and not _second_lists(g, n):
+                            ok.append(n)                     # (11/18: off the report two runs in a row, before the tip;
+                            #                                  🔁 12/28: and off the second source's list too)
                         else:
                             wait[n] = 1                      # (one run off the list may be a feed gap; after the tip
                     for n in [n for n in wait if n not in how or n in ok]:   # the feed flaps - never "he plays")
@@ -1191,6 +1201,8 @@ def watch(st, games, injuries, now=None):
                 if row is None and (not pre or not wait.get(n)):
                     wait[n] = 1                      # one run off the list is maybe a feed gap; after the start, never
                     continue
+                if row is None and _second_lists(g, n):
+                    continue                         # 🔁 12/28: the second source still lists him - never "off the report"
                 news.pop(n)                          # listed clean, or off the report twice in a row before the game
                 wait.pop(n, None)
                 if n not in back:
