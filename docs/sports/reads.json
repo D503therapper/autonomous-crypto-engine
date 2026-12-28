@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-28T00:46Z",
+ "updated": "2026-12-28T01:24Z",
  "games": [
   {
    "id": "nfl:401873149",
@@ -337,8 +337,8 @@
    "away": "Wizards",
    "home": "Cavaliers",
    "h1": null,
-   "why": "started",
-   "done": false,
+   "why": "final",
+   "done": true,
    "board": null,
    "lean": null
   },
@@ -431,35 +431,49 @@
    }
   },
   {
-   "id": "nba:401910204",
+   "id": "nhl:401893011",
+   "league": "nhl",
+   "emoji": "\ud83c\udfd2",
+   "sport": "NHL",
+   "season": "regular season",
+   "start": "2026-12-28T01:00Z",
+   "away": "Avalanche",
+   "home": "Ducks",
+   "h1": null,
+   "why": "started",
+   "done": false,
+   "board": null,
+   "lean": null
+  },
+  {
+   "id": "nba:401910203",
    "league": "nba",
    "emoji": "\ud83c\udfc0",
-   "h1": {
-    "team": "Warriors",
-    "p": 0.492,
-    "tie": 0.037,
-    "name": "1st half"
-   },
    "sport": "NBA",
    "season": "regular season",
-   "start": "2026-12-28T01:30Z",
-   "away": "Timberwolves",
-   "home": "Warriors",
-   "why": "coin_flip",
+   "start": "2026-12-28T01:00Z",
+   "away": "Pacers",
+   "home": "Nuggets",
+   "h1": null,
+   "why": "started",
+   "done": false,
    "board": null,
-   "lean": {
-    "team": "Warriors",
-    "opp": "Timberwolves",
-    "market": "ml",
-    "line": null,
-    "odds": -113,
-    "p": 0.515,
-    "win_p": 0.515,
-    "reasons": [
-     "sharp money moving this way",
-     "wins inside - the glass / few 3s (beat its price 3 of 3 seasons)"
-    ]
-   }
+   "lean": null
+  },
+  {
+   "id": "nfl:401873154",
+   "league": "nfl",
+   "emoji": "\ud83c\udfc8",
+   "sport": "NFL",
+   "season": "regular season",
+   "start": "2026-12-28T01:20Z",
+   "away": "Jaguars",
+   "home": "Cowboys",
+   "h1": null,
+   "why": "started",
+   "done": false,
+   "board": null,
+   "lean": null
   },
   {
    "id": "nba:401910205",
