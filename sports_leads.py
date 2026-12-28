@@ -210,6 +210,8 @@ def tags(c, sports):
             #                                                   big-slate base; z under 1.5) - one of 2 traits of 22 that did
     if dog and lg == "nba" and mo.get("opp_next_soft"):       # 10/28 (a weight, a fade): the favorite's next game is soft
         t.append("NBA dog, favorite's next game is soft (fade)")
+        if WEEKLY_1228_FROM and (sports.pt_day(c) or "") >= WEEKLY_1228_FROM:   # 12/28 weekly: the -2's judge, fresh rows
+            t.append(NBA_SOFT_NEXT_JUDGE_TAG)
     if dog and lg == "nba" and mo.get("opp_heavy_last"):      # 10/28 LEAD (tracker only): the favorite's top 3 men went
         t.append("NBA dog vs a favorite whose top 3 played 38+ last game")   # 38+ minutes last game, no overtime
     if lg == "nfl" and not dog and NFL_LOCK_MIN_FAV <= c.get("odds", 0) <= NFL_LOCK_MAX_FAV and lock_grade(c) \
@@ -774,6 +776,16 @@ NCAAB_LEAGUE_ROAD_DOG_DEAD_FROM = "2026-12-24"   # ⚖️ 12/23 (the tracker): t
 #   expected 14.9 wins). Not +10%: the lead is closed, never a weight; it stops logging (None = it logs again).
 
 
+WEEKLY_1228_FROM = "2026-12-30"   # ⚖️ 12/28 THE WEEKLY SIZING + EDGES REVIEW (results/studies/weekly_1228/s6_soft_next.py):
+#   THE NBA "FAVORITE'S NEXT GAME IS SOFT" -2 (10/28, sports.NBA_SOFT_NEXT - a fade on the dog) HAD NO JUDGE, and its tag
+#   reached 78 graded with the faded dogs AT THEIR PRICE: 30-48, +8.6% flat (the prices' break-even 28.7 wins, z +0.3;
+#   November 16-30, December 14-18) where the study had them at -11% (train) / -25% / -18% (held). Against the study's
+#   own rate that is z +1.3 - inside two, so the weight is not overturned - but the rig cannot replay it (the next game
+#   is not on its rows) and a judge that counts the 78 rows already seen is a decision made in advance (the 12/27 rule
+#   on the hot hockey dog). So the judge reads FRESH rows only:
+NBA_SOFT_NEXT_JUDGE_TAG = "NBA dog, favorite's next game is soft, games from 12/30 (the -2's judge)"   # At 60 graded: over
+#   +5% = the -2 comes off (a dated 0); -10% or worse = it stays and the judge is closed; between = it stays and reads
+#   again at 120. The old tag keeps logging. Never read by the board.
 DAILY_1227_FROM = "2026-12-28"   # ⚖️ 12/27 daily studies S1 (results/studies/daily_1227/s1_hot_hockey_dog.py): THE HOT HOCKEY
 #   DOG'S -2 (10/29, sports.NHL_HOT_DOG_W) HAD NO JUDGE, and its tag "NHL dog on a 3+ game win streak (fade)" reached 30
 #   graded with the faded dogs WINNING (19-11, +42.9%). Every close 2018-26: the dog on a 3+ streak 271-451, -12.2% on

@@ -39762,6 +39762,114 @@ def test_daily_1228_the_hockey_dog_just_under_the_gate_by_the_day_is_a_lead_and_
         sl.DAILY_1228_FROM = keep
 
 
+def test_weekly_1228_at_its_judge_the_nba_floor_goes_to_the_dogs_gate_never_off_and_the_soft_next_fade_gets_a_fresh_judge():
+    """12/28 THE WEEKLY SIZING + EDGES REVIEW (results/studies/weekly_1228/). (1) The NBA floor sat 6-13 at 19 of its 20
+    (6-14 = "no more posts") the day after the owner's order that a kind is never cut - it goes to its best cell. On the
+    nine-season rig what is left on the floor under a dog score of 3 is a coin (171-244, -0.8%, halves -5.0% / +6.9%)
+    and the day's best NBA dog at 3+ is 132-134, +18.0% in both halves. From the 12/30 Pacific games (sports.
+    NBA_FLOOR_JUDGE_GATE_FROM, None = the judge as written): once the judge has fired the floor still posts, ½u, but
+    only a dog at a score of 3 or better. 7-13 keeps the score of 0. A posted play stays. (2) The NBA "favorite's next
+    game is soft" -2 had no judge and its tag is 30-48, +8.6% at 78: it stays and gets a judge on fresh rows (a tag
+    from the 12/30 games - at 60: over +5% = off). A log, no read moves. (3) Nothing else moved: the NBA favorite play
+    stays 1u (134-74, +11.4%, both halves up)."""
+    import sports_leads as sl
+    keep = (sports.NBA_FLOOR_JUDGE_GATE_FROM, sl.WEEKLY_1228_FROM)
+    src = open(sports.__file__, encoding="utf-8").read()
+    assert 'NBA_FLOOR_JUDGE_GATE_FROM = "2026-12-30"' in src and sports.NBA_FLOOR_JUDGE_GATE == 3.0 == sports.NBA_DOG_GATE_1229
+    assert 'WEEKLY_1228_FROM = "2026-12-30"' in open(sl.__file__, encoding="utf-8").read()
+    fl = lambda st, d="2026-12-01": {"date": d, "kind": "play", "status": st, "floor": {"nba": True, "dog_score": 1.0},   # noqa: E731
+                                     "units": 0.5, "dec": 2.3, "legs": [{"game_id": "nba:old", "league": "nba", "side": "home", "odds": 130, "market": "ml"}]}
+    off = [fl("won")] * 6 + [fl("lost")] * 14                # 6-14: the judge has fired
+    stay = [fl("won")] * 7 + [fl("lost")] * 13               # 7-13 = 35%: it has not
+    try:
+        sports.NBA_FLOOR_JUDGE_GATE_FROM, sl.WEEKLY_1228_FROM = "2026-12-30", "2026-12-30"
+        assert sports.nba_floor_quit(off) and not sports.nba_floor_quit(stay)                 # the judge is as written
+        assert sports.nba_floor_judged(off, "2026-12-30") and sports.nba_floor_judged(off, "2027-01-15")
+        assert not sports.nba_floor_judged(off, "2026-12-29")                                 # before the day: off, as written
+        assert not sports.nba_floor_judged(stay, "2026-12-30")
+        sports.NBA_FLOOR_JUDGE_GATE_FROM = None
+        assert not sports.nba_floor_judged(off, "2026-12-30")                                 # the switch off: the 11/12 judge
+        sports.NBA_FLOOR_JUDGE_GATE_FROM = "2026-12-30"
+        pb = src[src.index("def post_board("):]
+        assert 'kind == "nbafloor" and nba_floor_quit(picks) and not nba_floor_judged(picks, iso)' in pb
+        assert 'if kind == "nbafloor" and nba_floor_judged(picks, iso) and (' in pb and "< NBA_FLOOR_JUDGE_GATE:" in pb
+        # END TO END - post_board with its real pre-post checks
+        games, strength = fake_league("nba", days=60)
+        for x in games.values():
+            x["stype"] = "2"
+        model = {"params": {}, "log": []}
+        sm.tune_all(games, model)
+        order = sorted(strength, key=strength.get)
+        base = next(iter(games.values()))
+
+        def slate(start):
+            g = dict(games)
+            g["nba:up0"] = {**base, "id": "nba:up0", "status": "pre", "home": order[3], "away": order[-1], "home_name": "Homers",
+                            "away_name": "Roadies", "home_score": "", "away_score": "", "start": start, "ml_home": "130",
+                            "ml_away": "-150", "ml_home_open": "130", "ml_away_open": "-150", "spread_home": "3.0",
+                            "spread_home_odds": "-110", "spread_away_odds": "-110"}
+            return g
+        keep_f = sd.fetch_injuries
+        keep_fn = (sports.make_board, sports.plays, sports.dog_plays, sports.gap_plays, sports.floor_plays, sports.viewer_leans,
+                   sports.nba_fav_plays, sports.nba_floor_plays, sports.save_lock_miss, sports.nba_floor_why)
+        score = {"v": 1.0}
+
+        def the_dog(cands, avoid):
+            c = next((c for c in cands if c["game_id"] == "nba:up0" and c["market"] == "ml" and c["side"] == "home"), None)
+            if c is None or c["game_id"] in avoid:
+                return []
+            c.update(waiting=[], reasons=["hotter recent form"], floor_score=score["v"], trap=False)
+            c.pop("hurt", None)
+            return [c]
+
+        def run(seed, start, v):
+            score["v"] = v
+            now = datetime.strptime(start[:10] + "T16:30", "%Y-%m-%dT%H:%M").replace(tzinfo=timezone.utc) - timedelta(days=1)
+            day = now.astimezone(sports.PT).date()
+            ps = [dict(p) for p in seed]
+            sports.post_board(slate(start), model, ps, now, day, force=True)
+            return [(p["legs"][0]["game_id"], sports.units_for(p)) for p in ps
+                    if p["date"] == day.isoformat() and (p.get("floor") or {}).get("nba") and p.get("status") == "open"], ps
+        try:
+            sd.fetch_injuries = lambda lg: {str(t): [] for t in range(40)}
+            sports.make_board = lambda cands, lock_game=None, allow_lean=False, avoid=(), core=None, fixed=None: {}
+            sports.plays = sports.dog_plays = sports.gap_plays = sports.viewer_leans = sports.nba_fav_plays = lambda cands, avoid: []
+            sports.floor_plays = lambda cands, avoid, filtered=True: []
+            sports.nba_floor_plays = the_dog
+            sports.nba_floor_why = lambda cands, avoid=(): []
+            sports.save_lock_miss = lambda *a, **k: None
+            NEW, OLD = "2026-12-31T03:00Z", "2026-12-30T03:00Z"      # 7 PM PT on 12/30 / on 12/29
+            got, _ = run(stay, NEW, 1.0)
+            assert got == [("nba:up0", 0.5)], (got, sports.LAST_PICK_CHECK)                 # 7-13: the floor as built, score 0+
+            got, _ = run(off, NEW, 1.0)
+            assert got == []                                                               # judged: a score of 1 sits out
+            got, _ = run(off, NEW, 2.99)
+            assert got == []
+            got, ps = run(off, NEW, 3.2)
+            assert got == [("nba:up0", 0.5)], (got, sports.LAST_PICK_CHECK)                 # ... a 3+ dog still posts, ½u
+            assert len([p for p in ps if p["date"] == "2026-12-01"]) == 20                  # the old picks are untouched
+            got, _ = run(off, OLD, 3.2)
+            assert got == []                                                               # 12/29: the judge as written (off)
+            sports.NBA_FLOOR_JUDGE_GATE_FROM = None
+            got, _ = run(off, NEW, 3.2)
+            assert got == []                                                               # the switch off: no more posts
+        finally:
+            sd.fetch_injuries = keep_f
+            (sports.make_board, sports.plays, sports.dog_plays, sports.gap_plays, sports.floor_plays, sports.viewer_leans,
+             sports.nba_fav_plays, sports.nba_floor_plays, sports.save_lock_miss, sports.nba_floor_why) = keep_fn
+        # (2) the soft-next fade's judge on fresh rows - a log only
+        assert sports.NBA_SOFT_NEXT == (0.40, 10, 2) and "games from 12/30" in sl.NBA_SOFT_NEXT_JUDGE_TAG
+        lsrc = open(sl.__file__, encoding="utf-8").read()
+        i = lsrc.index("t.append(\"NBA dog, favorite's next game is soft (fade)\")")
+        assert "t.append(NBA_SOFT_NEXT_JUDGE_TAG)" in lsrc[i:i + 300] and "At 60 graded: over" in lsrc
+        assert "(sports.pt_day(c) or \"\") >= WEEKLY_1228_FROM" in lsrc[i:i + 300]
+        assert sl.counts(sl.NBA_SOFT_NEXT_JUDGE_TAG, 180) and not sl.counts(sl.NBA_SOFT_NEXT_JUDGE_TAG, 400)
+        # (3) the sizes this review left alone
+        assert sports.NHL_FAV_1U_FROM == "2026-12-29" and sports.MAX_3U_UNITS == 3.0 and sports.NBA_FLOOR_QUIT == (20, 0.35)
+    finally:
+        sports.NBA_FLOOR_JUDGE_GATE_FROM, sl.WEEKLY_1228_FROM = keep
+
+
 if __name__ == "__main__":
     os.environ.pop("ODDS_API_KEY", None)                 # (11/2: tests never spend the owner's Odds API credits)
     import sports_http as _sh
@@ -39798,6 +39906,9 @@ if __name__ == "__main__":
     sports_starters.ON[0] = False
     sd.PRO_PAGE_FROM = None              # (12/28: never a real read of the pros' second injury source from a test)
     sd.PRO_PAGE_PATH = os.path.join(tempfile.mkdtemp(), "second_src.json")
+    sports.NBA_FLOOR_JUDGE_GATE_FROM = None   # (12/28 weekly: at its judge the NBA floor goes to the Dog's gate - the older
+    import sports_leads as _sl1228            #  tests check the judge as written and exact tag lists on whatever day they
+    _sl1228.WEEKLY_1228_FROM = None           #  run; test_weekly_1228_* switches both on to the shipped date)
     sports.KEY_TRUE_FROM = None          # (12/28 daily: the plain key label on a man the label may lean on - the older
     #                                      tests build it as before; test_daily_1228_the_plain_key_label_* switches it on)
     sports.MAX_3U_FROM = None            # (12/28, the owner: "Max play is 3 units" - the older tests check the 2u max
