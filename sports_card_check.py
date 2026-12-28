@@ -1025,7 +1025,8 @@ LAST_N = re.compile(r"\blast (\d)\b|\blately\b", re.I)
 ON_YEAR = re.compile(r"this (?:year|season)|on the (?:year|season)|against D1 teams", re.I)
 NOT_STATS = re.compile(r"%|\bTDs?\b|per 48|minutes|\bmin a night|last (?:season|year)|a year ago|\bshots?\b|points? better|"
                        r"\bwent \d|per game\)|\d-\d|rebound|turnover|assist|\byards\b|\bsacks?\b|\bglass\b|free throws?|"
-                       r"\b3s\b|threes|three-point|possessions|\bpace\b|penalt|power play|face-?off", re.I)
+                       r"\b3s\b|threes|three-point|possessions|\bpace\b|penalt|power play|face-?off|"
+                       r"cough(?:s|ed|ing)? it up|\btimes a game\b", re.I)   # (🧤 12/28: giveaways a game are no points a game)
 EVEN_PAIR = re.compile(r"(\d+(?:\.\d+)?) for(?: /|,)? (\d+(?:\.\d+)?) against")   # ("4 for / 4 against; ... 3 for / 3 against")
 REST_TALK = re.compile(r"extra day|\bdays? off\b|\bdays?(?: of)? rest\b|fresher legs|fresh legs|better rested|more rest\b|"
                        r"well[- ]rested|\brested\b|more days off|days to rest|(?:more|less|fewer|extra) (?:time|days|nights) (?:to rest|off)", re.I)
@@ -2100,6 +2101,9 @@ def early_fact(p, line, games):
     return ""
 
 
+EARLY_BOX_WHOLE = True      # 🧤 12/28: an early row's box-score line is checked whole (False = sentence by sentence)
+
+
 def early_lines(p, lines, where="render", games=None):
     """🎯 / ⏰ an early play's row lines (its why line and fact lines): an early play always carries units, so it never
     says a lean's words; the owner's banned frames / canned tails come off; the why line never talks line movement;
@@ -2139,7 +2143,19 @@ def early_lines(p, lines, where="render", games=None):
             y, gw = day_game_said(y, leg, games)
             if gw:
                 w = "; ".join(z for z in (w, gw) if z)
-        if y and games and not p.get("result"):              # (a graded play's row is history - left as it posted)
+        box = False                                          # 🧤 12/28 (the Washington -14.5 stack card showed "🧤 Washington:
+        if y and games and not p.get("result"):              # 12." - "Cornell cough it up 14 times a game against D1 teams."
+            try:                                             # was cut as a points-a-game number the files don't hold): a
+                import sports_card_sell as _cs               # BOX-SCORE matchup line is ONE fact - re-derived whole against
+                box = bool(EARLY_BOX_WHOLE and _cs.is_sell(y))   # the two teams' boxes (sell_numbers), never sentence by
+            except Exception:                                # noqa: BLE001  sentence as a scoring line
+                box = False
+            if box:
+                bw = sell_numbers(y, leg, games)
+                if bw:
+                    w = "; ".join(z for z in (w, "a fact that moved since it posted: " + bw) if z)
+                    y = ""
+        if y and games and not p.get("result") and not box:  # (a graded play's row is history - left as it posted)
             lead, parts = _sentences(y)
             keep = []
             for sent in parts:
@@ -2559,6 +2575,7 @@ def _matters(lg, tid, name, before):
 
 ABSENT_CHECK = True
 _OUT_LINE = re.compile(r"\bout\b|\bwithout\b|\bmissing\b|\bdown\b|won'?t suit up|not dressing|\bno\b|gotta play|"
+                       r"(?:isn'?t|not|ain'?t) (?:playing|going|suiting up|in net)|"   # (🥅 12/28: "X isn't playing" is an out line)
                        r"banged up|short-handed|injur|trainer'?s room", re.I)
 
 

@@ -660,6 +660,42 @@ INJ_KEY_FROM = "2026-11-16"   # 🚑 11/15 FABLE FULL ENGINE AUDIT: "opponent mi
 #   who actually play (the last 3 box scores), never a season-long absence - not every name on the list. "9999" = before.
 
 
+KEY_TRUE_FROM = "2026-12-29"   # 🥅 12/28 daily studies, the board check: THE PLAIN "opponent missing key players" LABEL
+#   STANDS ONLY ON A MAN THE CARD'S OWN TRUTH RULE KEEPS. The Red Wings +120 ½u floor play (12/28, posted 8:21 AM) had
+#   ONE named reason - the plain label, off the Sabres' Ukko-Pekka Luukkonen ("out" on ESPN alone at 8:04) - and its
+#   pre-post card check cut the 🚑 line about him as "names a man out who doesn't matter": the Sabres split the net,
+#   Colten Ellis had played 6 of their last 10 games and the last two and was the night's likely starter. sd.team_key_out
+#   calls a goalie "the starting goalie" when he started ONE of the team's last 3 games; the card (sports_absences.
+#   matters) asks for the #1 of the last 10. A reason the card's own truth rule deletes never picks a play (11/16,
+#   REASON_TRUTH_FROM). For a game on / after this Pacific day the label's key men (key_true) leave out (1) a hockey
+#   goalie sports_absences.matters says is not the #1 (unknown = he stays) and (2) a man the sure-out rules already took
+#   off the reasons - the feed's lone word (12/27, opp_out_soft) and the one-source out (12/28, opp_out_single). The
+#   READ is untouched (the own read still goes by the market when a key man is listed); a posted pick stays. None = off.
+
+
+def key_true(g, side, rows, unsure=()):
+    """🥅 (12/28) `side`'s key men out (sd.team_key_out rows) that the plain "opponent missing key players" label of the
+    team ACROSS may stand on - from KEY_TRUE_FROM without the men in `unsure` (names) and without a hockey goalie who is
+    not the team's #1 by the box scores. Before the date / the switch off / can't tell: the rows as they came."""
+    if not rows or not KEY_TRUE_FROM or (pt_day(g) or "") < KEY_TRUE_FROM:
+        return rows
+    plain = lambda n_: " ".join(str(n_ or "").lower().replace(".", "").split())   # noqa: E731
+    gone = {plain(n_) for n_ in unsure or ()}
+    out = []
+    for r in rows:
+        if plain(r[0]) in gone:
+            continue
+        if g.get("league") == "nhl":
+            try:
+                import sports_absences
+                if sports_absences.matters(None, "nhl", g[side], r[0], g.get("start") or "9") is False:
+                    continue
+            except Exception:                                # noqa: BLE001 - can't tell = he stays
+                pass
+        out.append(r)
+    return out
+
+
 def inj_count(g, side, injuries, day):
     """🚑 The count of a side's men out that post_board stamps on the game (the 'inj' factor's input): from INJ_KEY_FROM
     the men who actually play and are out (out_count - regulars by the box scores, no season-long absence), before it
@@ -1535,7 +1571,8 @@ def candidates(games, model, now=None, day=None, injuries=None):
                                                                     ol=(n_ol[other], n_ol[side]) if ol_pts[other] else None)
             if single[other]:                             # 🔁 12/28: their men ONE source has out - no reason (above),
                 base["opp_out_single"] = list(single[other])   # no card argument (sports_card_check.unsure_out)
-            base["reasons"] = key_label(base["reasons"], key_out[other], pt_day(g))   # (11/15: never off a raw count)
+            base["reasons"] = key_label(base["reasons"], key_true(g, other, key_out[other], list(soft[other]) + list(single[other])),
+                                        pt_day(g))        # (11/15: never off a raw count; 🥅 12/28: nor a man the card cuts)
             # how far the money has run AWAY from this side since the open (no-vig points; + = against it)
             if absent[side][1]:                           # (who's missing, for the card / the journal)
                 base["absent"] = absent[side][1]
