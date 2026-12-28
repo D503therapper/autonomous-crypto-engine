@@ -1,13 +1,43 @@
 {
- "updated": "2026-12-28T16:28Z",
+ "updated": "2026-12-28T17:12Z",
  "games": [
+  {
+   "id": "ncaab:401926823",
+   "league": "ncaab",
+   "emoji": "\ud83c\udfc0",
+   "sport": "College Basketball",
+   "season": "regular season",
+   "start": "2026-12-28T17:00Z",
+   "away": "Cairn",
+   "home": "Drexel",
+   "h1": null,
+   "why": "started",
+   "done": false,
+   "board": null,
+   "lean": null
+  },
+  {
+   "id": "ncaab:401919767",
+   "league": "ncaab",
+   "emoji": "\ud83c\udfc0",
+   "sport": "College Basketball",
+   "season": "regular season",
+   "start": "2026-12-28T17:00Z",
+   "away": "Mahattanville",
+   "home": "FDU",
+   "h1": null,
+   "why": "started",
+   "done": false,
+   "board": null,
+   "lean": null
+  },
   {
    "id": "ncaaf:401874423",
    "league": "ncaaf",
    "emoji": "\ud83c\udfc8",
    "h1": {
     "team": "Army",
-    "p": 0.571,
+    "p": 0.588,
     "tie": 0.033,
     "name": "1st half"
    },
@@ -16,16 +46,16 @@
    "start": "2026-12-28T19:00Z",
    "away": "Army",
    "home": "Virginia Tech",
-   "why": "tight",
+   "why": "no_value",
    "board": null,
    "lean": {
     "team": "Army",
     "opp": "Virginia Tech",
     "market": "ml",
     "line": null,
-    "odds": -205,
-    "p": 0.58,
-    "win_p": 0.58,
+    "odds": -230,
+    "p": 0.6,
+    "win_p": 0.6,
     "reasons": [
      "sharp money moving this way",
      "the stronger team"
@@ -112,7 +142,7 @@
    "emoji": "\ud83c\udfc8",
    "h1": {
     "team": "Arizona",
-    "p": 0.662,
+    "p": 0.668,
     "tie": 0.03,
     "name": "1st half"
    },
@@ -127,10 +157,10 @@
     "team": "Arizona",
     "opp": "Duke",
     "market": "spread",
-    "line": -10.0,
-    "odds": -115,
-    "p": 0.503,
-    "win_p": 0.712,
+    "line": -10.5,
+    "odds": -112,
+    "p": 0.502,
+    "win_p": 0.719,
     "reasons": [
      "sharp money moving this way",
      "the stronger team",
@@ -560,7 +590,7 @@
    "emoji": "\ud83c\udfc0",
    "h1": {
     "team": "Tarleton St",
-    "p": 0.711,
+    "p": 0.717,
     "tie": 0.036,
     "name": "1st half"
    },
@@ -576,9 +606,9 @@
     "opp": "Tarleton St",
     "market": "spread",
     "line": 8.5,
-    "odds": -103,
+    "odds": -112,
     "p": 0.537,
-    "win_p": 0.208,
+    "win_p": 0.202,
     "reasons": [
      "sharp money moving this way",
      "they've lost 1 rotation man in the last three weeks - Brett Freeman (22 minutes a game)"
@@ -591,7 +621,7 @@
    "emoji": "\ud83c\udfc8",
    "h1": {
     "team": "Lions",
-    "p": 0.654,
+    "p": 0.656,
     "tie": 0.035,
     "name": "1st half"
    },
@@ -609,7 +639,7 @@
     "line": -7.0,
     "odds": -110,
     "p": 0.502,
-    "win_p": 0.743,
+    "win_p": 0.746,
     "reasons": [
      "the stronger team",
      "sharp money moving this way"
