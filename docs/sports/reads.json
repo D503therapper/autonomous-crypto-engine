@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-28T03:25Z",
+ "updated": "2026-12-28T03:43Z",
  "games": [
   {
    "id": "nfl:401873149",
@@ -726,8 +726,8 @@
     "market": "ml",
     "line": null,
     "odds": -218,
-    "p": 0.66,
-    "win_p": 0.66,
+    "p": 0.661,
+    "win_p": 0.661,
     "reasons": [
      "the stronger team"
     ]
@@ -740,7 +740,7 @@
    "h1": {
     "team": "Capitals",
     "p": 0.422,
-    "tie": 0.294,
+    "tie": 0.295,
     "name": "1st period"
    },
    "sport": "NHL",
@@ -756,8 +756,8 @@
     "market": "ml",
     "line": null,
     "odds": -155,
-    "p": 0.648,
-    "win_p": 0.648,
+    "p": 0.647,
+    "win_p": 0.647,
     "reasons": [
      "opponent on a back-to-back",
      "proven spot: played yesterday (nba/nhl/ncaab)"
@@ -958,14 +958,17 @@
    "why": "coin_flip",
    "board": null,
    "lean": {
-    "team": "Cavaliers",
-    "opp": "Celtics",
+    "team": "Celtics",
+    "opp": "Cavaliers",
     "market": "spread",
-    "line": 10.5,
+    "line": -10.5,
     "odds": -110,
     "p": 0.5,
-    "win_p": 0.227,
-    "reasons": []
+    "win_p": 0.753,
+    "reasons": [
+     "the stronger team",
+     "opponent on a back-to-back"
+    ]
    }
   },
   {
