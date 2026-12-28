@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-28T19:37Z",
+ "updated": "2026-12-28T19:50Z",
  "games": [
   {
    "id": "ncaab:401926823",
@@ -157,7 +157,7 @@
    "emoji": "\ud83c\udfc0",
    "h1": {
     "team": "Old Dominion",
-    "p": 0.825,
+    "p": 0.82,
     "tie": 0.027,
     "name": "1st half"
    },
@@ -172,10 +172,10 @@
     "team": "Old Dominion",
     "opp": "Charleston So",
     "market": "spread",
-    "line": -12.5,
-    "odds": -104,
-    "p": 0.503,
-    "win_p": 0.905,
+    "line": -11.5,
+    "odds": -116,
+    "p": 0.508,
+    "win_p": 0.901,
     "reasons": [
      "the stronger team",
      "off a tune-up against a school that isn't Division I while Charleston So just played a real game - teams in that spot beat the spread in 8 of 9 seasons"
@@ -809,9 +809,9 @@
     "team": "Cornell",
     "opp": "Washington",
     "market": "spread",
-    "line": 15.5,
-    "odds": -103,
-    "p": 0.527,
+    "line": 16.5,
+    "odds": -118,
+    "p": 0.532,
     "win_p": 0.064,
     "reasons": []
    }
@@ -886,7 +886,7 @@
    "emoji": "\ud83c\udfc8",
    "h1": {
     "team": "South Carolina",
-    "p": 0.732,
+    "p": 0.729,
     "tie": 0.027,
     "name": "1st half"
    },
@@ -902,9 +902,9 @@
     "opp": "South Carolina",
     "market": "spread",
     "line": 14.0,
-    "odds": -110,
+    "odds": -112,
     "p": 0.518,
-    "win_p": 0.184,
+    "win_p": 0.188,
     "reasons": []
    }
   },
@@ -945,7 +945,7 @@
    "emoji": "\ud83c\udfc0",
    "h1": {
     "team": "Florida St",
-    "p": 0.493,
+    "p": 0.492,
     "tie": 0.044,
     "name": "1st half"
    },
@@ -961,9 +961,9 @@
     "opp": "Syracuse",
     "market": "ml",
     "line": null,
-    "odds": -104,
-    "p": 0.52,
-    "win_p": 0.52,
+    "odds": -108,
+    "p": 0.519,
+    "win_p": 0.519,
     "reasons": [
      "wins inside - the glass / few 3s (beat its price 3 of 3 seasons)",
      "the other side has beaten its spreads by 4.1 more a game this season - the market chases that too far (8 of 8 seasons)"
@@ -999,6 +999,38 @@
    }
   },
   {
+   "id": "ncaab:401922521",
+   "league": "ncaab",
+   "emoji": "\ud83c\udfc0",
+   "h1": {
+    "team": "Drake",
+    "p": 0.594,
+    "tie": 0.042,
+    "name": "1st half"
+   },
+   "sport": "College Basketball",
+   "season": "regular season",
+   "start": "2026-12-30T00:00Z",
+   "away": "Drake",
+   "home": "Indiana St",
+   "why": "tight",
+   "board": null,
+   "lean": {
+    "team": "Drake",
+    "opp": "Indiana St",
+    "market": "ml",
+    "line": null,
+    "odds": -205,
+    "p": 0.661,
+    "win_p": 0.661,
+    "reasons": [
+     "the stronger team",
+     "wins inside - the glass / few 3s (beat its price 3 of 3 seasons)",
+     "their top scorer Karmani Gregory (15.9 a game) missed their last game - the books under-price that (4 of 4 seasons)"
+    ]
+   }
+  },
+  {
    "id": "nhl:401893023",
    "league": "nhl",
    "emoji": "\ud83c\udfd2",
@@ -1025,6 +1057,37 @@
     "win_p": 0.653,
     "reasons": [
      "the stronger team"
+    ]
+   }
+  },
+  {
+   "id": "ncaab:401922524",
+   "league": "ncaab",
+   "emoji": "\ud83c\udfc0",
+   "h1": {
+    "team": "Belmont",
+    "p": 0.68,
+    "tie": 0.038,
+    "name": "1st half"
+   },
+   "sport": "College Basketball",
+   "season": "regular season",
+   "start": "2026-12-30T00:00Z",
+   "away": "Northern Iowa",
+   "home": "Belmont",
+   "why": "tight",
+   "board": null,
+   "lean": {
+    "team": "Belmont",
+    "opp": "Northern Iowa",
+    "market": "ml",
+    "line": null,
+    "odds": -300,
+    "p": 0.755,
+    "win_p": 0.755,
+    "reasons": [
+     "the stronger team",
+     "out-rebounding people by +5.1 a game to their -6.4 - the books don't price the glass (5 of 5 seasons)"
     ]
    }
   },
