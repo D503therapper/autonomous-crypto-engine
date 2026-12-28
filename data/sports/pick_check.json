@@ -19,8 +19,28 @@
     "price_2nd": "pass",
     "card": "pass"
    }
+  },
+  "play|nhl:401893013|away|ml": {
+   "key": "play|nhl:401893013|away|ml",
+   "kind": "floor",
+   "team": "Red Wings",
+   "odds": 120,
+   "league": "nhl",
+   "units": 0.5,
+   "lean": false,
+   "held": false,
+   "why": "",
+   "checks": {
+    "game": "pass",
+    "read": "pass",
+    "price_fresh": "pass",
+    "injuries": "pass",
+    "goalies": "pass",
+    "price_2nd": "pass",
+    "card": "fixed: 1 line(s) rewritten or dropped"
+   }
   }
  },
- "updated": "2026-12-28T16:00Z",
+ "updated": "2026-12-28T16:21Z",
  "held": []
 }
