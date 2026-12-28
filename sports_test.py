@@ -39141,6 +39141,284 @@ def test_truth_1227_a_final_the_feed_corrected_after_the_grade_is_re_read_and_th
     print("ok test_truth_1227_a_final_the_feed_corrected_after_the_grade_is_re_read_and_the_grade_stays")
 
 
+def _pro_page_1228(blocks):
+    """A pro injury page as text lines: (code, city, nickname, [(player, pos, status line)])."""
+    page = ["NBA Injuries", "Expand All", "Collapse All"]
+    for code, city, nick, men in blocks:
+        page += [code, "`\">", city, nick, f"({len(men)})", "Player", "POS", "Status"]
+        if not men:
+            page += ["No injuries to report."]
+        for nm, pos, st in men:
+            page += [nm, pos, st, "(", "Sun, Dec 27)", "A note."]
+    return page
+
+
+def test_rebuild_1228_the_pros_have_a_second_injury_source_and_it_is_a_witness_never_a_list():
+    """12/28 - THE DEEP REBUILD, job B (the owner: "It makes these mistakes on the breakdowns of who's out"). Before
+    game day the pros' injury statuses stood on ESPN's feed alone (the 11/23 rule's last open line). The pro leagues'
+    public injury pages are read as themselves, parsed by the college reader, and kept in INJ_SRC under "covers"
+    beside the feed's rows - never merged into the rows the read weighs. A thin / unplaceable read is QUIET (None),
+    never "nobody hurt"; a city two of our teams share is never guessed."""
+    page = _pro_page_1228([("ATL", "Atlanta", "Hawks", [("Trae Young", "PG", "Out - Knee"), ("J. Johnson", "SF", "Questionable - Ankle")]),
+                           ("LAL", "Los Angeles", "Lakers", [("LeBron James", "SF", "Game Time Decision - Foot"),
+                                                             ("Max Christie", "SG", "IR - Knee")]),
+                           ("LAC", "Los Angeles", "Clippers", []),
+                           ("POR", "Portland", "Trail Blazers", [("Deni Avdija", "F-C", "Day-To-Day - Back")])])
+    t = sd.parse_team_page(page, pro=True)
+    assert t["Atlanta Hawks"] == [("Trae Young", "PG", "Out"), ("J. Johnson", "SF", "Questionable")], t
+    assert t["Los Angeles Lakers"] == [("LeBron James", "SF", "Game Time Decision"), ("Max Christie", "SG", "Injured Reserve")], t
+    assert t["Los Angeles Clippers"] == [] and "Los Angeles" not in t                      # two teams, one city: never merged
+    assert sd.status_class("Game Time Decision") == "q" and sd.status_class("Injured Reserve") == "out"
+    names = {"1": "Hawks", "13": "Lakers", "12": "Clippers", "22": "Trail Blazers", "18": "Knicks"}
+    by = {sd._wn(v): k for k, v in names.items()}
+    assert sd._pro_team("Atlanta", "Hawks", by) == "1" and sd._pro_team("Atlanta Hawks", None, by) == "1"
+    assert sd._pro_team("Portland", "Trail Blazers", by) == "22"
+    assert sd._pro_team("Los Angeles", None, by) is None and sd._pro_team("Brooklyn", "Nets", by) is None   # never guessed
+    keep = (sd.PRO_MIN_TEAMS, sd.PRO_PAGE_FROM, dict(sd.INJ_SRC), dict(sd.SRC_OK), sd._fetch_espn_injuries, sd.second_source, sd.PRO_PAGE_PATH)
+    try:
+        sd.PRO_MIN_TEAMS = 3
+        sd.PRO_PAGE_PATH = os.path.join(tempfile.mkdtemp(), "second_src.json")
+        got = sd.pro_page_injuries("nba", names, get=lambda u: page)
+        assert got is not None and got["1"][0] == ("Trae Young", "PG", "Out") and got["22"] == [("Deni Avdija", "F-C", "Day-To-Day")], got
+        assert got["13"][0][0] == "LeBron James" and got["12"] == [], got                   # the Lakers' man, never the Clippers'
+        assert sd.pro_page_injuries("nba", names, get=lambda u: page[:14]) is None          # thin: quiet, never "nobody hurt"
+        assert sd.pro_page_injuries("nba", names, get=lambda u: 1 / 0) is None              # no answer: quiet
+        assert sd.pro_page_injuries("mlb", names, get=lambda u: page) is None               # no page for the league
+        sd.PRO_PAGE_FROM = None
+        assert sd.pro_page_injuries("nba", names) is None                                   # off = no request at all
+        # fetch_injuries: the feed's rows are what the read weighs; the page is a witness in INJ_SRC
+        espn = {"1": [("Trae Young", "PG", "Out")], "22": [("Deni Avdija", "F", "Out")], "13": []}
+        sd._fetch_espn_injuries = lambda lg: {k: list(v) for k, v in espn.items()}
+        # one request a league every 25 minutes at most; a failed read leans on a copy under 90 minutes old, then quiet
+        t0 = datetime(2026, 12, 29, 18, 0, tzinfo=timezone.utc)
+        calls = []
+        first = sd.second_source("nba", names, now=t0, get=lambda u: calls.append(u) or page)
+        assert first == got and len(calls) == 1
+        assert sd.second_source("nba", names, now=t0 + timedelta(minutes=10), get=lambda u: calls.append(u) or page) == got and len(calls) == 1
+        assert sd.second_source("nba", names, now=t0 + timedelta(minutes=30), get=lambda u: calls.append(u) or page) == got and len(calls) == 2
+        assert sd.second_source("nba", names, now=t0 + timedelta(minutes=70), get=lambda u: 1 / 0) == got     # the copy, 40 minutes old
+        assert sd.second_source("nba", names, now=t0 + timedelta(minutes=200), get=lambda u: 1 / 0) is None  # too old: quiet
+        assert sd.second_source("nba", names, now=datetime(2026, 12, 28, 18, 0, tzinfo=timezone.utc)) is None   # before the date
+        sd.second_source = lambda lg, nm, now=None, get=None: got
+        rows = _REAL_FETCH_INJURIES("nba")              # (older tests leave a stub on sd.fetch_injuries)
+        assert rows == espn, rows                                                           # never merged
+        assert sd.SRC_OK["nba"] == {"espn": True, "covers": True} and sd.second_source_ok("nba")
+        assert sd.sources_of("nba", "1", "Hawks", "Trae Young") == {"espn": "Out", "covers": "Out"}
+        assert sd.said_as("nba", "22", "Trail Blazers", "Deni Avdija", "Out")["conflict"]   # one out, one day-to-day
+        assert sd.cautious_rows("nba", "22", "Trail Blazers", [("Deni Avdija", "F", "Out")]) == [("Deni Avdija", "F", "Questionable")]
+        assert sd.still_listed("nba", "13", "Lakers", "LeBron James") and not sd.still_listed("nba", "13", "Lakers", "Austin Reaves")
+        assert sd._same_man("Tim Stützle", "Tim Stutzle") and sd._same_man("J. Slafkovský", "Juraj Slafkovsky")   # two sources, one man
+        assert not sd._same_man("Tim Stützle", "Tom Stutzle")
+        sd.second_source = lambda lg, nm, now=None, get=None: None                          # the page goes quiet
+        _REAL_FETCH_INJURIES("nba")
+        assert sd.SRC_OK["nba"] == {"espn": True, "covers": False} and not sd.second_source_ok("nba")
+        assert sd.sources_of("nba", "1", "Hawks", "Trae Young") == {"espn": "Out"}
+    finally:
+        sd.PRO_MIN_TEAMS, sd.PRO_PAGE_FROM = keep[0], keep[1]
+        sd.INJ_SRC.clear(); sd.INJ_SRC.update(keep[2])
+        sd.SRC_OK.clear(); sd.SRC_OK.update(keep[3])
+        sd._fetch_espn_injuries, sd.second_source, sd.PRO_PAGE_PATH = keep[4], keep[5], keep[6]
+    src = open("sports_data.py").read()
+    assert "headers=sh.HDR" in src.split("def _page_lines")[1][:700]                        # read as itself - no disguise
+    assert all(u.startswith("https://www.covers.com/sport/") for u in sd.PRO_PAGE.values())
+
+
+def test_rebuild_1228_a_single_sourced_out_across_sells_nothing_in_the_nba_and_hockey_from_the_12_29_games():
+    """12/28 - THE DEEP REBUILD, job B. From the 12/29 games, in the NBA and hockey, on a read where the second source
+    answered: a man on the OTHER team whose "out" ONE source carries is never argued on our card (opp_out_single)
+    until both sources carry him or game day confirms - the read keeps him (the feed's outs were 32 of 34 right there);
+    a man the two sources DISAGREE on lifts nobody (opp_out_soft - the 12/27 machinery: the points come back off, no
+    reason, no card line); both = sure. A QUIET second source changes nothing and is a named PROBLEM on the bug check.
+    "Off the injury report" is never said of a man the second source still lists."""
+    import sports_verify as sv, sports_early as se
+    g0 = {"league": "nhl", "home": "1", "away": "2", "home_name": "Avalanche", "away_name": "Ducks", "start": "2026-12-30T02:00Z",
+          "id": "nhl:1", "status": "pre"}
+    row = ("Nathan MacKinnon", "C", "Out")
+    inj = {"nhl": {"1": [row, ("Long Gone", "D", "Injured Reserve")], "2": []}}
+    keep = (sports.OPP_OUT_SURE_FROM, sports.SECOND_SRC_FROM, dict(sd.INJ_SRC), dict(sd.SRC_OK), sd.PRO_PAGE_FROM, dict(_shh().SEEN))
+    try:
+        sports.OPP_OUT_SURE_FROM, sports.SECOND_SRC_FROM = "2026-12-28", "2026-12-29"
+        assert sports.SECOND_SRC_LEAGUES == ("nba", "nhl")
+        sd.INJ_SRC.clear(); sd.SRC_OK.clear()
+        sd.INJ_SRC["nhl"] = {"1": [["Nathan MacKinnon", {"espn": "Out"}]]}
+        sd.SRC_OK["nhl"] = {"espn": True, "covers": True}
+        import sports_card_check as cc
+        # ONE source has him out, the other doesn't list him: the READ keeps him, the CARD does not argue on him
+        assert sports.opp_out_soft(g0, "home", inj) == [] and sports.opp_out_single(g0, "home", inj) == ["Nathan MacKinnon"]
+        leg = {"league": "nhl", "team": "Ducks", "opp": "Avalanche", "opp_out_single": ["Nathan MacKinnon"]}
+        assert cc.unsure_out(leg) == ["Nathan MacKinnon"]
+        assert cc.unsure_arg("The Avalanche gotta play without Nathan MacKinnon tonight.", leg)
+        assert cc.unsure_out({**leg, "gameday": {"Nathan MacKinnon": "not dressed"}}) == []  # game day confirmed him
+        assert sports.opp_out_single({**g0, "start": "2026-12-28T20:00Z"}, "home", inj) == []   # before the date
+        # both have him out: sure - the read and the card
+        sd.INJ_SRC["nhl"] = {"1": [["Nathan MacKinnon", {"espn": "Out", "covers": "Out"}]]}
+        assert sports.opp_out_soft(g0, "home", inj) == [] and sports.opp_out_single(g0, "home", inj) == []
+        # they DISAGREE: he lifts nobody (the read's points come back off) and argues nothing
+        sd.INJ_SRC["nhl"] = {"1": [["Nathan MacKinnon", {"espn": "Out", "covers": "Day-To-Day"}]]}
+        assert sports.opp_out_soft(g0, "home", inj) == ["Nathan MacKinnon"] and sports.opp_out_single(g0, "home", inj) == []
+        # a quiet page: as before (and the bug check says so - below)
+        sd.INJ_SRC["nhl"] = {"1": [["Nathan MacKinnon", {"espn": "Out"}]]}
+        sd.SRC_OK["nhl"] = {"espn": True, "covers": False}
+        assert sports.opp_out_soft(g0, "home", inj) == [] and sports.opp_out_single(g0, "home", inj) == []
+        sports.SECOND_SRC_FROM = None
+        sd.SRC_OK["nhl"] = {"espn": True, "covers": True}
+        assert sports.opp_out_soft(g0, "home", inj) == [] and sports.opp_out_single(g0, "home", inj) == []   # the switch off
+        sports.SECOND_SRC_FROM = "2026-12-29"
+        # the NFL keeps the stricter 12/27 rule: the feed alone is never sure, second source or not
+        gn = {**g0, "league": "nfl"}
+        sd.INJ_SRC["nfl"] = {"1": [["Nathan MacKinnon", {"espn": "Out"}]]}
+        assert sports.opp_out_soft(gn, "home", {"nfl": inj["nhl"]}) == ["Nathan MacKinnon"]
+        sd.INJ_SRC["nfl"] = {"1": [["Nathan MacKinnon", {"espn": "Out", "covers": "Out"}]]}
+        assert sports.opp_out_soft(gn, "home", {"nfl": inj["nhl"]}) == []                   # two sources: sure there too
+        # "off the injury report": never while the second source still lists him
+        sd.INJ_SRC["nhl"] = {"1": [["Nathan MacKinnon", {"covers": "Out"}], ["Cale Makar", {"espn": "Day-To-Day"}]]}
+        assert sports.second_listed(g0) == ["Nathan MacKinnon"]
+        assert sports.second_still_lists(g0, "Nathan MacKinnon") and sports.second_still_lists(g0, "Cale Makar")
+        assert not sports.second_still_lists(g0, "Devon Toews")
+        assert not sports.second_still_lists({**g0, "start": "2026-12-28T20:00Z"}, "Nathan MacKinnon")
+        assert se._second_lists(g0, "Nathan MacKinnon") and not se._second_lists(None, "Nathan MacKinnon")
+        src = open("sports.py").read()
+        assert "if second_still_lists(games[leg[\"game_id\"]], str(who).split(\" (\")[0]):" in src.split("def injury_watch")[1]
+        assert "listed = listed + second_listed(g)" in src.split("def fresh_card_facts")[1]
+        assert "not _second_lists(g, n)" in open("sports_early.py").read().split("def watch(")[1]
+        # through the board (sports.candidates): one source = the read keeps him, no named reason; split = the lift comes off
+        import sports_absences
+        games, _ = fake_league("nhl")
+        model = {"params": {"nhl": {**(sm.tune(games, "nhl", day="2026-12-20") or sm.default_params("nhl")), "trust": 1.0,
+                                    "cal": 0.0, "hdog": 0.0, "move_w": 0.0}}, "log": []}
+        last = max(games.values(), key=lambda g: g["start"])
+        k2 = (sports_absences.penalty, sports.early_trust, sports.out_count, sports.waiting_on, sports.hurt, sports.absence_share)
+        got = {}
+        try:
+            has = lambda inj_, g, side: any(r[0] == "Nathan MacKinnon" for r in sd._team_rows((inj_ or {}).get("nhl"), g[side], g[side + "_name"]))   # noqa: E731
+            sports_absences.penalty = lambda gm, g, side, inj_, skip_qb=False: (0.03, ["C Nathan MacKinnon"]) if has(inj_, g, side) else (0.0, [])
+            sports.out_count = lambda g, side, inj_: 1 if has(inj_, g, side) else 0
+            sports.early_trust = lambda *a, **k: 1.0
+            sports.waiting_on = lambda *a, **k: []
+            sports.hurt = lambda *a, **k: []
+            sports.absence_share = lambda lg, params, day="": 1.0
+            gx = {**last, "id": "nhl:soft", "status": "pre", "home_score": "", "away_score": "", "start": "2026-12-29T21:25Z",
+                  "ml_home": "-140", "ml_away": "120", "ml_home_open": "-140", "ml_away_open": "120", "stype": "2"}
+            nowx = datetime(2026, 12, 29, 16, 0, tzinfo=timezone.utc)
+            for nm, src_, ok_ in (("one", {"espn": "Out"}, True), ("both", {"espn": "Out", "covers": "Out"}, True),
+                                  ("split", {"espn": "Out", "covers": "Day-To-Day"}, True), ("quiet", {"espn": "Out"}, False)):
+                sd.INJ_SRC["nhl"] = {str(gx["home"]): [["Nathan MacKinnon", dict(src_)]]}
+                sd.SRC_OK["nhl"] = {"espn": True, "covers": ok_}
+                cs = [c for c in sports.candidates({**games, gx["id"]: gx}, model, nowx, nowx.astimezone(sports.PT).date(),
+                                                   {"nhl": {gx["home"]: [row]}}) if c["game_id"] == "nhl:soft" and c["market"] == "ml"]
+                got[nm] = {c["side"]: c for c in cs}["away"]
+        finally:
+            (sports_absences.penalty, sports.early_trust, sports.out_count, sports.waiting_on, sports.hurt, sports.absence_share) = k2
+        ownx = lambda c: (c["edge_own"] + 1) / c["dec"]                                    # noqa: E731
+        arg = lambda c: [r for r in c["reasons"] if "MacKinnon" in str(r)]                 # noqa: E731
+        assert arg(got["both"]) and arg(got["quiet"]) and not got["both"].get("opp_out_single")   # sure / as before: a reason
+        assert got["one"]["opp_out_single"] == ["Nathan MacKinnon"] and not arg(got["one"])      # one source: no named reason...
+        assert abs(ownx(got["one"]) - ownx(got["both"])) < 1e-6 and "soft_lift" not in got["one"]   # ...and the read keeps him
+        assert got["split"]["opp_out_soft"] == ["Nathan MacKinnon"] and not arg(got["split"])
+        assert abs((ownx(got["both"]) - ownx(got["split"])) * 100 - got["split"]["soft_lift"]) < 0.2 and got["split"]["soft_lift"] >= 2.9
+        # a man the card NAMES whom only the second source lists reads questionable - never praised as playing
+        gb = {"league": "nba", "home": "1", "away": "2", "home_name": "Hawks", "away_name": "Magic", "start": "2026-12-30T00:30Z"}
+        legb = {"league": "nba", "side": "home", "team": "Hawks", "opp": "Magic", "outs": [], "opp_outs": [],
+                "breakdown": ["💯 Trae Young is good for 28 a night for the Hawks."]}
+        injb = {"nba": {"1": [], "2": [("Franz Wagner", "F", "Out")]}}
+        sd.INJ_SRC["nba"] = {"1": [["T. Young", {"covers": "Out"}], ["Jalen Johnson", {"covers": "Probable"}]],
+                             "2": [["Franz Wagner", {"espn": "Out"}]]}
+        assert sports.second_only(gb, injb["nba"]) == ["T. Young"]                          # never a "probable", never the feed's own men
+        assert sports.card_report_status(legb, gb, injb) == {"Trae Young": "q"}             # the cautious word, as the card writes him
+        assert sports.card_report_status(legb, {**gb, "start": "2026-12-28T20:00Z"}, injb) == {}   # before the date
+        sd.INJ_SRC["nba"] = {"1": [["T. Young", {"covers": "Out"}]], "2": []}
+        assert sports.card_report_status({**legb, "breakdown": ["Trae Young and Thad Young both hoop."]}, gb, injb) == {}   # two it could be: no guess
+        # the bug check names a pro league whose second source is quiet
+        picks = [{"status": "open", "date": "2026-12-29", "legs": [{"league": "nhl", "game_id": "nhl:1", "team": "Ducks"}]}]
+        now = datetime(2026, 12, 29, 20, 0, tzinfo=timezone.utc)
+        sd.PRO_PAGE_FROM = "2026-12-29"
+        _shh().SEEN["covers_nhl"] = {"ok": False, "at": "2026-12-29T19:23Z", "err": "HTTP 403"}
+        q = sv.quiet_second(picks, {"nhl:1": g0}, now)
+        assert q and q[0].startswith("nhl: HTTP 403"), q
+        probs, _ok = sv.health_lines({"quiet": q})
+        assert any("SECOND INJURY SOURCE QUIET - nhl" in x for x in probs), probs
+        _shh().SEEN["covers_nhl"] = {"ok": True, "at": "2026-12-29T19:23Z", "n": 32}
+        assert sv.quiet_second(picks, {"nhl:1": g0}, now) == []
+        assert sv.quiet_second(picks, {"nhl:1": g0}, datetime(2026, 12, 28, 20, 0, tzinfo=timezone.utc)) == []   # before the date
+        sd.PRO_PAGE_FROM = None
+        assert sv.quiet_second(picks, {"nhl:1": g0}, now) == []
+    finally:
+        sports.OPP_OUT_SURE_FROM, sports.SECOND_SRC_FROM = keep[0], keep[1]
+        sd.INJ_SRC.clear(); sd.INJ_SRC.update(keep[2])
+        sd.SRC_OK.clear(); sd.SRC_OK.update(keep[3])
+        sd.PRO_PAGE_FROM = keep[4]
+        _shh().SEEN.clear(); _shh().SEEN.update(keep[5])
+
+
+def test_rebuild_1228_the_hockey_favorite_value_play_is_1u_stamped_at_the_post_from_the_12_29_games():
+    """12/28 - THE DEEP REBUILD, job A (results/studies/rebuild_1228: the rig rebuilt on nine hockey seasons, five never
+    replayed). The hockey favorite value play - a favorite -150..-101 that clears the play bar on its weighed read - is
+    93-47, +14.2% at the close (every era up, 7 of 8 seasons, a random 140 band favorites as good 20 of 2,000), live
+    15-2: 1u from the 12/29 games, STAMPED at the post. A posted play keeps its ½u; the floor / the runner-up / a
+    tagged play / another league never take the stamp; the 12/22 size cap still wins."""
+    def pk_(date="2026-12-29", **kw):
+        leg = {"league": "nhl", "market": "ml", "odds": -135, "dec": 1.7407, "p": 0.585, "p_market": 0.552, "w_p": 0.59,
+               "edge": 0.018, "edge_own": 0.004, "team": "Stars", "opp": "Sharks", "game_id": "nhl:9", "side": "home",
+               "start": date + "T03:00Z", "reasons": ["the stronger team"], "tier": "value"}
+        return {"date": date, "kind": "play", "status": "open", "legs": [{**leg, **kw.pop("leg", {})}], "tier": "value", **kw}
+    keep = (sports.NHL_FAV_1U_FROM, sports.VALUE_EDGE_FROM)
+    try:
+        assert sports.NHL_FAV_1U_FROM == sports.REBUILD_1228_FROM == "2026-12-29" and sports.NHL_FAV_1U_UNITS == 1.0
+        a = pk_()
+        assert sports.units_for(a) == 0.5                                       # not stamped: the old size
+        assert sports.mark_rebuild_1228([a], "2026-12-29") == [a] and a["nhl_fav_1u"] is True
+        assert sports.nhl_fav_1u(a) and sports.units_for(a) == 1.0
+        assert not any("sizing" in x for x in sports.sizing_check([a])) if hasattr(sports, "sizing_check") else True
+        b = pk_("2026-12-28")
+        assert sports.mark_rebuild_1228([b], "2026-12-28") == [] and sports.units_for(b) == 0.5      # before the date
+        for kw in ({"floor": {"dog_score": 4}}, {"dog_play": True}, {"nba_fav": {"x": 1}}, {"lean": True},
+                   {"owner_post": True}, {"units_posted": 0.5}, {"status": "won"},
+                   {"leg": {"league": "nba"}}, {"leg": {"odds": 110, "dec": 2.1}}, {"leg": {"w_p": 0.578}},   # under the play bar
+                   {"leg": {"market": "spread"}}):
+            c = pk_(**kw)
+            assert sports.mark_rebuild_1228([c], "2026-12-29") == [], kw
+        d = pk_(kind="lock")
+        assert sports.mark_rebuild_1228([d], "2026-12-29") == []                # a Lock keeps the Lock's own size
+        e = {**pk_(), "nhl_fav_1u": True, "floor": {"dog_score": 4}}
+        assert not sports.nhl_fav_1u(e)                                         # a stamp on a floor play is ignored
+        f = {**pk_(), "nhl_fav_1u": True, "cap_1222": {"u": 0.5, "why": "x", "tags": ["own"]}}
+        assert sports.units_for(f) == 0.5                                       # the 12/22 cap still wins
+        g = {**pk_(), "nhl_fav_1u": True, "status": "lost", "units": 0.5}
+        assert sports.units_for(g) == 0.5                                       # graded: the units it was graded at
+        sports.NHL_FAV_1U_FROM = None
+        h = pk_()
+        assert sports.mark_rebuild_1228([h], "2026-12-29") == [] and sports.units_for(h) == 0.5      # the switch off
+    finally:
+        sports.NHL_FAV_1U_FROM, sports.VALUE_EDGE_FROM = keep
+    src = open("sports.py").read()
+    assert "for r28 in mark_rebuild_1228(new, iso):" in src.split("def post_board")[1]
+    assert "sports.nhl_fav_1u(pk)" in open("sports_audit.py").read()
+
+
+def test_rebuild_1228_the_floors_own_bar_is_a_switch_left_off():
+    """12/28 - THE DEEP REBUILD, job A - tested and NOT wired: "a hockey floor play needs a dog score of 3+". The dogs
+    the floor takes at 0..3 are 97-125, +2.5% at the close on nine seasons - thin, not losing; the cut bar (wrong way
+    and out of sample) is not met. The switch exists and is OFF: nothing changes until a date goes in it."""
+    keep = sports.FLOOR_MIN_SCORE_FROM
+    try:
+        assert sports.FLOOR_MIN_SCORE_FROM is None and sports.FLOOR_MIN_SCORE == {"nhl": 3.0}
+        assert sports.floor_min_score({"league": "nhl"}, "2026-12-29") is None             # off: the 11/11 bar alone
+        sports.FLOOR_MIN_SCORE_FROM = "2026-12-29"
+        assert sports.floor_min_score({"league": "nhl"}, "2026-12-29") == 3.0
+        assert sports.floor_min_score({"league": "nhl"}, "2026-12-28") is None
+        assert sports.floor_min_score({"league": "mlb"}, "2026-12-29") is None
+    finally:
+        sports.FLOOR_MIN_SCORE_FROM = keep
+    body = open("sports.py").read().split("def post_board")[1]
+    i = body.index("ms_ = floor_min_score(c, iso)")
+    assert "continue" in body[i:i + 700] and "b = {\"legs\": [c], \"dec\": c[\"dec\"]" in body[i:i + 3500]   # before the play is built
+
+
+def _shh():
+    import sports_http
+    return sports_http
+
+
 if __name__ == "__main__":
     os.environ.pop("ODDS_API_KEY", None)                 # (11/2: tests never spend the owner's Odds API credits)
     import sports_http as _sh
@@ -39175,6 +39453,8 @@ if __name__ == "__main__":
     import sports_starters               # (11/19: never the real snap-count file, never a real download)
     sports_starters.PATH = os.path.join(tempfile.mkdtemp(), "nfl_snaps.json")
     sports_starters.ON[0] = False
+    sd.PRO_PAGE_FROM = None              # (12/28: never a real read of the pros' second injury source from a test)
+    sd.PRO_PAGE_PATH = os.path.join(tempfile.mkdtemp(), "second_src.json")
     sports.CORE_FROM = sports.FLOOR_FALLBACK_OFF_FROM = sports.OPP_OUT_SURE_FROM = None   # (12/27 THE PROFIT OVERHAUL:
     #   the older tests build boards with football moneylines / NBA dogs / the floor's fallback on whatever day they
     #   run; test_overhaul_1227_* switch the three on to the shipped date and check them)

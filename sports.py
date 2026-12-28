@@ -1392,26 +1392,38 @@ def candidates(games, model, now=None, day=None, injuries=None):
         # absence points, the depth weight both ways, the thin line - comes back off THAT side's read (soft_lift), and
         # its reasons read the report without them (sure_view). Our own men out still count in full.
         soft = {s_: opp_out_soft(g, s_, injuries) if injuries else [] for s_ in ("home", "away")}
-        soft_lift, sure_view = {"home": 0.0, "away": 0.0}, {}
+        try:                                          # 🔁 12/28 THE DEEP REBUILD: the NBA / hockey men ONE source has out
+            single = {s_: opp_out_single(g, s_, injuries) if injuries else [] for s_ in ("home", "away")}   # (the other
+        except Exception:                             # noqa: BLE001  silent): the READ keeps them - no lift comes off -
+            single = {"home": [], "away": []}         # but they are no named REASON of the team across and no card line
+        soft_lift, sure_view, lift_view = {"home": 0.0, "away": 0.0}, {}, {}
+
+        def _view(s_, o_, names):
+            """the other side (o_) read without `names`: (absence, their depth, their count, their line, the line gap, our depth)"""
+            inj_s = sure_injuries(injuries, g, o_, names)
+            a_s = sports_absences.penalty(games, g, o_, inj_s, skip_qb=bool(key_out[o_]))
+            a_s = (a_s[0] * ab_share, a_s[1])
+            n_s = out_count(g, o_, inj_s)
+            nol_s = ol_out(g, o_, inj_s) if lg == "nfl" and oline_on(pt_day(g)) and weighed[o_] else 0
+            is_dog = lambda sd_: mkt is not None and (mkt if sd_ == "home" else 1 - mkt) < 0.5   # noqa: E731
+            d_o = depth_penalty(lg, n_s, n_out[s_], pt_day(g)) if weighed[o_] else 0.0       # theirs, sure men only
+            olp = ol_gap_penalty(lg, nol_s, n_ol[s_], pt_day(g), dog=is_dog(o_))
+            d_o = min(DEPTH_OL_CAP, round(d_o + olp, 6)) if olp else d_o
+            d_me = depth_penalty(lg, n_out[s_], n_s, pt_day(g)) if weighed[s_] else 0.0      # ours, against their sure count
+            olm = ol_gap_penalty(lg, n_ol[s_], nol_s, pt_day(g), dog=is_dog(s_))
+            d_me = min(DEPTH_OL_CAP, round(d_me + olm, 6)) if olm else d_me
+            return a_s, d_o, n_s, nol_s, olp, d_me
         for s_ in ("home", "away"):
             o_ = "away" if s_ == "home" else "home"
-            if not soft[o_]:
+            if not soft[o_] and not single[o_]:
                 continue
             try:
-                inj_s = sure_injuries(injuries, g, o_, soft[o_])
-                a_s = sports_absences.penalty(games, g, o_, inj_s, skip_qb=bool(key_out[o_]))
-                a_s = (a_s[0] * ab_share, a_s[1])
-                n_s = out_count(g, o_, inj_s)
-                nol_s = ol_out(g, o_, inj_s) if lg == "nfl" and oline_on(pt_day(g)) and weighed[o_] else 0
-                is_dog = lambda sd_: mkt is not None and (mkt if sd_ == "home" else 1 - mkt) < 0.5   # noqa: E731
-                d_o = depth_penalty(lg, n_s, n_out[s_], pt_day(g)) if weighed[o_] else 0.0       # theirs, sure men only
-                olp = ol_gap_penalty(lg, nol_s, n_ol[s_], pt_day(g), dog=is_dog(o_))
-                d_o = min(DEPTH_OL_CAP, round(d_o + olp, 6)) if olp else d_o
-                d_me = depth_penalty(lg, n_out[s_], n_s, pt_day(g)) if weighed[s_] else 0.0      # ours, against their sure count
-                olm = ol_gap_penalty(lg, n_ol[s_], nol_s, pt_day(g), dog=is_dog(s_))
-                d_me = min(DEPTH_OL_CAP, round(d_me + olm, 6)) if olm else d_me
-                soft_lift[s_] = round(max(0.0, absent[o_][0] - a_s[0]) + max(0.0, depth[o_] - d_o) + max(0.0, d_me - depth[s_]), 6)
-                sure_view[o_] = (a_s, d_o, n_s, nol_s, olp)
+                if soft[o_]:                          # (what comes back off the read: the men the sources are split on)
+                    v_ = _view(s_, o_, soft[o_])
+                    soft_lift[s_] = round(max(0.0, absent[o_][0] - v_[0][0]) + max(0.0, depth[o_] - v_[1]) + max(0.0, v_[5] - depth[s_]), 6)
+                    lift_view[o_] = v_[:5]
+                sure_view[o_] = _view(s_, o_, list(soft[o_]) + [n_ for n_ in single[o_] if n_ not in soft[o_]])[:5] \
+                    if single[o_] else lift_view[o_]  # (what the REASONS read: without the one-source men too)
             except Exception as e:                    # noqa: BLE001 - never blocks the board: the read as it was
                 print(f"sure-out read failed ({g.get(o_ + '_name')}): {str(e)[:80]}")
         # the studies' PROVEN angles (context factors, situational spots, the explorer): the single strongest one
@@ -1513,21 +1525,24 @@ def candidates(games, model, now=None, day=None, injuries=None):
                 sv = sure_view[other]
                 base["reasons"] = base["reasons"] + absence_reasons(lg, sv[0], sv[1], n_out[side], sv[2], g[other + "_name"],
                                                                     ol=(sv[3], n_ol[side]) if sv[4] else None)
-                base["opp_out_soft"] = list(soft[other])
+                if soft[other]:
+                    base["opp_out_soft"] = list(soft[other])
                 if soft_lift[side]:
                     base["soft_lift"] = round(soft_lift[side] * 100, 2)   # (points of win chance taken back off the own read)
             else:
                 base["reasons"] = base["reasons"] + absence_reasons(lg, absent[other], depth[other], n_out[side], n_out[other],
                                                                     g[other + "_name"],   # (10/28: a fact the own read counts)
                                                                     ol=(n_ol[other], n_ol[side]) if ol_pts[other] else None)
+            if single[other]:                             # 🔁 12/28: their men ONE source has out - no reason (above),
+                base["opp_out_single"] = list(single[other])   # no card argument (sports_card_check.unsure_out)
             base["reasons"] = key_label(base["reasons"], key_out[other], pt_day(g))   # (11/15: never off a raw count)
             # how far the money has run AWAY from this side since the open (no-vig points; + = against it)
             if absent[side][1]:                           # (who's missing, for the card / the journal)
                 base["absent"] = absent[side][1]
             if absent[other][0] or absent[side][0]:       # 💎 11/23: what the absence points put on (+) / took off (-)
                 base["absent_lift"] = round((absent[other][0] - absent[side][0]) * 100, 2)   # this side's own read
-                if other in sure_view:                    # 🩹 12/27: their unsure men put nothing on it
-                    base["absent_lift"] = round((sure_view[other][0][0] - absent[side][0]) * 100, 2)
+                if other in lift_view:                    # 🩹 12/27: their unsure men put nothing on it (🔁 12/28: the
+                    base["absent_lift"] = round((lift_view[other][0][0] - absent[side][0]) * 100, 2)   # read's own view)
             if depth[side]:                               # (the depth weight that moved the read, for the journal)
                 base["depth_pts"] = round(depth[side] * 100, 1)
             if weighed[side] and weighed[other]:          # (11/11 THE BOOK: regulars out beyond the opponent's - the
@@ -4123,6 +4138,20 @@ CORE_DOG_OFF = ("nba",)                      #    no board / early moneyline DOG
 FLOOR_FALLBACK_OFF_FROM = OVERHAUL_1227_FROM   # 💰 no forced floor play on a day with no unit play (None = the 10/29 fallback)
 OPP_OUT_SURE_FROM = OVERHAUL_1227_FROM       # 🩹 the OTHER side's "out" lifts our read only when it is SURE (None = off)
 OPP_OUT_SURE_LEAGUES = ("nfl",)              #    where the feed's lone "out" was measured wrong: theirs played 6 of 15
+SECOND_SRC_FROM = "2026-12-29"               # 🔁 12/28 THE DEEP REBUILD: the pros have a second injury source
+#   (sports_data.PRO_PAGE - a witness beside ESPN's feed). From this Pacific day, in the NBA and hockey, on a read
+#   where the second source ANSWERED for the league (sd.second_source_ok), a man on the OTHER team listed out:
+#     - the two sources DISAGREE (one out, the other questionable / day-to-day): he lifts nobody - the read's points
+#       for him come back off and he is no reason (opp_out_soft, the 12/27 machinery);
+#     - ONE source has him out and the other doesn't list him: the READ keeps his points (the feed's outs were 21 of
+#       23 right in the NBA and 11 of 11 in hockey against the box scores, and hockey's read is the one that wins - a
+#       page a few hours behind must not strip it), but he is no named REASON of the team across (a play still needs
+#       another reason to post) and the CARD does not argue on him (opp_out_single -> the card check's unsure_out)
+#       until both sources carry him or the game-day word confirms it;
+#     - both have him out (or a long list / the official report): sure - as before.
+#   A quiet second source changes nothing and is a named PROBLEM on the bug check (sports_verify.quiet_second).
+#   The NFL keeps the stricter 12/27 rule: the feed alone is never sure. None = the NFL only, the cards as before.
+SECOND_SRC_LEAGUES = ("nba", "nhl")
 
 
 def core_off(c):
@@ -4182,12 +4211,40 @@ def opp_out_soft(g, side, injuries):
     """🩹 (12/27) the men on `side`'s injury list whose short-term "out" is NOT sure (out_is_sure) - the ones the team
     across may not lean on. [] outside OPP_OUT_SURE_LEAGUES, before OPP_OUT_SURE_FROM, or with no report."""
     lg = g.get("league")
-    if not OPP_OUT_SURE_FROM or lg not in OPP_OUT_SURE_LEAGUES or (pt_day(g) or "") < OPP_OUT_SURE_FROM:
+    day = pt_day(g) or ""
+    strict = bool(OPP_OUT_SURE_FROM and lg in OPP_OUT_SURE_LEAGUES and day >= OPP_OUT_SURE_FROM)
+    if not strict and not (SECOND_SRC_FROM and OPP_OUT_SURE_FROM and lg in SECOND_SRC_LEAGUES and day >= SECOND_SRC_FROM
+                           and sd.second_source_ok(lg)):    # 🔁 12/28: the NBA / hockey, when the second source answered
         return []
     inj = (injuries or {}).get(lg)
     if not inj:
         return []
-    return [r[0] for r in sd.team_injuries(inj, g[side], g.get(side + "_name")) if not out_is_sure(lg, g, side, r)]
+    rows = [r for r in sd.team_injuries(inj, g[side], g.get(side + "_name")) if not out_is_sure(lg, g, side, r)]
+    if not strict:                                           # 🔁 12/28: the NBA / hockey - only a man the sources
+        rows = [r for r in rows if _src_split(lg, g, side, r)]   # DISAGREE on comes off the read
+    return [r[0] for r in rows]
+
+
+def _src_split(lg, g, side, row):
+    """Do two sources disagree on this man (one out, one questionable / day-to-day)?"""
+    try:
+        return bool(sd.said_as(lg, g[side], g.get(side + "_name"), row[0], row[2])["conflict"])
+    except Exception:                                        # noqa: BLE001 - can't tell = no
+        return False
+
+
+def opp_out_single(g, side, injuries):
+    """🔁 (12/28) the men on `side`'s list - NBA / hockey, the second source answered - whose short-term "out" ONE
+    source carries and the other does not list: the read keeps them, the CARD of the team across does not argue on
+    them until both sources do (or game day confirms). [] elsewhere / before SECOND_SRC_FROM / a quiet second source."""
+    lg = g.get("league")
+    if not (SECOND_SRC_FROM and lg in SECOND_SRC_LEAGUES and (pt_day(g) or "") >= SECOND_SRC_FROM and sd.second_source_ok(lg)):
+        return []
+    inj = (injuries or {}).get(lg)
+    if not inj:
+        return []
+    return [r[0] for r in sd.team_injuries(inj, g[side], g.get(side + "_name"))
+            if not out_is_sure(lg, g, side, r) and not _src_split(lg, g, side, r)]
 
 
 def sure_injuries(injuries, g, side, soft):
@@ -4803,6 +4860,8 @@ def _units_uncapped(pk):
                 return NBA_FAV_UNITS                         # 🏀 (10/27: the NBA favorite play, 1u)
             if pk.get("floor") and (pk.get("date") or "") >= FLOOR_FROM:
                 return FLOOR_UNITS                           # 💰 (10/27: a floor play, ½u - the thin edge)
+            if nhl_fav_1u(pk):
+                return NHL_FAV_1U_UNITS                      # 🏒 (12/28 the deep rebuild: the hockey favorite value play, 1u - stamped at the post)
             if dog_play_2u(pk):
                 return DOG_PLAY_SHORT_UNITS_1117             # 💰 (11/17 max profit: the hockey runner-up dog at +100..+150, 2u - stamped at the post)
             if dog_play_1u(pk):
@@ -4995,6 +5054,79 @@ def mark_fallback_1221(new, iso):
             pk["dog_fallback_half"] = True
             out.append(pk)
     return out
+
+
+REBUILD_1228_FROM = "2026-12-29"    # 🏒 12/28 THE DEEP REBUILD (the owner: "We can't even win units anymore ... Fable needs
+#   to figure this out. I don't care how long it takes"; results/studies/rebuild_1228/README.md, SPORTS_FINDINGS "12/28 -
+#   THE DEEP REBUILD"). The replay rig was rebuilt on this machine, hockey alone, on today's code: 21,220 hockey sides,
+#   NINE seasons 2018-19 -> 12/27/2026 at the close - five of them (2018-23) no rig had ever replayed. The hockey read is
+#   real on every one of them: a point of dog score is worth 0.85 of a point of win chance (z +8.0; 2018-23 +0.86, 2023-25
+#   +0.86, 2025-26 +0.80, this season +0.86), a point of the weighed favorite read 1.49 (z +7.4); the gated dogs 299-299,
+#   +15.5% (7 of 9 seasons, a random 598 dogs as good 0 of 2,000; 2018-23 +7.6%); the paid 8 AM look of 2021-23 says the
+#   market then moves TO our gated dogs (+0.58 points by the close; every dog -0.18). ONE size did not fit:
+NHL_FAV_1U_FROM = REBUILD_1228_FROM  # (1) THE HOCKEY FAVORITE VALUE PLAY IS 1u (was ½u). The favorite -150..-101 the board
+NHL_FAV_1U_UNITS = 1.0              #   posts today - a real play (56%+ / a named reason / never fighting), its weighed read a
+#   full point over the REAL price - 93-47 at the close, +14.2% (2018-23 +14.3% on 29, 2023-25 +12.3% on 55, 2025-26 +18.6%
+#   on 36, this season +11.1% on 20; 7 of 8 seasons; a random 140 favorites of the band as good 20 of 2,000; a point worse
+#   than the close +12.3%); live 15-2. A quarter of Kelly a standard error and a half under that is 1.1u. The 11/17 plan
+#   kept it ½u on the 2023-26 board alone ("never size these up without new evidence") - the five older seasons and the
+#   live record are the evidence. STAMPED at the post (pk["nhl_fav_1u"]); a posted play keeps its ½u. NOT loosened: the
+#   favorites the same read likes that the board turns away (53-56%, no named reason) are 96-67, +5.3%, a random set as
+#   good 245 of 2,000 - the gates stay. None = ½u.
+FLOOR_MIN_SCORE_FROM = None         # (2) NOT WIRED - a switch left OFF with its numbers: "a hockey floor play needs a dog
+FLOOR_MIN_SCORE = {"nhl": 3.0}      #   score of 3+". By the read's own slope a dog has to score about 2.6 to pay the vig, and
+#   every hockey dog at 0..3 is +0.9% at the close (-1.4% at the early price) - but the dogs the FLOOR takes there are
+#   97-125, +2.5% (2018-23 +3.7%, 2023-25 +3.8%; 5 of 9 seasons; a point worse +0.1%) against 104-129, +5.3% at 3+: thin,
+#   not losing, and the board without them makes 0.2u a season LESS with a deeper worst stretch (h5_board.out). The cut
+#   bar is "wrong way and out of sample" - not met. A date here turns it on (floor_min_score in post_board).
+#   NOT WIRED, said with the numbers: THE DOSE STUDY_CAP HIDES (the 12/22 lead - the uncapped stack at 9+). Every gated
+#   dog: 9+ 104-78, +30.9% against +8.7% under 9 - but on the plays the BOARD makes (the Dog and the runner-up at
+#   +100..+150) 9+ is 80-61, +24.2% against 142-143, +9.6%, a random 141 of them as good 213 of 2,000, and on the five
+#   seasons no weight was fit on +13.2% against +8.5% (a random set as good 785 of 2,000; four seasons of nine the under-9
+#   dogs did better). Not a 3u tier and not a cut to 1u - both sizes stay 2u; the 12/22 tracker tags keep judging it. A
+#   walk-forward re-fit of every part's size (h4_refit) beat the hand score in 2 seasons of 6 - the hand weights stay.
+
+
+def nhl_fav_1u(pk):
+    """🏒 (12/28) a hockey favorite value play carrying the rebuild's size: a plain value play (never the floor, the
+    runner-up, a tagged play), STAMPED nhl_fav_1u when it posted, still a hockey moneyline favorite - a stamp on
+    anything else is ignored."""
+    leg = (pk.get("legs") or [{}])[0]
+    return bool(pk.get("kind") == "play" and pk.get("nhl_fav_1u") and leg.get("league") == "nhl"
+                and leg.get("market", "ml") == "ml" and (leg.get("odds") or 0) < 0
+                and not (pk.get("floor") or pk.get("dog_play") or pk.get("gap") is not None or pk.get("stack_play")
+                         or pk.get("ncaab_play") or pk.get("nba_fav") or pk.get("ncaab_max")))
+
+
+def mark_rebuild_1228(new, iso):
+    """🏒 (12/28) stamp the 1u on a hockey favorite value play posted in THIS run for a game on / after NHL_FAV_1U_FROM:
+    a plain value play on a hockey moneyline favorite whose weighed read beats its real price by VALUE_EDGE_MIN (the
+    play bar it posted through). Never a pick already up, never the owner's own post, never a lean, never a tagged
+    play. Returns the picks it stamped."""
+    out = []
+    if not (NHL_FAV_1U_FROM and (iso or "") >= NHL_FAV_1U_FROM):
+        return out
+    for pk in new or []:
+        legs = pk.get("legs") or []
+        if pk.get("kind") != "play" or pk.get("lean") or pk.get("status") != "open" or len(legs) != 1 \
+                or pk.get("owner_post") or pk.get("units_posted") is not None \
+                or pk.get("floor") or pk.get("dog_play") or pk.get("gap") is not None or pk.get("stack_play") \
+                or pk.get("ncaab_play") or pk.get("nba_fav") or pk.get("ncaab_max") or pk.get("forced"):
+            continue
+        l = legs[0]
+        if l.get("league") == "nhl" and l.get("market", "ml") == "ml" and (l.get("odds") or 0) < 0 \
+                and l.get("w_p") is not None and value_edge_ok(l):
+            pk["nhl_fav_1u"] = True
+            out.append(pk)
+    return out
+
+
+def floor_min_score(c, iso):
+    """💰 (12/28) the dog score a floor play of this league needs for the board of `iso` - FLOOR_MIN_SCORE[league] from
+    FLOOR_MIN_SCORE_FROM, else None (the 11/11 bar, FLOOR_SECOND_SCORE, alone)."""
+    if not FLOOR_MIN_SCORE_FROM or (iso or "") < FLOOR_MIN_SCORE_FROM:
+        return None
+    return (FLOOR_MIN_SCORE or {}).get(c.get("league"))
 
 
 MONEY_1118_FROM = "2026-11-18"      # 💰 11/17 FABLE - THE MOST-MONEY STUDY (the owner, 11/17: "I want what's going to make
@@ -12077,6 +12209,7 @@ def sizing_check(new):
             want = (ncaab_play_units(pk),) * 2 if pk.get("ncaab_play") else (gap_units(pk), gap_units(pk)) if pk.get("gap") \
                 else (NBA_FAV_UNITS, NBA_FAV_UNITS) if pk.get("nba_fav") \
                 else (FLOOR_UNITS, FLOOR_UNITS) if pk.get("floor") \
+                else (NHL_FAV_1U_UNITS,) * 2 if nhl_fav_1u(pk) \
                 else (DOG_PLAY_SHORT_UNITS_1117,) * 2 if dog_play_2u(pk) \
                 else (DOG_PLAY_SHORT_UNITS_1118,) * 2 if dog_play_1u(pk) else (PLAY_UNITS, PLAY_UNITS)   # (💰 11/17: the short hockey runner-up 2u; 11/18's 1u)
         elif k == "dog" and (pk.get("date") or "") >= SIZING_1031_FROM and l.get("league") != "nba":
@@ -12619,6 +12752,11 @@ def post_board(games, model, picks, now, day, force=False):
                 print(f"   floor: {c.get('team')} {c.get('odds')} sits out - "     # 💰 12/27: no forced play on a thin day
                       f"{c.get('floor_fallback') or 'a dog score under ' + format(FLOOR_SECOND_SCORE, 'g')} (no fallback play from 12/28)")
                 continue
+            ms_ = floor_min_score(c, iso) if kind == "floor" else None   # 💰 12/28 the deep rebuild: a league's own floor
+            if ms_ is not None and (c.get("floor_score") if c.get("floor_score") is not None else -99) < ms_:   # bar (OFF)
+                print(f"   floor: {c.get('team')} {c.get('odds')} sits out - a dog score of {c.get('floor_score')} "
+                      f"(a floor play here needs {ms_:g} or better - under it the dog only pays the vig)")
+                continue
             if kind == "floor" and c.get("floor_fallback") and iso >= FLOOR_V2_FROM:   # 💰 10/29 (night): a dog that sits
                 if unit_plays_today(picks, iso) >= FLOOR_FALLBACK_MIN:   # out the floor goes up only so the day has ONE
                     print(f"   floor: {c.get('team')} {c.get('odds')} sits out - {c['floor_fallback']}")   # unit play
@@ -12736,6 +12874,9 @@ def post_board(games, model, picks, now, day, force=False):
     if mx is not None:                                       # b2b spot at a dog score of 8+ - 3u, a label on the Dog
         print(f"   💎 MAX PLAY: {mx['legs'][0].get('team')} {mx['legs'][0].get('odds')} - dog score "
               f"{mx['legs'][0].get('dog_score')}, rested vs a back-to-back favorite - {units_for(mx):g}u")
+    for r28 in mark_rebuild_1228(new, iso):                   # 🏒 12/28 the deep rebuild: a hockey favorite value play - 1u
+        print(f"   🏒 hockey favorite value play {r28['legs'][0].get('team')} {r28['legs'][0].get('odds')}: {units_for(r28):g}u "
+              f"(the 12/28 size - was ½u; the weighed read {r28['legs'][0].get('w_p'):.3f} vs {1 / r28['legs'][0]['dec']:.3f} needed)")
     for f21 in mark_fallback_1221(new, iso):                  # 🏒 12/21: a hockey Dog through the fallback posted this run - ½u
         print(f"   🏒 hockey Dog through the fallback {f21['legs'][0].get('team')} {f21['legs'][0].get('odds')} (dog score "
               f"{f21['legs'][0].get('dog_score')}, under the gate of {NHL_DOG_GATE:g}): {units_for(f21):g}u (the 12/21 size - was 2u)")
@@ -13047,6 +13188,8 @@ def injury_watch(games, picks, push=True):
             if not wait.get(who):                            # 🚑 11/18 (the owner: "Deni is out, card says he is in"):
                 wait[who] = 1                                #  Avdija dropped off ESPN's feed for ONE run, then came back
                 continue                                     #  OUT - "off the report" now needs two runs in a row
+            if second_still_lists(games[leg["game_id"]], str(who).split(" (")[0]):
+                continue                                     # 🔁 12/28: another source still lists him - never "off"
             msg = f"{who} is off the injury report — our pick: {leg_label(leg)}"
             if msg not in leg.setdefault("injury_alerts", []):
                 leg["injury_alerts"] = [x for x in leg["injury_alerts"] if not x.startswith(f"{who} is ")] + [msg]
@@ -13066,6 +13209,31 @@ def injury_watch(games, picks, push=True):
 
 
 FRESH_CARD = True     # 11/12 (Victor, then the owner: "outdated information") - see fresh_card_facts
+
+
+def second_listed(g):
+    """🔁 12/28: the names the second source (not ESPN's feed) lists - out, doubtful, questionable, day-to-day - for
+    either team of this game, on the last injury read. [] before SECOND_SRC_FROM or with no second source."""
+    if not SECOND_SRC_FROM or (pt_day(g) or "") < SECOND_SRC_FROM:
+        return []
+    out = []
+    book = sd.INJ_SRC.get(g.get("league")) or {}
+    for s_ in ("home", "away"):
+        for nm, src in book.get(str(g.get(s_))) or []:
+            if any(k != "espn" and sd.status_class(v) for k, v in (src or {}).items()):
+                out.append(nm)
+    return out
+
+
+def second_still_lists(g, name):
+    """🔁 12/28 THE DEEP REBUILD: is the man still on ANY source's injury list for either team of this game (the
+    second source's too)? Then nothing says "off the injury report" about him, whatever the feed dropped."""
+    if not SECOND_SRC_FROM or (pt_day(g) or "") < SECOND_SRC_FROM:
+        return False
+    try:
+        return any(sd.still_listed(g.get("league"), g[s_], g.get(s_ + "_name"), name) for s_ in ("home", "away"))
+    except Exception:                                        # noqa: BLE001 - can't tell = the old answer
+        return False
 
 
 def _report_word(inj, g, who):
@@ -13145,7 +13313,42 @@ def card_report_status(leg, g, injuries):
             c = _rep_class(r[2])
             if c and r[0] and (r[0] in body or _on_list(r[0], named)):
                 out[r[0]] = c
+    try:                                                     # 🔁 12/28 THE DEEP REBUILD: a man the card names whom
+        for nm in second_only(g, inj):                       # ONLY the second source lists (the feed is silent) reads
+            hit = nm if nm in body or _on_list(nm, named) else _as_written(nm, body)   # questionable - the cautious
+            if hit and hit not in out and not any(sd._same_man(hit, k) for k in out):   # word: never praised, never
+                out[hit] = "q"                               # "in the lineup", an 🔄 Update line when it is news
+    except Exception as e:                                   # noqa: BLE001 - the second look never breaks a card
+        print(f"second-source card status failed: {str(e)[:60]}")
     return out
+
+
+def second_only(g, inj):
+    """🔁 12/28: the men of either team the second source lists out / doubtful / questionable / day-to-day (never just
+    'probable') while the injury feed's rows do not carry them at all. [] before SECOND_SRC_FROM."""
+    if not SECOND_SRC_FROM or (pt_day(g) or "") < SECOND_SRC_FROM:
+        return []
+    out = []
+    book = sd.INJ_SRC.get(g.get("league")) or {}
+    for s_ in ("home", "away"):
+        rows = [r[0] for r in sd._team_rows(inj, g[s_], g.get(s_ + "_name"))]
+        for nm, src in book.get(str(g.get(s_))) or []:
+            if "espn" in (src or {}) or any(sd._same_man(nm, x) for x in rows):
+                continue
+            if any(k != "espn" and _rep_class(v) for k, v in (src or {}).items()):
+                out.append(nm)
+    return out
+
+
+def _as_written(name, body):
+    """A report's short spelling ('T. Young') as the card writes the man ('Trae Young') - '' when the card doesn't name
+    him or two names on it could be his."""
+    parts = sd._plain(name).split()
+    if len(parts) < 2 or len(parts[0]) != 1:
+        return ""
+    hits = {m.group(0) for m in re.finditer(r"\b[A-Z][\w'.-]+ (?:[A-Z][\w'.-]+ )?[A-Z][\w'-]+(?: (?:Jr\.?|Sr\.?|II|III|IV))?", body or "")
+            if sd._same_man(name, m.group(0))}
+    return hits.pop() if len(hits) == 1 else ""
 
 
 def qb_refresh(games, injuries, now=None):
@@ -13255,10 +13458,24 @@ def fresh_card_facts(games, legs, injuries):
             left_ = [n_ for n_ in leg["src_notes"] if any(src_conflict(g, s_, n_.split(":")[0]) for s_ in ("home", "away"))]
             if left_ != leg["src_notes"]:                    # (🔁 the sources agree again: the health line stops
                 leg["src_notes"] = left_                     #  naming him - the card's word stays the cautious one)
+        if (leg.get("opp_out_soft") or leg.get("opp_out_single")) and inj is not None and SECOND_SRC_FROM \
+                and leg.get("side") in ("home", "away") and sd.second_source_ok(leg["league"]):
+            o_ = "away" if leg["side"] == "home" else "home"  # 🔁 12/28: an unsure "out" across that BOTH sources now
+            rows_ = {sd._plain(r[0]): r for r in sd.team_injuries(inj, g[o_], g.get(o_ + "_name"))}   # carry is sure -
+            for key_ in ("opp_out_soft", "opp_out_single"):  # the card may say it from here on
+                if not leg.get(key_):
+                    continue
+                keep_ = [n_ for n_ in leg[key_]
+                         if not (sd._plain(n_) in rows_ and out_is_sure(leg["league"], g, o_, rows_[sd._plain(n_)]))]
+                if keep_ != leg[key_]:
+                    print(f"🔁 two sources now ({leg.get('team')} card): "
+                          f"{', '.join(n_ for n_ in leg[key_] if n_ not in keep_)} - out on both")
+                    leg[key_] = keep_
         if inj is not None and leg["league"] in sd.INJ_LEAGUES:
             listed = [r[0] for s_ in ("home", "away") for r in sd._team_rows(inj, g[s_], g[s_ + "_name"])]
             if listed:                                       # (a report with nobody on it for either side: a hiccup -
                 seen = set(leg.get("on_report") or [])       #  never 'cleared')
+                listed = listed + second_listed(g)           # 🔁 12/28: a man the second source still lists is ON a list
                 for nm in report_names(leg):
                     if nm in gday:
                         continue                             # (🟢 the inactives list / the box score already spoke)

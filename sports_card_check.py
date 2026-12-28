@@ -3029,7 +3029,9 @@ def unsure_out(leg):
     if not UNSURE_ARG:
         return []
     gd = leg.get("gameday") or {}
-    return [n for n in leg.get("opp_out_soft") or [] if n and gd.get(n) not in ("inactive", "not dressed")]
+    men = list(leg.get("opp_out_soft") or []) + [n for n in leg.get("opp_out_single") or []   # 🔁 12/28: the NBA /
+                                                 if n not in (leg.get("opp_out_soft") or [])]  # hockey men ONE source has out
+    return [n for n in men if n and gd.get(n) not in ("inactive", "not dressed")]
 
 
 def unsure_arg(line, leg):

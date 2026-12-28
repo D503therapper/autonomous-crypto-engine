@@ -1,0 +1,82 @@
+hockey rows 21220, dogs +100..+350 9211, favorites with a weighed read 9407
+
+== 1. CALIBRATION: slope of (won - close) on (read - close) ==
+  dogs: the dog score (pts/100)      old +0.86 (z+5.4, n5166)  mid +0.86 (z+4.5, n2345)  held +0.80 (z+3.1, n1177)  now +0.86 (z+2.3, n523)  ALL +0.85 (z+8.0, n9211)
+  dogs: the UNCAPPED stack           old +0.72 (z+5.2, n5166)  mid +0.76 (z+5.4, n2345)  held +0.65 (z+3.4, n1177)  now +0.53 (z+2.0, n523)  ALL +0.70 (z+8.4, n9211)
+  dogs: the own read                 old +1.13 (z+3.5, n5166)  mid +1.15 (z+1.6, n2345)  held +0.69 (z+0.9, n1177)  now +1.97 (z+1.5, n523)  ALL +1.11 (z+4.2, n9211)
+  favorites: the weighed read        old +1.37 (z+4.6, n5260)  mid +1.55 (z+4.2, n2412)  held +1.60 (z+3.2, n1203)  now +1.72 (z+2.5, n532)  ALL +1.49 (z+7.4, n9407)
+   by season, the dog score:
+     2018: +1.08 z+2.5 n1113
+     2019: +1.16 z+2.7 n905
+     2020: +0.42 z+1.0 n875
+     2021: +0.82 z+2.7 n1144
+     2022: +0.83 z+3.0 n1129
+     2023: +0.95 z+3.5 n1113
+     2024: +0.77 z+2.8 n1232
+     2025: +0.80 z+3.1 n1177
+     2026: +0.86 z+2.3 n523
+
+== 2. THE DOSE: every dog +100..+350 by its dog score ==
+  score -99..-6                                   381-955  exp  463.3 z-4.80  -21.8% | old  -25.5% n478   mid  -22.7% n458   held  -11.5% n268   now  -25.7% n132  | seas 0/9 | 1pt worse -24.0%
+  score -6..-3                                    685-1226 exp  735.8 z-2.41  -10.3% | old   -9.9% n820   mid  -12.2% n661   held   -7.9% n286   now   -7.9% n144  | seas 1/9 | 1pt worse -12.5%
+  score -3..+0                                    796-1260 exp  831.6 z-1.61   -7.7% | old   -9.1% n1336  mid   -4.5% n428   held   -4.3% n214   now  -11.2% n78   | seas 1/9 | 1pt worse  -9.9%
+  score +0..+3                                    876-1162 exp  837.5 z+1.74   +0.9% | old   -1.7% n1467  mid   +3.5% n325   held  +21.8% n171   now   -6.2% n75   | seas 5/9 | 1pt worse  -1.4%
+  score +3..+6                                    574-698  exp  524.3 z+2.84   +5.6% | old   +6.1% n794   mid   +4.2% n296   held  +10.0% n130   now   -5.5% n52   | seas 6/9 | 1pt worse  +3.2%
+  score +6..+8                                    255-266  exp  214.9 z+3.58  +13.6% | old   +2.9% n223   mid  +17.1% n167   held  +30.4% n95    now  +18.9% n36   | seas 7/9 | 1pt worse +11.0%
+  score +8..+10                                    29-29   exp   25.0 z+1.08  +13.7% | old  +10.8% n34    mid   -6.0% n9     held  +23.7% n9     now  +44.8% n6    | seas 3/7 | 1pt worse +11.1%
+  score +10..+99                                   15-4    exp    8.2 z+3.16  +73.2% | old  +73.4% n14    mid +102.0% n1     held  +65.5% n4     now    -         | seas 4/4 | 1pt worse +69.5%
+   uncapped stack:
+  uncapped -99..-6                                552-1319 exp  662.8 z-5.42  -20.4% | old  -19.8% n633   mid  -22.1% n693   held  -17.2% n361   now  -22.1% n184  | seas 0/9 | 1pt worse -22.6%
+  uncapped -6..+0                                1310-2122 exp 1367.8 z-2.03   -7.7% | old   -9.9% n2001  mid   -5.9% n854   held   -0.1% n407   now   -7.8% n170  | seas 1/9 | 1pt worse  -9.9%
+  uncapped +0..+3                                 874-1159 exp  835.4 z+1.75   +1.0% | old   -1.6% n1463  mid   +3.2% n324   held  +21.8% n171   now   -6.2% n75   | seas 5/9 | 1pt worse  -1.4%
+  uncapped +3..+6                                 508-643  exp  473.2 z+2.09   +3.7% | old   +6.1% n733   mid   -2.3% n256   held   +6.8% n117   now  -10.0% n45   | seas 4/9 | 1pt worse  +1.3%
+  uncapped +6..+9                                 249-274  exp  216.4 z+2.91   +9.8% | old   +3.2% n260   mid   +8.3% n145   held  +25.4% n81    now  +27.8% n37   | seas 7/9 | 1pt worse  +7.3%
+  uncapped +9..+12                                 91-69   exp   67.3 z+3.80  +31.0% | old  +19.3% n65    mid  +40.8% n55    held  +45.1% n32    now   +2.7% n8    | seas 8/9 | 1pt worse +28.1%
+  uncapped +12..+99                                27-14   exp   17.4 z+3.03  +48.5% | old  +16.3% n11    mid  +76.8% n18    held  +45.6% n8     now  +16.0% n4    | seas 6/8 | 1pt worse +45.2%
+
+== 3. WHAT THE BOARD MADE OF IT (kind), at the close ==
+  kind dog                                        264-275  exp  225.1 z+3.41  +12.8% | old  +10.2% n276   mid  +10.7% n140   held  +23.1% n88    now  +15.1% n35   | seas 7/9 | 1pt worse +10.2%
+  kind dogplay                                     50-47   exp   38.7 z+2.36  +22.5% | old  +20.8% n37    mid  +29.1% n30    held  +20.2% n22    now  +11.8% n8    | seas 8/9 | 1pt worse +19.6%
+  kind floor                                      268-363  exp  254.9 z+1.07   +1.3% | old   +0.6% n351   mid   +0.8% n175   held  +13.3% n74    now  -16.5% n31   | seas 6/9 | 1pt worse  -1.1%
+  kind lock                                       139-95   exp  130.9 z+1.06   +1.8% | old   +8.9% n71    mid   -3.2% n92    held   +4.3% n54    now   -9.3% n17   | seas 6/9 | 1pt worse  +0.1%
+  kind play                                        24-11   exp   18.8 z+1.76  +20.5% | old  -28.8% n13    mid  +71.9% n5     held  +27.9% n11    now  +70.8% n6    | seas 4/7 | 1pt worse +18.4%
+  every dog at score 6+                           299-299  exp  248.1 z+4.24  +15.5% | old   +7.6% n271   mid  +16.4% n177   held  +31.1% n108   now  +22.6% n42   | seas 7/9 | 1pt worse +12.8%
+    ... +100..+150                                238-209  exp  195.0 z+4.11  +17.2% | old   +9.8% n177   mid  +15.5% n134   held  +28.7% n98    now  +27.4% n38   | seas 6/9 | 1pt worse +14.6%
+    ... +151..+350                                 61-90   exp   53.1 z+1.35  +10.6% | old   +3.4% n94    mid  +19.0% n43    held  +55.0% n10    now  -22.5% n4    | seas 6/9 | 1pt worse  +7.6%
+  placebo (a random same-size set of dogs as good, of 2,000): 0
+    old: placebo 85 of 2,000 on 271
+    mid: placebo 10 of 2,000 on 177
+    held: placebo 7 of 2,000 on 108
+    now: placebo 72 of 2,000 on 42
+
+== 4. the gate by season ==
+  2018 score 6+                                    14-18   exp   13.1 z+0.31   -2.0% |  | seas 0/1 | 1pt worse  -4.1%
+  2018 score 0..6                                 281-329  exp  252.3 z+2.37   +8.5% |  | seas 1/1 | 1pt worse  +6.0%
+  2019 score 6+                                    28-31   exp   24.7 z+0.87   +9.7% |  | seas 1/1 | 1pt worse  +7.2%
+  2019 score 0..6                                 183-231  exp  171.0 z+1.21   +4.1% |  | seas 1/1 | 1pt worse  +1.7%
+  2020 score 6+                                    12-21   exp   13.3 z-0.47  -12.8% |  | seas 0/1 | 1pt worse -14.9%
+  2020 score 0..6                                 179-241  exp  173.0 z+0.60   +0.4% |  | seas 1/1 | 1pt worse  -2.0%
+  2021 score 6+                                    26-36   exp   24.3 z+0.43   +3.7% |  | seas 1/1 | 1pt worse  +1.2%
+  2021 score 0..6                                 162-269  exp  175.8 z-1.36  -11.3% |  | seas 0/1 | 1pt worse -13.4%
+  2022 score 6+                                    43-42   exp   34.0 z+2.00  +20.4% |  | seas 1/1 | 1pt worse +17.6%
+  2022 score 0..6                                 163-223  exp  155.1 z+0.83   +0.6% |  | seas 1/1 | 1pt worse  -1.8%
+  2023 score 6+                                    54-49   exp   42.8 z+2.25  +21.4% |  | seas 1/1 | 1pt worse +18.7%
+  2023 score 0..6                                 130-155  exp  115.5 z+1.76   +7.5% |  | seas 1/1 | 1pt worse  +5.0%
+  2024 score 6+                                    35-39   exp   30.8 z+1.00   +9.3% |  | seas 1/1 | 1pt worse  +6.8%
+  2024 score 0..6                                 146-190  exp  138.4 z+0.85   +0.8% |  | seas 1/1 | 1pt worse  -1.6%
+  2025 score 6+                                    64-44   exp   46.8 z+3.35  +31.1% |  | seas 1/1 | 1pt worse +28.3%
+  2025 score 0..6                                 154-147  exp  127.3 z+3.13  +16.7% |  | seas 1/1 | 1pt worse +14.1%
+  2026 score 6+                                    23-19   exp   18.2 z+1.50  +22.6% |  | seas 1/1 | 1pt worse +19.9%
+  2026 score 0..6                                  52-75   exp   53.4 z-0.25   -5.9% |  | seas 0/1 | 1pt worse  -8.1%
+
+== 5. favorites by the weighed read's gap to the close ==
+  fav gap -99..-3 pts                             461-420  exp  515.4 z-3.73  -14.2% | old   -9.0% n470   mid  -16.5% n215   held  -26.6% n131   now  -18.6% n65   | seas 1/9 | 1pt worse -15.6%
+  fav gap -3..-1 pts                             1105-903  exp 1174.6 z-3.17   -9.6% | old   -9.3% n1246  mid   -9.9% n455   held  -16.1% n212   now   +1.3% n95   | seas 1/9 | 1pt worse -11.1%
+  fav gap -1..+1 pts                             1648-1107 exp 1629.9 z+0.70   -2.8% | old   -1.1% n1845  mid   -3.4% n550   held  -11.2% n268   now   -6.9% n92   | seas 1/9 | 1pt worse  -4.3%
+  fav gap +1..+3 pts                             1404-834  exp 1365.8 z+1.67   -1.2% | old   -1.5% n1169  mid   -0.9% n664   held   -2.0% n276   now   +2.4% n129  | seas 3/9 | 1pt worse  -2.7%
+  fav gap +3..+99 pts                            1080-445  exp  983.0 z+5.26   +5.5% | old   +7.6% n530   mid   +4.7% n528   held   +2.0% n316   now   +8.6% n151  | seas 9/9 | 1pt worse  +4.0%
+  fav -150..-101 gap -99..-1                      726-705  exp  780.9 z-2.92  -10.7% | old   -8.1% n808   mid  -12.7% n322   held  -20.0% n210   now   -5.7% n91   | seas 1/9 | 1pt worse -12.3%
+  fav -150..-101 gap -1..+1                       717-554  exp  694.9 z+1.25   -0.9% | old   +0.4% n852   mid   +1.1% n229   held   -7.1% n136   now  -14.5% n54   | seas 3/9 | 1pt worse  -2.6%
+  fav -150..-101 gap +1..+2                       268-205  exp  258.9 z+0.84   -0.7% | old   -2.7% n290   mid   -2.7% n99    held   +5.1% n60    now  +17.3% n24   | seas 5/9 | 1pt worse  -2.4%
+  fav -150..-101 gap +2..+3                       203-137  exp  186.9 z+1.75   +4.3% | old   +2.9% n146   mid   +8.7% n109   held   +0.7% n66    now   +2.8% n19   | seas 7/9 | 1pt worse  +2.5%
+  fav -150..-101 gap +3..+99                      245-145  exp  213.4 z+3.22  +10.0% | old  +15.5% n92    mid   +3.5% n136   held  +10.6% n112   now  +16.0% n50   | seas 7/9 | 1pt worse  +8.1%

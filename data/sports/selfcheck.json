@@ -3,15 +3,15 @@
  "groups": {
   "all": {
    "extra_edge": 0.0,
-   "hit": 0.525,
-   "n": 320,
+   "hit": 0.52,
+   "n": 323,
    "said": 0.476,
    "verdict": "hitting at or above what we said"
   },
   "ctx:game:conf": {
    "extra_edge": 0.0,
-   "hit": 0.457,
-   "n": 116,
+   "hit": 0.453,
+   "n": 117,
    "said": 0.448,
    "verdict": "hitting at or above what we said (report only: forward-only tag)"
   },
@@ -24,9 +24,9 @@
   },
   "ctx:game:nonconf": {
    "extra_edge": 0.0,
-   "hit": 0.575,
-   "n": 113,
-   "said": 0.467,
+   "hit": 0.565,
+   "n": 115,
+   "said": 0.469,
    "verdict": "hitting at or above what we said (report only: forward-only tag)"
   },
   "ctx:game:rival": {
@@ -74,9 +74,9 @@
   "ctx:them:mustwin": {
    "extra_edge": 0.0,
    "hit": 0.0,
-   "n": 2,
-   "said": 0.461,
-   "verdict": "only 2 graded - report only (report only: forward-only tag)"
+   "n": 3,
+   "said": 0.524,
+   "verdict": "only 3 graded - report only (report only: forward-only tag)"
   },
   "ctx:them:out_dome": {
    "extra_edge": 0.0,
@@ -88,16 +88,16 @@
   "ctx:them:race": {
    "extra_edge": 0.0,
    "hit": 0.0,
-   "n": 3,
-   "said": 0.421,
-   "verdict": "only 3 graded - report only (report only: forward-only tag)"
+   "n": 4,
+   "said": 0.478,
+   "verdict": "only 4 graded - report only (report only: forward-only tag)"
   },
   "ctx:them:road3in6": {
    "extra_edge": 0.0,
-   "hit": 0.333,
-   "n": 18,
-   "said": 0.429,
-   "verdict": "only 18 graded - report only (report only: forward-only tag)"
+   "hit": 0.316,
+   "n": 19,
+   "said": 0.431,
+   "verdict": "only 19 graded - report only (report only: forward-only tag)"
   },
   "ctx:them:trip1000": {
    "extra_edge": 0.0,
@@ -115,10 +115,10 @@
   },
   "ctx:them:week3000": {
    "extra_edge": 0.0,
-   "hit": 0.483,
-   "n": 29,
+   "hit": 0.467,
+   "n": 30,
    "said": 0.462,
-   "verdict": "only 29 graded - report only (report only: forward-only tag)"
+   "verdict": "only 30 graded - report only (report only: forward-only tag)"
   },
   "ctx:them:west1000": {
    "extra_edge": 0.0,
@@ -132,6 +132,13 @@
    "hit": 1.0,
    "n": 1,
    "said": 0.426,
+   "verdict": "only 1 graded - report only (report only: forward-only tag)"
+  },
+  "ctx:us:clinched": {
+   "extra_edge": 0.0,
+   "hit": 0.0,
+   "n": 1,
+   "said": 0.649,
    "verdict": "only 1 graded - report only (report only: forward-only tag)"
   },
   "ctx:us:dome_cold": {
@@ -150,17 +157,17 @@
   },
   "ctx:us:east1000": {
    "extra_edge": 0.0,
-   "hit": 0.421,
-   "n": 19,
-   "said": 0.463,
-   "verdict": "only 19 graded - report only (report only: forward-only tag)"
+   "hit": 0.4,
+   "n": 20,
+   "said": 0.472,
+   "verdict": "only 20 graded - report only (report only: forward-only tag)"
   },
   "ctx:us:elim": {
    "extra_edge": 0.0,
-   "hit": 1.0,
-   "n": 1,
-   "said": 0.491,
-   "verdict": "only 1 graded - report only (report only: forward-only tag)"
+   "hit": 0.5,
+   "n": 2,
+   "said": 0.463,
+   "verdict": "only 2 graded - report only (report only: forward-only tag)"
   },
   "ctx:us:hotseat": {
    "extra_edge": 0.0,
@@ -172,9 +179,9 @@
   "ctx:us:out_dome": {
    "extra_edge": 0.0,
    "hit": 0.0,
-   "n": 3,
-   "said": 0.449,
-   "verdict": "only 3 graded - report only (report only: forward-only tag)"
+   "n": 4,
+   "said": 0.445,
+   "verdict": "only 4 graded - report only (report only: forward-only tag)"
   },
   "ctx:us:race": {
    "extra_edge": 0.0,
@@ -185,23 +192,23 @@
   },
   "ctx:us:road3in6": {
    "extra_edge": 0.0,
-   "hit": 0.758,
-   "n": 33,
+   "hit": 0.735,
+   "n": 34,
    "said": 0.469,
-   "verdict": "only 33 graded - report only (report only: forward-only tag)"
+   "verdict": "only 34 graded - report only (report only: forward-only tag)"
   },
   "ctx:us:tank": {
    "extra_edge": 0.0,
-   "hit": 1.0,
-   "n": 1,
-   "said": 0.491,
-   "verdict": "only 1 graded - report only (report only: forward-only tag)"
+   "hit": 0.5,
+   "n": 2,
+   "said": 0.463,
+   "verdict": "only 2 graded - report only (report only: forward-only tag)"
   },
   "ctx:us:trip1000": {
    "extra_edge": 0.0,
-   "hit": 0.455,
-   "n": 44,
-   "said": 0.461,
+   "hit": 0.435,
+   "n": 46,
+   "said": 0.464,
    "verdict": "a little below what we said - within noise (report only: forward-only tag)"
   },
   "ctx:us:trip2000": {
@@ -220,15 +227,15 @@
   },
   "ctx:us:west1000": {
    "extra_edge": 0.0,
-   "hit": 0.48,
-   "n": 25,
-   "said": 0.459,
-   "verdict": "only 25 graded - report only (report only: forward-only tag)"
+   "hit": 0.462,
+   "n": 26,
+   "said": 0.458,
+   "verdict": "only 26 graded - report only (report only: forward-only tag)"
   },
   "drama:none": {
    "extra_edge": 0.0,
-   "hit": 0.537,
-   "n": 294,
+   "hit": 0.532,
+   "n": 297,
    "said": 0.475,
    "verdict": "hitting at or above what we said"
   },
@@ -248,9 +255,9 @@
   },
   "label:dog": {
    "extra_edge": 0.0,
-   "hit": 0.38,
-   "n": 50,
-   "said": 0.415,
+   "hit": 0.373,
+   "n": 51,
+   "said": 0.416,
    "verdict": "a little below what we said - within noise"
   },
   "label:live": {
@@ -262,15 +269,15 @@
   },
   "label:lock": {
    "extra_edge": 0.0,
-   "hit": 0.55,
-   "n": 20,
-   "said": 0.569,
-   "verdict": "only 20 graded - report only"
+   "hit": 0.524,
+   "n": 21,
+   "said": 0.572,
+   "verdict": "only 21 graded - report only"
   },
   "label:parlay leg": {
    "extra_edge": 0.0,
-   "hit": 0.552,
-   "n": 221,
+   "hit": 0.55,
+   "n": 222,
    "said": 0.469,
    "verdict": "hitting at or above what we said"
   },
@@ -290,10 +297,10 @@
   },
   "league:nba": {
    "extra_edge": 0.0,
-   "hit": 0.367,
-   "n": 30,
-   "said": 0.409,
-   "verdict": "only 30 graded - report only"
+   "hit": 0.355,
+   "n": 31,
+   "said": 0.411,
+   "verdict": "only 31 graded - report only"
   },
   "league:ncaab": {
    "extra_edge": 0.0,
@@ -311,10 +318,10 @@
   },
   "league:nfl": {
    "extra_edge": 0.0,
-   "hit": 0.571,
-   "n": 35,
-   "said": 0.53,
-   "verdict": "only 35 graded - report only"
+   "hit": 0.541,
+   "n": 37,
+   "said": 0.531,
+   "verdict": "only 37 graded - report only"
   },
   "league:nhl": {
    "extra_edge": 0.0,
@@ -332,9 +339,9 @@
   },
   "market:ml": {
    "extra_edge": 0.0,
-   "hit": 0.517,
-   "n": 267,
-   "said": 0.47,
+   "hit": 0.511,
+   "n": 270,
+   "said": 0.471,
    "verdict": "hitting at or above what we said"
   },
   "market:spread": {
@@ -346,8 +353,8 @@
   },
   "price:+101..+179": {
    "extra_edge": 0.0,
-   "hit": 0.449,
-   "n": 167,
+   "hit": 0.444,
+   "n": 169,
    "said": 0.457,
    "verdict": "a little below what we said - within noise"
   },
@@ -360,9 +367,9 @@
   },
   "price:-149..-101": {
    "extra_edge": 0.0,
-   "hit": 0.681,
-   "n": 116,
-   "said": 0.54,
+   "hit": 0.675,
+   "n": 117,
+   "said": 0.541,
    "verdict": "hitting at or above what we said"
   },
   "price:pick'em": {
@@ -381,8 +388,8 @@
   },
   "source:pregame": {
    "extra_edge": 0.0,
-   "hit": 0.526,
-   "n": 293,
+   "hit": 0.52,
+   "n": 296,
    "said": 0.467,
    "verdict": "hitting at or above what we said"
   },
@@ -472,5 +479,5 @@
   }
  },
  "live_without_p": 13,
- "updated": "2026-12-27T22:11Z"
+ "updated": "2026-12-28T02:39Z"
 }

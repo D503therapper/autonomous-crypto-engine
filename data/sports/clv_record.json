@@ -1,36 +1,36 @@
 {
  "all": {
-  "n": 236,
-  "beat": 89,
+  "n": 239,
+  "beat": 91,
   "same": 88,
-  "worse": 59,
-  "avg_pts": 0.39
+  "worse": 60,
+  "avg_pts": 0.37
  },
  "unit_plays": {
-  "n": 236,
-  "beat": 89,
+  "n": 239,
+  "beat": 91,
   "same": 88,
-  "worse": 59,
-  "avg_pts": 0.39
+  "worse": 60,
+  "avg_pts": 0.37
  },
  "by_kind": {
   "dog": {
-   "n": 48,
-   "beat": 13,
+   "n": 49,
+   "beat": 14,
    "same": 21,
    "worse": 14,
-   "avg_pts": 0.1
+   "avg_pts": 0.12
   },
   "lock": {
-   "n": 19,
+   "n": 20,
    "beat": 10,
    "same": 4,
-   "worse": 5,
-   "avg_pts": 0.94
+   "worse": 6,
+   "avg_pts": 0.66
   },
   "play": {
-   "n": 168,
-   "beat": 66,
+   "n": 169,
+   "beat": 67,
    "same": 62,
    "worse": 40,
    "avg_pts": 0.41
@@ -52,11 +52,11 @@
    "avg_pts": 0.55
   },
   "nba": {
-   "n": 30,
-   "beat": 15,
+   "n": 31,
+   "beat": 16,
    "same": 9,
    "worse": 6,
-   "avg_pts": 0.74
+   "avg_pts": 0.75
   },
   "ncaab": {
    "n": 64,
@@ -73,11 +73,11 @@
    "avg_pts": 0.21
   },
   "nfl": {
-   "n": 20,
-   "beat": 8,
+   "n": 22,
+   "beat": 9,
    "same": 5,
-   "worse": 7,
-   "avg_pts": 0.39
+   "worse": 8,
+   "avg_pts": 0.18
   },
   "nhl": {
    "n": 74,
@@ -89,11 +89,11 @@
  },
  "lock_by_size": {
   "\u00bdu": {
-   "n": 12,
+   "n": 13,
    "beat": 5,
    "same": 3,
-   "worse": 4,
-   "avg_pts": 0.46
+   "worse": 5,
+   "avg_pts": 0.06
   },
   "1-2u": {
    "n": 4,
@@ -3715,6 +3715,48 @@
    "pts": 0.0,
    "units": 1.0,
    "result": "won"
+  },
+  {
+   "date": "2026-12-27",
+   "kind": "lock",
+   "lean": false,
+   "league": "nfl",
+   "team": "49ers",
+   "market": "ml",
+   "line": null,
+   "odds": -149,
+   "close": -123,
+   "pts": -4.7,
+   "units": 0.5,
+   "result": "lost"
+  },
+  {
+   "date": "2026-12-27",
+   "kind": "play",
+   "lean": false,
+   "league": "nfl",
+   "team": "Titans",
+   "market": "ml",
+   "line": null,
+   "odds": 131,
+   "close": 127,
+   "pts": 0.8,
+   "units": 0.5,
+   "result": "lost"
+  },
+  {
+   "date": "2026-12-27",
+   "kind": "dog",
+   "lean": false,
+   "league": "nba",
+   "team": "Trail Blazers",
+   "market": "ml",
+   "line": null,
+   "odds": 105,
+   "close": 101,
+   "pts": 1.0,
+   "units": 0.5,
+   "result": "lost"
   }
  ]
 }
