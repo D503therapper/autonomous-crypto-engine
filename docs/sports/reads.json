@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-28T18:00Z",
+ "updated": "2026-12-28T18:14Z",
  "games": [
   {
    "id": "ncaab:401926823",
@@ -32,13 +32,28 @@
    "lean": null
   },
   {
+   "id": "ncaab:401923267",
+   "league": "ncaab",
+   "emoji": "\ud83c\udfc0",
+   "sport": "College Basketball",
+   "season": "regular season",
+   "start": "2026-12-28T18:00Z",
+   "away": "St Thomas FL",
+   "home": "FAU",
+   "h1": null,
+   "why": "started",
+   "done": false,
+   "board": null,
+   "lean": null
+  },
+  {
    "id": "ncaaf:401874423",
    "league": "ncaaf",
    "emoji": "\ud83c\udfc8",
    "h1": {
     "team": "Army",
-    "p": 0.593,
-    "tie": 0.033,
+    "p": 0.6,
+    "tie": 0.032,
     "name": "1st half"
    },
    "sport": "College Football",
@@ -53,9 +68,9 @@
     "opp": "Virginia Tech",
     "market": "ml",
     "line": null,
-    "odds": -238,
-    "p": 0.605,
-    "win_p": 0.605,
+    "odds": -250,
+    "p": 0.614,
+    "win_p": 0.614,
     "reasons": [
      "sharp money moving this way",
      "the stronger team"
@@ -142,7 +157,7 @@
    "emoji": "\ud83c\udfc8",
    "h1": {
     "team": "Arizona",
-    "p": 0.676,
+    "p": 0.68,
     "tie": 0.03,
     "name": "1st half"
    },
@@ -157,10 +172,10 @@
     "team": "Arizona",
     "opp": "Duke",
     "market": "spread",
-    "line": -12.5,
-    "odds": -108,
-    "p": 0.5,
-    "win_p": 0.729,
+    "line": -11.5,
+    "odds": -112,
+    "p": 0.501,
+    "win_p": 0.733,
     "reasons": [
      "sharp money moving this way",
      "the stronger team",
@@ -323,7 +338,7 @@
    "emoji": "\ud83c\udfd2",
    "h1": {
     "team": "Sabres",
-    "p": 0.38,
+    "p": 0.374,
     "tie": 0.299,
     "name": "1st period"
    },
@@ -339,9 +354,9 @@
     "opp": "Sabres",
     "market": "spread",
     "line": 1.5,
-    "odds": -205,
-    "p": 0.661,
-    "win_p": 0.441,
+    "odds": -218,
+    "p": 0.673,
+    "win_p": 0.454,
     "reasons": []
    }
   },
@@ -407,7 +422,7 @@
    "emoji": "\ud83c\udfc0",
    "h1": {
     "team": "Raptors",
-    "p": 0.545,
+    "p": 0.538,
     "tie": 0.036,
     "name": "1st half"
    },
@@ -423,9 +438,9 @@
     "opp": "Pelicans",
     "market": "ml",
     "line": null,
-    "odds": -173,
-    "p": 0.594,
-    "win_p": 0.594,
+    "odds": -166,
+    "p": 0.585,
+    "win_p": 0.585,
     "reasons": [
      "the stronger team",
      "wins inside - the glass / few 3s (beat its price 3 of 3 seasons)",
@@ -928,7 +943,7 @@
    "emoji": "\ud83c\udfd2",
    "h1": {
     "team": "Canadiens",
-    "p": 0.385,
+    "p": 0.39,
     "tie": 0.298,
     "name": "1st period"
    },
@@ -937,7 +952,7 @@
    "start": "2026-12-30T00:00Z",
    "away": "Blue Jackets",
    "home": "Canadiens",
-   "why": "tight",
+   "why": "no_value",
    "board": null,
    "lean": {
     "team": "Blue Jackets",
@@ -945,11 +960,9 @@
     "market": "spread",
     "line": 1.5,
     "odds": -205,
-    "p": 0.652,
-    "win_p": 0.433,
-    "reasons": [
-     "sharp money moving this way"
-    ]
+    "p": 0.641,
+    "win_p": 0.422,
+    "reasons": []
    }
   },
   {
@@ -1190,7 +1203,7 @@
    "emoji": "\ud83c\udfd2",
    "h1": {
     "team": "Devils",
-    "p": 0.357,
+    "p": 0.36,
     "tie": 0.299,
     "name": "1st period"
    },
@@ -1199,18 +1212,18 @@
    "start": "2026-12-30T02:00Z",
    "away": "Devils",
    "home": "Mammoth",
-   "why": "no_value",
+   "why": "tight",
    "board": null,
    "lean": {
-    "team": "Mammoth",
-    "opp": "Devils",
+    "team": "Devils",
+    "opp": "Mammoth",
     "market": "spread",
     "line": 1.5,
-    "odds": -265,
-    "p": 0.7,
-    "win_p": 0.486,
+    "odds": -245,
+    "p": 0.733,
+    "win_p": 0.522,
     "reasons": [
-     "sharp money moving this way"
+     "the stronger team"
     ]
    }
   },
@@ -1266,7 +1279,7 @@
     "opp": "Flyers",
     "market": "spread",
     "line": 1.5,
-    "odds": -258,
+    "odds": -250,
     "p": 0.677,
     "win_p": 0.46,
     "reasons": []
