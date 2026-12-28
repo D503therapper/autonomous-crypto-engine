@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-28T18:14Z",
+ "updated": "2026-12-28T18:44Z",
  "games": [
   {
    "id": "ncaab:401926823",
@@ -26,8 +26,8 @@
    "away": "Mahattanville",
    "home": "FDU",
    "h1": null,
-   "why": "started",
-   "done": false,
+   "why": "final",
+   "done": true,
    "board": null,
    "lean": null
   },
@@ -45,65 +45,6 @@
    "done": false,
    "board": null,
    "lean": null
-  },
-  {
-   "id": "ncaaf:401874423",
-   "league": "ncaaf",
-   "emoji": "\ud83c\udfc8",
-   "h1": {
-    "team": "Army",
-    "p": 0.6,
-    "tie": 0.032,
-    "name": "1st half"
-   },
-   "sport": "College Football",
-   "season": "playoffs",
-   "start": "2026-12-28T19:00Z",
-   "away": "Army",
-   "home": "Virginia Tech",
-   "why": "no_value",
-   "board": null,
-   "lean": {
-    "team": "Army",
-    "opp": "Virginia Tech",
-    "market": "ml",
-    "line": null,
-    "odds": -250,
-    "p": 0.614,
-    "win_p": 0.614,
-    "reasons": [
-     "sharp money moving this way",
-     "the stronger team"
-    ]
-   }
-  },
-  {
-   "id": "nhl:401893012",
-   "league": "nhl",
-   "emoji": "\ud83c\udfd2",
-   "h1": {
-    "team": "Wild",
-    "p": 0.385,
-    "tie": 0.298,
-    "name": "1st period"
-   },
-   "sport": "NHL",
-   "season": "regular season",
-   "start": "2026-12-28T19:00Z",
-   "away": "Golden Knights",
-   "home": "Wild",
-   "why": "no_value",
-   "board": null,
-   "lean": {
-    "team": "Golden Knights",
-    "opp": "Wild",
-    "market": "spread",
-    "line": 1.5,
-    "odds": -205,
-    "p": 0.652,
-    "win_p": 0.433,
-    "reasons": []
-   }
   },
   {
    "id": "ncaab:401922289",
@@ -172,9 +113,9 @@
     "team": "Arizona",
     "opp": "Duke",
     "market": "spread",
-    "line": -11.5,
-    "odds": -112,
-    "p": 0.501,
+    "line": -12.5,
+    "odds": -108,
+    "p": 0.5,
     "win_p": 0.733,
     "reasons": [
      "sharp money moving this way",
@@ -502,7 +443,7 @@
     "opp": "Cavaliers",
     "market": "spread",
     "line": -10.5,
-    "odds": -108,
+    "odds": -104,
     "p": 0.5,
     "win_p": 0.747,
     "reasons": [
@@ -638,7 +579,7 @@
    "emoji": "\ud83c\udfc8",
    "h1": {
     "team": "Lions",
-    "p": 0.656,
+    "p": 0.655,
     "tie": 0.035,
     "name": "1st half"
    },
@@ -656,7 +597,7 @@
     "line": -7.0,
     "odds": -110,
     "p": 0.502,
-    "win_p": 0.746,
+    "win_p": 0.745,
     "reasons": [
      "the stronger team",
      "sharp money moving this way"
