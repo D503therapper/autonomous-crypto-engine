@@ -1,0 +1,25 @@
+CROSSED [100]: NHL dog, the favorite's goalie tonight IS its #1 (the lead's control)  42-58 +2.4u +2.4% on 100 (was 97)
+      ...Judge both lines at 100 graded: the backup line 10+ points of ROI over # the #1 line = take it to the five checks as a weight on the hockey dog score at the confirmation
+CROSSED [60]: NBA dog whose top-3 minutes man sat its last game, the 8 AM price (the -1's judge)  19-43 -6.0u -9.6% on 62 (was 54)
+      ...py): logs from the 12/3 games NBA_TOP_SAT_TAG = "NBA dog whose top-3 minutes man sat its last game, the 8 AM price (the -1's judge)" # the BUILT weight's own record (sports
+      ...# Judge at 60 graded: over +5% = the weight comes off
+      ...NHL_TOP_SAT_TAG = "NHL dog whose top-3 ice-time skater sat its last game, the 8 AM price (the -1's judge)" # the hockey half: 414 of 1,189 against 453
+      ...The same judge
+CROSSED [40]: NBA fav 2+ more days rest (fade)  28-12 -2.9u -7.2% on 40 (was 36)
+CROSSED [40]: NBA dog vs a team that shuts the paint (fade)  12-28 -7.6u -19.0% on 40 (was 37)
+      ...and the built -1's (judge each at 60) NHL_SLOPPY_DOG_TAG = "NHL dog that gives the puck away on the road (fade)" # 11/23 daily S4: the built -1's judge (at 60) NHL_SHELLED_DOG_TAG = "NHL dog that gave up 40+ shots last game, within 2 days (fade)" # 11/23 daily S6: a LEAD (judge at 40) def daily_1123
+CROSSED [40]: NHL home side whose home margin lags its road margin (fade) (lead)  24-16 +3.2u +8.1% on 40 (was 39)
+      ...# noqa: BLE001 - a lead never breaks the board return [] NCAAB_DEEP_ACROSS_TAG = "college hoops spread side across a deep team on its second day" # 11/24 daily S9: the BUILT stack NCAAB_DEEP_FADE_TAG = "college hoops spread side, the deep team on its second day (fade)" # weight's two judges (at 40 e
+      ...its mirror NBA_HOME_HEAVY_DOG_TAG = "NBA road dog, home-heavy team with a winning margin (fade) (lead)" # 11/24 daily S1: a LEAD (judge at 40) def daily_1124_tags(c, sports): """11/24 daily studies: the deep college hoops team on its second day (the built spread-stack weight's two cover records + it
+CROSSED [30]: NBA dog that shuts the paint  12-18 +2.6u +8.8% on 30 (was 29)
+      ...and the built -1's (judge each at 60) NHL_SLOPPY_DOG_TAG = "NHL dog that gives the puck away on the road (fade)" # 11/23 daily S4: the built -1's judge (at 60) NHL_SHELLED_DOG_TAG = "NHL dog that gave up 40+ shots last game, within 2 days (fade)" # 11/23 daily S6: a LEAD (judge at 40) def daily_1123
+CROSSED [25, 30]: NBA dog on the second night of a back-to-back, the 8 AM price (the -1's judge)  8-22 -4.5u -15.1% on 30 (was 23)
+      ...py): logs from the 12/2 games NBA_SECOND_NIGHT_TAG = "NBA dog on the second night of a back-to-back, the 8 AM price (the -1's judge)" # the BUILT weight's own record (sports
+      ...Judge at 60 graded: over +5% = the weight comes off
+      ...A LEAD, judge at 30 graded (under 32% won = the # five checks for a -1 on the hockey dog score)
+CROSSED [20]: NBA dog that lost a 20+ minute man in its last 10 games (fade)  6-15 -3.9u -18.4% on 21 (was 19)
+      ...judge at 50 - the flagged dogs winning at the price = it comes off if dog and lg == "nba" and c
+CROSSED [20]: NBA fav -101..-250 vs a team whose star shot under 35% last game (fade)  10-10 -4.3u -21.3% on 20 (was 19)
+      ...A dose of the built rested_vs_b2b +3 - a LEAD, judge at 50 # 11/8 DAILY STUDIES (results/studies/daily_1108/): one WEIGHT's live record + one LEAD (tracked only) if lg == "nba" and c
+      ...8% - judge at 50: these favorites winning at their price = it comes off if lg == "nhl" and -250 <= c
+      ...9% on 56: a LEAD, judge at 50 if dog and lg == "nba" and c

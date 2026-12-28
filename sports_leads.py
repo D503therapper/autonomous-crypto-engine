@@ -583,6 +583,7 @@ def tags(c, sports):
     t += daily_1221_tags(c, sports)                          # 12/21 DAILY: the NBA back-to-back spot by the dog's own top-3 scorers (LEADS)
     t += audit_1222_tags(c, sports)                          # 12/22 FULL AUDIT: the cut weights' records, the NBA -1's judge + five LEADS
     t += daily_1227_tags(c, sports)                          # 12/27 DAILY: the hot hockey dog's -2 gets a judge on fresh rows
+    t += daily_1228_tags(c, sports)                          # 12/28 DAILY: the hockey dog just under the gate, by the day (a LEAD + its control)
     t += daily_1119_tags(c, sports)                          # 11/19 daily studies: the NHL dog off a wire-to-wire win vs
     #                                                          a team that never led, the hoops two-scorer dog (two LEADS)
     return t + sharp
@@ -793,6 +794,55 @@ def daily_1227_tags(c, sports):
             return []
         if c.get("league") == "nhl" and 100 <= (c.get("odds") or 0) <= 350 and sports.hot_dog(c):
             return [NHL_HOT_DOG_JUDGE_TAG]
+    except Exception:                                        # noqa: BLE001 - a tag never breaks the tracker
+        pass
+    return []
+
+
+DAILY_1228_FROM = "2026-12-29"   # 🏒 12/28 daily studies S3 (results/studies/daily_1228/s_today.py / s_follow.py - the nine-season
+#   hockey rig on today's code, the close): THE HOCKEY DOG JUST UNDER THE GATE ON A DAY ANOTHER HOCKEY DOG CLEARED IT.
+#   Every dog +100..+350 at a dog score of 3..6 that did not clear the Dog gate: with another game's dog through the
+#   gate that day 186-196, +14.8% on 382 (the prices expected 157.3, z +3.0; 2018-22 +13.3% / 2023-26 +16.4%, 8 of 9
+#   seasons up, a point worse +12.1%, the early price +15.7% on 308, a price-matched placebo 5 of 2,000) against
+#   388-502, +1.7% on 890 with none; the floor's own play on those days 60-53, +22.3% against 208-310, -3.3% alone.
+#   A LEAD, NOT A WEIGHT: the cut was made AFTER the day's 91 first cells showed the floor split (a second look), the
+#   middle slates (12-19 sides) are flat, and nothing says WHY the day matters. None = the two tags stop logging.
+NHL_NEAR_GATE_DAY_TAG = "NHL dog at a score of 3..6 under the gate, another hockey dog cleared it that day (a LEAD)"
+NHL_NEAR_GATE_ALONE_TAG = "NHL dog at a score of 3..6 under the gate, no hockey dog cleared it that day (the lead's control)"
+#   At 60 graded each: the lead at +10% or better AND 10+ points over its control = the five checks for the floor's
+#   hockey play on such a day at 1u; the lead under 0 = closed. Never read by the board.
+
+
+def daily_1228_stamp(cands, sports):
+    """12/28 daily studies: stamp every hockey moneyline dog with its dog score, whether it clears the Dog gate and
+    whether ANOTHER game's hockey dog does today (c["gate_day"]) - read by daily_1228_tags only, never by the board.
+    The gate is asked on a COPY (dog_gate stamps the leg it reads)."""
+    try:
+        if not DAILY_1228_FROM:
+            return
+        dogs = [c for c in cands if c.get("league") == "nhl" and c.get("market", "ml") == "ml"
+                and 100 <= (c.get("odds") or 0) <= 350 and (sports.pt_day(c) or "") >= DAILY_1228_FROM]
+        for c in dogs:
+            cc = dict(c)
+            ok = bool(sports.dog_gate(cc))
+            sc = cc.get("dog_score") if ok else sports.dog_score(dict(c))
+            c["gate_day"] = {"gate": ok, "score": round(float(sc), 2)}
+        for c in dogs:
+            c["gate_day"]["other"] = any(d["gate_day"]["gate"] and d.get("game_id") != c.get("game_id")
+                                         and sports.pt_day(d) == sports.pt_day(c) for d in dogs)
+    except Exception:                                        # noqa: BLE001 - a stamp never breaks the tracker
+        pass
+
+
+def daily_1228_tags(c, sports):
+    """12/28 daily studies: the hockey dog just under the gate, by whether another dog cleared it that day - two logs."""
+    try:
+        gd = c.get("gate_day")
+        if (not DAILY_1228_FROM or not gd or (sports.pt_day(c) or "") < DAILY_1228_FROM or c.get("league") != "nhl"
+                or c.get("market", "ml") != "ml" or not 100 <= (c.get("odds") or 0) <= 350):
+            return []
+        if not gd.get("gate") and 3 <= (gd.get("score") or -99) < 6:
+            return [NHL_NEAR_GATE_DAY_TAG if gd.get("other") else NHL_NEAR_GATE_ALONE_TAG]
     except Exception:                                        # noqa: BLE001 - a tag never breaks the tracker
         pass
     return []
@@ -3815,6 +3865,7 @@ def log(day_iso, cands, sports):
     rows = load()
     have = {_key(r["day"], r["game_id"], r["side"], r.get("market")) for r in rows}
     added = 0
+    daily_1228_stamp(cands, sports)                          # (12/28: which hockey dogs clear the gate today - the lead's stamp)
     for c in cands:
         key = _key(day_iso, c.get("game_id"), c.get("side"), c.get("market"))
         if key in have:

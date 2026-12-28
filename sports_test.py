@@ -23906,7 +23906,7 @@ def test_audit_1115_opponent_missing_key_players_is_never_a_head_count():
     assert sports.inj_count(g, "away", inj, "2026-11-16") == 0
     src = open(sports.__file__).read()
     assert 'g[f"inj_{side}"] = inj_count(g, side, injuries, day.isoformat())' in src
-    assert 'key_label(base["reasons"], key_out[other], pt_day(g))' in src
+    assert 'key_label(base["reasons"], key_true(g, other, key_out[other]' in src   # (12/28: asked through key_true)
 
 
 def test_audit_1115_a_plus_money_side_is_never_the_lock():
@@ -39638,6 +39638,130 @@ def test_units_1228_every_max_play_is_3u_the_top_size_from_the_12_29_games_and_t
         sports.MAX_3U_FROM = keep
 
 
+def test_daily_1228_board_check_an_early_rows_box_score_line_is_checked_whole_never_as_points_a_game():
+    """12/28 board check: the Washington -14.5 early card showed "🧤 Washington: 12." - the early row's re-read split
+    the box-score line "🧤 Cornell cough it up 14 times a game against D1 teams. Washington: 12." into sentences, read
+    "14 times a game" as POINTS a game, called it a fact that moved and cut it on every run, leaving half a line. A
+    box-score line on an early row is checked WHOLE against the boxes (sell_numbers - the board cards' own check) and
+    giveaways a game are never points a game. The pick, price and units never move."""
+    import sports_card_check as cc
+    import sports_card_sell as cs
+    line = "🧤 Cornell cough it up 14 times a game against D1 teams. Washington: 12."
+    assert cc.EARLY_BOX_WHOLE is True and cs.is_sell(line)
+    assert cc.NOT_STATS.search("Cornell cough it up 14 times a game against D1 teams.")
+    assert cc.NOT_STATS.search("They coughed it up 19 times a game.") and not cc.NOT_STATS.search("Wild score 3.4 a game.")
+    games = _cc_games()
+    cc.reset()
+    p = {"team": "Washington", "opp": "Cornell", "league": "ncaab", "game_id": "ncaab:77", "side": "home", "odds": -110,
+         "market": "spread", "line": -14.5, "start": "2026-12-29T03:00Z", "units": 0.5}
+    seen, keep_sn, keep_ef = [], cc.sell_numbers, cc.early_fact
+    try:
+        cc.sell_numbers = lambda y, leg, g: (seen.append(y), "")[1]
+        cc.early_fact = lambda *a, **k: (_ for _ in ()).throw(AssertionError("a box line went sentence by sentence"))
+        assert cc.early_lines(p, [line], where="test", games=games) == [line]             # true by the boxes: it stays whole
+        assert seen == [line]
+        cc.sell_numbers = lambda y, leg, g: "Cornell: 14 a game, the boxes say 11"
+        assert cc.early_lines(p, [line], where="test", games=games) == []                 # false by the boxes: the WHOLE line goes
+        cc.sell_numbers = keep_sn
+        assert cc.early_lines({**p, "result": "won"}, [line], where="test", games=games) == [line]   # history
+    finally:
+        cc.sell_numbers, cc.early_fact = keep_sn, keep_ef
+
+
+def test_daily_1228_the_plain_key_label_never_stands_on_a_goalie_the_card_cuts():
+    """12/28 board check: Red Wings +120 went up as the day's second floor play on ONE named reason - "opponent missing
+    key players" - off the Sabres' Ukko-Pekka Luukkonen, listed out by one source. The Sabres split the net (Colten
+    Ellis started 6 of the last 10 and the last two); the card's own check cut the 🚑 line about him as a man who
+    doesn't matter, and the line under the pick ("... isn't playing") got past it. From the 12/29 games the plain label
+    stands only on a man the label may lean on: never a hockey goalie who is not the #1 (sports_absences.matters False),
+    never a man the 12/27 / 12/28 rules call unsure. The read is untouched; a posted pick stays."""
+    import sports_absences
+    import sports_card_check as cc
+    src = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "sports.py"), encoding="utf-8").read()
+    assert 'KEY_TRUE_FROM = "2026-12-29"' in src                                          # the shipped date
+    g = {"league": "nhl", "home": "7", "away": "17", "start": "2026-12-30T00:00Z"}        # 4 PM PT on 12/29
+    rows = [("Ukko-Pekka Luukkonen", "G", "out")]
+    plain = ["opponent missing key players", "sharp money moving this way"]
+    keep, keep_from = sports_absences.matters, sports.KEY_TRUE_FROM
+    try:
+        sports.KEY_TRUE_FROM = "2026-12-29"                                               # (the suite runs the older tests with it off)
+        sports_absences.matters = lambda games, lg, team, name, before: False              # not the #1
+        assert sports.key_true(g, "home", rows) == []
+        assert sports.key_label(plain, sports.key_true(g, "home", rows), "2026-12-29") == ["sharp money moving this way"]
+        assert sports.key_true({**g, "start": "2026-12-29T00:00Z"}, "home", rows) == rows  # the 12/28 games: as before
+        sports_absences.matters = lambda *a: True                                          # the #1 goalie: the label stands
+        assert sports.key_true(g, "home", rows) == rows
+        assert sports.key_label(plain, sports.key_true(g, "home", rows), "2026-12-29") == plain
+        sports_absences.matters = lambda *a: None                                          # the boxes can't say: nothing claimed
+        assert sports.key_true(g, "home", rows) == rows
+        assert sports.key_true(g, "home", rows, unsure=["ukko-pekka luukkonen"]) == []     # an unsure "out" sells nothing
+        sports_absences.matters = lambda *a: False
+        nfl = {**g, "league": "nfl"}
+        assert sports.key_true(nfl, "home", [("Kyler Murray", "QB", "out")]) == [("Kyler Murray", "QB", "out")]
+        assert sports.key_true(nfl, "home", [("Kyler Murray", "QB", "out")], unsure=["Kyler Murray"]) == []
+        k = sports.KEY_TRUE_FROM
+        try:
+            sports.KEY_TRUE_FROM = None
+            assert sports.key_true(g, "home", rows, unsure=["Ukko-Pekka Luukkonen"]) == rows
+        finally:
+            sports.KEY_TRUE_FROM = k
+    finally:
+        sports_absences.matters, sports.KEY_TRUE_FROM = keep, keep_from
+    assert "key_label(base[\"reasons\"], key_true(g, other, key_out[other]" in src
+    # the line under the pick that said it got past the card's who-matters check: "isn't playing" is an out line
+    for said in ("the Sabres' starting goalie Ukko-Pekka Luukkonen isn't playing", "Luukkonen is not playing tonight",
+                 "their goalie ain't going", "Luukkonen isn't in net"):
+        assert cc._OUT_LINE.search(said), said
+    assert not cc._OUT_LINE.search("Red Wings won 5 of their last 7 at home")
+
+
+def test_daily_1228_the_hockey_dog_just_under_the_gate_by_the_day_is_a_lead_and_moves_nothing():
+    """12/28 daily studies S3 (results/studies/daily_1228/s_follow.py): every hockey dog at a score of 3..6 under the
+    gate - 186-196 +14.8% on a day another game's dog cleared the gate (both halves, 8 of 9 seasons, placebo 5 of 2,000)
+    against 388-502 +1.7% with none. A second-look cut: a tracker LEAD and its control from the 12/29 games, never a
+    weight - the stamp asks the gate on a copy, so no candidate's read, score or size moves."""
+    import sports_leads as sl
+    assert sl.DAILY_1228_FROM == "2026-12-29" and "(a LEAD)" in sl.NHL_NEAR_GATE_DAY_TAG and "control" in sl.NHL_NEAR_GATE_ALONE_TAG
+
+    class S:                                                 # a stand-in engine: the gate at 6, the score on the row
+        pt_day = staticmethod(sports.pt_day)
+        dog_score = staticmethod(lambda c: c["sc"])
+        @staticmethod
+        def dog_gate(c):
+            c["dog_p"] = 0.5                                 # (the real gate stamps the leg - it must land on a copy)
+            c["dog_score"] = c["sc"]
+            return c["sc"] >= 6
+    mk = lambda gid, sc, odds=130, **k: {"league": "nhl", "market": "ml", "odds": odds, "game_id": gid, "side": "away",   # noqa: E731
+                                         "start": "2026-12-30T00:00Z", "sc": sc, **k}
+    a, b, c_, d, fav = mk("nhl:1", 4.2), mk("nhl:2", 7.5), mk("nhl:3", 1.0), mk("nhl:4", 5.99), mk("nhl:5", 4.0, odds=-120)
+    day = [a, b, c_, d, fav]
+    sl.daily_1228_stamp(day, S)
+    assert "dog_p" not in a and "dog_score" not in b and "gate_day" not in fav            # nothing but the stamp
+    assert a["gate_day"] == {"gate": False, "score": 4.2, "other": True} and b["gate_day"]["other"] is False
+    assert sl.daily_1228_tags(a, S) == [sl.NHL_NEAR_GATE_DAY_TAG] == sl.daily_1228_tags(d, S)
+    assert sl.daily_1228_tags(b, S) == [] and sl.daily_1228_tags(c_, S) == [] and sl.daily_1228_tags(fav, S) == []
+    alone = [mk("nhl:1", 4.2), mk("nhl:3", 5.0)]
+    sl.daily_1228_stamp(alone, S)
+    assert [sl.daily_1228_tags(x, S) for x in alone] == [[sl.NHL_NEAR_GATE_ALONE_TAG]] * 2
+    same = [mk("nhl:1", 4.2), mk("nhl:1", 7.0, side="home")]                               # the gated dog is its own game's
+    sl.daily_1228_stamp(same, S)
+    assert sl.daily_1228_tags(same[0], S) == [sl.NHL_NEAR_GATE_ALONE_TAG]
+    old = [mk("nhl:1", 4.2, start="2026-12-29T00:00Z"), mk("nhl:2", 7.5, start="2026-12-29T00:00Z")]   # the 12/28 games
+    sl.daily_1228_stamp(old, S)
+    assert "gate_day" not in old[0] and sl.daily_1228_tags(old[0], S) == []
+    assert sl.counts(sl.NHL_NEAR_GATE_DAY_TAG, 130)
+    src = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "sports_leads.py"), encoding="utf-8").read()
+    assert "t += daily_1228_tags(c, sports)" in src and "daily_1228_stamp(cands, sports)" in src
+    keep = sl.DAILY_1228_FROM
+    try:
+        sl.DAILY_1228_FROM = None
+        off = [mk("nhl:1", 4.2), mk("nhl:2", 7.5)]
+        sl.daily_1228_stamp(off, S)
+        assert "gate_day" not in off[0] and sl.daily_1228_tags({**off[0], "gate_day": {"gate": False, "score": 4.2, "other": True}}, S) == []
+    finally:
+        sl.DAILY_1228_FROM = keep
+
+
 if __name__ == "__main__":
     os.environ.pop("ODDS_API_KEY", None)                 # (11/2: tests never spend the owner's Odds API credits)
     import sports_http as _sh
@@ -39674,6 +39798,8 @@ if __name__ == "__main__":
     sports_starters.ON[0] = False
     sd.PRO_PAGE_FROM = None              # (12/28: never a real read of the pros' second injury source from a test)
     sd.PRO_PAGE_PATH = os.path.join(tempfile.mkdtemp(), "second_src.json")
+    sports.KEY_TRUE_FROM = None          # (12/28 daily: the plain key label on a man the label may lean on - the older
+    #                                      tests build it as before; test_daily_1228_the_plain_key_label_* switches it on)
     sports.MAX_3U_FROM = None            # (12/28, the owner: "Max play is 3 units" - the older tests check the 2u max
     #                                      plays / the 5u cap on whatever day they run; test_units_1228_* switches it on)
     sports.WINNERS_1228_FROM = None      # (12/28 PICK WINNERS: the older tests check the dog gates / the Lock as built
