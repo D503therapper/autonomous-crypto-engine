@@ -2662,7 +2662,8 @@ SELF_KNOCK = re.compile(
     r"not a great one|not a great|not a monster|no monster edge|no big edge|not a big edge|just the best dog left|best dog left|"
     r"best dog we (?:could find|found)|best dog on the (?:slate|board)|best of every dog|angles are mixed|don'?t (?:get|go) crazy|small swing|and we'?ll see|no gift in|"
     r"not (?:on )?a gift|price is about (?:fair|right)|priced about right|about fair|nothing extra in it|not a big one|"
-    r"still (?:proving|earning)|till it proves|till the live record|builds its live record", re.I)
+    r"still (?:proving|earning)|till it proves|till the live record|builds its live record|"
+    r"\b(?:lose|loses|losing|bleed|bleeds) money|(?<!not )too expensive|(?<!not an )expensive (?:line|number)|pricey line", re.I)   # (12/27: the ½u favorite's old size words)
 INJ_TALK = re.compile(r"short[- ]handed|banged[- ]up|missing bodies|trainer'?s room|injury list|dealing with injuries|"
                       r"missing key|their backup|down their starting", re.I)
 GONE_SAID = re.compile(r"\bout\b|\bwithout\b|\bmissing\b|won'?t suit up|not dressing|\bno\b|gotta play|gotta find|\blose\b|"

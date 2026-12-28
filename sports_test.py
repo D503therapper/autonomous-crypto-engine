@@ -5563,8 +5563,8 @@ def _units_and_the_open_bankroll():
     assert "NO UNITS — JUST A LEAN" in d._units_line(0)                   # a lean says so (the owner, 9/30)
     assert "½ UNIT" in d._units_line(0.5, "Yankees") and 'class="unw"' in d._units_line(0.5, "Yankees")   # ½u says why
     assert len({d._units_line(0.5, k, -140) for k in ("Yankees", "Flyers", "Kings", "Padres", "Bears")}) > 1   # not on repeat
-    assert "expensive" in d.HALF_WHY["fav"][0] and not any("expensive" in x for x in d.HALF_WHY["dog"])   # his words
-    assert "long run" in " ".join(d.HALF_WHY["fav"])       # the WHY: big bets on expensive lines lose over time
+    assert not any("expensive" in x for x in d.HALF_WHY["fav"] + d.HALF_WHY["dog"])   # (12/27: the 9/30 "expensive line ...
+    assert "long run" not in " ".join(d.HALF_WHY["fav"])   #  lose money" why ran our own Lock down - the size, nothing else)
     line = d._units_line(0.5, "Kings", 160)                 # a ½u dog: small bet, big payout
     assert any(d.E(x) in line for x in d.HALF_WHY["dog"])
     assert all("unw" in d._units_line(u, "Kings", o) for u in (0.5, 1, 1.5, 2, 4, 10) for o in (160, -120))   # always a why
@@ -39416,6 +39416,26 @@ def test_rebuild_1228_the_floors_own_bar_is_a_switch_left_off():
 def _shh():
     import sports_http
     return sports_http
+
+
+def test_board_1227_the_half_unit_size_line_never_says_our_own_favorite_loses_money():
+    """12/27 (the owner's friend Victor on the 49ers -149 Lock, ½u): the size line under our own Lock read "Expensive
+    line. Big bets at prices like this lose money in the long run." - the size words never run our own pick down (the
+    11/19 rule). The ½u favorite's line says the size, nothing else; the card check cuts the old words on any card."""
+    import sports_dashboard as sdb
+    import sports_card_check as cc
+    bad = ("xpensive", "lose money", "loses money", "bleed", "steep", "juice", "Pricey")
+    for pool in sdb.HALF_WHY.values():
+        assert not any(b in x for x in pool for b in bad), pool
+    for key in ("49ers", "Chiefs", "Bruins", "Celtics", "Duke", "Kraken", "Lakers"):
+        sdb.WHY_USED.clear()
+        line = sdb._units_line(0.5, key, -149)
+        assert not any(b in line for b in bad) and "alf a unit" in line, line
+    for old in ("Expensive line. Big bets at prices like this lose money in the long run.",
+                "Line's too expensive — betting big at prices like this loses money over time.",
+                "Pricey line - big bets on these bleed money. Keep it small."):
+        assert cc.SELF_KNOCK.search(old), old
+    assert not cc.SELF_KNOCK.search("Half a unit on this one.")
 
 
 if __name__ == "__main__":
