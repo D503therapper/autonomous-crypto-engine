@@ -210,17 +210,15 @@ UNITS_ON = True              # the owner OK'd it 9/30: the engine sizes every pl
 
 
 HALF_WHY = {   # ½u - the owner, 9/30: people need the WHY (big bets on expensive lines lose money over time)
-    "fav": ("Line's too expensive — betting big at prices like this loses money over time.",
-            "Expensive line. Big bets at prices like this lose money in the long run.",
-            "Pricey line - big bets on these bleed money. Keep it small.",
-            "Laying a lot of juice here. Small bet.",
-            "At a price this steep, big bets lose money long term. Keep it small.",
-            "Expensive number - half a unit, that's it."),
+    "fav": ("Half a unit on this one.", "Half a unit at this price.",   # (12/27, the owner's friend on the 49ers -149
+            "Laying the price - half a unit.", "Half a unit, that's the size.",   #  Lock: "Expensive line. Big bets at
+            "This one goes half a unit.", "Half a unit on the favorite."),       #  prices like this lose money" sat
+    #   under our own Lock - the size line never runs our own pick down: it says the size, nothing else)
     "dog": ("Small bet, big payout — the value's still worth it.", "Small bet, big payout if they hit.",
             "Plus money does the heavy lifting. A small bet is plenty.", "Small stake, big return if they cash.",
             "Half a unit - the plus money does the rest.", "Keep it small — the plus money pays big when it hits.")}
 HALF_WHY["even"] = ("Near even money - half a unit to start.", "About an even-money price. Half a unit.",   # (10/30, the
-                    "Not an expensive line - just a half-unit bet.", "Close to even money. Half a unit.",    #  owner on the
+                    "Near even - just a half-unit bet.", "Close to even money. Half a unit.",    #  owner on the
                     "Price is about a pick'em - half a unit.")                                              #  Wizards at -107:
 HALF_WHY["early"] = ("Half a unit - the size this early spot plays at.",                                      #  "too expensive"
                      "This early spot plays at half a unit.",                                                #  was false)
