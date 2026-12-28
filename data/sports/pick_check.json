@@ -1,12 +1,12 @@
 {
- "day": "2026-12-27",
+ "day": "2026-12-28",
  "picks": {
-  "lock|nfl:401873153|away|ml": {
-   "key": "lock|nfl:401873153|away|ml",
-   "kind": "lock",
-   "team": "49ers",
-   "odds": -149,
-   "league": "nfl",
+  "play|nhl:401893016|away|ml": {
+   "key": "play|nhl:401893016|away|ml",
+   "kind": "floor",
+   "team": "Lightning",
+   "odds": 180,
+   "league": "nhl",
    "units": 0.5,
    "lean": false,
    "held": false,
@@ -16,49 +16,31 @@
     "read": "pass",
     "price_fresh": "pass",
     "injuries": "pass",
+    "price_2nd": "pass",
+    "card": "pass"
+   }
+  },
+  "play|nhl:401893013|away|ml": {
+   "key": "play|nhl:401893013|away|ml",
+   "kind": "floor",
+   "team": "Red Wings",
+   "odds": 120,
+   "league": "nhl",
+   "units": 0.5,
+   "lean": false,
+   "held": false,
+   "why": "",
+   "checks": {
+    "game": "pass",
+    "read": "pass",
+    "price_fresh": "pass",
+    "injuries": "pass",
+    "goalies": "pass",
     "price_2nd": "pass",
     "card": "fixed: 1 line(s) rewritten or dropped"
    }
-  },
-  "play|nfl:401873152|away|ml": {
-   "key": "play|nfl:401873152|away|ml",
-   "kind": "floor",
-   "team": "Titans",
-   "odds": 131,
-   "league": "nfl",
-   "units": 0.5,
-   "lean": false,
-   "held": false,
-   "why": "",
-   "checks": {
-    "game": "pass",
-    "read": "pass",
-    "price_fresh": "pass",
-    "injuries": "pass",
-    "price_2nd": "pass",
-    "card": "pass"
-   }
-  },
-  "dog|nba:401910201|away|ml": {
-   "key": "dog|nba:401910201|away|ml",
-   "kind": "dog",
-   "team": "Trail Blazers",
-   "odds": 105,
-   "league": "nba",
-   "units": 0.5,
-   "lean": false,
-   "held": false,
-   "why": "",
-   "checks": {
-    "game": "pass",
-    "read": "pass",
-    "price_fresh": "pass",
-    "injuries": "pass",
-    "price_2nd": "pass",
-    "card": "pass"
-   }
   }
  },
- "updated": "2026-12-27T19:03Z",
+ "updated": "2026-12-28T16:21Z",
  "held": []
 }

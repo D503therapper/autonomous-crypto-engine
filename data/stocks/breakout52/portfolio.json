@@ -1,6 +1,25 @@
 {
-  "cash": 424.6849989259506,
-  "positions": {},
+  "cash": 254.81099935557037,
+  "positions": {
+    "AMC": {
+      "qty": 21.945082754169945,
+      "entry": 3.870434244275093,
+      "cost": 84.93699978519012,
+      "peak": 3.870434244275093,
+      "stop": 0.0,
+      "took_profit": false,
+      "opened": 1798468200000
+    },
+    "SHOP": {
+      "qty": 0.4929138629442657,
+      "entry": 172.31611072540284,
+      "cost": 84.93699978519012,
+      "peak": 172.31611072540284,
+      "stop": 0.0,
+      "took_profit": false,
+      "opened": 1798468200000
+    }
+  },
   "peak_equity": 516.0830473970675,
   "cooldown": {
     "NVAX": 1792805400000,
@@ -14,5 +33,5 @@
   },
   "halted": false,
   "halt_until": 0,
-  "last_rebalance_week": "2026-12-24"
+  "last_rebalance_week": "2026-12-28"
 }
