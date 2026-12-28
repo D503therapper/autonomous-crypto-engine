@@ -4131,7 +4131,11 @@ def star_half_dog_record(picks):
 #   before the board drops it, so the record of each cut kind runs on.
 # ======================================================================================================================
 OVERHAUL_1227_FROM = "2026-12-28"
-CORE_FROM = OVERHAUL_1227_FROM               # 🎯 the core board (None = every league's moneylines again)
+CORE_FROM = None                             # 🎯 the core board - OFF FROM THE 12/28 BOARD, before it ever ran (the owner,
+#   12/27 night: "You can't just take out sports ... We're betting all these sports that I said. We're not removing
+#   these sports because we've been losing. That's not okay. We need to pick winners."): football sides and NBA dogs
+#   are back on the board and the early box; the fix is picking winners inside each sport, never dropping one.
+#   (OVERHAUL_1227_FROM here = the core board again; CORE_ML_OFF / CORE_DOG_OFF kept for the tests and the record.)
 CORE_ML_OFF = ("nfl", "ncaaf")               #    no board / early SIDE play - moneyline or spread, either side (the
 #                                                 Monday / Thursday night pick was a football side too); totals stay
 CORE_DOG_OFF = ("nba",)                      #    no board / early moneyline DOG (+100 or longer); favorites stay

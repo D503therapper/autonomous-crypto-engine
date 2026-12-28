@@ -38350,7 +38350,7 @@ def test_overhaul_1227_the_core_board_takes_no_football_moneyline_and_no_nba_dog
     import inspect
     import sports_early
     src = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "sports.py"), encoding="utf-8").read()
-    assert 'OVERHAUL_1227_FROM = "2026-12-28"' in src and "CORE_FROM = OVERHAUL_1227_FROM " in src       # the shipped date
+    assert 'OVERHAUL_1227_FROM = "2026-12-28"' in src and "CORE_FROM = None " in src       # (12/27 night: the owner - every sport stays on the board; the rule below is kept switchable)
     assert sports.CORE_ML_OFF == ("nfl", "ncaaf") and sports.CORE_DOG_OFF == ("nba",)
     keep = _overhaul_1227_on()
     try:
