@@ -39436,6 +39436,97 @@ def test_board_1227_the_half_unit_size_line_never_says_our_own_favorite_loses_mo
                 "Pricey line - big bets on these bleed money. Keep it small."):
         assert cc.SELF_KNOCK.search(old), old
     assert not cc.SELF_KNOCK.search("Half a unit on this one.")
+def test_winners_1228_the_core_board_is_off_and_every_sport_picks_on_what_wins_from_the_12_29_games():
+    """12/28 - PICK WINNERS IN EVERY SPORT (the owner, 12/27 night: "You can't just take out sports ... We need to pick
+    winners"; results/studies/winners_1228). The 12/27 core board is OFF - football and the NBA dog post again - and
+    from the 12/29 Pacific games: (1) a football dog is picked on the STUDY part of its dog score (NFL 5+, and there the
+    old own-read rule and the score gate of 8 are gone; college 4+ beside today's gate), the studies its named reason;
+    (2) the NFL Dog through that gate is ½u, stamped at the post (the 2u sat on its weakest cell); (3) the floor's NFL dog needs
+    a study part of 2+; (4) an NFL favorite whose read sits 5+ points over the no-vig close is not Lock-grade; (5) the
+    NBA Dog gate is 3. None = every one of them off. A posted pick keeps its units."""
+    src = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "sports.py"), encoding="utf-8").read()
+    assert 'WINNERS_1228_FROM = "2026-12-29"' in src and "\nCORE_FROM = None " in src                 # the shipped switches
+    assert sports.WINNERS_STUDY_GATE == {"nfl": 5.0, "ncaaf": 4.0} and sports.WINNERS_STUDY_ONLY == ("nfl",)
+    assert sports.NBA_DOG_GATE_1229 == 3.0 and sports.NFL_LOCK_OVER_MAX_1229 == 5.0 and sports.NFL_FLOOR_STUDY_MIN_1229 == 2.0
+    assert sports.NFL_DOG_UNITS_1229 == 0.5
+
+    def dog(lg, own, study, day="2026-12-29", odds=140, **kw):
+        dec = 2.4
+        e = round(own * dec - 1, 4)
+        return {"league": lg, "market": "ml", "odds": odds, "dec": dec, "p": own, "p_market": 0.40, "edge": e, "edge_own": e,
+                "team": "Dogs", "opp": "Favs", "game_id": lg + ":1", "side": "away", "home": False,
+                "start": day + "T22:00Z", "t_study": study, **kw}
+    keep = (sports.WINNERS_1228_FROM, sports.dog_score_parts, sports.CORE_FROM)
+    sports.dog_score_parts = lambda c: (sports.dog_score_base(c), sports.dog_score_base(c) + c.get("t_study", 0))
+    try:
+        sports.WINNERS_1228_FROM = "2026-12-29"
+        assert not sports.core_off(dog("nfl", 0.39, 5.5)) and not sports.core_off(dog("nba", 0.40, 3.4))   # every sport is back
+        # (1) the NFL: the studies decide - the old own read neither lets a dog in nor keeps one out
+        a = dog("nfl", 0.39, 5.5)                               # own read UNDER the price, the studies +5.5
+        assert sports.dog_study_part(a) == 5.5 and sports.study_gate_ok(a) and sports.dog_own_ok(a) and sports.dog_gate(a)
+        assert a["study_gate"] == 5.5 and a["dog_p"] == 0.455                    # the read its units ride on: the close + the studies
+        assert sports.dog_rank(a) == 5.5
+        sports.score_reason(a)
+        assert a["reasons"] and "dog studies" in a["reasons"][0] and "+5.5" in a["reasons"][0]
+        b = dog("nfl", 0.50, 3.0)                               # own read 10 over the close, the studies +3: score 13
+        assert not sports.dog_gate(b) and not sports.dog_own_ok(b)              # no more - the own-read term is noise
+        b0 = dog("nfl", 0.50, 3.0, day="2026-12-27")
+        assert sports.dog_gate(b0) and "study_gate" not in b0                    # before the date: the gate of 8 as built
+        a0 = dog("nfl", 0.39, 5.5, day="2026-12-27")
+        assert not sports.dog_gate(a0)
+        assert not sports.dog_gate(dog("nfl", 0.39, 4.9))                        # under 5
+        assert not sports.dog_gate(dog("nfl", 0.39, 6.0, trap=True))             # never a trap
+        # college football: either gate
+        c = dog("ncaaf", 0.39, 4.2)
+        assert sports.dog_gate(c) and c["study_gate"] == 4.2 and sports.dog_own_ok(c)
+        assert not sports.dog_gate(dog("ncaaf", 0.39, 4.2, day="2026-12-27"))
+        d = dog("ncaaf", 0.45, 2.5)                             # today's gate: score 7.5, the own read over the price
+        assert sports.dog_gate(d) and "study_gate" not in d
+        assert not sports.study_gate_ok(dog("nhl", 0.40, 9.0)) and not sports.study_gate_ok(dog("nba", 0.40, 9.0))
+        # (5) the NBA Dog gate is 3
+        n = dog("nba", 0.40, 3.4)
+        assert sports.nba_dog_gate(n) == 3.0 and sports.dog_gate(n) and n["dog_score"] == 3.4
+        assert not sports.dog_gate(dog("nba", 0.40, 2.9))
+        n0 = dog("nba", 0.40, 3.4, day="2026-12-27")
+        assert sports.nba_dog_gate(n0) == sports.NBA_DOG_GATE == 4.0 and not sports.dog_gate(n0)
+        # (3) the floor's NFL dog
+        assert sports.nfl_floor_study_off(dog("nfl", 0.40, 1.5)) and not sports.nfl_floor_study_off(dog("nfl", 0.40, 2.0))
+        assert not sports.nfl_floor_study_off(dog("nfl", 0.40, 1.5, day="2026-12-27"))
+        assert not sports.nfl_floor_study_off(dog("nhl", 0.40, 0.0))
+        assert "studies" in sports.floor_skip(dog("nfl", 0.40, 1.5))
+        # (4) the NFL Lock
+        def fav(lg, p, w_p=None, day="2026-12-29"):
+            return {"league": lg, "market": "ml", "odds": -140, "dec": 1.7143, "p": p, "w_p": w_p, "p_market": 0.575,
+                    "edge": 0.05, "edge_own": 0.05, "start": day + "T22:00Z", "team": "Favs", "game_id": lg + ":2", "side": "home"}
+        assert sports.nfl_lock_over(fav("nfl", 0.649, 0.654)) and not sports.lock_ok(fav("nfl", 0.649, 0.654))   # the 12/27 49ers shape
+        assert not sports.nfl_lock_over(fav("nfl", 0.61)) and sports.lock_ok(fav("nfl", 0.61))
+        assert sports.lock_ok(fav("nfl", 0.649, 0.654, day="2026-12-27"))        # before the date
+        assert sports.lock_ok(fav("ncaaf", 0.649, 0.654)) and sports.lock_ok(fav("nhl", 0.649, 0.654))   # the NFL only
+        # (2) the size, stamped at the post
+        def pk_(leg, **kw):
+            return {"date": "2026-12-29", "kind": "dog", "status": "open", "legs": [leg], **kw}
+        r = pk_(a)
+        assert sports.units_for(pk_(dict(a))) == sports.DOG_SHORT_UNITS == 2.0   # not stamped: the 10/30 size
+        assert sports.mark_winners_1228([r], "2026-12-29") == [r] and r["nfl_dog_units"] == 0.5 and sports.units_for(r) == 0.5
+        hm = dog("nfl", 0.39, 5.5, home=True)
+        assert sports.dog_gate(hm)
+        h = pk_(hm)
+        assert sports.mark_winners_1228([h], "2026-12-29") == [h] and sports.units_for(h) == 0.5        # at home too
+        for bad in (pk_(c), pk_(dict(a), units_posted=2.0), pk_(dict(a), owner_post=True), pk_(dict(a), kind="play"),
+                    pk_(dict(a), status="won"), pk_({k: v for k, v in a.items() if k != "study_gate"})):
+            assert sports.mark_winners_1228([bad], "2026-12-29") == [], bad
+        g = {**pk_(dict(a)), "nfl_dog_units": 0.5, "status": "lost", "units": 2.0}
+        assert sports.units_for(g) == 2.0                                        # graded: the units it was graded at
+        # the switch off: the gates as built
+        sports.WINNERS_1228_FROM = None
+        assert not sports.dog_gate(dog("nfl", 0.39, 5.5)) and sports.dog_gate(dog("nfl", 0.50, 3.0))
+        assert not sports.dog_gate(dog("nba", 0.40, 3.4)) and sports.lock_ok(fav("nfl", 0.649, 0.654))
+        assert not sports.nfl_floor_study_off(dog("nfl", 0.40, 1.5))
+        assert sports.mark_winners_1228([pk_(dict(a))], "2026-12-29") == []
+    finally:
+        sports.WINNERS_1228_FROM, sports.dog_score_parts, sports.CORE_FROM = keep
+    assert "for w28 in mark_winners_1228(new, iso):" in src.split("def post_board")[1]
+    assert "dog_rank(c), c[\"edge\"]" in src.split("def make_board")[1].split("\ndef ")[0]
 
 
 if __name__ == "__main__":
@@ -39474,6 +39565,8 @@ if __name__ == "__main__":
     sports_starters.ON[0] = False
     sd.PRO_PAGE_FROM = None              # (12/28: never a real read of the pros' second injury source from a test)
     sd.PRO_PAGE_PATH = os.path.join(tempfile.mkdtemp(), "second_src.json")
+    sports.WINNERS_1228_FROM = None      # (12/28 PICK WINNERS: the older tests check the dog gates / the Lock as built
+    #                                      before; test_winners_1228_* switch it on to the shipped date)
     sports.CORE_FROM = sports.FLOOR_FALLBACK_OFF_FROM = sports.OPP_OUT_SURE_FROM = None   # (12/27 THE PROFIT OVERHAUL:
     #   the older tests build boards with football moneylines / NBA dogs / the floor's fallback on whatever day they
     #   run; test_overhaul_1227_* switch the three on to the shipped date and check them)
