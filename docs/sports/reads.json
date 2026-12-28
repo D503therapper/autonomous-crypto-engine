@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-28T01:34Z",
+ "updated": "2026-12-28T01:36Z",
  "games": [
   {
    "id": "nfl:401873149",
@@ -322,8 +322,8 @@
    "away": "Oilers",
    "home": "Blue Jackets",
    "h1": null,
-   "why": "started",
-   "done": false,
+   "why": "final",
+   "done": true,
    "board": null,
    "lean": null
   },
@@ -694,8 +694,8 @@
    "emoji": "\ud83c\udfd2",
    "h1": {
     "team": "Capitals",
-    "p": 0.389,
-    "tie": 0.298,
+    "p": 0.422,
+    "tie": 0.294,
     "name": "1st period"
    },
    "sport": "NHL",
@@ -703,17 +703,20 @@
    "start": "2026-12-29T00:00Z",
    "away": "Oilers",
    "home": "Capitals",
-   "why": "no_value",
+   "why": "tight",
    "board": null,
    "lean": {
-    "team": "Oilers",
-    "opp": "Capitals",
-    "market": "spread",
-    "line": 1.5,
-    "odds": -192,
-    "p": 0.643,
-    "win_p": 0.425,
-    "reasons": []
+    "team": "Capitals",
+    "opp": "Oilers",
+    "market": "ml",
+    "line": null,
+    "odds": -155,
+    "p": 0.647,
+    "win_p": 0.647,
+    "reasons": [
+     "opponent on a back-to-back",
+     "proven spot: played yesterday (nba/nhl/ncaab)"
+    ]
    }
   },
   {
