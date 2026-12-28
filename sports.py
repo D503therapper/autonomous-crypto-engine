@@ -9166,6 +9166,28 @@ def nba_floor_quit(picks):
     return w + l_ >= NBA_FLOOR_QUIT[0] and w / (w + l_) < NBA_FLOOR_QUIT[1]
 
 
+NBA_FLOOR_JUDGE_GATE_FROM = "2026-12-30"   # 🏀 12/28 THE WEEKLY SIZING + EDGES REVIEW (results/studies/weekly_1228/s3_nba.py,
+NBA_FLOOR_JUDGE_GATE = 3.0                 # SPORTS_FINDINGS "12/28 - THE WEEKLY"): AT ITS JUDGE THE NBA FLOOR IS NOT CUT - IT
+#   GOES TO ITS BEST CELL. The floor sat one loss from its judge (6-13 at 19 of 20; 6-14 = "no more posts") the day after
+#   the owner's order that a kind is NEVER cut - "a kind whose cells lose goes to ½u at its best-cell gates" (12/27).
+#   The nine-season rig on the 12/28 rules (the gate of 3 in): what is left on the floor under a dog score of 3 is a COIN
+#   - 171-244, -0.8% at the close, 2018-22 -5.0% / 2023-26 +6.9%, 4 of 9 seasons up, a point worse -3.2%, a random set of
+#   NBA dogs as good 521 of 2,000, no band inside it (0..1 / 1..2 / 2..3, home / road, the price, the angle count) up
+#   or down in both halves - while the day's best NBA dog at 3+ is 132-134, +18.0% (+12.5% / +31.9%, 7 of 9 seasons,
+#   placebo 2 of 2,000). The live 6-13 is luck against that coin (the prices expected 7.9, z -0.9; it beat the close 10
+#   of 19) - not a reason to cut, and not a cell to defend. So for a game on / after this Pacific day, once the judge
+#   has fired (nba_floor_quit), the NBA floor still posts - ½u, one a day, its own rules - but ONLY a dog at the NBA
+#   Dog's gate (a dog score of NBA_FLOOR_JUDGE_GATE or better: the 3+ dog that is not the Dog of the Day because
+#   another sport's dog is). A floor that wins its 20th (7-13 = 35%) keeps the score of 0. None = the 11/12 judge as
+#   written (off). A posted play stays.
+
+
+def nba_floor_judged(picks, iso):
+    """🏀 (12/28 weekly) has the NBA floor's judge fired on a day from NBA_FLOOR_JUDGE_GATE_FROM? Then the floor is
+    not off - it takes only a dog at a score of NBA_FLOOR_JUDGE_GATE or better (post_board)."""
+    return bool(NBA_FLOOR_JUDGE_GATE_FROM) and (iso or "") >= NBA_FLOOR_JUDGE_GATE_FROM and nba_floor_quit(picks)
+
+
 def dog_plays(cands, avoid):
     """The best dog that would qualify as the Dog of the Day (make_board's own Dog pool + the dog gate) but isn't it -
     at most DOG_PLAY_MAX a day (post_board counts the day's), DOG_PLAY_LEAGUES only (dog_play_leagues: hockey / the NFL
@@ -12975,7 +12997,7 @@ def post_board(games, model, picks, now, day, force=False):
         if kind == "gap" and iso < GAP_FROM or kind == "dogplay" and (iso < DOG_PLAY_FROM or dog_play_quit(picks)) \
                 or kind in ("nbafav", "nbafloor", "floor") and iso < FLOOR_FROM \
                 or kind in ("nbafloor", "floor") and FLOOR_OFF_FROM and iso >= FLOOR_OFF_FROM \
-                or kind == "nbafloor" and nba_floor_quit(picks) \
+                or kind == "nbafloor" and nba_floor_quit(picks) and not nba_floor_judged(picks, iso) \
                 or kind == "stackplay" and (iso < NCAAB_STACK_PLAY_FROM or not NCAAB_STACK_PLAY_ON or ncaab_stack_play_quit(picks)) \
                 or kind == "ncaabmax" and (iso < NCAAB_MAX_PLAY_FROM or not NCAAB_MAX_PLAY_ON or ncaab_max_play_quit(picks)):
             continue                                         # (11/4, the owner: no daily minimum on any sport)
@@ -13039,6 +13061,11 @@ def post_board(games, model, picks, now, day, force=False):
                     c.get("floor_score") if c.get("floor_score") is not None else -99) < FLOOR_SECOND_SCORE):
                 print(f"   floor: {c.get('team')} {c.get('odds')} sits out - "     # 💰 12/27: no forced play on a thin day
                       f"{c.get('floor_fallback') or 'a dog score under ' + format(FLOOR_SECOND_SCORE, 'g')} (no fallback play from 12/28)")
+                continue
+            if kind == "nbafloor" and nba_floor_judged(picks, iso) and (
+                    c.get("floor_score") if c.get("floor_score") is not None else -99) < NBA_FLOOR_JUDGE_GATE:
+                print(f"   🏀 NBA floor: {c.get('team')} {c.get('odds')} sits out - a dog score of {c.get('floor_score')} "   # 12/28
+                      f"(at its judge the NBA floor takes only a dog at {NBA_FLOOR_JUDGE_GATE:g} or better - under it the floor is a coin)")
                 continue
             ms_ = floor_min_score(c, iso) if kind == "floor" else None   # 💰 12/28 the deep rebuild: a league's own floor
             if ms_ is not None and (c.get("floor_score") if c.get("floor_score") is not None else -99) < ms_:   # bar (OFF)
