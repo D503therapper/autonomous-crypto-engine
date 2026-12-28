@@ -695,44 +695,6 @@
   },
   {
    "families": [
-    "rate"
-   ],
-   "league": "nhl",
-   "outcome": "fav_ml",
-   "price_said": 80.4,
-   "record": "94-41",
-   "season": 2026,
-   "side": 1,
-   "situation": "back-to-back",
-   "streak": 1,
-   "strength": 2.42,
-   "trend": "favorites win",
-   "upcoming": [
-    "nhl:401893015",
-    "nhl:401893021",
-    "nhl:401893022",
-    "nhl:401893023",
-    "nhl:401893024",
-    "nhl:401893025",
-    "nhl:401893033",
-    "nhl:401893034",
-    "nhl:401893038"
-   ],
-   "upcoming_names": [
-    "Oilers @ Capitals",
-    "Predators @ Lightning",
-    "Red Wings @ Rangers",
-    "Hurricanes @ Penguins",
-    "Golden Knights @ Blackhawks",
-    "Sharks @ Flames",
-    "Kraken @ Canucks",
-    "Maple Leafs @ Kings",
-    "Capitals @ Blue Jackets"
-   ],
-   "verdict": "coin flip"
-  },
-  {
-   "families": [
     "streak",
     "rate"
    ],
@@ -843,6 +805,44 @@
     "Tennessee St @ S Indiana",
     "Utah Tech @ Idaho",
     "Santa Barbara @ CA Baptist"
+   ],
+   "verdict": "coin flip"
+  },
+  {
+   "families": [
+    "rate"
+   ],
+   "league": "nhl",
+   "outcome": "fav_ml",
+   "price_said": 82.2,
+   "record": "94-44",
+   "season": 2026,
+   "side": 1,
+   "situation": "back-to-back",
+   "streak": 0,
+   "strength": 2.07,
+   "trend": "favorites win",
+   "upcoming": [
+    "nhl:401893015",
+    "nhl:401893021",
+    "nhl:401893022",
+    "nhl:401893023",
+    "nhl:401893024",
+    "nhl:401893025",
+    "nhl:401893033",
+    "nhl:401893034",
+    "nhl:401893038"
+   ],
+   "upcoming_names": [
+    "Oilers @ Capitals",
+    "Predators @ Lightning",
+    "Red Wings @ Rangers",
+    "Hurricanes @ Penguins",
+    "Golden Knights @ Blackhawks",
+    "Sharks @ Flames",
+    "Kraken @ Canucks",
+    "Maple Leafs @ Kings",
+    "Capitals @ Blue Jackets"
    ],
    "verdict": "coin flip"
   },
@@ -1353,24 +1353,6 @@
    "situation": "away favorite",
    "streak": 4,
    "strength": 0.87,
-   "trend": "favorites win",
-   "upcoming": [],
-   "upcoming_names": [],
-   "verdict": "coin flip"
-  },
-  {
-   "families": [
-    "rate"
-   ],
-   "league": "nhl",
-   "outcome": "fav_ml",
-   "price_said": 35.9,
-   "record": "39-21",
-   "season": 2026,
-   "side": 1,
-   "situation": "sunday",
-   "streak": 1,
-   "strength": 0.84,
    "trend": "favorites win",
    "upcoming": [],
    "upcoming_names": [],
@@ -2441,14 +2423,14 @@
    "from": "2018-03-31",
    "hit": 0.6912,
    "hit_new": 0.6943,
-   "hit_old": 0.6882,
-   "n": 249293,
-   "n_new": 124647,
-   "n_old": 124646,
+   "hit_old": 0.6881,
+   "n": 249299,
+   "n_new": 124650,
+   "n_old": 124649,
    "said": 0.6826,
    "status": "watch only",
    "to": "2026-12-27",
-   "z": 9.99
+   "z": 9.97
   },
   "mlb|all": {
    "edge": 0.0043,
@@ -3299,52 +3281,52 @@
    "z": -1.62
   },
   "nhl|all": {
-   "edge": 0.0115,
-   "edge_new": 0.0148,
-   "edge_old": 0.0082,
+   "edge": 0.0112,
+   "edge_new": 0.0145,
+   "edge_old": 0.0079,
    "from": "2018-10-06",
-   "hit": 0.5938,
-   "hit_new": 0.6006,
-   "hit_old": 0.5869,
-   "n": 11136,
-   "n_new": 5568,
-   "n_old": 5568,
+   "hit": 0.5934,
+   "hit_new": 0.6003,
+   "hit_old": 0.5866,
+   "n": 11142,
+   "n_new": 5571,
+   "n_old": 5571,
    "said": 0.5822,
    "status": "watch only",
    "to": "2026-12-27",
-   "z": 2.53
+   "z": 2.46
   },
   "nhl|rate": {
-   "edge": 0.01,
-   "edge_new": 0.0192,
-   "edge_old": 0.0008,
+   "edge": 0.0093,
+   "edge_new": 0.0182,
+   "edge_old": 0.0005,
    "from": "2018-10-06",
-   "hit": 0.6183,
-   "hit_new": 0.6313,
-   "hit_old": 0.6054,
-   "n": 5798,
-   "n_new": 2899,
-   "n_old": 2899,
+   "hit": 0.6177,
+   "hit_new": 0.6303,
+   "hit_old": 0.6051,
+   "n": 5804,
+   "n_new": 2902,
+   "n_old": 2902,
    "said": 0.6083,
    "status": "watch only",
    "to": "2026-12-27",
-   "z": 1.6
+   "z": 1.5
   },
   "nhl|rate|fav_ml": {
-   "edge": 0.0174,
-   "edge_new": 0.0261,
+   "edge": 0.0165,
+   "edge_new": 0.0241,
    "edge_old": 0.0088,
    "from": "2018-10-06",
-   "hit": 0.65,
-   "hit_new": 0.6614,
-   "hit_old": 0.6386,
-   "n": 3803,
-   "n_new": 1902,
-   "n_old": 1901,
-   "said": 0.6326,
+   "hit": 0.649,
+   "hit_new": 0.6593,
+   "hit_old": 0.6387,
+   "n": 3809,
+   "n_new": 1905,
+   "n_old": 1904,
+   "said": 0.6325,
    "status": "watch only",
    "to": "2026-12-27",
-   "z": 2.27
+   "z": 2.14
   },
   "nhl|rate|home": {
    "edge": -0.0052,
@@ -3443,20 +3425,20 @@
    "z": 0.6
   },
   "rate": {
-   "edge": 0.0097,
+   "edge": 0.0096,
    "edge_new": 0.0092,
    "edge_old": 0.0101,
    "from": "2018-03-31",
-   "hit": 0.7117,
-   "hit_new": 0.7148,
+   "hit": 0.7116,
+   "hit_new": 0.7147,
    "hit_old": 0.7085,
-   "n": 174514,
-   "n_new": 87257,
-   "n_old": 87257,
+   "n": 174520,
+   "n_new": 87260,
+   "n_old": 87260,
    "said": 0.702,
    "status": "watch only",
    "to": "2026-12-27",
-   "z": 9.55
+   "z": 9.53
   },
   "rate|fav_cover": {
    "edge": -0.0124,
@@ -3475,20 +3457,20 @@
    "z": -1.09
   },
   "rate|fav_ml": {
-   "edge": 0.0097,
+   "edge": 0.0096,
    "edge_new": 0.01,
    "edge_old": 0.0093,
    "from": "2018-03-31",
    "hit": 0.7387,
-   "hit_new": 0.7406,
+   "hit_new": 0.7405,
    "hit_old": 0.7369,
-   "n": 122284,
-   "n_new": 61142,
-   "n_old": 61142,
+   "n": 122290,
+   "n_new": 61145,
+   "n_old": 61145,
    "said": 0.7291,
    "status": "watch only",
    "to": "2026-12-27",
-   "z": 7.94
+   "z": 7.92
   },
   "rate|home": {
    "edge": 0.0106,
@@ -3609,7 +3591,7 @@
   "ncaab": 148677,
   "ncaaf": 32163,
   "nfl": 6104,
-  "nhl": 11136
+  "nhl": 11142
  },
  "proven": [
   "ncaab|rate|fav_cover",
@@ -3622,5 +3604,5 @@
   "streak": 5,
   "z": 1.64
  },
- "updated": "2026-12-28T02:39Z"
+ "updated": "2026-12-28T03:08Z"
 }
