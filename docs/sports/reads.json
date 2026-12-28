@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-28T23:22Z",
+ "updated": "2026-12-28T23:37Z",
  "games": [
   {
    "id": "ncaab:401926823",
@@ -287,180 +287,57 @@
    "lean": null
   },
   {
-   "id": "ncaab:401911400",
-   "league": "ncaab",
-   "emoji": "\ud83c\udfc0",
-   "h1": {
-    "team": "Kentucky",
-    "p": 0.942,
-    "tie": 0.012,
-    "name": "1st half"
-   },
-   "sport": "College Basketball",
-   "season": "regular season",
-   "start": "2026-12-29T00:00Z",
-   "away": "Gardner-Webb",
-   "home": "Kentucky",
-   "why": "coin_flip",
-   "board": null,
-   "lean": {
-    "team": "Kentucky",
-    "opp": "Gardner-Webb",
-    "market": "spread",
-    "line": -30.5,
-    "odds": -110,
-    "p": 0.517,
-    "win_p": 0.985,
-    "reasons": [
-     "the stronger team",
-     "rolling off a blowout win"
-    ]
-   }
-  },
-  {
-   "id": "ncaab:401921041",
-   "league": "ncaab",
-   "emoji": "\ud83c\udfc0",
-   "h1": {
-    "team": "Ole Miss",
-    "p": 0.941,
-    "tie": 0.012,
-    "name": "1st half"
-   },
-   "sport": "College Basketball",
-   "season": "regular season",
-   "start": "2026-12-29T00:00Z",
-   "away": "Jackson St",
-   "home": "Ole Miss",
-   "why": "coin_flip",
-   "board": null,
-   "lean": {
-    "team": "Jackson St",
-    "opp": "Ole Miss",
-    "market": "spread",
-    "line": 34.5,
-    "odds": -110,
-    "p": 0.532,
-    "win_p": 0.016,
-    "reasons": [
-     "the other side has beaten its spreads by 7.2 more a game this season - the market chases that too far (8 of 8 seasons)"
-    ]
-   }
-  },
-  {
    "id": "nhl:401893016",
    "league": "nhl",
    "emoji": "\ud83c\udfd2",
-   "h1": {
-    "team": "Hurricanes",
-    "p": 0.438,
-    "tie": 0.292,
-    "name": "1st period"
-   },
    "sport": "NHL",
    "season": "regular season",
    "start": "2026-12-29T00:00Z",
    "away": "Lightning",
    "home": "Hurricanes",
+   "h1": null,
    "why": "on_board",
+   "done": false,
    "board": "play",
    "lean": {
-    "team": "Hurricanes",
-    "opp": "Lightning",
+    "team": "Lightning",
+    "opp": "Hurricanes",
     "market": "ml",
     "line": null,
-    "odds": -238,
-    "p": 0.677,
-    "win_p": 0.677,
+    "odds": 180,
+    "p": 0.347,
+    "win_p": 0.347,
     "reasons": [
-     "the stronger team"
-    ]
-   }
-  },
-  {
-   "id": "nhl:401893015",
-   "league": "nhl",
-   "emoji": "\ud83c\udfd2",
-   "h1": {
-    "team": "Capitals",
-    "p": 0.416,
-    "tie": 0.295,
-    "name": "1st period"
-   },
-   "sport": "NHL",
-   "season": "regular season",
-   "start": "2026-12-29T00:00Z",
-   "away": "Oilers",
-   "home": "Capitals",
-   "why": "tight",
-   "board": null,
-   "lean": {
-    "team": "Capitals",
-    "opp": "Oilers",
-    "market": "ml",
-    "line": null,
-    "odds": -170,
-    "p": 0.636,
-    "win_p": 0.636,
-    "reasons": [
-     "opponent on a back-to-back"
-    ]
-   }
-  },
-  {
-   "id": "nhl:401893014",
-   "league": "nhl",
-   "emoji": "\ud83c\udfd2",
-   "h1": {
-    "team": "Panthers",
-    "p": 0.403,
-    "tie": 0.297,
-    "name": "1st period"
-   },
-   "sport": "NHL",
-   "season": "regular season",
-   "start": "2026-12-29T00:00Z",
-   "away": "Predators",
-   "home": "Panthers",
-   "why": "no_value",
-   "board": null,
-   "lean": {
-    "team": "Predators",
-    "opp": "Panthers",
-    "market": "spread",
-    "line": 1.5,
-    "odds": -175,
-    "p": 0.614,
-    "win_p": 0.395,
-    "reasons": []
+     "sharp money moving this way"
+    ],
+    "result": null
    }
   },
   {
    "id": "nhl:401893013",
    "league": "nhl",
    "emoji": "\ud83c\udfd2",
-   "h1": {
-    "team": "Sabres",
-    "p": 0.364,
-    "tie": 0.299,
-    "name": "1st period"
-   },
    "sport": "NHL",
    "season": "regular season",
    "start": "2026-12-29T00:00Z",
    "away": "Red Wings",
    "home": "Sabres",
+   "h1": null,
    "why": "on_board",
+   "done": false,
    "board": "play",
    "lean": {
     "team": "Red Wings",
     "opp": "Sabres",
-    "market": "spread",
-    "line": 1.5,
-    "odds": -238,
-    "p": 0.691,
-    "win_p": 0.472,
-    "reasons": []
+    "market": "ml",
+    "line": null,
+    "odds": 120,
+    "p": 0.441,
+    "win_p": 0.441,
+    "reasons": [
+     "opponent missing key players"
+    ],
+    "result": null
    }
   },
   {
@@ -710,7 +587,7 @@
    "emoji": "\ud83c\udfc0",
    "h1": {
     "team": "Tarleton St",
-    "p": 0.711,
+    "p": 0.706,
     "tie": 0.036,
     "name": "1st half"
    },
@@ -726,9 +603,9 @@
     "opp": "Tarleton St",
     "market": "spread",
     "line": 7.5,
-    "odds": -114,
+    "odds": -109,
     "p": 0.532,
-    "win_p": 0.208,
+    "win_p": 0.214,
     "reasons": [
      "sharp money moving this way",
      "they've lost 1 rotation man in the last three weeks - Brett Freeman (22 minutes a game)"
@@ -741,7 +618,7 @@
    "emoji": "\ud83c\udfc8",
    "h1": {
     "team": "Lions",
-    "p": 0.654,
+    "p": 0.655,
     "tie": 0.035,
     "name": "1st half"
    },
@@ -804,7 +681,7 @@
    "emoji": "\ud83c\udfc0",
    "h1": {
     "team": "Suns",
-    "p": 0.642,
+    "p": 0.638,
     "tie": 0.034,
     "name": "1st half"
    },
@@ -822,7 +699,7 @@
     "line": -9.5,
     "odds": -107,
     "p": 0.5,
-    "win_p": 0.732,
+    "win_p": 0.726,
     "reasons": [
      "the stronger team",
      "opponent on a back-to-back"
@@ -882,7 +759,7 @@
     "opp": "Washington",
     "market": "spread",
     "line": 16.5,
-    "odds": -118,
+    "odds": -113,
     "p": 0.532,
     "win_p": 0.061,
     "reasons": []
@@ -894,8 +771,8 @@
    "emoji": "\ud83c\udfc0",
    "h1": {
     "team": "Nuggets",
-    "p": 0.579,
-    "tie": 0.036,
+    "p": 0.586,
+    "tie": 0.035,
     "name": "1st half"
    },
    "sport": "NBA",
@@ -910,12 +787,12 @@
     "opp": "Timberwolves",
     "market": "ml",
     "line": null,
-    "odds": -228,
-    "p": 0.644,
-    "win_p": 0.644,
+    "odds": -239,
+    "p": 0.653,
+    "win_p": 0.653,
     "reasons": [
      "the stronger team",
-     "altitude edge"
+     "sharp money moving this way"
     ]
    }
   },
