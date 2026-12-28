@@ -1,9 +1,9 @@
 {
- "at": "2026-12-28T12:35Z",
+ "at": "2026-12-28T14:07Z",
  "fixes": [],
  "problems": [],
  "ok": [
-  "live watcher fresh (20s)",
+  "live watcher fresh (5s)",
   "every finished pick graded",
   "scores route up (200)",
   "question box answers",
@@ -16,13 +16,18 @@
   "all 1 backup sources answering",
   "every live bet today saved",
   "every upcoming game has its real teams",
-  "studies ran 7h ago",
-  "simulator ran 5h ago",
-  "engine ran 40 min ago",
+  "studies ran 8h ago",
+  "simulator ran 7h ago",
+  "engine ran 7 min ago",
   "pacer running",
   "tennis slate on time"
  ],
  "history": [
+  {
+   "at": "2026-12-28T14:07Z",
+   "fixes": [],
+   "problems": []
+  },
   {
    "at": "2026-12-28T12:35Z",
    "fixes": [],
@@ -420,13 +425,6 @@
    "at": "2026-12-25T23:52Z",
    "fixes": [],
    "problems": []
-  },
-  {
-   "at": "2026-12-25T23:14Z",
-   "fixes": [],
-   "problems": [
-    "live board unreadable: HTTP Error 503: Backend.max_conn reached"
-   ]
   }
  ]
 }
