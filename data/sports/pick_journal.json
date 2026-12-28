@@ -15008,5 +15008,124 @@
   "score": "118-114",
   "margin": 4.0,
   "pnl_units": 0.75
+ },
+ {
+  "date": "2026-12-27",
+  "kind": "lock",
+  "lean": false,
+  "tier": "lock",
+  "league": "nfl",
+  "game_id": "nfl:401873153",
+  "team": "49ers",
+  "opp": "Chiefs",
+  "home": false,
+  "market": "ml",
+  "line": null,
+  "odds": -149,
+  "posted": "2026-12-27T16:00Z",
+  "price_says": 0.598,
+  "win_p": 0.6488745580431425,
+  "own_read": 0.654,
+  "weighed": 0.6536,
+  "dog_p": null,
+  "edge_own": 0.05052965924573849,
+  "near_lock": false,
+  "units": 0.5,
+  "reasons": [
+   "the stronger team",
+   "better QB play lately",
+   "better rested"
+  ],
+  "angles": {
+   "east_west": false,
+   "fades": [],
+   "go4_gap": -0.1156,
+   "last_margin": 10.0,
+   "last_pts": 31.0,
+   "neutral": false,
+   "record": [
+    13,
+    1
+   ],
+   "win_pct": 0.929,
+   "win_streak": 7
+  },
+  "injuries_seen": {},
+  "ours_out": [
+   "Dominick Puni (G)",
+   "Deommodore Lenoir (CB)",
+   "Mike Evans (WR)",
+   "Isaac Guerendo (RB)"
+  ],
+  "theirs_out": [
+   "Felix Anudike-Uzomah (DE)",
+   "Omarr Norman-Lott (DT)"
+  ],
+  "goalie_roles": null,
+  "public": "ride",
+  "close": -123,
+  "beat_close_pts": -4.7,
+  "result": "lost",
+  "score": "9-20",
+  "margin": -11.0,
+  "pnl_units": -0.5
+ },
+ {
+  "date": "2026-12-27",
+  "kind": "play",
+  "lean": false,
+  "tier": "value",
+  "league": "nfl",
+  "game_id": "nfl:401873152",
+  "team": "Titans",
+  "opp": "Raiders",
+  "home": false,
+  "market": "ml",
+  "line": null,
+  "odds": 131,
+  "posted": "2026-12-27T16:00Z",
+  "price_says": 0.433,
+  "win_p": 0.4341683433964789,
+  "own_read": 0.436,
+  "weighed": null,
+  "dog_p": null,
+  "edge_own": 0.007474846096477528,
+  "near_lock": false,
+  "units": 0.5,
+  "reasons": [
+   "opponent the more banged-up side: 2 regulars out to 1 for us"
+  ],
+  "angles": {
+   "east_west": false,
+   "fades": [],
+   "go4_gap": -0.0366,
+   "last_margin": 6.0,
+   "last_pts": 20.0,
+   "neutral": false,
+   "record": [
+    3,
+    11
+   ],
+   "win_pct": 0.214,
+   "win_streak": 1
+  },
+  "injuries_seen": {},
+  "ours_out": [
+   "John Franklin-Myers (DE)",
+   "Carnell Tate (WR)",
+   "Truman Jones (DE)"
+  ],
+  "theirs_out": [
+   "Jeremy Chinn (S)",
+   "Michael Mayer (TE)"
+  ],
+  "goalie_roles": null,
+  "public": "fade",
+  "close": 127,
+  "beat_close_pts": 0.8,
+  "result": "lost",
+  "score": "10-16",
+  "margin": -6.0,
+  "pnl_units": -0.5
  }
 ]
