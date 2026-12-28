@@ -25289,7 +25289,7 @@ def test_maxcol_1116_the_college_hoops_max_play_is_the_lock_test_on_the_weighed_
     opn = {"date": "2026-11-17", "kind": "dog", "status": "open", "lean": False, "max_play": True, "dec": 2.3, "american": 130,
            "legs": [{"league": "nhl", "odds": 130, "dec": 2.3, "market": "ml", "team": "Sharks", "p": 0.45, "edge": 0.03, "edge_own": 0.03}]}
     assert sports.best_rank(opn)[0] == -1 < sports.best_rank(mk(c))[0] == 0             # the ⭐: the hockey max play first
-    assert src_d.count('r[0].get("max_play") or r[0].get("ncaab_max")') == 2            # ONE 💎 line (record box + bankroll), both kinds
+    assert src_d.count('sports.max_label(r[0])') == 2            # ONE 💎 line (record box + bankroll), both kinds
     assert src_d.count("💎 max plays {mw}") == 1 and src_d.count('line("💎 Max plays"') == 1
     for line in list(sports.NCAAB_MAX_SAYS) + list(sdb.NCAAB_MAX_NOTE) + list(sdb.NCAAB_MAX_WHY):
         assert "biggest" not in line.lower(), line                                      # (2u is not the board's biggest bet - the hockey one is 3u)
@@ -39530,6 +39530,114 @@ def test_winners_1228_the_core_board_is_off_and_every_sport_picks_on_what_wins_f
     assert "dog_rank(c), c[\"edge\"]" in src.split("def make_board")[1].split("\ndef ")[0]
 
 
+def test_units_1228_every_max_play_is_3u_the_top_size_from_the_12_29_games_and_the_label_sits_only_where_the_3u_does():
+    """12/28 - 1u AND 2u PLAYS ON A REAL EDGE (results/studies/units_1228/; the owner, 12/28: "We should still have 1 and
+    2 unit plays but need to have an edge on good angle" + his direct order "Max play is 3 units"). From the 12/29
+    Pacific games (sports.MAX_3U_FROM, None = off): (1) ANY play labeled 💎 MAX PLAY is 3u - the hockey max play (2u
+    since 11/25) and the college hoops max play (2u) - STAMPED at the post (pk["max_3u"]), a posted pick keeps its
+    units; (2) 3u is the top size on the board (the 5u cap is gone for picks dated from here); (3) the label sits only
+    where the 3u does - never on a hockey Dog a 12/22 cap holds (+200 or longer, the raw own read 6c+ over the price:
+    it posts as the Dog at its own size), never on a college hoops favorite with a team under 10 games (its 1u, no
+    💎), never shown on a max play the no-second-source cap holds to 1u. No other spot earned the label; the 1u / 2u
+    tiers stand."""
+    import sports_dashboard as sdb
+    keep = sports.MAX_3U_FROM
+    sports.MAX_3U_FROM = "2026-12-29"
+    try:
+        assert sports.MAX_3U_UNITS == 3.0 == sports.TOP_UNITS_1229 and sports.UNIT_MAX == 5
+        assert sports.max_play_units("2026-12-28") == 2.0 and sports.max_play_units("2026-12-29") == 3.0
+        assert sports.top_units("2026-12-28") == 5 and sports.top_units("2026-12-29") == 3.0
+
+        def leg(odds=128, score=8.63, own_gap=1.0, start="2026-12-30T03:00Z", team="Blackhawks"):
+            d = sports._dec(odds)
+            pm = 1 / d - 0.02
+            return {"league": "nhl", "market": "ml", "odds": odds, "dec": d, "p": pm + 0.01, "p_market": pm, "edge": (pm + 0.01) * d - 1,
+                    "edge_own": (pm + own_gap / 100) * d - 1, "dog_p": round(pm + score / 100, 4), "dog_score": score,
+                    "rested_vs_b2b": True, "team": team, "opp": "Wild", "game_id": f"nhl:{team}", "side": "away", "start": start,
+                    "reasons": ["r"], "waiting": [], "trap": False}
+
+        def pk(l, day="2026-12-29", **kw):
+            return {"kind": "dog", "date": day, "status": "open", "lean": False, "legs": [l], "dec": l["dec"], "american": l["odds"], **kw}
+        # (1) THE HOCKEY MAX PLAY: 3u, stamped at the post, any price under +200; it is still the engine's best pick first
+        a = pk(leg())
+        assert sports.units_for(a) == 2.0                                          # the short Dog's own size before the label
+        assert sports.mark_max([a], [a], "2026-12-29") is a and a["max_play"] is True and a["max_3u"] is True
+        assert sports.units_for(a) == 3.0 and sports.max_label(a) and sports.sizing_check([a]) == [] and sports.best_rank(a)[0] == -1
+        b = pk(leg(odds=170))
+        assert sports.units_for(b) == 0.5 and sports.mark_max([b], [b], "2026-12-29") is b and sports.units_for(b) == 3.0
+        assert sports.mark_audit_1222([a, b], "2026-12-29") == [] and sports.units_for(a) == 3.0 == sports.units_for(b)   # no cap on either
+        # a posted pick keeps its units: a max play dated before 12/29 has no stamp and stays 2u (3u before 11/25)
+        old = pk(leg(start="2026-12-29T03:00Z"), day="2026-12-28")
+        assert sports.mark_max([old], [old], "2026-12-28") is old and not old.get("max_3u") and sports.units_for(old) == 2.0 and sports.max_label(old)
+        assert sports.units_for({**pk(leg(start="2026-11-20T02:00Z"), day="2026-11-19"), "max_play": True}) == 3.0
+        assert sports.units_for({**pk(leg(start="2026-11-29T02:00Z"), day="2026-11-28"), "max_play": True, "status": "lost", "units": 2.0}) == 2.0
+        assert sports.units_for({**a, "status": "won", "units": 3.0}) == 3.0
+        assert sports.units_for({**pk(leg()), "max_3u": True}) == 2.0               # a stamp with no max-play tag is nothing
+        # (3) THE LABEL NEVER SITS ON A PLAY A 12/22 CAP HOLDS: the Dog posts at its own (capped) size, no label
+        long_ = pk(leg(odds=205))
+        assert sports.max_play_leg(long_["legs"][0]) and sports.mark_max([long_], [long_], "2026-12-29") is None
+        assert not long_.get("max_play") and not long_.get("max_3u") and sports.units_for(long_) == 0.5 and not sports.max_label(long_)
+        loved = pk(leg(own_gap=5.0))                                               # the raw own read 6c+ over the price
+        assert loved["legs"][0]["edge_own"] >= sports.OWN_GAP_CAP and sports.mark_max([loved], [loved], "2026-12-29") is None
+        assert sports.mark_audit_1222([loved], "2026-12-29") == [loved] and sports.units_for(loved) == 0.5 and not sports.max_label(loved)
+        assert sports.mark_max([pk(leg(odds=205), day="2026-12-28")], [], "2026-12-28") is not None      # (before 12/29: as it was)
+        # ...and a max play whose price no second source lists (the 1u cap) shows no label - it is a 1u bet
+        solo = pk(leg(team="Kraken"))
+        assert sports.mark_max([solo], [solo], "2026-12-29") is solo
+        assert sports.mark_solo_price(solo, solo["legs"][0], {"ok": None, "why": "no second source lists this game"}, {"nhl": 1}) is True
+        assert sports.units_for(solo) == 1.0 and not sports.max_label(solo) and sports.sizing_check([solo]) == []
+        # THE COLLEGE HOOPS MAX PLAY: 3u with both teams 10+ games in, stamped at the post; under 10 its 1u and no 💎
+        dec = sd.decimal(-140)
+
+        def fav(**kw):
+            c = {"game_id": "ncaab:m1", "league": "ncaab", "side": "home", "team": "Drexel", "opp": "Delaware", "home": True,
+                 "start": "2026-12-30T03:00Z", "reasons": ["the stronger team"], "market": "ml", "line": None, "odds": -140, "dec": dec,
+                 "p": 0.575, "p_market": 0.57, "edge": 0.575 * dec - 1, "edge_own": 0.572 * dec - 1, "w_p": 0.595,
+                 "games_in": 19, "opp_games_in": 20, "trap": False}
+            c.update(kw)
+            return c
+        mk = lambda l, kind="play", day="2026-12-29", **kw: {"date": day, "kind": kind, "status": "open", "lean": False, "dec": l["dec"],   # noqa: E731
+                                                              "american": l["odds"], "legs": [l], "ncaab_max": {"read": l.get("w_p")}, **kw}
+        for kind in ("play", "lock"):
+            m = mk(fav(), kind)
+            assert sports.units_for(m) == 2.0 and sports.mark_max_3u(m, "2026-12-29") is True and m["max_3u"] is True
+            assert sports.units_for(m) == 3.0 and sports.max_label(m) and sports.sizing_check([m]) == []
+        early = mk(fav(games_in=7))
+        assert sports.mark_max_3u(early, "2026-12-29") is False and sports.units_for(early) == 1.0 and not sports.max_label(early)
+        was = mk(fav(start="2026-12-29T03:00Z"), day="2026-12-28")
+        assert sports.mark_max_3u(was, "2026-12-28") is False and sports.units_for(was) == 2.0 and sports.max_label(was)
+        up = mk(fav(), units_posted=2.0)                                           # a pick already up is never re-stamped
+        assert sports.mark_max_3u(up, "2026-12-29") is False and sports.units_for(up) == 2.0
+        # (2) 3u IS THE TOP SIZE: nothing dated from 12/29 sizes past it; the owner's own post and a graded pick keep theirs
+        big = {"kind": "lock", "date": "2026-10-20", "status": "open", "lean": False, "dec": sd.decimal(-125), "american": -125,
+               "legs": [{"league": "nfl", "market": "ml", "odds": -125, "dec": sd.decimal(-125), "p": 0.75, "edge": 0.75 * sd.decimal(-125) - 1,
+                         "edge_own": 0.75 * sd.decimal(-125) - 1, "team": "X", "game_id": "nfl:x", "side": "home", "start": "2026-10-20T20:00Z"}]}
+        assert sports.units_for(big) == 5                                          # (a 10/20 Lock by its read: the old 5u)
+        assert sports.units_for({**a, "units_posted": 4.0}) == 3.0
+        assert sports.units_for({**a, "owner_post": True, "units": 4.0}) == 4.0 and sports.units_for({**a, "status": "lost", "units": 4.0}) == 4.0
+        # the post stamps it and the page reads the label off the size
+        src = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "sports.py")).read()
+        assert src.count("mark_max_3u(pk, iso)") == 3 and 'pk["max_3u"] = True' in src
+        dsrc = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "sports_dashboard.py")).read()
+        assert "mx_ = sports.max_label(pk)" in dsrc and dsrc.count("sports.max_label(r[0])") == 2
+        kd = sdb._max_day
+        try:
+            sdb._max_day = lambda: "2026-12-29"
+            assert sdb.engine_weights()["the board"]["max play"].startswith("💎 3u") and "every max play is 3u" in sdb.engine_weights()["the board"]["max play"]
+        finally:
+            sdb._max_day = kd
+        note = sdb.max_note(a)
+        assert "3 units" in note or "biggest" in note or "strongest" in note
+        # the switch: None = the 11/25 sizes and the 5u cap again (a stamped pick keeps its stamp's 3u - the stamp decides)
+        sports.MAX_3U_FROM = None
+        n = pk(leg())
+        assert sports.mark_max([n], [n], "2026-12-29") is n and not n.get("max_3u") and sports.units_for(n) == 2.0 and sports.max_label(n)
+        assert sports.mark_max_3u(mk(fav()), "2026-12-29") is False and sports.top_units("2026-12-29") == 5
+        assert sports.units_for(a) == 3.0
+    finally:
+        sports.MAX_3U_FROM = keep
+
+
 if __name__ == "__main__":
     os.environ.pop("ODDS_API_KEY", None)                 # (11/2: tests never spend the owner's Odds API credits)
     import sports_http as _sh
@@ -39566,6 +39674,8 @@ if __name__ == "__main__":
     sports_starters.ON[0] = False
     sd.PRO_PAGE_FROM = None              # (12/28: never a real read of the pros' second injury source from a test)
     sd.PRO_PAGE_PATH = os.path.join(tempfile.mkdtemp(), "second_src.json")
+    sports.MAX_3U_FROM = None            # (12/28, the owner: "Max play is 3 units" - the older tests check the 2u max
+    #                                      plays / the 5u cap on whatever day they run; test_units_1228_* switches it on)
     sports.WINNERS_1228_FROM = None      # (12/28 PICK WINNERS: the older tests check the dog gates / the Lock as built
     #                                      before; test_winners_1228_* switch it on to the shipped date)
     sports.CORE_FROM = sports.FLOOR_FALLBACK_OFF_FROM = sports.OPP_OUT_SURE_FROM = None   # (12/27 THE PROFIT OVERHAUL:

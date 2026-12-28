@@ -466,7 +466,7 @@ def unit_record(picks, today=None, early=None):
     bw, bl, bnet, bbet = sum(r[2] > 0 for r in br), sum(r[2] < 0 for r in br), sum(r[2] for r in br), sum(r[1] for r in br)
     best = (f'<div class="ovr-s">⭐ engine\'s best picks {bw}-{bl} · {"+" if bnet >= 0 else "-"}{abs(bnet):.1f} units · ROI {bnet / bbet:+.0%}</div>'
             if bw + bl else "")
-    mr = [r for r in rows if r[0].get("max_play") or r[0].get("ncaab_max")]   # 💎 the max plays (11/16): ONE line, both kinds -
+    mr = [r for r in rows if sports.max_label(r[0])]         # 💎 the max plays (11/16): ONE line, both kinds -
     #                                                          the 3u hockey Dog spot and the 2u college hoops favorite
     mw, ml_, mnet, mbet = sum(r[2] > 0 for r in mr), sum(r[2] < 0 for r in mr), sum(r[2] for r in mr), sum(r[1] for r in mr)
     if mw + ml_:
@@ -499,7 +499,7 @@ def units_box(picks, today=None):
     out = (line("Overall", rows, "unr unh") + line("Today", [r for r in rows if r[0]["date"] == today])
            + line("Last 7 days", [r for r in rows if r[0]["date"] >= wk])
            + line("⭐ Engine's best picks", [r for r in rows if r[0].get("best")])   # (11/4: its own line, counted once at its raised units)
-           + line("💎 Max plays", [r for r in rows if r[0].get("max_play") or r[0].get("ncaab_max")])   # (11/16: one line - the 3u hockey Dog spot + the 2u college hoops max play)
+           + line("💎 Max plays", [r for r in rows if sports.max_label(r[0])])   # (11/16: one line - the 3u hockey Dog spot + the 2u college hoops max play)
            + "".join(line(k, [r for r in rows if tier(r) == t]) for t, k in    # by kind of pick (the owner, 9/30: the
                      (("early", "⏰ Early value plays"), ("lock", "🔒 Locks"), ("value", "🔥 Value plays"))))   # Dog of the Day is a value play)
     #   (10/18, the owner: three rows only - "it's value or lock or early play": no leans row, the 🔍 plays are value plays)
@@ -685,7 +685,11 @@ def engine_weights():
                                   f"favorite played last night and the dog score is {sports.MAX_PLAY_SCORE:g}+ (several "
                                   "things agreeing, never one factor); a label on the Dog, never an extra pick; about 17 a "
                                   f"hockey season; off at {sports.MAX_PLAY_QUIT[0]} graded under "
-                                  f"{round(sports.MAX_PLAY_QUIT[1] * 100)}% won (11/16)",
+                                  f"{round(sports.MAX_PLAY_QUIT[1] * 100)}% won (11/16)"
+                                  + (f"; the college hoops max play (a 56%+ favorite -150..-101, both teams 10+ games in) is "
+                                     f"{sports.MAX_3U_UNITS:g}u too - every max play is {sports.MAX_3U_UNITS:g}u, the top size on "
+                                     "the board, and the label never sits on a play a size cap holds (the owner, 12/28)"
+                                     if sports.max_3u(_max_day()) else ""),
                       "leans": ("NONE - the engine posts no leans and keeps no leans record (the owner, 11/16: "
                                 "leans out of existence); every pick on the board carries units" if sports.LEANS_GONE else
                                 "who-wins calls, NO UNITS - ever (the owner, 10/2); no college favorite lean at "
@@ -1474,14 +1478,16 @@ def _pick_card(kind, pk):
     if kind == "lock" and len(pk["legs"]) == 1 and pk["legs"][0].get("near_price") and not pk.get("lean"):
         label = "LOCK"                                       # (the owner, 10/2: not the Lock of the Day - just a Lock,
         backup = '<div class="slate-note backup-note">' + _rot(spin, BACKUP_LOCK) + '</div>\n'   # its own box above)
-    if pk.get("max_play") and not pk.get("lean"):            # 💎 THE MAX PLAY (11/16 - the owner: "one pick with like 3-4
+    mx_ = sports.max_label(pk)                               # 💎 12/28, the owner: "Max play is 3 units" - from the 12/29
+    #                                                          games the label shows only on a play that carries the 3u
+    if pk.get("max_play") and mx_:                           # 💎 THE MAX PLAY (11/16 - the owner: "one pick with like 3-4
         label = f"{label} · 💎 MAX PLAY"                     # units on it ... they pick their spots"): a label on the Dog -
         backup += '<div class="slate-note best-note max-note">' + max_note(pk, spin) + '</div>\n'   # it says the ⭐ too
     elif pk.get("best") and not pk.get("lean"):              # ⭐ THE ENGINE'S BEST PICK (the owner, 11/4): a label on the
         label = f"{label} · ⭐ ENGINE'S BEST PICK"            # day's best unit play, 1u at least - its own kind stays
         if not pk.get("ncaab_max"):                          # (💎 11/16: a college max play's own note says it - one box, not two)
             backup += '<div class="slate-note best-note">' + _rot(spin, best_note(pk)) + '</div>\n'
-    if pk.get("ncaab_max") and not pk.get("max_play") and not pk.get("lean"):   # 💎 THE COLLEGE HOOPS MAX PLAY (11/16): the
+    if pk.get("ncaab_max") and not pk.get("max_play") and mx_:   # 💎 THE COLLEGE HOOPS MAX PLAY (11/16): the
         label = f"{label} · 💎 MAX PLAY"                      # favorite the engine waits for - 2u, the same 💎 record line
         backup += '<div class="slate-note best-note max-note">' + _rot(spin, NCAAB_MAX_NOTE) + '</div>\n'
     return backup + f"""<section class="pk {pk["status"]}" style="--c1:{c1};--c2:{c2}">

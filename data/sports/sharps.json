@@ -17,16 +17,16 @@
   },
   "nhl": {
    "old": {
-    "n": 106,
-    "won": 0.5377,
-    "close": 0.4435,
-    "roi_close": 0.1432
+    "n": 110,
+    "won": 0.5273,
+    "close": 0.4424,
+    "roi_close": 0.1232
    },
    "new": {
-    "n": 240,
-    "won": 0.4042,
-    "close": 0.4385,
-    "roi_close": -0.1215
+    "n": 239,
+    "won": 0.4017,
+    "close": 0.4393,
+    "roi_close": -0.1287
    },
    "proven": false
   },
@@ -34,23 +34,23 @@
    "old": {
     "n": 260,
     "won": 0.35,
-    "close": 0.3664,
+    "close": 0.3655,
     "roi_close": -0.104
    },
    "new": {
-    "n": 401,
-    "won": 0.3466,
-    "close": 0.3657,
-    "roi_close": -0.1133
+    "n": 402,
+    "won": 0.3458,
+    "close": 0.3653,
+    "roi_close": -0.114
    },
    "proven": false
   },
   "nfl": {
    "old": {
-    "n": 90,
-    "won": 0.4,
-    "close": 0.3644,
-    "roi_close": 0.0179
+    "n": 92,
+    "won": 0.3913,
+    "close": 0.3675,
+    "roi_close": -0.0043
    },
    "new": {
     "n": 91,
@@ -58,7 +58,7 @@
     "close": 0.3754,
     "roi_close": 0.084
    },
-   "proven": true
+   "proven": false
   },
   "ncaab": {
    "old": {
@@ -91,7 +91,5 @@
    "proven": false
   }
  },
- "proven": [
-  "nfl"
- ]
+ "proven": []
 }
