@@ -1,6 +1,6 @@
 {
  "_meta": {
-  "at": "2026-12-29T21:33Z",
+  "at": "2026-12-29T23:32Z",
   "expected_false_positives": 0.136,
   "game_flags": {
    "conf": "same conference, not the division",
@@ -17,7 +17,7 @@
   "null_sims": 3,
   "p_luck": 0.00023262907903552504,
   "refs": "officials.json loaded",
-  "secs": 21.0,
+  "secs": 34.3,
   "team_flags": {
    "bowl5": "college football team at 5 wins going for bowl-eligible 6",
    "clinched": "late season, playoff spot clinched",
@@ -4543,7 +4543,7 @@
    "trip2000|ml|fade"
   ],
   "confirmed": [],
-  "games": 61901,
+  "games": 61903,
   "killed": [],
   "proven": [],
   "shifts": {}
@@ -5151,124 +5151,124 @@
     "z_edge": -0.19
    },
    "nonconf|ml|dog": {
-    "edge": 0.0009,
-    "n": 2495,
+    "edge": 0.0008,
+    "n": 2496,
     "n_new": 1248,
-    "n_old": 1247,
-    "roi": -0.1812,
+    "n_old": 1248,
+    "roi": -0.1815,
     "roi_new": -0.2792,
-    "roi_old": -0.0831,
+    "roi_old": -0.0838,
     "tested": true,
-    "z": -4.13,
-    "z_edge": 0.11
+    "z": -4.14,
+    "z_edge": 0.1
    },
    "nonconf|ml|fav": {
-    "edge": -0.0009,
-    "n": 2495,
+    "edge": -0.0008,
+    "n": 2496,
     "n_new": 1248,
-    "n_old": 1247,
-    "roi": -0.045,
-    "roi_new": -0.0238,
-    "roi_old": -0.0662,
+    "n_old": 1248,
+    "roi": -0.0449,
+    "roi_new": -0.0241,
+    "roi_old": -0.0657,
     "tested": true,
     "z": -4.09,
-    "z_edge": -0.11
+    "z_edge": -0.1
    },
    "nonconf|ml|home": {
     "edge": 0.0139,
-    "n": 2504,
-    "n_new": 1252,
+    "n": 2505,
+    "n_new": 1253,
     "n_old": 1252,
     "roi": -0.0004,
-    "roi_new": -0.0396,
+    "roi_new": -0.0395,
     "roi_old": 0.0388,
     "tested": true,
-    "z": -0.02,
-    "z_edge": 1.83
+    "z": -0.01,
+    "z_edge": 1.84
    },
    "nonconf|ml|road": {
     "edge": -0.0139,
-    "n": 2504,
-    "n_new": 1252,
+    "n": 2505,
+    "n_new": 1253,
     "n_old": 1252,
-    "roi": -0.2252,
-    "roi_new": -0.2627,
+    "roi": -0.2255,
+    "roi_new": -0.2633,
     "roi_old": -0.1878,
     "tested": true,
-    "z": -6.07,
-    "z_edge": -1.83
+    "z": -6.08,
+    "z_edge": -1.84
    },
    "nonconf|spread|dog": {
-    "edge": -0.0008,
-    "n": 2459,
+    "edge": -0.0006,
+    "n": 2460,
     "n_new": 1230,
-    "n_old": 1229,
-    "roi": -0.0476,
-    "roi_new": -0.0556,
-    "roi_old": -0.0396,
+    "n_old": 1230,
+    "roi": -0.0473,
+    "roi_new": -0.0557,
+    "roi_old": -0.0388,
     "tested": true,
-    "z": -2.47,
-    "z_edge": -0.08
+    "z": -2.45,
+    "z_edge": -0.06
    },
    "nonconf|spread|fav": {
-    "edge": 0.0008,
-    "n": 2459,
+    "edge": 0.0006,
+    "n": 2460,
     "n_new": 1230,
-    "n_old": 1229,
-    "roi": -0.0443,
+    "n_old": 1230,
+    "roi": -0.0447,
     "roi_new": -0.0374,
-    "roi_old": -0.0513,
+    "roi_old": -0.0521,
     "tested": true,
-    "z": -2.3,
-    "z_edge": 0.08
+    "z": -2.32,
+    "z_edge": 0.06
    },
    "nonconf|spread|home": {
-    "edge": 0.0008,
-    "n": 2468,
-    "n_new": 1234,
+    "edge": 0.0006,
+    "n": 2469,
+    "n_new": 1235,
     "n_old": 1234,
-    "roi": -0.0444,
-    "roi_new": -0.065,
+    "roi": -0.0448,
+    "roi_new": -0.0658,
     "roi_old": -0.0237,
     "tested": true,
-    "z": -2.31,
-    "z_edge": 0.08
+    "z": -2.33,
+    "z_edge": 0.06
    },
    "nonconf|spread|road": {
-    "edge": -0.0008,
-    "n": 2468,
-    "n_new": 1234,
+    "edge": -0.0006,
+    "n": 2469,
+    "n_new": 1235,
     "n_old": 1234,
-    "roi": -0.0475,
-    "roi_new": -0.0279,
+    "roi": -0.0472,
+    "roi_new": -0.0272,
     "roi_old": -0.0672,
     "tested": true,
-    "z": -2.47,
-    "z_edge": -0.08
+    "z": -2.45,
+    "z_edge": -0.06
    },
    "nonconf|total|over": {
-    "edge": -0.0017,
-    "n": 2428,
-    "n_new": 1214,
+    "edge": -0.0015,
+    "n": 2429,
+    "n_new": 1215,
     "n_old": 1214,
-    "roi": -0.0492,
-    "roi_new": -0.0354,
+    "roi": -0.0489,
+    "roi_new": -0.0346,
     "roi_old": -0.0631,
     "tested": true,
-    "z": -2.54,
-    "z_edge": -0.17
+    "z": -2.52,
+    "z_edge": -0.15
    },
    "nonconf|total|under": {
-    "edge": 0.0017,
-    "n": 2428,
-    "n_new": 1214,
+    "edge": 0.0015,
+    "n": 2429,
+    "n_new": 1215,
     "n_old": 1214,
-    "roi": -0.0426,
-    "roi_new": -0.0573,
+    "roi": -0.043,
+    "roi_new": -0.058,
     "roi_old": -0.0279,
     "tested": true,
-    "z": -2.2,
-    "z_edge": 0.17
+    "z": -2.22,
+    "z_edge": 0.15
    },
    "out_dome|ml|fade": {
     "edge": 0.0754,
@@ -5637,7 +5637,7 @@
    "rival|spread|road"
   ],
   "confirmed": [],
-  "games": 10663,
+  "games": 10664,
   "killed": [],
   "proven": [],
   "shifts": {}
