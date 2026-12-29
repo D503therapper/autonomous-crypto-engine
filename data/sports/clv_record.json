@@ -1,16 +1,16 @@
 {
  "all": {
-  "n": 239,
-  "beat": 91,
+  "n": 241,
+  "beat": 92,
   "same": 88,
-  "worse": 60,
+  "worse": 61,
   "avg_pts": 0.37
  },
  "unit_plays": {
-  "n": 239,
-  "beat": 91,
+  "n": 241,
+  "beat": 92,
   "same": 88,
-  "worse": 60,
+  "worse": 61,
   "avg_pts": 0.37
  },
  "by_kind": {
@@ -29,10 +29,10 @@
    "avg_pts": 0.66
   },
   "play": {
-   "n": 169,
-   "beat": 67,
+   "n": 171,
+   "beat": 68,
    "same": 62,
-   "worse": 40,
+   "worse": 41,
    "avg_pts": 0.41
   },
   "solo": {
@@ -80,11 +80,11 @@
    "avg_pts": 0.18
   },
   "nhl": {
-   "n": 74,
-   "beat": 27,
+   "n": 76,
+   "beat": 28,
    "same": 29,
-   "worse": 18,
-   "avg_pts": 0.35
+   "worse": 19,
+   "avg_pts": 0.36
   }
  },
  "lock_by_size": {
@@ -3757,6 +3757,34 @@
    "pts": 1.0,
    "units": 0.5,
    "result": "lost"
+  },
+  {
+   "date": "2026-12-28",
+   "kind": "play",
+   "lean": false,
+   "league": "nhl",
+   "team": "Lightning",
+   "market": "ml",
+   "line": null,
+   "odds": 180,
+   "close": 195,
+   "pts": -1.8,
+   "units": 0.5,
+   "result": "lost"
+  },
+  {
+   "date": "2026-12-28",
+   "kind": "play",
+   "lean": false,
+   "league": "nhl",
+   "team": "Red Wings",
+   "market": "ml",
+   "line": null,
+   "odds": 120,
+   "close": 105,
+   "pts": 3.3,
+   "units": 0.5,
+   "result": "won"
   }
  ]
 }

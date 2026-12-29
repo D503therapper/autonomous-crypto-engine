@@ -15206,5 +15206,118 @@
   "score": "97-104",
   "margin": -7.0,
   "pnl_units": -0.5
+ },
+ {
+  "date": "2026-12-28",
+  "kind": "play",
+  "lean": false,
+  "tier": "value",
+  "league": "nhl",
+  "game_id": "nhl:401893016",
+  "team": "Lightning",
+  "opp": "Hurricanes",
+  "home": false,
+  "market": "ml",
+  "line": null,
+  "odds": 180,
+  "posted": "2026-12-28T16:00Z",
+  "price_says": 0.357,
+  "win_p": 0.34669577560175624,
+  "own_read": 0.347,
+  "weighed": null,
+  "dog_p": null,
+  "edge_own": -0.02925182831508255,
+  "near_lock": false,
+  "units": 0.5,
+  "reasons": [
+   "sharp money moving this way"
+  ],
+  "angles": [
+   "G_hot:2",
+   "m_common:1",
+   "f_theirL:3",
+   "f_pdo:2",
+   "bottom_floor:2",
+   "fill_star:0",
+   "deep_late:1"
+  ],
+  "injuries_seen": {},
+  "ours_out": [
+   "Yanni Gourde (C)"
+  ],
+  "theirs_out": [],
+  "goalie_roles": {
+   "ours_is_1": null,
+   "theirs_is_1": null
+  },
+  "public": "fade",
+  "close": 195,
+  "beat_close_pts": -1.8,
+  "result": "lost",
+  "score": "2-6",
+  "margin": -4.0,
+  "pnl_units": -0.5
+ },
+ {
+  "date": "2026-12-28",
+  "kind": "play",
+  "lean": false,
+  "tier": "value",
+  "league": "nhl",
+  "game_id": "nhl:401893013",
+  "team": "Red Wings",
+  "opp": "Sabres",
+  "home": false,
+  "market": "ml",
+  "line": null,
+  "odds": 120,
+  "posted": "2026-12-28T16:21Z",
+  "price_says": 0.455,
+  "win_p": 0.44085404620473145,
+  "own_read": 0.441,
+  "weighed": null,
+  "dog_p": null,
+  "edge_own": -0.028846515503799464,
+  "near_lock": false,
+  "units": 0.5,
+  "reasons": [
+   "opponent missing key players"
+  ],
+  "angles": [
+   "G_hot:2",
+   "keyout:1",
+   "w_hurt:36",
+   "sell_shots:2",
+   "sell_pp:2",
+   "m_thin:0",
+   "m_rout:1",
+   "f_pdo:1",
+   "bottom_floor:3",
+   "fill_star:0",
+   "fill_d:1",
+   "deep_late:2",
+   "deep_big:0",
+   "deep_start_t:1",
+   "deep_romp:2"
+  ],
+  "injuries_seen": {
+   "Ukko-Pekka Luukkonen (Sabres G)": "Out"
+  },
+  "ours_out": [],
+  "theirs_out": [
+   "Ukko-Pekka Luukkonen (G)",
+   "Josh Norris (C)"
+  ],
+  "goalie_roles": {
+   "ours_is_1": null,
+   "theirs_is_1": true
+  },
+  "public": "fade",
+  "close": 105,
+  "beat_close_pts": 3.3,
+  "result": "won",
+  "score": "6-2",
+  "margin": 4.0,
+  "pnl_units": 0.6
  }
 ]

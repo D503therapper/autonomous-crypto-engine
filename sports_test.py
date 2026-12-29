@@ -30752,7 +30752,7 @@ def test_cards_1122_a_hockey_card_says_the_shots_and_the_power_play_as_counts():
         assert (pt["shots"], pt["o_shots"], pt["o_ppg"], pt["o_ppo"]) == (200, 248, 8, 32), pt
         made = {k: (ways, r) for k, ways, r, _ in cs.hockey_lines("Capitals", "Senators", pu, pt, leg0)}
         assert "outshoot teams by 5" in made["shots"][0][0] and "outshot by 6" in made["shots"][0][0], made["shots"]
-        assert "16 of 32 power plays" in made["pp"][0][0] and "8 goals on 32 kills" in made["pp"][0][0], made["pp"]
+        assert "16 of 32 power plays" in made["pp"][0][0] and "8 goals on 32 times shorthanded" in made["pp"][0][0], made["pp"]
         assert not any("%" in w for ways, _ in made.values() for w in ways)                  # counts, never a rate
         assert cs.hockey_lines("Senators", "Capitals", pt, pu, leg0) == []                   # nothing argues for the other side
         leg, facts, page = fx.card(leg0)
@@ -39869,6 +39869,17 @@ def test_weekly_1228_at_its_judge_the_nba_floor_goes_to_the_dogs_gate_never_off_
     finally:
         sports.NBA_FLOOR_JUDGE_GATE_FROM, sl.WEEKLY_1228_FROM = keep
 
+
+
+def test_daily_1229_board_check_a_power_play_line_says_times_shorthanded_never_goals_on_kills():
+    """12/29 board check - the Flames -125 card: "Sharks gave up 41 power-play goals on 141 kills this year" - a kill
+    is a power play they got through, so 'goals on kills' reads like nonsense. The ⚡ lines say times shorthanded."""
+    import sports_card_sell as cs
+    src = open("sports_card_sell.py", encoding="utf-8").read()
+    assert " kills this year" not in src and " kills.\"" not in src and " kills for {them}" not in src
+    assert src.count("times shorthanded") >= 4
+    assert cs.stat_of("⚡ 41 goals against on 141 times shorthanded for Sharks this year. That penalty kill is leaking.") == "power play"
+    assert cs.stat_of("⚡ Sharks gave up 41 power-play goals on 141 times shorthanded this year.") == "power play"
 
 if __name__ == "__main__":
     os.environ.pop("ODDS_API_KEY", None)                 # (11/2: tests never spend the owner's Odds API credits)
