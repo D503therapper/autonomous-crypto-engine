@@ -58098,6 +58098,11 @@
     ],
     "day_game_me": false,
     "dec": 2.8,
+    "decider": {
+     "s": "6-2",
+     "type": "blowout",
+     "win": "home"
+    },
     "dog_ctx": {
      "cw5": 0,
      "hits_top": true,
@@ -58124,6 +58129,10 @@
     "fired_on": null,
     "first_timer": false,
     "floor_score": 2.42,
+    "flow": {
+     "a": "0,1,1",
+     "h": "2,3,1"
+    },
     "form_state": [
      -3.0,
      -3,
@@ -58226,10 +58235,12 @@
      "Yanni Gourde": "out"
     },
     "rested_vs_b2b": false,
-    "result": null,
+    "result": "lost",
     "revenge": false,
     "road_opener": false,
+    "score": "Lightning 2 @ Hurricanes 6",
     "season_games": null,
+    "settled": "2026-12-29T02:42Z",
     "shelled": true,
     "side": "away",
     "sold": [],
@@ -58257,12 +58268,14 @@
    }
   ],
   "p_hit": 0.3467,
-  "pnl": 0.0,
+  "pnl": -100.0,
   "posted": "2026-12-28T16:00Z",
   "round": 1,
+  "settled": "2026-12-29T02:42Z",
   "stake": 100.0,
-  "status": "open",
-  "tier": "value"
+  "status": "lost",
+  "tier": "value",
+  "units": 0.5
  },
  {
   "american": 120,
