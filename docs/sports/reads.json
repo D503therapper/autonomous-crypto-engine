@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-28T23:49Z",
+ "updated": "2026-12-29T00:06Z",
  "games": [
   {
    "id": "ncaab:401926823",
@@ -206,8 +206,8 @@
    "away": "Charleston So",
    "home": "Old Dominion",
    "h1": null,
-   "why": "started",
-   "done": false,
+   "why": "final",
+   "done": true,
    "board": null,
    "lean": null
   },
@@ -221,8 +221,8 @@
    "away": "Columbia (SC)",
    "home": "UNC Wilmington",
    "h1": null,
-   "why": "started",
-   "done": false,
+   "why": "final",
+   "done": true,
    "board": null,
    "lean": null
   },
@@ -251,8 +251,8 @@
    "away": "Evergreen",
    "home": "Portland",
    "h1": null,
-   "why": "started",
-   "done": false,
+   "why": "final",
+   "done": true,
    "board": null,
    "lean": null
   },
@@ -287,6 +287,51 @@
    "lean": null
   },
   {
+   "id": "ncaab:401928350",
+   "league": "ncaab",
+   "emoji": "\ud83c\udfc0",
+   "sport": "College Basketball",
+   "season": "regular season",
+   "start": "2026-12-29T00:00Z",
+   "away": "Columbia Int'l",
+   "home": "Presbyterian",
+   "h1": null,
+   "why": "started",
+   "done": false,
+   "board": null,
+   "lean": null
+  },
+  {
+   "id": "ncaab:401911400",
+   "league": "ncaab",
+   "emoji": "\ud83c\udfc0",
+   "sport": "College Basketball",
+   "season": "regular season",
+   "start": "2026-12-29T00:00Z",
+   "away": "Gardner-Webb",
+   "home": "Kentucky",
+   "h1": null,
+   "why": "started",
+   "done": false,
+   "board": null,
+   "lean": null
+  },
+  {
+   "id": "ncaab:401921041",
+   "league": "ncaab",
+   "emoji": "\ud83c\udfc0",
+   "sport": "College Basketball",
+   "season": "regular season",
+   "start": "2026-12-29T00:00Z",
+   "away": "Jackson St",
+   "home": "Ole Miss",
+   "h1": null,
+   "why": "started",
+   "done": false,
+   "board": null,
+   "lean": null
+  },
+  {
    "id": "nhl:401893016",
    "league": "nhl",
    "emoji": "\ud83c\udfd2",
@@ -314,6 +359,51 @@
    }
   },
   {
+   "id": "ncaab:401930569",
+   "league": "ncaab",
+   "emoji": "\ud83c\udfc0",
+   "sport": "College Basketball",
+   "season": "regular season",
+   "start": "2026-12-29T00:00Z",
+   "away": "Mobile",
+   "home": "South Alabama",
+   "h1": null,
+   "why": "started",
+   "done": false,
+   "board": null,
+   "lean": null
+  },
+  {
+   "id": "ncaab:401929454",
+   "league": "ncaab",
+   "emoji": "\ud83c\udfc0",
+   "sport": "College Basketball",
+   "season": "regular season",
+   "start": "2026-12-29T00:00Z",
+   "away": "Notre Dame MD",
+   "home": "James Madison",
+   "h1": null,
+   "why": "started",
+   "done": false,
+   "board": null,
+   "lean": null
+  },
+  {
+   "id": "ncaab:401920421",
+   "league": "ncaab",
+   "emoji": "\ud83c\udfc0",
+   "sport": "College Basketball",
+   "season": "regular season",
+   "start": "2026-12-29T00:00Z",
+   "away": "Pfeiffer",
+   "home": "High Point",
+   "h1": null,
+   "why": "started",
+   "done": false,
+   "board": null,
+   "lean": null
+  },
+  {
    "id": "nhl:401893013",
    "league": "nhl",
    "emoji": "\ud83c\udfd2",
@@ -338,126 +428,6 @@
      "opponent missing key players"
     ],
     "result": null
-   }
-  },
-  {
-   "id": "ncaab:401906799",
-   "league": "ncaab",
-   "emoji": "\ud83c\udfc0",
-   "h1": {
-    "team": "Mississippi St",
-    "p": 0.887,
-    "tie": 0.02,
-    "name": "1st half"
-   },
-   "sport": "College Basketball",
-   "season": "regular season",
-   "start": "2026-12-29T00:30Z",
-   "away": "Campbell",
-   "home": "Mississippi St",
-   "why": "coin_flip",
-   "board": null,
-   "lean": {
-    "team": "Campbell",
-    "opp": "Mississippi St",
-    "market": "spread",
-    "line": 18.5,
-    "odds": -109,
-    "p": 0.546,
-    "win_p": 0.046,
-    "reasons": []
-   }
-  },
-  {
-   "id": "ncaab:401921138",
-   "league": "ncaab",
-   "emoji": "\ud83c\udfc0",
-   "h1": {
-    "team": "Texas Tech",
-    "p": 0.941,
-    "tie": 0.012,
-    "name": "1st half"
-   },
-   "sport": "College Basketball",
-   "season": "regular season",
-   "start": "2026-12-29T00:30Z",
-   "away": "Miss Valley St",
-   "home": "Texas Tech",
-   "why": "coin_flip",
-   "board": null,
-   "lean": {
-    "team": "Miss Valley St",
-    "opp": "Texas Tech",
-    "market": "spread",
-    "line": 36.5,
-    "odds": -110,
-    "p": 0.513,
-    "win_p": 0.016,
-    "reasons": []
-   }
-  },
-  {
-   "id": "nba:401910207",
-   "league": "nba",
-   "emoji": "\ud83c\udfc0",
-   "h1": {
-    "team": "Raptors",
-    "p": 0.55,
-    "tie": 0.036,
-    "name": "1st half"
-   },
-   "sport": "NBA",
-   "season": "regular season",
-   "start": "2026-12-29T00:30Z",
-   "away": "Pelicans",
-   "home": "Raptors",
-   "why": "no_value",
-   "board": null,
-   "lean": {
-    "team": "Raptors",
-    "opp": "Pelicans",
-    "market": "ml",
-    "line": null,
-    "odds": -179,
-    "p": 0.602,
-    "win_p": 0.602,
-    "reasons": [
-     "the stronger team",
-     "wins inside - the glass / few 3s (beat its price 3 of 3 seasons)",
-     "they just lost Trey Murphy III (33.6 minutes a night) to another team - a team short a rotation man falls short of its number for about 10 games"
-    ]
-   }
-  },
-  {
-   "id": "ncaab:401917946",
-   "league": "ncaab",
-   "emoji": "\ud83c\udfc0",
-   "h1": {
-    "team": "C Arkansas",
-    "p": 0.849,
-    "tie": 0.024,
-    "name": "1st half"
-   },
-   "sport": "College Basketball",
-   "season": "regular season",
-   "start": "2026-12-29T00:30Z",
-   "away": "Stetson",
-   "home": "C Arkansas",
-   "why": "coin_flip",
-   "board": null,
-   "lean": {
-    "team": "C Arkansas",
-    "opp": "Stetson",
-    "market": "spread",
-    "line": -13.5,
-    "odds": -115,
-    "p": 0.521,
-    "win_p": 0.925,
-    "reasons": [
-     "the stronger team",
-     "sharp money moving this way",
-     "their top scorer Collin Kuhl (18.1 a game) is in his second game back after sitting 3 - the books price him all the way back and that side came up short 5 of 5 seasons (-25% against the number)"
-    ]
    }
   },
   {
