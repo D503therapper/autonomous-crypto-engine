@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-29T02:46Z",
+ "updated": "2026-12-29T02:48Z",
  "games": [
   {
    "id": "ncaab:401926823",
@@ -444,7 +444,7 @@
    "home": "Sabres",
    "h1": null,
    "why": "on_board",
-   "done": false,
+   "done": true,
    "board": "play",
    "lean": {
     "team": "Red Wings",
@@ -457,7 +457,7 @@
     "reasons": [
      "opponent missing key players"
     ],
-    "result": null
+    "result": "won"
    }
   },
   {
@@ -560,8 +560,8 @@
    "away": "Brescia",
    "home": "S Indiana",
    "h1": null,
-   "why": "started",
-   "done": false,
+   "why": "final",
+   "done": true,
    "board": null,
    "lean": null
   },
@@ -1541,8 +1541,8 @@
    "emoji": "\ud83c\udfd2",
    "h1": {
     "team": "Rangers",
-    "p": 0.39,
-    "tie": 0.298,
+    "p": 0.406,
+    "tie": 0.296,
     "name": "1st period"
    },
    "sport": "NHL",
@@ -1550,17 +1550,20 @@
    "start": "2026-12-30T00:00Z",
    "away": "Red Wings",
    "home": "Rangers",
-   "why": "no_value",
+   "why": "tight",
    "board": null,
    "lean": {
-    "team": "Red Wings",
-    "opp": "Rangers",
-    "market": "spread",
-    "line": 1.5,
-    "odds": -198,
-    "p": 0.641,
-    "win_p": 0.422,
-    "reasons": []
+    "team": "Rangers",
+    "opp": "Red Wings",
+    "market": "ml",
+    "line": null,
+    "odds": -155,
+    "p": 0.616,
+    "win_p": 0.616,
+    "reasons": [
+     "the stronger team",
+     "opponent on a back-to-back"
+    ]
    }
   },
   {
