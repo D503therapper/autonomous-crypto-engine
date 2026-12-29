@@ -1,0 +1,55 @@
+{'american': 180, 'date': '2026-12-28', 'dec': 2.8, 'floor': {'dog_score': 2.42, 'nba': False}, 'kind': 'play', 'lean': False, 'p_hit': 0.3467, 'pnl': -100.0, 'posted': '2026-12-28T16:00Z', 'round': 1, 'settled': '2026-12-29T02:42Z', 'stake': 100.0, 'status': 'lost', 'tier': 'value', 'units': 0.5}
+    team : "Lightning"
+    opp : "Hurricanes"
+    odds : 180
+    p : 0.34669577560175624
+    p_market : 0.3425247738043947
+    raw_own : 0.3129
+    reasons : ["sharp money moving this way"]
+    result : "lost"
+    why_line : "🥊 Give me Lightning: the Golden Knights spanked the Hurricanes 4-1 within their last 5 games."
+    hurt : []
+    outs : ["Yanni Gourde (C)"]
+    opp_outs : []
+    g_role_me : null
+    g_role_opp : null
+    floor_score : 2.42
+    rep_status : {"Yanni Gourde": "out"}
+    other keys: ['fresh', 'revenge']
+     fresh : ["🔄 Update: Sam O'Reilly is out for the Lightning too.", "🔄 Update: Brandon Hagel is out for the Lightning too.", "✅ Update: Andrei Vasilevskiy is confirmed in net for the Lightning.", "🔄 Update: Jake Guentzel is out for the Lightning too."]
+       | 🔁 Same opponent, two results - Lightning got a 2-1 win over the Canadiens (12/2); Hurricanes took a 2-1 loss to 'em (11/19).
+       | 🍀 Lightning been putting the puck on net - 292 shots their last 10. A team shooting that much is due.
+       | 🧱 Good luck scoring on Andrei Vasilevskiy if he goes again for the Lightning — a 0.938 save % (6 goals on 96 shots) over his last 3 starts.
+       | ⏱️ The third period, last 10 games: 11 goals for Lightning, 7 against.
+       | 💯 Nikita Kucherov has 7 points in Lightning's last 5 games.
+       | ✅ Bottom line: Lightning at +180. Thin edge - go light, half a unit.
+{'american': 120, 'date': '2026-12-28', 'dec': 2.2, 'floor': {'dog_score': 2.49, 'nba': False}, 'kind': 'play', 'lean': False, 'midday': True, 'p_hit': 0.4409, 'pnl': 120.0, 'posted': '2026-12-28T16:21Z', 'round': 1, 'settled': '2026-12-29T02:45Z', 'stake': 100.0, 'status': 'won', 'tier': 'value', 'units': 0.5}
+    team : "Red Wings"
+    opp : "Sabres"
+    odds : 120
+    p : 0.44085404620473145
+    p_market : 0.4365079365079365
+    raw_own : 0.405
+    reasons : ["opponent missing key players"]
+    result : "won"
+    why_line : "🚑 Riding Red Wings: the Sabres' starting goalie Ukko-Pekka Luukkonen isn't playing. We'll take the plus money on Red Wings."
+    hurt : []
+    outs : []
+    opp_outs : ["Ukko-Pekka Luukkonen (G)", "Josh Norris (C)"]
+    g_role_me : null
+    g_role_opp : true
+    floor_score : 2.49
+    rep_status : {"Josh Norris": "out", "Michael Brandsegg-Nygard": "in", "Ukko-Pekka Luukkonen": "out"}
+    other keys: ['fresh', 'revenge']
+     fresh : ["🔄 Update: Viktor Arvidsson is out for the Red Wings too.", "✅ Update: Michal Postava is confirmed in net for the Red Wings.", "🔄 Update: Michael Brandsegg-Nygard is playing for the Red Wings - he's not out."]
+       | 🥊 5 times this year the Sabres got blown out in their own building, the last two 8-3 by the Lightning and 6-3 by the Penguins.
+       | 🏹 Shots on net the last 10 games: 287 for Red Wings, 250 against. That's a team getting the better of it.
+       | ⚡ Man up, Red Wings are 21 for 95 this year. Sabres been leaking on the kill: 28 against in 116.
+       | 🎬 10 of the Sabres' 20 wins this year came by one goal - the last two 4-3 over the Canadiens and 4-3 over the Penguins. They been squeaking by.
+       | 🧱 Good luck scoring on Michal Postava if he goes again for the Red Wings — a 0.929 save % (6 goals on 85 shots) over his last 3 starts.
+       | ⏱️ Red Wings put up 14 goals in the third period over their last 10 and gave up 11.
+       | ✅ Bottom line: Red Wings (+120). Sabres are short-handed. Small edge, small bet - half a unit.
+journal: list 269
+  J {"date": "2026-12-28", "kind": "play", "lean": false, "tier": "value", "league": "nhl", "game_id": "nhl:401893016", "team": "Lightning", "opp": "Hurricanes", "home": false, "market": "ml", "line": null, "odds": 180, "posted": "2026-12-28T16:00Z", "price_says": 0.357, "win_p": 0.34669577560175624, "own_read": 0.347, "weighed": null, "dog_p": null, "edge_own": -0.02925182831508255, "near_lock": false, "units": 0.5, "reasons": ["sharp money moving this way"], "angles": ["G_hot:2", "m_common:1", "f_theirL:3", "f_pdo:2", "bottom_floor:2", "fill_star:0", "deep_late:1"], "injuries_seen": {}, "ours_out": ["Yanni Gourde (C)"], "theirs_out": [], "goalie_roles": {"ours_is_1": null, "theirs_is_1": null}, "public": "fade", "close": 195, "beat_close_pts": -1.8, "result": "lost", "score": "2-6", "margin": -4.0, "pnl_units": -0.5}
+  J {"date": "2026-12-28", "kind": "play", "lean": false, "tier": "value", "league": "nhl", "game_id": "nhl:401893013", "team": "Red Wings", "opp": "Sabres", "home": false, "market": "ml", "line": null, "odds": 120, "posted": "2026-12-28T16:21Z", "price_says": 0.455, "win_p": 0.44085404620473145, "own_read": 0.441, "weighed": null, "dog_p": null, "edge_own": -0.028846515503799464, "near_lock": false, "units": 0.5, "reasons": ["opponent missing key players"], "angles": ["G_hot:2", "keyout:1", "w_hurt:36", "sell_shots:2", "sell_pp:2", "m_thin:0", "m_rout:1", "f_pdo:1", "bottom_floor:3", "fill_star:0", "fill_d:1", "deep_late:2", "deep_big:0", "deep_start_t:1", "deep_romp:2"], "injuries_seen": {"Ukko-Pekka Luukkonen (Sabres G)": "Out"}, "ours_out": [], "theirs_out": ["Ukko-Pekka Luukkonen (G)", "Josh Norris (C)"], "goalie_roles": {"ours_is_1": null, "theirs_is_1": true}, "public": "fade", "close": 105, "beat_close_pts": 3.3, "result": "won", "score": "6-2", "margin": 4.0, "pnl_units": 0.6}
+live log: dict ['plays']

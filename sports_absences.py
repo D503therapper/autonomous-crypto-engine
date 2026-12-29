@@ -163,7 +163,22 @@ def plays(games, league, team, before):
     return set(reg or ()) | more
 
 
-def match(name, pool):
+SAME_MAN_KNOWN = True    # 🪪 12/29: two names the team's own box scores BOTH hold are two men, never one (False = as before)
+_KNOWN = {}
+
+
+def known_names(league, team):
+    """Every normalized player name this team's box scores hold - the men we know are real and distinct."""
+    k = (league, str(team))
+    if k not in _KNOWN:
+        try:
+            _KNOWN[k] = {_nm(r.get("player")) for _, _, rs in _games(league).get(str(team), []) for r in rs} - {""}
+        except Exception:                                    # noqa: BLE001 - no box scores: nothing is known
+            _KNOWN[k] = set()
+    return _KNOWN[k]
+
+
+def match(name, pool, known=None):
     """Is this player in `pool` (normalized names from the box scores / the report)? The exact name, else the ONE pool
     name with the same last name whose first name starts the same way ('Mike Hughes' ~ 'Michael Hughes', "Brenton
     'Inky' Jones" ~ 'Brenten Jones', 'Kait Wheaton' ~ 'Kai Wheaton' - the 10/3 sweep: 23 of 485 official-report names
@@ -178,7 +193,13 @@ def match(name, pool):
         return False
     k = 1 if len(w[0]) == 1 else 2                         # 'J. Dawson' (an injury page's short name) ~ 'Jalen Dawson'
     close = [p for p in pool if len(q := p.split()) >= 2 and q[-1] == w[-1] and q[0][:k] == w[0][:k]]
-    return len(close) == 1
+    if len(close) != 1:
+        return False
+    if SAME_MAN_KNOWN and known and n in known and close[0] in known:
+        return False        # 🪪 12/29 (Oregon, the Alamo Bowl: QB 'Dante Moore' on the out list read as WR 'Dakorien
+    #                         Moore' - same last name, both start 'Da'): `known` = the team's own box-score names; two
+    #                         names the boxes both hold are two men - a spelling variant is one the boxes DON'T hold
+    return True
 
 
 def regulars(games, league, team, before):
@@ -507,7 +528,8 @@ def penalty(games, g, side, injuries, skip_qb=False):
         import sports_questionable as sq
         return base[0] + (1 - sq.USUALLY_PLAYS) * max(0.0, worst[0] - base[0]), base[1]
     kp = key_players(games, lg, g[side], g.get("start") or "9")
-    is_out = lambda p: p is not None and match(p, out)          # noqa: E731
+    known = known_names(lg, g[side])                 # 🪪 12/29: the men the box scores hold - two of them are never one
+    is_out = lambda p: p is not None and match(p, out, known)   # noqa: E731
     if lg in ("nfl", "ncaaf") and kp.get("qb"):      # 🏈 12/7: the QB is the engine's own call for THIS game when the
         conf = called_qb(g, side)                    # depth chart confirmed him - never the fill-in with the most passes
         if conf and not match(kp["qb"], {_nm(conf)}) and not is_out(conf):
@@ -538,7 +560,7 @@ def penalty(games, g, side, injuries, skip_qb=False):
         rpos = {_nm(r[0]): str(r[1] or "").upper() for r in rows}
 
         def label(r, p):
-            hit = next((v for k, v in rpos.items() if match(p, {k})), "")
+            hit = next((v for k, v in rpos.items() if match(p, {k}, known)), "")
             return hit if r != "QB" and hit in ("TE", "RB", "WR", "FB", "HB") else r
         return pts / 100, [f"{label(r, p)} {p}" for r, p in gone]
     top = kp.get("top") or []

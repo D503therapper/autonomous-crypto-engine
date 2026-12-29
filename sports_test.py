@@ -39880,6 +39880,186 @@ def test_daily_1229_board_check_a_power_play_line_says_times_shorthanded_never_g
     assert cs.stat_of("⚡ 41 goals against on 141 times shorthanded for Sharks this year. That penalty kill is leaking.") == "power play"
     assert cs.stat_of("⚡ Sharks gave up 41 power-play goals on 141 times shorthanded this year.") == "power play"
 
+def test_daily_1229_board_check_the_games_left_out_note_shows_once_on_an_early_row():
+    """12/29 board check: the Dartmouth -7.5 night-before stack row said "(not counting the Texas Tech and Notre Dame
+    games)" under its why line and again under the very next fact line - the board cards say it once (11/24); an early
+    row's lines went straight to the page. Only what the page shows changes: the pick, price and units never do."""
+    import sports_early as se
+    note = " (not counting the Texas Tech and Notre Dame games)"
+    why = "Dartmouth hits 38% from three and Vermont lets teams shoot 39% out there" + note + "."
+    fact = "🪣 Dartmouth shoots 48% against D1 teams, Vermont lets teams shoot 47%" + note + "."
+    other = "🧲 Dartmouth grabs 6 more rebounds a night (not counting the Duke game)."
+    p = {"spot": "stack_night", "why": why, "team": "Dartmouth", "odds": -110, "game_id": "g"}
+    out = se._note_once(p, [fact, other], [fact, other])
+    assert out == [fact.replace(note, ""), other], out                     # said under the why line already; another note stays
+    assert se._note_once(p, [why], [why]) == [why]                        # the why line by itself keeps its note
+    assert se._note_once({"team": "X"}, [fact, fact], [fact, fact]) == [fact, fact.replace(note, "")]   # no why line: first one keeps it
+    keep = se.EARLY_NOTE_ONCE
+    try:
+        se.EARLY_NOTE_ONCE = False
+        assert se._note_once(p, [fact, other], [fact, other]) == [fact, other]
+    finally:
+        se.EARLY_NOTE_ONCE = keep
+    assert "return _note_once(p, lines, out)" in open(se.__file__).read()   # the early row's card check ends with it
+
+
+def test_daily_1229_a_pro_injury_page_with_every_team_and_not_one_man_read_is_quiet():
+    """12/29 board check, the second injury source's first live day: "nfl second injury source: 32 teams (0 men)" all day
+    and the source was marked OK - every team placed, not one man read (the NFL in Week 17). A whole league with nobody
+    on its injury page is a page we cannot READ, never "nobody hurt": quiet (None - the feed's word stands alone, said
+    so), and the log says how many men the page itself counts and the status words the reader did not know."""
+    blocks = [("ATL", "Atlanta", "Hawks", [("Trae Young", "PG", "Ques Sun - Knee"), ("J. Johnson", "SF", "Doub Sun - Ankle")]),
+              ("LAL", "Los Angeles", "Lakers", [("LeBron James", "SF", "Ques Sun - Foot")]),
+              ("POR", "Portland", "Trail Blazers", [("Deni Avdija", "F-C", "Ques Sun - Back")])]
+    page = _pro_page_1228(blocks)
+    names = {"1": "Hawks", "13": "Lakers", "12": "Clippers", "22": "Trail Blazers"}
+    keep = (sd.PRO_MIN_TEAMS, sd.PRO_PAGE_FROM, sd.PRO_PAGE_PATH, sd.PRO_EMPTY_QUIET)
+    import io
+    import contextlib
+    try:
+        sd.PRO_MIN_TEAMS, sd.PRO_PAGE_FROM = 3, "2026-12-29"
+        sd.PRO_PAGE_PATH = os.path.join(tempfile.mkdtemp(), "second_src.json")
+        buf = io.StringIO()
+        with contextlib.redirect_stdout(buf):
+            got = sd.pro_page_injuries("nba", names, get=lambda u: page)
+        said = buf.getvalue()
+        assert got is None, got                                              # quiet, never "nobody hurt"
+        assert "NOT ONE MAN READ" in said and "the page counts 4 men" in said, said
+        assert "'Ques Sun' x3" in said and "'Doub Sun' x1" in said, said     # the words it did not know, for the next fix
+        sd.PRO_EMPTY_QUIET = False                                           # the switch: the 12/28 read
+        with contextlib.redirect_stdout(io.StringIO()):
+            old = sd.pro_page_injuries("nba", names, get=lambda u: page)
+        assert old is not None and all(v == [] for v in old.values()), old
+        sd.PRO_EMPTY_QUIET = True                                            # a page we CAN read is used as before
+        good = _pro_page_1228([(c, ci, n, [(m, ps, "Out - Knee") for m, ps, _ in men]) for c, ci, n, men in blocks])
+        with contextlib.redirect_stdout(io.StringIO()):
+            got = sd.pro_page_injuries("nba", names, get=lambda u: good)
+        assert got is not None and got["1"][0] == ("Trae Young", "PG", "Out"), got
+    finally:
+        sd.PRO_MIN_TEAMS, sd.PRO_PAGE_FROM, sd.PRO_PAGE_PATH, sd.PRO_EMPTY_QUIET = keep
+
+
+def test_daily_1229_two_men_the_box_scores_both_hold_are_never_one_man():
+    """12/29 board check (the Alamo Bowl's dry run - STATUS's "a name-match bug to fix"): Oregon's QB 'Dante Moore' on
+    the out list read as WR 'Dakorien Moore' - the same last name, both first names start 'Da', and the fuzzy match is
+    for SPELLINGS ('Mike Hughes' ~ 'Michael Hughes'). Two names the team's own box scores both hold are two men; a
+    spelling variant is a name the boxes don't hold."""
+    import sports_absences as sa
+    nm = sa._nm
+    known = {nm("Dante Moore"), nm("Dakorien Moore"), nm("Michael Hughes")}
+    out = {nm("Dante Moore")}
+    assert sa.match("Dante Moore", out, known) is True                       # the man himself
+    assert sa.match("Dakorien Moore", out, known) is False                   # another man the boxes hold: never him
+    assert sa.match("Dakorien Moore", out) is True                           # (no box names to ask = the old answer)
+    assert sa.match("Mike Hughes", {nm("Michael Hughes")}, known) is True    # a spelling the boxes don't hold still matches
+    assert sa.match("D. Moore", out, known) is True                          # the injury page's short name too
+    keep = sa.SAME_MAN_KNOWN
+    try:
+        sa.SAME_MAN_KNOWN = False
+        assert sa.match("Dakorien Moore", out, known) is True
+    finally:
+        sa.SAME_MAN_KNOWN = keep
+    src = open(sa.__file__).read()
+    assert "known = known_names(" in src and src.count("known)") >= 2        # the penalty asks with the team's box names
+
+
+def test_daily_1229_a_price_only_action_network_gives_is_re_read_and_dated_and_an_undated_price_is_never_a_pick():
+    """12/29 board check: Baylor -37.5 1u (the spread stack play) posted at 8 AM on a number Action Network's backfill
+    had written the day before - ESPN never priced the game - with NO time on it. The fill wrote a blank game once and
+    never read it again, the price-age check reads odds_time and found none, and the second source had -36.5 (-115).
+    Now a pre-game price only that fill gives is re-read every run and stamped; ESPN's own price is never overwritten;
+    and from the 12/30 games a pick on a price with no time fails the price check. A posted pick is never touched."""
+    row = lambda sp, ml=-10000: [{"start": "2026-12-30T00:00Z", "home_full": "Home U", "away_full": "Away U",    # noqa: E731
+                                  "ml_home": ml, "ml_away": 3300, "ml_home_open": None, "ml_away_open": None,
+                                  "spread_home": sp, "spread_home_odds": -110, "spread_away_odds": -110, "total": None}]
+    mk = lambda **kw: {"g": dict({"id": "g", "league": "ncaab", "start": "2026-12-30T00:00Z", "status": "pre",   # noqa: E731
+                                  "home_name": "Home U", "away_name": "Away U", "ml_home": "", "ml_away": "",
+                                  "ml_home_open": "", "ml_away_open": "", "spread_home": "", "odds_time": ""}, **kw)}
+    seen = {}
+    G = mk()
+    assert sd.attach_an(G, "ncaab", row(-37.5), seen=seen, now_iso="2026-12-28T16:00Z") == 1
+    assert G["g"]["spread_home"] == -37.5 and G["g"]["odds_time"] == "2026-12-28T16:00Z" and seen == {"g": "2026-12-28T16:00Z"}
+    assert sd.attach_an(G, "ncaab", row(-36.5), seen=seen, now_iso="2026-12-29T16:00Z") == 0      # re-read, not a new fill
+    assert G["g"]["spread_home"] == -36.5 and G["g"]["odds_time"] == "2026-12-29T16:00Z"
+    old = mk(ml_home=-10000, ml_away=3300, spread_home=-37.5)                                     # filled before 12/29: no stamp
+    sd.attach_an(old, "ncaab", row(-36.5), seen={}, now_iso="2026-12-29T16:00Z")
+    assert old["g"]["spread_home"] == -36.5 and old["g"]["odds_time"] == "2026-12-29T16:00Z"
+    espn = mk(ml_home=-9000, ml_away=3000, spread_home=-38.5, odds_time="2026-12-29T15:00Z")      # ESPN's own price stands
+    sd.attach_an(espn, "ncaab", row(-36.5), seen={}, now_iso="2026-12-29T16:00Z")
+    assert espn["g"]["spread_home"] == -38.5 and espn["g"]["odds_time"] == "2026-12-29T15:00Z"
+    G["g"]["odds_time"] = "2026-12-29T17:00Z"                                                     # ESPN priced it since
+    sd.attach_an(G, "ncaab", row(-35.5), seen=seen, now_iso="2026-12-29T18:00Z")
+    assert G["g"]["spread_home"] == -36.5
+    fin = mk(status="final", ml_home=-10000, spread_home=-37.5)                                   # a started game: never
+    sd.attach_an(fin, "ncaab", row(-30.5), seen={}, now_iso="2026-12-30T05:00Z")
+    assert fin["g"]["spread_home"] == -37.5 and fin["g"]["odds_time"] == ""
+    keep = (sd.AN_PRE_REFRESH, sports.PRICE_DATED_FROM)
+    try:
+        sd.AN_PRE_REFRESH = False                                                                 # the switch: filled once
+        off = mk(ml_home=-10000, ml_away=3300, spread_home=-37.5)
+        sd.attach_an(off, "ncaab", row(-36.5), seen={}, now_iso="2026-12-29T16:00Z")
+        assert off["g"]["spread_home"] == -37.5 and off["g"]["odds_time"] == ""
+        # the pick check: a price nobody dated is never fresh (from the 12/30 Pacific games)
+        sports.PRICE_DATED_FROM = "2026-12-30"
+        g = {"start": "2026-12-31T02:00Z", "ml_home": -10000, "odds_time": ""}
+        assert sports.price_undated(g, {}) is True
+        assert sports.price_undated(dict(g, odds_time="2026-12-30T16:00Z"), {}) is False
+        assert sports.price_undated(dict(g, start="2026-12-30T02:00Z"), {}) is False              # the 12/29 Pacific day: as posted
+        assert sports.price_undated(dict(g, ml_home=""), {}) is False                             # no price = the read check's job
+        sports.PRICE_DATED_FROM = None
+        assert sports.price_undated(g, {}) is False
+        src = open(sports.__file__).read()
+        assert 'if not t and price_undated(g, leg, now):' in src and 'add("price_fresh", False, "the book price has no time on it' in src
+    finally:
+        sd.AN_PRE_REFRESH, sports.PRICE_DATED_FROM = keep
+
+
+def test_daily_1229_the_hockey_small_favorite_across_a_second_night_team_off_a_big_win_is_a_lead_and_moves_nothing():
+    """12/29 daily studies S9 (results/studies/daily_1229/s_today.py): a hockey favorite -150..-101 whose opponent
+    played inside the 29-hour clock and WON that game by 3+ went 122-79, +8.8% on the nine-season rig (both halves,
+    placebo 48 of 2,000) - the Flames -125 spot of 12/29 (the Sharks won 5-0 the night before). 57 cells that day and
+    a second cut of a built reason: a tracker LEAD from the 12/30 games, never a weight or a size."""
+    import sports_leads as sl
+    assert sl.DAILY_1229_FROM == "2026-12-30" and "(a LEAD)" in sl.NHL_FAV_VS_B2B_WINNER_TAG
+
+    class S:
+        pt_day = staticmethod(sports.pt_day)
+    last = lambda hs, as_, start="2026-12-30T03:00Z", **k: dict({"id": "nhl:L", "league": "nhl", "status": "final", "stype": "2",   # noqa: E731
+                                                                 "start": start, "home": "X", "away": "SJ",
+                                                                 "home_score": str(hs), "away_score": str(as_)}, **k)
+    tonight = {"id": "nhl:T", "league": "nhl", "status": "pre", "stype": "2", "start": "2026-12-31T02:00Z", "home": "CGY", "away": "SJ"}
+    c = lambda **k: dict({"league": "nhl", "market": "ml", "odds": -125, "game_id": "nhl:T", "side": "home",          # noqa: E731
+                          "start": "2026-12-31T02:00Z"}, **k)
+    keep = (dict(sl._GAMES), sl.DAILY_1229_FROM)
+    try:
+        def tags(lastg, **k):
+            sl._GAMES.clear()
+            sl._GAMES["nhl"] = {"nhl:L": lastg, "nhl:T": tonight}
+            row = c(**k)
+            was = dict(row)
+            out = sl.daily_1229_tags(row, S)
+            assert row == was                                                # the tag reads, it never writes
+            return out
+        assert tags(last(0, 5)) == [sl.NHL_FAV_VS_B2B_WINNER_TAG]            # the Sharks won 5-0 last night, 23 hours back
+        assert tags(last(3, 5)) == []                                        # a 2-goal win
+        assert tags(last(5, 0)) == []                                        # they lost
+        assert tags(last(0, 5, start="2026-12-29T03:00Z")) == []             # a night off in between
+        assert tags(last(0, 5), odds=-160) == [] and tags(last(0, 5), odds=120) == []     # the band only
+        assert tags(last(0, 5), side="away") == []                           # the Sharks' own side is not the favorite across
+        assert tags(last(0, 5), market="spread") == [] and tags(last(0, 5), league="nba") == []
+        sl.DAILY_1229_FROM = None
+        assert tags(last(0, 5)) == []                                        # the switch: off
+        sl.DAILY_1229_FROM = "2027-01-05"
+        assert tags(last(0, 5)) == []                                        # before the date
+    finally:
+        sl._GAMES.clear(); sl._GAMES.update(keep[0])
+        sl.DAILY_1229_FROM = keep[1]
+    assert sl.counts(sl.NHL_FAV_VS_B2B_WINNER_TAG, -125)
+    src = open(sl.__file__, encoding="utf-8").read()
+    assert "t += daily_1229_tags(c, sports)" in src
+    assert "daily_1229_tags" not in open(sports.__file__, encoding="utf-8").read()       # the board never reads it
+
+
 if __name__ == "__main__":
     os.environ.pop("ODDS_API_KEY", None)                 # (11/2: tests never spend the owner's Odds API credits)
     import sports_http as _sh
@@ -39919,6 +40099,8 @@ if __name__ == "__main__":
     sports.NBA_FLOOR_JUDGE_GATE_FROM = None   # (12/28 weekly: at its judge the NBA floor goes to the Dog's gate - the older
     import sports_leads as _sl1228            #  tests check the judge as written and exact tag lists on whatever day they
     _sl1228.WEEKLY_1228_FROM = None           #  run; test_weekly_1228_* switches both on to the shipped date)
+    sports.PRICE_DATED_FROM = None       # (12/29 daily: a price with no time on it fails the pick check - the older
+    #                                      tests build games without one; test_daily_1229_a_price_* switches it on)
     sports.KEY_TRUE_FROM = None          # (12/28 daily: the plain key label on a man the label may lean on - the older
     #                                      tests build it as before; test_daily_1228_the_plain_key_label_* switches it on)
     sports.MAX_3U_FROM = None            # (12/28, the owner: "Max play is 3 units" - the older tests check the 2u max

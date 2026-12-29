@@ -2894,9 +2894,29 @@ def _cc_lines(p, lines):
     """🧾 11/13: an early row's lines through the card check (sports_card_check.early_lines) - never breaks the box."""
     try:
         import sports_card_check
-        return sports_card_check.early_lines(p, [x for x in lines or [] if x])
+        out = sports_card_check.early_lines(p, [x for x in lines or [] if x])
     except Exception:                                        # noqa: BLE001
         return [x for x in lines or [] if x]
+    return _note_once(p, lines, out)
+
+
+EARLY_NOTE_ONCE = True      # 📝 12/29 board check: "(not counting the X game)" shows once on an early row (False = as before)
+
+
+def _note_once(p, lines, out):
+    """📝 12/29 board check (the Dartmouth -7.5 night-before stack row said "(not counting the Texas Tech and Notre Dame
+    games)" under its why line AND under the next fact line - the board cards say it once, 11/24): the games-left-out
+    note shows ONCE on an early row, on the first line that carries it - the row's why line counts as said when these
+    are the fact lines. Only what the page shows: the stored line keeps its note (the number check reads it)."""
+    if not EARLY_NOTE_ONCE:
+        return out
+    try:
+        import sports_card_sell
+        why = no_pct(p) if (p.get("spot") in SPOTS or p.get("why")) else ""
+        lead = [why] if why and [x for x in lines or [] if x] != [why] else []
+        return [x for x in sports_card_sell.note_once(lead + list(out))[len(lead):] if x]
+    except Exception:                                        # noqa: BLE001 - never breaks the box
+        return out
 
 
 def html(st, E, now=None, show_units=None, games=None, day=None):

@@ -12011,6 +12011,25 @@ PRICE_CLOCK = None      # (11/5: the board preview runs at a future 8:35 AM with
 #                         clock so the price-age check reads the age the prices really have; the live run leaves it None)
 PRICE_FRESH_H = 6          # 🔎 11/4 AUDIT: a book price older than this on a game we post = the books stopped listing it
 #                            (often for news) and the old number stayed in our file - never a pick off it
+PRICE_DATED_FROM = "2026-12-30"   # 💲 12/29 board check (Baylor -37.5 1u, the spread stack play, posted at 8 AM on a
+#   number Action Network's backfill wrote the day before - ESPN never priced the game - with NO time on it: the
+#   price-age check above reads odds_time, found none and said nothing; the second source had -36.5 (-115)). From the
+#   games of this Pacific day a pick on a game whose stored price carries no time fails the price check like a stale
+#   one (the fill now re-reads and stamps it every run - sports_data.AN_PRE_REFRESH - so this only fires when that
+#   read went quiet). A check before the post, never a posted pick touched. None = off.
+
+
+def price_undated(g, leg, now=None):
+    """💲 Does this pick's game hold a price with no time on it, on / after PRICE_DATED_FROM (Pacific game day)?"""
+    if not PRICE_DATED_FROM or g.get("odds_time"):
+        return False
+    try:
+        day = (_ts(g.get("start")) - timedelta(hours=8)).strftime("%Y-%m-%d")
+    except Exception:                                        # noqa: BLE001
+        return False
+    return day >= PRICE_DATED_FROM and g.get("ml_home") not in ("", None)
+
+
 LAST_PICK_CHECK = []       # the last rule_check's per-pick report (tools/board_preview prints it)
 _BLOWOUT_PTS = {"nfl": 17, "ncaaf": 21, "nba": 15, "ncaab": 15, "nhl": 3, "mlb": 5}
 
@@ -12072,6 +12091,8 @@ def pick_checks(pk, games=None, injuries=None, now=None, ctx=None, unit=None):
     add("read", sane, "" if sane else "no price / no read / no market number on the leg - every key input missing is never a pick")
     if g is not None:                                        # 3. the price is the books' current one
         t = str(g.get("odds_time") or "")
+        if not t and price_undated(g, leg, now):             # 💲 12/29: a price nobody put a time on is never fresh
+            add("price_fresh", False, "the book price has no time on it - a number we can't date is never a pick")
         if t:
             try:
                 age = ((PRICE_CLOCK or now) - datetime.strptime(t[:16], "%Y-%m-%dT%H:%M").replace(tzinfo=timezone.utc)).total_seconds() / 3600
