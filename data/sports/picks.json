@@ -58345,6 +58345,11 @@
     ],
     "day_game_me": false,
     "dec": 2.2,
+    "decider": {
+     "s": "6-2",
+     "type": "blowout",
+     "win": "away"
+    },
     "dog_ctx": {
      "cw5": 0,
      "hits_top": false,
@@ -58377,6 +58382,10 @@
     "fired_on": null,
     "first_timer": false,
     "floor_score": 2.49,
+    "flow": {
+     "a": "0,3,3",
+     "h": "0,1,1"
+    },
     "form_state": [
      -2.0,
      -1,
@@ -58495,10 +58504,12 @@
      "Ukko-Pekka Luukkonen": "out"
     },
     "rested_vs_b2b": false,
-    "result": null,
+    "result": "won",
     "revenge": false,
     "road_opener": false,
+    "score": "Red Wings 6 @ Sabres 2",
     "season_games": null,
+    "settled": "2026-12-29T02:45Z",
     "shelled": false,
     "side": "away",
     "sold": [],
@@ -58537,11 +58548,13 @@
   ],
   "midday": true,
   "p_hit": 0.4409,
-  "pnl": 0.0,
+  "pnl": 120.0,
   "posted": "2026-12-28T16:21Z",
   "round": 1,
+  "settled": "2026-12-29T02:45Z",
   "stake": 100.0,
-  "status": "open",
-  "tier": "value"
+  "status": "won",
+  "tier": "value",
+  "units": 0.5
  }
 ]
