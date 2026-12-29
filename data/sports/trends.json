@@ -390,6 +390,24 @@
   },
   {
    "families": [
+    "streak"
+   ],
+   "league": "ncaaf",
+   "outcome": "fav_ml",
+   "price_said": 3.6,
+   "record": "5-0",
+   "season": 2026,
+   "side": 1,
+   "situation": "monday night",
+   "streak": 5,
+   "strength": 3.93,
+   "trend": "favorites win",
+   "upcoming": [],
+   "upcoming_names": [],
+   "verdict": "coin flip"
+  },
+  {
+   "families": [
     "streak",
     "rate"
    ],
@@ -1225,13 +1243,13 @@
    ],
    "league": "ncaaf",
    "outcome": "home",
-   "price_said": 480.7,
-   "record": "496-258",
+   "price_said": 481.5,
+   "record": "497-258",
    "season": 2026,
    "side": 1,
    "situation": "big favorite",
-   "streak": 0,
-   "strength": 1.48,
+   "streak": 1,
+   "strength": 1.49,
    "trend": "home team wins",
    "upcoming": [
     "ncaaf:401874424",
@@ -1681,33 +1699,15 @@
    "families": [
     "rate"
    ],
-   "league": "nhl",
-   "outcome": "home",
-   "price_said": 38.0,
-   "record": "40-19",
-   "season": 2026,
-   "side": 1,
-   "situation": "big favorite",
-   "streak": 3,
-   "strength": 0.59,
-   "trend": "home team wins",
-   "upcoming": [],
-   "upcoming_names": [],
-   "verdict": "coin flip"
-  },
-  {
-   "families": [
-    "rate"
-   ],
    "league": "ncaaf",
    "outcome": "fav_ml",
-   "price_said": 598.3,
-   "record": "605-196",
+   "price_said": 599.1,
+   "record": "606-196",
    "season": 2026,
    "side": 1,
    "situation": "home favorite",
-   "streak": 1,
-   "strength": 0.57,
+   "streak": 2,
+   "strength": 0.59,
    "trend": "favorites win",
    "upcoming": [
     "ncaaf:401874424",
@@ -1737,6 +1737,24 @@
     "Ohio @ N Dakota St",
     "Iowa State @ LSU"
    ],
+   "verdict": "coin flip"
+  },
+  {
+   "families": [
+    "rate"
+   ],
+   "league": "nhl",
+   "outcome": "home",
+   "price_said": 38.0,
+   "record": "40-19",
+   "season": 2026,
+   "side": 1,
+   "situation": "big favorite",
+   "streak": 3,
+   "strength": 0.59,
+   "trend": "home team wins",
+   "upcoming": [],
+   "upcoming_names": [],
    "verdict": "coin flip"
   },
   {
@@ -2103,13 +2121,13 @@
    ],
    "league": "ncaaf",
    "outcome": "fav_ml",
-   "price_said": 615.5,
-   "record": "612-142",
+   "price_said": 616.3,
+   "record": "613-142",
    "season": 2026,
    "side": 1,
    "situation": "big favorite",
-   "streak": 2,
-   "strength": -0.34,
+   "streak": 3,
+   "strength": -0.32,
    "trend": "favorites win",
    "upcoming": [
     "ncaaf:401874424",
@@ -2501,9 +2519,9 @@
    "hit": 0.6912,
    "hit_new": 0.6944,
    "hit_old": 0.6881,
-   "n": 249324,
-   "n_new": 124662,
-   "n_old": 124662,
+   "n": 249327,
+   "n_new": 124664,
+   "n_old": 124663,
    "said": 0.6826,
    "status": "watch only",
    "to": "2026-12-28",
@@ -3008,18 +3026,18 @@
   "ncaaf|all": {
    "edge": 0.0066,
    "edge_new": 0.0085,
-   "edge_old": 0.0048,
+   "edge_old": 0.0047,
    "from": "2018-08-31",
    "hit": 0.7168,
-   "hit_new": 0.7099,
+   "hit_new": 0.71,
    "hit_old": 0.7237,
-   "n": 32166,
-   "n_new": 16083,
-   "n_old": 16083,
+   "n": 32169,
+   "n_new": 16085,
+   "n_old": 16084,
    "said": 0.7102,
    "status": "watch only",
    "to": "2026-12-28",
-   "z": 2.92
+   "z": 2.93
   },
   "ncaaf|rate": {
    "edge": 0.0071,
@@ -3029,9 +3047,9 @@
    "hit": 0.7223,
    "hit_new": 0.7129,
    "hit_old": 0.7317,
-   "n": 24367,
-   "n_new": 12184,
-   "n_old": 12183,
+   "n": 24370,
+   "n_new": 12185,
+   "n_old": 12185,
    "said": 0.7152,
    "status": "watch only",
    "to": "2026-12-28",
@@ -3055,35 +3073,35 @@
   },
   "ncaaf|rate|fav_ml": {
    "edge": 0.0043,
-   "edge_new": 0.0027,
+   "edge_new": 0.0028,
    "edge_old": 0.0059,
    "from": "2018-09-01",
    "hit": 0.7683,
    "hit_new": 0.7552,
    "hit_old": 0.7813,
-   "n": 16682,
-   "n_new": 8341,
-   "n_old": 8341,
+   "n": 16684,
+   "n_new": 8342,
+   "n_old": 8342,
    "said": 0.764,
    "status": "watch only",
    "to": "2026-12-28",
-   "z": 1.38
+   "z": 1.39
   },
   "ncaaf|rate|home": {
    "edge": 0.0113,
-   "edge_new": 0.0147,
+   "edge_new": 0.0148,
    "edge_old": 0.0079,
    "from": "2018-09-07",
-   "hit": 0.6376,
+   "hit": 0.6377,
    "hit_new": 0.6276,
-   "hit_old": 0.6476,
-   "n": 6653,
+   "hit_old": 0.6477,
+   "n": 6654,
    "n_new": 3327,
-   "n_old": 3326,
+   "n_old": 3327,
    "said": 0.6263,
    "status": "watch only",
    "to": "2026-12-28",
-   "z": 2.41
+   "z": 2.42
   },
   "ncaaf|rate|total": {
    "edge": 0.0458,
@@ -3506,12 +3524,12 @@
    "edge_new": 0.0092,
    "edge_old": 0.0101,
    "from": "2018-03-31",
-   "hit": 0.7116,
+   "hit": 0.7117,
    "hit_new": 0.7147,
    "hit_old": 0.7086,
-   "n": 174543,
-   "n_new": 87272,
-   "n_old": 87271,
+   "n": 174546,
+   "n_new": 87273,
+   "n_old": 87273,
    "said": 0.702,
    "status": "watch only",
    "to": "2026-12-28",
@@ -3541,13 +3559,13 @@
    "hit": 0.7387,
    "hit_new": 0.7405,
    "hit_old": 0.7369,
-   "n": 122307,
-   "n_new": 61154,
-   "n_old": 61153,
+   "n": 122309,
+   "n_new": 61155,
+   "n_old": 61154,
    "said": 0.7291,
    "status": "watch only",
    "to": "2026-12-28",
-   "z": 7.94
+   "z": 7.95
   },
   "rate|home": {
    "edge": 0.0106,
@@ -3557,8 +3575,8 @@
    "hit": 0.6671,
    "hit_new": 0.6748,
    "hit_old": 0.6594,
-   "n": 46266,
-   "n_new": 23133,
+   "n": 46267,
+   "n_new": 23134,
    "n_old": 23133,
    "said": 0.6565,
    "status": "watch only",
@@ -3666,7 +3684,7 @@
   "mlb": 16135,
   "nba": 35088,
   "ncaab": 148683,
-  "ncaaf": 32166,
+  "ncaaf": 32169,
   "nfl": 6108,
   "nhl": 11144
  },
@@ -3681,5 +3699,5 @@
   "streak": 5,
   "z": 1.64
  },
- "updated": "2026-12-29T01:24Z"
+ "updated": "2026-12-29T01:48Z"
 }
