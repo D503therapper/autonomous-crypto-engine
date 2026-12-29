@@ -1,10 +1,8 @@
 {
- "at": "2026-12-29T00:11Z",
- "bad_cards": 1,
- "by_class": {
-  "short": 1
- },
- "cards": 6,
+ "at": "2026-12-29T00:31Z",
+ "bad_cards": 0,
+ "by_class": {},
+ "cards": 4,
  "double_check": {
   "cards": 2,
   "claims": 5,
@@ -20,63 +18,22 @@
   "waiting": [],
   "wrong": []
  },
- "lines": 36,
- "problems": [
-  {
-   "class": "short",
-   "date": "2026-12-28",
-   "kind": "play",
-   "league": "nhl",
-   "line": "",
-   "team": "Lightning",
-   "why": "a short card: 5 fact lines on a unit play, the floor is 6 - the engine holds no more facts for this side (a new season, a team we don't fully see, or a side with little going for it but the price)"
-  }
- ],
+ "lines": 19,
+ "problems": [],
  "quality": {
-  "avg_facts": 1.8,
-  "cards": 6,
-  "cards_that_say_why": 2,
-  "matchup_lines": 3,
+  "avg_facts": 0.0,
+  "cards": 4,
+  "cards_that_say_why": 0,
+  "matchup_lines": 0,
   "no_why": [],
-  "reason_lines": 2,
-  "score": 95,
-  "short": [
-   {
-    "date": "2026-12-28",
-    "facts": 5,
-    "floor": 6,
-    "league": "nhl",
-    "team": "Lightning",
-    "why": "the engine holds no more facts for this side (a new season, a team we don't fully see, or a side with little going for it but the price)"
-   }
-  ],
+  "reason_lines": 0,
+  "score": 100,
+  "short": [],
   "shown": {},
   "thin": 0,
-  "under_floor": 1,
-  "worst": [
-   {
-    "date": "2026-12-28",
-    "facts": 6,
-    "league": "nhl",
-    "score": 70,
-    "shown": [],
-    "team": "Red Wings",
-    "written": [
-     [
-      "non-key absence",
-      "🚑 Riding Red Wings: the Sabres' starting goalie Ukko-Pekka Luukkonen isn't playing. We'll take the plus money on Red Wings."
-     ],
-     [
-      "incoherent",
-      "✅ Bottom line: Red Wings (+120). Sabres are short-handed. Small edge, small bet - half a unit."
-     ]
-    ]
-   }
-  ],
-  "written": {
-   "incoherent": 1,
-   "non-key absence": 1
-  }
+  "under_floor": 0,
+  "worst": [],
+  "written": {}
  },
  "shown": true
 }
