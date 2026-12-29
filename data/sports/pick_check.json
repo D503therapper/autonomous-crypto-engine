@@ -1,13 +1,13 @@
 {
- "day": "2026-12-28",
+ "day": "2026-12-29",
  "picks": {
-  "play|nhl:401893016|away|ml": {
-   "key": "play|nhl:401893016|away|ml",
-   "kind": "floor",
-   "team": "Lightning",
-   "odds": 180,
+  "dog|nhl:401893021|away|ml": {
+   "key": "dog|nhl:401893021|away|ml",
+   "kind": "dog",
+   "team": "Predators",
+   "odds": 120,
    "league": "nhl",
-   "units": 0.5,
+   "units": 2.0,
    "lean": false,
    "held": false,
    "why": "",
@@ -20,13 +20,13 @@
     "card": "pass"
    }
   },
-  "play|nhl:401893013|away|ml": {
-   "key": "play|nhl:401893013|away|ml",
-   "kind": "floor",
-   "team": "Red Wings",
-   "odds": 120,
+  "play|nhl:401893025|home|ml": {
+   "key": "play|nhl:401893025|home|ml",
+   "kind": "play",
+   "team": "Flames",
+   "odds": -125,
    "league": "nhl",
-   "units": 0.5,
+   "units": 1.0,
    "lean": false,
    "held": false,
    "why": "",
@@ -35,12 +35,33 @@
     "read": "pass",
     "price_fresh": "pass",
     "injuries": "pass",
-    "goalies": "pass",
     "price_2nd": "pass",
     "card": "fixed: 1 line(s) rewritten or dropped"
    }
+  },
+  "play|ncaab:401909758|home|spread": {
+   "key": "play|ncaab:401909758|home|spread",
+   "kind": "stackplay",
+   "team": "Baylor",
+   "odds": -110,
+   "league": "ncaab",
+   "units": 1.0,
+   "lean": false,
+   "held": false,
+   "why": "",
+   "checks": {
+    "game": "pass",
+    "read": "pass",
+    "injuries": "pass",
+    "college_games": "pass",
+    "d1": "pass",
+    "stack": "pass",
+    "reasons": "pass: 'the stronger team' with the read at 47%, rated +651.2 raw (taken off)",
+    "price_2nd": "warn: posted -37.5 (-110), Action Network's consensus line has -36.5 (-115)",
+    "card": "pass"
+   }
   }
  },
- "updated": "2026-12-28T16:21Z",
+ "updated": "2026-12-29T16:00Z",
  "held": []
 }

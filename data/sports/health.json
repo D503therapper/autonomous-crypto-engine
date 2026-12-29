@@ -1,28 +1,59 @@
 {
- "at": "2026-12-29T14:00Z",
- "fixes": [],
- "problems": [],
+ "at": "2026-12-29T17:38Z",
+ "fixes": [
+  "simulator overdue (10h) - started sports_sims.yml"
+ ],
+ "problems": [
+  "double check: PRICE NOT CONFIRMED - Baylor card (2026-12-29): the price -110 - posted -37.5 (-110), Action Network's consensus line has -36.5 (-115)",
+  "simulator last ran 10h ago - restarted"
+ ],
  "ok": [
-  "live watcher fresh (6s)",
+  "live watcher fresh (4s)",
   "every finished pick graded",
   "scores route up (200)",
   "question box answers",
-  "card audit: 7 live cards, 36 lines - nothing false, outdated or senseless",
-  "double check: 0 injury / starter / price claims on 0 live cards - 0 confirmed by a second source, 0 single-sourced, 0 waiting on a game-day word",
-  "card quality: 100/100 on 7 live cards (bad lines the write-up put on them: 0, thin cards: 0, fact lines a card: 0.0, unit cards under the floor: 0)",
+  "card audit: 10 live cards, 63 lines - nothing false, outdated or senseless",
+  "double check: 6 injury / starter / price claims on 3 live cards - 4 confirmed by a second source, 1 single-sourced, 0 waiting on a game-day word \u00b7 single: Predators card (2026-12-29): Jake Guentzel out - only ESPN says so",
+  "card quality: 100/100 on 10 live cards (bad lines the write-up put on them: 0, thin cards: 0, fact lines a card: 2.1, unit cards under the floor: 0)",
+  "slate check: all 100 of today's games named, priced and looked at",
   "no failed workflows",
   "alerts: engine key works",
   "tennis live prices: 0 live lines, 0 fresh",
-  "all 1 backup sources answering",
+  "all 2 backup sources answering",
   "every live bet today saved",
   "every upcoming game has its real teams",
-  "studies ran 7h ago",
-  "simulator ran 6h ago",
-  "engine ran 16 min ago",
+  "studies ran 2h ago",
+  "engine ran 53 min ago",
   "pacer running",
-  "tennis slate on time"
+  "tennis slate on time",
+  "main board up"
  ],
  "history": [
+  {
+   "at": "2026-12-29T17:38Z",
+   "fixes": [
+    "simulator overdue (10h) - started sports_sims.yml"
+   ],
+   "problems": [
+    "double check: PRICE NOT CONFIRMED - Baylor card (2026-12-29): the price -110 - posted -37.5 (-110), Action Network's consensus line has -36.5 (-115)",
+    "simulator last ran 10h ago - restarted"
+   ]
+  },
+  {
+   "at": "2026-12-29T16:06Z",
+   "fixes": [
+    "studies overdue (9h) - started sports_studies.yml"
+   ],
+   "problems": [
+    "double check: PRICE NOT CONFIRMED - Baylor card (2026-12-29): the price -110 - posted -37.5 (-110), Action Network's consensus line has -36.5 (-115)",
+    "studies last ran 9h ago - restarted"
+   ]
+  },
+  {
+   "at": "2026-12-29T15:32Z",
+   "fixes": [],
+   "problems": []
+  },
   {
    "at": "2026-12-29T14:00Z",
    "fixes": [],
@@ -405,27 +436,6 @@
    "at": "2026-12-27T02:08Z",
    "fixes": [],
    "problems": []
-  },
-  {
-   "at": "2026-12-27T00:36Z",
-   "fixes": [],
-   "problems": [
-    "card audit: SHORT CARD - Minnesota (2026-12-26): a short card: 4 fact lines on a unit play, the floor is 6 - the engine holds no more facts for this side (a new season, a team we don't fully see, or a side with little going for it but the price)"
-   ]
-  },
-  {
-   "at": "2026-12-27T00:10Z",
-   "fixes": [],
-   "problems": [
-    "card audit: SHORT CARD - Minnesota (2026-12-26): a short card: 4 fact lines on a unit play, the floor is 6 - the engine holds no more facts for this side (a new season, a team we don't fully see, or a side with little going for it but the price)"
-   ]
-  },
-  {
-   "at": "2026-12-26T23:50Z",
-   "fixes": [],
-   "problems": [
-    "card audit: SHORT CARD - Minnesota (2026-12-26): a short card: 4 fact lines on a unit play, the floor is 6 - the engine holds no more facts for this side (a new season, a team we don't fully see, or a side with little going for it but the price)"
-   ]
   }
  ]
 }
