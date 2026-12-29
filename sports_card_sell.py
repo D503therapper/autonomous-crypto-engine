@@ -1114,13 +1114,13 @@ def hockey_lines(us, them, pu, pt, leg):
     if pu["ppo"] >= PP_MIN and pt["o_ppo"] >= PP_MIN:
         ppu, pkt = 100.0 * pu["ppg"] / pu["ppo"], 100.0 * pt["o_ppg"] / pt["o_ppo"]
         if ppu >= 21 and pkt >= 21:
-            out.append(("pp", [f"⚡ {us} scored on {_r(pu['ppg'])} of {_r(pu['ppo'])} power plays this year. {them} gave up {_r(pt['o_ppg'])} goals on {_r(pt['o_ppo'])} kills.",
-                               f"⚡ {them} let in {_r(pt['o_ppg'])} power-play goals on {_r(pt['o_ppo'])} kills this year - and {us} cashed {_r(pu['ppg'])} of {_r(pu['ppo'])} with the man up.",
+            out.append(("pp", [f"⚡ {us} scored on {_r(pu['ppg'])} of {_r(pu['ppo'])} power plays this year. {them} gave up {_r(pt['o_ppg'])} goals on {_r(pt['o_ppo'])} times shorthanded.",
+                               f"⚡ {them} let in {_r(pt['o_ppg'])} power-play goals on {_r(pt['o_ppo'])} times shorthanded this year - and {us} cashed {_r(pu['ppg'])} of {_r(pu['ppo'])} with the man up.",
                                f"⚡ Man up, {us} are {_r(pu['ppg'])} for {_r(pu['ppo'])} this year. {them} been leaking on the kill: {_r(pt['o_ppg'])} against in {_r(pt['o_ppo'])}."],
                         False, 7.0 + (ppu + pkt - 42) / 6))
         elif pkt >= 24:
-            out.append(("pp", [f"⚡ {them} gave up {_r(pt['o_ppg'])} power-play goals on {_r(pt['o_ppo'])} kills this year. Take a penalty against {us} and it costs.",
-                               f"⚡ {_r(pt['o_ppg'])} goals against on {_r(pt['o_ppo'])} kills for {them} this year. That penalty kill is leaking."],
+            out.append(("pp", [f"⚡ {them} gave up {_r(pt['o_ppg'])} power-play goals on {_r(pt['o_ppo'])} times shorthanded this year. Take a penalty against {us} and it costs.",
+                               f"⚡ {_r(pt['o_ppg'])} goals against on {_r(pt['o_ppo'])} times shorthanded for {them} this year. That penalty kill is leaking."],
                         False, 6.5 + (pkt - 24) / 5))
     if pt["ppo"] >= PP_MIN and pu["o_ppo"] >= PP_MIN and not any(k == "pp" for k, *_ in out):
         ppt, pku = 100.0 * pt["ppg"] / pt["ppo"], 100.0 * pu["o_ppg"] / pu["o_ppo"]
@@ -1194,7 +1194,7 @@ STAT_OF = (   # the stat a line is about - two lines on a card that say the same
     ("line", re.compile(r"to the line|free throws|on the line", re.I)),
     ("shooting", re.compile(r"% shooting|from the field|of their shots|shoot \d+%", re.I)),
     ("shots", re.compile(r"shots on net|outshoo?t|shots a night|shots a game", re.I)),
-    ("power play", re.compile(r"power[- ]play|on the kill|man up|\bkills\b", re.I)),
+    ("power play", re.compile(r"power[- ]play|on the kill|man up|\bkills\b|shorthanded", re.I)),
     ("ground", re.compile(r"on the ground|rushing yards|\brun for\b|ran for", re.I)),
     ("break", re.compile(r"fast[- ]break|on the break", re.I)),
     ("assists", re.compile(r"\bassists\b", re.I)),
