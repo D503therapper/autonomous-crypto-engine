@@ -573,7 +573,7 @@
     "market": "spread",
     "line": 27.5,
     "odds": -110,
-    "p": 0.534,
+    "p": 0.535,
     "win_p": 0.014,
     "reasons": [
      "opponent drama: suspension",
@@ -729,7 +729,7 @@
     "line": 37.5,
     "odds": -110,
     "p": 0.528,
-    "win_p": 0.016,
+    "win_p": 0.015,
     "reasons": [
      "Baylor haven't played in 8 days, we played 1 day ago - a home team off a week-plus hosting a team in rhythm lost -14% against the number (8 of 8 seasons)"
     ]
@@ -1236,7 +1236,7 @@
     "market": "spread",
     "line": -8.5,
     "odds": -111,
-    "p": 0.52,
+    "p": 0.519,
     "win_p": 0.83,
     "reasons": [
      "the stronger team"
@@ -1682,7 +1682,7 @@
     "market": "spread",
     "line": 19.5,
     "odds": -111,
-    "p": 0.527,
+    "p": 0.528,
     "win_p": 0.037,
     "reasons": []
    }
@@ -2171,12 +2171,43 @@
    }
   },
   {
+   "id": "ncaab:401918097",
+   "league": "ncaab",
+   "emoji": "\ud83c\udfc0",
+   "h1": {
+    "team": "Notre Dame",
+    "p": 0.626,
+    "tie": 0.041,
+    "name": "1st half"
+   },
+   "sport": "College Basketball",
+   "season": "regular season",
+   "start": "2026-12-30T19:00Z",
+   "away": "Stanford",
+   "home": "Notre Dame",
+   "why": "tight",
+   "board": null,
+   "lean": {
+    "team": "Notre Dame",
+    "opp": "Stanford",
+    "market": "ml",
+    "line": null,
+    "odds": -220,
+    "p": 0.691,
+    "win_p": 0.691,
+    "reasons": [
+     "opponent's body clock is off",
+     "rolling off a blowout win"
+    ]
+   }
+  },
+  {
    "id": "ncaaf:401874428",
    "league": "ncaaf",
    "emoji": "\ud83c\udfc8",
    "h1": {
     "team": "Kentucky",
-    "p": 0.562,
+    "p": 0.546,
     "tie": 0.033,
     "name": "1st half"
    },
@@ -2192,11 +2223,43 @@
     "opp": "Penn State",
     "market": "ml",
     "line": null,
-    "odds": -205,
-    "p": 0.595,
-    "win_p": 0.595,
+    "odds": -185,
+    "p": 0.576,
+    "win_p": 0.576,
     "reasons": [
      "sharp money moving this way"
+    ]
+   }
+  },
+  {
+   "id": "ncaab:401918096",
+   "league": "ncaab",
+   "emoji": "\ud83c\udfc0",
+   "h1": {
+    "team": "North Carolina",
+    "p": 0.62,
+    "tie": 0.041,
+    "name": "1st half"
+   },
+   "sport": "College Basketball",
+   "season": "regular season",
+   "start": "2026-12-30T21:00Z",
+   "away": "California",
+   "home": "North Carolina",
+   "why": "tight",
+   "board": null,
+   "lean": {
+    "team": "North Carolina",
+    "opp": "California",
+    "market": "ml",
+    "line": null,
+    "odds": -215,
+    "p": 0.683,
+    "win_p": 0.683,
+    "reasons": [
+     "the stronger team",
+     "opponent's body clock is off",
+     "the other side has beaten its spreads by 5.3 more a game this season - the market chases that too far (8 of 8 seasons)"
     ]
    }
   },
@@ -2229,6 +2292,130 @@
    }
   },
   {
+   "id": "ncaab:401921891",
+   "league": "ncaab",
+   "emoji": "\ud83c\udfc0",
+   "h1": {
+    "team": "Ohio State",
+    "p": 0.764,
+    "tie": 0.032,
+    "name": "1st half"
+   },
+   "sport": "College Basketball",
+   "season": "regular season",
+   "start": "2026-12-30T21:00Z",
+   "away": "Oregon",
+   "home": "Ohio State",
+   "why": "coin_flip",
+   "board": null,
+   "lean": {
+    "team": "Ohio State",
+    "opp": "Oregon",
+    "market": "spread",
+    "line": -10.0,
+    "odds": -107,
+    "p": 0.508,
+    "win_p": 0.848,
+    "reasons": [
+     "the stronger team",
+     "opponent's body clock is off",
+     "rolling off a blowout win"
+    ]
+   }
+  },
+  {
+   "id": "ncaab:401920580",
+   "league": "ncaab",
+   "emoji": "\ud83c\udfc0",
+   "h1": {
+    "team": "DePaul",
+    "p": 0.573,
+    "tie": 0.042,
+    "name": "1st half"
+   },
+   "sport": "College Basketball",
+   "season": "regular season",
+   "start": "2026-12-30T21:00Z",
+   "away": "Seton Hall",
+   "home": "DePaul",
+   "why": "tight",
+   "board": null,
+   "lean": {
+    "team": "DePaul",
+    "opp": "Seton Hall",
+    "market": "ml",
+    "line": null,
+    "odds": -172,
+    "p": 0.625,
+    "win_p": 0.625,
+    "reasons": [
+     "rolling off a blowout win",
+     "the other side has beaten its spreads by 4.1 more a game this season - the market chases that too far (8 of 8 seasons)"
+    ]
+   }
+  },
+  {
+   "id": "ncaab:401920581",
+   "league": "ncaab",
+   "emoji": "\ud83c\udfc0",
+   "h1": {
+    "team": "St John's",
+    "p": 0.572,
+    "tie": 0.042,
+    "name": "1st half"
+   },
+   "sport": "College Basketball",
+   "season": "regular season",
+   "start": "2026-12-30T23:00Z",
+   "away": "St John's",
+   "home": "Providence",
+   "why": "tight",
+   "board": null,
+   "lean": {
+    "team": "St John's",
+    "opp": "Providence",
+    "market": "ml",
+    "line": null,
+    "odds": -176,
+    "p": 0.623,
+    "win_p": 0.623,
+    "reasons": [
+     "the stronger team"
+    ]
+   }
+  },
+  {
+   "id": "ncaab:401921892",
+   "league": "ncaab",
+   "emoji": "\ud83c\udfc0",
+   "h1": {
+    "team": "Purdue",
+    "p": 0.491,
+    "tie": 0.044,
+    "name": "1st half"
+   },
+   "sport": "College Basketball",
+   "season": "regular season",
+   "start": "2026-12-30T23:00Z",
+   "away": "USC",
+   "home": "Purdue",
+   "why": "coin_flip",
+   "board": null,
+   "lean": {
+    "team": "Purdue",
+    "opp": "USC",
+    "market": "ml",
+    "line": null,
+    "odds": -113,
+    "p": 0.517,
+    "win_p": 0.517,
+    "reasons": [
+     "opponent's body clock is off",
+     "their top scorer Alijah Arenas (20.3 a game) missed their last game - the books under-price that (4 of 4 seasons)"
+    ]
+   }
+  },
+  {
    "id": "nhl:401893031",
    "league": "nhl",
    "emoji": "\ud83c\udfd2",
@@ -2254,6 +2441,37 @@
     "p": 0.631,
     "win_p": 0.412,
     "reasons": []
+   }
+  },
+  {
+   "id": "ncaab:401918098",
+   "league": "ncaab",
+   "emoji": "\ud83c\udfc0",
+   "h1": {
+    "team": "Duke",
+    "p": 0.891,
+    "tie": 0.019,
+    "name": "1st half"
+   },
+   "sport": "College Basketball",
+   "season": "regular season",
+   "start": "2026-12-31T00:30Z",
+   "away": "Duke",
+   "home": "Georgia Tech",
+   "why": "coin_flip",
+   "board": null,
+   "lean": {
+    "team": "Georgia Tech",
+    "opp": "Duke",
+    "market": "spread",
+    "line": 20.0,
+    "odds": -112,
+    "p": 0.502,
+    "win_p": 0.044,
+    "reasons": [
+     "their top scorer Patrick Ngongba II (13.7 a game) missed their last game - the books under-price that (4 of 4 seasons)",
+     "Duke is a top-25 team on the road in Nov-Dec - those lost to the number 7 of 8 seasons (-19%)"
+    ]
    }
   },
   {
@@ -2294,7 +2512,7 @@
    "emoji": "\ud83c\udfd2",
    "h1": {
     "team": "Oilers",
-    "p": 0.375,
+    "p": 0.379,
     "tie": 0.299,
     "name": "1st period"
    },
@@ -2311,9 +2529,40 @@
     "market": "spread",
     "line": 1.5,
     "odds": -225,
-    "p": 0.666,
-    "win_p": 0.448,
+    "p": 0.658,
+    "win_p": 0.439,
     "reasons": []
+   }
+  },
+  {
+   "id": "ncaab:401918099",
+   "league": "ncaab",
+   "emoji": "\ud83c\udfc0",
+   "h1": {
+    "team": "Virginia Tech",
+    "p": 0.481,
+    "tie": 0.044,
+    "name": "1st half"
+   },
+   "sport": "College Basketball",
+   "season": "regular season",
+   "start": "2026-12-31T01:00Z",
+   "away": "Louisville",
+   "home": "Virginia Tech",
+   "why": "coin_flip",
+   "board": null,
+   "lean": {
+    "team": "Virginia Tech",
+    "opp": "Louisville",
+    "market": "spread",
+    "line": 1.5,
+    "odds": -112,
+    "p": 0.512,
+    "win_p": 0.504,
+    "reasons": [
+     "rolling off a blowout win",
+     "their top scorer Seth Trimble (15.7 a game) missed their last game - the books under-price that (4 of 4 seasons)"
+    ]
    }
   },
   {
@@ -2338,7 +2587,7 @@
     "opp": "Kraken",
     "market": "spread",
     "line": 1.5,
-    "odds": -238,
+    "odds": -250,
     "p": 0.698,
     "win_p": 0.484,
     "reasons": []
