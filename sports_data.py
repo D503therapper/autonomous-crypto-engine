@@ -936,6 +936,8 @@ def parse_team_page(lines, pro=False):
     out, cur = {}, None
     _PAGE_DATE.clear()
     _PAGE_NICK.clear()
+    _PAGE_COUNT.clear()
+    _PAGE_UNREAD.clear()
     for i, x in enumerate(lines):
         if x == "Status":
             mk = [j for j in range(max(0, i - 8), i) if lines[j].endswith('">')]    # code | `"> | School | Mascot | (1) |
@@ -950,6 +952,10 @@ def parse_team_page(lines, pro=False):
             #      LSU / USC / BYU were skipped)
             if cur:
                 out.setdefault(cur, [])
+                cnt = [re.fullmatch(r"\((\d+)\)", lines[j]) for j in range(mk[-1] + 1, i)]   # (12/29: the block's own
+                cnt = [int(m.group(1)) for m in cnt if m]                                    #  head count, "(3)")
+                if cnt:
+                    _PAGE_COUNT[cur] = _PAGE_COUNT.get(cur, 0) + cnt[-1]
             continue
         if cur and i >= 2 and _STATUS.match(x) and re.fullmatch(r"[A-Z]{1,4}(?:[/-][A-Z]{1,3})?", lines[i - 1]) \
                 and re.match(r"^[A-Z][\w'.\-]*\.? [A-Z]", lines[i - 2]):   # (10/4: 'Jean-Luc', 'José' are players too -
@@ -958,10 +964,16 @@ def parse_team_page(lines, pro=False):
             d = re.match(r"^\(\s*(?:[A-Z][a-z]{2}, )?([A-Z][a-z]{2}) (\d{1,2})\)", " ".join(lines[i + 1:i + 3]))
             if d:                                            # the note's date: "(" | "Sat, Oct 17)" (10/31 - stale_rows)
                 _PAGE_DATE[(cur, lines[i - 2])] = (d.group(1), int(d.group(2)))
+        elif cur and i >= 2 and x not in ("Player", "POS", "Status") and re.fullmatch(r"[A-Z]{1,4}(?:[/-][A-Z]{1,3})?", lines[i - 1]) \
+                and re.match(r"^[A-Z][\w'.\-]*\.? [A-Z]", lines[i - 2]):   # (12/29: a player row whose status word the
+            w = " ".join(str(x).split(" - ")[0].split()[:3])[:30]          #  reader does not know - counted, never guessed)
+            _PAGE_UNREAD[w] = _PAGE_UNREAD.get(w, 0) + 1
     return out
 
 
 _PAGE_DATE = {}        # (school, player) -> (month, day) of the page's note, from the last parse_team_page
+_PAGE_COUNT = {}       # team on the page -> the men its block's own header counts ("(3)"), from the last parse_team_page
+_PAGE_UNREAD = {}      # a status word the reader did not know -> how many player rows carried it, the last parse_team_page
 _MONTHS = {m: n for n, m in enumerate(("Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov",
                                        "Dec"), 1)}
 
@@ -1076,6 +1088,8 @@ PRO_PAGE = {"nba": "https://www.covers.com/sport/basketball/nba/injuries",
             "nfl": "https://www.covers.com/sport/football/nfl/injuries"}
 PRO_PAGE_FROM = "2026-12-29"           # the first Pacific day the pro pages are read (None = off)
 PRO_MIN_TEAMS = 20                     # fewer teams placed than this = a broken read - quiet, never "nobody hurt"
+PRO_EMPTY_QUIET = True                 # 🔁 12/29: every team listed and not one man read = a page we can't read - QUIET
+#                                        (False = the 12/28 read: an all-empty league counts as answered)
 SRC_OK = {}                            # {league: {source: True / False}} - which sources ANSWERED on the last read
 
 
@@ -1121,6 +1135,18 @@ def pro_page_injuries(league, names, get=None, now=None):
     for tid, nm in names.items():
         by.setdefault(_wn(nm), tid)
     out, miss, stale_n = {}, set(), 0
+    said_n, read_n = sum(_PAGE_COUNT.values()), sum(map(len, teams.values()))   # 🔁 12/29: what the page COUNTS / what we read
+    unread = ", ".join(f"'{w}' x{n}" for w, n in sorted(_PAGE_UNREAD.items(), key=lambda kv: -kv[1])[:5])
+    if PRO_EMPTY_QUIET and len(teams) >= PRO_MIN_TEAMS and read_n == 0:
+        # (the first live day, 12/29: "nfl second injury source: 32 teams (0 men)" all day and marked OK - every team
+        #  placed, not one man read. A whole pro league with nobody on its injury page is a page we cannot read, never
+        #  "nobody hurt": QUIET, said so, with what the page counts and the status words it used.)
+        print(f"   {league} second injury source: {len(teams)} teams and NOT ONE MAN READ - not used"
+              + (f" (the page counts {said_n} men)" if said_n else "")
+              + (f"; status words the reader does not know: {unread}" if unread else "")
+              + f" ({len(lines)} lines)")
+        sh.note(src, False, n=0, how=how + " - every team listed and not one man read, not used (quiet: the feed's word stands alone)")
+        return None
     for team, rows in teams.items():
         tid = _pro_team(team, nick.get(team), by)
         if tid is None:
@@ -1139,7 +1165,9 @@ def pro_page_injuries(league, names, get=None, now=None):
     sh.note(src, True, n=len(out), how=how)
     print(f"   {league} second injury source: {len(out)} teams ({sum(map(len, out.values()))} men)"
           + (f", {stale_n} stale rows dropped" if stale_n else "")
-          + (f", {len(miss)} not placed ({', '.join(sorted(miss)[:4])})" if miss else ""))
+          + (f", {len(miss)} not placed ({', '.join(sorted(miss)[:4])})" if miss else "")
+          + (f" - THE PAGE COUNTS {said_n} MEN, {read_n} READ" if said_n and read_n < said_n else "")
+          + (f"; status words the reader does not know: {unread}" if unread else ""))
     return out
 
 
@@ -1795,9 +1823,21 @@ H1 = ("h1_ml_home", "h1_ml_away", "h1_spread_home", "h1_spread_home_odds", "h1_s
 TOT = ("total", "over_odds", "under_odds")          # over/unders: kept for the totals study + ASK THE ENGINE
 
 
-def attach_an(games, league, rows):
+AN_PRE_REFRESH = True    # 💲 12/29: a pre-game price that only Action Network gives is RE-READ every run and time-stamped
+#   (False = filled once and left - the 12/29 Baylor -37.5 stack play posted at 8 AM on a number filled the day before
+#   with no time on it; the consensus was -36.5 by then and the pick check's price-age rule had nothing to read)
+_AN_PRICED = {}          # {game id: the odds_time this fill stamped} when no state is passed (one process)
+
+
+def attach_an(games, league, rows, seen=None, now_iso=None):
     """Fill odds on stored games from Action Network rows (same teams, start within 3 hours).
-    Returns how many games got odds they didn't have."""
+    Returns how many games got odds they didn't have.
+    💲 12/29: a game ESPN does not price gets Action Network's consensus line - it was filled ONCE, when blank, with no
+    odds_time, and never read again before the game (the total was). Now a PRE-game price this fill wrote (odds_time
+    blank, or still the stamp this fill left in `seen` - ESPN's own merge has not priced it since) is re-read on every
+    run and stamped with the time, so the price-age check, the close and the beat-the-close read it like any other."""
+    marks = seen if seen is not None else _AN_PRICED
+    now_iso = now_iso or datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%MZ")
     idx = {}
     for g in games.values():
         if g["league"] == league and g.get("start"):
@@ -1812,11 +1852,18 @@ def attach_an(games, league, rows):
                 continue
             if not (_same(g["home_name"], r["home_full"]) and _same(g["away_name"], r["away_full"])):
                 continue
-            if g.get("ml_home", "") == "":
-                filled += 1
+            blank = g.get("ml_home", "") == ""
+            ours = AN_PRE_REFRESH and g.get("status") == "pre" and (
+                not g.get("odds_time") or marks.get(g.get("id")) == g.get("odds_time"))
+            if blank or ours:
+                filled += 1 if blank else 0
                 for k in ("ml_home", "ml_away", "spread_home", "spread_home_odds", "spread_away_odds"):
                     if r[k] is not None:
                         g[k] = r[k]
+                if AN_PRE_REFRESH and g.get("status") == "pre" and any(
+                        r[k] is not None for k in ("ml_home", "spread_home")):   # the time we last saw this pre-game price
+                    g["odds_time"] = now_iso
+                    marks[g.get("id")] = now_iso
                 if JUICE_PREGAME_ONLY and g.get("status") in ("final", "in", "live") and g.get("spread_home", "") != "":
                     g["spread_home_odds"] = g["spread_away_odds"] = -110   # 🧾 12/22: a row read after the start -
                     #   the juice is not a pre-game price (C_market c6): stored flat, never a post-start one
@@ -1890,16 +1937,19 @@ def sync_odds_history(games, state, backfill_days=550, workers=6, budget_s=420):
             past = [r for (l2, (y, _, _)), r in wres if l2 == lg and y == today.year - back]
             if past and all(r is not None for r in past):
                 cur[_flag(lg, back)] = True
+    marks = state.setdefault("an_priced", {})               # 💲 12/29: the pre-game prices only this fill gives
+    for k in [k for k in marks if (games.get(k) or {}).get("status") != "pre"]:
+        marks.pop(k, None)
     for (lg, _), rows in wres:
         if rows is not None:
-            filled += attach_an(games, lg, rows)
+            filled += attach_an(games, lg, rows, seen=marks)
     fails = {}
     for (lg, d), rows in results:
         if rows is None:
             if not (lg in deep and d < deep[lg][1]):
                 fails[lg] = min(fails.get(lg, d), d)
             continue
-        filled += attach_an(games, lg, rows)
+        filled += attach_an(games, lg, rows, seen=marks)
     for lg, (lo, hi) in deep.items():
         if all(r is not None for (l2, d), r in results if l2 == lg and lo <= d < hi):
             state["an_from"][lg] = lo.isoformat()

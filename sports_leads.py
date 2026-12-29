@@ -586,6 +586,7 @@ def tags(c, sports):
     t += audit_1222_tags(c, sports)                          # 12/22 FULL AUDIT: the cut weights' records, the NBA -1's judge + five LEADS
     t += daily_1227_tags(c, sports)                          # 12/27 DAILY: the hot hockey dog's -2 gets a judge on fresh rows
     t += daily_1228_tags(c, sports)                          # 12/28 DAILY: the hockey dog just under the gate, by the day (a LEAD + its control)
+    t += daily_1229_tags(c, sports)                          # 12/29 DAILY: the hockey small favorite vs a second-night team off a big win (a LEAD)
     t += daily_1119_tags(c, sports)                          # 11/19 daily studies: the NHL dog off a wire-to-wire win vs
     #                                                          a team that never led, the hoops two-scorer dog (two LEADS)
     return t + sharp
@@ -855,6 +856,47 @@ def daily_1228_tags(c, sports):
             return []
         if not gd.get("gate") and 3 <= (gd.get("score") or -99) < 6:
             return [NHL_NEAR_GATE_DAY_TAG if gd.get("other") else NHL_NEAR_GATE_ALONE_TAG]
+    except Exception:                                        # noqa: BLE001 - a tag never breaks the tracker
+        pass
+    return []
+
+
+DAILY_1229_FROM = "2026-12-30"   # 🏒 12/29 daily studies S9 (results/studies/daily_1229/s_today.py - the nine-season hockey
+#   rig on today's code, the close; the first live 1u favorite value play, Flames -125, sat across a Sharks team that
+#   won 5-0 the night before): THE HOCKEY SMALL FAVORITE ACROSS A TEAM ON ITS SECOND NIGHT THAT WON BIG THE NIGHT
+#   BEFORE. Every favorite -150..-101 whose opponent's last game started inside the 29-hour back-to-back clock and was
+#   a win by 3+ goals: 122-79, +8.8% on 201 (the prices expected 106.8, z +2.2; 2018-22 +9.6% / 2023-26 +7.8%, 6 of 9
+#   seasons up, a point worse +6.8%, a price-matched placebo 48 of 2,000); the engine's own favorite value play across
+#   any second-night team 38-14, +26.2% (placebo 16 of 2,000 - its first half is 7 plays), 15-5 across the big winner.
+#   A LEAD, NOT A WEIGHT AND NOT A SIZE: 57 cells were read that day, the cell is a second cut of the built "opponent
+#   on a back-to-back" reason, and the value play's half of it is 52 plays. None = the tag stops logging.
+NHL_FAV_VS_B2B_WINNER_TAG = "NHL small fav -150..-101 vs a second-night team off a 3+ goal win (a LEAD)"
+#   At 60 graded: +8% or better = the five checks for a +1 on that favorite's read; under 0 = closed. Never read by
+#   the board.
+B2B_CLOCK_H = 29
+
+
+def daily_1229_tags(c, sports):
+    """12/29 daily studies: the hockey small favorite across a second-night team that won by 3+ the night before."""
+    try:
+        if (not DAILY_1229_FROM or (sports.pt_day(c) or "") < DAILY_1229_FROM or c.get("league") != "nhl"
+                or c.get("market", "ml") != "ml" or not -150 <= (c.get("odds") or 0) <= -101
+                or c.get("side") not in ("home", "away")):
+            return []
+        import sports_sched as ss
+        _season_before(c)                                    # (loads the league's games file once a run)
+        G = _GAMES.get("nhl") or {}
+        g = G.get(c.get("game_id")) or {}
+        start = g.get("start") or c.get("start") or ""
+        opp = g.get("away" if c["side"] == "home" else "home")
+        last = ss.last_game(G, "nhl", opp, start) if opp else None
+        if not last or last.get("status") != "final":
+            return []
+        h = ss.hours(last.get("start"), start)
+        hs, as_ = float(last["home_score"]), float(last["away_score"])
+        mg = hs - as_ if str(last.get("home")) == str(opp) else as_ - hs
+        if h is not None and 0 < h <= B2B_CLOCK_H and mg >= 3:
+            return [NHL_FAV_VS_B2B_WINNER_TAG]
     except Exception:                                        # noqa: BLE001 - a tag never breaks the tracker
         pass
     return []
