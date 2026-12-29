@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-29T02:39Z",
+ "updated": "2026-12-29T02:43Z",
  "games": [
   {
    "id": "ncaab:401926823",
@@ -342,7 +342,7 @@
    "home": "Hurricanes",
    "h1": null,
    "why": "on_board",
-   "done": false,
+   "done": true,
    "board": "play",
    "lean": {
     "team": "Lightning",
@@ -355,7 +355,7 @@
     "reasons": [
      "sharp money moving this way"
     ],
-    "result": null
+    "result": "lost"
    }
   },
   {
@@ -398,8 +398,8 @@
    "away": "Oilers",
    "home": "Capitals",
    "h1": null,
-   "why": "started",
-   "done": false,
+   "why": "final",
+   "done": true,
    "board": null,
    "lean": null
   },
@@ -724,6 +724,21 @@
    "start": "2026-12-29T02:00Z",
    "away": "Warriors",
    "home": "Suns",
+   "h1": null,
+   "why": "started",
+   "done": false,
+   "board": null,
+   "lean": null
+  },
+  {
+   "id": "nhl:401893018",
+   "league": "nhl",
+   "emoji": "\ud83c\udfd2",
+   "sport": "NHL",
+   "season": "regular season",
+   "start": "2026-12-29T02:30Z",
+   "away": "Kings",
+   "home": "Canucks",
    "h1": null,
    "why": "started",
    "done": false,
@@ -1283,8 +1298,8 @@
    "emoji": "\ud83c\udfd2",
    "h1": {
     "team": "Hurricanes",
-    "p": 0.426,
-    "tie": 0.294,
+    "p": 0.41,
+    "tie": 0.296,
     "name": "1st period"
    },
    "sport": "NHL",
@@ -1300,8 +1315,8 @@
     "market": "ml",
     "line": null,
     "odds": -205,
-    "p": 0.661,
-    "win_p": 0.661,
+    "p": 0.631,
+    "win_p": 0.631,
     "reasons": [
      "the stronger team"
     ]
@@ -1467,8 +1482,8 @@
    "emoji": "\ud83c\udfd2",
    "h1": {
     "team": "Lightning",
-    "p": 0.395,
-    "tie": 0.297,
+    "p": 0.379,
+    "tie": 0.299,
     "name": "1st period"
    },
    "sport": "NHL",
@@ -1484,8 +1499,8 @@
     "market": "spread",
     "line": 1.5,
     "odds": -180,
-    "p": 0.631,
-    "win_p": 0.411,
+    "p": 0.663,
+    "win_p": 0.443,
     "reasons": []
    }
   },
