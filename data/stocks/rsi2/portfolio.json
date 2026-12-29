@@ -1,5 +1,5 @@
 {
-  "cash": 303.13527424167734,
+  "cash": 151.24429074832648,
   "positions": {
     "AMD": {
       "qty": 0.3175879372785495,
@@ -9,6 +9,15 @@
       "stop": 0.0,
       "took_profit": false,
       "opened": 1798036200000
+    },
+    "TSLA": {
+      "qty": 0.3900094336605027,
+      "entry": 389.4546397705078,
+      "cost": 151.89098349335086,
+      "peak": 389.4546397705078,
+      "stop": 0.0,
+      "took_profit": false,
+      "opened": 1798554600000
     }
   },
   "peak_equity": 521.814242346566,
@@ -30,5 +39,5 @@
   },
   "halted": false,
   "halt_until": 0,
-  "last_rebalance_week": "2026-12-28"
+  "last_rebalance_week": "2026-12-29"
 }
