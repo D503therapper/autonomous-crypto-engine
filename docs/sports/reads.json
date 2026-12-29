@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-29T02:48Z",
+ "updated": "2026-12-29T02:56Z",
  "games": [
   {
    "id": "ncaab:401926823",
@@ -428,8 +428,8 @@
    "away": "Predators",
    "home": "Panthers",
    "h1": null,
-   "why": "started",
-   "done": false,
+   "why": "final",
+   "done": true,
    "board": null,
    "lean": null
   },
@@ -545,8 +545,8 @@
    "away": "B'tine Mesa",
    "home": "N Arizona",
    "h1": null,
-   "why": "started",
-   "done": false,
+   "why": "final",
+   "done": true,
    "board": null,
    "lean": null
   },
@@ -635,8 +635,8 @@
    "away": "Washington St",
    "home": "LSU",
    "h1": null,
-   "why": "started",
-   "done": false,
+   "why": "final",
+   "done": true,
    "board": null,
    "lean": null
   },
@@ -744,37 +744,6 @@
    "done": false,
    "board": null,
    "lean": null
-  },
-  {
-   "id": "nba:401910210",
-   "league": "nba",
-   "emoji": "\ud83c\udfc0",
-   "h1": {
-    "team": "Nuggets",
-    "p": 0.592,
-    "tie": 0.035,
-    "name": "1st half"
-   },
-   "sport": "NBA",
-   "season": "regular season",
-   "start": "2026-12-29T03:30Z",
-   "away": "Timberwolves",
-   "home": "Nuggets",
-   "why": "no_value",
-   "board": null,
-   "lean": {
-    "team": "Nuggets",
-    "opp": "Timberwolves",
-    "market": "ml",
-    "line": null,
-    "odds": -250,
-    "p": 0.662,
-    "win_p": 0.662,
-    "reasons": [
-     "the stronger team",
-     "sharp money moving this way"
-    ]
-   }
   },
   {
    "id": "ncaab:401918095",
@@ -1482,8 +1451,8 @@
    "emoji": "\ud83c\udfd2",
    "h1": {
     "team": "Lightning",
-    "p": 0.379,
-    "tie": 0.299,
+    "p": 0.395,
+    "tie": 0.297,
     "name": "1st period"
    },
    "sport": "NHL",
@@ -1499,8 +1468,8 @@
     "market": "spread",
     "line": 1.5,
     "odds": -180,
-    "p": 0.663,
-    "win_p": 0.443,
+    "p": 0.631,
+    "win_p": 0.411,
     "reasons": []
    }
   },
