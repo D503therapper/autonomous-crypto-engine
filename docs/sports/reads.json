@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-29T18:12Z",
+ "updated": "2026-12-29T18:25Z",
  "games": [
   {
    "id": "ncaab:401918095",
@@ -15,125 +15,6 @@
    "done": false,
    "board": null,
    "lean": null
-  },
-  {
-   "id": "ncaaf:401874424",
-   "league": "ncaaf",
-   "emoji": "\ud83c\udfc8",
-   "h1": {
-    "team": "South Carolina",
-    "p": 0.728,
-    "tie": 0.027,
-    "name": "1st half"
-   },
-   "sport": "College Football",
-   "season": "playoffs",
-   "start": "2026-12-29T19:00Z",
-   "away": "East Carolina",
-   "home": "South Carolina",
-   "why": "coin_flip",
-   "board": null,
-   "lean": {
-    "team": "East Carolina",
-    "opp": "South Carolina",
-    "market": "spread",
-    "line": 14.0,
-    "odds": -105,
-    "p": 0.517,
-    "win_p": 0.185,
-    "reasons": []
-   }
-  },
-  {
-   "id": "ncaab:401920361",
-   "league": "ncaab",
-   "emoji": "\ud83c\udfc0",
-   "h1": {
-    "team": "Bryant",
-    "p": 0.48,
-    "tie": 0.044,
-    "name": "1st half"
-   },
-   "sport": "College Basketball",
-   "season": "regular season",
-   "start": "2026-12-29T19:00Z",
-   "away": "Harvard",
-   "home": "Bryant",
-   "why": "coin_flip",
-   "board": null,
-   "lean": {
-    "team": "Bryant",
-    "opp": "Harvard",
-    "market": "spread",
-    "line": 1.5,
-    "odds": -111,
-    "p": 0.518,
-    "win_p": 0.502,
-    "reasons": [
-     "the stronger team",
-     "sharp money moving this way"
-    ]
-   }
-  },
-  {
-   "id": "ncaab:401919046",
-   "league": "ncaab",
-   "emoji": "\ud83c\udfc0",
-   "h1": {
-    "team": "Oklahoma St",
-    "p": 0.927,
-    "tie": 0.014,
-    "name": "1st half"
-   },
-   "sport": "College Basketball",
-   "season": "regular season",
-   "start": "2026-12-29T19:00Z",
-   "away": "Hou Christian",
-   "home": "Oklahoma St",
-   "why": "coin_flip",
-   "board": null,
-   "lean": {
-    "team": "Hou Christian",
-    "opp": "Oklahoma St",
-    "market": "spread",
-    "line": 23.5,
-    "odds": -111,
-    "p": 0.517,
-    "win_p": 0.022,
-    "reasons": []
-   }
-  },
-  {
-   "id": "ncaab:401919855",
-   "league": "ncaab",
-   "emoji": "\ud83c\udfc0",
-   "h1": {
-    "team": "Dartmouth",
-    "p": 0.678,
-    "tie": 0.038,
-    "name": "1st half"
-   },
-   "sport": "College Basketball",
-   "season": "regular season",
-   "start": "2026-12-29T19:00Z",
-   "away": "Stonehill",
-   "home": "Dartmouth",
-   "why": "tight",
-   "board": null,
-   "lean": {
-    "team": "Dartmouth",
-    "opp": "Stonehill",
-    "market": "ml",
-    "line": null,
-    "odds": -292,
-    "p": 0.753,
-    "win_p": 0.753,
-    "reasons": [
-     "the stronger team",
-     "rolling off a blowout win",
-     "the other side has beaten its spreads by 3.5 more a game this season - the market chases that too far (8 of 8 seasons)"
-    ]
-   }
   },
   {
    "id": "ncaab:401921752",
@@ -173,8 +54,8 @@
    "emoji": "\ud83c\udfc8",
    "h1": {
     "team": "Clemson",
-    "p": 0.531,
-    "tie": 0.034,
+    "p": 0.547,
+    "tie": 0.033,
     "name": "1st half"
    },
    "sport": "College Football",
@@ -189,12 +70,12 @@
     "opp": "Oklahoma St",
     "market": "ml",
     "line": null,
-    "odds": -162,
-    "p": 0.559,
-    "win_p": 0.559,
+    "odds": -180,
+    "p": 0.578,
+    "win_p": 0.578,
     "reasons": [
-     "the stronger team",
-     "sharp money moving this way"
+     "sharp money moving this way",
+     "the stronger team"
     ]
    }
   },
@@ -414,8 +295,8 @@
    "emoji": "\ud83c\udfd2",
    "h1": {
     "team": "Canadiens",
-    "p": 0.385,
-    "tie": 0.298,
+    "p": 0.374,
+    "tie": 0.299,
     "name": "1st period"
    },
    "sport": "NHL",
@@ -431,8 +312,8 @@
     "market": "spread",
     "line": 1.5,
     "odds": -218,
-    "p": 0.652,
-    "win_p": 0.433,
+    "p": 0.673,
+    "win_p": 0.454,
     "reasons": [
      "sharp money moving this way"
     ]
@@ -1036,7 +917,7 @@
     "opp": "Bucks",
     "market": "spread",
     "line": -12.5,
-    "odds": -104,
+    "odds": -108,
     "p": 0.5,
     "win_p": 0.803,
     "reasons": [
@@ -1797,7 +1678,7 @@
    "emoji": "\ud83c\udfc0",
    "h1": {
     "team": "76ers",
-    "p": 0.654,
+    "p": 0.657,
     "tie": 0.033,
     "name": "1st half"
    },
@@ -1813,11 +1694,12 @@
     "opp": "Kings",
     "market": "spread",
     "line": -8.5,
-    "odds": -111,
+    "odds": -115,
     "p": 0.5,
-    "win_p": 0.743,
+    "win_p": 0.748,
     "reasons": [
-     "the stronger team"
+     "the stronger team",
+     "sharp money moving this way"
     ]
    }
   },
