@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-30T02:16Z",
+ "updated": "2026-12-30T02:21Z",
  "games": [
   {
    "id": "ncaab:401918095",
@@ -1703,8 +1703,8 @@
    "emoji": "\ud83c\udfc8",
    "h1": {
     "team": "Auburn",
-    "p": 0.686,
-    "tie": 0.029,
+    "p": 0.685,
+    "tie": 0.03,
     "name": "1st half"
    },
    "sport": "College Football",
@@ -1721,7 +1721,7 @@
     "line": 14.0,
     "odds": -110,
     "p": 0.532,
-    "win_p": 0.226,
+    "win_p": 0.228,
     "reasons": []
    }
   },
@@ -1748,7 +1748,7 @@
     "market": "spread",
     "line": 23.5,
     "odds": -105,
-    "p": 0.526,
+    "p": 0.527,
     "win_p": 0.026,
     "reasons": []
    }
@@ -1837,9 +1837,9 @@
     "team": "Loyola MD",
     "opp": "Boston U",
     "market": "spread",
-    "line": 10.5,
-    "odds": -105,
-    "p": 0.505,
+    "line": 11.0,
+    "odds": -110,
+    "p": 0.507,
     "win_p": 0.136,
     "reasons": [
      "the other side has beaten its spreads by 7.9 more a game this season - the market chases that too far (8 of 8 seasons)"
@@ -2005,8 +2005,8 @@
    "emoji": "\ud83c\udfd2",
    "h1": {
     "team": "Capitals",
-    "p": 0.379,
-    "tie": 0.299,
+    "p": 0.385,
+    "tie": 0.298,
     "name": "1st period"
    },
    "sport": "NHL",
@@ -2022,8 +2022,8 @@
     "market": "spread",
     "line": 1.5,
     "odds": -218,
-    "p": 0.658,
-    "win_p": 0.439,
+    "p": 0.647,
+    "win_p": 0.427,
     "reasons": []
    }
   },
@@ -2157,7 +2157,7 @@
    "emoji": "\ud83c\udfc0",
    "h1": {
     "team": "Mercer",
-    "p": 0.489,
+    "p": 0.488,
     "tie": 0.044,
     "name": "1st half"
    },
@@ -2264,8 +2264,8 @@
     "market": "ml",
     "line": null,
     "odds": -175,
-    "p": 0.62,
-    "win_p": 0.62,
+    "p": 0.619,
+    "win_p": 0.619,
     "reasons": [
      "the stronger team"
     ]
@@ -2404,7 +2404,7 @@
    "emoji": "\ud83c\udfc0",
    "h1": {
     "team": "Oakland",
-    "p": 0.533,
+    "p": 0.542,
     "tie": 0.043,
     "name": "1st half"
    },
@@ -2420,9 +2420,9 @@
     "opp": "Green Bay",
     "market": "ml",
     "line": null,
-    "odds": -141,
-    "p": 0.572,
-    "win_p": 0.572,
+    "odds": -149,
+    "p": 0.585,
+    "win_p": 0.585,
     "reasons": [
      "wins inside - the glass / few 3s (beat its price 3 of 3 seasons)",
      "their top scorer Orlando Lovejoy (13.2 a game) missed their last game - the books under-price that (4 of 4 seasons)",
@@ -2740,8 +2740,8 @@
    "emoji": "\ud83c\udfc0",
    "h1": {
     "team": "Wright St",
-    "p": 0.768,
-    "tie": 0.032,
+    "p": 0.76,
+    "tie": 0.033,
     "name": "1st half"
    },
    "sport": "College Basketball",
@@ -2758,7 +2758,7 @@
     "line": 10.5,
     "odds": -108,
     "p": 0.506,
-    "win_p": 0.149,
+    "win_p": 0.157,
     "reasons": [
      "the other side has beaten its spreads by 8.4 more a game this season - the market chases that too far (8 of 8 seasons)"
     ]
@@ -2770,8 +2770,8 @@
    "emoji": "\ud83c\udfc0",
    "h1": {
     "team": "Duke",
-    "p": 0.895,
-    "tie": 0.019,
+    "p": 0.906,
+    "tie": 0.017,
     "name": "1st half"
    },
    "sport": "College Basketball",
@@ -2788,11 +2788,11 @@
     "line": -19.5,
     "odds": -109,
     "p": 0.5,
-    "win_p": 0.958,
+    "win_p": 0.964,
     "reasons": [
      "the stronger team",
-     "rolling off a blowout win",
-     "out-rebounding people by +11.2 a game to their +0.1 - the books don't price the glass (5 of 5 seasons)"
+     "sharp money moving this way",
+     "rolling off a blowout win"
     ]
    }
   },
@@ -3105,13 +3105,43 @@
    }
   },
   {
+   "id": "nba:401910224",
+   "league": "nba",
+   "emoji": "\ud83c\udfc0",
+   "h1": {
+    "team": "Knicks",
+    "p": 0.577,
+    "tie": 0.036,
+    "name": "1st half"
+   },
+   "sport": "NBA",
+   "season": "regular season",
+   "start": "2026-12-31T02:00Z",
+   "away": "Knicks",
+   "home": "Jazz",
+   "why": "tight",
+   "board": null,
+   "lean": {
+    "team": "Knicks",
+    "opp": "Jazz",
+    "market": "ml",
+    "line": null,
+    "odds": -198,
+    "p": 0.638,
+    "win_p": 0.638,
+    "reasons": [
+     "the stronger team"
+    ]
+   }
+  },
+  {
    "id": "ncaab:401911563",
    "league": "ncaab",
    "emoji": "\ud83c\udfc0",
    "h1": {
     "team": "SIUE",
-    "p": 0.655,
-    "tie": 0.039,
+    "p": 0.645,
+    "tie": 0.04,
     "name": "1st half"
    },
    "sport": "College Basketball",
@@ -3126,12 +3156,11 @@
     "opp": "Lindenwood",
     "market": "ml",
     "line": null,
-    "odds": -262,
-    "p": 0.726,
-    "win_p": 0.726,
+    "odds": -247,
+    "p": 0.714,
+    "win_p": 0.714,
     "reasons": [
-     "the stronger team",
-     "sharp money moving this way"
+     "the stronger team"
     ]
    }
   },
