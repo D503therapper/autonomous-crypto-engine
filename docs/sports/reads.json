@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-30T00:49Z",
+ "updated": "2026-12-30T01:00Z",
  "games": [
   {
    "id": "ncaab:401918095",
@@ -236,8 +236,8 @@
    "away": "Aquinas",
    "home": "Bowling Green",
    "h1": null,
-   "why": "started",
-   "done": false,
+   "why": "final",
+   "done": true,
    "board": null,
    "lean": null
   },
@@ -251,8 +251,8 @@
    "away": "Coppin St",
    "home": "UMBC",
    "h1": null,
-   "why": "started",
-   "done": false,
+   "why": "final",
+   "done": true,
    "board": null,
    "lean": null
   },
@@ -281,8 +281,8 @@
    "away": "Long Island",
    "home": "Florida",
    "h1": null,
-   "why": "started",
-   "done": false,
+   "why": "final",
+   "done": true,
    "board": null,
    "lean": null
   },
@@ -296,8 +296,8 @@
    "away": "Maine",
    "home": "Brown",
    "h1": null,
-   "why": "started",
-   "done": false,
+   "why": "final",
+   "done": true,
    "board": null,
    "lean": null
   },
@@ -311,8 +311,8 @@
    "away": "Marywood",
    "home": "Binghamton",
    "h1": null,
-   "why": "started",
-   "done": false,
+   "why": "final",
+   "done": true,
    "board": null,
    "lean": null
   },
@@ -865,72 +865,12 @@
    }
   },
   {
-   "id": "ncaab:401920805",
-   "league": "ncaab",
-   "emoji": "\ud83c\udfc0",
-   "h1": {
-    "team": "Auburn",
-    "p": 0.929,
-    "tie": 0.014,
-    "name": "1st half"
-   },
-   "sport": "College Basketball",
-   "season": "regular season",
-   "start": "2026-12-30T01:30Z",
-   "away": "Morgan St",
-   "home": "Auburn",
-   "why": "tight",
-   "board": null,
-   "lean": {
-    "team": "Morgan St",
-    "opp": "Auburn",
-    "market": "spread",
-    "line": 41.5,
-    "odds": -112,
-    "p": 0.55,
-    "win_p": 0.021,
-    "reasons": [
-     "the other side has beaten its spreads by 9.8 more a game this season - the market chases that too far (8 of 8 seasons)"
-    ]
-   }
-  },
-  {
-   "id": "ncaab:401920731",
-   "league": "ncaab",
-   "emoji": "\ud83c\udfc0",
-   "h1": {
-    "team": "Iowa",
-    "p": 0.918,
-    "tie": 0.015,
-    "name": "1st half"
-   },
-   "sport": "College Basketball",
-   "season": "regular season",
-   "start": "2026-12-30T01:30Z",
-   "away": "South Dakota",
-   "home": "Iowa",
-   "why": "coin_flip",
-   "board": null,
-   "lean": {
-    "team": "South Dakota",
-    "opp": "Iowa",
-    "market": "spread",
-    "line": 21.5,
-    "odds": -111,
-    "p": 0.522,
-    "win_p": 0.027,
-    "reasons": [
-     "rolling off a blowout win"
-    ]
-   }
-  },
-  {
    "id": "nhl:401893026",
    "league": "nhl",
    "emoji": "\ud83c\udfd2",
    "h1": {
     "team": "Avalanche",
-    "p": 0.422,
+    "p": 0.429,
     "tie": 0.294,
     "name": "1st period"
    },
@@ -946,9 +886,9 @@
     "opp": "Blues",
     "market": "ml",
     "line": null,
-    "odds": -205,
-    "p": 0.647,
-    "win_p": 0.647,
+    "odds": -218,
+    "p": 0.66,
+    "win_p": 0.66,
     "reasons": [
      "the stronger team"
     ]
