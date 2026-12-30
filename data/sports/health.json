@@ -1,11 +1,11 @@
 {
- "at": "2026-12-30T07:35Z",
+ "at": "2026-12-30T07:40Z",
  "fixes": [],
  "problems": [
   "workflow failed: sports 2026-12-30T07:27 https://github.com/D503therapper/autonomous-crypto-engine/actions/runs/52703172493"
  ],
  "ok": [
-  "live watcher fresh (30s)",
+  "live watcher fresh (4s)",
   "every finished pick graded",
   "scores route up (200)",
   "question box answers",
@@ -20,12 +20,19 @@
   "every upcoming game has its real teams",
   "studies ran 2h ago",
   "simulator ran 0h ago",
-  "engine ran 8 min ago",
+  "engine ran 14 min ago",
   "pacer running",
   "tennis slate on time",
   "main board up"
  ],
  "history": [
+  {
+   "at": "2026-12-30T07:40Z",
+   "fixes": [],
+   "problems": [
+    "workflow failed: sports 2026-12-30T07:27 https://github.com/D503therapper/autonomous-crypto-engine/actions/runs/52703172493"
+   ]
+  },
   {
    "at": "2026-12-30T07:35Z",
    "fixes": [],
@@ -434,17 +441,6 @@
    "at": "2026-12-27T16:09Z",
    "fixes": [],
    "problems": []
-  },
-  {
-   "at": "2026-12-27T15:38Z",
-   "fixes": [
-    "studies overdue (10h) - started sports_studies.yml",
-    "simulator overdue (9h) - started sports_sims.yml"
-   ],
-   "problems": [
-    "studies last ran 10h ago - restarted",
-    "simulator last ran 9h ago - restarted"
-   ]
   }
  ]
 }
