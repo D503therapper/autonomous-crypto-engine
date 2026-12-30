@@ -1,5 +1,5 @@
 {
-  "cash": 151.24429074832648,
+  "cash": 0.0,
   "positions": {
     "AMD": {
       "qty": 0.3175879372785495,
@@ -18,6 +18,15 @@
       "stop": 0.0,
       "took_profit": false,
       "opened": 1798554600000
+    },
+    "META": {
+      "qty": 0.21223065499720287,
+      "entry": 712.6411156311035,
+      "cost": 151.24429074832648,
+      "peak": 712.6411156311035,
+      "stop": 0.0,
+      "took_profit": false,
+      "opened": 1798641000000
     }
   },
   "peak_equity": 521.814242346566,
@@ -39,5 +48,5 @@
   },
   "halted": false,
   "halt_until": 0,
-  "last_rebalance_week": "2026-12-29"
+  "last_rebalance_week": "2026-12-30"
 }
