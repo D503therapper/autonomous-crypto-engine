@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-30T23:32Z",
+ "updated": "2026-12-30T23:38Z",
  "games": [
   {
    "id": "ncaaf:401874427",
@@ -177,7 +177,7 @@
    "home": "Islanders",
    "h1": null,
    "why": "on_board",
-   "done": false,
+   "done": true,
    "board": "play",
    "lean": {
     "team": "Capitals",
@@ -190,7 +190,7 @@
     "reasons": [
      "the stronger team"
     ],
-    "result": null
+    "result": "won"
    }
   },
   {
@@ -395,8 +395,8 @@
    "league": "ncaaf",
    "emoji": "\ud83c\udfc8",
    "h1": {
-    "team": "Utah",
-    "p": 0.483,
+    "team": "Miami",
+    "p": 0.486,
     "tie": 0.034,
     "name": "1st half"
    },
@@ -411,13 +411,12 @@
     "team": "Utah",
     "opp": "Miami",
     "market": "spread",
-    "line": -1.5,
-    "odds": 100,
-    "p": 0.505,
-    "win_p": 0.5,
+    "line": 1.5,
+    "odds": -118,
+    "p": 0.509,
+    "win_p": 0.497,
     "reasons": [
      "better QB play lately",
-     "the stronger team",
      "sharp money moving this way"
     ]
    }
@@ -1230,8 +1229,8 @@
    "league": "nhl",
    "emoji": "\ud83c\udfd2",
    "h1": {
-    "team": "Capitals",
-    "p": 0.363,
+    "team": "Blue Jackets",
+    "p": 0.355,
     "tie": 0.299,
     "name": "1st period"
    },
@@ -1240,7 +1239,7 @@
    "start": "2026-12-31T19:00Z",
    "away": "Capitals",
    "home": "Blue Jackets",
-   "why": "no_value",
+   "why": "tight",
    "board": null,
    "lean": {
     "team": "Blue Jackets",
@@ -1248,9 +1247,10 @@
     "market": "spread",
     "line": 1.5,
     "odds": -245,
-    "p": 0.688,
-    "win_p": 0.472,
+    "p": 0.721,
+    "win_p": 0.511,
     "reasons": [
+     "opponent on a back-to-back",
      "sharp money moving this way"
     ]
    }
