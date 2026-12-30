@@ -1,26 +1,38 @@
 {
- "at": "2026-12-30T11:46Z",
+ "at": "2026-12-30T13:18Z",
  "fixes": [],
  "problems": [
-  "workflow failed: sports 2026-12-30T10:41 https://github.com/D503therapper/autonomous-crypto-engine/actions/runs/52732989276"
+  "workflow failed: sports 2026-12-30T12:52 https://github.com/D503therapper/autonomous-crypto-engine/actions/runs/52753974644",
+  "workflow failed: sports 2026-12-30T11:47 https://github.com/D503therapper/autonomous-crypto-engine/actions/runs/52743446074"
  ],
  "ok": [
-  "live watcher fresh (87s)",
+  "live watcher fresh (128s)",
   "every finished pick graded",
   "scores route up (200)",
   "question box answers",
+  "card audit: 10 live cards, 47 lines - nothing false, outdated or senseless",
+  "double check: 0 injury / starter / price claims on 0 live cards - 0 confirmed by a second source, 0 single-sourced, 0 waiting on a game-day word",
+  "card quality: 100/100 on 10 live cards (bad lines the write-up put on them: 0, thin cards: 0, fact lines a card: 0.0, unit cards under the floor: 0)",
   "alerts: engine key works",
   "tennis live prices: 0 live lines, 0 fresh",
   "all 1 backup sources answering",
   "every live bet today saved",
   "every upcoming game has its real teams",
-  "studies ran 6h ago",
-  "simulator ran 5h ago",
-  "engine ran 65 min ago",
+  "studies ran 7h ago",
+  "simulator ran 6h ago",
+  "engine ran 17 min ago",
   "pacer running",
   "tennis slate on time"
  ],
  "history": [
+  {
+   "at": "2026-12-30T13:18Z",
+   "fixes": [],
+   "problems": [
+    "workflow failed: sports 2026-12-30T12:52 https://github.com/D503therapper/autonomous-crypto-engine/actions/runs/52753974644",
+    "workflow failed: sports 2026-12-30T11:47 https://github.com/D503therapper/autonomous-crypto-engine/actions/runs/52743446074"
+   ]
+  },
   {
    "at": "2026-12-30T11:46Z",
    "fixes": [],
@@ -442,11 +454,6 @@
    "problems": [
     "sources down (the backups took over): betrivers:nfl:1028825154 HTTP 404"
    ]
-  },
-  {
-   "at": "2026-12-27T21:32Z",
-   "fixes": [],
-   "problems": []
   }
  ]
 }
