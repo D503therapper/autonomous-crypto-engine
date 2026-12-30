@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-30T19:13Z",
+ "updated": "2026-12-30T19:28Z",
  "games": [
   {
    "id": "ncaaf:401874427",
@@ -135,34 +135,6 @@
    "done": false,
    "board": null,
    "lean": null
-  },
-  {
-   "id": "ncaaf:401874428",
-   "league": "ncaaf",
-   "emoji": "\ud83c\udfc8",
-   "h1": {
-    "team": "Kentucky",
-    "p": 0.516,
-    "tie": 0.034,
-    "name": "1st half"
-   },
-   "sport": "College Football",
-   "season": "playoffs",
-   "start": "2026-12-30T20:00Z",
-   "away": "Penn State",
-   "home": "Kentucky",
-   "why": "coin_flip",
-   "board": null,
-   "lean": {
-    "team": "Kentucky",
-    "opp": "Penn State",
-    "market": "ml",
-    "line": null,
-    "odds": -148,
-    "p": 0.54,
-    "win_p": 0.54,
-    "reasons": []
-   }
   },
   {
    "id": "ncaab:401918096",
@@ -524,7 +496,7 @@
     "opp": "Tennessee Tech",
     "market": "spread",
     "line": 10.5,
-    "odds": -104,
+    "odds": -109,
     "p": 0.509,
     "win_p": 0.145,
     "reasons": [
@@ -666,7 +638,7 @@
    "emoji": "\ud83c\udfc0",
    "h1": {
     "team": "N Kentucky",
-    "p": 0.548,
+    "p": 0.533,
     "tie": 0.043,
     "name": "1st half"
    },
@@ -682,9 +654,9 @@
     "opp": "IU Indy",
     "market": "ml",
     "line": null,
-    "odds": -146,
-    "p": 0.591,
-    "win_p": 0.591,
+    "odds": -135,
+    "p": 0.572,
+    "win_p": 0.572,
     "reasons": [
      "the stronger team",
      "sharp money moving this way",
@@ -698,7 +670,7 @@
    "emoji": "\ud83c\udfc0",
    "h1": {
     "team": "Dayton",
-    "p": 0.794,
+    "p": 0.788,
     "tie": 0.03,
     "name": "1st half"
    },
@@ -716,7 +688,7 @@
     "line": -10.5,
     "odds": -114,
     "p": 0.508,
-    "win_p": 0.876,
+    "win_p": 0.871,
     "reasons": [
      "the stronger team",
      "rolling off a blowout win"
@@ -884,8 +856,8 @@
    "emoji": "\ud83c\udfd2",
    "h1": {
     "team": "Panthers",
-    "p": 0.401,
-    "tie": 0.297,
+    "p": 0.411,
+    "tie": 0.296,
     "name": "1st period"
    },
    "sport": "NHL",
@@ -896,14 +868,16 @@
    "why": "no_value",
    "board": null,
    "lean": {
-    "team": "Sabres",
-    "opp": "Panthers",
-    "market": "spread",
-    "line": 1.5,
-    "odds": -175,
-    "p": 0.619,
-    "win_p": 0.4,
-    "reasons": []
+    "team": "Panthers",
+    "opp": "Sabres",
+    "market": "ml",
+    "line": null,
+    "odds": -185,
+    "p": 0.625,
+    "win_p": 0.625,
+    "reasons": [
+     "the stronger team"
+    ]
    }
   },
   {
