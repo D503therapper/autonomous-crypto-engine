@@ -58623,6 +58623,11 @@
     ],
     "day_game_me": false,
     "dec": 2.2,
+    "decider": {
+     "s": "5-4",
+     "type": "so",
+     "win": "away"
+    },
     "dog_ctx": {
      "cw5": 0,
      "hits_top": true,
@@ -58662,6 +58667,10 @@
     "fbs_game": null,
     "fired_on": null,
     "first_timer": false,
+    "flow": {
+     "a": "1,1,2,0,1",
+     "h": "2,2,0,0,0"
+    },
     "form_state": [
      -1.0,
      -1,
@@ -58794,10 +58803,12 @@
      "Yanni Gourde": "out"
     },
     "rested_vs_b2b": false,
-    "result": null,
+    "result": "won",
     "revenge": false,
     "road_opener": false,
+    "score": "Predators 5 @ Lightning 4",
     "season_games": null,
+    "settled": "2026-12-30T03:01Z",
     "shelled": true,
     "side": "away",
     "sold": [],
@@ -58834,12 +58845,14 @@
    }
   ],
   "p_hit": 0.4416,
-  "pnl": 0.0,
+  "pnl": 120.0,
   "posted": "2026-12-29T16:00Z",
   "round": 1,
+  "settled": "2026-12-30T03:01Z",
   "stake": 100.0,
-  "status": "open",
-  "tier": "value"
+  "status": "won",
+  "tier": "value",
+  "units": 2.0
  },
  {
   "american": -125,
