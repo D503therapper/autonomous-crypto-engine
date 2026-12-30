@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-30T02:59Z",
+ "updated": "2026-12-30T03:03Z",
  "games": [
   {
    "id": "ncaab:401918095",
@@ -641,7 +641,7 @@
    "home": "Lightning",
    "h1": null,
    "why": "on_board",
-   "done": false,
+   "done": true,
    "board": "dog",
    "lean": {
     "team": "Predators",
@@ -654,7 +654,7 @@
     "reasons": [
      "the hockey dog score backs it: +6 (our read +0.5 points on the no-vig number, the books overpay for the other goalie's hot run - every hockey dog angle weighed)"
     ],
-    "result": null
+    "result": "won"
    }
   },
   {
@@ -1057,8 +1057,8 @@
    "away": "Oral Roberts",
    "home": "TCU",
    "h1": null,
-   "why": "started",
-   "done": false,
+   "why": "final",
+   "done": true,
    "board": null,
    "lean": null
   },
@@ -1368,6 +1368,21 @@
    "start": "2026-12-30T02:40Z",
    "away": "Flyers",
    "home": "Kraken",
+   "h1": null,
+   "why": "started",
+   "done": false,
+   "board": null,
+   "lean": null
+  },
+  {
+   "id": "ncaab:401906768",
+   "league": "ncaab",
+   "emoji": "\ud83c\udfc0",
+   "sport": "College Basketball",
+   "season": "regular season",
+   "start": "2026-12-30T03:00Z",
+   "away": "Samford",
+   "home": "Alabama",
    "h1": null,
    "why": "started",
    "done": false,
