@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-30T06:13Z",
+ "updated": "2026-12-30T06:39Z",
  "games": [
   {
    "id": "ncaab:401918095",
@@ -1545,7 +1545,7 @@
    "emoji": "\ud83c\udfc8",
    "h1": {
     "team": "Auburn",
-    "p": 0.685,
+    "p": 0.687,
     "tie": 0.029,
     "name": "1st half"
    },
@@ -1563,7 +1563,7 @@
     "line": 14.0,
     "odds": -110,
     "p": 0.532,
-    "win_p": 0.228,
+    "win_p": 0.225,
     "reasons": []
    }
   },
@@ -1710,7 +1710,7 @@
     "opp": "Nebraska",
     "market": "spread",
     "line": 38.5,
-    "odds": -116,
+    "odds": -113,
     "p": 0.533,
     "win_p": 0.016,
     "reasons": [
@@ -1875,7 +1875,7 @@
    "emoji": "\ud83c\udfc0",
    "h1": {
     "team": "Navy",
-    "p": 0.497,
+    "p": 0.493,
     "tie": 0.044,
     "name": "1st half"
    },
@@ -1889,14 +1889,13 @@
    "lean": {
     "team": "Navy",
     "opp": "Lafayette",
-    "market": "ml",
-    "line": null,
-    "odds": -112,
-    "p": 0.525,
-    "win_p": 0.525,
+    "market": "spread",
+    "line": 1.5,
+    "odds": -113,
+    "p": 0.522,
+    "win_p": 0.52,
     "reasons": [
      "the stronger team",
-     "wins inside - the glass / few 3s (beat its price 3 of 3 seasons)",
      "the other side has beaten its spreads by 5.9 more a game this season - the market chases that too far (8 of 8 seasons)"
     ]
    }
@@ -2001,7 +2000,7 @@
    "emoji": "\ud83c\udfc0",
    "h1": {
     "team": "Mercer",
-    "p": 0.488,
+    "p": 0.489,
     "tie": 0.044,
     "name": "1st half"
    },
@@ -2341,7 +2340,7 @@
    "emoji": "\ud83c\udfc0",
    "h1": {
     "team": "Milwaukee",
-    "p": 0.56,
+    "p": 0.559,
     "tie": 0.043,
     "name": "1st half"
    },
@@ -2358,8 +2357,8 @@
     "market": "ml",
     "line": null,
     "odds": -181,
-    "p": 0.607,
-    "win_p": 0.607,
+    "p": 0.606,
+    "win_p": 0.606,
     "reasons": []
    }
   },
@@ -2369,7 +2368,7 @@
    "emoji": "\ud83c\udfc0",
    "h1": {
     "team": "Pistons",
-    "p": 0.643,
+    "p": 0.644,
     "tie": 0.034,
     "name": "1st half"
    },
@@ -2381,14 +2380,17 @@
    "why": "coin_flip",
    "board": null,
    "lean": {
-    "team": "Pelicans",
-    "opp": "Pistons",
+    "team": "Pistons",
+    "opp": "Pelicans",
     "market": "spread",
-    "line": 9.5,
-    "odds": -116,
+    "line": -9.5,
+    "odds": -105,
     "p": 0.5,
-    "win_p": 0.245,
-    "reasons": []
+    "win_p": 0.734,
+    "reasons": [
+     "the stronger team",
+     "they just lost Trey Murphy III (33.6 minutes a night) to another team - a team short a rotation man falls short of its number for about 10 games"
+    ]
    }
   },
   {
@@ -2461,7 +2463,7 @@
    "emoji": "\ud83c\udfc0",
    "h1": {
     "team": "Purdue FW",
-    "p": 0.506,
+    "p": 0.507,
     "tie": 0.043,
     "name": "1st half"
    },
@@ -2520,7 +2522,7 @@
    "emoji": "\ud83c\udfc0",
    "h1": {
     "team": "Saint Louis",
-    "p": 0.61,
+    "p": 0.609,
     "tie": 0.041,
     "name": "1st half"
    },
@@ -2609,7 +2611,7 @@
    "emoji": "\ud83c\udfc0",
    "h1": {
     "team": "Duke",
-    "p": 0.911,
+    "p": 0.91,
     "tie": 0.016,
     "name": "1st half"
    },
@@ -2732,8 +2734,8 @@
    "emoji": "\ud83c\udfc0",
    "h1": {
     "team": "Raptors",
-    "p": 0.628,
-    "tie": 0.034,
+    "p": 0.618,
+    "tie": 0.035,
     "name": "1st half"
    },
    "sport": "NBA",
@@ -2741,17 +2743,20 @@
    "start": "2026-12-31T00:30Z",
    "away": "Wizards",
    "home": "Raptors",
-   "why": "coin_flip",
+   "why": "tight",
    "board": null,
    "lean": {
-    "team": "Wizards",
-    "opp": "Raptors",
-    "market": "spread",
-    "line": 8.5,
-    "odds": -116,
-    "p": 0.5,
-    "win_p": 0.265,
-    "reasons": []
+    "team": "Raptors",
+    "opp": "Wizards",
+    "market": "ml",
+    "line": null,
+    "odds": -293,
+    "p": 0.699,
+    "win_p": 0.699,
+    "reasons": [
+     "the stronger team",
+     "wins inside - the glass / few 3s (beat its price 3 of 3 seasons)"
+    ]
    }
   },
   {
@@ -2772,14 +2777,17 @@
    "why": "coin_flip",
    "board": null,
    "lean": {
-    "team": "Bulls",
-    "opp": "Celtics",
+    "team": "Celtics",
+    "opp": "Bulls",
     "market": "spread",
-    "line": 11.5,
-    "odds": -106,
+    "line": -11.5,
+    "odds": -115,
     "p": 0.5,
-    "win_p": 0.18,
-    "reasons": []
+    "win_p": 0.82,
+    "reasons": [
+     "the stronger team",
+     "opponent on a back-to-back"
+    ]
    }
   },
   {
@@ -3004,7 +3012,7 @@
    "emoji": "\ud83c\udfc0",
    "h1": {
     "team": "Suns",
-    "p": 0.534,
+    "p": 0.532,
     "tie": 0.036,
     "name": "1st half"
    },
@@ -3013,16 +3021,16 @@
    "start": "2026-12-31T02:00Z",
    "away": "76ers",
    "home": "Suns",
-   "why": "no_value",
+   "why": "tight",
    "board": null,
    "lean": {
     "team": "Suns",
     "opp": "76ers",
     "market": "ml",
     "line": null,
-    "odds": -175,
-    "p": 0.579,
-    "win_p": 0.579,
+    "odds": -167,
+    "p": 0.576,
+    "win_p": 0.576,
     "reasons": [
      "opponent on a back-to-back"
     ]
@@ -3034,8 +3042,8 @@
    "emoji": "\ud83c\udfc0",
    "h1": {
     "team": "Knicks",
-    "p": 0.572,
-    "tie": 0.036,
+    "p": 0.591,
+    "tie": 0.035,
     "name": "1st half"
    },
    "sport": "NBA",
@@ -3050,11 +3058,12 @@
     "opp": "Jazz",
     "market": "ml",
     "line": null,
-    "odds": -191,
-    "p": 0.631,
-    "win_p": 0.631,
+    "odds": -217,
+    "p": 0.658,
+    "win_p": 0.658,
     "reasons": [
-     "the stronger team"
+     "the stronger team",
+     "sharp money moving this way"
     ]
    }
   },
@@ -3110,9 +3119,9 @@
     "team": "Morehead St",
     "opp": "UT Martin",
     "market": "spread",
-    "line": 9.5,
-    "odds": -103,
-    "p": 0.513,
+    "line": 10.5,
+    "odds": -119,
+    "p": 0.517,
     "win_p": 0.137,
     "reasons": [
      "off a tune-up against a school that isn't Division I while UT Martin just played a real game - teams in that spot beat the spread in 8 of 9 seasons"
@@ -3171,7 +3180,7 @@
     "opp": "Canucks",
     "market": "spread",
     "line": 1.5,
-    "odds": -250,
+    "odds": -278,
     "p": 0.695,
     "win_p": 0.477,
     "reasons": []
@@ -3206,6 +3215,37 @@
      "the stronger team",
      "opponent on a back-to-back",
      "opponent drama: coach fired"
+    ]
+   }
+  },
+  {
+   "id": "nba:401910225",
+   "league": "nba",
+   "emoji": "\ud83c\udfc0",
+   "h1": {
+    "team": "Rockets",
+    "p": 0.629,
+    "tie": 0.034,
+    "name": "1st half"
+   },
+   "sport": "NBA",
+   "season": "regular season",
+   "start": "2026-12-31T03:00Z",
+   "away": "Rockets",
+   "home": "Warriors",
+   "why": "tight",
+   "board": null,
+   "lean": {
+    "team": "Rockets",
+    "opp": "Warriors",
+    "market": "ml",
+    "line": null,
+    "odds": -288,
+    "p": 0.723,
+    "win_p": 0.723,
+    "reasons": [
+     "the stronger team",
+     "wins inside - the glass / few 3s (beat its price 3 of 3 seasons)"
     ]
    }
   }
