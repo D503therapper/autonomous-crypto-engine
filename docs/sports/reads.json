@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-30T21:07Z",
+ "updated": "2026-12-30T21:21Z",
  "games": [
   {
    "id": "ncaaf:401874427",
@@ -194,12 +194,57 @@
    }
   },
   {
+   "id": "ncaab:401921248",
+   "league": "ncaab",
+   "emoji": "\ud83c\udfc0",
+   "sport": "College Basketball",
+   "season": "regular season",
+   "start": "2026-12-30T21:00Z",
+   "away": "Lafayette",
+   "home": "Navy",
+   "h1": null,
+   "why": "started",
+   "done": false,
+   "board": null,
+   "lean": null
+  },
+  {
+   "id": "ncaab:401921891",
+   "league": "ncaab",
+   "emoji": "\ud83c\udfc0",
+   "sport": "College Basketball",
+   "season": "regular season",
+   "start": "2026-12-30T21:00Z",
+   "away": "Oregon",
+   "home": "Ohio State",
+   "h1": null,
+   "why": "started",
+   "done": false,
+   "board": null,
+   "lean": null
+  },
+  {
+   "id": "ncaab:401920580",
+   "league": "ncaab",
+   "emoji": "\ud83c\udfc0",
+   "sport": "College Basketball",
+   "season": "regular season",
+   "start": "2026-12-30T21:00Z",
+   "away": "Seton Hall",
+   "home": "DePaul",
+   "h1": null,
+   "why": "started",
+   "done": false,
+   "board": null,
+   "lean": null
+  },
+  {
    "id": "ncaab:401911067",
    "league": "ncaab",
    "emoji": "\ud83c\udfc0",
    "h1": {
     "team": "Akron",
-    "p": 0.565,
+    "p": 0.564,
     "tie": 0.043,
     "name": "1st half"
    },
@@ -370,7 +415,7 @@
     "line": 10.5,
     "odds": -118,
     "p": 0.509,
-    "win_p": 0.163,
+    "win_p": 0.164,
     "reasons": [
      "their top scorer Caleb Sanders (18.9 a game) missed their last game - the books under-price that (4 of 4 seasons)",
      "the other side has beaten its spreads by 12.6 more a game this season - the market chases that too far (8 of 8 seasons)"
@@ -415,7 +460,7 @@
    "emoji": "\ud83c\udfc0",
    "h1": {
     "team": "Colgate",
-    "p": 0.528,
+    "p": 0.56,
     "tie": 0.043,
     "name": "1st half"
    },
@@ -424,16 +469,16 @@
    "start": "2026-12-31T00:00Z",
    "away": "Colgate",
    "home": "Bucknell",
-   "why": "no_value",
+   "why": "tight",
    "board": null,
    "lean": {
     "team": "Colgate",
     "opp": "Bucknell",
     "market": "ml",
     "line": null,
-    "odds": -151,
-    "p": 0.566,
-    "win_p": 0.566,
+    "odds": -170,
+    "p": 0.606,
+    "win_p": 0.606,
     "reasons": [
      "the stronger team",
      "out-rebounding people by +2.4 a game to their -8.5 - the books don't price the glass (5 of 5 seasons)"
@@ -775,8 +820,8 @@
     "market": "ml",
     "line": null,
     "odds": -224,
-    "p": 0.664,
-    "win_p": 0.664,
+    "p": 0.663,
+    "win_p": 0.663,
     "reasons": []
    }
   },
@@ -1093,7 +1138,7 @@
    "emoji": "\ud83c\udfc0",
    "h1": {
     "team": "Louisville",
-    "p": 0.481,
+    "p": 0.48,
     "tie": 0.044,
     "name": "1st half"
    },
@@ -1357,7 +1402,7 @@
     "market": "spread",
     "line": 10.5,
     "odds": -119,
-    "p": 0.517,
+    "p": 0.516,
     "win_p": 0.144,
     "reasons": [
      "sharp money moving this way",
@@ -1587,8 +1632,8 @@
    "emoji": "\ud83c\udfc0",
    "h1": {
     "team": "App State",
-    "p": 0.748,
-    "tie": 0.034,
+    "p": 0.763,
+    "tie": 0.032,
     "name": "1st half"
    },
    "sport": "College Basketball",
@@ -1602,10 +1647,10 @@
     "team": "App State",
     "opp": "Troy",
     "market": "spread",
-    "line": -9.5,
-    "odds": -102,
-    "p": 0.508,
-    "win_p": 0.831,
+    "line": -8.5,
+    "odds": -115,
+    "p": 0.511,
+    "win_p": 0.846,
     "reasons": [
      "the stronger team",
      "out-rebounding people by +2.7 a game to their -6.9 - the books don't price the glass (5 of 5 seasons)",
@@ -1664,9 +1709,9 @@
     "team": "UNC Wilmington",
     "opp": "Campbell",
     "market": "spread",
-    "line": -9.0,
-    "odds": -111,
-    "p": 0.514,
+    "line": -8.5,
+    "odds": -113,
+    "p": 0.516,
     "win_p": 0.842,
     "reasons": [
      "the stronger team",
@@ -1992,14 +2037,18 @@
    "why": "coin_flip",
    "board": null,
    "lean": {
-    "team": "Missouri St",
-    "opp": "Sam Houston",
+    "team": "Sam Houston",
+    "opp": "Missouri St",
     "market": "spread",
-    "line": 15.5,
-    "odds": -110,
-    "p": 0.5,
-    "win_p": 0.057,
-    "reasons": []
+    "line": -14.5,
+    "odds": -116,
+    "p": 0.503,
+    "win_p": 0.942,
+    "reasons": [
+     "the stronger team",
+     "their top scorer Trey Williams Jr. (18.3 a game) missed their last game - the books under-price that (4 of 4 seasons)",
+     "off a tune-up against a school that isn't Division I while Missouri St just played a real game - teams in that spot beat the spread in 8 of 9 seasons"
+    ]
    }
   },
   {
@@ -2102,7 +2151,7 @@
    "emoji": "\ud83c\udfc0",
    "h1": {
     "team": "New Mexico St",
-    "p": 0.577,
+    "p": 0.585,
     "tie": 0.042,
     "name": "1st half"
    },
@@ -2118,9 +2167,9 @@
     "opp": "FIU",
     "market": "ml",
     "line": null,
-    "odds": -166,
-    "p": 0.629,
-    "win_p": 0.629,
+    "odds": -173,
+    "p": 0.639,
+    "win_p": 0.639,
     "reasons": [
      "altitude edge",
      "opponent's body clock is off",
@@ -2650,12 +2699,43 @@
    }
   },
   {
+   "id": "ncaab:401927753",
+   "league": "ncaab",
+   "emoji": "\ud83c\udfc0",
+   "h1": {
+    "team": "Wichita St",
+    "p": 0.769,
+    "tie": 0.032,
+    "name": "1st half"
+   },
+   "sport": "College Basketball",
+   "season": "regular season",
+   "start": "2027-01-01T01:00Z",
+   "away": "North Texas",
+   "home": "Wichita St",
+   "why": "coin_flip",
+   "board": null,
+   "lean": {
+    "team": "Wichita St",
+    "opp": "North Texas",
+    "market": "spread",
+    "line": -9.5,
+    "odds": -111,
+    "p": 0.503,
+    "win_p": 0.852,
+    "reasons": [
+     "the stronger team",
+     "out-rebounding people by +10.0 a game to their +4.0 - the books don't price the glass (5 of 5 seasons)"
+    ]
+   }
+  },
+  {
    "id": "nfl:401873156",
    "league": "nfl",
    "emoji": "\ud83c\udfc8",
    "h1": {
     "team": "Bengals",
-    "p": 0.707,
+    "p": 0.709,
     "tie": 0.033,
     "name": "1st half"
    },
@@ -2673,7 +2753,7 @@
     "line": 11.5,
     "odds": -112,
     "p": 0.507,
-    "win_p": 0.185,
+    "win_p": 0.183,
     "reasons": [
      "revenge game"
     ]
@@ -2737,6 +2817,36 @@
     "win_p": 0.411,
     "reasons": [
      "sharp money moving this way"
+    ]
+   }
+  },
+  {
+   "id": "ncaab:401917389",
+   "league": "ncaab",
+   "emoji": "\ud83c\udfc0",
+   "h1": {
+    "team": "Santa Barbara",
+    "p": 0.719,
+    "tie": 0.036,
+    "name": "1st half"
+   },
+   "sport": "College Basketball",
+   "season": "regular season",
+   "start": "2027-01-01T02:00Z",
+   "away": "Santa Barbara",
+   "home": "CA Baptist",
+   "why": "coin_flip",
+   "board": null,
+   "lean": {
+    "team": "CA Baptist",
+    "opp": "Santa Barbara",
+    "market": "spread",
+    "line": 8.5,
+    "odds": -116,
+    "p": 0.523,
+    "win_p": 0.2,
+    "reasons": [
+     "the other side has beaten its spreads by 9.0 more a game this season - the market chases that too far (8 of 8 seasons)"
     ]
    }
   },
