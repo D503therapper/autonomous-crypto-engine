@@ -526,6 +526,44 @@ def fix_tzo(fx, start):
         return None
 
 
+TWIN_FROM = "2026-12-30"   # 👯 12/30 board check: ESPN listed Akron @ UMass (12/30, 23:00Z) TWICE - the game we had held
+#   since the schedule came out (ncaab:401911067, priced) and a second id for the same two teams, the same building,
+#   the same minute (ncaab:401955576, no price), first seen 12/28. The slate check called the copy "a small-school
+#   game the books skip"; had both rows gone final, both teams' records, streaks, last games and every box-score
+#   average would have counted the night twice ("never false information"). From the games of this UTC day a game
+#   listed twice - the same league, home team, road team and start minute - is read as ONE: the final row over the
+#   one that isn't, then the row with a price, then the one with a time on its price, then the older id. The copy is
+#   dropped on load (TWINS says which, and the slate check says so once); the hourly file keeps both rows. A doubleheader
+#   has two start times and is never touched; two rows with the teams the other way round are two games (the NHL's
+#   split-squad nights). None = every row as before.
+TWINS = {}                 # the last load: {dropped game id: the id it is read as}
+
+
+def _twin_rank(g):
+    return (g.get("status") != "final", g.get("ml_home") in ("", None) and g.get("spread_home") in ("", None),
+            not g.get("odds_time"), str(g.get("id")))
+
+
+def drop_twins(games):
+    """👯 Take the second listing of the same game out of `games` in place (see TWIN_FROM) -> {dropped id: kept id}."""
+    out = {}
+    if not TWIN_FROM:
+        return out
+    by = {}
+    for g in games.values():
+        st = g.get("start") or ""
+        if st[:10] < TWIN_FROM or not (_real_team(g.get("home")) and _real_team(g.get("away"))):
+            continue
+        by.setdefault((g.get("league"), str(g.get("home")), str(g.get("away")), st[:16]), []).append(g)
+    for rows in by.values():
+        if len(rows) > 1:
+            rows.sort(key=_twin_rank)
+            for g in rows[1:]:
+                out[g["id"]] = rows[0]["id"]
+                games.pop(g["id"], None)
+    return out
+
+
 def load_games(league=None):
     """{game id: game} for one league (or all)."""
     games = {}
@@ -543,6 +581,13 @@ def load_games(league=None):
                             if z is not None:
                                 row["tzo"] = str(z)
                 games[row["id"]] = row
+    tw = drop_twins(games)                                             # (👯 12/30: a game ESPN lists twice is one game)
+    if league is None:
+        TWINS.clear()
+    else:
+        for k in [k for k in TWINS if k.startswith(league + ":")]:
+            TWINS.pop(k)
+    TWINS.update(tw)
     return games
 
 
@@ -753,6 +798,7 @@ def sync(state, backfill_days=550, ahead_days=3, max_days=600, workers=8, budget
         if lg not in state["ls_walk"]:
             state["ls_walk"].append(lg)
     save_games(games)
+    TWINS.update(drop_twins(games))                      # (👯 12/30: the file keeps both rows, the run reads one)
     return games, len(jobs), sum(1 for _, r in results if r is None)
 
 
@@ -907,14 +953,22 @@ WEB_PAGE = {"ncaaf": "https://www.covers.com/sport/football/ncaaf/injuries",
 #                                       ones with nobody hurt included ("No injuries to report.") - Rotowire's college
 #                                       football feed only carries a handful of rows (7 on 10/3), so football reads this
 WEB_MIN_TEAMS = 20                     # fewer schools than this = a broken read, never 'these teams are healthy'
-_STATUS = re.compile(r"^(Out|Doubtful|Questionable|Probable|Day-To-Day|Suspended|Injured Reserve|IR|Game Time Decision|PUP|NFI)"
+DTD_SPACED = True      # 🔁 12/30: the pro page writes "Day To Day" with SPACES (the 12/29 log, the first day it named
+#                        the words it could not read: 'Day To Day' x34 on the NBA page, x14 on the hockey page - "THE
+#                        PAGE COUNTS 97 MEN, 63 READ"). The same word as the feed's "Day-To-Day" - read, and said that
+#                        way. 'Injured' (the NFL page, x69) names no status and stays unread. False = the 12/29 reader.
+_STATUS = re.compile(r"^(Out|Doubtful|Questionable|Probable|Day-To-Day|Day To Day|Suspended|Injured Reserve|IR|Game Time Decision|PUP|NFI)"
                      r"\b[^-]*?(?: - |$)", re.I)   # (12/28: the pro pages' own words - IR, a game-time decision)
+_STATUS_1229 = re.compile(r"^(Out|Doubtful|Questionable|Probable|Day-To-Day|Suspended|Injured Reserve|IR|Game Time Decision|PUP|NFI)"
+                          r"\b[^-]*?(?: - |$)", re.I)
 _PAGE_NICK = {}        # team name on the page -> the line after it (a pro page: city, then nickname), last parse
 
 
 def _status_word(st):
     """The page's status in the report's own words: 'IR' / 'IR-LT' / 'PUP' / 'NFI' = Injured Reserve (a long list)."""
     t = str(st or "").strip()
+    if DTD_SPACED and re.match(r"^Day To Day\b", t, re.I):
+        return "Day-To-Day" + t[10:]
     return "Injured Reserve" if re.match(r"^(IR|PUP|NFI)\b", t, re.I) else t
 
 
@@ -957,7 +1011,7 @@ def parse_team_page(lines, pro=False):
                 if cnt:
                     _PAGE_COUNT[cur] = _PAGE_COUNT.get(cur, 0) + cnt[-1]
             continue
-        if cur and i >= 2 and _STATUS.match(x) and re.fullmatch(r"[A-Z]{1,4}(?:[/-][A-Z]{1,3})?", lines[i - 1]) \
+        if cur and i >= 2 and (_STATUS if DTD_SPACED else _STATUS_1229).match(x) and re.fullmatch(r"[A-Z]{1,4}(?:[/-][A-Z]{1,3})?", lines[i - 1]) \
                 and re.match(r"^[A-Z][\w'.\-]*\.? [A-Z]", lines[i - 2]):   # (10/4: 'Jean-Luc', 'José' are players too -
             #                                                                 a dropped row read as 'nobody hurt')
             out[cur].append((lines[i - 2], lines[i - 1], _status_word(x.split(" - ")[0].strip())))
