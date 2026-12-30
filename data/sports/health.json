@@ -1,12 +1,11 @@
 {
- "at": "2026-12-30T13:18Z",
+ "at": "2026-12-30T14:04Z",
  "fixes": [],
  "problems": [
-  "workflow failed: sports 2026-12-30T12:52 https://github.com/D503therapper/autonomous-crypto-engine/actions/runs/52753974644",
-  "workflow failed: sports 2026-12-30T11:47 https://github.com/D503therapper/autonomous-crypto-engine/actions/runs/52743446074"
+  "workflow failed: sports 2026-12-30T12:52 https://github.com/D503therapper/autonomous-crypto-engine/actions/runs/52753974644"
  ],
  "ok": [
-  "live watcher fresh (128s)",
+  "live watcher fresh (2s)",
   "every finished pick graded",
   "scores route up (200)",
   "question box answers",
@@ -18,13 +17,20 @@
   "all 1 backup sources answering",
   "every live bet today saved",
   "every upcoming game has its real teams",
-  "studies ran 7h ago",
-  "simulator ran 6h ago",
-  "engine ran 17 min ago",
+  "studies ran 8h ago",
+  "simulator ran 7h ago",
+  "engine ran 3 min ago",
   "pacer running",
   "tennis slate on time"
  ],
  "history": [
+  {
+   "at": "2026-12-30T14:04Z",
+   "fixes": [],
+   "problems": [
+    "workflow failed: sports 2026-12-30T12:52 https://github.com/D503therapper/autonomous-crypto-engine/actions/runs/52753974644"
+   ]
+  },
   {
    "at": "2026-12-30T13:18Z",
    "fixes": [],
@@ -447,13 +453,6 @@
    "at": "2026-12-27T23:10Z",
    "fixes": [],
    "problems": []
-  },
-  {
-   "at": "2026-12-27T21:38Z",
-   "fixes": [],
-   "problems": [
-    "sources down (the backups took over): betrivers:nfl:1028825154 HTTP 404"
-   ]
   }
  ]
 }
