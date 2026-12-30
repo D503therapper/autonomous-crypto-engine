@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-30T05:36Z",
+ "updated": "2026-12-30T05:37Z",
  "games": [
   {
    "id": "ncaab:401918095",
@@ -1264,8 +1264,8 @@
    "away": "Houston",
    "home": "Oregon",
    "h1": null,
-   "why": "started",
-   "done": false,
+   "why": "final",
+   "done": true,
    "board": null,
    "lean": null
   },
@@ -1414,8 +1414,8 @@
    "away": "Maple Leafs",
    "home": "Ducks",
    "h1": null,
-   "why": "started",
-   "done": false,
+   "why": "final",
+   "done": true,
    "board": null,
    "lean": null
   },
@@ -3181,8 +3181,8 @@
    "emoji": "\ud83c\udfd2",
    "h1": {
     "team": "Kings",
-    "p": 0.407,
-    "tie": 0.296,
+    "p": 0.423,
+    "tie": 0.294,
     "name": "1st period"
    },
    "sport": "NHL",
@@ -3190,7 +3190,7 @@
    "start": "2026-12-31T03:00Z",
    "away": "Maple Leafs",
    "home": "Kings",
-   "why": "no_value",
+   "why": "tight",
    "board": null,
    "lean": {
     "team": "Kings",
@@ -3198,10 +3198,11 @@
     "market": "ml",
     "line": null,
     "odds": -180,
-    "p": 0.618,
-    "win_p": 0.618,
+    "p": 0.649,
+    "win_p": 0.649,
     "reasons": [
      "the stronger team",
+     "opponent on a back-to-back",
      "opponent drama: coach fired"
     ]
    }
