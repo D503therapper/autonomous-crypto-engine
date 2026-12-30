@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-30T15:16Z",
+ "updated": "2026-12-30T15:37Z",
  "games": [
   {
    "id": "ncaaf:401874427",
@@ -7,7 +7,7 @@
    "emoji": "\ud83c\udfc8",
    "h1": {
     "team": "Auburn",
-    "p": 0.7,
+    "p": 0.704,
     "tie": 0.029,
     "name": "1st half"
    },
@@ -25,7 +25,7 @@
     "line": 14.5,
     "odds": -110,
     "p": 0.533,
-    "win_p": 0.211,
+    "win_p": 0.206,
     "reasons": []
    }
   },
@@ -217,7 +217,7 @@
    "emoji": "\ud83c\udfc0",
    "h1": {
     "team": "Temple",
-    "p": 0.488,
+    "p": 0.481,
     "tie": 0.044,
     "name": "1st half"
    },
@@ -229,18 +229,14 @@
    "why": "coin_flip",
    "board": null,
    "lean": {
-    "team": "Temple",
-    "opp": "Rice",
-    "market": "ml",
-    "line": null,
-    "odds": -126,
-    "p": 0.513,
-    "win_p": 0.513,
-    "reasons": [
-     "the other side has beaten its spreads by 4.2 more a game this season - the market chases that too far (8 of 8 seasons)",
-     "their Jacob Dar (30 minutes a game) has missed 4 straight - the books stop adjusting for a long absence (0 of 5 seasons at the base)",
-     "the turnover matchup is ours by 5.9 a 100 possessions (what each team forces against what it gives away) - the dog on the wrong end of that lost -17% to its price (5 of 5 seasons)"
-    ]
+    "team": "Rice",
+    "opp": "Temple",
+    "market": "spread",
+    "line": 1.5,
+    "odds": -111,
+    "p": 0.508,
+    "win_p": 0.496,
+    "reasons": []
    }
   },
   {
@@ -1019,7 +1015,7 @@
    "emoji": "\ud83c\udfc0",
    "h1": {
     "team": "Saint Louis",
-    "p": 0.619,
+    "p": 0.612,
     "tie": 0.041,
     "name": "1st half"
    },
@@ -1035,9 +1031,9 @@
     "opp": "Fordham",
     "market": "ml",
     "line": null,
-    "odds": -243,
-    "p": 0.681,
-    "win_p": 0.681,
+    "odds": -234,
+    "p": 0.673,
+    "win_p": 0.673,
     "reasons": []
    }
   },
@@ -1274,8 +1270,8 @@
     "team": "Celtics",
     "opp": "Bulls",
     "market": "spread",
-    "line": -11.5,
-    "odds": -117,
+    "line": -12.5,
+    "odds": -104,
     "p": 0.5,
     "win_p": 0.816,
     "reasons": [
@@ -1349,8 +1345,8 @@
    "league": "ncaab",
    "emoji": "\ud83c\udfc0",
    "h1": {
-    "team": "Virginia Tech",
-    "p": 0.485,
+    "team": "Louisville",
+    "p": 0.479,
     "tie": 0.044,
     "name": "1st half"
    },
@@ -1366,9 +1362,9 @@
     "opp": "Louisville",
     "market": "spread",
     "line": 1.5,
-    "odds": -118,
+    "odds": -113,
     "p": 0.512,
-    "win_p": 0.509,
+    "win_p": 0.499,
     "reasons": [
      "rolling off a blowout win",
      "their top scorer Seth Trimble (15.7 a game) missed their last game - the books under-price that (4 of 4 seasons)"
@@ -1642,9 +1638,9 @@
     "team": "East Carolina",
     "opp": "Memphis",
     "market": "spread",
-    "line": 17.5,
-    "odds": -105,
-    "p": 0.504,
+    "line": 18.5,
+    "odds": -115,
+    "p": 0.507,
     "win_p": 0.043,
     "reasons": [
      "the other side has beaten its spreads by 10.3 more a game this season - the market chases that too far (8 of 8 seasons)"
