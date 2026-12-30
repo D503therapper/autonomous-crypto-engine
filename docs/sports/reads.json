@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-30T02:03Z",
+ "updated": "2026-12-30T02:05Z",
  "games": [
   {
    "id": "ncaab:401918095",
@@ -817,8 +817,8 @@
    "away": "Lincoln (CA)",
    "home": "San Jos\u00e9 St",
    "h1": null,
-   "why": "started",
-   "done": false,
+   "why": "final",
+   "done": true,
    "board": null,
    "lean": null
   },
@@ -1210,6 +1210,21 @@
    "lean": null
   },
   {
+   "id": "ncaab:401929183",
+   "league": "ncaab",
+   "emoji": "\ud83c\udfc0",
+   "sport": "College Basketball",
+   "season": "regular season",
+   "start": "2026-12-30T02:00Z",
+   "away": "Fresno St",
+   "home": "UC Irvine",
+   "h1": null,
+   "why": "started",
+   "done": false,
+   "board": null,
+   "lean": null
+  },
+  {
    "id": "ncaab:401925019",
    "league": "ncaab",
    "emoji": "\ud83c\udfc0",
@@ -1225,32 +1240,49 @@
    "lean": null
   },
   {
-   "id": "nhl:401893028",
-   "league": "nhl",
-   "emoji": "\ud83c\udfd2",
-   "h1": {
-    "team": "Flyers",
-    "p": 0.378,
-    "tie": 0.299,
-    "name": "1st period"
-   },
-   "sport": "NHL",
+   "id": "ncaab:401944365",
+   "league": "ncaab",
+   "emoji": "\ud83c\udfc0",
+   "sport": "College Basketball",
    "season": "regular season",
-   "start": "2026-12-30T02:40Z",
-   "away": "Flyers",
-   "home": "Kraken",
-   "why": "no_value",
+   "start": "2026-12-30T02:00Z",
+   "away": "Northern NM",
+   "home": "New Mexico",
+   "h1": null,
+   "why": "started",
+   "done": false,
    "board": null,
-   "lean": {
-    "team": "Kraken",
-    "opp": "Flyers",
-    "market": "spread",
-    "line": 1.5,
-    "odds": -225,
-    "p": 0.659,
-    "win_p": 0.441,
-    "reasons": []
-   }
+   "lean": null
+  },
+  {
+   "id": "ncaab:401917592",
+   "league": "ncaab",
+   "emoji": "\ud83c\udfc0",
+   "sport": "College Basketball",
+   "season": "regular season",
+   "start": "2026-12-30T02:00Z",
+   "away": "Pacific",
+   "home": "Utah State",
+   "h1": null,
+   "why": "started",
+   "done": false,
+   "board": null,
+   "lean": null
+  },
+  {
+   "id": "ncaab:401920958",
+   "league": "ncaab",
+   "emoji": "\ud83c\udfc0",
+   "sport": "College Basketball",
+   "season": "regular season",
+   "start": "2026-12-30T02:00Z",
+   "away": "S Illinois",
+   "home": "Arizona St",
+   "h1": null,
+   "why": "started",
+   "done": false,
+   "board": null,
+   "lean": null
   },
   {
    "id": "nba:401910218",
@@ -1274,7 +1306,7 @@
     "opp": "Kings",
     "market": "spread",
     "line": -8.5,
-    "odds": -111,
+    "odds": -115,
     "p": 0.5,
     "win_p": 0.751,
     "reasons": [
@@ -1564,7 +1596,7 @@
    "emoji": "\ud83c\udfc0",
    "h1": {
     "team": "Rockets",
-    "p": 0.513,
+    "p": 0.519,
     "tie": 0.037,
     "name": "1st half"
    },
@@ -1580,9 +1612,9 @@
     "opp": "Lakers",
     "market": "ml",
     "line": null,
-    "odds": -130,
-    "p": 0.553,
-    "win_p": 0.553,
+    "odds": -135,
+    "p": 0.561,
+    "win_p": 0.561,
     "reasons": [
      "sharp money moving this way",
      "opponent drama: illness",
