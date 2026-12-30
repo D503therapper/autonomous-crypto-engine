@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-30T05:15Z",
+ "updated": "2026-12-30T05:16Z",
  "games": [
   {
    "id": "ncaab:401918095",
@@ -1369,8 +1369,8 @@
    "away": "Flyers",
    "home": "Kraken",
    "h1": null,
-   "why": "started",
-   "done": false,
+   "why": "final",
+   "done": true,
    "board": null,
    "lean": null
   },
@@ -3126,8 +3126,8 @@
    "league": "nhl",
    "emoji": "\ud83c\udfd2",
    "h1": {
-    "team": "Kraken",
-    "p": 0.358,
+    "team": "Canucks",
+    "p": 0.362,
     "tie": 0.299,
     "name": "1st period"
    },
@@ -3136,7 +3136,7 @@
    "start": "2026-12-31T02:30Z",
    "away": "Kraken",
    "home": "Canucks",
-   "why": "tight",
+   "why": "no_value",
    "board": null,
    "lean": {
     "team": "Kraken",
@@ -3144,11 +3144,9 @@
     "market": "spread",
     "line": 1.5,
     "odds": -250,
-    "p": 0.73,
-    "win_p": 0.518,
-    "reasons": [
-     "the stronger team"
-    ]
+    "p": 0.696,
+    "win_p": 0.477,
+    "reasons": []
    }
   },
   {
