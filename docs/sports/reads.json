@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-30T19:03Z",
+ "updated": "2026-12-30T19:13Z",
  "games": [
   {
    "id": "ncaaf:401874427",
@@ -40,6 +40,96 @@
    "start": "2026-12-30T18:00Z",
    "away": "Chattanooga",
    "home": "W Carolina",
+   "h1": null,
+   "why": "started",
+   "done": false,
+   "board": null,
+   "lean": null
+  },
+  {
+   "id": "ncaab:401921291",
+   "league": "ncaab",
+   "emoji": "\ud83c\udfc0",
+   "sport": "College Basketball",
+   "season": "regular season",
+   "start": "2026-12-30T19:00Z",
+   "away": "Army",
+   "home": "Holy Cross",
+   "h1": null,
+   "why": "started",
+   "done": false,
+   "board": null,
+   "lean": null
+  },
+  {
+   "id": "ncaab:401921271",
+   "league": "ncaab",
+   "emoji": "\ud83c\udfc0",
+   "sport": "College Basketball",
+   "season": "regular season",
+   "start": "2026-12-30T19:00Z",
+   "away": "Boston U",
+   "home": "Loyola MD",
+   "h1": null,
+   "why": "started",
+   "done": false,
+   "board": null,
+   "lean": null
+  },
+  {
+   "id": "ncaab:401929052",
+   "league": "ncaab",
+   "emoji": "\ud83c\udfc0",
+   "sport": "College Basketball",
+   "season": "regular season",
+   "start": "2026-12-30T19:00Z",
+   "away": "Culver Stock",
+   "home": "W Illinois",
+   "h1": null,
+   "why": "started",
+   "done": false,
+   "board": null,
+   "lean": null
+  },
+  {
+   "id": "ncaab:401926066",
+   "league": "ncaab",
+   "emoji": "\ud83c\udfc0",
+   "sport": "College Basketball",
+   "season": "regular season",
+   "start": "2026-12-30T19:00Z",
+   "away": "New Haven",
+   "home": "Nebraska",
+   "h1": null,
+   "why": "started",
+   "done": false,
+   "board": null,
+   "lean": null
+  },
+  {
+   "id": "ncaab:401918097",
+   "league": "ncaab",
+   "emoji": "\ud83c\udfc0",
+   "sport": "College Basketball",
+   "season": "regular season",
+   "start": "2026-12-30T19:00Z",
+   "away": "Stanford",
+   "home": "Notre Dame",
+   "h1": null,
+   "why": "started",
+   "done": false,
+   "board": null,
+   "lean": null
+  },
+  {
+   "id": "ncaab:401927750",
+   "league": "ncaab",
+   "emoji": "\ud83c\udfc0",
+   "sport": "College Basketball",
+   "season": "regular season",
+   "start": "2026-12-30T19:00Z",
+   "away": "Temple",
+   "home": "Rice",
    "h1": null,
    "why": "started",
    "done": false,
@@ -356,8 +446,8 @@
    "emoji": "\ud83c\udfc0",
    "h1": {
     "team": "N Illinois",
-    "p": 0.489,
-    "tie": 0.044,
+    "p": 0.504,
+    "tie": 0.043,
     "name": "1st half"
    },
    "sport": "College Basketball",
@@ -372,9 +462,9 @@
     "opp": "Youngstown St",
     "market": "ml",
     "line": null,
-    "odds": -129,
-    "p": 0.524,
-    "win_p": 0.524,
+    "odds": -140,
+    "p": 0.544,
+    "win_p": 0.544,
     "reasons": [
      "sharp money moving this way",
      "wins inside - the glass / few 3s (beat its price 3 of 3 seasons)",
@@ -388,8 +478,8 @@
    "emoji": "\ud83c\udfc0",
    "h1": {
     "team": "St John's",
-    "p": 0.57,
-    "tie": 0.042,
+    "p": 0.562,
+    "tie": 0.043,
     "name": "1st half"
    },
    "sport": "College Basketball",
@@ -404,9 +494,9 @@
     "opp": "Providence",
     "market": "ml",
     "line": null,
-    "odds": -175,
-    "p": 0.62,
-    "win_p": 0.62,
+    "odds": -167,
+    "p": 0.61,
+    "win_p": 0.61,
     "reasons": [
      "the stronger team"
     ]
@@ -1793,6 +1883,38 @@
    }
   },
   {
+   "id": "ncaab:401920582",
+   "league": "ncaab",
+   "emoji": "\ud83c\udfc0",
+   "h1": {
+    "team": "Marquette",
+    "p": 0.491,
+    "tie": 0.044,
+    "name": "1st half"
+   },
+   "sport": "College Basketball",
+   "season": "regular season",
+   "start": "2026-12-31T22:00Z",
+   "away": "Marquette",
+   "home": "Creighton",
+   "why": "coin_flip",
+   "board": null,
+   "lean": {
+    "team": "Marquette",
+    "opp": "Creighton",
+    "market": "ml",
+    "line": null,
+    "odds": -129,
+    "p": 0.527,
+    "win_p": 0.527,
+    "reasons": [
+     "wins inside - the glass / few 3s (beat its price 3 of 3 seasons)",
+     "out-rebounding people by +8.6 a game to their +1.0 - the books don't price the glass (5 of 5 seasons)",
+     "a small favorite away from home in Nov-Dec - those lose to their price (8 of 8 seasons)"
+    ]
+   }
+  },
+  {
    "id": "nhl:401891812",
    "league": "nhl",
    "emoji": "\ud83c\udfd2",
@@ -1818,6 +1940,38 @@
     "p": 0.658,
     "win_p": 0.439,
     "reasons": []
+   }
+  },
+  {
+   "id": "ncaab:401920583",
+   "league": "ncaab",
+   "emoji": "\ud83c\udfc0",
+   "h1": {
+    "team": "UConn",
+    "p": 0.716,
+    "tie": 0.036,
+    "name": "1st half"
+   },
+   "sport": "College Basketball",
+   "season": "regular season",
+   "start": "2027-01-01T00:00Z",
+   "away": "UConn",
+   "home": "Butler",
+   "why": "coin_flip",
+   "board": null,
+   "lean": {
+    "team": "UConn",
+    "opp": "Butler",
+    "market": "spread",
+    "line": -8.5,
+    "odds": -109,
+    "p": 0.503,
+    "win_p": 0.795,
+    "reasons": [
+     "the stronger team",
+     "rolling off a blowout win",
+     "the other side has beaten its spreads by 3.0 more a game this season - the market chases that too far (8 of 8 seasons)"
+    ]
    }
   },
   {
