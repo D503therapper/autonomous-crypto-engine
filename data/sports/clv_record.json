@@ -1,25 +1,25 @@
 {
  "all": {
-  "n": 241,
-  "beat": 92,
+  "n": 242,
+  "beat": 93,
   "same": 88,
   "worse": 61,
-  "avg_pts": 0.37
+  "avg_pts": 0.39
  },
  "unit_plays": {
-  "n": 241,
-  "beat": 92,
+  "n": 242,
+  "beat": 93,
   "same": 88,
   "worse": 61,
-  "avg_pts": 0.37
+  "avg_pts": 0.39
  },
  "by_kind": {
   "dog": {
-   "n": 49,
-   "beat": 14,
+   "n": 50,
+   "beat": 15,
    "same": 21,
    "worse": 14,
-   "avg_pts": 0.12
+   "avg_pts": 0.21
   },
   "lock": {
    "n": 20,
@@ -80,11 +80,11 @@
    "avg_pts": 0.18
   },
   "nhl": {
-   "n": 76,
-   "beat": 28,
+   "n": 77,
+   "beat": 29,
    "same": 29,
    "worse": 19,
-   "avg_pts": 0.36
+   "avg_pts": 0.41
   }
  },
  "lock_by_size": {
@@ -3797,6 +3797,20 @@
    "close": 105,
    "pts": 3.3,
    "units": 0.5,
+   "result": "won"
+  },
+  {
+   "date": "2026-12-29",
+   "kind": "dog",
+   "lean": false,
+   "league": "nhl",
+   "team": "Predators",
+   "market": "ml",
+   "line": null,
+   "odds": 120,
+   "close": 100,
+   "pts": 4.5,
+   "units": 2.0,
    "result": "won"
   }
  ]
