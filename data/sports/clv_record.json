@@ -1,25 +1,25 @@
 {
  "all": {
-  "n": 241,
-  "beat": 92,
+  "n": 243,
+  "beat": 94,
   "same": 88,
   "worse": 61,
-  "avg_pts": 0.37
+  "avg_pts": 0.39
  },
  "unit_plays": {
-  "n": 241,
-  "beat": 92,
+  "n": 243,
+  "beat": 94,
   "same": 88,
   "worse": 61,
-  "avg_pts": 0.37
+  "avg_pts": 0.39
  },
  "by_kind": {
   "dog": {
-   "n": 49,
-   "beat": 14,
+   "n": 50,
+   "beat": 15,
    "same": 21,
    "worse": 14,
-   "avg_pts": 0.12
+   "avg_pts": 0.21
   },
   "lock": {
    "n": 20,
@@ -29,11 +29,11 @@
    "avg_pts": 0.66
   },
   "play": {
-   "n": 171,
-   "beat": 68,
+   "n": 172,
+   "beat": 69,
    "same": 62,
    "worse": 41,
-   "avg_pts": 0.41
+   "avg_pts": 0.42
   },
   "solo": {
    "n": 1,
@@ -80,11 +80,11 @@
    "avg_pts": 0.18
   },
   "nhl": {
-   "n": 76,
-   "beat": 28,
+   "n": 78,
+   "beat": 30,
    "same": 29,
    "worse": 19,
-   "avg_pts": 0.36
+   "avg_pts": 0.42
   }
  },
  "lock_by_size": {
@@ -118,10 +118,10 @@
   }
  },
  "spreads_moved": {
-  "n": 22,
+  "n": 23,
   "beat": 14,
-  "worse": 8,
-  "avg_line_pts": 0.43,
+  "worse": 9,
+  "avg_line_pts": 0.37,
   "picks": [
    {
     "date": "2026-11-20",
@@ -407,6 +407,19 @@
     "close": -112,
     "line_pts": -0.5,
     "units": 0.5,
+    "result": "won"
+   },
+   {
+    "date": "2026-12-29",
+    "kind": "play",
+    "league": "ncaab",
+    "team": "Baylor",
+    "line": -37.5,
+    "odds": -110,
+    "close_line": -36.5,
+    "close": -105,
+    "line_pts": -1.0,
+    "units": 1.0,
     "result": "won"
    }
   ]
@@ -3784,6 +3797,34 @@
    "close": 105,
    "pts": 3.3,
    "units": 0.5,
+   "result": "won"
+  },
+  {
+   "date": "2026-12-29",
+   "kind": "dog",
+   "lean": false,
+   "league": "nhl",
+   "team": "Predators",
+   "market": "ml",
+   "line": null,
+   "odds": 120,
+   "close": 100,
+   "pts": 4.5,
+   "units": 2.0,
+   "result": "won"
+  },
+  {
+   "date": "2026-12-29",
+   "kind": "play",
+   "lean": false,
+   "league": "nhl",
+   "team": "Flames",
+   "market": "ml",
+   "line": null,
+   "odds": -125,
+   "close": -130,
+   "pts": 1.0,
+   "units": 1.0,
    "result": "won"
   }
  ]

@@ -39175,6 +39175,8 @@ def test_rebuild_1228_the_pros_have_a_second_injury_source_and_it_is_a_witness_n
     assert sd._pro_team("Portland", "Trail Blazers", by) == "22"
     assert sd._pro_team("Los Angeles", None, by) is None and sd._pro_team("Brooklyn", "Nets", by) is None   # never guessed
     keep = (sd.PRO_MIN_TEAMS, sd.PRO_PAGE_FROM, dict(sd.INJ_SRC), dict(sd.SRC_OK), sd._fetch_espn_injuries, sd.second_source, sd.PRO_PAGE_PATH)
+    keep_stale = sd.stale_rows
+    sd.stale_rows = lambda *a, **k: []   # (12/30: the live box scores + the clock dropped the fixture's "Dec 27" notes)
     try:
         sd.PRO_MIN_TEAMS = 3
         sd.PRO_PAGE_PATH = os.path.join(tempfile.mkdtemp(), "second_src.json")
@@ -39214,6 +39216,7 @@ def test_rebuild_1228_the_pros_have_a_second_injury_source_and_it_is_a_witness_n
         assert sd.SRC_OK["nba"] == {"espn": True, "covers": False} and not sd.second_source_ok("nba")
         assert sd.sources_of("nba", "1", "Hawks", "Trae Young") == {"espn": "Out"}
     finally:
+        sd.stale_rows = keep_stale
         sd.PRO_MIN_TEAMS, sd.PRO_PAGE_FROM = keep[0], keep[1]
         sd.INJ_SRC.clear(); sd.INJ_SRC.update(keep[2])
         sd.SRC_OK.clear(); sd.SRC_OK.update(keep[3])
