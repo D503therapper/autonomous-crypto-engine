@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-30T22:40Z",
+ "updated": "2026-12-30T23:06Z",
  "games": [
   {
    "id": "ncaaf:401874427",
@@ -203,8 +203,8 @@
    "away": "Lafayette",
    "home": "Navy",
    "h1": null,
-   "why": "started",
-   "done": false,
+   "why": "final",
+   "done": true,
    "board": null,
    "lean": null
   },
@@ -218,8 +218,8 @@
    "away": "Oregon",
    "home": "Ohio State",
    "h1": null,
-   "why": "started",
-   "done": false,
+   "why": "final",
+   "done": true,
    "board": null,
    "lean": null
   },
@@ -247,6 +247,96 @@
    "start": "2026-12-30T21:30Z",
    "away": "American",
    "home": "Lehigh",
+   "h1": null,
+   "why": "started",
+   "done": false,
+   "board": null,
+   "lean": null
+  },
+  {
+   "id": "ncaab:401911067",
+   "league": "ncaab",
+   "emoji": "\ud83c\udfc0",
+   "sport": "College Basketball",
+   "season": "regular season",
+   "start": "2026-12-30T23:00Z",
+   "away": "Akron",
+   "home": "UMass",
+   "h1": null,
+   "why": "started",
+   "done": false,
+   "board": null,
+   "lean": null
+  },
+  {
+   "id": "ncaab:401911835",
+   "league": "ncaab",
+   "emoji": "\ud83c\udfc0",
+   "sport": "College Basketball",
+   "season": "regular season",
+   "start": "2026-12-30T23:00Z",
+   "away": "ETSU",
+   "home": "Mercer",
+   "h1": null,
+   "why": "started",
+   "done": false,
+   "board": null,
+   "lean": null
+  },
+  {
+   "id": "ncaab:401911836",
+   "league": "ncaab",
+   "emoji": "\ud83c\udfc0",
+   "sport": "College Basketball",
+   "season": "regular season",
+   "start": "2026-12-30T23:00Z",
+   "away": "Furman",
+   "home": "VMI",
+   "h1": null,
+   "why": "started",
+   "done": false,
+   "board": null,
+   "lean": null
+  },
+  {
+   "id": "ncaab:401919216",
+   "league": "ncaab",
+   "emoji": "\ud83c\udfc0",
+   "sport": "College Basketball",
+   "season": "regular season",
+   "start": "2026-12-30T23:00Z",
+   "away": "N Illinois",
+   "home": "Youngstown St",
+   "h1": null,
+   "why": "started",
+   "done": false,
+   "board": null,
+   "lean": null
+  },
+  {
+   "id": "ncaab:401920581",
+   "league": "ncaab",
+   "emoji": "\ud83c\udfc0",
+   "sport": "College Basketball",
+   "season": "regular season",
+   "start": "2026-12-30T23:00Z",
+   "away": "St John's",
+   "home": "Providence",
+   "h1": null,
+   "why": "started",
+   "done": false,
+   "board": null,
+   "lean": null
+  },
+  {
+   "id": "ncaab:401911838",
+   "league": "ncaab",
+   "emoji": "\ud83c\udfc0",
+   "sport": "College Basketball",
+   "season": "regular season",
+   "start": "2026-12-30T23:00Z",
+   "away": "Tennessee Tech",
+   "home": "Wofford",
    "h1": null,
    "why": "started",
    "done": false,
@@ -461,7 +551,7 @@
     "opp": "Pelicans",
     "market": "spread",
     "line": -10.5,
-    "odds": -110,
+    "odds": -114,
     "p": 0.5,
     "win_p": 0.762,
     "reasons": [
@@ -810,7 +900,7 @@
    "emoji": "\ud83c\udfc0",
    "h1": {
     "team": "Raptors",
-    "p": 0.62,
+    "p": 0.618,
     "tie": 0.035,
     "name": "1st half"
    },
@@ -819,18 +909,19 @@
    "start": "2026-12-31T00:30Z",
    "away": "Wizards",
    "home": "Raptors",
-   "why": "coin_flip",
+   "why": "tight",
    "board": null,
    "lean": {
     "team": "Raptors",
     "opp": "Wizards",
-    "market": "spread",
-    "line": -8.5,
-    "odds": -110,
-    "p": 0.5,
-    "win_p": 0.701,
+    "market": "ml",
+    "line": null,
+    "odds": -293,
+    "p": 0.699,
+    "win_p": 0.699,
     "reasons": [
-     "the stronger team"
+     "the stronger team",
+     "wins inside - the glass / few 3s (beat its price 3 of 3 seasons)"
     ]
    }
   },
@@ -856,7 +947,7 @@
     "opp": "Bulls",
     "market": "spread",
     "line": -12.5,
-    "odds": -112,
+    "odds": -108,
     "p": 0.5,
     "win_p": 0.824,
     "reasons": [
@@ -1117,8 +1208,8 @@
    "emoji": "\ud83c\udfc0",
    "h1": {
     "team": "Knicks",
-    "p": 0.581,
-    "tie": 0.036,
+    "p": 0.588,
+    "tie": 0.035,
     "name": "1st half"
    },
    "sport": "NBA",
@@ -1133,11 +1224,12 @@
     "opp": "Jazz",
     "market": "ml",
     "line": null,
-    "odds": -203,
-    "p": 0.643,
-    "win_p": 0.643,
+    "odds": -213,
+    "p": 0.653,
+    "win_p": 0.653,
     "reasons": [
-     "the stronger team"
+     "the stronger team",
+     "sharp money moving this way"
     ]
    }
   },
