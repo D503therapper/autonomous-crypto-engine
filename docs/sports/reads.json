@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-30T23:06Z",
+ "updated": "2026-12-30T23:08Z",
  "games": [
   {
    "id": "ncaaf:401874427",
@@ -161,8 +161,8 @@
    "away": "California",
    "home": "North Carolina",
    "h1": null,
-   "why": "started",
-   "done": false,
+   "why": "final",
+   "done": true,
    "board": null,
    "lean": null
   },
@@ -233,8 +233,8 @@
    "away": "Seton Hall",
    "home": "DePaul",
    "h1": null,
-   "why": "started",
-   "done": false,
+   "why": "final",
+   "done": true,
    "board": null,
    "lean": null
   },
@@ -660,8 +660,8 @@
    "emoji": "\ud83c\udfd2",
    "h1": {
     "team": "Panthers",
-    "p": 0.411,
-    "tie": 0.296,
+    "p": 0.418,
+    "tie": 0.295,
     "name": "1st period"
    },
    "sport": "NHL",
@@ -676,10 +676,11 @@
     "opp": "Sabres",
     "market": "ml",
     "line": null,
-    "odds": -185,
-    "p": 0.625,
-    "win_p": 0.625,
+    "odds": -198,
+    "p": 0.639,
+    "win_p": 0.639,
     "reasons": [
+     "sharp money moving this way",
      "the stronger team"
     ]
    }
