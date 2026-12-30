@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-30T20:42Z",
+ "updated": "2026-12-30T20:47Z",
  "games": [
   {
    "id": "ncaaf:401874427",
@@ -116,8 +116,8 @@
    "away": "Stanford",
    "home": "Notre Dame",
    "h1": null,
-   "why": "started",
-   "done": false,
+   "why": "final",
+   "done": true,
    "board": null,
    "lean": null
   },
@@ -1479,7 +1479,7 @@
    "emoji": "\ud83c\udfc0",
    "h1": {
     "team": "Rockets",
-    "p": 0.639,
+    "p": 0.63,
     "tie": 0.034,
     "name": "1st half"
    },
@@ -1488,19 +1488,19 @@
    "start": "2026-12-31T03:00Z",
    "away": "Rockets",
    "home": "Warriors",
-   "why": "coin_flip",
+   "why": "tight",
    "board": null,
    "lean": {
     "team": "Rockets",
     "opp": "Warriors",
-    "market": "spread",
-    "line": -8.5,
-    "odds": -106,
-    "p": 0.5,
-    "win_p": 0.725,
+    "market": "ml",
+    "line": null,
+    "odds": -290,
+    "p": 0.724,
+    "win_p": 0.724,
     "reasons": [
      "the stronger team",
-     "sharp money moving this way"
+     "wins inside - the glass / few 3s (beat its price 3 of 3 seasons)"
     ]
    }
   },
