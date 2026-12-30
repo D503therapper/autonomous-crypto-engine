@@ -40063,7 +40063,232 @@ def test_daily_1229_the_hockey_small_favorite_across_a_second_night_team_off_a_b
     assert "daily_1229_tags" not in open(sports.__file__, encoding="utf-8").read()       # the board never reads it
 
 
+_NET_REACHED = []          # (test name, host) of every request a test tried to make - the guard below refused each one
+_RUNNING = [""]
+
+
+def _suite_guards():
+    """🧨 12/30 - THE TIME-BOMB CLASS (the hourly run failed 07:27-12:52 UTC: a 12/28 test read the LIVE box scores and
+    the REAL clock through sd.stale_rows, and a man in its fixture played a real game after the fixture's "Dec 27"
+    note). A test passes or fails on its own fixture, never on what a site, a data file or the clock says that hour:
+    (1) no test makes a real request - every urllib open to a host that is not this machine is refused here, before
+    a socket, and remembered (the 12/30 net scan found three tests that got as far as Action Network, Yahoo, Bovada
+    and Kambi and passed only because each read swallows a refusal); (2) the stale-note check, which reads the live
+    box scores, answers "nothing is stale" unless the test hands it a fixed `now` (the one test of the rule does)."""
+    import urllib.error
+    import urllib.parse
+    import urllib.request
+    if not getattr(urllib.request.OpenerDirector.open, "_d503_guard", False):
+        real = urllib.request.OpenerDirector.open
+
+        def refuse(self, req, *a, **k):
+            url = req if isinstance(req, str) else getattr(req, "full_url", str(req))
+            host = urllib.parse.urlsplit(url).hostname or ""
+            if url.startswith("file:") or host in ("127.0.0.1", "localhost", "::1"):
+                return real(self, req, *a, **k)
+            _NET_REACHED.append((_RUNNING[0], host))
+            raise urllib.error.URLError("sports_test: a test never goes to the network")
+        refuse._d503_guard = True
+        urllib.request.OpenerDirector.open = refuse
+    if not getattr(sd.stale_rows, "_d503_guard", False):
+        live = sd.stale_rows
+
+        def fixed_clock_only(league, tid, school, rows, now=None):
+            return [] if now is None else live(league, tid, school, rows, now)
+        fixed_clock_only._d503_guard = True
+        sd.stale_rows = fixed_clock_only
+
+
+def test_daily_1230_a_test_never_reads_the_network_the_live_box_scores_or_the_real_clock():
+    """12/30 (the coordinator's ask, after test_rebuild_1228_the_pros_have_a_second_injury_source... took the hourly
+    run down for five hours): the class has a name and a guard. The suite refuses every real request before a socket
+    and says which test tried; the stale-note check never drops a fixture's row off the live box scores and today's
+    date; and the two pro-page tests read the same on a day their men have played since the fixture's note."""
+    import urllib.error
+    import urllib.request
+    import sports_absences as sa
+    _suite_guards()
+    n = len(_NET_REACHED)
+    try:
+        urllib.request.urlopen("https://site.api.espn.com/apis/site/v2/sports/hockey/nhl/scoreboard", timeout=1)
+        raise AssertionError("a test reached the network")
+    except urllib.error.URLError as e:
+        assert "never goes to the network" in str(e), e
+    assert len(_NET_REACHED) == n + 1 and _NET_REACHED[-1][1] == "site.api.espn.com"
+    del _NET_REACHED[n:]                                                     # (this one was the test itself)
+    # the time bomb itself: a man on the fixture's page with a "Dec 27" note who played a real game on Dec 29
+    keep = (sa._games, dict(sd._PAGE_DATE))
+    try:
+        sa._games = lambda lg: {"1": [("2026-12-30T00:30Z", "nba:9", [{"player": "Trae Young"}])]}
+        sd._PAGE_DATE.clear()
+        sd._PAGE_DATE[("Hawks", "Trae Young")] = ("Dec", 27)
+        rows = [("Trae Young", "PG", "Out")]
+        assert sd.stale_rows("nba", "1", "Hawks", rows) == []                # no fixed clock: nothing is "stale"
+        then = datetime(2026, 12, 30, 18, 0, tzinfo=timezone.utc)
+        assert sd.stale_rows("nba", "1", "Hawks", rows, then) == rows        # the rule itself, on a fixed clock
+        assert sd.stale_rows("nba", "1", "Hawks", rows, datetime(2026, 12, 28, 18, 0, tzinfo=timezone.utc)) == []
+        test_daily_1229_a_pro_injury_page_with_every_team_and_not_one_man_read_is_quiet()   # the 12/29 twin of the bomb
+        test_rebuild_1228_the_pros_have_a_second_injury_source_and_it_is_a_witness_never_a_list()
+    finally:
+        sa._games = keep[0]
+        sd._PAGE_DATE.clear(); sd._PAGE_DATE.update(keep[1])
+    src = open(__file__, encoding="utf-8").read()
+    main = src[src.rindex('if __name__ == "__main__":'):]
+    assert "_suite_guards()" in main and "_RUNNING[0] = name" in main        # on for every test, and each one named
+    for nm in ("PRICE_DATED_FROM", "TWIN_FROM", "DAILY_1230_FROM"):          # a new dated switch is nulled for the older
+        assert nm + " = None" in main, nm                                    #  tests, so the date never changes them
+
+
+def test_daily_1230_day_to_day_with_spaces_is_read_on_a_pro_injury_page():
+    """12/30 board check, the second injury source's second day: "nba second injury source: 30 teams (62 men) | THE PAGE
+    COUNTS 97 MEN, 63 READ ... 'Day To Day' x34" (hockey x14). The pro pages write the status with spaces; the reader
+    knew only "Day-To-Day", so a third of the NBA's men never reached the witness. It is read as the report's own
+    word - unsure (the ❓ class), never out."""
+    blocks = [("ATL", "Atlanta", "Hawks", [("Trae Young", "PG", "Day To Day - Knee"), ("J. Johnson", "SF", "Out - Ankle")]),
+              ("LAL", "Los Angeles", "Lakers", [("LeBron James", "SF", "Day To Day - Foot")]),
+              ("POR", "Portland", "Trail Blazers", [("Deni Avdija", "F-C", "Day-To-Day - Back")])]
+    page = _pro_page_1228(blocks)
+    names = {"1": "Hawks", "13": "Lakers", "12": "Clippers", "22": "Trail Blazers"}
+    keep = (sd.PRO_MIN_TEAMS, sd.PRO_PAGE_FROM, sd.PRO_PAGE_PATH, sd.DTD_SPACED, sd.stale_rows)
+    import io
+    import contextlib
+    now = datetime(2026, 12, 30, 18, 0, tzinfo=timezone.utc)
+    try:
+        sd.stale_rows = lambda *a, **k: []                                   # (the fixture's men, never the live boxes)
+        sd.PRO_MIN_TEAMS, sd.PRO_PAGE_FROM = 3, "2026-12-29"
+        sd.PRO_PAGE_PATH = os.path.join(tempfile.mkdtemp(), "second_src.json")
+        buf = io.StringIO()
+        with contextlib.redirect_stdout(buf):
+            got = sd.pro_page_injuries("nba", names, get=lambda u: page, now=now)
+        assert got is not None, buf.getvalue()
+        assert ("Trae Young", "PG", "Day-To-Day") in got["1"] and ("J. Johnson", "SF", "Out") in got["1"], got
+        assert got["13"] == [("LeBron James", "SF", "Day-To-Day")] and got["22"] == [("Deni Avdija", "F-C", "Day-To-Day")], got
+        assert "Day To Day" not in buf.getvalue(), buf.getvalue()            # nothing left unread to say
+        assert sd.status_class("Day-To-Day") == sd.status_class("Day To Day") == sd.status_class("Questionable") != sd.status_class("Out")
+        sd.DTD_SPACED = False                                                # the switch: the 12/29 reader
+        buf = io.StringIO()
+        with contextlib.redirect_stdout(buf):
+            old = sd.pro_page_injuries("nba", names, get=lambda u: page, now=now)
+        assert old is not None and [m[0] for m in old["1"]] == ["J. Johnson"] and old["13"] == [], old
+    finally:
+        sd.PRO_MIN_TEAMS, sd.PRO_PAGE_FROM, sd.PRO_PAGE_PATH, sd.DTD_SPACED, sd.stale_rows = keep
+
+
+def test_daily_1230_a_game_espn_lists_twice_is_read_as_one_game():
+    """12/30 board check: Akron @ UMass (12/30, 23:00Z) sat in the game file TWICE - ncaab:401911067 (priced, the one
+    with our line history) and ncaab:401955576 (a second id ESPN hung on 12/28, no price). The slate check called the
+    copy "a small-school game the books skip"; with both rows final, both teams' records, streaks and box averages
+    would have counted the night twice. The same league, home, road team and start minute = ONE game: the final row,
+    else the priced one, else the older id - the copy never reaches a read, and the slate check says so."""
+    g = lambda gid, **k: dict({"id": gid, "league": "ncaab", "stype": "2", "status": "pre", "start": "2026-12-30T23:00Z",   # noqa: E731
+                               "home": "113", "away": "2006", "home_name": "UMass", "away_name": "Akron",
+                               "ml_home": "", "ml_away": "", "spread_home": "", "odds_time": ""}, **k)
+    priced = dict(ml_home="143", ml_away="-174", spread_home="3.5", odds_time="2026-12-30T15:02Z")
+    keep = (sd.TWIN_FROM, dict(sd.TWINS), sd.DATA)
+    import io
+    import contextlib
+    try:
+        sd.TWIN_FROM = "2026-12-30"
+        games = {"ncaab:401911067": g("ncaab:401911067", **priced), "ncaab:401955576": g("ncaab:401955576")}
+        assert sd.drop_twins(games) == {"ncaab:401955576": "ncaab:401911067"} and list(games) == ["ncaab:401911067"]
+        games = {"ncaab:401955576": g("ncaab:401955576"), "ncaab:401911067": g("ncaab:401911067", **priced)}   # any order
+        assert sd.drop_twins(games) == {"ncaab:401955576": "ncaab:401911067"}
+        games = {"a:1": g("a:1", **priced), "a:2": g("a:2", status="final", home_score="70", away_score="66")}
+        assert sd.drop_twins(games) == {"a:1": "a:2"}                        # the row that went final is the game
+        games = {"a:2": g("a:2"), "a:1": g("a:1")}
+        assert sd.drop_twins(games) == {"a:2": "a:1"}                        # nothing to choose on: the older id
+        for other in (dict(start="2026-12-30T19:00Z"),                       # a doubleheader: two start times
+                      dict(home="2006", away="113"),                         # the teams the other way round: two games
+                      dict(league="ncaaf"), dict(home="-1"), dict(home="")):  # another league / a team not named yet
+            games = {"a:1": g("a:1", **priced), "a:2": g("a:2", **other)}
+            if other.get("home") in ("-1", ""):
+                games["a:1"]["home"] = other["home"]
+            assert sd.drop_twins(games) == {} and len(games) == 2, other
+        games = {"a:1": g("a:1", start="2026-12-29T23:00Z"), "a:2": g("a:2", start="2026-12-29T23:00Z")}
+        assert sd.drop_twins(games) == {} and len(games) == 2                # before the date: every row as before
+        sd.TWIN_FROM = None
+        games = {"a:1": g("a:1", **priced), "a:2": g("a:2")}
+        assert sd.drop_twins(games) == {} and len(games) == 2                # the switch: off
+        sd.TWIN_FROM = "2026-12-30"
+        # the load: the file keeps both rows, the run reads one and remembers which
+        sd.DATA = tempfile.mkdtemp()
+        os.makedirs(os.path.join(sd.DATA, "games", "ncaab"))
+        import csv as _csv
+        rows = [g("ncaab:401911067", **priced), g("ncaab:401955576"), g("ncaab:7", home="5", away="6", home_name="Toledo", away_name="Kent St", **priced)]
+        with open(os.path.join(sd.DATA, "games", "ncaab", "2026-12.csv"), "w", newline="") as f:
+            w = _csv.DictWriter(f, fieldnames=list(rows[0]))
+            w.writeheader()
+            w.writerows(rows)
+        got = sd.load_games("ncaab")
+        assert sorted(got) == ["ncaab:401911067", "ncaab:7"] and sd.TWINS == {"ncaab:401955576": "ncaab:401911067"}, (list(got), sd.TWINS)
+        # the slate check says it once, in its own words - never "a small-school game the books skip" for the copy
+        keep_path = sports.SLATE_PATH
+        sports.SLATE_PATH = os.path.join(tempfile.mkdtemp(), "slate.json")
+        try:
+            buf = io.StringIO()
+            with contextlib.redirect_stdout(buf):
+                sports.slate_check(got, [{"game_id": "ncaab:401911067"}], datetime(2026, 12, 30).date(),
+                                   datetime(2026, 12, 30, 16, 0, tzinfo=timezone.utc), errors=[], model={"params": {}})
+        finally:
+            sports.SLATE_PATH = keep_path
+        said = buf.getvalue()
+        assert "Akron @ UMass (NCAAB): listed twice by ESPN (ncaab:401955576 is a second copy of ncaab:401911067)" in said, said
+        assert "Akron @ UMass (NCAAB): no price" not in said, said
+    finally:
+        sd.TWIN_FROM, sd.DATA = keep[0], keep[2]
+        sd.TWINS.clear(); sd.TWINS.update(keep[1])
+    src = open(sports.__file__, encoding="utf-8").read()
+    assert src.count("sd.drop_twins(games)") >= 1 and "drop_twins(games)" in open(sd.__file__, encoding="utf-8").read()
+
+
+def test_daily_1230_the_hockey_favorite_play_on_the_stronger_team_alone_is_a_lead_and_moves_nothing():
+    """12/30 daily studies S3 (results/studies/daily_1230/s_today.py): the 1u hockey favorite value play whose ONLY
+    named reason is "the stronger team" went 15-14, -9.8% on the nine-season rig (the Capitals -142 of 12/30), the
+    play with a rest reason 36-12 - 29 plays and 53 cells that day: a tracker LEAD and its control from the 12/31
+    games, never a size, a gate or a weight."""
+    import sports_leads as sl
+    assert sl.NHL_FAV_PLAY_STRONGER_ONLY_TAG.endswith("(a LEAD)") and "control" in sl.NHL_FAV_PLAY_OTHER_TAG
+    src = open(sl.__file__, encoding="utf-8").read()
+    assert 'DAILY_1230_FROM = "2026-12-31"' in src and "t += daily_1230_tags(c, sports)" in src
+    assert "daily_1230_tags" not in open(sports.__file__, encoding="utf-8").read()       # the board never reads it
+
+    class S:
+        pt_day = staticmethod(sports.pt_day)
+        value_edge_ok = staticmethod(lambda c: c.get("_edge", True))
+        good = staticmethod(lambda c: c.get("_good", True))
+    c = lambda **k: dict({"league": "nhl", "market": "ml", "odds": -142, "side": "away", "start": "2027-01-01T00:00Z",   # noqa: E731
+                          "w_p": 0.608, "reasons": ["the stronger team"]}, **k)
+    keep = sl.DAILY_1230_FROM
+    try:
+        sl.DAILY_1230_FROM = "2026-12-31"
+
+        def tags(**k):
+            row = c(**k)
+            was = dict(row)
+            out = sl.daily_1230_tags(row, S)
+            assert row == was                                                # the tag reads, it never writes
+            return out
+        assert tags() == [sl.NHL_FAV_PLAY_STRONGER_ONLY_TAG]                 # the Capitals' shape
+        assert tags(reasons=["the stronger team", "opponent on a back-to-back"]) == [sl.NHL_FAV_PLAY_OTHER_TAG]
+        assert tags(reasons=["opponent on a back-to-back"]) == [sl.NHL_FAV_PLAY_OTHER_TAG]
+        assert tags(reasons=[]) == [] and tags(_good=False) == [] and tags(_edge=False) == []    # not the play
+        assert tags(w_p=None) == [] and tags(trap=True) == []
+        assert tags(odds=-160) == [] and tags(odds=120) == []                # the play's band only
+        assert tags(league="nba") == [] and tags(market="spread") == []
+        assert tags(start="2026-12-31T00:00Z") == []                         # a 12/30 Pacific game: before the date
+        sl.DAILY_1230_FROM = None
+        assert tags() == []                                                  # the switch: off
+    finally:
+        sl.DAILY_1230_FROM = keep
+    assert sl.counts(sl.NHL_FAV_PLAY_STRONGER_ONLY_TAG, -142) and sl.counts(sl.NHL_FAV_PLAY_OTHER_TAG, -125)
+
+
 if __name__ == "__main__":
+    _suite_guards()                      # (🧨 12/30: no test reads the network, the live box scores or the real clock)
+    sd.TWIN_FROM = None                  # (12/30 daily: a game listed twice is read as one - the older tests build
+    #                                      slates on whatever day they run; test_daily_1230_a_game_* switches it on)
+    import sports_leads as _sl1230       # (12/30 daily: the hockey favorite play's reason lead - the older tests check
+    _sl1230.DAILY_1230_FROM = None       #  exact tag lists on whatever day they run; test_daily_1230_the_hockey_* switches it on)
     os.environ.pop("ODDS_API_KEY", None)                 # (11/2: tests never spend the owner's Odds API credits)
     import sports_http as _sh
     _sh.ON[0] = False                                    # (11/2: nor make the hourly plain-request check's real reads)
@@ -40145,6 +40370,7 @@ if __name__ == "__main__":
         if name.startswith("test_"):
             if os.environ.get("TESTS") and name not in os.environ["TESTS"].split(","):   # (a quick targeted run:
                 continue                                                                  #  TESTS=a,b python sports_test.py)
+            _RUNNING[0] = name
             if os.environ.get("KEEP_GOING"):
                 try:
                     fn()
@@ -40157,6 +40383,9 @@ if __name__ == "__main__":
             else:
                 fn()
             print("ok", name)
+    if _NET_REACHED:                     # (🧨 12/30: refused before a socket - said, never a red run by itself)
+        print("NETWORK (refused, not a fail) - a test reached for a real site:",
+              sorted({f"{t} -> {h}" for t, h in _NET_REACHED}))
     if _fails:
         print("FAILED:", _fails)
         sys.exit(1)

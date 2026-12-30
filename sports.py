@@ -11745,6 +11745,11 @@ def slate_check(games, cands, day, now, errors=None, model=None):
               and datetime.strptime(g["start"][:16], "%Y-%m-%dT%H:%M").replace(tzinfo=timezone.utc).astimezone(PT).date() == day]
     seen = {c["game_id"] for c in cands}
     probs = []
+    for g in todays:                                         # 👯 12/30: a game ESPN lists twice is read as one - said once
+        for old in [k for k, v in getattr(sd, "TWINS", {}).items() if v == g["id"]]:
+            print(f'SLATE CHECK (not held): {g.get("away_name") or "?"} @ {g.get("home_name") or "?"} '
+                  f'({g["league"].upper()}): listed twice by ESPN ({old} is a second copy of {g["id"]}) - read as one game',
+                  flush=True)
     for g in sorted(todays, key=lambda g: g["start"]):
         name = f'{g.get("away_name") or "?"} @ {g.get("home_name") or "?"} ({g["league"].upper()})'
         if any(not n or "TBD" in str(n).upper() or str(n).strip() in ("?", "-") for n in (g.get("away_name"), g.get("home_name"))):
@@ -14321,6 +14326,7 @@ def quick(now=None, recheck=False):
         for d in (day - timedelta(days=1), day):
             for r in sd.fetch_day(lg, d) or []:
                 games[r["id"]] = sd.merge(games.get(r["id"]), r, stamp)
+    sd.TWINS.update(sd.drop_twins(games))                    # (👯 12/30: a game ESPN lists twice is read as one)
     if sd.RELISTED:
         relist_note(now)                                     # 🔀 12/23: remembered for the hourly run too
     for gid_, how_, words_ in sd.TIED_FINALS[:8]:            # 🏒 12/8: a completed game the feed still had tied (sd.untie)

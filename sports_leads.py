@@ -587,6 +587,7 @@ def tags(c, sports):
     t += daily_1227_tags(c, sports)                          # 12/27 DAILY: the hot hockey dog's -2 gets a judge on fresh rows
     t += daily_1228_tags(c, sports)                          # 12/28 DAILY: the hockey dog just under the gate, by the day (a LEAD + its control)
     t += daily_1229_tags(c, sports)                          # 12/29 DAILY: the hockey small favorite vs a second-night team off a big win (a LEAD)
+    t += daily_1230_tags(c, sports)                          # 12/30 DAILY: the 1u hockey favorite play whose only reason is "the stronger team" (a LEAD + its control)
     t += daily_1119_tags(c, sports)                          # 11/19 daily studies: the NHL dog off a wire-to-wire win vs
     #                                                          a team that never led, the hoops two-scorer dog (two LEADS)
     return t + sharp
@@ -897,6 +898,39 @@ def daily_1229_tags(c, sports):
         mg = hs - as_ if str(last.get("home")) == str(opp) else as_ - hs
         if h is not None and 0 < h <= B2B_CLOCK_H and mg >= 3:
             return [NHL_FAV_VS_B2B_WINNER_TAG]
+    except Exception:                                        # noqa: BLE001 - a tag never breaks the tracker
+        pass
+    return []
+
+
+DAILY_1230_FROM = "2026-12-31"   # 🏒 12/30 daily studies S3 (results/studies/daily_1230/s_today.py - the nine-season hockey
+#   rig on today's code, the close; the day's board: Capitals -142 1u, the favorite value play, its one named reason
+#   "the stronger team"): THE 1u HOCKEY FAVORITE VALUE PLAY BY THE REASON IT STANDS ON. The play whose ONLY named
+#   reason is "the stronger team" - the ratings' word, the thing the price already holds - 15-14, -9.8% on 29 (2018-22
+#   12-8 +5.0% / 2023-26 3-6; 4 of 8 seasons; a price-matched set as bad 587 of 2,000), where the play with a
+#   back-to-back / rest reason on it is 36-12, +29.6% (6 of 6 seasons, a set as good 6 of 2,000) and every other reason
+#   set 42-21, +13.5%. Across the band a favorite with "the stronger team" its only reason is 1,010-866, -5.4% (2023-26
+#   -10.9%, 1 season of 9 up); with another reason beside it 298-206, +3.1%. A LEAD, NOT A SIZE AND NOT A GATE: 29
+#   plays, one half of them 9, 53 cells read that day - the 1u stays on every favorite value play until live rows say
+#   otherwise. None = the tags stop logging.
+NHL_FAV_PLAY_STRONGER_ONLY_TAG = "NHL favorite value play, 'the stronger team' its only named reason (a LEAD)"
+NHL_FAV_PLAY_OTHER_TAG = "NHL favorite value play, another named reason on it (the lead's control)"
+#   Judge the pair at 30 graded on the first line: under 0 with the control 10+ points of ROI over it = a Fable sizing
+#   read for that play at ½u; at or over the control = closed. Never read by the board.
+STRONGER = "the stronger team"
+
+
+def daily_1230_tags(c, sports):
+    """12/30 daily studies: the hockey favorite value play (the 12/28 rebuild's 1u bar: a real play, its weighed read
+    a point over the real price) by whether "the stronger team" is the only reason it names - a lead + its control."""
+    try:
+        if (not DAILY_1230_FROM or (sports.pt_day(c) or "") < DAILY_1230_FROM or c.get("league") != "nhl"
+                or c.get("market", "ml") != "ml" or not -150 <= (c.get("odds") or 0) <= -101):
+            return []
+        rs = [str(r) for r in c.get("reasons") or []]
+        if not rs or c.get("w_p") is None or c.get("trap") or not sports.value_edge_ok(c) or not sports.good(dict(c)):
+            return []
+        return [NHL_FAV_PLAY_STRONGER_ONLY_TAG if rs == [STRONGER] else NHL_FAV_PLAY_OTHER_TAG]
     except Exception:                                        # noqa: BLE001 - a tag never breaks the tracker
         pass
     return []
