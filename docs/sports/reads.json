@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-30T02:07Z",
+ "updated": "2026-12-30T02:10Z",
  "games": [
   {
    "id": "ncaab:401918095",
@@ -221,8 +221,8 @@
    "away": "Oklahoma St",
    "home": "Clemson",
    "h1": null,
-   "why": "started",
-   "done": false,
+   "why": "final",
+   "done": true,
    "board": null,
    "lean": null
   },
@@ -625,8 +625,8 @@
    "away": "Northern Iowa",
    "home": "Belmont",
    "h1": null,
-   "why": "started",
-   "done": false,
+   "why": "final",
+   "done": true,
    "board": null,
    "lean": null
   },
@@ -712,8 +712,8 @@
    "away": "Seattle U",
    "home": "Illinois",
    "h1": null,
-   "why": "started",
-   "done": false,
+   "why": "final",
+   "done": true,
    "board": null,
    "lean": null
   },
@@ -727,8 +727,8 @@
    "away": "Siena",
    "home": "Fairfield",
    "h1": null,
-   "why": "started",
-   "done": false,
+   "why": "final",
+   "done": true,
    "board": null,
    "lean": null
   },
@@ -1210,6 +1210,36 @@
    "lean": null
   },
   {
+   "id": "nhl:401893026",
+   "league": "nhl",
+   "emoji": "\ud83c\udfd2",
+   "sport": "NHL",
+   "season": "regular season",
+   "start": "2026-12-30T02:00Z",
+   "away": "Blues",
+   "home": "Avalanche",
+   "h1": null,
+   "why": "started",
+   "done": false,
+   "board": null,
+   "lean": null
+  },
+  {
+   "id": "nhl:401893027",
+   "league": "nhl",
+   "emoji": "\ud83c\udfd2",
+   "sport": "NHL",
+   "season": "regular season",
+   "start": "2026-12-30T02:00Z",
+   "away": "Devils",
+   "home": "Mammoth",
+   "h1": null,
+   "why": "started",
+   "done": false,
+   "board": null,
+   "lean": null
+  },
+  {
    "id": "ncaab:401929183",
    "league": "ncaab",
    "emoji": "\ud83c\udfc0",
@@ -1308,6 +1338,21 @@
    "start": "2026-12-30T02:00Z",
    "away": "S Illinois",
    "home": "Arizona St",
+   "h1": null,
+   "why": "started",
+   "done": false,
+   "board": null,
+   "lean": null
+  },
+  {
+   "id": "ncaab:401922525",
+   "league": "ncaab",
+   "emoji": "\ud83c\udfc0",
+   "sport": "College Basketball",
+   "season": "regular season",
+   "start": "2026-12-30T02:00Z",
+   "away": "Valparaiso",
+   "home": "Bradley",
    "h1": null,
    "why": "started",
    "done": false,
@@ -1550,9 +1595,9 @@
     "team": "Samford",
     "opp": "Alabama",
     "market": "spread",
-    "line": 25.5,
-    "odds": -114,
-    "p": 0.527,
+    "line": 24.5,
+    "odds": -106,
+    "p": 0.524,
     "win_p": 0.022,
     "reasons": []
    }
