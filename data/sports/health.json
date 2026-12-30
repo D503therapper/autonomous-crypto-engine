@@ -1,30 +1,63 @@
 {
- "at": "2026-12-30T13:18Z",
+ "at": "2026-12-30T17:55Z",
  "fixes": [],
- "problems": [
-  "workflow failed: sports 2026-12-30T12:52 https://github.com/D503therapper/autonomous-crypto-engine/actions/runs/52753974644",
-  "workflow failed: sports 2026-12-30T11:47 https://github.com/D503therapper/autonomous-crypto-engine/actions/runs/52743446074"
- ],
+ "problems": [],
  "ok": [
-  "live watcher fresh (128s)",
+  "live watcher fresh (260s)",
   "every finished pick graded",
   "scores route up (200)",
   "question box answers",
-  "card audit: 10 live cards, 47 lines - nothing false, outdated or senseless",
-  "double check: 0 injury / starter / price claims on 0 live cards - 0 confirmed by a second source, 0 single-sourced, 0 waiting on a game-day word",
-  "card quality: 100/100 on 10 live cards (bad lines the write-up put on them: 0, thin cards: 0, fact lines a card: 0.0, unit cards under the floor: 0)",
+  "card audit: 12 live cards, 66 lines - nothing false, outdated or senseless",
+  "double check: 3 injury / starter / price claims on 2 live cards - 2 confirmed by a second source, 1 single-sourced, 0 waiting on a game-day word \u00b7 single: Lindenwood card (2026-12-30): the price 206 - no second source lists this game",
+  "card quality: 100/100 on 12 live cards (bad lines the write-up put on them: 0, thin cards: 0, fact lines a card: 1.2, unit cards under the floor: 0)",
+  "slate check: all 66 of today's games named, priced and looked at",
+  "no failed workflows",
   "alerts: engine key works",
   "tennis live prices: 0 live lines, 0 fresh",
-  "all 1 backup sources answering",
+  "all 4 backup sources answering",
   "every live bet today saved",
   "every upcoming game has its real teams",
-  "studies ran 7h ago",
-  "simulator ran 6h ago",
-  "engine ran 17 min ago",
+  "studies ran 2h ago",
+  "simulator ran 2h ago",
+  "engine ran 6 min ago",
   "pacer running",
-  "tennis slate on time"
+  "tennis slate on time",
+  "main board up"
  ],
  "history": [
+  {
+   "at": "2026-12-30T17:55Z",
+   "fixes": [],
+   "problems": []
+  },
+  {
+   "at": "2026-12-30T17:10Z",
+   "fixes": [],
+   "problems": []
+  },
+  {
+   "at": "2026-12-30T16:22Z",
+   "fixes": [
+    "studies overdue (10h) - started sports_studies.yml",
+    "simulator overdue (9h) - started sports_sims.yml"
+   ],
+   "problems": [
+    "studies last ran 10h ago - restarted",
+    "simulator last ran 9h ago - restarted"
+   ]
+  },
+  {
+   "at": "2026-12-30T14:50Z",
+   "fixes": [],
+   "problems": []
+  },
+  {
+   "at": "2026-12-30T14:04Z",
+   "fixes": [],
+   "problems": [
+    "workflow failed: sports 2026-12-30T12:52 https://github.com/D503therapper/autonomous-crypto-engine/actions/runs/52753974644"
+   ]
+  },
   {
    "at": "2026-12-30T13:18Z",
    "fixes": [],
@@ -425,35 +458,6 @@
    "at": "2026-12-28T03:00Z",
    "fixes": [],
    "problems": []
-  },
-  {
-   "at": "2026-12-28T01:29Z",
-   "fixes": [],
-   "problems": []
-  },
-  {
-   "at": "2026-12-28T00:52Z",
-   "fixes": [],
-   "problems": [
-    "sources down (the backups took over): betrivers:nhl:1028410782 HTTP 404"
-   ]
-  },
-  {
-   "at": "2026-12-27T23:19Z",
-   "fixes": [],
-   "problems": []
-  },
-  {
-   "at": "2026-12-27T23:10Z",
-   "fixes": [],
-   "problems": []
-  },
-  {
-   "at": "2026-12-27T21:38Z",
-   "fixes": [],
-   "problems": [
-    "sources down (the backups took over): betrivers:nfl:1028825154 HTTP 404"
-   ]
   }
  ]
 }

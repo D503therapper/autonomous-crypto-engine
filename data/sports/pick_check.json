@@ -1,13 +1,13 @@
 {
- "day": "2026-12-29",
+ "day": "2026-12-30",
  "picks": {
-  "dog|nhl:401893021|away|ml": {
-   "key": "dog|nhl:401893021|away|ml",
-   "kind": "dog",
-   "team": "Predators",
-   "odds": 120,
+  "play|nhl:401893030|away|ml": {
+   "key": "play|nhl:401893030|away|ml",
+   "kind": "play",
+   "team": "Capitals",
+   "odds": -142,
    "league": "nhl",
-   "units": 2.0,
+   "units": 1.0,
    "lean": false,
    "held": false,
    "why": "",
@@ -16,17 +16,18 @@
     "read": "pass",
     "price_fresh": "pass",
     "injuries": "pass",
+    "goalies": "pass",
     "price_2nd": "pass",
     "card": "pass"
    }
   },
-  "play|nhl:401893025|home|ml": {
-   "key": "play|nhl:401893025|home|ml",
-   "kind": "play",
-   "team": "Flames",
-   "odds": -125,
-   "league": "nhl",
-   "units": 1.0,
+  "play|ncaab:401911563|away|ml": {
+   "key": "play|ncaab:401911563|away|ml",
+   "kind": "ncaabplay",
+   "team": "Lindenwood",
+   "odds": 206,
+   "league": "ncaab",
+   "units": 0.5,
    "lean": false,
    "held": false,
    "why": "",
@@ -35,33 +36,13 @@
     "read": "pass",
     "price_fresh": "pass",
     "injuries": "pass",
-    "price_2nd": "pass",
-    "card": "fixed: 1 line(s) rewritten or dropped"
-   }
-  },
-  "play|ncaab:401909758|home|spread": {
-   "key": "play|ncaab:401909758|home|spread",
-   "kind": "stackplay",
-   "team": "Baylor",
-   "odds": -110,
-   "league": "ncaab",
-   "units": 1.0,
-   "lean": false,
-   "held": false,
-   "why": "",
-   "checks": {
-    "game": "pass",
-    "read": "pass",
-    "injuries": "pass",
     "college_games": "pass",
     "d1": "pass",
-    "stack": "pass",
-    "reasons": "pass: 'the stronger team' with the read at 47%, rated +651.2 raw (taken off)",
-    "price_2nd": "warn: posted -37.5 (-110), Action Network's consensus line has -36.5 (-115)",
+    "price_2nd": "warn: no second source lists this game",
     "card": "pass"
    }
   }
  },
- "updated": "2026-12-29T16:00Z",
+ "updated": "2026-12-30T16:00Z",
  "held": []
 }
