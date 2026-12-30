@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-30T02:33Z",
+ "updated": "2026-12-30T02:37Z",
  "games": [
   {
    "id": "ncaab:401918095",
@@ -431,8 +431,8 @@
    "away": "Clippers",
    "home": "Pacers",
    "h1": null,
-   "why": "started",
-   "done": false,
+   "why": "final",
+   "done": true,
    "board": null,
    "lean": null
   },
@@ -742,8 +742,8 @@
    "away": "Stars",
    "home": "Senators",
    "h1": null,
-   "why": "started",
-   "done": false,
+   "why": "final",
+   "done": true,
    "board": null,
    "lean": null
   },
@@ -1364,8 +1364,8 @@
    "league": "nba",
    "emoji": "\ud83c\udfc0",
    "h1": {
-    "team": "Rockets",
-    "p": 0.513,
+    "team": "Lakers",
+    "p": 0.484,
     "tie": 0.037,
     "name": "1st half"
    },
@@ -1374,18 +1374,17 @@
    "start": "2026-12-30T03:30Z",
    "away": "Rockets",
    "home": "Lakers",
-   "why": "tight",
+   "why": "coin_flip",
    "board": null,
    "lean": {
     "team": "Rockets",
     "opp": "Lakers",
     "market": "ml",
     "line": null,
-    "odds": -130,
-    "p": 0.553,
-    "win_p": 0.553,
+    "odds": -109,
+    "p": 0.514,
+    "win_p": 0.514,
     "reasons": [
-     "sharp money moving this way",
      "opponent drama: illness",
      "wins inside - the glass / few 3s (beat its price 3 of 3 seasons)"
     ]
