@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-30T18:00Z",
+ "updated": "2026-12-30T18:13Z",
  "games": [
   {
    "id": "ncaaf:401874427",
@@ -25,6 +25,21 @@
    "start": "2026-12-30T17:00Z",
    "away": "Toledo",
    "home": "Michigan",
+   "h1": null,
+   "why": "started",
+   "done": false,
+   "board": null,
+   "lean": null
+  },
+  {
+   "id": "ncaab:401911837",
+   "league": "ncaab",
+   "emoji": "\ud83c\udfc0",
+   "sport": "College Basketball",
+   "season": "regular season",
+   "start": "2026-12-30T18:00Z",
+   "away": "Chattanooga",
+   "home": "W Carolina",
    "h1": null,
    "why": "started",
    "done": false,
@@ -67,8 +82,8 @@
    "emoji": "\ud83c\udfc0",
    "h1": {
     "team": "Boston U",
-    "p": 0.775,
-    "tie": 0.031,
+    "p": 0.767,
+    "tie": 0.032,
     "name": "1st half"
    },
    "sport": "College Basketball",
@@ -83,10 +98,11 @@
     "opp": "Boston U",
     "market": "spread",
     "line": 9.5,
-    "odds": -103,
+    "odds": -107,
     "p": 0.502,
-    "win_p": 0.142,
+    "win_p": 0.15,
     "reasons": [
+     "sharp money moving this way",
      "the other side has beaten its spreads by 7.9 more a game this season - the market chases that too far (8 of 8 seasons)"
     ]
    }
@@ -289,14 +305,13 @@
    "lean": {
     "team": "Navy",
     "opp": "Lafayette",
-    "market": "ml",
-    "line": null,
-    "odds": -107,
+    "market": "spread",
+    "line": 1.5,
+    "odds": -121,
     "p": 0.522,
     "win_p": 0.522,
     "reasons": [
      "the stronger team",
-     "wins inside - the glass / few 3s (beat its price 3 of 3 seasons)",
      "the other side has beaten its spreads by 5.9 more a game this season - the market chases that too far (8 of 8 seasons)"
     ]
    }
@@ -323,7 +338,7 @@
     "opp": "Oregon",
     "market": "spread",
     "line": -9.5,
-    "odds": -106,
+    "odds": -112,
     "p": 0.503,
     "win_p": 0.846,
     "reasons": [
@@ -1136,7 +1151,7 @@
    "emoji": "\ud83c\udfc0",
    "h1": {
     "team": "UAB",
-    "p": 0.619,
+    "p": 0.613,
     "tie": 0.041,
     "name": "1st half"
    },
@@ -1152,9 +1167,9 @@
     "opp": "Tulane",
     "market": "ml",
     "line": null,
-    "odds": -206,
-    "p": 0.682,
-    "win_p": 0.682,
+    "odds": -199,
+    "p": 0.674,
+    "win_p": 0.674,
     "reasons": [
      "the stronger team",
      "wins inside - the glass / few 3s (beat its price 3 of 3 seasons)",
@@ -1168,8 +1183,8 @@
    "emoji": "\ud83c\udfc0",
    "h1": {
     "team": "Raptors",
-    "p": 0.618,
-    "tie": 0.035,
+    "p": 0.629,
+    "tie": 0.034,
     "name": "1st half"
    },
    "sport": "NBA",
@@ -1177,19 +1192,18 @@
    "start": "2026-12-31T00:30Z",
    "away": "Wizards",
    "home": "Raptors",
-   "why": "tight",
+   "why": "coin_flip",
    "board": null,
    "lean": {
     "team": "Raptors",
     "opp": "Wizards",
-    "market": "ml",
-    "line": null,
-    "odds": -293,
-    "p": 0.699,
-    "win_p": 0.699,
+    "market": "spread",
+    "line": -8.5,
+    "odds": -110,
+    "p": 0.5,
+    "win_p": 0.714,
     "reasons": [
-     "the stronger team",
-     "wins inside - the glass / few 3s (beat its price 3 of 3 seasons)"
+     "the stronger team"
     ]
    }
   },
@@ -1935,7 +1949,7 @@
    "emoji": "\ud83c\udfd2",
    "h1": {
     "team": "Avalanche",
-    "p": 0.375,
+    "p": 0.379,
     "tie": 0.299,
     "name": "1st period"
    },
@@ -1952,8 +1966,8 @@
     "market": "spread",
     "line": 1.5,
     "odds": -205,
-    "p": 0.666,
-    "win_p": 0.448,
+    "p": 0.658,
+    "win_p": 0.439,
     "reasons": []
    }
   },
