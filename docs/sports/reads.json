@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-31T02:13Z",
+ "updated": "2026-12-31T02:30Z",
  "games": [
   {
    "id": "ncaaf:401874427",
@@ -533,8 +533,8 @@
    "away": "Saint Louis",
    "home": "Fordham",
    "h1": null,
-   "why": "started",
-   "done": false,
+   "why": "final",
+   "done": true,
    "board": null,
    "lean": null
   },
@@ -608,8 +608,8 @@
    "away": "Covenant",
    "home": "Samford",
    "h1": null,
-   "why": "started",
-   "done": false,
+   "why": "final",
+   "done": true,
    "board": null,
    "lean": null
   },
@@ -668,8 +668,8 @@
    "away": "Tulane",
    "home": "UAB",
    "h1": null,
-   "why": "started",
-   "done": false,
+   "why": "final",
+   "done": true,
    "board": null,
    "lean": null
   },
@@ -854,6 +854,21 @@
    "lean": null
   },
   {
+   "id": "nba:401910224",
+   "league": "nba",
+   "emoji": "\ud83c\udfc0",
+   "sport": "NBA",
+   "season": "regular season",
+   "start": "2026-12-31T02:00Z",
+   "away": "Knicks",
+   "home": "Jazz",
+   "h1": null,
+   "why": "started",
+   "done": false,
+   "board": null,
+   "lean": null
+  },
+  {
    "id": "ncaab:401911563",
    "league": "ncaab",
    "emoji": "\ud83c\udfc0",
@@ -882,6 +897,21 @@
    }
   },
   {
+   "id": "ncaab:401929414",
+   "league": "ncaab",
+   "emoji": "\ud83c\udfc0",
+   "sport": "College Basketball",
+   "season": "regular season",
+   "start": "2026-12-31T02:00Z",
+   "away": "Minn Morris",
+   "home": "North Dakota",
+   "h1": null,
+   "why": "started",
+   "done": false,
+   "board": null,
+   "lean": null
+  },
+  {
    "id": "ncaab:401911577",
    "league": "ncaab",
    "emoji": "\ud83c\udfc0",
@@ -895,69 +925,6 @@
    "done": false,
    "board": null,
    "lean": null
-  },
-  {
-   "id": "nhl:401893034",
-   "league": "nhl",
-   "emoji": "\ud83c\udfd2",
-   "h1": {
-    "team": "Kings",
-    "p": 0.406,
-    "tie": 0.296,
-    "name": "1st period"
-   },
-   "sport": "NHL",
-   "season": "regular season",
-   "start": "2026-12-31T03:00Z",
-   "away": "Maple Leafs",
-   "home": "Kings",
-   "why": "no_value",
-   "board": null,
-   "lean": {
-    "team": "Kings",
-    "opp": "Maple Leafs",
-    "market": "ml",
-    "line": null,
-    "odds": -155,
-    "p": 0.616,
-    "win_p": 0.616,
-    "reasons": [
-     "the stronger team",
-     "opponent on a back-to-back",
-     "opponent drama: coach fired"
-    ]
-   }
-  },
-  {
-   "id": "nba:401910225",
-   "league": "nba",
-   "emoji": "\ud83c\udfc0",
-   "h1": {
-    "team": "Rockets",
-    "p": 0.566,
-    "tie": 0.036,
-    "name": "1st half"
-   },
-   "sport": "NBA",
-   "season": "regular season",
-   "start": "2026-12-31T03:00Z",
-   "away": "Rockets",
-   "home": "Warriors",
-   "why": "no_value",
-   "board": null,
-   "lean": {
-    "team": "Rockets",
-    "opp": "Warriors",
-    "market": "ml",
-    "line": null,
-    "odds": -185,
-    "p": 0.633,
-    "win_p": 0.633,
-    "reasons": [
-     "the stronger team",
-     "wins inside - the glass / few 3s (beat its price 3 of 3 seasons)"
-    ]
-   }
   },
   {
    "id": "ncaaf:401874429",
@@ -1120,7 +1087,7 @@
    "emoji": "\ud83c\udfc0",
    "h1": {
     "team": "James Madison",
-    "p": 0.585,
+    "p": 0.572,
     "tie": 0.042,
     "name": "1st half"
    },
@@ -1136,9 +1103,9 @@
     "opp": "Arkansas St",
     "market": "ml",
     "line": null,
-    "odds": -177,
-    "p": 0.639,
-    "win_p": 0.639,
+    "odds": -165,
+    "p": 0.623,
+    "win_p": 0.623,
     "reasons": [
      "the stronger team"
     ]
@@ -1306,8 +1273,8 @@
    "emoji": "\ud83c\udfc0",
    "h1": {
     "team": "Elon",
-    "p": 0.687,
-    "tie": 0.038,
+    "p": 0.694,
+    "tie": 0.037,
     "name": "1st half"
    },
    "sport": "College Basketball",
@@ -1324,7 +1291,7 @@
     "line": -7.5,
     "odds": -108,
     "p": 0.501,
-    "win_p": 0.763,
+    "win_p": 0.771,
     "reasons": [
      "the stronger team"
     ]
@@ -1395,8 +1362,8 @@
    "emoji": "\ud83c\udfd2",
    "h1": {
     "team": "Golden Knights",
-    "p": 0.39,
-    "tie": 0.298,
+    "p": 0.398,
+    "tie": 0.297,
     "name": "1st period"
    },
    "sport": "NHL",
@@ -1411,9 +1378,9 @@
     "opp": "Golden Knights",
     "market": "spread",
     "line": 1.5,
-    "odds": -185,
-    "p": 0.641,
-    "win_p": 0.422,
+    "odds": -175,
+    "p": 0.624,
+    "win_p": 0.405,
     "reasons": [
      "sharp money moving this way"
     ]
@@ -1516,7 +1483,7 @@
    "emoji": "\ud83c\udfc0",
    "h1": {
     "team": "Coastal",
-    "p": 0.487,
+    "p": 0.485,
     "tie": 0.044,
     "name": "1st half"
    },
@@ -1532,9 +1499,9 @@
     "opp": "Louisiana Tech",
     "market": "ml",
     "line": null,
-    "odds": -104,
-    "p": 0.511,
-    "win_p": 0.511,
+    "odds": -108,
+    "p": 0.509,
+    "win_p": 0.509,
     "reasons": []
    }
   },
