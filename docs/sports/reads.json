@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-31T02:32Z",
+ "updated": "2026-12-31T02:37Z",
  "games": [
   {
    "id": "ncaaf:401874427",
@@ -458,8 +458,8 @@
    "away": "Pelicans",
    "home": "Pistons",
    "h1": null,
-   "why": "started",
-   "done": false,
+   "why": "final",
+   "done": true,
    "board": null,
    "lean": null
   },
@@ -920,6 +920,36 @@
    "start": "2026-12-31T02:00Z",
    "away": "Morehead St",
    "home": "UT Martin",
+   "h1": null,
+   "why": "started",
+   "done": false,
+   "board": null,
+   "lean": null
+  },
+  {
+   "id": "ncaab:401927749",
+   "league": "ncaab",
+   "emoji": "\ud83c\udfc0",
+   "sport": "College Basketball",
+   "season": "regular season",
+   "start": "2026-12-31T02:30Z",
+   "away": "East Carolina",
+   "home": "Memphis",
+   "h1": null,
+   "why": "started",
+   "done": false,
+   "board": null,
+   "lean": null
+  },
+  {
+   "id": "nhl:401893033",
+   "league": "nhl",
+   "emoji": "\ud83c\udfd2",
+   "sport": "NHL",
+   "season": "regular season",
+   "start": "2026-12-31T02:30Z",
+   "away": "Kraken",
+   "home": "Canucks",
    "h1": null,
    "why": "started",
    "done": false,
@@ -2332,7 +2362,7 @@
    "emoji": "\ud83c\udfc0",
    "h1": {
     "team": "Lakers",
-    "p": 0.717,
+    "p": 0.718,
     "tie": 0.03,
     "name": "1st half"
    },
@@ -2353,8 +2383,8 @@
     "win_p": 0.824,
     "reasons": [
      "the stronger team",
-     "rolling off a blowout win",
-     "they just lost Trey Murphy III (33.6 minutes a night) to another team - a team short a rotation man falls short of its number for about 10 games"
+     "opponent on a back-to-back",
+     "rolling off a blowout win"
     ]
    }
   },
