@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-31T18:51Z",
+ "updated": "2026-12-31T18:58Z",
  "games": [
   {
    "id": "ncaaf:401874429",
@@ -380,15 +380,17 @@
    "why": "coin_flip",
    "board": null,
    "lean": {
-    "team": "Missouri St",
-    "opp": "Sam Houston",
+    "team": "Sam Houston",
+    "opp": "Missouri St",
     "market": "spread",
-    "line": 14.5,
+    "line": -13.5,
     "odds": -115,
-    "p": 0.502,
-    "win_p": 0.066,
+    "p": 0.5,
+    "win_p": 0.934,
     "reasons": [
-     "sharp money moving this way"
+     "the stronger team",
+     "their top scorer Trey Williams Jr. (18.3 a game) missed their last game - the books under-price that (4 of 4 seasons)",
+     "off a tune-up against a school that isn't Division I while Missouri St just played a real game - teams in that spot beat the spread in 8 of 9 seasons"
     ]
    }
   },
@@ -398,7 +400,7 @@
    "emoji": "\ud83c\udfc8",
    "h1": {
     "team": "Ole Miss",
-    "p": 0.605,
+    "p": 0.602,
     "tie": 0.032,
     "name": "1st half"
    },
@@ -414,9 +416,9 @@
     "opp": "USC",
     "market": "ml",
     "line": null,
-    "odds": -298,
-    "p": 0.647,
-    "win_p": 0.647,
+    "odds": -290,
+    "p": 0.643,
+    "win_p": 0.643,
     "reasons": [
      "sharp money moving this way"
     ]
@@ -1140,7 +1142,7 @@
    "emoji": "\ud83c\udfc8",
    "h1": {
     "team": "Missouri",
-    "p": 0.542,
+    "p": 0.565,
     "tie": 0.033,
     "name": "1st half"
    },
@@ -1156,9 +1158,9 @@
     "opp": "Baylor",
     "market": "ml",
     "line": null,
-    "odds": -148,
-    "p": 0.572,
-    "win_p": 0.572,
+    "odds": -166,
+    "p": 0.6,
+    "win_p": 0.6,
     "reasons": [
      "the stronger team"
     ]
@@ -1412,8 +1414,8 @@
    "emoji": "\ud83c\udfc0",
    "h1": {
     "team": "Santa Barbara",
-    "p": 0.729,
-    "tie": 0.035,
+    "p": 0.736,
+    "tie": 0.034,
     "name": "1st half"
    },
    "sport": "College Basketball",
@@ -1428,9 +1430,9 @@
     "opp": "Santa Barbara",
     "market": "spread",
     "line": 9.5,
-    "odds": -119,
+    "odds": -114,
     "p": 0.514,
-    "win_p": 0.189,
+    "win_p": 0.182,
     "reasons": [
      "the other side has beaten its spreads by 9.0 more a game this season - the market chases that too far (8 of 8 seasons)"
     ]
@@ -1617,7 +1619,7 @@
    "emoji": "\ud83c\udfd2",
    "h1": {
     "team": "Flyers",
-    "p": 0.351,
+    "p": 0.357,
     "tie": 0.299,
     "name": "1st period"
    },
@@ -1626,19 +1628,17 @@
    "start": "2027-01-01T21:00Z",
    "away": "Flyers",
    "home": "Sharks",
-   "why": "tight",
+   "why": "no_value",
    "board": null,
    "lean": {
-    "team": "Flyers",
-    "opp": "Sharks",
+    "team": "Sharks",
+    "opp": "Flyers",
     "market": "spread",
     "line": 1.5,
-    "odds": -230,
-    "p": 0.717,
-    "win_p": 0.501,
-    "reasons": [
-     "sharp money moving this way"
-    ]
+    "odds": -258,
+    "p": 0.7,
+    "win_p": 0.486,
+    "reasons": []
    }
   },
   {
