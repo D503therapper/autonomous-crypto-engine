@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-31T23:18Z",
+ "updated": "2026-12-31T23:34Z",
  "games": [
   {
    "id": "ncaaf:401874429",
@@ -653,8 +653,8 @@
    "away": "SE Missouri",
    "home": "E Illinois",
    "h1": null,
-   "why": "started",
-   "done": false,
+   "why": "final",
+   "done": true,
    "board": null,
    "lean": null
   },
@@ -878,36 +878,6 @@
    "done": false,
    "board": null,
    "lean": null
-  },
-  {
-   "id": "ncaab:401920583",
-   "league": "ncaab",
-   "emoji": "\ud83c\udfc0",
-   "h1": {
-    "team": "UConn",
-    "p": 0.747,
-    "tie": 0.034,
-    "name": "1st half"
-   },
-   "sport": "College Basketball",
-   "season": "regular season",
-   "start": "2027-01-01T00:00Z",
-   "away": "UConn",
-   "home": "Butler",
-   "why": "coin_flip",
-   "board": null,
-   "lean": {
-    "team": "Butler",
-    "opp": "UConn",
-    "market": "spread",
-    "line": 10.5,
-    "odds": -119,
-    "p": 0.504,
-    "win_p": 0.171,
-    "reasons": [
-     "UConn is a top-25 team on the road in Nov-Dec - those lost to the number 7 of 8 seasons (-19%)"
-    ]
-   }
   },
   {
    "id": "ncaaf:401874431",
@@ -1206,7 +1176,7 @@
     "opp": "Santa Barbara",
     "market": "spread",
     "line": 9.5,
-    "odds": -114,
+    "odds": -106,
     "p": 0.514,
     "win_p": 0.182,
     "reasons": [
