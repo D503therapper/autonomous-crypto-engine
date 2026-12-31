@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-31T22:23Z",
+ "updated": "2026-12-31T22:26Z",
  "games": [
   {
    "id": "ncaaf:401874429",
@@ -386,8 +386,8 @@
    "away": "Clippers",
    "home": "Cavaliers",
    "h1": null,
-   "why": "started",
-   "done": false,
+   "why": "final",
+   "done": true,
    "board": null,
    "lean": null
   },
@@ -446,8 +446,8 @@
    "away": "Magic",
    "home": "Pacers",
    "h1": null,
-   "why": "started",
-   "done": false,
+   "why": "final",
+   "done": true,
    "board": null,
    "lean": null
   },
@@ -780,183 +780,28 @@
    "id": "nhl:401891812",
    "league": "nhl",
    "emoji": "\ud83c\udfd2",
-   "h1": {
-    "team": "Avalanche",
-    "p": 0.379,
-    "tie": 0.299,
-    "name": "1st period"
-   },
    "sport": "NHL",
    "season": "regular season",
    "start": "2026-12-31T23:00Z",
    "away": "Avalanche",
    "home": "Mammoth",
+   "h1": null,
    "why": "on_board",
+   "done": false,
    "board": "play",
    "lean": {
-    "team": "Mammoth",
-    "opp": "Avalanche",
-    "market": "spread",
-    "line": 1.5,
-    "odds": -230,
-    "p": 0.657,
-    "win_p": 0.439,
-    "reasons": []
-   }
-  },
-  {
-   "id": "ncaab:401927752",
-   "league": "ncaab",
-   "emoji": "\ud83c\udfc0",
-   "h1": {
-    "team": "Charlotte",
-    "p": 0.529,
-    "tie": 0.043,
-    "name": "1st half"
-   },
-   "sport": "College Basketball",
-   "season": "regular season",
-   "start": "2026-12-31T23:00Z",
-   "away": "Charlotte",
-   "home": "FAU",
-   "why": "no_value",
-   "board": null,
-   "lean": {
-    "team": "Charlotte",
-    "opp": "FAU",
+    "team": "Avalanche",
+    "opp": "Mammoth",
     "market": "ml",
     "line": null,
-    "odds": -149,
+    "odds": -135,
     "p": 0.566,
     "win_p": 0.566,
     "reasons": [
      "the stronger team",
-     "rolling off a blowout win",
-     "a small favorite away from home in Nov-Dec - those lose to their price (8 of 8 seasons)"
-    ]
-   }
-  },
-  {
-   "id": "ncaab:401913428",
-   "league": "ncaab",
-   "emoji": "\ud83c\udfc0",
-   "h1": {
-    "team": "Montana",
-    "p": 0.632,
-    "tie": 0.04,
-    "name": "1st half"
-   },
-   "sport": "College Basketball",
-   "season": "regular season",
-   "start": "2026-12-31T23:00Z",
-   "away": "N Colorado",
-   "home": "Montana",
-   "why": "tight",
-   "board": null,
-   "lean": {
-    "team": "Montana",
-    "opp": "N Colorado",
-    "market": "ml",
-    "line": null,
-    "odds": -236,
-    "p": 0.698,
-    "win_p": 0.698,
-    "reasons": [
-     "the turnover matchup is ours by 7.5 a 100 possessions (what each team forces against what it gives away) - the dog on the wrong end of that lost -17% to its price (5 of 5 seasons)"
-    ]
-   }
-  },
-  {
-   "id": "nba:401910231",
-   "league": "nba",
-   "emoji": "\ud83c\udfc0",
-   "h1": {
-    "team": "Nets",
-    "p": 0.583,
-    "tie": 0.036,
-    "name": "1st half"
-   },
-   "sport": "NBA",
-   "season": "regular season",
-   "start": "2026-12-31T23:00Z",
-   "away": "Nets",
-   "home": "Kings",
-   "why": "tight",
-   "board": null,
-   "lean": {
-    "team": "Nets",
-    "opp": "Kings",
-    "market": "ml",
-    "line": null,
-    "odds": -204,
-    "p": 0.644,
-    "win_p": 0.644,
-    "reasons": [
-     "the stronger team"
-    ]
-   }
-  },
-  {
-   "id": "ncaab:401917388",
-   "league": "ncaab",
-   "emoji": "\ud83c\udfc0",
-   "h1": {
-    "team": "UC Irvine",
-    "p": 0.766,
-    "tie": 0.032,
-    "name": "1st half"
-   },
-   "sport": "College Basketball",
-   "season": "regular season",
-   "start": "2026-12-31T23:00Z",
-   "away": "UC Irvine",
-   "home": "Long Beach St",
-   "why": "coin_flip",
-   "board": null,
-   "lean": {
-    "team": "UC Irvine",
-    "opp": "Long Beach St",
-    "market": "spread",
-    "line": -9.5,
-    "odds": -114,
-    "p": 0.5,
-    "win_p": 0.848,
-    "reasons": [
-     "the stronger team",
-     "sharp money moving this way",
-     "rolling off a blowout win"
-    ]
-   }
-  },
-  {
-   "id": "ncaab:401905605",
-   "league": "ncaab",
-   "emoji": "\ud83c\udfc0",
-   "h1": {
-    "team": "Western KY",
-    "p": 0.481,
-    "tie": 0.044,
-    "name": "1st half"
-   },
-   "sport": "College Basketball",
-   "season": "regular season",
-   "start": "2026-12-31T23:00Z",
-   "away": "Western KY",
-   "home": "Kennesaw St",
-   "why": "coin_flip",
-   "board": null,
-   "lean": {
-    "team": "Kennesaw St",
-    "opp": "Western KY",
-    "market": "spread",
-    "line": 1.5,
-    "odds": -111,
-    "p": 0.512,
-    "win_p": 0.496,
-    "reasons": [
-     "sharp money moving this way",
-     "out-rebounding people by +15.9 a game to their +3.1 - the books don't price the glass (5 of 5 seasons)"
-    ]
+     "sharp money moving this way"
+    ],
+    "result": null
    }
   },
   {
