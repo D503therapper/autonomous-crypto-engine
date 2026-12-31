@@ -1116,44 +1116,6 @@
    "families": [
     "rate"
    ],
-   "league": "ncaab",
-   "outcome": "fav_ml",
-   "price_said": 1219.3,
-   "record": "1234-174",
-   "season": 2026,
-   "side": 1,
-   "situation": "big favorite",
-   "streak": 2,
-   "strength": 1.2,
-   "trend": "favorites win",
-   "upcoming": [
-    "ncaab:401920583",
-    "ncaab:401927753",
-    "ncaab:401911711",
-    "ncaab:401913427",
-    "ncaab:401917389",
-    "ncaab:401920284",
-    "ncaab:401921197",
-    "ncaab:401922526",
-    "ncaab:401924768"
-   ],
-   "upcoming_names": [
-    "UConn @ Butler",
-    "North Texas @ Wichita St",
-    "Tennessee St @ S Indiana",
-    "Utah Tech @ Idaho",
-    "Santa Barbara @ CA Baptist",
-    "Canisius @ Marist",
-    "Iona @ Siena",
-    "Drake @ Murray St",
-    "Fairfield @ Rider"
-   ],
-   "verdict": "coin flip"
-  },
-  {
-   "families": [
-    "rate"
-   ],
    "league": "nfl",
    "outcome": "fav_ml",
    "price_said": 64.4,
@@ -1204,6 +1166,44 @@
    "trend": "favorites win",
    "upcoming": [],
    "upcoming_names": [],
+   "verdict": "coin flip"
+  },
+  {
+   "families": [
+    "rate"
+   ],
+   "league": "ncaab",
+   "outcome": "fav_ml",
+   "price_said": 1220.0,
+   "record": "1234-175",
+   "season": 2026,
+   "side": 1,
+   "situation": "big favorite",
+   "streak": 0,
+   "strength": 1.14,
+   "trend": "favorites win",
+   "upcoming": [
+    "ncaab:401920583",
+    "ncaab:401927753",
+    "ncaab:401911711",
+    "ncaab:401913427",
+    "ncaab:401917389",
+    "ncaab:401920284",
+    "ncaab:401921197",
+    "ncaab:401922526",
+    "ncaab:401924768"
+   ],
+   "upcoming_names": [
+    "UConn @ Butler",
+    "North Texas @ Wichita St",
+    "Tennessee St @ S Indiana",
+    "Utah Tech @ Idaho",
+    "Santa Barbara @ CA Baptist",
+    "Canisius @ Marist",
+    "Iona @ Siena",
+    "Drake @ Murray St",
+    "Fairfield @ Rider"
+   ],
    "verdict": "coin flip"
   },
   {
@@ -1344,15 +1344,37 @@
    "families": [
     "rate"
    ],
+   "league": "nba",
+   "outcome": "fav_ml",
+   "price_said": 137.5,
+   "record": "143-68",
+   "season": 2026,
+   "side": 1,
+   "situation": "away favorite",
+   "streak": 1,
+   "strength": 0.82,
+   "trend": "favorites win",
+   "upcoming": [
+    "nba:401910232"
+   ],
+   "upcoming_names": [
+    "Lakers @ Pelicans"
+   ],
+   "verdict": "coin flip"
+  },
+  {
+   "families": [
+    "rate"
+   ],
    "league": "ncaab",
    "outcome": "home",
-   "price_said": 1143.4,
-   "record": "1154-254",
+   "price_said": 1144.1,
+   "record": "1154-255",
    "season": 2026,
    "side": 1,
    "situation": "big favorite",
-   "streak": 2,
-   "strength": 0.87,
+   "streak": 0,
+   "strength": 0.81,
    "trend": "home team wins",
    "upcoming": [
     "ncaab:401920583",
@@ -1375,28 +1397,6 @@
     "Iona @ Siena",
     "Drake @ Murray St",
     "Fairfield @ Rider"
-   ],
-   "verdict": "coin flip"
-  },
-  {
-   "families": [
-    "rate"
-   ],
-   "league": "nba",
-   "outcome": "fav_ml",
-   "price_said": 137.5,
-   "record": "143-68",
-   "season": 2026,
-   "side": 1,
-   "situation": "away favorite",
-   "streak": 1,
-   "strength": 0.82,
-   "trend": "favorites win",
-   "upcoming": [
-    "nba:401910232"
-   ],
-   "upcoming_names": [
-    "Lakers @ Pelicans"
    ],
    "verdict": "coin flip"
   },
@@ -2030,13 +2030,13 @@
    ],
    "league": "ncaab",
    "outcome": "fav_ml",
-   "price_said": 1409.2,
-   "record": "1399-376",
+   "price_said": 1410.5,
+   "record": "1399-378",
    "season": 2026,
    "side": 1,
    "situation": "home favorite",
-   "streak": 2,
-   "strength": -0.65,
+   "streak": 0,
+   "strength": -0.73,
    "trend": "favorites win",
    "upcoming": [
     "ncaab:401927753",
@@ -2152,13 +2152,13 @@
    ],
    "league": "ncaab",
    "outcome": "fav_ml",
-   "price_said": 137.8,
-   "record": "131-57",
+   "price_said": 139.1,
+   "record": "131-59",
    "season": 2026,
    "side": 1,
    "situation": "thursday",
-   "streak": 4,
-   "strength": -1.21,
+   "streak": 0,
+   "strength": -1.42,
    "trend": "favorites win",
    "upcoming": [
     "ncaab:401920583",
@@ -2181,20 +2181,20 @@
  ],
  "cells": {
   "all": {
-   "edge": 0.0086,
-   "edge_new": 0.008,
+   "edge": 0.0085,
+   "edge_new": 0.0079,
    "edge_old": 0.0091,
    "from": "2018-03-31",
-   "hit": 0.6915,
+   "hit": 0.6914,
    "hit_new": 0.6948,
    "hit_old": 0.6881,
-   "n": 250265,
-   "n_new": 125133,
-   "n_old": 125132,
+   "n": 250278,
+   "n_new": 125139,
+   "n_old": 125139,
    "said": 0.6829,
    "status": "watch only",
    "to": "2026-12-31",
-   "z": 9.94
+   "z": 9.9
   },
   "mlb|all": {
    "edge": 0.0043,
@@ -2518,35 +2518,35 @@
   },
   "ncaab|all": {
    "edge": 0.012,
-   "edge_new": 0.0099,
+   "edge_new": 0.0098,
    "edge_old": 0.0142,
    "from": "2018-11-07",
    "hit": 0.7164,
-   "hit_new": 0.7207,
-   "hit_old": 0.7121,
-   "n": 149507,
-   "n_new": 74754,
-   "n_old": 74753,
+   "hit_new": 0.7206,
+   "hit_old": 0.7122,
+   "n": 149520,
+   "n_new": 74760,
+   "n_old": 74760,
    "said": 0.7044,
    "status": "watch only",
    "to": "2026-12-31",
-   "z": 11.1
+   "z": 11.05
   },
   "ncaab|rate": {
    "edge": 0.0132,
-   "edge_new": 0.0113,
+   "edge_new": 0.0112,
    "edge_old": 0.0151,
    "from": "2018-11-07",
    "hit": 0.7284,
-   "hit_new": 0.7321,
+   "hit_new": 0.7319,
    "hit_old": 0.7248,
-   "n": 110203,
-   "n_new": 55102,
-   "n_old": 55101,
+   "n": 110211,
+   "n_new": 55106,
+   "n_old": 55105,
    "said": 0.7152,
    "status": "watch only",
    "to": "2026-12-31",
-   "z": 10.58
+   "z": 10.54
   },
   "ncaab|rate|fav_cover": {
    "edge": -0.0419,
@@ -2565,36 +2565,36 @@
    "z": -1.81
   },
   "ncaab|rate|fav_ml": {
-   "edge": 0.0142,
-   "edge_new": 0.0142,
+   "edge": 0.0141,
+   "edge_new": 0.0141,
    "edge_old": 0.0142,
    "from": "2018-11-07",
    "hit": 0.7538,
-   "hit_new": 0.7579,
+   "hit_new": 0.7578,
    "hit_old": 0.7498,
-   "n": 74134,
-   "n_new": 37067,
-   "n_old": 37067,
+   "n": 74139,
+   "n_new": 37070,
+   "n_old": 37069,
    "said": 0.7396,
    "status": "watch only",
    "to": "2026-12-31",
-   "z": 9.23
+   "z": 9.2
   },
   "ncaab|rate|home": {
-   "edge": 0.0116,
-   "edge_new": 0.0091,
+   "edge": 0.0115,
+   "edge_new": 0.0089,
    "edge_old": 0.0141,
    "from": "2018-11-08",
    "hit": 0.6837,
-   "hit_new": 0.6927,
+   "hit_new": 0.6926,
    "hit_old": 0.6747,
-   "n": 34574,
-   "n_new": 17287,
-   "n_old": 17287,
+   "n": 34577,
+   "n_new": 17289,
+   "n_old": 17288,
    "said": 0.6721,
    "status": "watch only",
    "to": "2026-12-31",
-   "z": 5.35
+   "z": 5.33
   },
   "ncaab|rate|total": {
    "edge": 0.0223,
@@ -2613,20 +2613,20 @@
    "z": 1.43
   },
   "ncaab|streak": {
-   "edge": 0.0087,
-   "edge_new": 0.0075,
+   "edge": 0.0086,
+   "edge_new": 0.0073,
    "edge_old": 0.01,
    "from": "2018-11-08",
-   "hit": 0.6828,
-   "hit_new": 0.693,
+   "hit": 0.6827,
+   "hit_new": 0.6927,
    "hit_old": 0.6727,
-   "n": 39304,
-   "n_new": 19652,
-   "n_old": 19652,
+   "n": 39309,
+   "n_new": 19655,
+   "n_old": 19654,
    "said": 0.6741,
    "status": "watch only",
    "to": "2026-12-31",
-   "z": 4.01
+   "z": 3.97
   },
   "ncaab|streak|fav_cover": {
    "edge": -0.0012,
@@ -2646,35 +2646,35 @@
   },
   "ncaab|streak|fav_ml": {
    "edge": 0.0145,
-   "edge_new": 0.0147,
-   "edge_old": 0.0144,
+   "edge_new": 0.0146,
+   "edge_old": 0.0143,
    "from": "2018-11-10",
-   "hit": 0.7682,
-   "hit_new": 0.7748,
-   "hit_old": 0.7617,
-   "n": 21330,
-   "n_new": 10665,
-   "n_old": 10665,
+   "hit": 0.7681,
+   "hit_new": 0.7747,
+   "hit_old": 0.7616,
+   "n": 21332,
+   "n_new": 10666,
+   "n_old": 10666,
    "said": 0.7537,
    "status": "watch only",
    "to": "2026-12-31",
-   "z": 5.19
+   "z": 5.17
   },
   "ncaab|streak|home": {
-   "edge": 0.0088,
-   "edge_new": 0.0026,
-   "edge_old": 0.0149,
+   "edge": 0.0085,
+   "edge_new": 0.0023,
+   "edge_old": 0.0147,
    "from": "2018-11-13",
-   "hit": 0.6838,
-   "hit_new": 0.7114,
-   "hit_old": 0.6562,
-   "n": 8184,
-   "n_new": 4092,
-   "n_old": 4092,
+   "hit": 0.6835,
+   "hit_new": 0.711,
+   "hit_old": 0.656,
+   "n": 8187,
+   "n_new": 4094,
+   "n_old": 4093,
    "said": 0.675,
    "status": "watch only",
    "to": "2026-12-31",
-   "z": 2.0
+   "z": 1.95
   },
   "ncaab|streak|total": {
    "edge": -0.0071,
@@ -3191,18 +3191,18 @@
   "rate": {
    "edge": 0.0096,
    "edge_new": 0.0092,
-   "edge_old": 0.01,
+   "edge_old": 0.0101,
    "from": "2018-03-31",
-   "hit": 0.7119,
+   "hit": 0.7118,
    "hit_new": 0.7153,
    "hit_old": 0.7084,
-   "n": 175151,
-   "n_new": 87576,
-   "n_old": 87575,
+   "n": 175159,
+   "n_new": 87580,
+   "n_old": 87579,
    "said": 0.7022,
    "status": "watch only",
    "to": "2026-12-31",
-   "z": 9.55
+   "z": 9.52
   },
   "rate|fav_cover": {
    "edge": -0.0127,
@@ -3221,36 +3221,36 @@
    "z": -1.11
   },
   "rate|fav_ml": {
-   "edge": 0.0097,
+   "edge": 0.0096,
    "edge_new": 0.0104,
    "edge_old": 0.0089,
    "from": "2018-03-31",
    "hit": 0.7389,
    "hit_new": 0.7413,
-   "hit_old": 0.7365,
-   "n": 122687,
-   "n_new": 61344,
-   "n_old": 61343,
+   "hit_old": 0.7364,
+   "n": 122692,
+   "n_new": 61346,
+   "n_old": 61346,
    "said": 0.7292,
    "status": "watch only",
    "to": "2026-12-31",
-   "z": 7.97
+   "z": 7.95
   },
   "rate|home": {
    "edge": 0.0105,
-   "edge_new": 0.0104,
+   "edge_new": 0.0103,
    "edge_old": 0.0107,
    "from": "2018-03-31",
-   "hit": 0.6674,
-   "hit_new": 0.6763,
+   "hit": 0.6673,
+   "hit_new": 0.6762,
    "hit_old": 0.6585,
-   "n": 46488,
-   "n_new": 23244,
-   "n_old": 23244,
+   "n": 46491,
+   "n_new": 23246,
+   "n_old": 23245,
    "said": 0.6569,
    "status": "watch only",
    "to": "2026-12-31",
-   "z": 5.6
+   "z": 5.57
   },
   "rate|total": {
    "edge": 0.0095,
@@ -3274,15 +3274,15 @@
    "edge_old": 0.0071,
    "from": "2018-04-06",
    "hit": 0.6439,
-   "hit_new": 0.6483,
-   "hit_old": 0.6396,
-   "n": 75114,
-   "n_new": 37557,
-   "n_old": 37557,
+   "hit_new": 0.6482,
+   "hit_old": 0.6395,
+   "n": 75119,
+   "n_new": 37560,
+   "n_old": 37559,
    "said": 0.6379,
    "status": "watch only",
    "to": "2026-12-31",
-   "z": 3.68
+   "z": 3.65
   },
   "streak|fav_cover": {
    "edge": -0.0027,
@@ -3301,36 +3301,36 @@
    "z": -0.5
   },
   "streak|fav_ml": {
-   "edge": 0.009,
-   "edge_new": 0.0079,
-   "edge_old": 0.01,
+   "edge": 0.0089,
+   "edge_new": 0.0078,
+   "edge_old": 0.0101,
    "from": "2018-04-08",
-   "hit": 0.7281,
-   "hit_new": 0.7319,
+   "hit": 0.728,
+   "hit_new": 0.7318,
    "hit_old": 0.7243,
-   "n": 39314,
-   "n_new": 19657,
-   "n_old": 19657,
+   "n": 39316,
+   "n_new": 19658,
+   "n_old": 19658,
    "said": 0.7191,
    "status": "watch only",
    "to": "2026-12-31",
-   "z": 4.17
+   "z": 4.16
   },
   "streak|home": {
-   "edge": 0.0067,
-   "edge_new": 0.0036,
-   "edge_old": 0.0098,
+   "edge": 0.0066,
+   "edge_new": 0.0034,
+   "edge_old": 0.0097,
    "from": "2018-04-15",
-   "hit": 0.6265,
-   "hit_new": 0.6431,
-   "hit_old": 0.6099,
-   "n": 14575,
-   "n_new": 7288,
-   "n_old": 7287,
+   "hit": 0.6264,
+   "hit_new": 0.643,
+   "hit_old": 0.6097,
+   "n": 14578,
+   "n_new": 7289,
+   "n_old": 7289,
    "said": 0.6198,
    "status": "watch only",
    "to": "2026-12-31",
-   "z": 1.9
+   "z": 1.86
   },
   "streak|total": {
    "edge": 0.0019,
@@ -3352,7 +3352,7 @@
  "follow_ups": {
   "mlb": 16135,
   "nba": 35149,
-  "ncaab": 149507,
+  "ncaab": 149520,
   "ncaaf": 32196,
   "nfl": 6110,
   "nhl": 11168
@@ -3368,5 +3368,5 @@
   "streak": 5,
   "z": 1.64
  },
- "updated": "2026-12-31T23:16Z"
+ "updated": "2026-12-31T23:31Z"
 }
