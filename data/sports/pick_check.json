@@ -1,13 +1,13 @@
 {
- "day": "2026-12-30",
+ "day": "2026-12-31",
  "picks": {
-  "play|nhl:401893030|away|ml": {
-   "key": "play|nhl:401893030|away|ml",
-   "kind": "play",
-   "team": "Capitals",
+  "lock|ncaaf:401874431|home|ml": {
+   "key": "lock|ncaaf:401874431|home|ml",
+   "kind": "lock",
+   "team": "Missouri",
    "odds": -142,
-   "league": "nhl",
-   "units": 1.0,
+   "league": "ncaaf",
+   "units": 2.0,
    "lean": false,
    "held": false,
    "why": "",
@@ -16,16 +16,36 @@
     "read": "pass",
     "price_fresh": "pass",
     "injuries": "pass",
-    "goalies": "pass",
+    "college_games": "pass",
+    "neutral_site": "warn: dropped a home line at a neutral site: \ud83c\udfc6 Missouri already beat Florida this year, 45-17 at home.",
     "price_2nd": "pass",
     "card": "pass"
    }
   },
-  "play|ncaab:401911563|away|ml": {
-   "key": "play|ncaab:401911563|away|ml",
+  "dog|nhl:401893041|away|ml": {
+   "key": "dog|nhl:401893041|away|ml",
+   "kind": "dog",
+   "team": "Rangers",
+   "odds": 136,
+   "league": "nhl",
+   "units": 0.5,
+   "lean": false,
+   "held": false,
+   "why": "",
+   "checks": {
+    "game": "pass",
+    "read": "pass",
+    "price_fresh": "pass",
+    "injuries": "pass",
+    "price_2nd": "pass",
+    "card": "pass"
+   }
+  },
+  "play|ncaab:401920582|away|ml": {
+   "key": "play|ncaab:401920582|away|ml",
    "kind": "ncaabplay",
-   "team": "Lindenwood",
-   "odds": 206,
+   "team": "Marquette",
+   "odds": 118,
    "league": "ncaab",
    "units": 0.5,
    "lean": false,
@@ -38,11 +58,30 @@
     "injuries": "pass",
     "college_games": "pass",
     "d1": "pass",
-    "price_2nd": "warn: no second source lists this game",
+    "price_2nd": "pass",
+    "card": "fixed: 1 line(s) rewritten or dropped"
+   }
+  },
+  "play|nba:401910230|away|ml": {
+   "key": "play|nba:401910230|away|ml",
+   "kind": "nbafav",
+   "team": "Nuggets",
+   "odds": -130,
+   "league": "nba",
+   "units": 1.0,
+   "lean": false,
+   "held": false,
+   "why": "",
+   "checks": {
+    "game": "pass",
+    "read": "pass",
+    "price_fresh": "pass",
+    "injuries": "pass",
+    "price_2nd": "pass",
     "card": "pass"
    }
   }
  },
- "updated": "2026-12-30T16:00Z",
+ "updated": "2026-12-31T16:00Z",
  "held": []
 }
