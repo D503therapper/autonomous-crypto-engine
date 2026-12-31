@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-31T20:59Z",
+ "updated": "2026-12-31T21:04Z",
  "games": [
   {
    "id": "ncaaf:401874429",
@@ -341,8 +341,8 @@
    "away": "UL Monroe",
    "home": "Old Dominion",
    "h1": null,
-   "why": "started",
-   "done": false,
+   "why": "final",
+   "done": true,
    "board": null,
    "lean": null
   },
@@ -497,6 +497,66 @@
    "lean": null
   },
   {
+   "id": "ncaab:401917390",
+   "league": "ncaab",
+   "emoji": "\ud83c\udfc0",
+   "sport": "College Basketball",
+   "season": "regular season",
+   "start": "2026-12-31T21:00Z",
+   "away": "Bakersfield",
+   "home": "Utah Valley",
+   "h1": null,
+   "why": "started",
+   "done": false,
+   "board": null,
+   "lean": null
+  },
+  {
+   "id": "ncaab:401917391",
+   "league": "ncaab",
+   "emoji": "\ud83c\udfc0",
+   "sport": "College Basketball",
+   "season": "regular season",
+   "start": "2026-12-31T21:00Z",
+   "away": "CSU Northridge",
+   "home": "Sacramento St",
+   "h1": null,
+   "why": "started",
+   "done": false,
+   "board": null,
+   "lean": null
+  },
+  {
+   "id": "ncaab:401905603",
+   "league": "ncaab",
+   "emoji": "\ud83c\udfc0",
+   "sport": "College Basketball",
+   "season": "regular season",
+   "start": "2026-12-31T21:00Z",
+   "away": "FIU",
+   "home": "New Mexico St",
+   "h1": null,
+   "why": "started",
+   "done": false,
+   "board": null,
+   "lean": null
+  },
+  {
+   "id": "ncaab:401913430",
+   "league": "ncaab",
+   "emoji": "\ud83c\udfc0",
+   "sport": "College Basketball",
+   "season": "regular season",
+   "start": "2026-12-31T21:00Z",
+   "away": "N Arizona",
+   "home": "Weber St",
+   "h1": null,
+   "why": "started",
+   "done": false,
+   "board": null,
+   "lean": null
+  },
+  {
    "id": "nba:401910230",
    "league": "nba",
    "emoji": "\ud83c\udfc0",
@@ -522,6 +582,36 @@
     ],
     "result": null
    }
+  },
+  {
+   "id": "ncaab:401913429",
+   "league": "ncaab",
+   "emoji": "\ud83c\udfc0",
+   "sport": "College Basketball",
+   "season": "regular season",
+   "start": "2026-12-31T21:00Z",
+   "away": "Portland St",
+   "home": "Montana St",
+   "h1": null,
+   "why": "started",
+   "done": false,
+   "board": null,
+   "lean": null
+  },
+  {
+   "id": "ncaab:401911962",
+   "league": "ncaab",
+   "emoji": "\ud83c\udfc0",
+   "sport": "College Basketball",
+   "season": "regular season",
+   "start": "2026-12-31T21:00Z",
+   "away": "South Alabama",
+   "home": "Marshall",
+   "h1": null,
+   "why": "started",
+   "done": false,
+   "board": null,
+   "lean": null
   },
   {
    "id": "ncaab:401917386",
@@ -816,15 +906,17 @@
    "why": "coin_flip",
    "board": null,
    "lean": {
-    "team": "Long Beach St",
-    "opp": "UC Irvine",
+    "team": "UC Irvine",
+    "opp": "Long Beach St",
     "market": "spread",
-    "line": 10.5,
-    "odds": -111,
-    "p": 0.502,
-    "win_p": 0.151,
+    "line": -9.5,
+    "odds": -114,
+    "p": 0.5,
+    "win_p": 0.848,
     "reasons": [
-     "the other side has beaten its spreads by 5.0 more a game this season - the market chases that too far (8 of 8 seasons)"
+     "the stronger team",
+     "sharp money moving this way",
+     "rolling off a blowout win"
     ]
    }
   },
