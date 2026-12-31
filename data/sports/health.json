@@ -1,9 +1,9 @@
 {
- "at": "2026-12-31T07:09Z",
+ "at": "2026-12-31T07:28Z",
  "fixes": [],
  "problems": [],
  "ok": [
-  "live watcher fresh (37s)",
+  "live watcher fresh (6s)",
   "every finished pick graded",
   "scores route up (200)",
   "question box answers",
@@ -17,14 +17,19 @@
   "all 1 backup sources answering",
   "every live bet today saved",
   "every upcoming game has its real teams",
-  "studies ran 1h ago",
-  "simulator ran 7h ago",
-  "engine ran 15 min ago",
+  "studies ran 2h ago",
+  "simulator ran 0h ago",
+  "engine ran 33 min ago",
   "pacer running",
   "tennis slate on time",
   "main board up"
  ],
  "history": [
+  {
+   "at": "2026-12-31T07:28Z",
+   "fixes": [],
+   "problems": []
+  },
   {
    "at": "2026-12-31T07:09Z",
    "fixes": [],
@@ -443,16 +448,6 @@
    "fixes": [],
    "problems": [
     "card audit: SHORT CARD - Lightning (2026-12-28): a short card: 4 fact lines on a unit play, the floor is 6 - the engine holds no more facts for this side (a new season, a team we don't fully see, or a side with little going for it but the price)"
-   ]
-  },
-  {
-   "at": "2026-12-28T16:26Z",
-   "fixes": [
-    "simulator overdue (9h) - started sports_sims.yml"
-   ],
-   "problems": [
-    "card audit: SHORT CARD - Lightning (2026-12-28): a short card: 4 fact lines on a unit play, the floor is 6 - the engine holds no more facts for this side (a new season, a team we don't fully see, or a side with little going for it but the price)",
-    "simulator last ran 9h ago - restarted"
    ]
   }
  ]
