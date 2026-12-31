@@ -15503,5 +15503,67 @@
   "score": "112-49",
   "margin": 63.0,
   "pnl_units": 0.91
+ },
+ {
+  "date": "2026-12-30",
+  "kind": "play",
+  "lean": false,
+  "tier": "value",
+  "league": "nhl",
+  "game_id": "nhl:401893030",
+  "team": "Capitals",
+  "opp": "Islanders",
+  "home": false,
+  "market": "ml",
+  "line": null,
+  "odds": -142,
+  "posted": "2026-12-30T16:00Z",
+  "price_says": 0.587,
+  "win_p": 0.5787355823348317,
+  "own_read": 0.608,
+  "weighed": 0.608,
+  "dog_p": null,
+  "edge_own": -0.02427034559838548,
+  "near_lock": false,
+  "units": 1.0,
+  "reasons": [
+   "the stronger team"
+  ],
+  "angles": [
+   "hot:1",
+   "better:4",
+   "h2h:4",
+   "road:3",
+   "w_better:4",
+   "sell_shots:2",
+   "m_thin:0",
+   "m_rout:0",
+   "m_common:1",
+   "f_last:2",
+   "f_site:2",
+   "f_pts:0",
+   "f_gpg:3",
+   "bottom_so:3",
+   "fill_star:0",
+   "fill_l10:1",
+   "deep_role:1",
+   "deep_close:0"
+  ],
+  "injuries_seen": {},
+  "ours_out": [],
+  "theirs_out": [
+   "Mitchell Chaffee (RW)"
+  ],
+  "goalie_roles": {
+   "ours_is_1": true,
+   "theirs_is_1": null
+  },
+  "public": "ride",
+  "close": -148,
+  "beat_close_pts": 1.0,
+  "result": "won",
+  "score": "4-2",
+  "margin": 2.0,
+  "pnl_units": 0.7
  }
 ]
