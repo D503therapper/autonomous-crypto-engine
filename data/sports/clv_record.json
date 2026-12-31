@@ -1,15 +1,15 @@
 {
  "all": {
-  "n": 243,
-  "beat": 94,
-  "same": 88,
+  "n": 245,
+  "beat": 95,
+  "same": 89,
   "worse": 61,
   "avg_pts": 0.39
  },
  "unit_plays": {
-  "n": 243,
-  "beat": 94,
-  "same": 88,
+  "n": 245,
+  "beat": 95,
+  "same": 89,
   "worse": 61,
   "avg_pts": 0.39
  },
@@ -29,9 +29,9 @@
    "avg_pts": 0.66
   },
   "play": {
-   "n": 172,
-   "beat": 69,
-   "same": 62,
+   "n": 174,
+   "beat": 70,
+   "same": 63,
    "worse": 41,
    "avg_pts": 0.42
   },
@@ -59,11 +59,11 @@
    "avg_pts": 0.75
   },
   "ncaab": {
-   "n": 64,
+   "n": 65,
    "beat": 27,
-   "same": 21,
+   "same": 22,
    "worse": 16,
-   "avg_pts": 0.39
+   "avg_pts": 0.38
   },
   "ncaaf": {
    "n": 46,
@@ -80,11 +80,11 @@
    "avg_pts": 0.18
   },
   "nhl": {
-   "n": 78,
-   "beat": 30,
+   "n": 79,
+   "beat": 31,
    "same": 29,
    "worse": 19,
-   "avg_pts": 0.42
+   "avg_pts": 0.43
   }
  },
  "lock_by_size": {
@@ -3826,6 +3826,34 @@
    "pts": 1.0,
    "units": 1.0,
    "result": "won"
+  },
+  {
+   "date": "2026-12-30",
+   "kind": "play",
+   "lean": false,
+   "league": "nhl",
+   "team": "Capitals",
+   "market": "ml",
+   "line": null,
+   "odds": -142,
+   "close": -148,
+   "pts": 1.0,
+   "units": 1.0,
+   "result": "won"
+  },
+  {
+   "date": "2026-12-30",
+   "kind": "play",
+   "lean": false,
+   "league": "ncaab",
+   "team": "Lindenwood",
+   "market": "ml",
+   "line": null,
+   "odds": 206,
+   "close": 206,
+   "pts": 0.0,
+   "units": 0.5,
+   "result": "lost"
   }
  ]
 }

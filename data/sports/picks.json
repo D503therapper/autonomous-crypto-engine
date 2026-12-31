@@ -59402,6 +59402,7 @@
     ],
     "day_game_me": false,
     "dec": 1.704225352112676,
+    "decider": {},
     "dog_ctx": {
      "cw5": 0,
      "hits_top": false,
@@ -59430,10 +59431,14 @@
       "The Capitals haven't lost in 3."
      ]
     ],
-    "facts_at": "2026-12-30T22:10Z",
+    "facts_at": "2026-12-30T23:24Z",
     "fbs_game": null,
     "fired_on": null,
     "first_timer": false,
+    "flow": {
+     "a": "0,1,3",
+     "h": "0,2,0"
+    },
     "form_state": [
      2.0,
      3,
@@ -59528,10 +59533,12 @@
      "Mitchell Chaffee": "out"
     },
     "rested_vs_b2b": false,
-    "result": null,
+    "result": "won",
     "revenge": false,
     "road_opener": false,
+    "score": "Capitals 4 @ Islanders 2",
     "season_games": null,
+    "settled": "2026-12-30T23:36Z",
     "shelled": false,
     "side": "away",
     "sold": [],
@@ -59563,12 +59570,14 @@
   ],
   "nhl_fav_1u": true,
   "p_hit": 0.5787,
-  "pnl": 0.0,
+  "pnl": 70.42,
   "posted": "2026-12-30T16:00Z",
   "round": 1,
+  "settled": "2026-12-30T23:36Z",
   "stake": 100.0,
-  "status": "open",
-  "tier": "value"
+  "status": "won",
+  "tier": "value",
+  "units": 1.0
  },
  {
   "american": 206,
@@ -59626,6 +59635,7 @@
     ],
     "day_game_me": false,
     "dec": 3.06,
+    "decider": {},
     "def_first": false,
     "dog_bad": [],
     "dog_ctx": {
@@ -59655,10 +59665,14 @@
     "elo_raw": -33.1,
     "fact": "",
     "facts": [],
-    "facts_at": "2026-12-30T22:10Z",
+    "facts_at": "2026-12-31T03:19Z",
     "fbs_game": null,
     "fired_on": null,
     "first_timer": false,
+    "flow": {
+     "a": "31,31",
+     "h": "42,32"
+    },
     "form_state": [
      -27.0,
      -2,
@@ -59743,7 +59757,7 @@
     "rep_off_wait": {},
     "rep_status": {},
     "rested_vs_b2b": false,
-    "result": null,
+    "result": "lost",
     "resume_dog": true,
     "revenge": false,
     "road_cm": 2.93,
@@ -59755,7 +59769,9 @@
     ],
     "roster_new": 0.59,
     "roster_tin": 0.39,
+    "score": "Lindenwood 62 @ SIUE 74",
     "season_games": null,
+    "settled": "2026-12-31T04:09Z",
     "side": "away",
     "sold": [],
     "spare": [],
@@ -59802,11 +59818,13 @@
    "two_at": 99
   },
   "p_hit": 0.2803,
-  "pnl": 0.0,
+  "pnl": -100.0,
   "posted": "2026-12-30T16:00Z",
   "round": 1,
+  "settled": "2026-12-31T04:09Z",
   "stake": 100.0,
-  "status": "open",
-  "tier": "value"
+  "status": "lost",
+  "tier": "value",
+  "units": 0.5
  }
 ]
