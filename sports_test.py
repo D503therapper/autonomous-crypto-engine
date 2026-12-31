@@ -40284,12 +40284,98 @@ def test_daily_1230_the_hockey_favorite_play_on_the_stronger_team_alone_is_a_lea
     assert sl.counts(sl.NHL_FAV_PLAY_STRONGER_ONLY_TAG, -142) and sl.counts(sl.NHL_FAV_PLAY_OTHER_TAG, -125)
 
 
+def test_daily_1231_the_nba_favorite_play_by_sharp_money_and_the_road_dog_by_its_ratings_are_leads_and_move_nothing():
+    """12/31 daily studies S1 / S6 (results/studies/daily_1231/s_today.py): the NBA favorite play with "sharp money"
+    a named reason went 30-6 on the rig against 22-12 without it in the same seasons (the Nuggets -130 of 12/31), and
+    the college hoops true road dog at a read of 3 went 11-7 with the ratings behind the read against 10-20 on the
+    studies alone (Marquette +118 / Lindenwood +206) - 36 and 48 plays, 72 cells that day: two tracker LEADS, each
+    with its other half, from the 1/1 games; never a size, a gate or a weight."""
+    import sports_leads as sl
+    assert sl.NBA_FAV_PLAY_SHARP_TAG.endswith("(a LEAD)") and "control" in sl.NBA_FAV_PLAY_NO_SHARP_TAG
+    assert sl.NCAAB_ROAD3_RATINGS_TAG.endswith("(a LEAD)") and "other half" in sl.NCAAB_ROAD3_STUDIES_TAG
+    src = open(sl.__file__, encoding="utf-8").read()
+    assert 'DAILY_1231_FROM = "2027-01-01"' in src and "t += daily_1231_tags(c, sports)" in src
+    assert "daily_1231_tags" not in open(sports.__file__, encoding="utf-8").read()       # the board never reads it
+
+    class S:
+        pt_day = staticmethod(sports.pt_day)
+        good = staticmethod(lambda c: c.get("_good", True))
+        fighting = staticmethod(lambda c: c.get("_fight", False))
+        nba_week_one = staticmethod(lambda c: c.get("_wk1", False))
+        ncaab_road_dog = staticmethod(lambda c: c.get("_road", True))
+        NCAAB_ROAD_DOG_GATE_1117 = 3
+        NCAAB_DOG_READ_GATE = 4
+    nba = lambda **k: dict({"league": "nba", "market": "ml", "odds": -130, "side": "away", "start": "2027-01-02T01:00Z",   # noqa: E731
+                            "nba_fav_w": {"home_dog_mid": 0.02, "opp_top2_out": 0.0}, "reasons": ["sharp money moving this way"]}, **k)
+    cbb = lambda **k: dict({"league": "ncaab", "market": "ml", "odds": 118, "side": "away", "start": "2027-01-02T01:00Z",   # noqa: E731
+                            "dog_read": 3.0, "dog_read_parts": {"ratings": 2, "weights": 2.0, "knowledge": -1, "games_ok": True}}, **k)
+    keep = sl.DAILY_1231_FROM
+    try:
+        sl.DAILY_1231_FROM = "2027-01-01"
+
+        def tags(row):
+            was = json.loads(json.dumps(row))
+            out = sl.daily_1231_tags(row, S)
+            assert row == was                                                # the tag reads, it never writes
+            return out
+        assert tags(nba()) == [sl.NBA_FAV_PLAY_SHARP_TAG]                    # the Nuggets' shape
+        assert tags(nba(reasons=["the stronger team", "sharp money moving this way"])) == [sl.NBA_FAV_PLAY_SHARP_TAG]
+        assert tags(nba(reasons=["the stronger team"])) == [sl.NBA_FAV_PLAY_NO_SHARP_TAG]
+        assert tags(nba(reasons=[])) == [] and tags(nba(_good=False)) == [] and tags(nba(_fight=True)) == []   # not the play
+        assert tags(nba(_wk1=True)) == [] and tags(nba(trap=True)) == []
+        assert tags(nba(nba_fav_w={})) == [] and tags(nba(nba_fav_w={"off_20": -0.02})) == []   # no weight behind it
+        assert tags(nba(odds=-160)) == [] and tags(nba(odds=120)) == [] and tags(nba(market="spread")) == []
+        assert tags(nba(league="nhl")) == []
+        assert tags(cbb()) == [sl.NCAAB_ROAD3_RATINGS_TAG]                   # Marquette's shape: the ratings 2
+        assert tags(cbb(dog_read_parts={"ratings": 0, "weights": 3.0, "knowledge": 0, "games_ok": True})) == [sl.NCAAB_ROAD3_STUDIES_TAG]   # Lindenwood's
+        assert tags(cbb(dog_read=4.0)) == [] and tags(cbb(dog_read=2.5)) == []       # the slot's own gate / under the road gate
+        assert tags(cbb(_road=False)) == [] and tags(cbb(odds=380)) == [] and tags(cbb(odds=-110)) == []
+        assert tags(cbb(dog_read_parts={"ratings": 2, "games_ok": False})) == []     # a team under 4 games
+        assert tags(nba(start="2027-01-01T03:00Z")) == [] and tags(cbb(start="2027-01-01T03:00Z")) == []   # a 12/31 Pacific game
+        sl.DAILY_1231_FROM = None
+        assert tags(nba()) == [] and tags(cbb()) == []                       # the switch: off
+    finally:
+        sl.DAILY_1231_FROM = keep
+    for t in (sl.NBA_FAV_PLAY_SHARP_TAG, sl.NBA_FAV_PLAY_NO_SHARP_TAG):
+        assert sl.counts(t, -130)
+    for t in (sl.NCAAB_ROAD3_RATINGS_TAG, sl.NCAAB_ROAD3_STUDIES_TAG):
+        assert sl.counts(t, 118)
+    main = open(__file__, encoding="utf-8").read()
+    main = main[main.rindex('if __name__ == "__main__":'):]
+    assert "DAILY_1231_FROM = None" in main                                  # nulled for the older tests
+
+
+def test_daily_1231_the_next_teams_header_is_never_counted_as_a_man_with_an_unknown_status():
+    """12/31 board check: every pro run's log said "status words the reader does not know: '`">' x27" (hockey; x17 the
+    NBA, x29 the NFL). Not a status - the NEXT team's header: a note that opens on two capital words ("Coach Nelson
+    said ..."), the team's code, the marker. That is the shape of a player row, so each team after the first was
+    counted as a man the reader could not read. A catch that fires every run is a bug: an unknown status has a letter
+    in it. The reader never took those rows - only the count in the log changes."""
+    page = ["NHL Injuries", "DAL", "`\">", "Dallas", "Stars", "(1)", "Player", "POS", "Status",
+            "Jason Robertson", "LW", "IR - Lower Body", "(", "Sun, Dec 27)", "Coach Nelson said he is week to week.",
+            "NYR", "`\">", "New York", "Rangers", "(1)", "Player", "POS", "Status",
+            "Adam Fox", "D", "Injured - Upper Body", "(", "Sun, Dec 27)", "Coach Laviolette had no update."]
+    keep = sd.UNREAD_WORDS_ONLY
+    try:
+        sd.UNREAD_WORDS_ONLY = True
+        got = sd.parse_team_page(page, pro=True)
+        assert dict(sd._PAGE_UNREAD) == {"Injured": 1}, sd._PAGE_UNREAD      # the one real unknown word, not the marker
+        assert [m[0] for m in got["Dallas Stars"]] == ["Jason Robertson"] and got["New York Rangers"] == [], got
+        sd.UNREAD_WORDS_ONLY = False                                         # the switch: the 12/29 count
+        again = sd.parse_team_page(page, pro=True)
+        assert again == got and sd._PAGE_UNREAD.get('`">') == 1, sd._PAGE_UNREAD
+    finally:
+        sd.UNREAD_WORDS_ONLY = keep
+        sd._PAGE_UNREAD.clear()
+
+
 if __name__ == "__main__":
     _suite_guards()                      # (🧨 12/30: no test reads the network, the live box scores or the real clock)
     sd.TWIN_FROM = None                  # (12/30 daily: a game listed twice is read as one - the older tests build
     #                                      slates on whatever day they run; test_daily_1230_a_game_* switches it on)
     import sports_leads as _sl1230       # (12/30 daily: the hockey favorite play's reason lead - the older tests check
     _sl1230.DAILY_1230_FROM = None       #  exact tag lists on whatever day they run; test_daily_1230_the_hockey_* switches it on)
+    _sl1230.DAILY_1231_FROM = None       # (12/31 daily: the NBA favorite play / road-3 dog leads - the same; test_daily_1231_* switches it on)
     os.environ.pop("ODDS_API_KEY", None)                 # (11/2: tests never spend the owner's Odds API credits)
     import sports_http as _sh
     _sh.ON[0] = False                                    # (11/2: nor make the hourly plain-request check's real reads)

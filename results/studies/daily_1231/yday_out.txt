@@ -1,0 +1,57 @@
+{'american': -142, 'best': True, 'date': '2026-12-30', 'dec': 1.7042, 'kind': 'play', 'lean': False, 'nhl_fav_1u': True, 'p_hit': 0.5787, 'pnl': 70.42, 'posted': '2026-12-30T16:00Z', 'round': 1, 'settled': '2026-12-30T23:36Z', 'stake': 100.0, 'status': 'won', 'tier': 'value', 'units': 1.0}
+    team : "Capitals"
+    opp : "Islanders"
+    odds : -142
+    p : 0.5787355823348317
+    p_market : 0.5634920634920635
+    raw_own : 0.5454
+    reasons : ["the stronger team"]
+    result : "won"
+    why_line : "💪 Capitals sit 21-15 to Islanders' 19-20. Records don't lie."
+    hurt : []
+    outs : []
+    opp_outs : ["Mitchell Chaffee (RW)"]
+    g_role_me : true
+    g_role_opp : null
+    rep_status : {"Mitchell Chaffee": "out"}
+    other keys: ['revenge']
+       | 🥊 The Islanders got run in their own building twice already this year - 4-0 by the Oilers and 6-3 by the Panthers.
+       | 🏹 Islanders get outshot by 2 a night this year and Capitals put 29 on net a game.
+       | 🔥 Capitals (21-15) have won 3 straight and they're rolling.
+       | 🎬 12 of the Islanders' 19 wins this year came by one goal - the last two 4-3 over the Rangers and 2-1 over the Senators. They been squeaking by.
+       | 🔁 Same opponent, two results - Capitals got a 2-0 win over the Avalanche (12/12); Islanders took a 5-3 loss to 'em (12/16).
+       | 🧳 Capitals been winning on the road: 10-6.
+       | 🏟️ Islanders at home this season: 9-11.
+       | 📊 Last 3: Capitals are outscoring teams 4.3 to 2 a game; Islanders sit at 3 for, 2.7 against.
+       | 📅 Fresh off a 4-2 win over the Oilers for Capitals.
+       | ✅ Bottom line: Capitals (-142). Tell the homies.
+{'american': 206, 'cap_1222': {'tags': ['long', 'solo'], 'u': 0.5, 'was': 0.5, 'why': 'a dog at +200 or longer - never above 0.5u'}, 'date': '2026-12-30', 'dec': 3.06, 'kind': 'play', 'lean': False, 'ncaab_play': {'dog_read': 3.0, 'edge': 0.0494, 'fired': ['the glass', 'the favorite lost its last'], 'read': 0.3429, 'road3': True, 'score': 3.0, 'slot': 'dog', 'two_at': 99}, 'p_hit': 0.2803, 'pnl': -100.0, 'posted': '2026-12-30T16:00Z', 'round': 1, 'settled': '2026-12-31T04:09Z', 'stake': 100.0, 'status': 'lost', 'tier': 'value', 'units': 0.5}
+    team : "Lindenwood"
+    opp : "SIUE"
+    odds : 206
+    p : 0.280332716230447
+    p_market : 0.3129309430359606
+    raw_own : 0.3357
+    dog_read : 3.0
+    dog_read_parts : {"facts": [], "games_ok": true, "knowledge": 0, "ratings": 0, "weights": 3.0}
+    reasons : ["out-rebounding people by +9.5 a game to their +2.0 - the books don't price the glass (5 of 5 seasons)", "the dog read is 3 (the study angles add 3 points) - road dogs reading 3 beat their price in 6 of 8 seasons 2018-25"]
+    result : "lost"
+    why_line : "🧲 Lindenwood out-rebound teams by 2 a game against D1 teams and SIUE gets out-rebounded by 3. We on Lindenwood."
+    hurt : []
+    outs : []
+    opp_outs : []
+    g_role_me : null
+    g_role_opp : null
+    rep_status : {}
+    other keys: ['revenge']
+       | 🧭 Who did SIUE beat? UTSA, Denver and North Dakota - three teams that won 14 of their 40 games against D1 teams between them.
+       | 🔁 Same opponent, two results - Lindenwood got a 67-61 win over N Illinois (12/12); SIUE took a 68-65 loss to 'em (11/25).
+       | 📊 Against D1 teams SIUE gives up 73 points a game and scores 66.
+       | 🎟️ 5 covers in the last 8 for Lindenwood. They been better than the book thinks.
+       | 📅 SIUE off a 64-60 loss to Kansas City last time out.
+       | ⏱️ Lindenwood outscored teams 186 to 170 in the second half over their last 5 games. They close.
+       | ✅ Bottom line: Lindenwood (+206). Lindenwood the side tonight.
+journal: list 274
+  J {"date": "2026-12-30", "kind": "play", "lean": false, "tier": "value", "league": "nhl", "game_id": "nhl:401893030", "team": "Capitals", "opp": "Islanders", "home": false, "market": "ml", "line": null, "odds": -142, "posted": "2026-12-30T16:00Z", "price_says": 0.587, "win_p": 0.5787355823348317, "own_read": 0.608, "weighed": 0.608, "dog_p": null, "edge_own": -0.02427034559838548, "near_lock": false, "units": 1.0, "reasons": ["the stronger team"], "angles": ["hot:1", "better:4", "h2h:4", "road:3", "w_better:4", "sell_shots:2", "m_thin:0", "m_rout:0", "m_common:1", "f_last:2", "f_site:2", "f_pts:0", "f_gpg:3", "bottom_so:3", "fill_star:0", "fill_l10:1", "deep_role:1", "deep_close:0"], "injuries_seen": {}, "ours_out": [], "theirs_out": ["Mitchell Chaffee (RW)"], "goalie_roles": {"ours_is_1": true, "theirs_is_1": null}, "public": "ride", "close": -148, "beat_close_pts": 1.0, "result": "won", "score": "4-2", "margin": 2.0, "pnl_units": 0.7}
+  J {"date": "2026-12-30", "kind": "play", "lean": false, "tier": "value", "league": "ncaab", "game_id": "ncaab:401911563", "team": "Lindenwood", "opp": "SIUE", "home": false, "market": "ml", "line": null, "odds": 206, "posted": "2026-12-30T16:00Z", "price_says": 0.327, "win_p": 0.280332716230447, "own_read": 0.343, "weighed": null, "dog_p": 0.3429, "edge_own": -0.14446832680723032, "near_lock": false, "units": 0.5, "reasons": ["out-rebounding people by +9.5 a game to their +2.0 - the books don't price the glass (5 of 5 seasons)", "the dog read is 3 (the study angles add 3 points) - road dogs reading 3 beat their price in 6 of 8 seasons 2018-25"], "angles": ["sell_glass:2", "sell_sched_w:2", "m_common:1", "f_last:3", "bottom_unit_fair:0", "fill_year_t:0", "deep_late:0", "deep_cover:1"], "injuries_seen": {}, "ours_out": [], "theirs_out": [], "goalie_roles": null, "public": "fade", "close": 206, "beat_close_pts": 0.0, "result": "lost", "score": "62-74", "margin": -12.0, "pnl_units": -0.5}
+live log: dict ['plays']
