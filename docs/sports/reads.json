@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-31T20:29Z",
+ "updated": "2026-12-31T20:34Z",
  "games": [
   {
    "id": "ncaaf:401874429",
@@ -11,8 +11,8 @@
    "away": "Florida",
    "home": "Nebraska",
    "h1": null,
-   "why": "started",
-   "done": false,
+   "why": "final",
+   "done": true,
    "board": null,
    "lean": null
   },
@@ -467,6 +467,21 @@
    "lean": null
   },
   {
+   "id": "ncaab:401905606",
+   "league": "ncaab",
+   "emoji": "\ud83c\udfc0",
+   "sport": "College Basketball",
+   "season": "regular season",
+   "start": "2026-12-31T20:30Z",
+   "away": "Missouri St",
+   "home": "Sam Houston",
+   "h1": null,
+   "why": "started",
+   "done": false,
+   "board": null,
+   "lean": null
+  },
+  {
    "id": "nba:401910230",
    "league": "nba",
    "emoji": "\ud83c\udfc0",
@@ -592,7 +607,7 @@
    "emoji": "\ud83c\udfc0",
    "h1": {
     "team": "Creighton",
-    "p": 0.525,
+    "p": 0.518,
     "tie": 0.043,
     "name": "1st half"
    },
@@ -608,9 +623,9 @@
     "opp": "Marquette",
     "market": "ml",
     "line": null,
-    "odds": -140,
-    "p": 0.562,
-    "win_p": 0.562,
+    "odds": -135,
+    "p": 0.553,
+    "win_p": 0.553,
     "reasons": [
      "sharp money moving this way",
      "the other side has beaten its spreads by 3.9 more a game this season - the market chases that too far (8 of 8 seasons)",
