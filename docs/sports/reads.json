@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-31T23:10Z",
+ "updated": "2026-12-31T23:12Z",
  "games": [
   {
    "id": "ncaaf:401874429",
@@ -536,8 +536,8 @@
    "away": "FIU",
    "home": "New Mexico St",
    "h1": null,
-   "why": "started",
-   "done": false,
+   "why": "final",
+   "done": true,
    "board": null,
    "lean": null
   },
@@ -835,6 +835,21 @@
    "lean": null
   },
   {
+   "id": "nba:401910231",
+   "league": "nba",
+   "emoji": "\ud83c\udfc0",
+   "sport": "NBA",
+   "season": "regular season",
+   "start": "2026-12-31T23:00Z",
+   "away": "Nets",
+   "home": "Kings",
+   "h1": null,
+   "why": "started",
+   "done": false,
+   "board": null,
+   "lean": null
+  },
+  {
    "id": "ncaab:401917388",
    "league": "ncaab",
    "emoji": "\ud83c\udfc0",
@@ -989,7 +1004,7 @@
    "emoji": "\ud83c\udfc0",
    "h1": {
     "team": "Lakers",
-    "p": 0.712,
+    "p": 0.704,
     "tie": 0.031,
     "name": "1st half"
    },
@@ -1005,9 +1020,9 @@
     "opp": "Pelicans",
     "market": "spread",
     "line": -10.5,
-    "odds": -115,
+    "odds": -108,
     "p": 0.5,
-    "win_p": 0.817,
+    "win_p": 0.807,
     "reasons": [
      "the stronger team",
      "opponent on a back-to-back",
