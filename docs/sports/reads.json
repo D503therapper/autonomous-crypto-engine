@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-31T21:34Z",
+ "updated": "2026-12-31T21:37Z",
  "games": [
   {
    "id": "ncaaf:401874429",
@@ -191,8 +191,8 @@
    "away": "Capitals",
    "home": "Blue Jackets",
    "h1": null,
-   "why": "started",
-   "done": false,
+   "why": "final",
+   "done": true,
    "board": null,
    "lean": null
   },
@@ -311,8 +311,8 @@
    "away": "Penguins",
    "home": "Senators",
    "h1": null,
-   "why": "started",
-   "done": false,
+   "why": "final",
+   "done": true,
    "board": null,
    "lean": null
   },
@@ -1616,8 +1616,8 @@
    "emoji": "\ud83c\udfd2",
    "h1": {
     "team": "Wild",
-    "p": 0.419,
-    "tie": 0.295,
+    "p": 0.449,
+    "tie": 0.29,
     "name": "1st period"
    },
    "sport": "NHL",
@@ -1633,11 +1633,12 @@
     "market": "ml",
     "line": null,
     "odds": -192,
-    "p": 0.648,
-    "win_p": 0.648,
+    "p": 0.703,
+    "win_p": 0.703,
     "reasons": [
      "sharp money moving this way",
-     "the stronger team"
+     "the stronger team",
+     "opponent on a back-to-back"
     ]
    }
   },
