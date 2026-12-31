@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-31T20:04Z",
+ "updated": "2026-12-31T20:10Z",
  "games": [
   {
    "id": "ncaaf:401874429",
@@ -26,8 +26,8 @@
    "away": "Bowie St",
    "home": "Howard",
    "h1": null,
-   "why": "started",
-   "done": false,
+   "why": "final",
+   "done": true,
    "board": null,
    "lean": null
   },
@@ -347,6 +347,21 @@
    "lean": null
   },
   {
+   "id": "nhl:401893039",
+   "league": "nhl",
+   "emoji": "\ud83c\udfd2",
+   "sport": "NHL",
+   "season": "regular season",
+   "start": "2026-12-31T20:00Z",
+   "away": "Blues",
+   "home": "Golden Knights",
+   "h1": null,
+   "why": "started",
+   "done": false,
+   "board": null,
+   "lean": null
+  },
+  {
    "id": "ncaab:401920885",
    "league": "ncaab",
    "emoji": "\ud83c\udfc0",
@@ -355,6 +370,21 @@
    "start": "2026-12-31T20:00Z",
    "away": "Jacksonville",
    "home": "UT Arlington",
+   "h1": null,
+   "why": "started",
+   "done": false,
+   "board": null,
+   "lean": null
+  },
+  {
+   "id": "ncaab:401911959",
+   "league": "ncaab",
+   "emoji": "\ud83c\udfc0",
+   "sport": "College Basketball",
+   "season": "regular season",
+   "start": "2026-12-31T20:00Z",
+   "away": "Louisiana",
+   "home": "GA Southern",
    "h1": null,
    "why": "started",
    "done": false,
@@ -377,34 +407,19 @@
    "lean": null
   },
   {
-   "id": "ncaaf:401874430",
-   "league": "ncaaf",
-   "emoji": "\ud83c\udfc8",
-   "h1": {
-    "team": "Ole Miss",
-    "p": 0.602,
-    "tie": 0.032,
-    "name": "1st half"
-   },
-   "sport": "College Football",
-   "season": "playoffs",
-   "start": "2026-12-31T20:45Z",
-   "away": "USC",
-   "home": "Ole Miss",
-   "why": "no_value",
+   "id": "ncaab:401917911",
+   "league": "ncaab",
+   "emoji": "\ud83c\udfc0",
+   "sport": "College Basketball",
+   "season": "regular season",
+   "start": "2026-12-31T20:00Z",
+   "away": "West Georgia",
+   "home": "Lipscomb",
+   "h1": null,
+   "why": "started",
+   "done": false,
    "board": null,
-   "lean": {
-    "team": "Ole Miss",
-    "opp": "USC",
-    "market": "ml",
-    "line": null,
-    "odds": -290,
-    "p": 0.643,
-    "win_p": 0.643,
-    "reasons": [
-     "sharp money moving this way"
-    ]
-   }
+   "lean": null
   },
   {
    "id": "ncaab:401917390",
@@ -444,7 +459,7 @@
    "emoji": "\ud83c\udfc0",
    "h1": {
     "team": "CSU Northridge",
-    "p": 0.495,
+    "p": 0.502,
     "tie": 0.044,
     "name": "1st half"
    },
@@ -460,9 +475,9 @@
     "opp": "Sacramento St",
     "market": "ml",
     "line": null,
-    "odds": -126,
-    "p": 0.533,
-    "win_p": 0.533,
+    "odds": -130,
+    "p": 0.541,
+    "win_p": 0.541,
     "reasons": [
      "the stronger team",
      "rolling off a blowout win",
