@@ -1019,7 +1019,7 @@ def parse_team_page(lines, pro=False):
             if d:                                            # the note's date: "(" | "Sat, Oct 17)" (10/31 - stale_rows)
                 _PAGE_DATE[(cur, lines[i - 2])] = (d.group(1), int(d.group(2)))
         elif cur and i >= 2 and x not in ("Player", "POS", "Status") and re.fullmatch(r"[A-Z]{1,4}(?:[/-][A-Z]{1,3})?", lines[i - 1]) \
-                and re.match(r"^[A-Z][\w'.\-]*\.? [A-Z]", lines[i - 2]):   # (12/29: a player row whose status word the
+                and re.match(r"^[A-Z][\w'.\-]*\.? [A-Z]", lines[i - 2]) and (not UNREAD_WORDS_ONLY or re.search(r"[A-Za-z]", x)):   # (12/29: a player row whose status word the
             w = " ".join(str(x).split(" - ")[0].split()[:3])[:30]          #  reader does not know - counted, never guessed)
             _PAGE_UNREAD[w] = _PAGE_UNREAD.get(w, 0) + 1
     return out
@@ -1027,6 +1027,11 @@ def parse_team_page(lines, pro=False):
 
 _PAGE_DATE = {}        # (school, player) -> (month, day) of the page's note, from the last parse_team_page
 _PAGE_COUNT = {}       # team on the page -> the men its block's own header counts ("(3)"), from the last parse_team_page
+UNREAD_WORDS_ONLY = True   # 🔁 12/31 board check: every pro run's log said "status words the reader does not know: '`">' x27"
+#   (hockey; x17 the NBA, x29 the NFL) - not a status: the next team's header ("Dallas Stars" | "DAL" | the '">' marker)
+#   has the shape of a player row (a two-word name, a short capital code), so each team after the first was counted as
+#   a man with an unknown status. A catch that fires every run is a bug (the 11/19 sweep): an "unknown status" has a
+#   letter in it. The reader itself never took those rows; only the log's count was wrong. False = as before.
 _PAGE_UNREAD = {}      # a status word the reader did not know -> how many player rows carried it, the last parse_team_page
 _MONTHS = {m: n for n, m in enumerate(("Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov",
                                        "Dec"), 1)}

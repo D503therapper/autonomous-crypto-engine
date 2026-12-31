@@ -588,6 +588,7 @@ def tags(c, sports):
     t += daily_1228_tags(c, sports)                          # 12/28 DAILY: the hockey dog just under the gate, by the day (a LEAD + its control)
     t += daily_1229_tags(c, sports)                          # 12/29 DAILY: the hockey small favorite vs a second-night team off a big win (a LEAD)
     t += daily_1230_tags(c, sports)                          # 12/30 DAILY: the 1u hockey favorite play whose only reason is "the stronger team" (a LEAD + its control)
+    t += daily_1231_tags(c, sports)                          # 12/31 DAILY: the NBA favorite play by "sharp money", the road dog at a read of 3 by its ratings part (two LEADS + their other halves)
     t += daily_1119_tags(c, sports)                          # 11/19 daily studies: the NHL dog off a wire-to-wire win vs
     #                                                          a team that never led, the hoops two-scorer dog (two LEADS)
     return t + sharp
@@ -931,6 +932,53 @@ def daily_1230_tags(c, sports):
         if not rs or c.get("w_p") is None or c.get("trap") or not sports.value_edge_ok(c) or not sports.good(dict(c)):
             return []
         return [NHL_FAV_PLAY_STRONGER_ONLY_TAG if rs == [STRONGER] else NHL_FAV_PLAY_OTHER_TAG]
+    except Exception:                                        # noqa: BLE001 - a tag never breaks the tracker
+        pass
+    return []
+
+
+DAILY_1231_FROM = "2027-01-01"   # 🏀 12/31 daily studies S1 / S6 (results/studies/daily_1231/s_today.py - the 12/28 rigs on
+#   today's code, the close; the day's board: Nuggets -130 1u, the NBA favorite play, "sharp money moving this way" its
+#   one named reason; Marquette +118 ½u, the college hoops road dog at a read of 3 - the ratings 2, the studies 2, a
+#   knowledge fact -1; the day before, Lindenwood +206 ½u at a read of 3 made of the studies alone, lost). TWO LEADS,
+#   EACH WITH ITS OTHER HALF, NEVER READ BY THE BOARD. (S1) THE NBA FAVORITE PLAY BY "SHARP MONEY": the play with that
+#   reason on it 30-6 (7-2 alone, 23-4 beside another reason - a price-matched set as good 0 of 2,000), without it
+#   104-68, +4.5% - but the reason exists on the rig only from 2023 (ESPN's open), where the play without it is 22-12,
+#   and the rig's line move runs open -> CLOSE while the live one stops at 8 AM: 36 plays in one half, a lead. (S6) THE
+#   ROAD DOG AT A READ OF 3 BY WHAT THE READ IS MADE OF: the ratings back the dog (the read's ratings part 1+) 11-7,
+#   +29.9% (2024-25 2-5 / 2025-27 9-2); the studies alone (ratings part 0) 10-20, -9.3% (5-8 / 5-12, a price-matched
+#   set as bad 446 of 2,000) - 48 plays, the halves of the whole slot flip on the same cut (the ratings-backed 14-18
+#   then 39-27, the studies-alone 16-15 then 12-21): a lead that splits the ½u road-3 play's own judge (40 graded,
+#   under -5% = the road gate back to 4; live 2-5 at 7). 72 cells were read that day. None = the tags stop logging.
+NBA_FAV_PLAY_SHARP_TAG = "NBA favorite play's pool, 'sharp money' a named reason (a LEAD)"
+NBA_FAV_PLAY_NO_SHARP_TAG = "NBA favorite play's pool, no 'sharp money' reason (the lead's control)"
+#   Judge the pair at 30 graded on the first line: 10+ points of ROI over the control = a Fable sizing read of the play;
+#   at or under the control = closed.
+NCAAB_ROAD3_RATINGS_TAG = "college hoops true road dog at a read of 3, the ratings back it (a LEAD)"
+NCAAB_ROAD3_STUDIES_TAG = "college hoops true road dog at a read of 3, the studies alone (the lead's other half)"
+#   Read both lines when the road-3 play's own tag reaches its 40: the studies-alone line under -5% with the ratings
+#   line over 0 = the five checks for a road gate of 3 that asks the ratings part; anything else = closed.
+SHARP_SAID = "sharp money"
+
+
+def daily_1231_tags(c, sports):
+    """12/31 daily studies: two leads, each with its other half - the NBA favorite play's pool (a favorite -150..-101
+    a favorite-study weight backs, a real play) by whether "sharp money" is a named reason, and the college hoops true
+    road dog at a read of 3 (the ½u road-3 play's cell) by whether the read's ratings part is behind it."""
+    try:
+        if not DAILY_1231_FROM or (sports.pt_day(c) or "") < DAILY_1231_FROM or c.get("market", "ml") != "ml":
+            return []
+        lg, o = c.get("league"), c.get("odds") or 0
+        if lg == "nba" and -150 <= o <= -101:
+            w = c.get("nba_fav_w") or {}
+            rs = [str(r) for r in c.get("reasons") or []]
+            if (not w or sum(w.values()) <= 0 or not rs or c.get("trap") or sports.fighting(c) or sports.nba_week_one(c)
+                    or not sports.good(dict(c))):
+                return []
+            return [NBA_FAV_PLAY_SHARP_TAG if any(SHARP_SAID in r for r in rs) else NBA_FAV_PLAY_NO_SHARP_TAG]
+        if lg == "ncaab" and road_dog_read_3(c, sports):
+            rt = (c.get("dog_read_parts") or {}).get("ratings") or 0
+            return [NCAAB_ROAD3_RATINGS_TAG if rt > 0 else NCAAB_ROAD3_STUDIES_TAG]
     except Exception:                                        # noqa: BLE001 - a tag never breaks the tracker
         pass
     return []
