@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-31T23:38Z",
+ "updated": "2026-12-31T23:55Z",
  "games": [
   {
    "id": "ncaaf:401874429",
@@ -713,8 +713,8 @@
    "away": "MTSU",
    "home": "Jax State",
    "h1": null,
-   "why": "started",
-   "done": false,
+   "why": "final",
+   "done": true,
    "board": null,
    "lean": null
   },
@@ -883,31 +883,27 @@
    "id": "ncaaf:401874431",
    "league": "ncaaf",
    "emoji": "\ud83c\udfc8",
-   "h1": {
-    "team": "Missouri",
-    "p": 0.553,
-    "tie": 0.033,
-    "name": "1st half"
-   },
    "sport": "College Football",
    "season": "playoffs",
    "start": "2027-01-01T00:30Z",
    "away": "Baylor",
    "home": "Missouri",
+   "h1": null,
    "why": "on_board",
+   "done": false,
    "board": "lock",
    "lean": {
     "team": "Missouri",
     "opp": "Baylor",
     "market": "ml",
     "line": null,
-    "odds": -175,
-    "p": 0.584,
-    "win_p": 0.584,
+    "odds": -142,
+    "p": 0.566,
+    "win_p": 0.566,
     "reasons": [
-     "the stronger team",
-     "sharp money moving this way"
-    ]
+     "the stronger team"
+    ],
+    "result": null
    }
   },
   {
@@ -1083,9 +1079,9 @@
     "team": "Tennessee St",
     "opp": "S Indiana",
     "market": "spread",
-    "line": -8.5,
-    "odds": -116,
-    "p": 0.504,
+    "line": -9.5,
+    "odds": -103,
+    "p": 0.502,
     "win_p": 0.814,
     "reasons": [
      "the stronger team",
