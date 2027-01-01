@@ -1,10 +1,8 @@
 {
- "at": "2027-01-01T00:28Z",
- "bad_cards": 1,
- "by_class": {
-  "short": 1
- },
- "cards": 3,
+ "at": "2027-01-01T01:34Z",
+ "bad_cards": 0,
+ "by_class": {},
+ "cards": 1,
  "double_check": {
   "cards": 3,
   "claims": 13,
@@ -26,39 +24,20 @@
   "waiting": [],
   "wrong": []
  },
- "lines": 21,
- "problems": [
-  {
-   "class": "short",
-   "date": "2026-12-31",
-   "kind": "lock",
-   "league": "ncaaf",
-   "line": "",
-   "team": "Missouri",
-   "why": "a short card: 5 fact lines on a unit play, the floor is 6 - the engine holds no more facts for this side (a new season, a team we don't fully see, or a side with little going for it but the price)"
-  }
- ],
+ "lines": 9,
+ "problems": [],
  "quality": {
-  "avg_facts": 3.7,
-  "cards": 3,
-  "cards_that_say_why": 2,
-  "matchup_lines": 2,
+  "avg_facts": 6.0,
+  "cards": 1,
+  "cards_that_say_why": 1,
+  "matchup_lines": 1,
   "no_why": [],
   "reason_lines": 2,
   "score": 100,
-  "short": [
-   {
-    "date": "2026-12-31",
-    "facts": 5,
-    "floor": 6,
-    "league": "ncaaf",
-    "team": "Missouri",
-    "why": "the engine holds no more facts for this side (a new season, a team we don't fully see, or a side with little going for it but the price)"
-   }
-  ],
+  "short": [],
   "shown": {},
   "thin": 0,
-  "under_floor": 1,
+  "under_floor": 0,
   "worst": [],
   "written": {}
  },

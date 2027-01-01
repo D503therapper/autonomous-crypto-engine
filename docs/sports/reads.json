@@ -1,5 +1,5 @@
 {
- "updated": "2027-01-01T01:31Z",
+ "updated": "2027-01-01T01:33Z",
  "games": [
   {
    "id": "ncaaf:401874429",
@@ -1195,7 +1195,7 @@
    "emoji": "\ud83c\udfc0",
    "h1": {
     "team": "Quinnipiac",
-    "p": 0.587,
+    "p": 0.575,
     "tie": 0.042,
     "name": "1st half"
    },
@@ -1211,9 +1211,9 @@
     "opp": "Saint Peter's",
     "market": "ml",
     "line": null,
-    "odds": -179,
-    "p": 0.642,
-    "win_p": 0.642,
+    "odds": -168,
+    "p": 0.627,
+    "win_p": 0.627,
     "reasons": [
      "the stronger team"
     ]
@@ -1419,7 +1419,7 @@
     "opp": "Belmont",
     "market": "ml",
     "line": null,
-    "odds": -118,
+    "odds": -113,
     "p": 0.506,
     "win_p": 0.506,
     "reasons": [
@@ -1467,7 +1467,7 @@
    "emoji": "\ud83c\udfc0",
    "h1": {
     "team": "Fairfield",
-    "p": 0.729,
+    "p": 0.735,
     "tie": 0.035,
     "name": "1st half"
    },
@@ -1485,7 +1485,7 @@
     "line": 9.5,
     "odds": -107,
     "p": 0.503,
-    "win_p": 0.189,
+    "win_p": 0.183,
     "reasons": []
    }
   },
@@ -1495,7 +1495,7 @@
    "emoji": "\ud83c\udfc8",
    "h1": {
     "team": "Texas",
-    "p": 0.57,
+    "p": 0.571,
     "tie": 0.033,
     "name": "1st half"
    },
@@ -1512,8 +1512,8 @@
     "market": "ml",
     "line": null,
     "odds": -175,
-    "p": 0.581,
-    "win_p": 0.581,
+    "p": 0.582,
+    "win_p": 0.582,
     "reasons": [
      "rolling off a blowout win"
     ]
@@ -1546,6 +1546,38 @@
     "win_p": 0.858,
     "reasons": [
      "the stronger team"
+    ]
+   }
+  },
+  {
+   "id": "nba:401910240",
+   "league": "nba",
+   "emoji": "\ud83c\udfc0",
+   "h1": {
+    "team": "Celtics",
+    "p": 0.632,
+    "tie": 0.034,
+    "name": "1st half"
+   },
+   "sport": "NBA",
+   "season": "regular season",
+   "start": "2027-01-02T02:30Z",
+   "away": "Celtics",
+   "home": "Jazz",
+   "why": "tight",
+   "board": null,
+   "lean": {
+    "team": "Celtics",
+    "opp": "Jazz",
+    "market": "ml",
+    "line": null,
+    "odds": -285,
+    "p": 0.721,
+    "win_p": 0.721,
+    "reasons": [
+     "the stronger team",
+     "rolling off a blowout win",
+     "wins inside - the glass / few 3s (beat its price 3 of 3 seasons)"
     ]
    }
   }
