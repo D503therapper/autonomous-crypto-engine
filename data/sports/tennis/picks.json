@@ -6089,5 +6089,165 @@
    "atp": null,
    "wta": null
   }
+ },
+ {
+  "date": "2027-01-01",
+  "posted": "2027-01-01T16:00Z",
+  "picks": [
+   {
+    "id": "atp:189010:2",
+    "match": "atp:189010",
+    "side": 2,
+    "player": "SoonWoo Kwon",
+    "opp": "Henrique Rocha",
+    "tour": "atp",
+    "odds": -195,
+    "p": 0.6321695760598504,
+    "edge": -0.043640897755610975,
+    "start": "2027-01-02T00:00Z",
+    "tourney": "Brisbane International presented by ANZ",
+    "market": "ml",
+    "hcp": null,
+    "ml": -195,
+    "round": "Qualifying 1st Round",
+    "surface": "hard",
+    "bo": 3,
+    "value": false,
+    "mkt": 0.6321695760598504,
+    "own": 0.6440874551198326,
+    "angle": false,
+    "result": null,
+    "breakdown": [
+     "\ud83c\udfbe Kwon is a tier above Rocha and it ain't close. Big price, but he wins this.",
+     "\ud83d\udfeb Hard court ain't Rocha's thing. Wrong surface, wrong matchup.",
+     "\ud83d\udd25 Recent results are all Kwon.",
+     "\u2705 Where we land: Kwon ML (-195). No fighting the book here, 63% to cash."
+    ],
+    "bv": 19,
+    "vk": [
+     "t_mf:64",
+     "t_surf_opp:9",
+     "t_form:9",
+     "t_bl:20"
+    ]
+   },
+   {
+    "id": "wta:188962:2",
+    "match": "wta:188962",
+    "side": 2,
+    "player": "Maria Timofeeva",
+    "opp": "Jil Teichmann",
+    "tour": "wta",
+    "odds": -195,
+    "p": 0.6321695760598504,
+    "edge": -0.043640897755610975,
+    "start": "2027-01-02T03:00Z",
+    "tourney": "Brisbane International presented by ANZ",
+    "market": "ml",
+    "hcp": null,
+    "ml": -195,
+    "round": "Qualifying Final",
+    "surface": "hard",
+    "bo": 3,
+    "value": false,
+    "mkt": 0.6321695760598504,
+    "own": 0.6131850740054265,
+    "angle": false,
+    "result": null,
+    "breakdown": [
+     "\ud83c\udfbe Timofeeva is too much for Teichmann. The better player comes out on top.",
+     "\u2705 Sum it up: Timofeeva ML at -195. 63% to hit, and we ain't fighting the line."
+    ],
+    "bv": 19,
+    "vk": [
+     "t_mf:6",
+     "t_bl:0"
+    ]
+   },
+   {
+    "id": "wta:188963:2",
+    "match": "wta:188963",
+    "side": 2,
+    "player": "Zhang Shuai",
+    "opp": "Elizara Yaneva",
+    "tour": "wta",
+    "odds": -185,
+    "p": 0.6233894945490583,
+    "edge": -0.039643211100099274,
+    "start": "2027-01-02T03:00Z",
+    "tourney": "Brisbane International presented by ANZ",
+    "market": "ml",
+    "hcp": null,
+    "ml": -185,
+    "round": "Qualifying Final",
+    "surface": "hard",
+    "bo": 3,
+    "value": false,
+    "mkt": 0.6233894945490583,
+    "own": 0.6446888790646464,
+    "angle": false,
+    "result": null,
+    "breakdown": [
+     "\ud83c\udfbe Zhang Shuai is on a different level than Yaneva. Pay the price, collect.",
+     "\ud83d\udfeb Hard court is her playground.",
+     "\u2705 The play: Zhang Shuai ML (-185). 62% to cash \u2014 done deal."
+    ],
+    "bv": 19,
+    "vk": [
+     "t_mf:9",
+     "t_surf:5",
+     "t_bl:2"
+    ]
+   },
+   {
+    "id": "wta:188960:2",
+    "match": "wta:188960",
+    "side": 2,
+    "player": "Rebecca Sramkova",
+    "opp": "Lucia Bronzetti",
+    "tour": "wta",
+    "odds": -180,
+    "p": 0.6164383561643836,
+    "edge": -0.041095890410958846,
+    "start": "2027-01-02T01:30Z",
+    "tourney": "Brisbane International presented by ANZ",
+    "market": "ml",
+    "hcp": null,
+    "ml": -180,
+    "round": "Qualifying Final",
+    "surface": "hard",
+    "bo": 3,
+    "value": false,
+    "mkt": 0.6164383561643836,
+    "own": 0.6114086399280072,
+    "angle": false,
+    "result": null,
+    "breakdown": [
+     "\ud83c\udfbe Not much to it: Sramkova takes it. Our math has it 62%.",
+     "\ud83c\udd9a Bronzetti has seen this movie before \u2014 lost to Sramkova last time already.",
+     "\u2705 Final word: 62% to hit on Sramkova ML (-180)."
+    ],
+    "bv": 19,
+    "vk": [
+     "t_mf:4",
+     "t_h2h:11",
+     "t_bl:9"
+    ]
+   }
+  ],
+  "parlays": {
+   "atp": null,
+   "wta": {
+    "legs": [
+     "wta:188962:2",
+     "wta:188963:2",
+     "wta:188960:2"
+    ],
+    "dec": 3.6253,
+    "american": 263,
+    "status": "open",
+    "tour": "wta"
+   }
+  }
  }
 ]
