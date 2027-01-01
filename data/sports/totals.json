@@ -123,61 +123,61 @@
   }
  },
  "nba": {
-  "games": 10618,
+  "games": 10626,
   "grade": {
    "all": {
-    "hit": 0.5003,
-    "low80": 0.4895,
-    "n": 3540,
-    "roi": -0.0444
+    "hit": 0.5011,
+    "low80": 0.4904,
+    "n": 3542,
+    "roi": -0.0428
    },
    "top10": {
-    "hit": 0.5,
-    "low80": 0.4659,
+    "hit": 0.4859,
+    "low80": 0.4518,
     "n": 354,
-    "roi": -0.0449
+    "roi": -0.0719
    },
    "top20": {
-    "hit": 0.5198,
-    "low80": 0.4957,
+    "hit": 0.5113,
+    "low80": 0.4872,
     "n": 708,
-    "roi": -0.0072
+    "roi": -0.0233
    },
    "top30": {
-    "hit": 0.5132,
-    "low80": 0.4935,
+    "hit": 0.5104,
+    "low80": 0.4907,
     "n": 1062,
-    "roi": -0.0198
+    "roi": -0.025
    }
   },
-  "hit_all": 0.5003,
-  "hit_top": 0.5132,
-  "intercept": 0.01168,
+  "hit_all": 0.5011,
+  "hit_top": 0.5104,
+  "intercept": 0.0128,
   "kept": [
    "lg_trend",
    "b2b"
   ],
-  "ll_test_base": 0.69312,
-  "ll_test_kept": 0.69345,
-  "ll_val_base": 0.6932,
-  "ll_val_kept": 0.69254,
+  "ll_test_base": 0.69313,
+  "ll_test_kept": 0.6935,
+  "ll_val_base": 0.69323,
+  "ll_val_kept": 0.69252,
   "n_top": 1062,
   "norm": {
    "b2b": [
-    0.30947,
-    0.54407
+    0.30952,
+    0.5442
    ],
    "lg_trend": [
-    0.39175,
-    1.41877
+    0.39123,
+    1.41837
    ]
   },
   "proven": false,
-  "roi_top": -0.0198,
+  "roi_top": -0.025,
   "screen": {
    "b2b": {
     "gain": 0.00031,
-    "ll": 0.69289
+    "ll": 0.69292
    },
    "cold": {
     "ll": null,
@@ -188,8 +188,8 @@
     "note": "no data"
    },
    "form": {
-    "gain": -0.0002,
-    "ll": 0.69341
+    "gain": -0.00015,
+    "ll": 0.69339
    },
    "inj": {
     "ll": null,
@@ -200,20 +200,20 @@
     "note": "no data"
    },
    "lg_trend": {
-    "gain": 0.00033,
-    "ll": 0.69287
+    "gain": 0.00038,
+    "ll": 0.69285
    },
    "ou_away": {
-    "gain": -3e-05,
-    "ll": 0.69323
+    "gain": -2e-05,
+    "ll": 0.69326
    },
    "ou_home": {
-    "gain": -0.00033,
-    "ll": 0.69354
+    "gain": -0.00036,
+    "ll": 0.69359
    },
    "park": {
-    "gain": -0.00076,
-    "ll": 0.69397
+    "gain": -0.00073,
+    "ll": 0.69396
    },
    "public": {
     "ll": null,
@@ -225,19 +225,19 @@
    },
    "rest": {
     "gain": 4e-05,
-    "ll": 0.69316
+    "ll": 0.69319
    },
    "starter": {
     "ll": null,
     "note": "no data"
    },
    "thin_air": {
-    "gain": -0.00015,
-    "ll": 0.69335
+    "gain": -0.00014,
+    "ll": 0.69337
    },
    "travel": {
-    "gain": -9e-05,
-    "ll": 0.69329
+    "gain": -7e-05,
+    "ll": 0.6933
    },
    "wind": {
     "ll": null,
@@ -245,73 +245,73 @@
    }
   },
   "test_from": "2024-03-03",
-  "test_games": 3540,
+  "test_games": 3542,
   "weights": {
-   "b2b": 0.01976,
-   "lg_trend": 0.03114
+   "b2b": 0.02012,
+   "lg_trend": 0.0306
   }
  },
  "ncaab": {
-  "games": 31332,
+  "games": 31355,
   "grade": {
    "all": {
-    "hit": 0.5079,
-    "low80": 0.5016,
-    "n": 10444,
-    "roi": -0.0307
+    "hit": 0.5087,
+    "low80": 0.5024,
+    "n": 10452,
+    "roi": -0.0291
    },
    "top10": {
-    "hit": 0.5297,
-    "low80": 0.5099,
-    "n": 1044,
-    "roi": 0.01
+    "hit": 0.5273,
+    "low80": 0.5075,
+    "n": 1045,
+    "roi": 0.0053
    },
    "top20": {
-    "hit": 0.5273,
-    "low80": 0.5133,
-    "n": 2088,
-    "roi": 0.0055
+    "hit": 0.5249,
+    "low80": 0.5109,
+    "n": 2090,
+    "roi": 0.0008
    },
    "top30": {
-    "hit": 0.5193,
-    "low80": 0.5079,
-    "n": 3133,
-    "roi": -0.0094
+    "hit": 0.518,
+    "low80": 0.5066,
+    "n": 3135,
+    "roi": -0.0119
    }
   },
-  "hit_all": 0.5079,
-  "hit_top": 0.5193,
-  "intercept": 0.00899,
+  "hit_all": 0.5087,
+  "hit_top": 0.518,
+  "intercept": 0.00903,
   "kept": [
    "lg_trend",
    "thin_air",
    "ou_away"
   ],
-  "ll_test_base": 0.69314,
-  "ll_test_kept": 0.69279,
+  "ll_test_base": 0.69315,
+  "ll_test_kept": 0.69281,
   "ll_val_base": 0.69326,
-  "ll_val_kept": 0.69243,
-  "n_top": 3133,
+  "ll_val_kept": 0.69239,
+  "n_top": 3135,
   "norm": {
    "lg_trend": [
-    0.6342,
-    1.39899
+    0.63351,
+    1.39871
    ],
    "ou_away": [
-    0.43347,
-    5.54699
+    0.43417,
+    5.54652
    ],
    "thin_air": [
-    0.03148,
+    0.0315,
     0.14177
    ]
   },
   "proven": false,
-  "roi_top": -0.0094,
+  "roi_top": -0.0119,
   "screen": {
    "b2b": {
     "gain": 3e-05,
-    "ll": 0.69322
+    "ll": 0.69323
    },
    "cold": {
     "ll": null,
@@ -323,7 +323,7 @@
    },
    "form": {
     "gain": -0.00114,
-    "ll": 0.69439
+    "ll": 0.69441
    },
    "inj": {
     "ll": null,
@@ -334,20 +334,20 @@
     "note": "no data"
    },
    "lg_trend": {
-    "gain": 0.0004,
-    "ll": 0.69285
+    "gain": 0.00041,
+    "ll": 0.69286
    },
    "ou_away": {
-    "gain": 0.00014,
+    "gain": 0.00015,
     "ll": 0.69311
    },
    "ou_home": {
-    "gain": -4e-05,
-    "ll": 0.6933
+    "gain": -5e-05,
+    "ll": 0.69331
    },
    "park": {
-    "gain": 0.00025,
-    "ll": 0.69301
+    "gain": 0.00024,
+    "ll": 0.69302
    },
    "public": {
     "ll": null,
@@ -359,18 +359,18 @@
    },
    "rest": {
     "gain": 1e-05,
-    "ll": 0.69325
+    "ll": 0.69326
    },
    "starter": {
     "ll": null,
     "note": "no data"
    },
    "thin_air": {
-    "gain": 0.00031,
-    "ll": 0.69294
+    "gain": 0.00035,
+    "ll": 0.69291
    },
    "travel": {
-    "gain": -0.00012,
+    "gain": -0.00011,
     "ll": 0.69337
    },
    "wind": {
@@ -379,75 +379,221 @@
    }
   },
   "test_from": "2024-02-29",
-  "test_games": 10444,
+  "test_games": 10452,
   "weights": {
-   "lg_trend": 0.02898,
-   "ou_away": 0.02091,
-   "thin_air": 0.07436
+   "lg_trend": 0.02895,
+   "ou_away": 0.02085,
+   "thin_air": 0.07396
   }
  },
  "ncaaf": {
-  "games": 6167,
+  "games": 6170,
   "grade": {
    "all": {
-    "hit": 0.4956,
-    "low80": 0.4815,
-    "n": 2056,
-    "roi": -0.0547
+    "hit": 0.4968,
+    "low80": 0.4827,
+    "n": 2057,
+    "roi": -0.0523
    },
    "top10": {
     "hit": 0.4878,
     "low80": 0.4431,
     "n": 205,
-    "roi": -0.0695
+    "roi": -0.0694
    },
    "top20": {
     "hit": 0.5085,
     "low80": 0.4769,
     "n": 411,
-    "roi": -0.03
+    "roi": -0.0302
    },
    "top30": {
-    "hit": 0.5097,
-    "low80": 0.4839,
-    "n": 616,
-    "roi": -0.0275
+    "hit": 0.5122,
+    "low80": 0.4864,
+    "n": 617,
+    "roi": -0.023
    }
   },
-  "hit_all": 0.4956,
-  "hit_top": 0.5097,
-  "intercept": -0.00958,
+  "hit_all": 0.4968,
+  "hit_top": 0.5122,
+  "intercept": -0.0099,
   "kept": [
    "wind",
    "travel",
    "form",
    "ou_home"
   ],
-  "ll_test_base": 0.69352,
-  "ll_test_kept": 0.69331,
-  "ll_val_base": 0.69536,
-  "ll_val_kept": 0.69396,
-  "n_top": 616,
+  "ll_test_base": 0.69348,
+  "ll_test_kept": 0.69324,
+  "ll_val_base": 0.69548,
+  "ll_val_kept": 0.6941,
+  "n_top": 617,
   "norm": {
    "form": [
-    0.92196,
-    4.37438
+    0.92012,
+    4.37901
    ],
    "ou_home": [
-    0.53762,
-    5.70834
+    0.53707,
+    5.70727
    ],
    "travel": [
-    0.54078,
-    0.82245
+    0.54068,
+    0.82233
    ],
    "wind": [
-    9.85893,
-    4.49978
+    9.85543,
+    4.50224
    ]
   },
   "proven": false,
-  "roi_top": -0.0275,
+  "roi_top": -0.023,
+  "screen": {
+   "b2b": {
+    "ll": null,
+    "note": "no data"
+   },
+   "cold": {
+    "gain": 2e-05,
+    "ll": 0.69547
+   },
+   "drama": {
+    "ll": null,
+    "note": "no data"
+   },
+   "form": {
+    "gain": 0.00019,
+    "ll": 0.69529
+   },
+   "inj": {
+    "ll": null,
+    "note": "no data"
+   },
+   "inj_vs_usual": {
+    "ll": null,
+    "note": "no data"
+   },
+   "lg_trend": {
+    "gain": -7e-05,
+    "ll": 0.69555
+   },
+   "ou_away": {
+    "gain": -0.0003,
+    "ll": 0.69578
+   },
+   "ou_home": {
+    "gain": 0.00018,
+    "ll": 0.6953
+   },
+   "park": {
+    "gain": -4e-05,
+    "ll": 0.69552
+   },
+   "public": {
+    "ll": null,
+    "note": "no data"
+   },
+   "rain": {
+    "gain": -0.00121,
+    "ll": 0.69669
+   },
+   "rest": {
+    "gain": -0.00045,
+    "ll": 0.69593
+   },
+   "starter": {
+    "ll": null,
+    "note": "no data"
+   },
+   "thin_air": {
+    "gain": -0.00017,
+    "ll": 0.69565
+   },
+   "travel": {
+    "gain": 0.00034,
+    "ll": 0.69514
+   },
+   "wind": {
+    "gain": 0.00057,
+    "ll": 0.69491
+   }
+  },
+  "test_from": "2024-09-14",
+  "test_games": 2057,
+  "weights": {
+   "form": 0.03542,
+   "ou_home": -0.00468,
+   "travel": -0.04501,
+   "wind": -0.04065
+  }
+ },
+ "nfl": {
+  "games": 2433,
+  "grade": {
+   "all": {
+    "hit": 0.5055,
+    "low80": 0.483,
+    "n": 811,
+    "roi": -0.0348
+   },
+   "top10": {
+    "hit": 0.5309,
+    "low80": 0.4598,
+    "n": 81,
+    "roi": 0.0131
+   },
+   "top20": {
+    "hit": 0.5185,
+    "low80": 0.4682,
+    "n": 162,
+    "roi": -0.0099
+   },
+   "top30": {
+    "hit": 0.5473,
+    "low80": 0.5064,
+    "n": 243,
+    "roi": 0.0458
+   }
+  },
+  "hit_all": 0.5055,
+  "hit_top": 0.5473,
+  "intercept": -0.04485,
+  "kept": [
+   "wind",
+   "rain",
+   "rest",
+   "travel",
+   "ou_away"
+  ],
+  "ll_test_base": 0.69791,
+  "ll_test_kept": 0.69539,
+  "ll_val_base": 0.69023,
+  "ll_val_kept": 0.67574,
+  "n_top": 243,
+  "norm": {
+   "ou_away": [
+    0.77523,
+    4.44215
+   ],
+   "rain": [
+    2.26667,
+    6.2993
+   ],
+   "rest": [
+    6.7022,
+    0.67785
+   ],
+   "travel": [
+    1.03905,
+    1.21629
+   ],
+   "wind": [
+    8.22647,
+    6.37157
+   ]
+  },
+  "proven": true,
+  "roi_top": 0.0458,
   "screen": {
    "b2b": {
     "ll": null,
@@ -455,270 +601,130 @@
    },
    "cold": {
     "gain": 3e-05,
-    "ll": 0.69533
-   },
-   "drama": {
-    "ll": null,
-    "note": "no data"
-   },
-   "form": {
-    "gain": 0.0002,
-    "ll": 0.69515
-   },
-   "inj": {
-    "ll": null,
-    "note": "no data"
-   },
-   "inj_vs_usual": {
-    "ll": null,
-    "note": "no data"
-   },
-   "lg_trend": {
-    "gain": -9e-05,
-    "ll": 0.69544
-   },
-   "ou_away": {
-    "gain": -0.00032,
-    "ll": 0.69567
-   },
-   "ou_home": {
-    "gain": 0.00018,
-    "ll": 0.69518
-   },
-   "park": {
-    "gain": -6e-05,
-    "ll": 0.69542
-   },
-   "public": {
-    "ll": null,
-    "note": "no data"
-   },
-   "rain": {
-    "gain": -0.00103,
-    "ll": 0.69638
-   },
-   "rest": {
-    "gain": -0.00047,
-    "ll": 0.69582
-   },
-   "starter": {
-    "ll": null,
-    "note": "no data"
-   },
-   "thin_air": {
-    "gain": -0.00018,
-    "ll": 0.69553
-   },
-   "travel": {
-    "gain": 0.00036,
-    "ll": 0.69499
-   },
-   "wind": {
-    "gain": 0.00057,
-    "ll": 0.69478
-   }
-  },
-  "test_from": "2024-09-14",
-  "test_games": 2056,
-  "weights": {
-   "form": 0.03395,
-   "ou_home": -0.00521,
-   "travel": -0.04484,
-   "wind": -0.04058
-  }
- },
- "nfl": {
-  "games": 2432,
-  "grade": {
-   "all": {
-    "hit": 0.5129,
-    "low80": 0.4905,
-    "n": 811,
-    "roi": -0.0207
-   },
-   "top10": {
-    "hit": 0.5556,
-    "low80": 0.4848,
-    "n": 81,
-    "roi": 0.0597
-   },
-   "top20": {
-    "hit": 0.5062,
-    "low80": 0.4558,
-    "n": 162,
-    "roi": -0.0336
-   },
-   "top30": {
-    "hit": 0.5185,
-    "low80": 0.4774,
-    "n": 243,
-    "roi": -0.0095
-   }
-  },
-  "hit_all": 0.5129,
-  "hit_top": 0.5185,
-  "intercept": -0.04534,
-  "kept": [
-   "wind",
-   "rain",
-   "rest",
-   "travel"
-  ],
-  "ll_test_base": 0.6977,
-  "ll_test_kept": 0.69515,
-  "ll_val_base": 0.69045,
-  "ll_val_kept": 0.67609,
-  "n_top": 243,
-  "norm": {
-   "rain": [
-    2.2676,
-    6.30043
-   ],
-   "rest": [
-    6.70301,
-    0.67681
-   ],
-   "travel": [
-    1.03947,
-    1.21636
-   ],
-   "wind": [
-    8.22697,
-    6.37283
-   ]
-  },
-  "proven": false,
-  "roi_top": -0.0095,
-  "screen": {
-   "b2b": {
-    "ll": null,
-    "note": "no data"
-   },
-   "cold": {
-    "gain": 2e-05,
-    "ll": 0.69043
-   },
-   "drama": {
-    "ll": null,
-    "note": "no data"
-   },
-   "form": {
-    "gain": 6e-05,
-    "ll": 0.69039
-   },
-   "inj": {
-    "ll": null,
-    "note": "no data"
-   },
-   "inj_vs_usual": {
-    "ll": null,
-    "note": "no data"
-   },
-   "lg_trend": {
-    "gain": 2e-05,
-    "ll": 0.69043
-   },
-   "ou_away": {
-    "gain": 0.0001,
-    "ll": 0.69035
-   },
-   "ou_home": {
-    "gain": -0.00205,
-    "ll": 0.6925
-   },
-   "park": {
-    "gain": -0.00249,
-    "ll": 0.69294
-   },
-   "public": {
-    "ll": null,
-    "note": "no data"
-   },
-   "rain": {
-    "gain": 0.00665,
-    "ll": 0.6838
-   },
-   "rest": {
-    "gain": 0.0012,
-    "ll": 0.68925
-   },
-   "starter": {
-    "ll": null,
-    "note": "no data"
-   },
-   "thin_air": {
-    "gain": -0.00451,
-    "ll": 0.69496
-   },
-   "travel": {
-    "gain": 0.00025,
     "ll": 0.6902
    },
+   "drama": {
+    "ll": null,
+    "note": "no data"
+   },
+   "form": {
+    "gain": -7e-05,
+    "ll": 0.6903
+   },
+   "inj": {
+    "ll": null,
+    "note": "no data"
+   },
+   "inj_vs_usual": {
+    "ll": null,
+    "note": "no data"
+   },
+   "lg_trend": {
+    "gain": 3e-05,
+    "ll": 0.6902
+   },
+   "ou_away": {
+    "gain": 0.00023,
+    "ll": 0.69
+   },
+   "ou_home": {
+    "gain": -0.00199,
+    "ll": 0.69222
+   },
+   "park": {
+    "gain": -0.00248,
+    "ll": 0.69271
+   },
+   "public": {
+    "ll": null,
+    "note": "no data"
+   },
+   "rain": {
+    "gain": 0.0067,
+    "ll": 0.68354
+   },
+   "rest": {
+    "gain": 0.00119,
+    "ll": 0.68904
+   },
+   "starter": {
+    "ll": null,
+    "note": "no data"
+   },
+   "thin_air": {
+    "gain": -0.00458,
+    "ll": 0.69481
+   },
+   "travel": {
+    "gain": 0.00028,
+    "ll": 0.68995
+   },
    "wind": {
-    "gain": 0.01067,
-    "ll": 0.67978
+    "gain": 0.01058,
+    "ll": 0.67965
    }
   },
   "test_from": "2024-01-21",
   "test_games": 811,
   "weights": {
-   "rain": -0.09333,
-   "rest": -0.017,
-   "travel": -0.04844,
-   "wind": -0.16682
+   "ou_away": -0.05783,
+   "rain": -0.09528,
+   "rest": -0.0189,
+   "travel": -0.05079,
+   "wind": -0.16471
   }
  },
  "nhl": {
-  "games": 10370,
+  "games": 10378,
   "grade": {
    "all": {
-    "hit": 0.4946,
-    "low80": 0.4838,
-    "n": 3457,
-    "roi": -0.0803
+    "hit": 0.4945,
+    "low80": 0.4836,
+    "n": 3460,
+    "roi": -0.0807
    },
    "top10": {
-    "hit": 0.4928,
-    "low80": 0.4583,
-    "n": 345,
-    "roi": -0.1081
+    "hit": 0.4971,
+    "low80": 0.4627,
+    "n": 346,
+    "roi": -0.0993
    },
    "top20": {
-    "hit": 0.4761,
-    "low80": 0.4518,
-    "n": 691,
-    "roi": -0.1354
+    "hit": 0.4769,
+    "low80": 0.4525,
+    "n": 692,
+    "roi": -0.1334
    },
    "top30": {
-    "hit": 0.4918,
-    "low80": 0.4719,
-    "n": 1037,
-    "roi": -0.1013
+    "hit": 0.4894,
+    "low80": 0.4695,
+    "n": 1038,
+    "roi": -0.106
    }
   },
-  "hit_all": 0.4946,
-  "hit_top": 0.4918,
-  "intercept": -0.00656,
+  "hit_all": 0.4945,
+  "hit_top": 0.4894,
+  "intercept": -0.00617,
   "kept": [
    "form"
   ],
-  "ll_test_base": 0.69317,
-  "ll_test_kept": 0.6946,
-  "ll_val_base": 0.69312,
-  "ll_val_kept": 0.69229,
-  "n_top": 1037,
+  "ll_test_base": 0.69316,
+  "ll_test_kept": 0.69465,
+  "ll_val_base": 0.69313,
+  "ll_val_kept": 0.69224,
+  "n_top": 1038,
   "norm": {
    "form": [
-    0.09261,
-    0.33632
+    0.09252,
+    0.33629
    ]
   },
   "proven": false,
-  "roi_top": -0.1013,
+  "roi_top": -0.106,
   "screen": {
    "b2b": {
     "gain": 1e-05,
-    "ll": 0.69311
+    "ll": 0.69312
    },
    "cold": {
     "ll": null,
@@ -729,8 +735,8 @@
     "note": "no data"
    },
    "form": {
-    "gain": 0.00084,
-    "ll": 0.69229
+    "gain": 0.00089,
+    "ll": 0.69224
    },
    "inj": {
     "ll": null,
@@ -741,19 +747,19 @@
     "note": "no data"
    },
    "lg_trend": {
-    "gain": -0.00026,
-    "ll": 0.69339
+    "gain": -0.00022,
+    "ll": 0.69335
    },
    "ou_away": {
-    "gain": -0.00018,
-    "ll": 0.69331
+    "gain": -0.00021,
+    "ll": 0.69334
    },
    "ou_home": {
-    "gain": -3e-05,
-    "ll": 0.69315
+    "gain": -4e-05,
+    "ll": 0.69317
    },
    "park": {
-    "gain": -0.00056,
+    "gain": -0.00055,
     "ll": 0.69368
    },
    "public": {
@@ -765,19 +771,19 @@
     "note": "no data"
    },
    "rest": {
-    "gain": -0.00043,
-    "ll": 0.69355
+    "gain": -0.00036,
+    "ll": 0.69349
    },
    "starter": {
-    "gain": -0.0001,
-    "ll": 0.69322
+    "gain": -0.00014,
+    "ll": 0.69326
    },
    "thin_air": {
     "gain": 4e-05,
     "ll": 0.69309
    },
    "travel": {
-    "gain": -0.00043,
+    "gain": -0.00042,
     "ll": 0.69355
    },
    "wind": {
@@ -785,10 +791,10 @@
     "note": "no data"
    }
   },
-  "test_from": "2024-04-22",
-  "test_games": 3457,
+  "test_from": "2024-04-23",
+  "test_games": 3460,
   "weights": {
-   "form": 0.02498
+   "form": 0.02433
   }
  }
 }

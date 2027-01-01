@@ -1,38 +1,38 @@
 {
  "all": {
-  "n": 245,
-  "beat": 95,
-  "same": 89,
-  "worse": 61,
-  "avg_pts": 0.39
+  "n": 250,
+  "beat": 98,
+  "same": 90,
+  "worse": 62,
+  "avg_pts": 0.43
  },
  "unit_plays": {
-  "n": 245,
-  "beat": 95,
-  "same": 89,
-  "worse": 61,
-  "avg_pts": 0.39
+  "n": 250,
+  "beat": 98,
+  "same": 90,
+  "worse": 62,
+  "avg_pts": 0.43
  },
  "by_kind": {
   "dog": {
-   "n": 50,
-   "beat": 15,
+   "n": 51,
+   "beat": 16,
    "same": 21,
    "worse": 14,
-   "avg_pts": 0.21
+   "avg_pts": 0.29
   },
   "lock": {
-   "n": 20,
-   "beat": 10,
+   "n": 21,
+   "beat": 11,
    "same": 4,
    "worse": 6,
-   "avg_pts": 0.66
+   "avg_pts": 0.87
   },
   "play": {
-   "n": 174,
-   "beat": 70,
-   "same": 63,
-   "worse": 41,
+   "n": 177,
+   "beat": 71,
+   "same": 64,
+   "worse": 42,
    "avg_pts": 0.42
   },
   "solo": {
@@ -52,25 +52,25 @@
    "avg_pts": 0.55
   },
   "nba": {
-   "n": 31,
+   "n": 32,
    "beat": 16,
    "same": 9,
-   "worse": 6,
-   "avg_pts": 0.75
+   "worse": 7,
+   "avg_pts": 0.69
   },
   "ncaab": {
-   "n": 65,
-   "beat": 27,
+   "n": 66,
+   "beat": 28,
    "same": 22,
    "worse": 16,
-   "avg_pts": 0.38
+   "avg_pts": 0.41
   },
   "ncaaf": {
-   "n": 46,
-   "beat": 11,
+   "n": 47,
+   "beat": 12,
    "same": 24,
    "worse": 11,
-   "avg_pts": 0.21
+   "avg_pts": 0.31
   },
   "nfl": {
    "n": 22,
@@ -80,11 +80,11 @@
    "avg_pts": 0.18
   },
   "nhl": {
-   "n": 79,
-   "beat": 31,
-   "same": 29,
+   "n": 81,
+   "beat": 32,
+   "same": 30,
    "worse": 19,
-   "avg_pts": 0.43
+   "avg_pts": 0.47
   }
  },
  "lock_by_size": {
@@ -103,11 +103,11 @@
    "avg_pts": 1.9
   },
   "2-4u": {
-   "n": 2,
-   "beat": 1,
+   "n": 3,
+   "beat": 2,
    "same": 1,
    "worse": 0,
-   "avg_pts": 2.75
+   "avg_pts": 3.5
   },
   "4u+": {
    "n": 1,
@@ -3853,6 +3853,76 @@
    "close": 206,
    "pts": 0.0,
    "units": 0.5,
+   "result": "lost"
+  },
+  {
+   "date": "2026-12-31",
+   "kind": "dog",
+   "lean": false,
+   "league": "nhl",
+   "team": "Rangers",
+   "market": "ml",
+   "line": null,
+   "odds": 136,
+   "close": 114,
+   "pts": 4.4,
+   "units": 0.5,
+   "result": "won"
+  },
+  {
+   "date": "2026-12-31",
+   "kind": "lock",
+   "lean": false,
+   "league": "ncaaf",
+   "team": "Missouri",
+   "market": "ml",
+   "line": null,
+   "odds": -142,
+   "close": -175,
+   "pts": 5.0,
+   "units": 2.0,
+   "result": "won"
+  },
+  {
+   "date": "2026-12-31",
+   "kind": "play",
+   "lean": false,
+   "league": "ncaab",
+   "team": "Marquette",
+   "market": "ml",
+   "line": null,
+   "odds": 118,
+   "close": 108,
+   "pts": 2.2,
+   "units": 0.5,
+   "result": "lost"
+  },
+  {
+   "date": "2026-12-31",
+   "kind": "play",
+   "lean": false,
+   "league": "nba",
+   "team": "Nuggets",
+   "market": "ml",
+   "line": null,
+   "odds": -130,
+   "close": -125,
+   "pts": -1.0,
+   "units": 1.0,
+   "result": "won"
+  },
+  {
+   "date": "2026-12-31",
+   "kind": "play",
+   "lean": false,
+   "league": "nhl",
+   "team": "Avalanche",
+   "market": "ml",
+   "line": null,
+   "odds": -135,
+   "close": -135,
+   "pts": 0.0,
+   "units": 1.0,
    "result": "lost"
   }
  ]
