@@ -1,16 +1,16 @@
 {
  "all": {
-  "n": 245,
-  "beat": 95,
+  "n": 247,
+  "beat": 96,
   "same": 89,
-  "worse": 61,
+  "worse": 62,
   "avg_pts": 0.39
  },
  "unit_plays": {
-  "n": 245,
-  "beat": 95,
+  "n": 247,
+  "beat": 96,
   "same": 89,
-  "worse": 61,
+  "worse": 62,
   "avg_pts": 0.39
  },
  "by_kind": {
@@ -29,10 +29,10 @@
    "avg_pts": 0.66
   },
   "play": {
-   "n": 174,
-   "beat": 70,
+   "n": 176,
+   "beat": 71,
    "same": 63,
-   "worse": 41,
+   "worse": 42,
    "avg_pts": 0.42
   },
   "solo": {
@@ -52,18 +52,18 @@
    "avg_pts": 0.55
   },
   "nba": {
-   "n": 31,
+   "n": 32,
    "beat": 16,
    "same": 9,
-   "worse": 6,
-   "avg_pts": 0.75
+   "worse": 7,
+   "avg_pts": 0.69
   },
   "ncaab": {
-   "n": 65,
-   "beat": 27,
+   "n": 66,
+   "beat": 28,
    "same": 22,
    "worse": 16,
-   "avg_pts": 0.38
+   "avg_pts": 0.41
   },
   "ncaaf": {
    "n": 46,
@@ -3854,6 +3854,34 @@
    "pts": 0.0,
    "units": 0.5,
    "result": "lost"
+  },
+  {
+   "date": "2026-12-31",
+   "kind": "play",
+   "lean": false,
+   "league": "ncaab",
+   "team": "Marquette",
+   "market": "ml",
+   "line": null,
+   "odds": 118,
+   "close": 108,
+   "pts": 2.2,
+   "units": 0.5,
+   "result": "lost"
+  },
+  {
+   "date": "2026-12-31",
+   "kind": "play",
+   "lean": false,
+   "league": "nba",
+   "team": "Nuggets",
+   "market": "ml",
+   "line": null,
+   "odds": -130,
+   "close": -125,
+   "pts": -1.0,
+   "units": 1.0,
+   "result": "won"
   }
  ]
 }
