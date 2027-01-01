@@ -61031,6 +61031,7 @@
     ],
     "day_game_me": false,
     "dec": 1.7407407407407407,
+    "decider": {},
     "dog_ctx": {
      "cw5": 0,
      "hits_top": false,
@@ -61057,6 +61058,10 @@
     "fbs_game": null,
     "fired_on": null,
     "first_timer": false,
+    "flow": {
+     "a": "0,1,0",
+     "h": "0,0,2"
+    },
     "form_state": [
      2.0,
      1,
@@ -61158,10 +61163,12 @@
      "Trent Miner": "out"
     },
     "rested_vs_b2b": false,
-    "result": null,
+    "result": "lost",
     "revenge": false,
     "road_opener": false,
+    "score": "Avalanche 1 @ Mammoth 2",
     "season_games": null,
+    "settled": "2027-01-01T02:06Z",
     "shelled": false,
     "side": "away",
     "sold": [],
@@ -61197,11 +61204,13 @@
   "midday": true,
   "nhl_fav_1u": true,
   "p_hit": 0.5663,
-  "pnl": 0.0,
+  "pnl": -100.0,
   "posted": "2026-12-31T22:03Z",
   "round": 1,
+  "settled": "2027-01-01T02:06Z",
   "stake": 100.0,
-  "status": "open",
-  "tier": "value"
+  "status": "lost",
+  "tier": "value",
+  "units": 1.0
  }
 ]
