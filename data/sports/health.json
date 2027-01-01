@@ -1,35 +1,36 @@
 {
- "at": "2027-01-01T04:53Z",
+ "at": "2027-01-01T05:40Z",
  "fixes": [],
- "problems": [
-  "live tennis scores: tennis Yaneva vs Wan: no points for 2659s",
-  "live tennis scores: tennis Kostovic vs Timofeeva: no points for 2444s",
-  "live tennis scores: tennis Kawa vs Teichmann: no points for 1763s"
- ],
+ "problems": [],
  "ok": [
-  "live watcher fresh (58s)",
+  "live watcher fresh (145s)",
   "every finished pick graded",
   "scores route up (200)",
   "question box answers",
-  "live tennis points + server: 3 of 3 live matches",
+  "live tennis points + server: 2 of 2 live matches",
   "card audit: 2 live cards, 10 lines - nothing false, outdated or senseless",
-  "double check: 2 injury / starter / price claims on 1 live cards - 2 confirmed by a second source, 0 single-sourced, 0 waiting on a game-day word",
+  "double check: 0 injury / starter / price claims on 0 live cards - 0 confirmed by a second source, 0 single-sourced, 0 waiting on a game-day word",
   "card quality: 100/100 on 2 live cards (bad lines the write-up put on them: 0, thin cards: 0, fact lines a card: 0.0, unit cards under the floor: 0)",
   "slate check: all 69 of today's games named, priced and looked at",
   "no failed workflows",
   "alerts: engine key works",
   "tennis live prices: 0 live lines, 0 fresh",
-  "all 2 backup sources answering",
+  "all 1 backup sources answering",
   "every live bet today saved",
   "every upcoming game has its real teams",
-  "studies ran 5h ago",
-  "simulator ran 5h ago",
-  "engine ran 54 min ago",
+  "studies ran 6h ago",
+  "simulator ran 6h ago",
+  "engine ran 36 min ago",
   "pacer running",
   "tennis slate on time",
   "main board up"
  ],
  "history": [
+  {
+   "at": "2027-01-01T05:40Z",
+   "fixes": [],
+   "problems": []
+  },
   {
    "at": "2027-01-01T04:53Z",
    "fixes": [],
@@ -489,11 +490,6 @@
     "double check: PRICE NOT CONFIRMED - Baylor card (2026-12-29): the price -110 - posted -37.5 (-110), Action Network's consensus line has -36.5 (-115)",
     "studies last ran 9h ago - restarted"
    ]
-  },
-  {
-   "at": "2026-12-29T15:32Z",
-   "fixes": [],
-   "problems": []
   }
  ]
 }
