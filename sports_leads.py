@@ -589,6 +589,7 @@ def tags(c, sports):
     t += daily_1229_tags(c, sports)                          # 12/29 DAILY: the hockey small favorite vs a second-night team off a big win (a LEAD)
     t += daily_1230_tags(c, sports)                          # 12/30 DAILY: the 1u hockey favorite play whose only reason is "the stronger team" (a LEAD + its control)
     t += daily_1231_tags(c, sports)                          # 12/31 DAILY: the NBA favorite play by "sharp money", the road dog at a read of 3 by its ratings part (two LEADS + their other halves)
+    t += daily_0101_tags(c, sports)                          # 1/1 DAILY: the college hoops dog priced short / long for its own spread (a LEAD + its other half)
     t += daily_1119_tags(c, sports)                          # 11/19 daily studies: the NHL dog off a wire-to-wire win vs
     #                                                          a team that never led, the hoops two-scorer dog (two LEADS)
     return t + sharp
@@ -979,6 +980,72 @@ def daily_1231_tags(c, sports):
         if lg == "ncaab" and road_dog_read_3(c, sports):
             rt = (c.get("dog_read_parts") or {}).get("ratings") or 0
             return [NCAAB_ROAD3_RATINGS_TAG if rt > 0 else NCAAB_ROAD3_STUDIES_TAG]
+    except Exception:                                        # noqa: BLE001 - a tag never breaks the tracker
+        pass
+    return []
+
+
+DAILY_0101_FROM = "2027-01-02"   # 🏀 1/1 daily studies S6 (results/studies/daily_0101/s_today.py s6 - ESPN's close
+#   2018-26, Division I games). THE MONEYLINE AGAINST ITS OWN SPREAD: a game's two prices are two opinions on one
+#   thing. For every spread number the median no-vig win chance of the sides getting those points is the table below;
+#   a college hoops DOG +100..+350 whose own moneyline gives it 0.8+ points MORE chance than that (it is paid LESS
+#   than its spread says) won 1,292 of 4,063 where its price expected 1,415.4 (z -4.1), -12.8% against -6.4% for every
+#   dog (2018-22 -8.6% / 2023-26 -16.5%, a price-matched set as bad 0 of 2,000; on each season's own table -14.1% on
+#   3,985, -10.3% / -17.7%; 6 of 9 seasons down - 2018, 2019, 2022 flat, THIS SEASON +3.5% on 420); the dog paid MORE
+#   than its spread says (0.8+ under) won 1,490 of 3,990 against 1,394.7 (z +3.2), +1.1% (-5.4% / +7.3%, placebo 0 of
+#   2,000). The small favorite the same way (-11.7% on 1,501, placebo 1), the NBA dog leaning the same (-10.7% on
+#   1,502, placebo 66), football nothing. A LEAD AND ITS OTHER HALF, NEVER READ BY THE BOARD: the first half is thin,
+#   this season runs the other way, nobody knows whether ESPN's two closing numbers were read at the same minute, and
+#   the board bets the 8 AM number where the gap has never been measured - the tracker measures it there. About 260
+#   cells were read that day. None = the tags stop logging.
+NCAAB_ML_SHORT_TAG = "college hoops dog paid less than its own spread says, the 8 AM numbers (a fade LEAD)"
+NCAAB_ML_LONG_TAG = "college hoops dog paid more than its own spread says, the 8 AM numbers (the lead's other half)"
+#   Judge the pair at 60 graded each: the first at -12% or worse with the second over it by 10+ points = the five
+#   checks for a -1 on the dog read; the two within 10 points of each other = closed.
+NCAAB_ML_GAP = 0.008
+NCAAB_ML_BY_SPREAD = {0.5: 0.5, 1.0: 0.4862, 1.5: 0.4687, 2.0: 0.4505, 2.5: 0.4324, 3.0: 0.4118, 3.5: 0.3942, 4.0: 0.3766,
+                      4.5: 0.3596, 5.0: 0.3419, 5.5: 0.3231, 6.0: 0.3063, 6.5: 0.2905, 7.0: 0.2742, 7.5: 0.2585, 8.0: 0.242,
+                      8.5: 0.2285, 9.0: 0.2136, 9.5: 0.201, 10.0: 0.1864, 10.5: 0.1749, 11.0: 0.1622, 11.5: 0.1535,
+                      12.0: 0.1421}                       # points the side is GETTING -> the median no-vig win chance
+
+
+def ml_vs_spread(c, g=None):
+    """The candidate's no-vig moneyline chance minus the median for sides getting its points (college hoops dogs) -
+    None when the game carries no spread, the number is off the table or the row has no no-vig price."""
+    try:
+        if g is None:
+            lg = c.get("league")
+            if lg not in _GAMES:
+                try:
+                    _GAMES[lg] = sd.load_games(lg)
+                except Exception:                            # noqa: BLE001
+                    _GAMES[lg] = {}
+            g = _GAMES[lg].get(c.get("game_id")) or {}
+        sp = g.get("spread_home")
+        if sp in ("", None) or c.get("p_market") is None or c.get("side") not in ("home", "away"):
+            return None
+        pts = float(sp) if c["side"] == "home" else -float(sp)
+        base = NCAAB_ML_BY_SPREAD.get(round(pts * 2) / 2)
+        return None if base is None else float(c["p_market"]) - base
+    except (TypeError, ValueError):
+        return None
+
+
+def daily_0101_tags(c, sports, g=None):
+    """1/1 daily studies: the college hoops dog +100..+350 whose moneyline pays less / more than its own spread says -
+    a lead and its other half, logged at the numbers the board saw; never read by the board."""
+    try:
+        if not DAILY_0101_FROM or (sports.pt_day(c) or "") < DAILY_0101_FROM or c.get("market", "ml") != "ml":
+            return []
+        if c.get("league") != "ncaab" or not 100 <= (c.get("odds") or 0) <= 350:
+            return []
+        d = ml_vs_spread(c, g)
+        if d is None:
+            return []
+        if d >= NCAAB_ML_GAP:
+            return [NCAAB_ML_SHORT_TAG]
+        if d <= -NCAAB_ML_GAP:
+            return [NCAAB_ML_LONG_TAG]
     except Exception:                                        # noqa: BLE001 - a tag never breaks the tracker
         pass
     return []

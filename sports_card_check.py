@@ -655,6 +655,14 @@ def _rs(r):
     return f"{r[0]}-{r[1]}" + (f"-{r[2]}" if r[2] else "")
 
 
+LIST_SCORES = True    # 🎬 1/1 board check (the 12/31 Avalanche -135 card: "🎬 The Mammoth keeps winning by one goal: 12 of
+#   their 21 wins this year, the last two 3-2 over the Avalanche and 1-0 over the Hurricanes." - a true line; the second
+#   score's nearest name before it was the Avalanche, the team the FIRST win was over, and the check called it "a 1-0
+#   score for Avalanche that isn't in their last 6 games"). In a list - "N-N over X and N-N over Y", "N-N to X, N-N to
+#   Y" - every score is the same team's as the first. False = the nearest name, as before.
+_LIST_TAIL = re.compile(r"^\s*(?:over|to|by|against|at|vs\.?) (?:the )?[\w.'& -]{2,30}?\s*(?:,|;|and|, and|·)\s*(?:an? )?$")
+
+
 HEAD_OFF = True       # 🥊 12/20 board check (the Steelers -144 Lock: "🥊 Give me Steelers: 33-10. That's what the Jaguars did to
 #   the Ravens inside their last 5." - a true line; the "Give me Steelers:" the side-first rule put in front made the
 #   Steelers the nearest name before the score, and the standing audit called it FALSE every hour: "a 33-10 score for
@@ -760,9 +768,15 @@ def facts(line, leg, games):
         del paren
         recs.append((m, a, b, c, kind, before, after))
     bare = [r for r in recs if r[4] == "rec" and _anchor(r[5], len(r[5]), names) is None]
+    prev_i = None
     for k_, r in enumerate(recs):
         m, a, b, c, kind, before, after = r
         i = _anchor(t, m.start(), names)
+        if LIST_SCORES and kind == "score" and k_ and recs[k_ - 1][4] == "score" and prev_i is not None \
+                and _LIST_TAIL.search(t[recs[k_ - 1][0].end():m.start()]):
+            i = prev_i                                       # (🎬 1/1: the second score of a list is the same team's)
+        if kind == "score":
+            prev_i = i
         mm = re.match(r"\s*(?:\((?:the )?|(?:" + _SITE_FOR + r"\s+)?for (?:the )?)(" + "|".join(re.escape(n) for n in names if n) + r")\b", after)
         #   (11/19 sweep: "Knicks about to get their ass beat — 7-2 at home for the Timberwolves" - the record is the team's
         #    AFTER it; the nearest name before it was the Knicks, "the games say 4-3", and a true one-liner was dropped)

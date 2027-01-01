@@ -3193,6 +3193,9 @@ def deep_facts(leg, v, g, us, them, tid, oid, lg, s_ours, s_theirs, r_ours, r_th
 # game files, said only when it argues for us. Price math and a second scorer line are gone from the pools; the page's
 # check cuts them off any older card (sports_card_check.filler).
 STORY = True           # the switch (False = the 11/18 card)
+THIN_NOT_US = True     # 🎬 1/1 board check (the 12/31 Avalanche -135 card: "The Mammoth keeps winning by one goal: 12 of their
+#   21 wins this year, the last two 3-2 over the Avalanche and 1-0 over the Hurricanes" - the example named OUR loss, on
+#   our card): the close wins the line names are never wins over US; none left = no line. False = as before.
 THIN_WINS_MIN = 4      # "N of their M wins came by one goal" needs this many wins, half or more of them that close
 THIN_WINS_CLOSE = 3    # ... and this many close ones
 SITE_LAST = 3          # our last N games at tonight's kind of site (home / road) - a line when we won 2+ of them
@@ -3282,10 +3285,18 @@ def matchup_facts(leg, v, g, us, them, the_us, the_them, pro, tid, oid, lg, side
         if len(wins) >= THIN_WINS_MIN and len(thin) >= THIN_WINS_CLOSE and 2 * len(thin) >= len(wins) \
                 and "one goal" not in low and "squeak" not in low:
             how = {"nhl": "one goal", "mlb": "one run", "nfl": "one score", "ncaaf": "one score"}.get(lg, f"{by} points or less")
-            last2 = _and([f"{_last_parts(x, oid, pro)[2]} over {_last_parts(x, oid, pro)[0]}" for x in thin[-2:]])
-            say("thin", [f"🎬 {len(thin)} of {_pos(the_them)} {len(wins)} wins this year came by {how} - the last two {last2}. They been squeaking by.",
+            named = [x for x in thin if not (THIN_NOT_US and tid in (x["home"], x["away"]))]
+            if not named:                                 # (🎬 1/1: every close win they have is over us - no line)
+                raise ValueError("thin wins over us only")
+            last2 = _and([f"{_last_parts(x, oid, pro)[2]} over {_last_parts(x, oid, pro)[0]}" for x in named[-2:]])
+            if len(named) == 1:                           # ("the last two" needs two)
+                last2 = "the last one " + last2
+                fix_ = lambda w: w.replace("the last two: the last one ", "the last one: ").replace("the last two the last one ", "the last one ")   # noqa: E731
+            else:
+                fix_ = lambda w: w                        # noqa: E731
+            say("thin", [fix_(w) for w in [f"🎬 {len(thin)} of {_pos(the_them)} {len(wins)} wins this year came by {how} - the last two {last2}. They been squeaking by.",
                          f"🎬 {_cap(the_them)} keep winning by {how}: {len(thin)} of their {len(wins)} wins this year, the last two {last2}.",
-                         f"🎬 {len(thin)} of {len(wins)} wins by {how} for {the_them} this year (the last two: {last2}). That's a team living on the edge."])
+                         f"🎬 {len(thin)} of {len(wins)} wins by {how} for {the_them} this year (the last two: {last2}). That's a team living on the edge."]])
     except Exception:                                     # noqa: BLE001
         pass
 

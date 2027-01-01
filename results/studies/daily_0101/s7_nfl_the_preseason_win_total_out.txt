@@ -1,0 +1,38 @@
+== S7. THE NFL, THE PRESEASON WIN TOTAL (nflverse win_totals.csv 2003-20 - never read; weeks 10+, a team 8+ games in;
+   pace = wins a game x 16 against the preseason line; nflverse's closes (moneylines from 2006); A = 2003-11, B = 2012-20)
+
+-- against the spread
+  BASE every side, weeks 10+                                                           2175-2175 50.0% (-4.5%, z+0.0) | A 1100-1100 50.0% (-4.5%, z+0.0) | B 1075-1075 50.0% (-4.5%, z+0.0) | seas over half 0/18
+  WE well OVER the win total's pace (3+ wins)                                          361-353 50.6% (-3.5%, z+0.3) | A 206-199 50.9% (-2.9%, z+0.3) | B 155-154 50.2% (-4.2%, z+0.1) | seas over half 7/18
+  WE well UNDER the win total's pace (3+ wins)                                         424-418 50.4% (-3.9%, z+0.2) | A 223-219 50.5% (-3.7%, z+0.2) | B 201-199 50.2% (-4.1%, z+0.1) | seas over half 10/18
+  WE well under AGAINST a team well over                                               62-76 44.9% (-14.2%, z-1.2) | A 42-46 47.7% (-8.9%, z-0.4) | B 20-30 40.0% (-23.6%, z-1.4) | seas over half 8/18
+  WE well over AGAINST a team well under                                               76-62 55.1% (+5.1%, z+1.2) | A 46-42 52.3% (-0.2%, z+0.4) | B 30-20 60.0% (+14.5%, z+1.4) | seas over half 9/18
+  WE well over, weeks 15+                                                              127-128 49.8% (-4.9%, z-0.1) | A 67-74 47.5% (-9.3%, z-0.6) | B 60-54 52.6% (+0.5%, z+0.6) | seas over half 8/18
+  WE well under, weeks 15+                                                             160-153 51.1% (-2.4%, z+0.4) | A 85-83 50.6% (-3.4%, z+0.2) | B 75-70 51.7% (-1.3%, z+0.4) | seas over half 9/18
+
+-- dog +100..+350
+  BASE every side, weeks 10+                                                           513 of 1480 vs 523.1 (z-0.6) -3.3% | A 206 of 567 vs 200.4 (z+0.5) +1.9% | B 307 of 913 vs 322.7 (z-1.1) -6.6% | seas up 8/15
+  WE well OVER the win total's pace (3+ wins)                                          58 of 160 vs 58.7 (z-0.1) -2.6% | A 28 of 70 vs 25.2 (z+0.7) +7.3% | B 30 of 90 vs 33.5 (z-0.8) -10.3% | seas up 8/15 | placebo 1051/2000
+  WE well UNDER the win total's pace (3+ wins)                                         113 of 355 vs 120.1 (z-0.8) -8.7% | A 42 of 134 vs 46.3 (z-0.8) -13.2% | B 71 of 221 vs 73.8 (z-0.4) -5.9% | seas up 7/15 | placebo 487/2000
+  WE well under AGAINST a team well over                                               9 of 49 vs 15.8 (z-2.1) -47.4% | A 4 of 19 vs 6.0 (z-1.0) -40.3% | B 5 of 30 vs 9.8 (z-1.9) -51.9% | seas up 4/14 | placebo 38/2000
+  WE well over AGAINST a team well under                                               n 11 - too few
+  WE well over, weeks 15+                                                              21 of 48 vs 16.5 (z+1.4) +20.8% | A 9 of 20 vs 6.8 (z+1.1) +23.7% | B 12 of 28 vs 9.7 (z+0.9) +18.7% | seas up 9/14 | placebo 210/2000
+  WE well under, weeks 15+                                                             48 of 143 vs 47.8 (z+0.0) -1.0% | A 23 of 56 vs 19.2 (z+1.1) +19.1% | B 25 of 87 vs 28.6 (z-0.8) -13.9% | seas up 10/15 | placebo 871/2000
+
+-- small fav -150..-101
+  BASE every side, weeks 10+                                                           279 of 477 vs 259.2 (z+1.8) +5.3% | A 108 of 186 vs 101.3 (z+1.0) +4.7% | B 171 of 291 vs 157.9 (z+1.5) +5.6% | seas up 10/15
+  WE well OVER the win total's pace (3+ wins)                                          48 of 75 vs 40.9 (z+1.6) +14.6% | A 22 of 35 vs 19.2 (z+1.0) +12.2% | B 26 of 40 vs 21.8 (z+1.4) +16.7% | seas up 9/15 | placebo 346/2000
+  WE well UNDER the win total's pace (3+ wins)                                         45 of 78 vs 42.5 (z+0.6) +4.2% | A 18 of 29 vs 15.7 (z+0.9) +13.8% | B 27 of 49 vs 26.8 (z+0.0) -1.5% | seas up 9/15 | placebo 1135/2000
+  WE well under AGAINST a team well over                                               n 4 - too few
+  WE well over AGAINST a team well under                                               n 9 - too few
+  WE well over, weeks 15+                                                              13 of 22 vs 12.2 (z+0.3) +5.3% | A 3 of 8 vs 4.5 (z-1.1) -33.6% | B 10 of 14 vs 7.7 (z+1.2) +27.5% | seas up 5/11 | placebo 1030/2000
+  WE well under, weeks 15+                                                             14 of 22 vs 12.0 (z+0.9) +14.7% | A 9 of 13 vs 7.0 (z+1.1) +26.9% | B 5 of 9 vs 5.0 (z+0.0) -2.9% | seas up 6/11 | placebo 470/2000
+
+-- fav past -150
+  BASE every side, weeks 10+                                                           1008 of 1412 vs 1013.1 (z-0.3) -3.0% | A 408 of 576 vs 418.1 (z-1.0) -4.7% | B 600 of 836 vs 595.0 (z+0.4) -1.8% | seas up 4/15
+  WE well OVER the win total's pace (3+ wins)                                          252 of 331 vs 243.2 (z+1.1) +1.5% | A 111 of 146 vs 109.4 (z+0.3) -0.5% | B 141 of 185 vs 133.8 (z+1.2) +3.0% | seas up 10/15 | placebo 281/2000
+  WE well UNDER the win total's pace (3+ wins)                                         76 of 119 vs 80.8 (z-0.9) -7.6% | A 34 of 49 vs 33.6 (z+0.1) -0.7% | B 42 of 70 vs 47.2 (z-1.3) -12.4% | seas up 5/15 | placebo 439/2000
+  WE well under AGAINST a team well over                                               n 9 - too few
+  WE well over AGAINST a team well under                                               65 of 80 vs 61.6 (z+0.9) +4.0% | A 32 of 39 vs 31.0 (z+0.4) +1.4% | B 33 of 41 vs 30.6 (z+0.9) +6.5% | seas up 9/15 | placebo 508/2000
+  WE well over, weeks 15+                                                              95 of 130 vs 96.6 (z-0.3) -3.1% | A 41 of 58 vs 43.6 (z-0.8) -6.9% | B 54 of 72 vs 53.0 (z+0.3) -0.1% | seas up 10/15 | placebo 687/2000
+  WE well under, weeks 15+                                                             22 of 35 vs 23.7 (z-0.6) -10.0% | A 9 of 12 vs 8.2 (z+0.5) +5.8% | B 13 of 23 vs 15.5 (z-1.1) -18.2% | seas up 7/15 | placebo 612/2000
