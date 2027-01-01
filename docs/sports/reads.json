@@ -1,5 +1,5 @@
 {
- "updated": "2027-01-01T01:23Z",
+ "updated": "2027-01-01T01:25Z",
  "games": [
   {
    "id": "ncaaf:401874429",
@@ -844,8 +844,8 @@
    "away": "Nets",
    "home": "Kings",
    "h1": null,
-   "why": "started",
-   "done": false,
+   "why": "final",
+   "done": true,
    "board": null,
    "lean": null
   },
@@ -1012,121 +1012,31 @@
    "lean": null
   },
   {
-   "id": "nba:401910234",
-   "league": "nba",
-   "emoji": "\ud83c\udfc0",
-   "h1": {
-    "team": "Knicks",
-    "p": 0.499,
-    "tie": 0.037,
-    "name": "1st half"
-   },
-   "sport": "NBA",
-   "season": "regular season",
-   "start": "2027-01-01T02:00Z",
-   "away": "Knicks",
-   "home": "Suns",
-   "why": "coin_flip",
-   "board": null,
-   "lean": {
-    "team": "Knicks",
-    "opp": "Suns",
-    "market": "ml",
-    "line": null,
-    "odds": -119,
-    "p": 0.522,
-    "win_p": 0.522,
-    "reasons": []
-   }
-  },
-  {
    "id": "nhl:401893041",
    "league": "nhl",
    "emoji": "\ud83c\udfd2",
-   "h1": {
-    "team": "Stars",
-    "p": 0.374,
-    "tie": 0.299,
-    "name": "1st period"
-   },
    "sport": "NHL",
    "season": "regular season",
    "start": "2027-01-01T02:00Z",
    "away": "Rangers",
    "home": "Stars",
+   "h1": null,
    "why": "on_board",
+   "done": false,
    "board": "dog",
    "lean": {
     "team": "Rangers",
     "opp": "Stars",
-    "market": "spread",
-    "line": 1.5,
-    "odds": -225,
-    "p": 0.673,
-    "win_p": 0.454,
-    "reasons": [
-     "sharp money moving this way"
-    ]
-   }
-  },
-  {
-   "id": "ncaab:401917389",
-   "league": "ncaab",
-   "emoji": "\ud83c\udfc0",
-   "h1": {
-    "team": "Santa Barbara",
-    "p": 0.743,
-    "tie": 0.034,
-    "name": "1st half"
-   },
-   "sport": "College Basketball",
-   "season": "regular season",
-   "start": "2027-01-01T02:00Z",
-   "away": "Santa Barbara",
-   "home": "CA Baptist",
-   "why": "coin_flip",
-   "board": null,
-   "lean": {
-    "team": "CA Baptist",
-    "opp": "Santa Barbara",
-    "market": "spread",
-    "line": 9.5,
-    "odds": -106,
-    "p": 0.514,
-    "win_p": 0.174,
-    "reasons": [
-     "the other side has beaten its spreads by 9.0 more a game this season - the market chases that too far (8 of 8 seasons)"
-    ]
-   }
-  },
-  {
-   "id": "ncaab:401913427",
-   "league": "ncaab",
-   "emoji": "\ud83c\udfc0",
-   "h1": {
-    "team": "Idaho",
-    "p": 0.65,
-    "tie": 0.04,
-    "name": "1st half"
-   },
-   "sport": "College Basketball",
-   "season": "regular season",
-   "start": "2027-01-01T02:00Z",
-   "away": "Utah Tech",
-   "home": "Idaho",
-   "why": "tight",
-   "board": null,
-   "lean": {
-    "team": "Idaho",
-    "opp": "Utah Tech",
     "market": "ml",
     "line": null,
-    "odds": -257,
-    "p": 0.72,
-    "win_p": 0.72,
+    "odds": 136,
+    "p": 0.411,
+    "win_p": 0.411,
     "reasons": [
-     "out-rebounding people by +7.1 a game to their +0.8 - the books don't price the glass (5 of 5 seasons)"
-    ]
+     "sharp money moving this way",
+     "opponent missing key players: Jason Robertson (their read -4)"
+    ],
+    "result": null
    }
   },
   {
