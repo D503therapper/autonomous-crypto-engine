@@ -1,5 +1,5 @@
 {
- "updated": "2027-01-01T11:08Z",
+ "updated": "2027-01-01T11:39Z",
  "games": [
   {
    "id": "ncaaf:401874320",
@@ -129,8 +129,8 @@
    "emoji": "\ud83c\udfc0",
    "h1": {
     "team": "Sacred Heart",
-    "p": 0.601,
-    "tie": 0.042,
+    "p": 0.61,
+    "tie": 0.041,
     "name": "1st half"
    },
    "sport": "College Basketball",
@@ -145,9 +145,9 @@
     "opp": "Niagara",
     "market": "ml",
     "line": null,
-    "odds": -197,
-    "p": 0.66,
-    "win_p": 0.66,
+    "odds": -207,
+    "p": 0.671,
+    "win_p": 0.671,
     "reasons": [
      "the stronger team",
      "sharp money moving this way",
@@ -406,17 +406,19 @@
    "start": "2027-01-01T21:00Z",
    "away": "Flyers",
    "home": "Sharks",
-   "why": "no_value",
+   "why": "tight",
    "board": null,
    "lean": {
-    "team": "Sharks",
-    "opp": "Flyers",
+    "team": "Flyers",
+    "opp": "Sharks",
     "market": "spread",
     "line": 1.5,
-    "odds": -290,
-    "p": 0.7,
-    "win_p": 0.486,
-    "reasons": []
+    "odds": -278,
+    "p": 0.729,
+    "win_p": 0.515,
+    "reasons": [
+     "sharp money moving this way"
+    ]
    }
   },
   {
@@ -907,7 +909,7 @@
    "emoji": "\ud83c\udfc8",
    "h1": {
     "team": "Jaguars",
-    "p": 0.643,
+    "p": 0.636,
     "tie": 0.036,
     "name": "1st half"
    },
@@ -916,16 +918,16 @@
    "start": "2027-01-02T21:30Z",
    "away": "Commanders",
    "home": "Jaguars",
-   "why": "coin_flip",
+   "why": "tight",
    "board": null,
    "lean": {
     "team": "Jaguars",
     "opp": "Commanders",
-    "market": "spread",
-    "line": -6.5,
-    "odds": -110,
-    "p": 0.502,
-    "win_p": 0.73,
+    "market": "ml",
+    "line": null,
+    "odds": -296,
+    "p": 0.72,
+    "win_p": 0.72,
     "reasons": [
      "the stronger team"
     ]
