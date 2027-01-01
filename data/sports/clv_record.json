@@ -1,15 +1,15 @@
 {
  "all": {
-  "n": 247,
+  "n": 248,
   "beat": 96,
-  "same": 89,
+  "same": 90,
   "worse": 62,
   "avg_pts": 0.39
  },
  "unit_plays": {
-  "n": 247,
+  "n": 248,
   "beat": 96,
-  "same": 89,
+  "same": 90,
   "worse": 62,
   "avg_pts": 0.39
  },
@@ -29,9 +29,9 @@
    "avg_pts": 0.66
   },
   "play": {
-   "n": 176,
+   "n": 177,
    "beat": 71,
-   "same": 63,
+   "same": 64,
    "worse": 42,
    "avg_pts": 0.42
   },
@@ -80,11 +80,11 @@
    "avg_pts": 0.18
   },
   "nhl": {
-   "n": 79,
+   "n": 80,
    "beat": 31,
-   "same": 29,
+   "same": 30,
    "worse": 19,
-   "avg_pts": 0.43
+   "avg_pts": 0.42
   }
  },
  "lock_by_size": {
@@ -3882,6 +3882,20 @@
    "pts": -1.0,
    "units": 1.0,
    "result": "won"
+  },
+  {
+   "date": "2026-12-31",
+   "kind": "play",
+   "lean": false,
+   "league": "nhl",
+   "team": "Avalanche",
+   "market": "ml",
+   "line": null,
+   "odds": -135,
+   "close": -135,
+   "pts": 0.0,
+   "units": 1.0,
+   "result": "lost"
   }
  ]
 }

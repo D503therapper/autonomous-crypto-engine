@@ -1,5 +1,5 @@
 {
- "updated": "2027-01-01T02:20Z",
+ "updated": "2027-01-01T02:32Z",
  "games": [
   {
    "id": "ncaaf:401874429",
@@ -1255,7 +1255,7 @@
    "emoji": "\ud83c\udfc0",
    "h1": {
     "team": "Quinnipiac",
-    "p": 0.587,
+    "p": 0.575,
     "tie": 0.042,
     "name": "1st half"
    },
@@ -1271,9 +1271,9 @@
     "opp": "Saint Peter's",
     "market": "ml",
     "line": null,
-    "odds": -179,
-    "p": 0.642,
-    "win_p": 0.642,
+    "odds": -168,
+    "p": 0.627,
+    "win_p": 0.627,
     "reasons": [
      "the stronger team"
     ]
@@ -1360,7 +1360,7 @@
     "opp": "BYU",
     "market": "spread",
     "line": -17.5,
-    "odds": -105,
+    "odds": -112,
     "p": 0.5,
     "win_p": 0.863,
     "reasons": [
@@ -1479,7 +1479,7 @@
     "opp": "Belmont",
     "market": "ml",
     "line": null,
-    "odds": -118,
+    "odds": -113,
     "p": 0.506,
     "win_p": 0.506,
     "reasons": [
@@ -1527,7 +1527,7 @@
    "emoji": "\ud83c\udfc0",
    "h1": {
     "team": "Fairfield",
-    "p": 0.729,
+    "p": 0.735,
     "tie": 0.035,
     "name": "1st half"
    },
@@ -1545,8 +1545,39 @@
     "line": 9.5,
     "odds": -107,
     "p": 0.503,
-    "win_p": 0.189,
+    "win_p": 0.183,
     "reasons": []
+   }
+  },
+  {
+   "id": "nba:401910238",
+   "league": "nba",
+   "emoji": "\ud83c\udfc0",
+   "h1": {
+    "team": "76ers",
+    "p": 0.717,
+    "tie": 0.03,
+    "name": "1st half"
+   },
+   "sport": "NBA",
+   "season": "regular season",
+   "start": "2027-01-02T01:00Z",
+   "away": "76ers",
+   "home": "Bucks",
+   "why": "coin_flip",
+   "board": null,
+   "lean": {
+    "team": "76ers",
+    "opp": "Bucks",
+    "market": "spread",
+    "line": -11.5,
+    "odds": -110,
+    "p": 0.5,
+    "win_p": 0.825,
+    "reasons": [
+     "the stronger team",
+     "opponent drama: suspension"
+    ]
    }
   },
   {

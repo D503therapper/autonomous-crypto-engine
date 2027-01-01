@@ -15747,5 +15747,67 @@
   "score": "123-114",
   "margin": 9.0,
   "pnl_units": 0.77
+ },
+ {
+  "date": "2026-12-31",
+  "kind": "play",
+  "lean": false,
+  "tier": "value",
+  "league": "nhl",
+  "game_id": "nhl:401891812",
+  "team": "Avalanche",
+  "opp": "Mammoth",
+  "home": false,
+  "market": "ml",
+  "line": null,
+  "odds": -135,
+  "posted": "2026-12-31T22:03Z",
+  "price_says": 0.574,
+  "win_p": 0.5663479987178655,
+  "own_read": 0.586,
+  "weighed": 0.5863,
+  "dog_p": null,
+  "edge_own": -0.023112811310312065,
+  "near_lock": false,
+  "units": 1.0,
+  "reasons": [
+   "the stronger team",
+   "sharp money moving this way"
+  ],
+  "angles": [
+   "better:5",
+   "G_cold:0",
+   "w_better:4",
+   "sell_pp:2",
+   "m_thin:1",
+   "m_common:0",
+   "f_site:0",
+   "f_pts:3",
+   "f_theirL:4",
+   "f_wall:0",
+   "f_gpg:3",
+   "f_pdo:2",
+   "bottom_so:3",
+   "fill_star:1",
+   "deep_role:2",
+   "deep_big:0",
+   "deep_start_t:1"
+  ],
+  "injuries_seen": {},
+  "ours_out": [
+   "Trent Miner (G)"
+  ],
+  "theirs_out": [],
+  "goalie_roles": {
+   "ours_is_1": null,
+   "theirs_is_1": true
+  },
+  "public": "ride",
+  "close": -135,
+  "beat_close_pts": 0.0,
+  "result": "lost",
+  "score": "1-2",
+  "margin": -1.0,
+  "pnl_units": -1.0
  }
 ]
