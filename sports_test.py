@@ -22674,7 +22674,8 @@ def test_audit_1112_tomorrows_board_shows_every_pick_not_one_per_kind():
         h = sdb.render(picks, {}, {}, [], 100000.0, int(time.time() * 1000))
     finally:
         se.load = keep
-    rest = h[h.index("TOMORROW'S BOARD"):]
+    rest = h[h.index("TOMORROW'S BOARD"):].split('<details class="tn"')[0]   # (1/1: the board only - a real tennis card
+    #                                                                            open in the box under it read as a 4th pick)
     assert all(t in rest for t in ("DUCKS ML", "PENGUINS ML", "KINGS ML")) and len(re.findall(r'<section class="pk open"', rest)) == 3
 
 

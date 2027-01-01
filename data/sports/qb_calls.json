@@ -443,6 +443,34 @@
    "team": "Missouri"
   }
  },
+ "ncaaf:401874433": {
+  "away": {
+   "at": "2027-01-01T16:00Z",
+   "box": [
+    "Marcus Stokes",
+    "Marcus Stokes"
+   ],
+   "called": null,
+   "chart": null,
+   "chart_top": null,
+   "how": "out",
+   "start": "2027-01-02T20:30Z",
+   "team": "Memphis"
+  },
+  "home": {
+   "at": "2027-01-01T16:00Z",
+   "box": [
+    "Blake Baker",
+    "Blake Baker"
+   ],
+   "called": null,
+   "chart": null,
+   "chart_top": null,
+   "how": "out",
+   "start": "2027-01-02T20:30Z",
+   "team": "Louisiana Tech"
+  }
+ },
  "nfl:401873065": {
   "away": {
    "actual": "Justin Herbert",
@@ -3936,6 +3964,41 @@
    "how": "chart + box",
    "start": "2027-01-01T01:15Z",
    "team": "Bengals"
+  }
+ },
+ "nfl:401873160": {
+  "away": {
+   "at": "2027-01-01T16:00Z",
+   "box": [
+    "Jayden Daniels",
+    "Jayden Daniels"
+   ],
+   "called": "Jayden Daniels",
+   "chart": [
+    "Jayden Daniels",
+    "Marcus Mariota",
+    "Athan Kaliakmanis"
+   ],
+   "chart_top": "Jayden Daniels",
+   "how": "chart + box",
+   "start": "2027-01-02T21:30Z",
+   "team": "Commanders"
+  },
+  "home": {
+   "at": "2027-01-01T16:00Z",
+   "box": [
+    "Trevor Lawrence",
+    "Quinn Ewers"
+   ],
+   "called": "Trevor Lawrence",
+   "chart": [
+    "Trevor Lawrence",
+    "Quinn Ewers"
+   ],
+   "chart_top": "Trevor Lawrence",
+   "how": "chart + last start",
+   "start": "2027-01-02T21:30Z",
+   "team": "Jaguars"
   }
  }
 }
