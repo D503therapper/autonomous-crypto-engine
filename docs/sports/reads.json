@@ -1,5 +1,5 @@
 {
- "updated": "2027-01-01T20:18Z",
+ "updated": "2027-01-01T20:41Z",
  "games": [
   {
    "id": "ncaaf:401874320",
@@ -11,8 +11,8 @@
    "away": "Iowa",
    "home": "Notre Dame",
    "h1": null,
-   "why": "started",
-   "done": false,
+   "why": "final",
+   "done": true,
    "board": null,
    "lean": null
   },
@@ -176,151 +176,6 @@
    "lean": null
   },
   {
-   "id": "ncaaf:401874342",
-   "league": "ncaaf",
-   "emoji": "\ud83c\udfc8",
-   "h1": {
-    "team": "Georgia",
-    "p": 0.813,
-    "tie": 0.022,
-    "name": "1st half"
-   },
-   "sport": "College Football",
-   "season": "playoffs",
-   "start": "2027-01-01T21:00Z",
-   "away": "BYU",
-   "home": "Georgia",
-   "why": "coin_flip",
-   "board": null,
-   "lean": {
-    "team": "BYU",
-    "opp": "Georgia",
-    "market": "spread",
-    "line": 18.5,
-    "odds": -112,
-    "p": 0.5,
-    "win_p": 0.124,
-    "reasons": [
-     "opponent drama: legal trouble"
-    ]
-   }
-  },
-  {
-   "id": "nhl:401893044",
-   "league": "nhl",
-   "emoji": "\ud83c\udfd2",
-   "h1": {
-    "team": "Devils",
-    "p": 0.389,
-    "tie": 0.298,
-    "name": "1st period"
-   },
-   "sport": "NHL",
-   "season": "regular season",
-   "start": "2027-01-01T21:00Z",
-   "away": "Devils",
-   "home": "Ducks",
-   "why": "no_value",
-   "board": null,
-   "lean": {
-    "team": "Ducks",
-    "opp": "Devils",
-    "market": "spread",
-    "line": 1.5,
-    "odds": -198,
-    "p": 0.638,
-    "win_p": 0.418,
-    "reasons": []
-   }
-  },
-  {
-   "id": "ncaab:401922526",
-   "league": "ncaab",
-   "emoji": "\ud83c\udfc0",
-   "h1": {
-    "team": "Murray St",
-    "p": 0.872,
-    "tie": 0.021,
-    "name": "1st half"
-   },
-   "sport": "College Basketball",
-   "season": "regular season",
-   "start": "2027-01-01T21:00Z",
-   "away": "Drake",
-   "home": "Murray St",
-   "why": "coin_flip",
-   "board": null,
-   "lean": {
-    "team": "Murray St",
-    "opp": "Drake",
-    "market": "spread",
-    "line": -15.5,
-    "odds": -110,
-    "p": 0.501,
-    "win_p": 0.942,
-    "reasons": [
-     "the stronger team",
-     "rolling off a blowout win"
-    ]
-   }
-  },
-  {
-   "id": "nhl:401893045",
-   "league": "nhl",
-   "emoji": "\ud83c\udfd2",
-   "h1": {
-    "team": "Sharks",
-    "p": 0.356,
-    "tie": 0.299,
-    "name": "1st period"
-   },
-   "sport": "NHL",
-   "season": "regular season",
-   "start": "2027-01-01T21:00Z",
-   "away": "Flyers",
-   "home": "Sharks",
-   "why": "no_value",
-   "board": null,
-   "lean": {
-    "team": "Flyers",
-    "opp": "Sharks",
-    "market": "spread",
-    "line": 1.5,
-    "odds": -258,
-    "p": 0.706,
-    "win_p": 0.488,
-    "reasons": []
-   }
-  },
-  {
-   "id": "ncaab:401924033",
-   "league": "ncaab",
-   "emoji": "\ud83c\udfc0",
-   "h1": {
-    "team": "Radford",
-    "p": 0.499,
-    "tie": 0.044,
-    "name": "1st half"
-   },
-   "sport": "College Basketball",
-   "season": "regular season",
-   "start": "2027-01-01T21:00Z",
-   "away": "Presbyterian",
-   "home": "Radford",
-   "why": "coin_flip",
-   "board": null,
-   "lean": {
-    "team": "Radford",
-    "opp": "Presbyterian",
-    "market": "ml",
-    "line": null,
-    "odds": -120,
-    "p": 0.527,
-    "win_p": 0.527,
-    "reasons": []
-   }
-  },
-  {
    "id": "ncaab:401924031",
    "league": "ncaab",
    "emoji": "\ud83c\udfc0",
@@ -372,8 +227,8 @@
     "team": "Spurs",
     "opp": "Wizards",
     "market": "spread",
-    "line": -11.5,
-    "odds": -116,
+    "line": -12.5,
+    "odds": -104,
     "p": 0.5,
     "win_p": 0.788,
     "reasons": [
