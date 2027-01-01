@@ -1,40 +1,3 @@
-nba rosters: 30 teams as of 2026-12-30, 0 failed, 0 moves
-beat the close: unit plays 95 of 244 better than the close, avg +0.4 pts
-tuned in 147s: mlb trust 4% acc 58.6%, nba trust 2% acc 69.9%, ncaab trust 4% acc 76.9%, ncaaf trust 3% acc 66.9%, nfl trust 26% acc 66.4%, nhl trust 3% acc 58.8%
-cover study: nba big favorites covered 50% of 3795 (adjust +0.00); ncaab big favorites covered 49% of 13715 (adjust -0.02); ncaaf big favorites covered 50% of 3878 (adjust +0.02); nfl big favorites covered 48% of 547 (adjust +0.01)
-comeback study: nfl 2440 games s=1.3 w=1.50 m=+0.0 loss 0.478->0.470; ncaaf 6840 games s=1.2 w=1.25 m=+0.0 loss 0.376->0.374; nba 10720 games s=1.7 w=1.75 m=+0.0 loss 0.508->0.473; mlb 19858 games s=0.9 w=0.75 m=+0.0 loss 0.455->0.455; nhl 10684 games s=1.1 w=1.25 m=-0.1 loss 0.510->0.507; ncaab 32107 games s=1.3 w=1.50 m=-0.1 loss 0.427->0.411
-halves study: nfl 2450 games: 1st half gets 52% of the edge (sd 10.21), 2nd 40%; 1st half leader wins 77%, tied 7%; ncaaf 6841 games: 1st half gets 60% of the edge (sd 11.79), 2nd 43%; 1st half leader wins 81%, tied 7%; nba 10720 games: 1st half gets 60% of the edge (sd 10.87), 2nd 43%; 1st half leader wins 74%, tied 3%; ncaab 32107 games: 1st half gets 63% of the edge (sd 9.15), 2nd 52%; 1st half leader wins 78%, tied 4%; mlb 20092 games: first 5 innings gets 67% of the edge (sd 3.34), 2nd 23%; first 5 innings leader wins 83%, tied 15%; nhl 10685 games: 1st period gets 28% of the edge (sd 1.3), 2nd 77%; 1st period leader wins 74%, tied 34%
-lines study: nhl 21370 team-games, loss 0.607->0.584; mlb 40186 team-games, loss 0.654->0.636
-spread/moneyline study: {'nfl': (0.5152, False), 'ncaaf': (0.4893, False), 'nba': (0.4783, False), 'ncaab': (0.4903, False)}
-hockey study: ['backup', 'b2b', 'rest', 'travel'] 0.6658 vs line 0.66631
-all: following hit 69.2% vs 68.3% the price said over 250039 (edge +0.9% older, +0.8% newer, z 9.99) -> watch only
-streak: following hit 64.4% vs 63.8% the price said over 75043 (edge +0.7% older, +0.5% newer, z 3.71) -> watch only
-rate: following hit 71.2% vs 70.2% the price said over 174996 (edge +1.0% older, +0.9% newer, z 9.59) -> watch only
-streak|total: following hit 50.2% vs 50.0% the price said over 12833 (edge +0.6% older, -0.2% newer, z 0.43) -> watch only
-streak|fav_ml: following hit 72.8% vs 71.9% the price said over 39282 (edge +1.0% older, +0.8% newer, z 4.18) -> watch only
-streak|fav_cover: following hit 49.7% vs 50.0% the price said over 8389 (edge -1.3% older, +0.8% newer, z -0.53) -> watch only
-streak|home: following hit 62.7% vs 62.0% the price said over 14539 (edge +1.0% older, +0.4% newer, z 1.99) -> watch only
-rate|total: following hit 50.9% vs 50.0% the price said over 4041 (edge +1.2% older, +0.7% newer, z 1.21) -> watch only
-rate|fav_ml: following hit 73.9% vs 72.9% the price said over 122584 (edge +0.9% older, +1.0% newer, z 8.0) -> watch only
-rate|fav_cover: following hit 48.7% vs 50.0% the price said over 1935 (edge +0.2% older, -2.7% newer, z -1.11) -> watch only
-rate|home: following hit 66.7% vs 65.7% the price said over 46436 (edge +1.1% older, +1.0% newer, z 5.63) -> watch only
-nfl|streak: following hit 59.4% vs 59.8% the price said over 1689 (edge -3.0% older, +2.1% newer, z -0.37) -> watch only
-nfl|rate: following hit 65.5% vs 65.3% the price said over 4421 (edge +0.2% older, +0.4% newer, z 0.42) -> watch only
-ncaaf|streak: following hit 70.0% vs 69.5% the price said over 7802 (edge -0.1% older, +1.1% newer, z 1.07) -> watch only
-ncaaf|rate: following hit 72.2% vs 71.5% the price said over 24387 (edge +0.9% older, +0.6% newer, z 2.75) -> watch only
-nba|streak: following hit 61.3% vs 61.3% the price said over 10195 (edge -0.1% older, +0.0% newer, z -0.1) -> watch only
-nba|rate: following hit 68.3% vs 68.6% the price said over 24926 (edge -0.3% older, -0.2% newer, z -1.0) -> watch only
-ncaab|streak: following hit 68.3% vs 67.4% the price said over 39246 (edge +1.0% older, +0.8% newer, z 4.08) -> watch only
-ncaab|rate: following hit 72.9% vs 71.5% the price said over 110080 (edge +1.5% older, +1.2% newer, z 10.64) -> watch only
-mlb|streak: following hit 53.7% vs 53.6% the price said over 10773 (edge +0.6% older, -0.4% newer, z 0.16) -> watch only
-mlb|rate: following hit 60.7% vs 59.5% the price said over 5362 (edge +0.0% older, +2.3% newer, z 1.73) -> watch only
-nhl|streak: following hit 56.7% vs 55.4% the price said over 5338 (edge +1.3% older, +1.3% newer, z 1.98) -> watch only
-nhl|rate: following hit 61.8% vs 60.8% the price said over 5820 (edge +0.1% older, +1.9% newer, z 1.56) -> watch only
-proven: ncaab|rate|fav_cover, ncaaf|rate|total
-ACTIVE ncaab big favorite: favorites win 1221-168 (prices said 1204.8) (18 straight) -> coin flip · next: Monmouth @ Stony Brook, Troy @ App State, Southern Miss @ Georgia St
-ACTIVE ncaab monday: home team wins 226-62 (prices said 220.6) (11 straight) -> coin flip
-ACTIVE ncaab monday: favorites win 230-58 (prices said 231.9) (11 straight) -> coin flip
-ACTIVE nba sunday: favorites win 56-23 (prices said 53.7) (9 straight) -> coin flip · next: Pistons @ Nuggets, Hornets @ Bucks, Grizzlies @ Magic
 ACTIVE mlb monday: over 146-116 (6 straight) -> coin flip
 ACTIVE ncaaf thursday night: over 17-11 (6 straight) -> coin flip · next: Baylor @ Missouri
 ACTIVE ncaab friday: underdogs cover 148-123 (5 straight) -> coin flip · next: Canisius @ Marist, Gardner-Webb @ Winthrop, UNC Asheville @ SC Upstate
@@ -2998,3 +2961,40 @@ tennis odds: 51 singles matches priced (bovada)
 tennis reads: 24 matches
 1H line log: 28 rows (11 with a 1st-half line) from 165 AN games
 source check (2.6s): plain requests answered by 254 of 257 sources - quiet: espn_depth_ncaaf, rotowire_ncaab, rotowire_ncaaf
+sync: 136004 games stored, 52 calls, 0 failed, 8s
+odds history: 7 games got odds, 55 calls, 0 failed, 2s
+player stats: 0 box scores added, 0 to fetch, 0 failed, 1s
+weather: 18 games got weather, 0 new stadiums located, 2s
+4th-down rates: 32 NFL teams
+news: 21 new drama tags
+goalies: 5 games on the page, 5 matched, 9 confirmed
+qb depth charts: {} read, 0s
+nfl starters (snap counts): 0 teams read
+nba rosters: 30 teams as of 2027-01-01, 0 failed, 0 moves
+beat the close: unit plays 98 of 250 better than the close, avg +0.4 pts
+public splits: 92 upcoming games
+   ncaab web injuries: only 5 rows - not used
+   ncaab injury page: 73 stale rows dropped (a note dated before a game the player played since)
+   ncaab injury page: 365 schools (182 players), 365 matched, 0 unmatched
+   ncaaf web injuries: only 5 rows - not used
+   ncaaf injury page: 231 stale rows dropped (a note dated before a game the player played since)
+   ncaaf injury page: 138 schools (589 players), 138 matched, 0 unmatched
+   ncaaf web injuries: only 5 rows - not used
+   ncaaf injury page: 231 stale rows dropped (a note dated before a game the player played since)
+   ncaaf injury page: 138 schools (589 players), 138 matched, 0 unmatched
+   ncaab web injuries: only 5 rows - not used
+   ncaab injury page: 73 stale rows dropped (a note dated before a game the player played since)
+   ncaab injury page: 365 schools (182 players), 365 matched, 0 unmatched
+   🏒 units stay on Penguins: missing Rickard Rakell, Blake Lizotte - none of them a top ice-time man, a top scorer or the #1 goalie (weighed, never a block - 12/15)
+   🏀 NBA floor: no play - Wizards +404: past +350; Mavericks +510: past +350; Jazz +242: past +199 (a ½u NBA dog stops there)
+tennis sync: 74434 matches stored, 18 calls, 0 failed
+tennis study ATP: 26345 rated matches, acc 0.6455 (surface ratings alone 0.6435), loss 0.6296 vs 0.6308, own weights [-0.004, 0.826, 0.073, 0.158, 0.42, 0.05, 0.049]
+tennis study ATP life factors vs current loss 0.6296: experience 0.6289 (+0.69 mnats, z 0.8), age 0.6283 (+1.33 mnats, z 0.94), young_vs_aging 0.6293 (+0.34 mnats, z 0.84), last_match 0.6265 (+3.06 mnats, z 2.16), streaks 0.6299 (-0.27 mnats, z -0.26), first_set 0.6289 (+0.66 mnats, z 0.99), injury 0.6306 (-1.03 mnats, z -1.59), travel 0.6296 (+0.02 mnats, z 0.43) -> KEPT last_match · 2000/2000 graded matches have both ages
+tennis study WTA: 31015 rated matches, acc 0.6425 (surface ratings alone 0.6425), loss 0.6243 vs 0.6246, own weights [0.005, 0.905, 0.001, -0.074, 0.297, 0.024, -0.195]
+tennis study WTA life factors vs current loss 0.6243: experience 0.6219 (+2.40 mnats, z 1.39), age 0.6235 (+0.81 mnats, z 1.03), young_vs_aging 0.624 (+0.35 mnats, z 2.31), last_match 0.624 (+0.30 mnats, z 0.3), streaks 0.6242 (+0.14 mnats, z 0.3), first_set 0.6241 (+0.22 mnats, z 0.46), injury 0.6239 (+0.45 mnats, z 0.77), travel 0.6244 (-0.11 mnats, z -0.64) -> KEPT young_vs_aging · 2000/2000 graded matches have both ages
+tennis odds: THE ODDS API FAILED (odds api sports list: HTTP Error 401: Unauthorized)
+tennis first-set lines: 0 first-set winner markets seen (0 matches with any set market)
+tennis odds: 51 singles matches priced (bovada)
+tennis reads: 24 matches
+1H line log: 2 rows (0 with a 1st-half line) from 165 AN games
+source check (1.7s): plain requests answered by 253 of 257 sources - quiet: actionnetwork_h1, espn_depth_ncaaf, rotowire_ncaab, rotowire_ncaaf
