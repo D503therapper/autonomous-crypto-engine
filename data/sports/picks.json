@@ -60131,6 +60131,7 @@
     ],
     "day_game_me": false,
     "dec": 1.704225352112676,
+    "decider": {},
     "depth_gap": -1,
     "dog_ctx": {
      "cw5": 0,
@@ -60166,6 +60167,10 @@
     "fbs_game": true,
     "fired_on": null,
     "first_timer": false,
+    "flow": {
+     "a": "0,3,19,6",
+     "h": "7,14,3,7"
+    },
     "form_state": null,
     "g_role_me": null,
     "g_role_opp": null,
@@ -60292,10 +60297,12 @@
      "Garrick Ponder": "out"
     },
     "rested_vs_b2b": false,
-    "result": null,
+    "result": "won",
     "revenge": false,
     "road_opener": false,
+    "score": "Baylor 28 @ Missouri 31",
     "season_games": null,
+    "settled": "2027-01-01T04:07Z",
     "side": "home",
     "sold": [],
     "spare": [],
@@ -60317,13 +60324,15 @@
    }
   ],
   "p_hit": 0.5664,
-  "pnl": 0.0,
+  "pnl": 70.42,
   "posted": "2026-12-31T16:00Z",
   "round": 1,
+  "settled": "2027-01-01T04:07Z",
   "stake": 100.0,
-  "status": "open",
+  "status": "won",
   "thin_lock_1u": true,
-  "tier": "lock"
+  "tier": "lock",
+  "units": 2.0
  },
  {
   "american": 118,
