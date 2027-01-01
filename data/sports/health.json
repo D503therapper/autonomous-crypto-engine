@@ -1,13 +1,12 @@
 {
- "at": "2027-01-01T05:40Z",
+ "at": "2027-01-01T07:16Z",
  "fixes": [],
  "problems": [],
  "ok": [
-  "live watcher fresh (145s)",
+  "live watcher fresh (83s)",
   "every finished pick graded",
   "scores route up (200)",
   "question box answers",
-  "live tennis points + server: 2 of 2 live matches",
   "card audit: 2 live cards, 10 lines - nothing false, outdated or senseless",
   "double check: 0 injury / starter / price claims on 0 live cards - 0 confirmed by a second source, 0 single-sourced, 0 waiting on a game-day word",
   "card quality: 100/100 on 2 live cards (bad lines the write-up put on them: 0, thin cards: 0, fact lines a card: 0.0, unit cards under the floor: 0)",
@@ -18,14 +17,19 @@
   "all 1 backup sources answering",
   "every live bet today saved",
   "every upcoming game has its real teams",
-  "studies ran 6h ago",
-  "simulator ran 6h ago",
-  "engine ran 36 min ago",
+  "studies ran 1h ago",
+  "simulator ran 7h ago",
+  "engine ran 2 min ago",
   "pacer running",
   "tennis slate on time",
   "main board up"
  ],
  "history": [
+  {
+   "at": "2027-01-01T07:16Z",
+   "fixes": [],
+   "problems": []
+  },
   {
    "at": "2027-01-01T05:40Z",
    "fixes": [],
@@ -479,16 +483,6 @@
    "problems": [
     "double check: PRICE NOT CONFIRMED - Baylor card (2026-12-29): the price -110 - posted -37.5 (-110), Action Network's consensus line has -36.5 (-115)",
     "simulator last ran 10h ago - restarted"
-   ]
-  },
-  {
-   "at": "2026-12-29T16:06Z",
-   "fixes": [
-    "studies overdue (9h) - started sports_studies.yml"
-   ],
-   "problems": [
-    "double check: PRICE NOT CONFIRMED - Baylor card (2026-12-29): the price -110 - posted -37.5 (-110), Action Network's consensus line has -36.5 (-115)",
-    "studies last ran 9h ago - restarted"
    ]
   }
  ]
