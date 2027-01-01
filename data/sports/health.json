@@ -1,9 +1,9 @@
 {
- "at": "2027-01-01T07:16Z",
+ "at": "2027-01-01T07:33Z",
  "fixes": [],
  "problems": [],
  "ok": [
-  "live watcher fresh (83s)",
+  "live watcher fresh (128s)",
   "every finished pick graded",
   "scores route up (200)",
   "question box answers",
@@ -18,13 +18,18 @@
   "every live bet today saved",
   "every upcoming game has its real teams",
   "studies ran 1h ago",
-  "simulator ran 7h ago",
-  "engine ran 2 min ago",
+  "simulator ran 8h ago",
+  "engine ran 18 min ago",
   "pacer running",
   "tennis slate on time",
   "main board up"
  ],
  "history": [
+  {
+   "at": "2027-01-01T07:33Z",
+   "fixes": [],
+   "problems": []
+  },
   {
    "at": "2027-01-01T07:16Z",
    "fixes": [],
@@ -473,16 +478,6 @@
    "fixes": [],
    "problems": [
     "double check: PRICE NOT CONFIRMED - Baylor card (2026-12-29): the price -110 - posted -37.5 (-110), Action Network's consensus line has -36.5 (-115)"
-   ]
-  },
-  {
-   "at": "2026-12-29T17:38Z",
-   "fixes": [
-    "simulator overdue (10h) - started sports_sims.yml"
-   ],
-   "problems": [
-    "double check: PRICE NOT CONFIRMED - Baylor card (2026-12-29): the price -110 - posted -37.5 (-110), Action Network's consensus line has -36.5 (-115)",
-    "simulator last ran 10h ago - restarted"
    ]
   }
  ]
