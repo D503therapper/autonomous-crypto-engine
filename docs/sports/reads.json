@@ -1,5 +1,5 @@
 {
- "updated": "2027-01-01T01:09Z",
+ "updated": "2027-01-01T01:23Z",
  "games": [
   {
    "id": "ncaaf:401874429",
@@ -814,8 +814,8 @@
    "away": "Charlotte",
    "home": "FAU",
    "h1": null,
-   "why": "started",
-   "done": false,
+   "why": "final",
+   "done": true,
    "board": null,
    "lean": null
   },
@@ -937,6 +937,21 @@
    "lean": null
   },
   {
+   "id": "nba:401910233",
+   "league": "nba",
+   "emoji": "\ud83c\udfc0",
+   "sport": "NBA",
+   "season": "regular season",
+   "start": "2027-01-01T01:00Z",
+   "away": "Heat",
+   "home": "Thunder",
+   "h1": null,
+   "why": "started",
+   "done": false,
+   "board": null,
+   "lean": null
+  },
+  {
    "id": "nhl:401893040",
    "league": "nhl",
    "emoji": "\ud83c\udfd2",
@@ -952,6 +967,21 @@
    "lean": null
   },
   {
+   "id": "nba:401910232",
+   "league": "nba",
+   "emoji": "\ud83c\udfc0",
+   "sport": "NBA",
+   "season": "regular season",
+   "start": "2027-01-01T01:00Z",
+   "away": "Lakers",
+   "home": "Pelicans",
+   "h1": null,
+   "why": "started",
+   "done": false,
+   "board": null,
+   "lean": null
+  },
+  {
    "id": "ncaab:401927753",
    "league": "ncaab",
    "emoji": "\ud83c\udfc0",
@@ -960,6 +990,21 @@
    "start": "2027-01-01T01:00Z",
    "away": "North Texas",
    "home": "Wichita St",
+   "h1": null,
+   "why": "started",
+   "done": false,
+   "board": null,
+   "lean": null
+  },
+  {
+   "id": "nfl:401873156",
+   "league": "nfl",
+   "emoji": "\ud83c\udfc8",
+   "sport": "NFL",
+   "season": "regular season",
+   "start": "2027-01-01T01:15Z",
+   "away": "Ravens",
+   "home": "Bengals",
    "h1": null,
    "why": "started",
    "done": false,
@@ -1016,7 +1061,7 @@
     "opp": "Stars",
     "market": "spread",
     "line": 1.5,
-    "odds": -230,
+    "odds": -225,
     "p": 0.673,
     "win_p": 0.454,
     "reasons": [
