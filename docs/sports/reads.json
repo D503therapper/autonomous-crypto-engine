@@ -1,5 +1,5 @@
 {
- "updated": "2027-01-01T21:57Z",
+ "updated": "2027-01-01T22:08Z",
  "games": [
   {
    "id": "ncaaf:401874320",
@@ -87,7 +87,7 @@
    "home": "Predators",
    "h1": null,
    "why": "on_board",
-   "done": false,
+   "done": true,
    "board": "play",
    "lean": {
     "team": "Panthers",
@@ -100,7 +100,7 @@
     "reasons": [
      "sharp money moving this way"
     ],
-    "result": null
+    "result": "lost"
    }
   },
   {
@@ -266,6 +266,36 @@
    "lean": null
   },
   {
+   "id": "ncaab:401924031",
+   "league": "ncaab",
+   "emoji": "\ud83c\udfc0",
+   "sport": "College Basketball",
+   "season": "regular season",
+   "start": "2027-01-01T22:00Z",
+   "away": "Charleston So",
+   "home": "Longwood",
+   "h1": null,
+   "why": "started",
+   "done": false,
+   "board": null,
+   "lean": null
+  },
+  {
+   "id": "ncaab:401922527",
+   "league": "ncaab",
+   "emoji": "\ud83c\udfc0",
+   "sport": "College Basketball",
+   "season": "regular season",
+   "start": "2027-01-01T22:00Z",
+   "away": "UIC",
+   "home": "Belmont",
+   "h1": null,
+   "why": "started",
+   "done": false,
+   "board": null,
+   "lean": null
+  },
+  {
    "id": "nhl:401893046",
    "league": "nhl",
    "emoji": "\ud83c\udfd2",
@@ -409,8 +439,8 @@
     "team": "76ers",
     "opp": "Bucks",
     "market": "spread",
-    "line": -12.5,
-    "odds": -106,
+    "line": -11.5,
+    "odds": -110,
     "p": 0.5,
     "win_p": 0.812,
     "reasons": [
@@ -455,7 +485,7 @@
    "emoji": "\ud83c\udfc0",
    "h1": {
     "team": "Celtics",
-    "p": 0.637,
+    "p": 0.642,
     "tie": 0.034,
     "name": "1st half"
    },
@@ -464,20 +494,19 @@
    "start": "2027-01-02T02:30Z",
    "away": "Celtics",
    "home": "Jazz",
-   "why": "tight",
+   "why": "coin_flip",
    "board": null,
    "lean": {
     "team": "Celtics",
     "opp": "Jazz",
-    "market": "ml",
-    "line": null,
-    "odds": -298,
-    "p": 0.729,
-    "win_p": 0.729,
+    "market": "spread",
+    "line": -8.5,
+    "odds": -106,
+    "p": 0.5,
+    "win_p": 0.726,
     "reasons": [
      "the stronger team",
-     "rolling off a blowout win",
-     "wins inside - the glass / few 3s (beat its price 3 of 3 seasons)"
+     "sharp money moving this way"
     ]
    }
   },
@@ -783,8 +812,8 @@
    "league": "nhl",
    "emoji": "\ud83c\udfd2",
    "h1": {
-    "team": "Panthers",
-    "p": 0.369,
+    "team": "Canadiens",
+    "p": 0.363,
     "tie": 0.299,
     "name": "1st period"
    },
@@ -793,7 +822,7 @@
    "start": "2027-01-02T18:00Z",
    "away": "Canadiens",
    "home": "Panthers",
-   "why": "no_value",
+   "why": "tight",
    "board": null,
    "lean": {
     "team": "Canadiens",
@@ -801,9 +830,12 @@
     "market": "spread",
     "line": 1.5,
     "odds": -218,
-    "p": 0.681,
-    "win_p": 0.462,
-    "reasons": []
+    "p": 0.739,
+    "win_p": 0.529,
+    "reasons": [
+     "opponent on a back-to-back",
+     "proven spot: played yesterday (nba/nhl/ncaab)"
+    ]
    }
   },
   {
@@ -1781,8 +1813,8 @@
    "emoji": "\ud83c\udfd2",
    "h1": {
     "team": "Hurricanes",
-    "p": 0.493,
-    "tie": 0.281,
+    "p": 0.508,
+    "tie": 0.277,
     "name": "1st period"
    },
    "sport": "NHL",
@@ -1798,11 +1830,12 @@
     "market": "spread",
     "line": -1.5,
     "odds": -135,
-    "p": 0.576,
-    "win_p": 0.768,
+    "p": 0.609,
+    "win_p": 0.792,
     "reasons": [
      "the stronger team",
-     "sharp money moving this way"
+     "sharp money moving this way",
+     "proven spot: played yesterday (nba/nhl/ncaab)"
     ]
    }
   },
