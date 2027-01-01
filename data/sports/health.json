@@ -1,16 +1,14 @@
 {
- "at": "2027-01-01T03:19Z",
- "fixes": [
-  "live watch 53074732762 froze (5 min) - cancelled",
-  "live board 5 min stale with games on - sports-live.yml already running"
- ],
+ "at": "2027-01-01T03:21Z",
+ "fixes": [],
  "problems": [
-  "live tennis scores: tennis Sramkova vs Kudermetova: no points for 550s",
-  "live tennis scores: tennis Akugue vs Sobolieva: no points for 550s",
-  "live tennis scores: tennis Hunter vs Zhang Shuai: no points for 550s",
-  "live tennis scores: tennis Bronzetti vs Kokkinis: no points for 513s"
+  "live tennis scores: tennis Sramkova vs Kudermetova: no points for 851s",
+  "live tennis scores: tennis Akugue vs Sobolieva: no points for 851s",
+  "live tennis scores: tennis Hunter vs Zhang Shuai: no points for 851s",
+  "live tennis scores: tennis Bronzetti vs Kokkinis: no points for 815s"
  ],
  "ok": [
+  "live watcher fresh (150s)",
   "every finished pick graded",
   "scores route up (200)",
   "question box answers",
@@ -25,13 +23,23 @@
   "every live bet today saved",
   "every upcoming game has its real teams",
   "studies ran 4h ago",
-  "simulator ran 3h ago",
-  "engine ran 24 min ago",
+  "simulator ran 4h ago",
+  "engine ran 26 min ago",
   "pacer running",
   "tennis slate on time",
   "main board up"
  ],
  "history": [
+  {
+   "at": "2027-01-01T03:21Z",
+   "fixes": [],
+   "problems": [
+    "live tennis scores: tennis Sramkova vs Kudermetova: no points for 851s",
+    "live tennis scores: tennis Akugue vs Sobolieva: no points for 851s",
+    "live tennis scores: tennis Hunter vs Zhang Shuai: no points for 851s",
+    "live tennis scores: tennis Bronzetti vs Kokkinis: no points for 815s"
+   ]
+  },
   {
    "at": "2027-01-01T03:19Z",
    "fixes": [
@@ -480,11 +488,6 @@
   },
   {
    "at": "2026-12-29T14:00Z",
-   "fixes": [],
-   "problems": []
-  },
-  {
-   "at": "2026-12-29T13:44Z",
    "fixes": [],
    "problems": []
   }
