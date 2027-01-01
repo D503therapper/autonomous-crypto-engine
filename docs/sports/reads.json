@@ -1,5 +1,5 @@
 {
- "updated": "2027-01-01T22:16Z",
+ "updated": "2027-01-01T22:45Z",
  "games": [
   {
    "id": "ncaaf:401874320",
@@ -144,7 +144,7 @@
    "home": "Blackhawks",
    "h1": null,
    "why": "on_board",
-   "done": false,
+   "done": true,
    "board": "play",
    "lean": {
     "team": "Blackhawks",
@@ -157,7 +157,7 @@
     "reasons": [
      "sharp money moving this way"
     ],
-    "result": null
+    "result": "won"
    }
   },
   {
@@ -309,38 +309,6 @@
    "done": false,
    "board": null,
    "lean": null
-  },
-  {
-   "id": "nhl:401893046",
-   "league": "nhl",
-   "emoji": "\ud83c\udfd2",
-   "h1": {
-    "team": "Wild",
-    "p": 0.471,
-    "tie": 0.286,
-    "name": "1st period"
-   },
-   "sport": "NHL",
-   "season": "regular season",
-   "start": "2027-01-01T23:00Z",
-   "away": "Wild",
-   "home": "Penguins",
-   "why": "tight",
-   "board": null,
-   "lean": {
-    "team": "Wild",
-    "opp": "Penguins",
-    "market": "ml",
-    "line": null,
-    "odds": -230,
-    "p": 0.739,
-    "win_p": 0.739,
-    "reasons": [
-     "sharp money moving this way",
-     "the stronger team",
-     "opponent on a back-to-back"
-    ]
-   }
   },
   {
    "id": "ncaab:401924768",
@@ -1742,8 +1710,8 @@
    "emoji": "\ud83c\udfd2",
    "h1": {
     "team": "Blue Jackets",
-    "p": 0.38,
-    "tie": 0.299,
+    "p": 0.412,
+    "tie": 0.296,
     "name": "1st period"
    },
    "sport": "NHL",
@@ -1751,17 +1719,20 @@
    "start": "2027-01-03T00:00Z",
    "away": "Bruins",
    "home": "Blue Jackets",
-   "why": "no_value",
+   "why": "tight",
    "board": null,
    "lean": {
-    "team": "Bruins",
-    "opp": "Blue Jackets",
-    "market": "spread",
-    "line": 1.5,
-    "odds": -205,
-    "p": 0.661,
-    "win_p": 0.442,
-    "reasons": []
+    "team": "Blue Jackets",
+    "opp": "Bruins",
+    "market": "ml",
+    "line": null,
+    "odds": -142,
+    "p": 0.627,
+    "win_p": 0.627,
+    "reasons": [
+     "opponent on a back-to-back",
+     "proven spot: played yesterday (nba/nhl/ncaab)"
+    ]
    }
   },
   {
@@ -1980,8 +1951,8 @@
    "emoji": "\ud83c\udfd2",
    "h1": {
     "team": "Stars",
-    "p": 0.488,
-    "tie": 0.282,
+    "p": 0.504,
+    "tie": 0.278,
     "name": "1st period"
    },
    "sport": "NHL",
@@ -1997,11 +1968,12 @@
     "market": "spread",
     "line": -1.5,
     "odds": -125,
-    "p": 0.565,
-    "win_p": 0.761,
+    "p": 0.599,
+    "win_p": 0.785,
     "reasons": [
      "the stronger team",
-     "sharp money moving this way"
+     "sharp money moving this way",
+     "proven spot: played yesterday (nba/nhl/ncaab)"
     ]
    }
   },
