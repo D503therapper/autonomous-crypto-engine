@@ -2405,7 +2405,32 @@ def publish_results(msg, recheck=False):
     except Exception as e:                                   # noqa: BLE001 - never stop watching over this
         print(f"quick grade failed: {e}", flush=True)
         return
-    _ship(f"{msg}: {len(graded)} graded, {len(posted)} new, {tn} tennis")
+    ok = _ship(f"{msg}: {len(graded)} graded, {len(posted)} new, {tn} tennis")
+    if ok and posted:
+        ping_posted(posted)                                  # 💰 1/1: a play the grader posts rings now, not next hour
+
+
+def ping_posted(posted, popen=None):
+    """💰 1/1 (sports_pings.GRADER_PINGS): the mid-day unit plays this grader just posted AND shipped are handed to a
+    side process that rings each one once the live page shows its card - the hourly run's queue was the only ping and
+    it rang two hours late on 1/1. Never raises, never touches git; the side process is no grader (its command line
+    says so), so the watch never waits on it or kills it. -> the pings handed over."""
+    try:
+        import sports_pings
+        if not sports_pings.GRADER_PINGS:
+            return []
+        q = sports_pings.for_picks(posted)
+        if not q:
+            return []
+        import subprocess
+        (popen or subprocess.Popen)([sys.executable, "-u", "sports_pings.py", json.dumps(q)], start_new_session=True,
+                                    cwd=os.path.dirname(os.path.abspath(__file__)))
+        for p in q:
+            print(f"{datetime.now(timezone.utc):%H:%M:%S} mid-day ping handed to the page watcher: {p['title']}", flush=True)
+        return q
+    except Exception as e:                                   # noqa: BLE001 - the hourly run still pings
+        print(f"grader ping failed: {str(e)[:80]}", flush=True)
+        return []
 
 
 SHIP_TRIES = 8   # 🏁 12/10 (the live log's first "SHIP FAILED": BYU's grade was ready at 05:25 UTC and 4 pushes 3 seconds

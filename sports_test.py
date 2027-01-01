@@ -40370,6 +40370,173 @@ def test_daily_1231_the_next_teams_header_is_never_counted_as_a_man_with_an_unkn
         sd._PAGE_UNREAD.clear()
 
 
+
+def test_daily_0101_the_second_score_of_a_list_belongs_to_the_same_team_as_the_first():
+    """1/1 board check (the 12/31 Avalanche -135 card): "🎬 The Mammoth keeps winning by one goal: 12 of their 21 wins
+    this year, the last two 3-2 over the Avalanche and 1-0 over the Hurricanes." - a true line; the fact check gave the
+    second score to the nearest name before it (the Avalanche, who the FIRST win was over), found no 1-0 game of
+    theirs and cut it as false. In a list the scores are all the first team's (sports_card_check.LIST_SCORES)."""
+    import sports_card_check as cc
+    assert cc.LIST_SCORES
+    mk = lambda d, an, as_, hn, hs: {"id": f"nhl:{d}{an}{hn}", "league": "nhl", "start": f"2026-12-{d:02d}T02:00Z", "stype": "2",   # noqa: E731
+                                     "neutral": "0", "status": "final", "away": an, "home": hn, "away_name": an,
+                                     "home_name": hn, "away_score": str(as_), "home_score": str(hs)}
+    games = [mk(20, "Kings", 2, "Avalanche", 5), mk(22, "Avalanche", 4, "Wild", 1), mk(24, "Mammoth", 3, "Avalanche", 2),
+             mk(26, "Blues", 1, "Avalanche", 3), mk(28, "Avalanche", 6, "Stars", 2), mk(29, "Hurricanes", 0, "Mammoth", 1),
+             mk(27, "Mammoth", 2, "Sharks", 5)]
+    games = {x["id"]: x for x in games}
+    games["nhl:x"] = dict(mk(31, "Avalanche", 0, "Mammoth", 0), id="nhl:x", start="2027-01-01T02:00Z", status="pre",
+                          away_score="", home_score="")
+    leg = {"team": "Avalanche", "opp": "Mammoth", "league": "nhl", "market": "ml", "side": "away", "odds": -135,
+           "game_id": "nhl:x", "start": "2027-01-01T02:00Z"}
+    line = ("🎬 The Mammoth keeps winning by one goal: 12 of their 21 wins this year, the last two 3-2 over the Avalanche "
+            "and 1-0 over the Hurricanes.")
+    keep = cc.LIST_SCORES
+    try:
+        cc.LIST_SCORES = True
+        assert cc.facts(line, leg, games) == "", cc.facts(line, leg, games)       # the true line stands
+        bad = cc.facts(line.replace("1-0 over the Hurricanes", "9-0 over the Hurricanes"), leg, games)
+        assert "9-0" in bad and "Mammoth" in bad, bad                            # a score that never happened is still caught - as THEIRS
+        cc.LIST_SCORES = False
+        assert "1-0 score for Avalanche" in cc.facts(line, leg, games)           # the switch: the old false catch
+    finally:
+        cc.LIST_SCORES = keep
+    assert cc._LIST_TAIL.search(" over the Avalanche and ") and cc._LIST_TAIL.search(" to Duke, ")
+    assert not cc._LIST_TAIL.search(" over the Avalanche. The Blues then lost ")  # a new sentence is a new fact
+
+
+def test_daily_0101_the_close_wins_a_card_names_are_never_wins_over_us():
+    """1/1 board check: the same Avalanche card's 🎬 line named the Mammoth's 3-2 win over the Avalanche - OUR loss, as
+    an example on our own card. The close wins the line names are never wins over us (sports_breakdown_v24.THIN_NOT_US);
+    the count stays the count."""
+    import sports_breakdown_v24 as v24
+    assert v24.THIN_NOT_US
+    theirs = _games_1119(_SENS_1119)          # the Senators' last two one-goal wins: 4-3 over the Avalanche, 2-1 over the Jets
+    jets = _IDS_1119.get("Jets", "Jets")
+    ours = [x for x in theirs if jets in (x["home"], x["away"])]
+    g = {"id": "nhl:x", "start": "2026-11-20T00:00Z", "home": "14", "away": jets, "neutral": "0"}
+    leg = {"odds": 120, "market": "ml", "league": "nhl", "team": "Jets", "opp": "Senators", "side": "away"}
+    keep = v24.THIN_NOT_US
+    try:
+        for seed in ("a", "b", "c", "d", "e", "f"):                              # every wording of the pool
+            v24.THIN_NOT_US = True
+            got = v24.matchup_facts(dict(leg), v24.Voice(seed), g, "Jets", "Senators", "the Jets", "the Senators", True, jets,
+                                    "14", "nhl", "away", "home", ours, theirs, "")
+            thin = next(x for x in got if x.startswith("🎬"))
+            assert "7 of" in thin and "14 wins" in thin, thin                    # the count is the count
+            assert "Jets" not in thin.split("wins", 1)[1] and "over the Avalanche" in thin and "over the Sabres" in thin, thin
+            v24.THIN_NOT_US = False
+            old = next(x for x in v24.matchup_facts(dict(leg), v24.Voice(seed), g, "Jets", "Senators", "the Jets", "the Senators",
+                                                    True, jets, "14", "nhl", "away", "home", ours, theirs, "") if x.startswith("🎬"))
+            assert "2-1 over the Jets" in old, old                               # the switch: our loss, named
+    finally:
+        v24.THIN_NOT_US = keep
+
+
+def test_daily_0101_a_play_the_grader_posts_rings_once_the_page_shows_it():
+    """1/1 board check: the hourly run posted nothing at 8 AM, the live watcher's grader posted the Blackhawks +120 at
+    8:03 and the Panthers -142 at 8:49 - and only the HOURLY run writes the ping queue; the 9 AM run never started, so
+    the phones rang at 10:07, 53 minutes before the Panthers' puck. The grader hands its own mid-day unit plays to a
+    side process that rings each once the live page shows the card (sports_live.ping_posted ->
+    sports_pings.wait_and_send); same ref as the hourly queue, so the Worker never rings a phone twice."""
+    import sports_pings as spg, sports_live as lv
+    assert spg.GRADER_PINGS
+    leg = {"team": "Panthers", "opp": "Predators", "odds": -142, "p": 0.58, "dec": 1.704, "market": "ml", "side": "away",
+           "game_id": "nhl:77", "league": "nhl", "line": None, "start": "2027-01-01T19:00Z", "edge_own": 0.01}
+    play = {"date": "2027-01-01", "kind": "play", "status": "open", "lean": False, "midday": True,
+            "posted": "2027-01-01T16:49Z", "legs": [leg]}
+    morning = {**play, "midday": False, "legs": [{**leg, "game_id": "nhl:78"}]}
+    graded = {**play, "status": "won", "legs": [{**leg, "game_id": "nhl:79"}]}
+    keep, keep_on = sports.units_for, spg.GRADER_PINGS
+    try:
+        sports.units_for = lambda pk: 1.0
+        q = spg.for_picks([play, morning, graded])
+        assert [x["gid"] for x in q] == ["nhl:77"] and q[0]["ref"] == "play:2027-01-01:nhl:77" and q[0]["side"] == "away", q
+        assert "Panthers ML -142" in q[0]["title"], q
+        sports.units_for = lambda pk: 0
+        assert spg.for_picks([play]) == []                                       # no units, no ping
+        sports.units_for = lambda pk: 1.0
+        # the page watcher: nothing until the card is up, then once
+        card = '<span class="tm" data-gid="nhl:77" data-side="away" data-mk="ml">'
+        pages, sent, naps = iter(["<html>old</html>", "", card, card]), [], []
+        out = spg.wait_and_send(q, tries=6, wait_s=20, page_fn=lambda: next(pages), send_fn=sent.append, sleep_fn=naps.append)
+        assert out == q and sent == q and naps == [20, 20], (sent, naps)
+        sent2 = []
+        assert spg.wait_and_send(q, tries=3, wait_s=1, page_fn=lambda: "<html>never</html>", send_fn=sent2.append,
+                                 sleep_fn=lambda s: None) == [] and not sent2    # never on the page: the hourly run's ping
+
+        def boom():
+            raise OSError("down")
+        assert spg.wait_and_send(q, tries=2, wait_s=1, page_fn=boom, send_fn=sent2.append, sleep_fn=lambda s: None) == []
+        # the grader's hand-off: a detached side process, its own command line, nothing when there is nothing to ring
+        calls = []
+        got = lv.ping_posted([play, morning], popen=lambda cmd, **kw: calls.append((cmd, kw)))
+        assert got == q and len(calls) == 1
+        cmd, kw = calls[0]
+        assert cmd[-2] == "sports_pings.py" and json.loads(cmd[-1]) == q and kw.get("start_new_session") is True
+        assert "publish_results" not in " ".join(cmd)                            # the watch never takes it for a grader
+        assert lv.ping_posted([morning], popen=lambda *a, **k: calls.append(1)) == [] and len(calls) == 1
+        assert lv.ping_posted([play], popen=lambda *a, **k: (_ for _ in ()).throw(OSError("no fork"))) == []   # never raises
+        spg.GRADER_PINGS = False
+        assert lv.ping_posted([play], popen=lambda *a, **k: calls.append(1)) == [] and len(calls) == 1   # the switch
+    finally:
+        sports.units_for, spg.GRADER_PINGS = keep, keep_on
+    src = open(lv.__file__, encoding="utf-8").read()
+    assert "if ok and posted:" in src and "ping_posted(posted)" in src           # only after the ship landed
+    psrc = open(spg.__file__, encoding="utf-8").read()
+    assert "sports_http.UA" in psrc and "Referer" not in psrc and "Mozilla" not in psrc   # a plain request, as itself
+
+
+def test_daily_0101_the_dog_priced_short_or_long_for_its_own_spread_is_a_lead_and_moves_nothing():
+    """1/1 daily studies S6 (results/studies/daily_0101/s_today.py): a college hoops dog +100..+350 whose moneyline
+    gives it 0.8+ points more chance than the median for sides getting its points won 1,292 of 4,063 where its price
+    expected 1,415.4 (-12.8%, both halves, placebo 0 of 2,000); 0.8+ under won 1,490 of 3,990 against 1,394.7. The
+    first half is thin, this season runs the other way and the 8 AM numbers were never measured: a tracker LEAD and
+    its other half from the 1/2 games; never a weight, a gate or a size."""
+    import sports_leads as sl
+    assert "LEAD" in sl.NCAAB_ML_SHORT_TAG and "other half" in sl.NCAAB_ML_LONG_TAG
+    src = open(sl.__file__, encoding="utf-8").read()
+    assert 'DAILY_0101_FROM = "2027-01-02"' in src and "t += daily_0101_tags(c, sports)" in src
+    ssrc = open(sports.__file__, encoding="utf-8").read()
+    assert "daily_0101_tags" not in ssrc and "ml_vs_spread" not in ssrc and "NCAAB_ML_" not in ssrc   # the board never reads it
+
+    class S:
+        pt_day = staticmethod(sports.pt_day)
+    g = {"spread_home": "-3.5"}                                                  # the road side gets 3.5: the table says 39.42%
+    row = lambda **k: dict({"league": "ncaab", "market": "ml", "odds": 140, "side": "away", "start": "2027-01-03T01:00Z",   # noqa: E731
+                            "game_id": "ncaab:1", "p_market": 0.405}, **k)
+    keep = sl.DAILY_0101_FROM
+    try:
+        sl.DAILY_0101_FROM = "2027-01-02"
+
+        def tags(r, gg=g):
+            was = json.loads(json.dumps(r))
+            out = sl.daily_0101_tags(r, S, gg)
+            assert r == was                                                      # the tag reads, it never writes
+            return out
+        assert abs(sl.ml_vs_spread(row(), g) - (0.405 - 0.3942)) < 1e-9
+        assert tags(row()) == [sl.NCAAB_ML_SHORT_TAG]                            # paid less than the spread says
+        assert tags(row(p_market=0.384)) == [sl.NCAAB_ML_LONG_TAG]               # paid more
+        assert tags(row(p_market=0.396)) == [] and tags(row(p_market=0.390)) == []   # inside 0.8 points: nothing
+        assert tags(row(side="home", odds=150, p_market=0.41), {"spread_home": "3.5"}) == [sl.NCAAB_ML_SHORT_TAG]   # a home dog getting 3.5
+        assert tags(row(), {"spread_home": ""}) == [] and tags(row(), {}) == []  # no spread: unread
+        assert tags(row(), {"spread_home": "-14.5"}) == []                       # off the table
+        assert tags(row(p_market=None)) == []
+        assert tags(row(odds=-120)) == [] and tags(row(odds=380)) == [] and tags(row(market="spread")) == []
+        assert tags(row(league="nba")) == [] and tags(row(league="nhl")) == []
+        assert tags(row(start="2027-01-02T03:00Z")) == []                        # a 1/1 Pacific game
+        sl.DAILY_0101_FROM = None
+        assert tags(row()) == []                                                 # the switch: off
+    finally:
+        sl.DAILY_0101_FROM = keep
+    for t in (sl.NCAAB_ML_SHORT_TAG, sl.NCAAB_ML_LONG_TAG):
+        assert sl.counts(t, 140)
+    xs = sorted(sl.NCAAB_ML_BY_SPREAD.items())
+    assert all(a[1] > b[1] for a, b in zip(xs, xs[1:])) and xs[0] == (0.5, 0.5)  # more points, less chance
+    main = open(__file__, encoding="utf-8").read()
+    main = main[main.rindex('if __name__ == "__main__":'):]
+    assert "DAILY_0101_FROM = None" in main                                      # nulled for the older tests
+
 if __name__ == "__main__":
     _suite_guards()                      # (🧨 12/30: no test reads the network, the live box scores or the real clock)
     sd.TWIN_FROM = None                  # (12/30 daily: a game listed twice is read as one - the older tests build
@@ -40377,6 +40544,7 @@ if __name__ == "__main__":
     import sports_leads as _sl1230       # (12/30 daily: the hockey favorite play's reason lead - the older tests check
     _sl1230.DAILY_1230_FROM = None       #  exact tag lists on whatever day they run; test_daily_1230_the_hockey_* switches it on)
     _sl1230.DAILY_1231_FROM = None       # (12/31 daily: the NBA favorite play / road-3 dog leads - the same; test_daily_1231_* switches it on)
+    _sl1230.DAILY_0101_FROM = None       # (1/1 daily: the dog priced short / long for its spread - the same; test_daily_0101_the_dog_* switches it on)
     os.environ.pop("ODDS_API_KEY", None)                 # (11/2: tests never spend the owner's Odds API credits)
     import sports_http as _sh
     _sh.ON[0] = False                                    # (11/2: nor make the hourly plain-request check's real reads)
