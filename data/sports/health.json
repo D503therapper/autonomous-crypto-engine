@@ -1,35 +1,43 @@
 {
- "at": "2027-01-01T01:31Z",
+ "at": "2027-01-01T03:04Z",
  "fixes": [],
  "problems": [
-  "live tennis scores: tennis Liutova vs Cabrera: no points for 2879s",
-  "live tennis scores: tennis Day vs Burrage: no points for 2879s",
-  "live tennis scores: tennis Begu-Crivoi vs Zakharova: no points for 2879s",
-  "card audit: SHORT CARD - Missouri (2026-12-31): a short card: 5 fact lines on a unit play, the floor is 6 - the engine holds no more facts for this side (a new season, a team we don't fully see, or a side with little going for it but the price)"
+  "live tennis scores: tennis Sramkova vs Kudermetova: no points for 2678s",
+  "live tennis scores: tennis Akugue vs Sobolieva: no points for 2678s",
+  "live tennis scores: tennis Hunter vs Zhang Shuai: no points for 536s"
  ],
  "ok": [
-  "live watcher fresh (107s)",
+  "live watcher fresh (99s)",
   "every finished pick graded",
   "scores route up (200)",
   "question box answers",
   "live tennis points + server: 3 of 3 live matches",
-  "double check: 13 injury / starter / price claims on 3 live cards - 4 confirmed by a second source, 9 single-sourced, 0 waiting on a game-day word \u00b7 single: Missouri card (2026-12-31): Austin Simmons out - only the official report says so; Missouri card (2026-12-31): Chris Graves Jr. out - only the official report says so; Missouri card (2026-12-31): Cayden Green out - only the official report says so; Missouri card (2026-12-31): Darris Smith out - only the official report says so",
-  "card quality: 100/100 on 3 live cards (bad lines the write-up put on them: 0, thin cards: 0, fact lines a card: 3.7, unit cards under the floor: 1)",
+  "card audit: 0 live cards, 0 lines - nothing false, outdated or senseless",
+  "double check: 11 injury / starter / price claims on 2 live cards - 3 confirmed by a second source, 8 single-sourced, 0 waiting on a game-day word \u00b7 single: Missouri card (2026-12-31): Austin Simmons out - only the official report says so; Missouri card (2026-12-31): Chris Graves Jr. out - only the official report says so; Missouri card (2026-12-31): Cayden Green out - only the official report says so; Missouri card (2026-12-31): Darris Smith out - only the official report says so",
   "slate check: all 69 of today's games named, priced and looked at",
   "no failed workflows",
   "alerts: engine key works",
   "tennis live prices: 0 live lines, 0 fresh",
-  "all 9 backup sources answering",
+  "all 8 backup sources answering",
   "every live bet today saved",
   "every upcoming game has its real teams",
-  "studies ran 2h ago",
-  "simulator ran 2h ago",
-  "engine ran 18 min ago",
+  "studies ran 4h ago",
+  "simulator ran 3h ago",
+  "engine ran 9 min ago",
   "pacer running",
   "tennis slate on time",
   "main board up"
  ],
  "history": [
+  {
+   "at": "2027-01-01T03:04Z",
+   "fixes": [],
+   "problems": [
+    "live tennis scores: tennis Sramkova vs Kudermetova: no points for 2678s",
+    "live tennis scores: tennis Akugue vs Sobolieva: no points for 2678s",
+    "live tennis scores: tennis Hunter vs Zhang Shuai: no points for 536s"
+   ]
+  },
   {
    "at": "2027-01-01T01:31Z",
    "fixes": [],
@@ -466,11 +474,6 @@
   },
   {
    "at": "2026-12-29T12:58Z",
-   "fixes": [],
-   "problems": []
-  },
-  {
-   "at": "2026-12-29T12:12Z",
    "fixes": [],
    "problems": []
   }
