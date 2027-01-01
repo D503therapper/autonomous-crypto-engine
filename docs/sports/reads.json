@@ -1,5 +1,5 @@
 {
- "updated": "2027-01-01T16:01Z",
+ "updated": "2027-01-01T16:04Z",
  "games": [
   {
    "id": "ncaaf:401874320",
@@ -162,7 +162,7 @@
    "emoji": "\ud83c\udfd2",
    "h1": {
     "team": "Panthers",
-    "p": 0.37,
+    "p": 0.375,
     "tie": 0.299,
     "name": "1st period"
    },
@@ -178,9 +178,9 @@
     "opp": "Panthers",
     "market": "spread",
     "line": 1.5,
-    "odds": -238,
-    "p": 0.675,
-    "win_p": 0.458,
+    "odds": -230,
+    "p": 0.666,
+    "win_p": 0.448,
     "reasons": []
    }
   },
@@ -250,7 +250,7 @@
    "emoji": "\ud83c\udfd2",
    "h1": {
     "team": "Bruins",
-    "p": 0.394,
+    "p": 0.385,
     "tie": 0.298,
     "name": "1st period"
    },
@@ -259,17 +259,19 @@
    "start": "2027-01-01T20:00Z",
    "away": "Bruins",
    "home": "Blackhawks",
-   "why": "no_value",
-   "board": null,
+   "why": "on_board",
+   "board": "play",
    "lean": {
     "team": "Blackhawks",
     "opp": "Bruins",
     "market": "spread",
     "line": 1.5,
     "odds": -205,
-    "p": 0.627,
-    "win_p": 0.408,
-    "reasons": []
+    "p": 0.646,
+    "win_p": 0.427,
+    "reasons": [
+     "sharp money moving this way"
+    ]
    }
   },
   {
@@ -671,8 +673,8 @@
    "emoji": "\ud83c\udfc0",
    "h1": {
     "team": "76ers",
-    "p": 0.726,
-    "tie": 0.03,
+    "p": 0.732,
+    "tie": 0.029,
     "name": "1st half"
    },
    "sport": "NBA",
@@ -686,10 +688,10 @@
     "team": "76ers",
     "opp": "Bucks",
     "market": "spread",
-    "line": -12.5,
-    "odds": -113,
+    "line": -13.5,
+    "odds": -109,
     "p": 0.5,
-    "win_p": 0.835,
+    "win_p": 0.841,
     "reasons": [
      "the stronger team",
      "sharp money moving this way",
@@ -749,7 +751,7 @@
     "opp": "Mavericks",
     "market": "spread",
     "line": -13.5,
-    "odds": -108,
+    "odds": -112,
     "p": 0.5,
     "win_p": 0.821,
     "reasons": [
