@@ -61277,6 +61277,7 @@
     ],
     "day_game_me": false,
     "dec": 2.2,
+    "decider": {},
     "dog_ctx": {
      "cw5": 0,
      "hits_top": false,
@@ -61304,6 +61305,10 @@
     "fired_on": null,
     "first_timer": false,
     "floor_score": 5.08,
+    "flow": {
+     "a": "0,1,1",
+     "h": "0,3,0"
+    },
     "form_state": [
      -3.0,
      -1,
@@ -61383,10 +61388,12 @@
     "rep_off_wait": {},
     "rep_status": {},
     "rested_vs_b2b": false,
-    "result": null,
+    "result": "won",
     "revenge": false,
     "road_opener": false,
+    "score": "Bruins 2 @ Blackhawks 3",
     "season_games": null,
+    "settled": "2027-01-01T22:44Z",
     "shelled": false,
     "side": "home",
     "sold": [],
@@ -61414,12 +61421,14 @@
   ],
   "midday": true,
   "p_hit": 0.4273,
-  "pnl": 0.0,
+  "pnl": 120.0,
   "posted": "2027-01-01T16:03Z",
   "round": 1,
+  "settled": "2027-01-01T22:44Z",
   "stake": 100.0,
-  "status": "open",
-  "tier": "value"
+  "status": "won",
+  "tier": "value",
+  "units": 0.5
  },
  {
   "american": -142,
