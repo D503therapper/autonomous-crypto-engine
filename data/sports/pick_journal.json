@@ -15616,6 +15616,63 @@
  },
  {
   "date": "2026-12-31",
+  "kind": "dog",
+  "lean": false,
+  "tier": "value",
+  "league": "nhl",
+  "game_id": "nhl:401893041",
+  "team": "Rangers",
+  "opp": "Stars",
+  "home": false,
+  "market": "ml",
+  "line": null,
+  "odds": 136,
+  "posted": "2026-12-31T16:00Z",
+  "price_says": 0.424,
+  "win_p": 0.4113678932364867,
+  "own_read": 0.441,
+  "weighed": null,
+  "dog_p": 0.4413,
+  "edge_own": 0.0652282280381089,
+  "near_lock": false,
+  "units": 0.5,
+  "reasons": [
+   "sharp money moving this way",
+   "opponent missing key players: Jason Robertson (their read -4)"
+  ],
+  "angles": [
+   "hot:0",
+   "latest:2",
+   "G_cold:1",
+   "w_hurt_named:28",
+   "m_rout:1",
+   "m_common:0",
+   "f_pts:2",
+   "bottom_so:4",
+   "fill_star:2",
+   "fill_l10:0",
+   "deep_gone:1",
+   "deep_role_t:1"
+  ],
+  "injuries_seen": {},
+  "ours_out": [],
+  "theirs_out": [
+   "Jason Robertson"
+  ],
+  "goalie_roles": {
+   "ours_is_1": null,
+   "theirs_is_1": null
+  },
+  "public": "fade",
+  "close": 114,
+  "beat_close_pts": 4.4,
+  "result": "won",
+  "score": "5-4",
+  "margin": 1.0,
+  "pnl_units": 0.68
+ },
+ {
+  "date": "2026-12-31",
   "kind": "lock",
   "lean": false,
   "tier": "lock",

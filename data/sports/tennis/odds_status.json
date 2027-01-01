@@ -1,15 +1,16 @@
 {
- "at": "2027-01-01T04:08Z",
- "src": "bovada",
+ "at": "2027-01-01T05:10Z",
+ "src": null,
  "oddsapi": {
   "pulled": true,
   "error": "odds api sports list: HTTP Error 401: Unauthorized"
  },
  "bovada": {
-  "lines": 4,
+  "lines": 0,
   "url": "coupon",
-  "raw": "list 8"
+  "raw": "list 0"
  },
- "lines": 4,
+ "lines": 0,
+ "error": "odds api: odds api sports list: HTTP Error 401: Unauthorized",
  "cached": 12
 }
