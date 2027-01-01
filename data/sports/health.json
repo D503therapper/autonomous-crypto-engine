@@ -1,17 +1,20 @@
 {
- "at": "2027-01-01T03:04Z",
- "fixes": [],
+ "at": "2027-01-01T03:19Z",
+ "fixes": [
+  "live watch 53074732762 froze (5 min) - cancelled",
+  "live board 5 min stale with games on - sports-live.yml already running"
+ ],
  "problems": [
-  "live tennis scores: tennis Sramkova vs Kudermetova: no points for 2678s",
-  "live tennis scores: tennis Akugue vs Sobolieva: no points for 2678s",
-  "live tennis scores: tennis Hunter vs Zhang Shuai: no points for 536s"
+  "live tennis scores: tennis Sramkova vs Kudermetova: no points for 550s",
+  "live tennis scores: tennis Akugue vs Sobolieva: no points for 550s",
+  "live tennis scores: tennis Hunter vs Zhang Shuai: no points for 550s",
+  "live tennis scores: tennis Bronzetti vs Kokkinis: no points for 513s"
  ],
  "ok": [
-  "live watcher fresh (99s)",
   "every finished pick graded",
   "scores route up (200)",
   "question box answers",
-  "live tennis points + server: 3 of 3 live matches",
+  "live tennis points + server: 4 of 4 live matches",
   "card audit: 0 live cards, 0 lines - nothing false, outdated or senseless",
   "double check: 11 injury / starter / price claims on 2 live cards - 3 confirmed by a second source, 8 single-sourced, 0 waiting on a game-day word \u00b7 single: Missouri card (2026-12-31): Austin Simmons out - only the official report says so; Missouri card (2026-12-31): Chris Graves Jr. out - only the official report says so; Missouri card (2026-12-31): Cayden Green out - only the official report says so; Missouri card (2026-12-31): Darris Smith out - only the official report says so",
   "slate check: all 69 of today's games named, priced and looked at",
@@ -23,12 +26,25 @@
   "every upcoming game has its real teams",
   "studies ran 4h ago",
   "simulator ran 3h ago",
-  "engine ran 9 min ago",
+  "engine ran 24 min ago",
   "pacer running",
   "tennis slate on time",
   "main board up"
  ],
  "history": [
+  {
+   "at": "2027-01-01T03:19Z",
+   "fixes": [
+    "live watch 53074732762 froze (5 min) - cancelled",
+    "live board 5 min stale with games on - sports-live.yml already running"
+   ],
+   "problems": [
+    "live tennis scores: tennis Sramkova vs Kudermetova: no points for 550s",
+    "live tennis scores: tennis Akugue vs Sobolieva: no points for 550s",
+    "live tennis scores: tennis Hunter vs Zhang Shuai: no points for 550s",
+    "live tennis scores: tennis Bronzetti vs Kokkinis: no points for 513s"
+   ]
+  },
   {
    "at": "2027-01-01T03:04Z",
    "fixes": [],
@@ -469,11 +485,6 @@
   },
   {
    "at": "2026-12-29T13:44Z",
-   "fixes": [],
-   "problems": []
-  },
-  {
-   "at": "2026-12-29T12:58Z",
    "fixes": [],
    "problems": []
   }
