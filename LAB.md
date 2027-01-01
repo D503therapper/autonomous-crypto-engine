@@ -7,19 +7,19 @@ Every candidate strategy runs its own separate pretend $500 so they can be compa
 | dex | dex_hunter | $950.63 | -4.9% | 4 |
 | crypto | chaser | $500.00 | +0.0% | 0 |
 | stocks | tqqq200 | $500.00 | +0.0% | 0 |
-| stocks | trend_ensemble | $481.23 | -3.8% | 31 |
+| stocks | trend_ensemble | $481.82 | -3.6% | 31 |
 | crypto | announce | $480.79 | -3.8% | 2 |
 | stocks | momentum | $478.81 | -4.2% | 12 |
 | crypto | breakout | $477.30 | -4.5% | 8 |
-| stocks | hold_spy | $472.69 | -5.5% | 1 |
-| stocks | rsi2 (official) | $447.78 | -10.4% | 83 |
+| stocks | hold_spy | $473.16 | -5.4% | 1 |
+| stocks | rsi2 (official) | $449.30 | -10.1% | 83 |
 | stocks | rotation10 | $443.08 | -11.4% | 66 |
-| stocks | dual_momentum | $441.88 | -11.6% | 6 |
-| stocks | trend | $432.12 | -13.6% | 219 |
-| stocks | breakout52 (official) | $419.25 | -17.7% | 20 |
+| stocks | dual_momentum | $442.31 | -11.5% | 6 |
+| stocks | trend | $432.35 | -13.5% | 219 |
+| stocks | breakout52 (official) | $419.30 | -17.7% | 20 |
 | crypto | momentum | $418.69 | -16.3% | 16 |
 | crypto | breakout10 | $385.19 | -23.0% | 4 |
-| crypto | hold_btc | $315.08 | -37.0% | 1 |
-| crypto | social_heat | $282.83 | -43.4% | 105 |
+| crypto | hold_btc | $312.20 | -37.6% | 1 |
+| crypto | social_heat | $280.45 | -43.9% | 105 |
 | crypto | mover | $59.99 | -88.0% | 226 |
 | crypto | early_mover (official) | $0.00 | -100.0% | 6 |
