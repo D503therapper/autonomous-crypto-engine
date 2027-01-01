@@ -1,5 +1,5 @@
 {
- "updated": "2027-01-01T00:19Z",
+ "updated": "2027-01-01T00:26Z",
  "games": [
   {
    "id": "ncaaf:401874429",
@@ -683,8 +683,8 @@
    "away": "E Kentucky",
    "home": "West Florida",
    "h1": null,
-   "why": "started",
-   "done": false,
+   "why": "final",
+   "done": true,
    "board": null,
    "lean": null
   },
@@ -771,8 +771,8 @@
    "away": "UC San Diego",
    "home": "Fullerton",
    "h1": null,
-   "why": "started",
-   "done": false,
+   "why": "final",
+   "done": true,
    "board": null,
    "lean": null
   },
@@ -922,127 +922,6 @@
    }
   },
   {
-   "id": "nba:401910233",
-   "league": "nba",
-   "emoji": "\ud83c\udfc0",
-   "h1": {
-    "team": "Thunder",
-    "p": 0.51,
-    "tie": 0.037,
-    "name": "1st half"
-   },
-   "sport": "NBA",
-   "season": "regular season",
-   "start": "2027-01-01T01:00Z",
-   "away": "Heat",
-   "home": "Thunder",
-   "why": "coin_flip",
-   "board": null,
-   "lean": {
-    "team": "Thunder",
-    "opp": "Heat",
-    "market": "ml",
-    "line": null,
-    "odds": -130,
-    "p": 0.543,
-    "win_p": 0.543,
-    "reasons": [
-     "the stronger team"
-    ]
-   }
-  },
-  {
-   "id": "nhl:401893040",
-   "league": "nhl",
-   "emoji": "\ud83c\udfd2",
-   "h1": {
-    "team": "Jets",
-    "p": 0.38,
-    "tie": 0.299,
-    "name": "1st period"
-   },
-   "sport": "NHL",
-   "season": "regular season",
-   "start": "2027-01-01T01:00Z",
-   "away": "Jets",
-   "home": "Flames",
-   "why": "no_value",
-   "board": null,
-   "lean": {
-    "team": "Flames",
-    "opp": "Jets",
-    "market": "spread",
-    "line": 1.5,
-    "odds": -230,
-    "p": 0.656,
-    "win_p": 0.438,
-    "reasons": []
-   }
-  },
-  {
-   "id": "nba:401910232",
-   "league": "nba",
-   "emoji": "\ud83c\udfc0",
-   "h1": {
-    "team": "Lakers",
-    "p": 0.704,
-    "tie": 0.031,
-    "name": "1st half"
-   },
-   "sport": "NBA",
-   "season": "regular season",
-   "start": "2027-01-01T01:00Z",
-   "away": "Lakers",
-   "home": "Pelicans",
-   "why": "coin_flip",
-   "board": null,
-   "lean": {
-    "team": "Lakers",
-    "opp": "Pelicans",
-    "market": "spread",
-    "line": -10.5,
-    "odds": -106,
-    "p": 0.5,
-    "win_p": 0.807,
-    "reasons": [
-     "the stronger team",
-     "opponent on a back-to-back",
-     "rolling off a blowout win"
-    ]
-   }
-  },
-  {
-   "id": "ncaab:401927753",
-   "league": "ncaab",
-   "emoji": "\ud83c\udfc0",
-   "h1": {
-    "team": "Wichita St",
-    "p": 0.765,
-    "tie": 0.032,
-    "name": "1st half"
-   },
-   "sport": "College Basketball",
-   "season": "regular season",
-   "start": "2027-01-01T01:00Z",
-   "away": "North Texas",
-   "home": "Wichita St",
-   "why": "coin_flip",
-   "board": null,
-   "lean": {
-    "team": "Wichita St",
-    "opp": "North Texas",
-    "market": "spread",
-    "line": -9.5,
-    "odds": -109,
-    "p": 0.504,
-    "win_p": 0.848,
-    "reasons": [
-     "the stronger team",
-     "out-rebounding people by +10.0 a game to their +4.0 - the books don't price the glass (5 of 5 seasons)"
-    ]
-   }
-  },
-  {
    "id": "nfl:401873156",
    "league": "nfl",
    "emoji": "\ud83c\udfc8",
@@ -1169,7 +1048,7 @@
    "emoji": "\ud83c\udfc0",
    "h1": {
     "team": "Santa Barbara",
-    "p": 0.736,
+    "p": 0.744,
     "tie": 0.034,
     "name": "1st half"
    },
@@ -1187,7 +1066,7 @@
     "line": 9.5,
     "odds": -106,
     "p": 0.514,
-    "win_p": 0.182,
+    "win_p": 0.174,
     "reasons": [
      "the other side has beaten its spreads by 9.0 more a game this season - the market chases that too far (8 of 8 seasons)"
     ]
