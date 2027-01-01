@@ -1,5 +1,5 @@
 {
- "updated": "2027-01-01T04:11Z",
+ "updated": "2027-01-01T04:19Z",
  "games": [
   {
    "id": "ncaaf:401874429",
@@ -1123,7 +1123,7 @@
     "line": 10.5,
     "odds": -115,
     "p": 0.502,
-    "win_p": 0.23,
+    "win_p": 0.229,
     "reasons": [
      "opponent drama: legal trouble"
     ]
@@ -1135,8 +1135,8 @@
    "emoji": "\ud83c\udfc0",
    "h1": {
     "team": "Marist",
-    "p": 0.803,
-    "tie": 0.029,
+    "p": 0.808,
+    "tie": 0.028,
     "name": "1st half"
    },
    "sport": "College Basketball",
@@ -1153,7 +1153,7 @@
     "line": 11.5,
     "odds": -109,
     "p": 0.502,
-    "win_p": 0.114,
+    "win_p": 0.11,
     "reasons": [
      "the other side has beaten its spreads by 3.2 more a game this season - the market chases that too far (8 of 8 seasons)"
     ]
@@ -1165,7 +1165,7 @@
    "emoji": "\ud83c\udfc0",
    "h1": {
     "team": "Winthrop",
-    "p": 0.628,
+    "p": 0.623,
     "tie": 0.041,
     "name": "1st half"
    },
@@ -1181,9 +1181,9 @@
     "opp": "Gardner-Webb",
     "market": "ml",
     "line": null,
-    "odds": -220,
-    "p": 0.693,
-    "win_p": 0.693,
+    "odds": -213,
+    "p": 0.686,
+    "win_p": 0.686,
     "reasons": [
      "the stronger team",
      "the other side has beaten its spreads by 5.7 more a game this season - the market chases that too far (8 of 8 seasons)"
@@ -1316,7 +1316,7 @@
    "emoji": "\ud83c\udfc0",
    "h1": {
     "team": "SC Upstate",
-    "p": 0.5,
+    "p": 0.499,
     "tie": 0.044,
     "name": "1st half"
    },
@@ -1332,9 +1332,9 @@
     "opp": "UNC Asheville",
     "market": "ml",
     "line": null,
-    "odds": -118,
-    "p": 0.529,
-    "win_p": 0.529,
+    "odds": -116,
+    "p": 0.528,
+    "win_p": 0.528,
     "reasons": [
      "wins inside - the glass / few 3s (beat its price 3 of 3 seasons)"
     ]
@@ -1374,7 +1374,7 @@
    "emoji": "\ud83c\udfc0",
    "h1": {
     "team": "Siena",
-    "p": 0.709,
+    "p": 0.717,
     "tie": 0.036,
     "name": "1st half"
    },
@@ -1392,7 +1392,7 @@
     "line": -8.5,
     "odds": -109,
     "p": 0.507,
-    "win_p": 0.788,
+    "win_p": 0.797,
     "reasons": [
      "the stronger team",
      "they've lost 1 rotation man in the last three weeks - Ore Odutayo (25 minutes a game)"
@@ -1524,7 +1524,7 @@
    "emoji": "\ud83c\udfc0",
    "h1": {
     "team": "Radford",
-    "p": 0.519,
+    "p": 0.516,
     "tie": 0.043,
     "name": "1st half"
    },
@@ -1533,16 +1533,16 @@
    "start": "2027-01-01T21:00Z",
    "away": "Presbyterian",
    "home": "Radford",
-   "why": "tight",
+   "why": "coin_flip",
    "board": null,
    "lean": {
     "team": "Radford",
     "opp": "Presbyterian",
     "market": "ml",
     "line": null,
-    "odds": -135,
-    "p": 0.554,
-    "win_p": 0.554,
+    "odds": -131,
+    "p": 0.55,
+    "win_p": 0.55,
     "reasons": [
      "sharp money moving this way"
     ]
@@ -1576,6 +1576,37 @@
     "reasons": [
      "the stronger team",
      "the turnover matchup is ours by 10.3 a 100 possessions (what each team forces against what it gives away) - the dog on the wrong end of that lost -17% to its price (5 of 5 seasons)"
+    ]
+   }
+  },
+  {
+   "id": "nba:401910235",
+   "league": "nba",
+   "emoji": "\ud83c\udfc0",
+   "h1": {
+    "team": "Spurs",
+    "p": 0.756,
+    "tie": 0.028,
+    "name": "1st half"
+   },
+   "sport": "NBA",
+   "season": "regular season",
+   "start": "2027-01-01T22:00Z",
+   "away": "Spurs",
+   "home": "Wizards",
+   "why": "coin_flip",
+   "board": null,
+   "lean": {
+    "team": "Spurs",
+    "opp": "Wizards",
+    "market": "spread",
+    "line": -13.5,
+    "odds": -106,
+    "p": 0.5,
+    "win_p": 0.843,
+    "reasons": [
+     "the stronger team",
+     "rolling off a blowout win"
     ]
    }
   },
@@ -1650,7 +1681,7 @@
    "h1": {
     "team": "Fairfield",
     "p": 0.735,
-    "tie": 0.035,
+    "tie": 0.034,
     "name": "1st half"
    },
    "sport": "College Basketball",
@@ -1669,6 +1700,69 @@
     "p": 0.503,
     "win_p": 0.183,
     "reasons": []
+   }
+  },
+  {
+   "id": "nba:401910237",
+   "league": "nba",
+   "emoji": "\ud83c\udfc0",
+   "h1": {
+    "team": "Raptors",
+    "p": 0.636,
+    "tie": 0.034,
+    "name": "1st half"
+   },
+   "sport": "NBA",
+   "season": "regular season",
+   "start": "2027-01-02T00:30Z",
+   "away": "Clippers",
+   "home": "Raptors",
+   "why": "coin_flip",
+   "board": null,
+   "lean": {
+    "team": "Raptors",
+    "opp": "Clippers",
+    "market": "spread",
+    "line": -7.5,
+    "odds": -115,
+    "p": 0.5,
+    "win_p": 0.724,
+    "reasons": [
+     "the stronger team",
+     "opponent on a back-to-back",
+     "they just lost Rui Hachimura (30.4 minutes a night) to another team - a team short a rotation man falls short of its number for about 10 games"
+    ]
+   }
+  },
+  {
+   "id": "nba:401910236",
+   "league": "nba",
+   "emoji": "\ud83c\udfc0",
+   "h1": {
+    "team": "Pistons",
+    "p": 0.597,
+    "tie": 0.035,
+    "name": "1st half"
+   },
+   "sport": "NBA",
+   "season": "regular season",
+   "start": "2027-01-02T00:30Z",
+   "away": "Magic",
+   "home": "Pistons",
+   "why": "tight",
+   "board": null,
+   "lean": {
+    "team": "Pistons",
+    "opp": "Magic",
+    "market": "ml",
+    "line": null,
+    "odds": -260,
+    "p": 0.669,
+    "win_p": 0.669,
+    "reasons": [
+     "the stronger team",
+     "opponent on a back-to-back"
+    ]
    }
   },
   {
@@ -1695,7 +1789,7 @@
     "line": -11.5,
     "odds": -110,
     "p": 0.5,
-    "win_p": 0.825,
+    "win_p": 0.824,
     "reasons": [
      "the stronger team",
      "opponent drama: suspension"
@@ -1708,7 +1802,7 @@
    "emoji": "\ud83c\udfc8",
    "h1": {
     "team": "Texas",
-    "p": 0.571,
+    "p": 0.572,
     "tie": 0.033,
     "name": "1st half"
    },
@@ -1725,8 +1819,8 @@
     "market": "ml",
     "line": null,
     "odds": -175,
-    "p": 0.582,
-    "win_p": 0.582,
+    "p": 0.583,
+    "win_p": 0.583,
     "reasons": [
      "rolling off a blowout win"
     ]
@@ -1755,7 +1849,7 @@
     "market": "spread",
     "line": -15.5,
     "odds": -114,
-    "p": 0.501,
+    "p": 0.5,
     "win_p": 0.855,
     "reasons": [
      "the stronger team"

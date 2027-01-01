@@ -1,17 +1,17 @@
 {
  "all": {
-  "n": 248,
-  "beat": 96,
+  "n": 249,
+  "beat": 97,
   "same": 90,
   "worse": 62,
-  "avg_pts": 0.39
+  "avg_pts": 0.41
  },
  "unit_plays": {
-  "n": 248,
-  "beat": 96,
+  "n": 249,
+  "beat": 97,
   "same": 90,
   "worse": 62,
-  "avg_pts": 0.39
+  "avg_pts": 0.41
  },
  "by_kind": {
   "dog": {
@@ -22,11 +22,11 @@
    "avg_pts": 0.21
   },
   "lock": {
-   "n": 20,
-   "beat": 10,
+   "n": 21,
+   "beat": 11,
    "same": 4,
    "worse": 6,
-   "avg_pts": 0.66
+   "avg_pts": 0.87
   },
   "play": {
    "n": 177,
@@ -66,11 +66,11 @@
    "avg_pts": 0.41
   },
   "ncaaf": {
-   "n": 46,
-   "beat": 11,
+   "n": 47,
+   "beat": 12,
    "same": 24,
    "worse": 11,
-   "avg_pts": 0.21
+   "avg_pts": 0.31
   },
   "nfl": {
    "n": 22,
@@ -103,11 +103,11 @@
    "avg_pts": 1.9
   },
   "2-4u": {
-   "n": 2,
-   "beat": 1,
+   "n": 3,
+   "beat": 2,
    "same": 1,
    "worse": 0,
-   "avg_pts": 2.75
+   "avg_pts": 3.5
   },
   "4u+": {
    "n": 1,
@@ -3854,6 +3854,20 @@
    "pts": 0.0,
    "units": 0.5,
    "result": "lost"
+  },
+  {
+   "date": "2026-12-31",
+   "kind": "lock",
+   "lean": false,
+   "league": "ncaaf",
+   "team": "Missouri",
+   "market": "ml",
+   "line": null,
+   "odds": -142,
+   "close": -175,
+   "pts": 5.0,
+   "units": 2.0,
+   "result": "won"
   },
   {
    "date": "2026-12-31",
