@@ -1,5 +1,5 @@
 {
- "updated": "2027-01-01T19:10Z",
+ "updated": "2027-01-01T19:54Z",
  "games": [
   {
    "id": "ncaaf:401874320",
@@ -137,61 +137,27 @@
    "id": "nhl:401893043",
    "league": "nhl",
    "emoji": "\ud83c\udfd2",
-   "h1": {
-    "team": "Bruins",
-    "p": 0.379,
-    "tie": 0.299,
-    "name": "1st period"
-   },
    "sport": "NHL",
    "season": "regular season",
    "start": "2027-01-01T20:00Z",
    "away": "Bruins",
    "home": "Blackhawks",
+   "h1": null,
    "why": "on_board",
+   "done": false,
    "board": "play",
    "lean": {
     "team": "Blackhawks",
     "opp": "Bruins",
-    "market": "spread",
-    "line": 1.5,
-    "odds": -218,
-    "p": 0.658,
-    "win_p": 0.439,
+    "market": "ml",
+    "line": null,
+    "odds": 120,
+    "p": 0.427,
+    "win_p": 0.427,
     "reasons": [
      "sharp money moving this way"
-    ]
-   }
-  },
-  {
-   "id": "ncaab:401921197",
-   "league": "ncaab",
-   "emoji": "\ud83c\udfc0",
-   "h1": {
-    "team": "Siena",
-    "p": 0.708,
-    "tie": 0.036,
-    "name": "1st half"
-   },
-   "sport": "College Basketball",
-   "season": "regular season",
-   "start": "2027-01-01T20:00Z",
-   "away": "Iona",
-   "home": "Siena",
-   "why": "coin_flip",
-   "board": null,
-   "lean": {
-    "team": "Siena",
-    "opp": "Iona",
-    "market": "spread",
-    "line": -7.5,
-    "odds": -111,
-    "p": 0.512,
-    "win_p": 0.787,
-    "reasons": [
-     "the stronger team",
-     "they've lost 1 rotation man in the last three weeks - Ore Odutayo (25 minutes a game)"
-    ]
+    ],
+    "result": null
    }
   },
   {
@@ -212,16 +178,15 @@
    "why": "coin_flip",
    "board": null,
    "lean": {
-    "team": "Georgia",
-    "opp": "BYU",
+    "team": "BYU",
+    "opp": "Georgia",
     "market": "spread",
-    "line": -17.5,
+    "line": 18.5,
     "odds": -112,
     "p": 0.5,
-    "win_p": 0.872,
+    "win_p": 0.124,
     "reasons": [
-     "the stronger team",
-     "better QB play lately"
+     "opponent drama: legal trouble"
     ]
    }
   },
@@ -346,8 +311,8 @@
    "emoji": "\ud83c\udfc0",
    "h1": {
     "team": "Longwood",
-    "p": 0.603,
-    "tie": 0.041,
+    "p": 0.597,
+    "tie": 0.042,
     "name": "1st half"
    },
    "sport": "College Basketball",
@@ -355,16 +320,16 @@
    "start": "2027-01-01T22:00Z",
    "away": "Charleston So",
    "home": "Longwood",
-   "why": "tight",
+   "why": "no_value",
    "board": null,
    "lean": {
     "team": "Longwood",
     "opp": "Charleston So",
     "market": "ml",
     "line": null,
-    "odds": -198,
-    "p": 0.661,
-    "win_p": 0.661,
+    "odds": -191,
+    "p": 0.654,
+    "win_p": 0.654,
     "reasons": [
      "the stronger team",
      "the turnover matchup is ours by 10.3 a 100 possessions (what each team forces against what it gives away) - the dog on the wrong end of that lost -17% to its price (5 of 5 seasons)"
@@ -563,8 +528,8 @@
    "emoji": "\ud83c\udfc0",
    "h1": {
     "team": "76ers",
-    "p": 0.732,
-    "tie": 0.029,
+    "p": 0.711,
+    "tie": 0.031,
     "name": "1st half"
    },
    "sport": "NBA",
@@ -578,13 +543,12 @@
     "team": "76ers",
     "opp": "Bucks",
     "market": "spread",
-    "line": -13.5,
-    "odds": -109,
+    "line": -12.5,
+    "odds": -106,
     "p": 0.5,
-    "win_p": 0.841,
+    "win_p": 0.818,
     "reasons": [
      "the stronger team",
-     "sharp money moving this way",
      "opponent drama: suspension"
     ]
    }
@@ -625,8 +589,8 @@
    "emoji": "\ud83c\udfc0",
    "h1": {
     "team": "Celtics",
-    "p": 0.665,
-    "tie": 0.033,
+    "p": 0.637,
+    "tie": 0.034,
     "name": "1st half"
    },
    "sport": "NBA",
@@ -634,19 +598,20 @@
    "start": "2027-01-02T02:30Z",
    "away": "Celtics",
    "home": "Jazz",
-   "why": "coin_flip",
+   "why": "tight",
    "board": null,
    "lean": {
     "team": "Celtics",
     "opp": "Jazz",
-    "market": "spread",
-    "line": -8.5,
-    "odds": -115,
-    "p": 0.5,
-    "win_p": 0.756,
+    "market": "ml",
+    "line": null,
+    "odds": -298,
+    "p": 0.729,
+    "win_p": 0.729,
     "reasons": [
      "the stronger team",
-     "sharp money moving this way"
+     "rolling off a blowout win",
+     "wins inside - the glass / few 3s (beat its price 3 of 3 seasons)"
     ]
    }
   },
@@ -1107,7 +1072,7 @@
    "emoji": "\ud83c\udfc8",
    "h1": {
     "team": "Texas",
-    "p": 0.565,
+    "p": 0.568,
     "tie": 0.033,
     "name": "1st half"
    },
@@ -1123,9 +1088,9 @@
     "opp": "Wake Forest",
     "market": "ml",
     "line": null,
-    "odds": -166,
-    "p": 0.578,
-    "win_p": 0.578,
+    "odds": -170,
+    "p": 0.581,
+    "win_p": 0.581,
     "reasons": [
      "rolling off a blowout win"
     ]
