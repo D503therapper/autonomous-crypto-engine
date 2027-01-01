@@ -1,5 +1,5 @@
 {
- "updated": "2027-01-01T03:07Z",
+ "updated": "2027-01-01T03:09Z",
  "games": [
   {
    "id": "ncaaf:401874429",
@@ -1160,6 +1160,37 @@
    }
   },
   {
+   "id": "ncaab:401924032",
+   "league": "ncaab",
+   "emoji": "\ud83c\udfc0",
+   "h1": {
+    "team": "Winthrop",
+    "p": 0.628,
+    "tie": 0.041,
+    "name": "1st half"
+   },
+   "sport": "College Basketball",
+   "season": "regular season",
+   "start": "2027-01-01T19:00Z",
+   "away": "Gardner-Webb",
+   "home": "Winthrop",
+   "why": "tight",
+   "board": null,
+   "lean": {
+    "team": "Winthrop",
+    "opp": "Gardner-Webb",
+    "market": "ml",
+    "line": null,
+    "odds": -220,
+    "p": 0.693,
+    "win_p": 0.693,
+    "reasons": [
+     "the stronger team",
+     "the other side has beaten its spreads by 5.7 more a game this season - the market chases that too far (8 of 8 seasons)"
+    ]
+   }
+  },
+  {
    "id": "ncaab:401924783",
    "league": "ncaab",
    "emoji": "\ud83c\udfc0",
@@ -1280,6 +1311,36 @@
    }
   },
   {
+   "id": "ncaab:401924034",
+   "league": "ncaab",
+   "emoji": "\ud83c\udfc0",
+   "h1": {
+    "team": "SC Upstate",
+    "p": 0.5,
+    "tie": 0.044,
+    "name": "1st half"
+   },
+   "sport": "College Basketball",
+   "season": "regular season",
+   "start": "2027-01-01T19:00Z",
+   "away": "UNC Asheville",
+   "home": "SC Upstate",
+   "why": "coin_flip",
+   "board": null,
+   "lean": {
+    "team": "SC Upstate",
+    "opp": "UNC Asheville",
+    "market": "ml",
+    "line": null,
+    "odds": -118,
+    "p": 0.529,
+    "win_p": 0.529,
+    "reasons": [
+     "wins inside - the glass / few 3s (beat its price 3 of 3 seasons)"
+    ]
+   }
+  },
+  {
    "id": "nhl:401893043",
    "league": "nhl",
    "emoji": "\ud83c\udfd2",
@@ -1313,8 +1374,8 @@
    "emoji": "\ud83c\udfc0",
    "h1": {
     "team": "Siena",
-    "p": 0.7,
-    "tie": 0.037,
+    "p": 0.709,
+    "tie": 0.036,
     "name": "1st half"
    },
    "sport": "College Basketball",
@@ -1331,7 +1392,7 @@
     "line": -8.5,
     "odds": -109,
     "p": 0.507,
-    "win_p": 0.778,
+    "win_p": 0.788,
     "reasons": [
      "the stronger team",
      "they've lost 1 rotation man in the last three weeks - Ore Odutayo (25 minutes a game)"
@@ -1454,6 +1515,67 @@
     "win_p": 0.516,
     "reasons": [
      "sharp money moving this way"
+    ]
+   }
+  },
+  {
+   "id": "ncaab:401924033",
+   "league": "ncaab",
+   "emoji": "\ud83c\udfc0",
+   "h1": {
+    "team": "Radford",
+    "p": 0.519,
+    "tie": 0.043,
+    "name": "1st half"
+   },
+   "sport": "College Basketball",
+   "season": "regular season",
+   "start": "2027-01-01T21:00Z",
+   "away": "Presbyterian",
+   "home": "Radford",
+   "why": "tight",
+   "board": null,
+   "lean": {
+    "team": "Radford",
+    "opp": "Presbyterian",
+    "market": "ml",
+    "line": null,
+    "odds": -135,
+    "p": 0.554,
+    "win_p": 0.554,
+    "reasons": [
+     "sharp money moving this way"
+    ]
+   }
+  },
+  {
+   "id": "ncaab:401924031",
+   "league": "ncaab",
+   "emoji": "\ud83c\udfc0",
+   "h1": {
+    "team": "Longwood",
+    "p": 0.621,
+    "tie": 0.041,
+    "name": "1st half"
+   },
+   "sport": "College Basketball",
+   "season": "regular season",
+   "start": "2027-01-01T22:00Z",
+   "away": "Charleston So",
+   "home": "Longwood",
+   "why": "tight",
+   "board": null,
+   "lean": {
+    "team": "Longwood",
+    "opp": "Charleston So",
+    "market": "ml",
+    "line": null,
+    "odds": -220,
+    "p": 0.685,
+    "win_p": 0.685,
+    "reasons": [
+     "the stronger team",
+     "the turnover matchup is ours by 10.3 a 100 possessions (what each team forces against what it gives away) - the dog on the wrong end of that lost -17% to its price (5 of 5 seasons)"
     ]
    }
   },
@@ -1616,7 +1738,7 @@
    "emoji": "\ud83c\udfc0",
    "h1": {
     "team": "Rockets",
-    "p": 0.747,
+    "p": 0.744,
     "tie": 0.029,
     "name": "1st half"
    },
@@ -1631,10 +1753,10 @@
     "team": "Rockets",
     "opp": "Mavericks",
     "market": "spread",
-    "line": -16.5,
-    "odds": -110,
+    "line": -15.5,
+    "odds": -114,
     "p": 0.501,
-    "win_p": 0.858,
+    "win_p": 0.855,
     "reasons": [
      "the stronger team"
     ]
@@ -1646,7 +1768,7 @@
    "emoji": "\ud83c\udfc0",
    "h1": {
     "team": "Celtics",
-    "p": 0.632,
+    "p": 0.636,
     "tie": 0.034,
     "name": "1st half"
    },
@@ -1662,9 +1784,9 @@
     "opp": "Jazz",
     "market": "ml",
     "line": null,
-    "odds": -285,
-    "p": 0.721,
-    "win_p": 0.721,
+    "odds": -295,
+    "p": 0.727,
+    "win_p": 0.727,
     "reasons": [
      "the stronger team",
      "rolling off a blowout win",
