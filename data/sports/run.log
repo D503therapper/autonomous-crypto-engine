@@ -1,42 +1,3 @@
-CARD AUDIT: SHORT on the Missouri card (2026-12-31): a short card: 5 fact lines on a unit play, the floor is 6 - the engine holds no more facts for this side (a new season, a team we don't fully see, or a side with little going for it but the price) - ""
-sync: 135973 games stored, 52 calls, 0 failed, 8s
-odds history: 0 games got odds, 55 calls, 0 failed, 5s
-player stats: 0 box scores added, 0 to fetch, 0 failed, 1s
-weather: 20 games got weather, 0 new stadiums located, 2s
-4th-down rates: 32 NFL teams
-news: 21 new drama tags
-goalies: 8 games on the page, 8 matched, 12 confirmed
-qb depth charts: {'ncaaf': 0} read, 0s
-nfl starters (snap counts): 0 teams read
-nba rosters: 30 teams as of 2026-12-31, 0 failed, 0 moves
-beat the close: unit plays 95 of 245 better than the close, avg +0.4 pts
-public splits: 100 upcoming games
-   ncaab web injuries: only 5 rows - not used
-   ncaab injury page: 65 stale rows dropped (a note dated before a game the player played since)
-   ncaab injury page: 365 schools (182 players), 365 matched, 0 unmatched
-   nba second injury source: 30 teams (103 men), 2 stale rows dropped
-   nhl second injury source: 32 teams (108 men), 4 stale rows dropped
-   ncaaf web injuries: only 5 rows - not used
-   ncaaf injury page: 229 stale rows dropped (a note dated before a game the player played since)
-   ncaaf injury page: 138 schools (589 players), 138 matched, 0 unmatched
-   nfl second injury source: 32 teams (9 men) - THE PAGE COUNTS 321 MEN, 9 READ; status words the reader does not know: 'Injured' x312
-   ncaab web injuries: only 5 rows - not used
-   ncaab injury page: 65 stale rows dropped (a note dated before a game the player played since)
-   ncaab injury page: 365 schools (182 players), 365 matched, 0 unmatched
-   ncaaf web injuries: only 5 rows - not used
-   ncaaf injury page: 229 stale rows dropped (a note dated before a game the player played since)
-   ncaaf injury page: 138 schools (589 players), 138 matched, 0 unmatched
-   ncaaf web injuries: only 5 rows - not used
-   ncaaf injury page: 229 stale rows dropped (a note dated before a game the player played since)
-   ncaaf injury page: 138 schools (589 players), 138 matched, 0 unmatched
-   ncaab web injuries: only 5 rows - not used
-   ncaab injury page: 65 stale rows dropped (a note dated before a game the player played since)
-   ncaab injury page: 365 schools (182 players), 365 matched, 0 unmatched
-   no units on GA Southern: missing E. Smith, D. Williams Jr., H. Clay, A. Henderson
-   no units on Stars: missing Jason Robertson, Mikko Rantanen, Arttu Hyry
-tennis sync: 74336 matches stored, 18 calls, 0 failed
-tennis study ATP: 26345 rated matches, acc 0.6455 (surface ratings alone 0.6435), loss 0.6296 vs 0.6308, own weights [-0.004, 0.826, 0.073, 0.158, 0.42, 0.05, 0.049]
-tennis study ATP life factors vs current loss 0.6296: experience 0.6289 (+0.69 mnats, z 0.8), age 0.6283 (+1.33 mnats, z 0.94), young_vs_aging 0.6293 (+0.34 mnats, z 0.84), last_match 0.6265 (+3.06 mnats, z 2.16), streaks 0.6299 (-0.27 mnats, z -0.26), first_set 0.6289 (+0.66 mnats, z 0.99), injury 0.6306 (-1.03 mnats, z -1.59), travel 0.6296 (+0.02 mnats, z 0.43) -> KEPT last_match · 2000/2000 graded matches have both ages
 tennis study WTA: 31005 rated matches, acc 0.643 (surface ratings alone 0.643), loss 0.6236 vs 0.6237, own weights [0.005, 0.905, 0.001, -0.076, 0.296, 0.024, -0.198]
 tennis study WTA life factors vs current loss 0.6236: experience 0.6213 (+2.26 mnats, z 1.3), age 0.6228 (+0.82 mnats, z 1.04), young_vs_aging 0.6232 (+0.35 mnats, z 2.35), last_match 0.6233 (+0.24 mnats, z 0.24), streaks 0.6234 (+0.14 mnats, z 0.3), first_set 0.6233 (+0.23 mnats, z 0.5), injury 0.6231 (+0.49 mnats, z 0.84), travel 0.6237 (-0.11 mnats, z -0.64) -> KEPT young_vs_aging · 2000/2000 graded matches have both ages
 tennis odds: THE ODDS API FAILED (odds api sports list: HTTP Error 401: Unauthorized)
@@ -2997,4 +2958,43 @@ tennis odds: no new prices this run - the last prices stay (odds api: odds api s
 tennis reads: 6 matches
 1H line log: 146 rows (7 with a 1st-half line) from 165 AN games
 source check (5.7s): plain requests answered by 255 of 258 sources - quiet: espn_depth_ncaaf, rotowire_ncaab, rotowire_ncaaf
+CARD CHECK (render) 2027-01-03: Pepperdine -119: a fact that moved since it posted: a box-score number the files don't back: 16: 🧤 Riding Pepperdine: 16 turnovers a game for Portland against D1 teams, 12 for Pepperdine.
+sync: 136076 games stored, 52 calls, 0 failed, 13s
+odds history: 0 games got odds, 55 calls, 0 failed, 3s
+player stats: 0 box scores added, 0 to fetch, 0 failed, 1s
+weather: 29 games got weather, 0 new stadiums located, 4s
+4th-down rates: 32 NFL teams
+news: 31 new drama tags
+goalies: 14 games on the page, 14 matched, 3 confirmed
+qb depth charts: {} read, 0s
+nfl starters (snap counts): 0 teams read
+nba rosters: 30 teams as of 2027-01-01, 0 failed, 0 moves
+beat the close: unit plays 100 of 252 better than the close, avg +0.4 pts
+public splits: 136 upcoming games
+   nfl second injury source: 32 teams (163 men) - THE PAGE COUNTS 360 MEN, 163 READ; status words the reader does not know: 'Injured' x197
+   ncaab web injuries: only 5 rows - not used
+   ncaab injury page: 73 stale rows dropped (a note dated before a game the player played since)
+   ncaab injury page: 365 schools (182 players), 365 matched, 0 unmatched
+   nba second injury source: 30 teams (115 men), 2 stale rows dropped
+   ncaaf web injuries: only 5 rows - not used
+   ncaaf injury page: 231 stale rows dropped (a note dated before a game the player played since)
+   ncaaf injury page: 138 schools (589 players), 138 matched, 0 unmatched
+   ncaaf web injuries: only 5 rows - not used
+   ncaaf injury page: 231 stale rows dropped (a note dated before a game the player played since)
+   ncaaf injury page: 138 schools (589 players), 138 matched, 0 unmatched
+   nhl second injury source: 32 teams (102 men), 8 stale rows dropped
+   ncaab web injuries: only 5 rows - not used
+   ncaab injury page: 73 stale rows dropped (a note dated before a game the player played since)
+   ncaab injury page: 365 schools (182 players), 365 matched, 0 unmatched
+tennis sync: 74434 matches stored, 18 calls, 0 failed
+tennis study ATP: 26351 rated matches, acc 0.6465 (surface ratings alone 0.6435), loss 0.6301 vs 0.6312, own weights [-0.004, 0.826, 0.073, 0.16, 0.421, 0.05, 0.049]
+tennis study ATP life factors vs current loss 0.6301: experience 0.6293 (+0.82 mnats, z 0.97), age 0.6289 (+1.23 mnats, z 0.87), young_vs_aging 0.6298 (+0.25 mnats, z 0.61), last_match 0.6271 (+3.01 mnats, z 2.12), streaks 0.6303 (-0.25 mnats, z -0.24), first_set 0.6293 (+0.74 mnats, z 1.12), injury 0.6311 (-1.06 mnats, z -1.64), travel 0.6301 (+0.02 mnats, z 0.43) -> KEPT last_match · 2000/2000 graded matches have both ages
+tennis study WTA: 31028 rated matches, acc 0.6405 (surface ratings alone 0.6405), loss 0.6252 vs 0.6256, own weights [0.005, 0.905, 0.002, -0.075, 0.296, 0.025, -0.195]
+tennis study WTA life factors vs current loss 0.6252: experience 0.6231 (+2.05 mnats, z 1.18), age 0.6244 (+0.82 mnats, z 1.06), young_vs_aging 0.6249 (+0.33 mnats, z 2.3), last_match 0.6251 (+0.12 mnats, z 0.12), streaks 0.6251 (+0.09 mnats, z 0.19), first_set 0.6249 (+0.25 mnats, z 0.52), injury 0.6249 (+0.32 mnats, z 0.54), travel 0.6253 (-0.11 mnats, z -0.64) -> KEPT young_vs_aging · 2000/2000 graded matches have both ages
+tennis odds: THE ODDS API FAILED (odds api sports list: HTTP Error 401: Unauthorized)
+tennis first-set lines: 0 first-set winner markets seen (0 matches with any set market)
+tennis odds: no new prices this run - the last prices stay (odds api: odds api sports list: HTTP Error 401: Unauthorized)
+tennis reads: 6 matches
+1H line log: 146 rows (7 with a 1st-half line) from 165 AN games
+source check (4.9s): plain requests answered by 255 of 258 sources - quiet: espn_depth_ncaaf, rotowire_ncaab, rotowire_ncaaf
 CARD CHECK (render) 2027-01-03: Pepperdine -119: a fact that moved since it posted: a box-score number the files don't back: 16: 🧤 Riding Pepperdine: 16 turnovers a game for Portland against D1 teams, 12 for Pepperdine.
