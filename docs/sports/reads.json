@@ -1,5 +1,5 @@
 {
- "updated": "2027-01-02T01:43Z",
+ "updated": "2027-01-02T02:01Z",
  "games": [
   {
    "id": "ncaaf:401874320",
@@ -335,8 +335,8 @@
    "away": "Fairfield",
    "home": "Rider",
    "h1": null,
-   "why": "started",
-   "done": false,
+   "why": "final",
+   "done": true,
    "board": null,
    "lean": null
   },
@@ -399,37 +399,6 @@
    "done": false,
    "board": null,
    "lean": null
-  },
-  {
-   "id": "nba:401910240",
-   "league": "nba",
-   "emoji": "\ud83c\udfc0",
-   "h1": {
-    "team": "Celtics",
-    "p": 0.653,
-    "tie": 0.033,
-    "name": "1st half"
-   },
-   "sport": "NBA",
-   "season": "regular season",
-   "start": "2027-01-02T02:30Z",
-   "away": "Celtics",
-   "home": "Jazz",
-   "why": "coin_flip",
-   "board": null,
-   "lean": {
-    "team": "Celtics",
-    "opp": "Jazz",
-    "market": "spread",
-    "line": -8.5,
-    "odds": -111,
-    "p": 0.5,
-    "win_p": 0.74,
-    "reasons": [
-     "the stronger team",
-     "sharp money moving this way"
-    ]
-   }
   },
   {
    "id": "ncaab:401922769",
