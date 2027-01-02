@@ -1,9 +1,13 @@
 {
- "at": "2027-01-02T14:26Z",
- "fixes": [],
- "problems": [],
+ "at": "2027-01-02T15:12Z",
+ "fixes": [
+  "studies overdue (9h) - started sports_studies.yml"
+ ],
+ "problems": [
+  "studies last ran 9h ago - restarted"
+ ],
  "ok": [
-  "live watcher fresh (6s)",
+  "live watcher fresh (11s)",
   "every finished pick graded",
   "scores route up (200)",
   "question box answers",
@@ -16,13 +20,21 @@
   "all 1 backup sources answering",
   "every live bet today saved",
   "every upcoming game has its real teams",
-  "studies ran 9h ago",
-  "simulator ran 7h ago",
-  "engine ran 26 min ago",
+  "simulator ran 8h ago",
+  "engine ran 7 min ago",
   "pacer running",
   "tennis slate on time"
  ],
  "history": [
+  {
+   "at": "2027-01-02T15:12Z",
+   "fixes": [
+    "studies overdue (9h) - started sports_studies.yml"
+   ],
+   "problems": [
+    "studies last ran 9h ago - restarted"
+   ]
+  },
   {
    "at": "2027-01-02T14:26Z",
    "fixes": [],
@@ -497,11 +509,6 @@
   },
   {
    "at": "2026-12-31T00:09Z",
-   "fixes": [],
-   "problems": []
-  },
-  {
-   "at": "2026-12-30T23:30Z",
    "fixes": [],
    "problems": []
   }
