@@ -62396,6 +62396,7 @@
     ],
     "day_game_me": false,
     "dec": 2.24,
+    "decider": {},
     "def_first": true,
     "dog_bad": [],
     "dog_ctx": {
@@ -62431,6 +62432,10 @@
     "fbs_game": null,
     "fired_on": null,
     "first_timer": false,
+    "flow": {
+     "a": "35,34",
+     "h": "43,30"
+    },
     "form_state": [
      4.0,
      1,
@@ -62521,7 +62526,7 @@
     "rep_off_wait": {},
     "rep_status": {},
     "rested_vs_b2b": false,
-    "result": null,
+    "result": "lost",
     "resume_dog": false,
     "revenge": false,
     "road_cm": 0.17,
@@ -62533,7 +62538,9 @@
     ],
     "roster_new": 0.368,
     "roster_tin": 0.32,
+    "score": "Towson 69 @ Campbell 73",
     "season_games": null,
+    "settled": "2027-01-02T19:18Z",
     "side": "away",
     "sold": [],
     "spare": [
@@ -62584,12 +62591,14 @@
    "two_at": 99
   },
   "p_hit": 0.4204,
-  "pnl": 0.0,
+  "pnl": -100.0,
   "posted": "2027-01-02T16:00Z",
   "round": 1,
+  "settled": "2027-01-02T19:18Z",
   "stake": 100.0,
-  "status": "open",
-  "tier": "value"
+  "status": "lost",
+  "tier": "value",
+  "units": 1.0
  },
  {
   "american": -107,
