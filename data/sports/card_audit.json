@@ -1,33 +1,58 @@
 {
- "at": "2027-01-02T13:44Z",
- "bad_cards": 0,
- "by_class": {},
- "cards": 24,
+ "at": "2027-01-02T17:54Z",
+ "bad_cards": 1,
+ "by_class": {
+  "short": 1
+ },
+ "cards": 26,
  "double_check": {
-  "cards": 0,
-  "claims": 0,
-  "confirmed": 0,
+  "cards": 5,
+  "claims": 7,
+  "confirmed": 5,
   "disagree": [],
   "quiet": [],
-  "single": [],
-  "unconfirmed": [],
+  "single": [
+   "Maple Leafs card (2027-01-02): Zack MacEwen out - only ESPN says so"
+  ],
+  "unconfirmed": [
+   "West Georgia card (2027-01-02): the price -107 - posted +2.5 (-107), Action Network's consensus line has +3.5 (-109)"
+  ],
   "waiting": [],
   "wrong": []
  },
- "lines": 109,
- "problems": [],
+ "lines": 134,
+ "problems": [
+  {
+   "class": "short",
+   "date": "2027-01-02",
+   "kind": "play",
+   "league": "ncaab",
+   "line": "",
+   "team": "West Georgia",
+   "why": "a short card: 5 fact lines on a unit play, the floor is 6 - the engine holds no more facts for this side (a new season, a team we don't fully see, or a side with little going for it but the price)"
+  }
+ ],
  "quality": {
-  "avg_facts": 0.0,
-  "cards": 24,
-  "cards_that_say_why": 0,
-  "matchup_lines": 0,
+  "avg_facts": 1.0,
+  "cards": 26,
+  "cards_that_say_why": 4,
+  "matchup_lines": 11,
   "no_why": [],
-  "reason_lines": 0,
+  "reason_lines": 6,
   "score": 100,
-  "short": [],
+  "short": [
+   {
+    "date": "2027-01-02",
+    "facts": 5,
+    "floor": 6,
+    "league": "ncaab",
+    "team": "West Georgia",
+    "why": "the engine holds no more facts for this side (a new season, a team we don't fully see, or a side with little going for it but the price)"
+   }
+  ],
   "shown": {},
   "thin": 0,
-  "under_floor": 0,
+  "under_floor": 1,
   "worst": [],
   "written": {}
  },
