@@ -1,15 +1,14 @@
 {
- "at": "2027-01-02T17:50Z",
- "src": "bovada",
+ "at": "2027-01-02T18:55Z",
+ "src": null,
  "oddsapi": {
   "pulled": true,
   "error": "odds api sports list: HTTP Error 401: Unauthorized"
  },
  "bovada": {
-  "lines": 33,
-  "url": "coupon",
-  "raw": "list 8"
+  "error": "v2 tennis/atp: <urlopen error [Errno 111] Connection refused>; tennis/wta: <urlopen error [Errno 111] Connection refused> / coupon <urlopen error [Errno 111] Connection refused>"
  },
- "lines": 33,
+ "lines": 0,
+ "error": "odds api: odds api sports list: HTTP Error 401: Unauthorized; bovada: v2 tennis/atp: <urlopen error [Errno 111] Connection refused>; tennis/wta: <urlopen error [Errno 111] Connection refused> / coupon <urlopen error [Err",
  "cached": 33
 }

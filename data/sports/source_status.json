@@ -2,13 +2,13 @@
  "rule": "plain requests only - no browser User-Agent, no Referer / Origin (the owner's no-disguise rule, 11/2)",
  "sources": {
   "actionnetwork_h1": {
-   "at": "2027-01-02T17:53Z",
+   "at": "2027-01-02T19:03Z",
    "how": "plain request",
-   "n": 121,
+   "n": 108,
    "ok": true
   },
   "actionnetwork_odds": {
-   "at": "2027-01-02T17:50Z",
+   "at": "2027-01-02T18:55Z",
    "how": "plain request (v2 scoreboard)",
    "n": 292,
    "ok": true
@@ -20,19 +20,19 @@
    "ok": true
   },
   "actionnetwork_splits": {
-   "at": "2027-01-02T17:50Z",
+   "at": "2027-01-02T19:01Z",
    "how": "plain request",
    "n": 0,
    "ok": true
   },
   "betrivers": {
-   "at": "2027-01-02T17:53Z",
+   "at": "2027-01-02T19:03Z",
    "how": "plain request",
-   "n": 10,
+   "n": 9,
    "ok": true
   },
   "betrivers:pre:ncaaf": {
-   "at": "2027-01-02T17:51Z",
+   "at": "2027-01-02T19:01Z",
    "err": null,
    "n": 0,
    "ok": true
@@ -1256,13 +1256,13 @@
    "ok": true
   },
   "betrivers:pre:ncaaf:1030130910": {
-   "at": "2027-01-02T17:51Z",
+   "at": "2027-01-02T19:01Z",
    "err": null,
    "n": 1,
    "ok": true
   },
   "betrivers:pre:ncaaf:1030130913": {
-   "at": "2027-01-02T17:51Z",
+   "at": "2027-01-02T19:01Z",
    "err": null,
    "n": 1,
    "ok": true
@@ -1274,7 +1274,7 @@
    "ok": true
   },
   "betrivers:pre:ncaaf:1030130916": {
-   "at": "2027-01-02T17:51Z",
+   "at": "2027-01-02T19:01Z",
    "err": null,
    "n": 1,
    "ok": true
@@ -1436,80 +1436,80 @@
    "ok": true
   },
   "betrivers:pre:ncaaf:1030238984": {
-   "at": "2027-01-02T17:51Z",
+   "at": "2027-01-02T19:01Z",
    "err": null,
    "n": 1,
    "ok": true
   },
   "betrivers:pre:ncaaf:1030426593": {
-   "at": "2027-01-02T17:51Z",
+   "at": "2027-01-02T19:01Z",
    "err": null,
    "n": 1,
    "ok": true
   },
   "betrivers_nfl": {
-   "at": "2027-01-02T17:53Z",
+   "at": "2027-01-02T19:03Z",
    "how": "plain request",
    "n": 15,
    "ok": true
   },
   "bovada": {
-   "at": "2027-01-02T17:53Z",
+   "at": "2027-01-02T19:03Z",
    "how": "plain request",
    "n": 10,
    "ok": true
   },
   "bovada_nfl": {
-   "at": "2027-01-02T17:53Z",
+   "at": "2027-01-02T19:03Z",
    "how": "plain request",
    "n": 15,
    "ok": true
   },
   "covers_nba": {
-   "at": "2027-01-02T17:50Z",
+   "at": "2027-01-02T19:01Z",
    "how": "plain request - the second source on the pros' injury statuses",
    "n": 30,
    "ok": true
   },
   "covers_ncaab": {
-   "at": "2027-01-02T17:51Z",
+   "at": "2027-01-02T19:01Z",
    "how": "plain request",
    "n": 365,
    "ok": true
   },
   "covers_ncaaf": {
-   "at": "2027-01-02T17:51Z",
+   "at": "2027-01-02T19:01Z",
    "how": "plain request",
    "n": 138,
    "ok": true
   },
   "covers_nfl": {
-   "at": "2027-01-02T17:50Z",
+   "at": "2027-01-02T19:01Z",
    "how": "plain request - the second source on the pros' injury statuses",
    "n": 32,
    "ok": true
   },
   "covers_nhl": {
-   "at": "2027-01-02T17:50Z",
+   "at": "2027-01-02T19:01Z",
    "how": "plain request - the second source on the pros' injury statuses",
    "n": 32,
    "ok": true
   },
   "dailyfaceoff": {
-   "at": "2027-01-02T17:50Z",
+   "at": "2027-01-02T18:55Z",
    "how": "plain request",
    "n": 14,
    "ok": true
   },
   "drbob": {
-   "at": "2027-01-02T15:12Z",
+   "at": "2027-01-02T18:55Z",
    "how": "plain request",
    "n": 16,
    "ok": true
   },
   "espn_depth_ncaaf": {
-   "at": "2027-01-02T16:47Z",
-   "how": "plain request - the team depth charts (who starts at QB); no chart came back (6 empty) - the QB falls back to the box-score rule, never a guess",
+   "at": "2027-01-02T18:55Z",
+   "how": "plain request - the team depth charts (who starts at QB); no chart came back (4 empty) - the QB falls back to the box-score rule, never a guess",
    "n": 0,
    "ok": false
   },
@@ -1538,18 +1538,18 @@
    "ok": true
   },
   "rotowire_ncaab": {
-   "at": "2027-01-02T17:51Z",
+   "at": "2027-01-02T19:01Z",
    "how": "plain request - under 20 rows, not used (the other college injury sources carry it)",
    "n": 5,
    "ok": false
   },
   "rotowire_ncaaf": {
-   "at": "2027-01-02T17:51Z",
+   "at": "2027-01-02T19:01Z",
    "how": "plain request - under 20 rows, not used (the other college injury sources carry it)",
    "n": 5,
    "ok": false
   }
  },
  "ua": "D503-sports-engine/1.0 (personal picks dashboard)",
- "updated": "2027-01-02T17:53Z"
+ "updated": "2027-01-02T19:03Z"
 }
