@@ -590,6 +590,7 @@ def tags(c, sports):
     t += daily_1230_tags(c, sports)                          # 12/30 DAILY: the 1u hockey favorite play whose only reason is "the stronger team" (a LEAD + its control)
     t += daily_1231_tags(c, sports)                          # 12/31 DAILY: the NBA favorite play by "sharp money", the road dog at a read of 3 by its ratings part (two LEADS + their other halves)
     t += daily_0101_tags(c, sports)                          # 1/1 DAILY: the college hoops dog priced short / long for its own spread (a LEAD + its other half)
+    t += daily_0102_tags(c, sports)                          # 1/2 DAILY: the college hoops dog far behind the favorite in the league, no 5+ skid (a LEAD)
     t += daily_1119_tags(c, sports)                          # 11/19 daily studies: the NHL dog off a wire-to-wire win vs
     #                                                          a team that never led, the hoops two-scorer dog (two LEADS)
     return t + sharp
@@ -1029,6 +1030,31 @@ def ml_vs_spread(c, g=None):
         return None if base is None else float(c["p_market"]) - base
     except (TypeError, ValueError):
         return None
+
+
+DAILY_0102_FROM = "2027-01-03"   # 🏀 1/2 daily studies S9 -> f9 (results/studies/daily_0102/s_today.py - ESPN's close
+#   2018-26, Division I games, league mates = last season's Jan 10 - Mar 8 schedule). THE LEAGUE RECORD: a college
+#   hoops dog +100..+350 whose league win % is .400+ under the favorite's (4+ league games and 10+ games each) won 315
+#   of 1,115 where its price expected 353.4 (z -2.5), -15.6% (train -20.4% / held -11.6%, placebo 66 of 2,000). A third
+#   of it is the built 5+ skid (11/3): WITHOUT the skid 250 of 856 against 273.4 (z -1.7), -13.0% (train -11.8% / held
+#   -13.9%, the open -15.4%, a price-matched set as bad 278 of 2,000) - not past the placebo, so a LEAD: never a
+#   weight, a gate or a size. Judge at 60 graded: -10% or worse = the five checks for a -1; over 0% = closed. None = off.
+NCAAB_LEAGUE_BEHIND_TAG = "college hoops dog far behind the favorite in the league, no 5+ skid (a fade LEAD)"
+
+
+def daily_0102_tags(c, sports):
+    """1/2 daily studies: the college hoops dog +100..+350 whose league win % is .400+ under the favorite's and that
+    is not on the built 5+ skid (sports.mark_building's league_behind stamp) - a lead, never read by the board."""
+    try:
+        if not DAILY_0102_FROM or (sports.pt_day(c) or "") < DAILY_0102_FROM or c.get("market", "ml") != "ml":
+            return []
+        if c.get("league") != "ncaab" or not 100 <= (c.get("odds") or 0) <= 350:
+            return []
+        if c.get("league_behind") is True and (c.get("ncaab_skid") or 0) < getattr(sports, "NCAAB_SKID", 5):
+            return [NCAAB_LEAGUE_BEHIND_TAG]
+        return []
+    except Exception:                                        # noqa: BLE001 - a lead never breaks the board
+        return []
 
 
 def daily_0101_tags(c, sports, g=None):

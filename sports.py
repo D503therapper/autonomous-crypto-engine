@@ -8132,11 +8132,17 @@ DAILY_1205_LEADS_FROM = "2026-12-06"  # 🪫 12/5 DAILY STUDIES - S1 / S2 / S6 /
 #   against a top-tenth team: the dog 37 of 133 against 47.0). Unread = no stamp. None = off.
 
 
+DAILY_0102_LEADS_FROM = "2027-01-03"  # 🏀 1/2 DAILY STUDIES S9 (results/studies/daily_0102/): stamps the TRACKER LEAD's fact
+#   on a college hoops moneyline side - league_behind: its league win % this season is .400+ under the other team's
+#   (sports_building.league_behind; league mates = last season's Jan 10 - Mar 8 schedule, 4+ league games and 10+ games
+#   each, a true home floor). NEVER read by the board - no read, rank, pick or size moves. None = no stamp.
+
+
 def mark_building(games, cands):
     """🏟️ 12/5: weak_building on a college hoops side (ml / spread) of a true home game whose HOME team's building is
     in the bottom fifth of home edges (sports_building.weak) - True / False, unread = no stamp; from
     NCAAB_BUILDING_FROM. league_early on the same sides from DAILY_1205_LEADS_FROM (sports_building.league_early)."""
-    if not NCAAB_BUILDING_FROM and not DAILY_1205_LEADS_FROM:
+    if not NCAAB_BUILDING_FROM and not DAILY_1205_LEADS_FROM and not DAILY_0102_LEADS_FROM:
         return
     hoops = [c for c in cands if c.get("league") == "ncaab" and c.get("market") in ("ml", "spread")
              and c.get("side") in ("home", "away")]
@@ -8162,6 +8168,12 @@ def mark_building(games, cands):
                 c["weak_building"] = bool(wk)
             if DAILY_1205_LEADS_FROM and day >= DAILY_1205_LEADS_FROM and le is not None:
                 c["league_early"] = bool(le)
+            if DAILY_0102_LEADS_FROM and day >= DAILY_0102_LEADS_FROM and c.get("market") == "ml":
+                if ("lb", gid) not in seen:                  # 🏀 1/2: far behind the other team in the league (a LEAD's stamp)
+                    seen[("lb", gid)] = sb_.league_behind(games, g)
+                lb = seen[("lb", gid)]
+                if lb is not None:
+                    c["league_behind"] = bool(lb.get(c.get("side")))
         except Exception:                                    # noqa: BLE001 - a weight never breaks the board
             continue
 

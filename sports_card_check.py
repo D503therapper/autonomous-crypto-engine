@@ -1223,6 +1223,12 @@ def stats(line, leg, games):
     return ""
 
 
+COUNT_GARBLE = True       # 🧹 1/2 daily (the 1/1 Blackhawks card: "Bruins lost by 3 or more goals in 3 of every one of their
+COUNT_GARBLE_RX = re.compile(r"\b\d+ of (?:every one|all \d+|\d+) of (?:their|the) last\b", re.I)   # last 5 games" - the
+#                           pool wrote "3 of 5 of their last 5" and the all-of-them rewrite took its tail). The pool is
+#                           fixed at the root (sports_breakdown_v24 romp_t / _ALL_RX); a saved card loses the line here.
+
+
 def sense(line, leg):
     """'' when the line says something, else why it doesn't: a "+0 a game" margin, the garbled last-meeting knock, a word
     from another sport."""
@@ -1233,6 +1239,8 @@ def sense(line, leg):
         return "a +0 margin - a number that says nothing"
     if H2H_GARBLE.search(t):
         return "the last-meeting line is garbled (who lost to whom)"
+    if COUNT_GARBLE and COUNT_GARBLE_RX.search(t):
+        return "a garbled count ('3 of every one of their last 5')"
     ev = EVEN_PAIR.findall(t)
     if len(ev) >= 2 and all(a == b for a, b in ev):
         return "both sides dead even on the scoreboard - a line that says nothing"
