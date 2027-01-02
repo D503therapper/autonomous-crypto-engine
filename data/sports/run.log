@@ -1,93 +1,3 @@
-goalies: 8 games on the page, 3 matched, 4 confirmed
-qb depth charts: {'ncaaf': 0} read, 0s
-nfl starters (snap counts): 0 teams read
-nba rosters: 30 teams as of 2026-12-31, 0 failed, 0 moves
-settled 2026-12-31 play: lost -100.00
-beat the close: unit plays 96 of 247 better than the close, avg +0.4 pts
-tuned in 185s: mlb trust 4% acc 58.6%, nba trust 2% acc 69.8%, ncaab trust 4% acc 76.6%, ncaaf trust 3% acc 67.1%, nfl trust 26% acc 66.4%, nhl trust 3% acc 59.0%
-cover study: nba big favorites covered 50% of 3799 (adjust +0.00); ncaab big favorites covered 49% of 13729 (adjust -0.02); ncaaf big favorites covered 50% of 3879 (adjust +0.02); nfl big favorites covered 48% of 547 (adjust +0.01)
-comeback study: nfl 2440 games s=1.3 w=1.50 m=+0.0 loss 0.478->0.470; ncaaf 6843 games s=1.2 w=1.25 m=+0.0 loss 0.376->0.374; nba 10729 games s=1.7 w=1.75 m=+0.0 loss 0.508->0.472; mlb 19858 games s=0.9 w=0.75 m=+0.0 loss 0.455->0.455; nhl 10692 games s=1.2 w=1.50 m=+0.0 loss 0.510->0.507; ncaab 32144 games s=1.3 w=1.50 m=-0.1 loss 0.427->0.411
-halves study: nfl 2450 games: 1st half gets 52% of the edge (sd 10.21), 2nd 40%; 1st half leader wins 77%, tied 7%; ncaaf 6844 games: 1st half gets 60% of the edge (sd 11.79), 2nd 43%; 1st half leader wins 81%, tied 7%; nba 10729 games: 1st half gets 60% of the edge (sd 10.86), 2nd 43%; 1st half leader wins 74%, tied 3%; ncaab 32144 games: 1st half gets 63% of the edge (sd 9.15), 2nd 52%; 1st half leader wins 78%, tied 4%; mlb 20092 games: first 5 innings gets 67% of the edge (sd 3.34), 2nd 23%; first 5 innings leader wins 83%, tied 15%; nhl 10693 games: 1st period gets 28% of the edge (sd 1.3), 2nd 77%; 1st period leader wins 74%, tied 34%
-lines study: nhl 21386 team-games, loss 0.607->0.584; mlb 40186 team-games, loss 0.654->0.636
-spread/moneyline study: {'nfl': (0.5152, False), 'ncaaf': (0.4889, False), 'nba': (0.4772, False), 'ncaab': (0.49, False)}
-hockey study: ['backup', 'b2b', 'rest', 'travel'] 0.66575 vs line 0.66627
-all: following hit 69.1% vs 68.3% the price said over 250299 (edge +0.9% older, +0.8% newer, z 9.94) -> watch only
-streak: following hit 64.4% vs 63.8% the price said over 75127 (edge +0.7% older, +0.5% newer, z 3.67) -> watch only
-rate: following hit 71.2% vs 70.2% the price said over 175172 (edge +1.0% older, +0.9% newer, z 9.55) -> watch only
-streak|total: following hit 50.2% vs 50.0% the price said over 12833 (edge +0.6% older, -0.2% newer, z 0.43) -> watch only
-streak|fav_ml: following hit 72.8% vs 71.9% the price said over 39320 (edge +1.0% older, +0.8% newer, z 4.18) -> watch only
-streak|fav_cover: following hit 49.7% vs 50.0% the price said over 8392 (edge -1.4% older, +0.8% newer, z -0.5) -> watch only
-streak|home: following hit 62.6% vs 62.0% the price said over 14582 (edge +1.0% older, +0.4% newer, z 1.88) -> watch only
-rate|total: following hit 50.9% vs 50.0% the price said over 4041 (edge +1.2% older, +0.7% newer, z 1.21) -> watch only
-rate|fav_ml: following hit 73.9% vs 72.9% the price said over 122701 (edge +0.9% older, +1.1% newer, z 7.97) -> watch only
-rate|fav_cover: following hit 48.7% vs 50.0% the price said over 1935 (edge +0.2% older, -2.7% newer, z -1.11) -> watch only
-rate|home: following hit 66.7% vs 65.7% the price said over 46495 (edge +1.1% older, +1.0% newer, z 5.58) -> watch only
-nfl|streak: following hit 59.4% vs 59.8% the price said over 1689 (edge -3.0% older, +2.1% newer, z -0.37) -> watch only
-nfl|rate: following hit 65.5% vs 65.3% the price said over 4421 (edge +0.2% older, +0.4% newer, z 0.42) -> watch only
-ncaaf|streak: following hit 70.0% vs 69.5% the price said over 7803 (edge -0.1% older, +1.1% newer, z 1.08) -> watch only
-ncaaf|rate: following hit 72.2% vs 71.5% the price said over 24393 (edge +0.9% older, +0.6% newer, z 2.74) -> watch only
-nba|streak: following hit 61.3% vs 61.3% the price said over 10205 (edge -0.1% older, +0.0% newer, z -0.05) -> watch only
-nba|rate: following hit 68.3% vs 68.6% the price said over 24946 (edge -0.3% older, -0.2% newer, z -0.98) -> watch only
-ncaab|streak: following hit 68.3% vs 67.4% the price said over 39317 (edge +1.0% older, +0.7% newer, z 4.0) -> watch only
-ncaab|rate: following hit 72.8% vs 71.5% the price said over 110222 (edge +1.5% older, +1.1% newer, z 10.56) -> watch only
-mlb|streak: following hit 53.7% vs 53.6% the price said over 10773 (edge +0.6% older, -0.4% newer, z 0.16) -> watch only
-mlb|rate: following hit 60.7% vs 59.5% the price said over 5362 (edge +0.0% older, +2.3% newer, z 1.73) -> watch only
-nhl|streak: following hit 56.7% vs 55.4% the price said over 5340 (edge +1.4% older, +1.3% newer, z 1.97) -> watch only
-nhl|rate: following hit 61.8% vs 60.8% the price said over 5828 (edge +0.0% older, +1.9% newer, z 1.57) -> watch only
-proven: ncaab|rate|fav_cover, ncaaf|rate|total
-ACTIVE ncaab monday: home team wins 226-62 (prices said 220.6) (11 straight) -> coin flip · next: Penn @ Princeton, Harvard @ Dartmouth, AR-Pine Bluff @ Alabama St
-ACTIVE ncaab monday: favorites win 230-58 (prices said 231.9) (11 straight) -> coin flip · next: Penn @ Princeton, Harvard @ Dartmouth, AR-Pine Bluff @ Alabama St
-ACTIVE nba sunday: favorites win 56-23 (prices said 53.7) (9 straight) -> coin flip · next: Pistons @ Nuggets, Hornets @ Bucks, Grizzlies @ Magic
-ACTIVE mlb monday: over 146-116 (6 straight) -> coin flip
-ACTIVE nba big favorite: favorites win 164-50 (prices said 165.5) (10 straight) -> coin flip · next: Lakers @ Pelicans, Mavericks @ Rockets
-ACTIVE ncaaf thursday night: over 17-11 (6 straight) -> coin flip · next: Baylor @ Missouri
-ACTIVE ncaab friday: underdogs cover 148-123 (5 straight) -> coin flip · next: Canisius @ Marist, Gardner-Webb @ Winthrop, UNC Asheville @ SC Upstate
-ACTIVE ncaaf monday night: favorites win 5-0 (prices said 3.6) (5 straight) -> coin flip
-totals study: {'nfl': (0.5185, False), 'ncaaf': (0.5081, False), 'nba': (0.5141, False), 'ncaab': (0.5191, False), 'mlb': (0.4862, False), 'nhl': (0.4918, False)}
-public splits: 73 upcoming games
-self-check: 331 graded picks - we said 48%, they hit 53% (hitting at or above what we said)
-  drama:none: 305 graded, said 48%, hit 54% - hitting at or above what we said
-  source:pregame: 304 graded, said 47%, hit 53% - hitting at or above what we said
-  market:ml: 277 graded, said 47%, hit 52% - hitting at or above what we said
-  label:parlay leg: 229 graded, said 47%, hit 56% - hitting at or above what we said
-  price:+101..+179: 171 graded, said 46%, hit 45% - a little below what we said - within noise
-  price:-149..-101: 121 graded, said 54%, hit 69% - hitting at or above what we said
-  ctx:game:conf: 119 graded, said 45%, hit 44% - a little below what we said - within noise (report only: forward-only tag)
-  ctx:game:nonconf: 117 graded, said 47%, hit 57% - hitting at or above what we said (report only: forward-only tag)
-  league:ncaab: 90 graded, said 46%, hit 57% - hitting at or above what we said
-  league:nhl: 88 graded, said 48%, hit 56% - hitting at or above what we said
-  market:spread: 54 graded, said 50%, hit 57% - hitting at or above what we said
-  league:ncaaf: 53 graded, said 45%, hit 38% - a little below what we said - within noise
-  ctx:game:div: 52 graded, said 49%, hit 52% - hitting at or above what we said (report only: forward-only tag)
-  label:dog: 52 graded, said 42%, hit 38% - a little below what we said - within noise
-  ctx:us:trip1000: 46 graded, said 46%, hit 44% - a little below what we said - within noise (report only: forward-only tag)
-  ctx:them:trip1000: 39 graded, said 45%, hit 67% - only 39 graded - report only (report only: forward-only tag)
-  league:nfl: 37 graded, said 53%, hit 54% - only 37 graded - report only
-  ctx:us:road3in6: 34 graded, said 47%, hit 74% - only 34 graded - report only (report only: forward-only tag)
-  league:nba: 32 graded, said 42%, hit 38% - only 32 graded - report only
-  ctx:them:week3000: 31 graded, said 46%, hit 48% - only 31 graded - report only (report only: forward-only tag)
-  price:+180+: 31 graded, said 32%, hit 26% - only 31 graded - report only
-  label:live: 27 graded, said 57%, hit 52% - only 27 graded - report only
-  source:live: 27 graded, said 57%, hit 52% - only 27 graded - report only
-  ctx:us:west1000: 26 graded, said 46%, hit 46% - only 26 graded - report only (report only: forward-only tag)
-  ctx:us:week3000: 24 graded, said 45%, hit 58% - only 24 graded - report only (report only: forward-only tag)
-  ctx:game:rival: 23 graded, said 52%, hit 44% - only 23 graded - report only (report only: forward-only tag)
-  ctx:them:east1000: 22 graded, said 45%, hit 55% - only 22 graded - report only (report only: forward-only tag)
-  label:lock: 21 graded, said 57%, hit 52% - only 21 graded - report only
-  league:mlb: 21 graded, said 54%, hit 86% - only 21 graded - report only
-  ctx:us:east1000: 20 graded, said 47%, hit 40% - only 20 graded - report only (report only: forward-only tag)
-  ctx:them:road3in6: 19 graded, said 43%, hit 32% - only 19 graded - report only (report only: forward-only tag)
-  drama:theirs: 18 graded, said 48%, hit 44% - only 18 graded - report only
-  ctx:them:west1000: 17 graded, said 45%, hit 82% - only 17 graded - report only (report only: forward-only tag)
-  league:tennis: 10 graded, said 52%, hit 40% - only 10 graded - report only
-  ctx:them:trip2000: 9 graded, said 49%, hit 67% - only 9 graded - report only (report only: forward-only tag)
-  ctx:us:trip2000: 9 graded, said 53%, hit 56% - only 9 graded - report only (report only: forward-only tag)
-  drama:ours: 9 graded, said 50%, hit 22% - only 9 graded - report only
-  ctx:them:hotseat: 8 graded, said 49%, hit 50% - only 8 graded - report only (report only: forward-only tag)
-  price:pick'em: 8 graded, said 51%, hit 75% - only 8 graded - report only
-  talk:ours:rivalry week: 5 graded, said 41%, hit 20% - only 5 graded - report only (report only: forward-only tag)
-  ctx:them:race: 4 graded, said 48%, hit 0% - only 4 graded - report only (report only: forward-only tag)
-  ctx:us:out_dome: 4 graded, said 44%, hit 0% - only 4 graded - report only (report only: forward-only tag)
   talk:theirs:rivalry week: 4 graded, said 37%, hit 25% - only 4 graded - report only (report only: forward-only tag)
   ctx:them:bowl5: 3 graded, said 39%, hit 33% - only 3 graded - report only (report only: forward-only tag)
   ctx:them:dome_out: 3 graded, said 53%, hit 67% - only 3 graded - report only (report only: forward-only tag)
@@ -2998,3 +2908,93 @@ source check (9.8s): plain requests answered by 255 of 258 sources - quiet: espn
 CARD CHECK (render) 2027-01-03: Pepperdine -119: a fact that moved since it posted: a box-score number the files don't back: 16: 🧤 Riding Pepperdine: 16 turnovers a game for Portland against D1 teams, 12 for Pepperdine.
 CARD CHECK (render) 2027-01-02: Maple Leafs -148: Yaroslav Askarov's numbers on the card for the Sharks with nobody confirming him in net: 🥅 Yaroslav Askarov, projected to start for the Sharks (not confirmed yet), can't keep the puck out lately: a 0
 CARD AUDIT: SHORT on the West Georgia card (2027-01-02): a short card: 5 fact lines on a unit play, the floor is 6 - the engine holds no more facts for this side (a new season, a team we don't fully see, or a side with little going for it but the price) - ""
+sync: 136076 games stored, 52 calls, 0 failed, 11s
+odds history: 0 games got odds, 55 calls, 0 failed, 4s
+player stats: 0 box scores added, 0 to fetch, 0 failed, 1s
+weather: 28 games got weather, 0 new stadiums located, 2s
+4th-down rates: 32 NFL teams
+news: 31 new drama tags
+goalies: 14 games on the page, 14 matched, 13 confirmed
+qb depth charts: {} read, 0s
+nfl starters (snap counts): 0 teams read
+nba rosters: 30 teams as of 2027-01-02, 0 failed, 0 moves
+beat the close: unit plays 100 of 252 better than the close, avg +0.4 pts
+tuned in 144s: mlb trust 4% acc 58.6%, nba trust 2% acc 70.1%, ncaab trust 4% acc 77.0%, ncaaf trust 1% acc 67.2%, nfl trust 26% acc 66.4%, nhl trust 3% acc 58.9%
+cover study: nba big favorites covered 50% of 3805 (adjust +0.00); ncaab big favorites covered 49% of 13741 (adjust -0.02); ncaaf big favorites covered 50% of 3882 (adjust +0.02); nfl big favorites covered 48% of 548 (adjust +0.01)
+comeback study: nfl 2441 games s=1.3 w=1.50 m=+0.0 loss 0.478->0.470; ncaaf 6847 games s=1.2 w=1.25 m=+0.0 loss 0.376->0.374; nba 10739 games s=1.7 w=1.75 m=+0.0 loss 0.507->0.472; mlb 19858 games s=0.9 w=0.75 m=+0.0 loss 0.455->0.455; nhl 10700 games s=1.1 w=1.25 m=-0.1 loss 0.510->0.507; ncaab 32173 games s=1.3 w=1.50 m=-0.1 loss 0.427->0.411
+halves study: nfl 2451 games: 1st half gets 52% of the edge (sd 10.2), 2nd 40%; 1st half leader wins 77%, tied 7%; ncaaf 6848 games: 1st half gets 60% of the edge (sd 11.79), 2nd 43%; 1st half leader wins 81%, tied 7%; nba 10739 games: 1st half gets 60% of the edge (sd 10.86), 2nd 43%; 1st half leader wins 74%, tied 3%; ncaab 32173 games: 1st half gets 63% of the edge (sd 9.15), 2nd 52%; 1st half leader wins 78%, tied 4%; mlb 20092 games: first 5 innings gets 67% of the edge (sd 3.34), 2nd 23%; first 5 innings leader wins 83%, tied 15%; nhl 10701 games: 1st period gets 28% of the edge (sd 1.3), 2nd 77%; 1st period leader wins 74%, tied 34%
+lines study: nhl 21402 team-games, loss 0.607->0.584; mlb 40186 team-games, loss 0.654->0.636
+spread/moneyline study: {'nfl': (0.5161, False), 'ncaaf': (0.4893, False), 'nba': (0.4767, False), 'ncaab': (0.4903, False)}
+hockey study: ['backup', 'b2b', 'rest', 'travel'] 0.66621 vs line 0.66672
+all: following hit 69.2% vs 68.3% the price said over 250535 (edge +0.9% older, +0.8% newer, z 9.99) -> watch only
+streak: following hit 64.4% vs 63.8% the price said over 75218 (edge +0.7% older, +0.5% newer, z 3.68) -> watch only
+rate: following hit 71.2% vs 70.2% the price said over 175317 (edge +1.0% older, +0.9% newer, z 9.61) -> watch only
+streak|total: following hit 50.2% vs 50.0% the price said over 12844 (edge +0.6% older, -0.2% newer, z 0.46) -> watch only
+streak|fav_ml: following hit 72.8% vs 71.9% the price said over 39355 (edge +1.0% older, +0.8% newer, z 4.21) -> watch only
+streak|fav_cover: following hit 49.7% vs 50.0% the price said over 8405 (edge -1.4% older, +0.8% newer, z -0.53) -> watch only
+streak|home: following hit 62.6% vs 62.0% the price said over 14614 (edge +1.0% older, +0.3% newer, z 1.86) -> watch only
+rate|total: following hit 50.9% vs 50.0% the price said over 4041 (edge +1.2% older, +0.7% newer, z 1.21) -> watch only
+rate|fav_ml: following hit 73.9% vs 72.9% the price said over 122801 (edge +0.9% older, +1.0% newer, z 8.04) -> watch only
+rate|fav_cover: following hit 48.7% vs 50.0% the price said over 1935 (edge +0.2% older, -2.7% newer, z -1.11) -> watch only
+rate|home: following hit 66.7% vs 65.7% the price said over 46540 (edge +1.1% older, +1.0% newer, z 5.59) -> watch only
+nfl|streak: following hit 59.4% vs 59.8% the price said over 1691 (edge -2.9% older, +2.1% newer, z -0.35) -> watch only
+nfl|rate: following hit 65.6% vs 65.3% the price said over 4423 (edge +0.2% older, +0.4% newer, z 0.43) -> watch only
+ncaaf|streak: following hit 70.0% vs 69.5% the price said over 7811 (edge -0.1% older, +1.2% newer, z 1.13) -> watch only
+ncaaf|rate: following hit 72.2% vs 71.5% the price said over 24406 (edge +0.9% older, +0.6% newer, z 2.79) -> watch only
+nba|streak: following hit 61.3% vs 61.3% the price said over 10217 (edge -0.1% older, +0.1% newer, z -0.03) -> watch only
+nba|rate: following hit 68.3% vs 68.6% the price said over 24973 (edge -0.3% older, -0.2% newer, z -0.94) -> watch only
+ncaab|streak: following hit 68.3% vs 67.4% the price said over 39385 (edge +1.0% older, +0.7% newer, z 3.99) -> watch only
+ncaab|rate: following hit 72.8% vs 71.5% the price said over 110324 (edge +1.5% older, +1.2% newer, z 10.6) -> watch only
+mlb|streak: following hit 53.7% vs 53.6% the price said over 10773 (edge +0.6% older, -0.4% newer, z 0.16) -> watch only
+mlb|rate: following hit 60.7% vs 59.5% the price said over 5362 (edge +0.0% older, +2.3% newer, z 1.73) -> watch only
+nhl|streak: following hit 56.7% vs 55.4% the price said over 5341 (edge +1.4% older, +1.2% newer, z 1.96) -> watch only
+nhl|rate: following hit 61.8% vs 60.8% the price said over 5829 (edge +0.0% older, +1.9% newer, z 1.58) -> watch only
+proven: ncaab|rate|fav_cover, ncaaf|rate|total
+ACTIVE ncaab big favorite: favorites win 1246-176 (prices said 1230.4) (12 straight) -> coin flip · next: South Carolina @ LSU, Bethune @ Florida A&M, Missouri @ Arkansas
+ACTIVE ncaab monday: home team wins 226-62 (prices said 220.6) (11 straight) -> coin flip · next: Penn @ Princeton, Harvard @ Dartmouth, Brown @ Yale
+ACTIVE ncaab monday: favorites win 230-58 (prices said 231.9) (11 straight) -> coin flip · next: Penn @ Princeton, Harvard @ Dartmouth, Brown @ Yale
+ACTIVE ncaaf big favorite: home team wins 503-258 (prices said 486.3) (7 straight) -> coin flip · next: Memphis @ Louisiana Tech, Ohio @ N Dakota St
+ACTIVE nba sunday: favorites win 56-23 (prices said 53.7) (9 straight) -> coin flip · next: Pistons @ Nuggets, Hornets @ Bucks, Grizzlies @ Magic
+ACTIVE ncaaf thursday night: over 18-11 (7 straight) -> coin flip
+ACTIVE ncaab saturday: favorites win 363-144 (prices said 362.9) (9 straight) -> coin flip · next: Dayton @ Davidson, Toledo @ C Michigan, Southern Miss @ GA Southern
+ACTIVE ncaaf big favorite: favorites win 619-142 (prices said 621.1) (9 straight) -> coin flip · next: Memphis @ Louisiana Tech, Ohio @ N Dakota St
+totals study: {'nfl': (0.5473, True), 'ncaaf': (0.5089, False), 'nba': (0.5099, False), 'ncaab': (0.5183, False), 'mlb': (0.4862, False), 'nhl': (0.4923, False)}
+public splits: 174 upcoming games
+   ncaab web injuries: only 5 rows - not used
+   ncaab injury page: 73 stale rows dropped (a note dated before a game the player played since)
+   ncaab injury page: 365 schools (182 players), 365 matched, 0 unmatched
+   ncaab web injuries: only 5 rows - not used
+   ncaab injury page: 73 stale rows dropped (a note dated before a game the player played since)
+   ncaab injury page: 365 schools (182 players), 365 matched, 0 unmatched
+   ncaaf web injuries: only 5 rows - not used
+   ncaaf injury page: 231 stale rows dropped (a note dated before a game the player played since)
+   ncaaf injury page: 138 schools (589 players), 138 matched, 0 unmatched
+   ncaaf web injuries: only 5 rows - not used
+   ncaaf injury page: 231 stale rows dropped (a note dated before a game the player played since)
+   ncaaf injury page: 138 schools (589 players), 138 matched, 0 unmatched
+   ncaab web injuries: only 5 rows - not used
+   ncaab injury page: 73 stale rows dropped (a note dated before a game the player played since)
+   ncaab injury page: 365 schools (182 players), 365 matched, 0 unmatched
+   no units on Missouri: missing J. Carey, A. Boateng
+   no units on North Carolina: missing N. Avdalas, M. Smith
+   no units on Louisville: missing S. Trimble, G. Dynes
+   no units on Wisconsin: missing J. Ball, L. Fenderson, J. Manchester
+   🏒 units stay on Oilers: missing Shakir Mukhamadullin, Trent Frederic - none of them a top ice-time man, a top scorer or the #1 goalie (weighed, never a block - 12/15)
+   no units on Lightning: missing Nikita Kucherov, Sam O'Reilly, Yanni Gourde
+   no units on Stars: missing Mikko Rantanen, Jason Robertson, Arttu Hyry
+   🏒 units stay on Devils: missing Anthony Mantha, Anton Silaev - none of them a top ice-time man, a top scorer or the #1 goalie (weighed, never a block - 12/15)
+   no units on Canucks: missing Elias N. Pettersson, Elias Pettersson, Arshdeep Bains
+   no units on Islanders: missing Ben Hutton, Bo Horvat, Scott Mayfield, Victor Eklund
+tennis sync: 74528 matches stored, 18 calls, 0 failed
+tennis study ATP: 26356 rated matches, acc 0.646 (surface ratings alone 0.643), loss 0.6304 vs 0.6316, own weights [-0.004, 0.827, 0.073, 0.159, 0.421, 0.05, 0.049]
+tennis study ATP life factors vs current loss 0.6304: experience 0.6295 (+0.84 mnats, z 0.99), age 0.6291 (+1.25 mnats, z 0.88), young_vs_aging 0.6301 (+0.27 mnats, z 0.67), last_match 0.6274 (+2.99 mnats, z 2.11), streaks 0.6307 (-0.30 mnats, z -0.29), first_set 0.6296 (+0.80 mnats, z 1.21), injury 0.6314 (-1.05 mnats, z -1.62), travel 0.6304 (+0.02 mnats, z 0.43) -> KEPT last_match · 2000/2000 graded matches have both ages
+tennis study WTA: 31029 rated matches, acc 0.64 (surface ratings alone 0.64), loss 0.6254 vs 0.6258, own weights [0.005, 0.905, 0.002, -0.075, 0.296, 0.025, -0.195]
+tennis study WTA life factors vs current loss 0.6254: experience 0.6233 (+2.11 mnats, z 1.21), age 0.6246 (+0.81 mnats, z 1.03), young_vs_aging 0.6251 (+0.33 mnats, z 2.29), last_match 0.6252 (+0.19 mnats, z 0.19), streaks 0.6253 (+0.09 mnats, z 0.19), first_set 0.6251 (+0.29 mnats, z 0.6), injury 0.6251 (+0.26 mnats, z 0.44), travel 0.6255 (-0.11 mnats, z -0.64) -> KEPT young_vs_aging · 2000/2000 graded matches have both ages
+tennis odds: THE ODDS API FAILED (odds api sports list: HTTP Error 401: Unauthorized)
+tennis first-set lines: 0 first-set winner markets seen (0 matches with any set market)
+tennis odds: 65 singles matches priced (bovada)
+tennis reads: 20 matches
+1H line log: 93 rows (80 with a 1st-half line) from 180 AN games
+source check (4.9s): plain requests answered by 255 of 258 sources - quiet: espn_depth_ncaaf, rotowire_ncaab, rotowire_ncaaf
+CARD CHECK (render) 2027-01-03: Pepperdine -119: a fact that moved since it posted: a box-score number the files don't back: 16: 🧤 Riding Pepperdine: 16 turnovers a game for Portland against D1 teams, 12 for Pepperdine.
+CARD CHECK (render) 2027-01-02: Maple Leafs -148: Yaroslav Askarov's numbers on the card for the Sharks with nobody confirming him in net: 🥅 Yaroslav Askarov, projected to start for the Sharks (not confirmed yet), can't keep the puck out lately: a 0
