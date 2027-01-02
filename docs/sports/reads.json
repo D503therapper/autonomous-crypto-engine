@@ -1,5 +1,5 @@
 {
- "updated": "2027-01-02T00:24Z",
+ "updated": "2027-01-02T00:27Z",
  "games": [
   {
    "id": "ncaaf:401874320",
@@ -185,8 +185,8 @@
    "away": "BYU",
    "home": "Georgia",
    "h1": null,
-   "why": "started",
-   "done": false,
+   "why": "final",
+   "done": true,
    "board": null,
    "lean": null
   },
@@ -339,37 +339,6 @@
    "done": false,
    "board": null,
    "lean": null
-  },
-  {
-   "id": "nba:401910238",
-   "league": "nba",
-   "emoji": "\ud83c\udfc0",
-   "h1": {
-    "team": "76ers",
-    "p": 0.704,
-    "tie": 0.031,
-    "name": "1st half"
-   },
-   "sport": "NBA",
-   "season": "regular season",
-   "start": "2027-01-02T01:00Z",
-   "away": "76ers",
-   "home": "Bucks",
-   "why": "coin_flip",
-   "board": null,
-   "lean": {
-    "team": "76ers",
-    "opp": "Bucks",
-    "market": "spread",
-    "line": -11.5,
-    "odds": -114,
-    "p": 0.5,
-    "win_p": 0.809,
-    "reasons": [
-     "the stronger team",
-     "opponent drama: suspension"
-    ]
-   }
   },
   {
    "id": "nba:401910239",
