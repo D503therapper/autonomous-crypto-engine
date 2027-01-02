@@ -1,5 +1,5 @@
 {
- "updated": "2027-01-02T00:03Z",
+ "updated": "2027-01-02T00:07Z",
  "games": [
   {
    "id": "ncaaf:401874320",
@@ -423,8 +423,8 @@
    "emoji": "\ud83c\udfc0",
    "h1": {
     "team": "Iowa State",
-    "p": 0.574,
-    "tie": 0.042,
+    "p": 0.559,
+    "tie": 0.043,
     "name": "1st half"
    },
    "sport": "College Basketball",
@@ -439,9 +439,9 @@
     "opp": "Arizona",
     "market": "ml",
     "line": null,
-    "odds": -170,
-    "p": 0.625,
-    "win_p": 0.625,
+    "odds": -164,
+    "p": 0.605,
+    "win_p": 0.605,
     "reasons": [
      "sharp money moving this way",
      "wins inside - the glass / few 3s (beat its price 3 of 3 seasons)",
@@ -515,8 +515,8 @@
    "emoji": "\ud83c\udfc0",
    "h1": {
     "team": "Iowa",
-    "p": 0.566,
-    "tie": 0.043,
+    "p": 0.571,
+    "tie": 0.042,
     "name": "1st half"
    },
    "sport": "College Basketball",
@@ -531,9 +531,9 @@
     "opp": "Ohio State",
     "market": "ml",
     "line": null,
-    "odds": -162,
-    "p": 0.615,
-    "win_p": 0.615,
+    "odds": -167,
+    "p": 0.622,
+    "win_p": 0.622,
     "reasons": []
    }
   },
@@ -706,7 +706,7 @@
     "opp": "VCU",
     "market": "spread",
     "line": 14.5,
-    "odds": -111,
+    "odds": -112,
     "p": 0.505,
     "win_p": 0.083,
     "reasons": [
@@ -751,8 +751,8 @@
    "emoji": "\ud83c\udfc0",
    "h1": {
     "team": "Chattanooga",
-    "p": 0.681,
-    "tie": 0.038,
+    "p": 0.662,
+    "tie": 0.039,
     "name": "1st half"
    },
    "sport": "College Basketball",
@@ -760,17 +760,21 @@
    "start": "2027-01-02T18:00Z",
    "away": "Chattanooga",
    "home": "The Citadel",
-   "why": "coin_flip",
+   "why": "tight",
    "board": null,
    "lean": {
-    "team": "The Citadel",
-    "opp": "Chattanooga",
-    "market": "spread",
-    "line": 7.5,
-    "odds": -113,
-    "p": 0.511,
-    "win_p": 0.243,
-    "reasons": []
+    "team": "Chattanooga",
+    "opp": "The Citadel",
+    "market": "ml",
+    "line": null,
+    "odds": -275,
+    "p": 0.743,
+    "win_p": 0.743,
+    "reasons": [
+     "the stronger team",
+     "wins inside - the glass / few 3s (beat its price 3 of 3 seasons)",
+     "they're shooting 6 points under their season clip over the last five (43% effective) - a cold-shooting dog lost -15% in Jan-Mar"
+    ]
    }
   },
   {
@@ -840,8 +844,8 @@
    "emoji": "\ud83c\udfc0",
    "h1": {
     "team": "Georgia St",
-    "p": 0.644,
-    "tie": 0.04,
+    "p": 0.653,
+    "tie": 0.039,
     "name": "1st half"
    },
    "sport": "College Basketball",
@@ -856,12 +860,104 @@
     "opp": "Louisiana",
     "market": "ml",
     "line": null,
-    "odds": -240,
-    "p": 0.712,
-    "win_p": 0.712,
+    "odds": -256,
+    "p": 0.723,
+    "win_p": 0.723,
     "reasons": [
      "the stronger team",
      "rolling off a blowout win"
+    ]
+   }
+  },
+  {
+   "id": "ncaab:401911964",
+   "league": "ncaab",
+   "emoji": "\ud83c\udfc0",
+   "h1": {
+    "team": "App State",
+    "p": 0.648,
+    "tie": 0.04,
+    "name": "1st half"
+   },
+   "sport": "College Basketball",
+   "season": "regular season",
+   "start": "2027-01-02T18:00Z",
+   "away": "South Alabama",
+   "home": "App State",
+   "why": "tight",
+   "board": null,
+   "lean": {
+    "team": "App State",
+    "opp": "South Alabama",
+    "market": "ml",
+    "line": null,
+    "odds": -247,
+    "p": 0.717,
+    "win_p": 0.717,
+    "reasons": [
+     "the stronger team"
+    ]
+   }
+  },
+  {
+   "id": "ncaab:401911965",
+   "league": "ncaab",
+   "emoji": "\ud83c\udfc0",
+   "h1": {
+    "team": "Coastal",
+    "p": 0.748,
+    "tie": 0.034,
+    "name": "1st half"
+   },
+   "sport": "College Basketball",
+   "season": "regular season",
+   "start": "2027-01-02T18:00Z",
+   "away": "UL Monroe",
+   "home": "Coastal",
+   "why": "coin_flip",
+   "board": null,
+   "lean": {
+    "team": "Coastal",
+    "opp": "UL Monroe",
+    "market": "spread",
+    "line": -9.5,
+    "odds": -108,
+    "p": 0.513,
+    "win_p": 0.831,
+    "reasons": [
+     "the stronger team",
+     "out-rebounding people by +6.0 a game to their -1.3 - the books don't price the glass (5 of 5 seasons)"
+    ]
+   }
+  },
+  {
+   "id": "ncaab:401911843",
+   "league": "ncaab",
+   "emoji": "\ud83c\udfc0",
+   "h1": {
+    "team": "W Carolina",
+    "p": 0.685,
+    "tie": 0.038,
+    "name": "1st half"
+   },
+   "sport": "College Basketball",
+   "season": "regular season",
+   "start": "2027-01-02T18:00Z",
+   "away": "VMI",
+   "home": "W Carolina",
+   "why": "coin_flip",
+   "board": null,
+   "lean": {
+    "team": "W Carolina",
+    "opp": "VMI",
+    "market": "spread",
+    "line": -8.5,
+    "odds": -103,
+    "p": 0.507,
+    "win_p": 0.761,
+    "reasons": [
+     "the stronger team",
+     "the other side has beaten its spreads by 4.1 more a game this season - the market chases that too far (8 of 8 seasons)"
     ]
    }
   },
@@ -894,6 +990,283 @@
    }
   },
   {
+   "id": "ncaab:401911069",
+   "league": "ncaab",
+   "emoji": "\ud83c\udfc0",
+   "h1": {
+    "team": "UMass",
+    "p": 0.727,
+    "tie": 0.035,
+    "name": "1st half"
+   },
+   "sport": "College Basketball",
+   "season": "regular season",
+   "start": "2027-01-02T19:00Z",
+   "away": "Ball State",
+   "home": "UMass",
+   "why": "coin_flip",
+   "board": null,
+   "lean": {
+    "team": "Ball State",
+    "opp": "UMass",
+    "market": "spread",
+    "line": 9.5,
+    "odds": -119,
+    "p": 0.502,
+    "win_p": 0.191,
+    "reasons": [
+     "off a tune-up against a school that isn't Division I while UMass just played a real game - teams in that spot beat the spread in 8 of 9 seasons"
+    ]
+   }
+  },
+  {
+   "id": "ncaab:401911070",
+   "league": "ncaab",
+   "emoji": "\ud83c\udfc0",
+   "h1": {
+    "team": "Kent State",
+    "p": 0.687,
+    "tie": 0.038,
+    "name": "1st half"
+   },
+   "sport": "College Basketball",
+   "season": "regular season",
+   "start": "2027-01-02T19:00Z",
+   "away": "Buffalo",
+   "home": "Kent State",
+   "why": "coin_flip",
+   "board": null,
+   "lean": {
+    "team": "Kent State",
+    "opp": "Buffalo",
+    "market": "spread",
+    "line": -7.5,
+    "odds": -110,
+    "p": 0.51,
+    "win_p": 0.763,
+    "reasons": [
+     "the stronger team"
+    ]
+   }
+  },
+  {
+   "id": "ncaab:401905218",
+   "league": "ncaab",
+   "emoji": "\ud83c\udfc0",
+   "h1": {
+    "team": "Hampton",
+    "p": 0.482,
+    "tie": 0.044,
+    "name": "1st half"
+   },
+   "sport": "College Basketball",
+   "season": "regular season",
+   "start": "2027-01-02T19:00Z",
+   "away": "Drexel",
+   "home": "Hampton",
+   "why": "coin_flip",
+   "board": null,
+   "lean": {
+    "team": "Hampton",
+    "opp": "Drexel",
+    "market": "ml",
+    "line": null,
+    "odds": -101,
+    "p": 0.506,
+    "win_p": 0.506,
+    "reasons": [
+     "wins inside - the glass / few 3s (beat its price 3 of 3 seasons)",
+     "the other side has beaten its spreads by 5.6 more a game this season - the market chases that too far (8 of 8 seasons)",
+     "the turnover matchup is ours by 7.1 a 100 possessions (what each team forces against what it gives away) - the dog on the wrong end of that lost -17% to its price (5 of 5 seasons)"
+    ]
+   }
+  },
+  {
+   "id": "ncaab:401911071",
+   "league": "ncaab",
+   "emoji": "\ud83c\udfc0",
+   "h1": {
+    "team": "Miami OH",
+    "p": 0.699,
+    "tie": 0.037,
+    "name": "1st half"
+   },
+   "sport": "College Basketball",
+   "season": "regular season",
+   "start": "2027-01-02T19:00Z",
+   "away": "E Michigan",
+   "home": "Miami OH",
+   "why": "coin_flip",
+   "board": null,
+   "lean": {
+    "team": "Miami OH",
+    "opp": "E Michigan",
+    "market": "spread",
+    "line": -7.5,
+    "odds": -110,
+    "p": 0.513,
+    "win_p": 0.777,
+    "reasons": [
+     "the stronger team",
+     "the other side has beaten its spreads by 3.2 more a game this season - the market chases that too far (8 of 8 seasons)"
+    ]
+   }
+  },
+  {
+   "id": "ncaab:401927637",
+   "league": "ncaab",
+   "emoji": "\ud83c\udfc0",
+   "h1": {
+    "team": "UAB",
+    "p": 0.671,
+    "tie": 0.039,
+    "name": "1st half"
+   },
+   "sport": "College Basketball",
+   "season": "regular season",
+   "start": "2027-01-02T19:00Z",
+   "away": "East Carolina",
+   "home": "UAB",
+   "why": "tight",
+   "board": null,
+   "lean": {
+    "team": "UAB",
+    "opp": "East Carolina",
+    "market": "ml",
+    "line": null,
+    "odds": -265,
+    "p": 0.744,
+    "win_p": 0.744,
+    "reasons": [
+     "the stronger team",
+     "wins inside - the glass / few 3s (beat its price 3 of 3 seasons)"
+    ]
+   }
+  },
+  {
+   "id": "ncaab:401905221",
+   "league": "ncaab",
+   "emoji": "\ud83c\udfc0",
+   "h1": {
+    "team": "William & Mary",
+    "p": 0.744,
+    "tie": 0.034,
+    "name": "1st half"
+   },
+   "sport": "College Basketball",
+   "season": "regular season",
+   "start": "2027-01-02T19:00Z",
+   "away": "Elon",
+   "home": "William & Mary",
+   "why": "coin_flip",
+   "board": null,
+   "lean": {
+    "team": "William & Mary",
+    "opp": "Elon",
+    "market": "spread",
+    "line": -9.5,
+    "odds": -102,
+    "p": 0.505,
+    "win_p": 0.827,
+    "reasons": [
+     "the stronger team"
+    ]
+   }
+  },
+  {
+   "id": "ncaab:401922528",
+   "league": "ncaab",
+   "emoji": "\ud83c\udfc0",
+   "h1": {
+    "team": "Northern Iowa",
+    "p": 0.632,
+    "tie": 0.04,
+    "name": "1st half"
+   },
+   "sport": "College Basketball",
+   "season": "regular season",
+   "start": "2027-01-02T19:00Z",
+   "away": "Evansville",
+   "home": "Northern Iowa",
+   "why": "tight",
+   "board": null,
+   "lean": {
+    "team": "Northern Iowa",
+    "opp": "Evansville",
+    "market": "ml",
+    "line": null,
+    "odds": -226,
+    "p": 0.698,
+    "win_p": 0.698,
+    "reasons": [
+     "the stronger team",
+     "the other side has beaten its spreads by 4.5 more a game this season - the market chases that too far (8 of 8 seasons)"
+    ]
+   }
+  },
+  {
+   "id": "ncaab:401911970",
+   "league": "ncaab",
+   "emoji": "\ud83c\udfc0",
+   "h1": {
+    "team": "Old Dominion",
+    "p": 0.544,
+    "tie": 0.043,
+    "name": "1st half"
+   },
+   "sport": "College Basketball",
+   "season": "regular season",
+   "start": "2027-01-02T19:00Z",
+   "away": "Louisiana Tech",
+   "home": "Old Dominion",
+   "why": "tight",
+   "board": null,
+   "lean": {
+    "team": "Old Dominion",
+    "opp": "Louisiana Tech",
+    "market": "ml",
+    "line": null,
+    "odds": -153,
+    "p": 0.586,
+    "win_p": 0.586,
+    "reasons": [
+     "they're shooting 4 points under their season clip over the last five (42% effective) - a cold-shooting dog lost -15% in Jan-Mar"
+    ]
+   }
+  },
+  {
+   "id": "ncaab:401905610",
+   "league": "ncaab",
+   "emoji": "\ud83c\udfc0",
+   "h1": {
+    "team": "Kennesaw St",
+    "p": 0.636,
+    "tie": 0.04,
+    "name": "1st half"
+   },
+   "sport": "College Basketball",
+   "season": "regular season",
+   "start": "2027-01-02T19:00Z",
+   "away": "MTSU",
+   "home": "Kennesaw St",
+   "why": "tight",
+   "board": null,
+   "lean": {
+    "team": "Kennesaw St",
+    "opp": "MTSU",
+    "market": "ml",
+    "line": null,
+    "odds": -224,
+    "p": 0.703,
+    "win_p": 0.703,
+    "reasons": [
+     "the stronger team",
+     "wins inside - the glass / few 3s (beat its price 3 of 3 seasons)",
+     "out-rebounding people by +15.6 a game to their +3.5 - the books don't price the glass (5 of 5 seasons)"
+    ]
+   }
+  },
+  {
    "id": "ncaab:401918103",
    "league": "ncaab",
    "emoji": "\ud83c\udfc0",
@@ -923,6 +1296,34 @@
      "wins inside - the glass / few 3s (beat its price 3 of 3 seasons)",
      "out-rebounding people by +10.9 a game to their +3.8 - the books don't price the glass (5 of 5 seasons)"
     ]
+   }
+  },
+  {
+   "id": "ncaab:401911073",
+   "league": "ncaab",
+   "emoji": "\ud83c\udfc0",
+   "h1": {
+    "team": "Bowling Green",
+    "p": 0.493,
+    "tie": 0.044,
+    "name": "1st half"
+   },
+   "sport": "College Basketball",
+   "season": "regular season",
+   "start": "2027-01-02T19:00Z",
+   "away": "Ohio",
+   "home": "Bowling Green",
+   "why": "coin_flip",
+   "board": null,
+   "lean": {
+    "team": "Bowling Green",
+    "opp": "Ohio",
+    "market": "ml",
+    "line": null,
+    "odds": -120,
+    "p": 0.52,
+    "win_p": 0.52,
+    "reasons": []
    }
   },
   {
@@ -984,6 +1385,67 @@
    }
   },
   {
+   "id": "ncaab:401905217",
+   "league": "ncaab",
+   "emoji": "\ud83c\udfc0",
+   "h1": {
+    "team": "Stony Brook",
+    "p": 0.538,
+    "tie": 0.043,
+    "name": "1st half"
+   },
+   "sport": "College Basketball",
+   "season": "regular season",
+   "start": "2027-01-02T19:00Z",
+   "away": "Stony Brook",
+   "home": "Hofstra",
+   "why": "no_value",
+   "board": null,
+   "lean": {
+    "team": "Stony Brook",
+    "opp": "Hofstra",
+    "market": "ml",
+    "line": null,
+    "odds": -164,
+    "p": 0.577,
+    "win_p": 0.577,
+    "reasons": [
+     "sharp money moving this way",
+     "the turnover matchup is ours by 10.3 a 100 possessions (what each team forces against what it gives away) - the dog on the wrong end of that lost -17% to its price (5 of 5 seasons)"
+    ]
+   }
+  },
+  {
+   "id": "ncaab:401911968",
+   "league": "ncaab",
+   "emoji": "\ud83c\udfc0",
+   "h1": {
+    "team": "James Madison",
+    "p": 0.794,
+    "tie": 0.03,
+    "name": "1st half"
+   },
+   "sport": "College Basketball",
+   "season": "regular season",
+   "start": "2027-01-02T19:00Z",
+   "away": "Troy",
+   "home": "James Madison",
+   "why": "coin_flip",
+   "board": null,
+   "lean": {
+    "team": "Troy",
+    "opp": "James Madison",
+    "market": "spread",
+    "line": 11.5,
+    "odds": -114,
+    "p": 0.502,
+    "win_p": 0.122,
+    "reasons": [
+     "the other side has beaten its spreads by 4.4 more a game this season - the market chases that too far (8 of 8 seasons)"
+    ]
+   }
+  },
+  {
    "id": "ncaab:401921782",
    "league": "ncaab",
    "emoji": "\ud83c\udfc0",
@@ -1012,6 +1474,68 @@
      "the stronger team",
      "opponent's body clock is off",
      "rolling off a blowout win"
+    ]
+   }
+  },
+  {
+   "id": "ncaab:401927638",
+   "league": "ncaab",
+   "emoji": "\ud83c\udfc0",
+   "h1": {
+    "team": "Temple",
+    "p": 0.798,
+    "tie": 0.029,
+    "name": "1st half"
+   },
+   "sport": "College Basketball",
+   "season": "regular season",
+   "start": "2027-01-02T19:00Z",
+   "away": "UTSA",
+   "home": "Temple",
+   "why": "coin_flip",
+   "board": null,
+   "lean": {
+    "team": "Temple",
+    "opp": "UTSA",
+    "market": "spread",
+    "line": -11.5,
+    "odds": -111,
+    "p": 0.508,
+    "win_p": 0.88,
+    "reasons": [
+     "the stronger team",
+     "UTSA have come up 7.3 points a game short of their number on the road this year (6 road games) - that road dog lost 8 of 8 seasons",
+     "they're shooting 5 points under their season clip over the last five (42% effective) - a cold-shooting dog lost -15% in Jan-Mar"
+    ]
+   }
+  },
+  {
+   "id": "ncaab:401911072",
+   "league": "ncaab",
+   "emoji": "\ud83c\udfc0",
+   "h1": {
+    "team": "Akron",
+    "p": 0.722,
+    "tie": 0.035,
+    "name": "1st half"
+   },
+   "sport": "College Basketball",
+   "season": "regular season",
+   "start": "2027-01-02T19:00Z",
+   "away": "W Michigan",
+   "home": "Akron",
+   "why": "coin_flip",
+   "board": null,
+   "lean": {
+    "team": "Akron",
+    "opp": "W Michigan",
+    "market": "spread",
+    "line": -9.5,
+    "odds": -111,
+    "p": 0.504,
+    "win_p": 0.802,
+    "reasons": [
+     "the stronger team"
     ]
    }
   },
@@ -1045,6 +1569,34 @@
      "opponent's body clock is off",
      "the other side has beaten its spreads by 3.6 more a game this season - the market chases that too far (8 of 8 seasons)"
     ]
+   }
+  },
+  {
+   "id": "ncaab:401911842",
+   "league": "ncaab",
+   "emoji": "\ud83c\udfc0",
+   "h1": {
+    "team": "UNC Greensboro",
+    "p": 0.483,
+    "tie": 0.044,
+    "name": "1st half"
+   },
+   "sport": "College Basketball",
+   "season": "regular season",
+   "start": "2027-01-02T19:00Z",
+   "away": "Wofford",
+   "home": "UNC Greensboro",
+   "why": "coin_flip",
+   "board": null,
+   "lean": {
+    "team": "UNC Greensboro",
+    "opp": "Wofford",
+    "market": "ml",
+    "line": null,
+    "odds": -110,
+    "p": 0.506,
+    "win_p": 0.506,
+    "reasons": []
    }
   },
   {
@@ -1085,7 +1637,7 @@
    "emoji": "\ud83c\udfc0",
    "h1": {
     "team": "Davidson",
-    "p": 0.623,
+    "p": 0.612,
     "tie": 0.041,
     "name": "1st half"
    },
@@ -1101,11 +1653,102 @@
     "opp": "Dayton",
     "market": "ml",
     "line": null,
-    "odds": -213,
-    "p": 0.686,
-    "win_p": 0.686,
+    "odds": -201,
+    "p": 0.674,
+    "win_p": 0.674,
     "reasons": [
      "the stronger team"
+    ]
+   }
+  },
+  {
+   "id": "ncaab:401922530",
+   "league": "ncaab",
+   "emoji": "\ud83c\udfc0",
+   "h1": {
+    "team": "Valparaiso",
+    "p": 0.619,
+    "tie": 0.041,
+    "name": "1st half"
+   },
+   "sport": "College Basketball",
+   "season": "regular season",
+   "start": "2027-01-02T20:00Z",
+   "away": "S Illinois",
+   "home": "Valparaiso",
+   "why": "tight",
+   "board": null,
+   "lean": {
+    "team": "Valparaiso",
+    "opp": "S Illinois",
+    "market": "ml",
+    "line": null,
+    "odds": -215,
+    "p": 0.682,
+    "win_p": 0.682,
+    "reasons": [
+     "the stronger team"
+    ]
+   }
+  },
+  {
+   "id": "ncaab:401911966",
+   "league": "ncaab",
+   "emoji": "\ud83c\udfc0",
+   "h1": {
+    "team": "GA Southern",
+    "p": 0.57,
+    "tie": 0.042,
+    "name": "1st half"
+   },
+   "sport": "College Basketball",
+   "season": "regular season",
+   "start": "2027-01-02T20:00Z",
+   "away": "Southern Miss",
+   "home": "GA Southern",
+   "why": "tight",
+   "board": null,
+   "lean": {
+    "team": "GA Southern",
+    "opp": "Southern Miss",
+    "market": "ml",
+    "line": null,
+    "odds": -165,
+    "p": 0.62,
+    "win_p": 0.62,
+    "reasons": [
+     "the stronger team",
+     "they're shooting 5 points under their season clip over the last five (42% effective) - a cold-shooting dog lost -15% in Jan-Mar"
+    ]
+   }
+  },
+  {
+   "id": "ncaab:401905608",
+   "league": "ncaab",
+   "emoji": "\ud83c\udfc0",
+   "h1": {
+    "team": "Sam Houston",
+    "p": 0.545,
+    "tie": 0.043,
+    "name": "1st half"
+   },
+   "sport": "College Basketball",
+   "season": "regular season",
+   "start": "2027-01-02T20:30Z",
+   "away": "FIU",
+   "home": "Sam Houston",
+   "why": "tight",
+   "board": null,
+   "lean": {
+    "team": "Sam Houston",
+    "opp": "FIU",
+    "market": "ml",
+    "line": null,
+    "odds": -153,
+    "p": 0.587,
+    "win_p": 0.587,
+    "reasons": [
+     "out-rebounding people by +7.3 a game to their -2.3 - the books don't price the glass (5 of 5 seasons)"
     ]
    }
   },
@@ -1233,6 +1876,98 @@
    }
   },
   {
+   "id": "ncaab:401911969",
+   "league": "ncaab",
+   "emoji": "\ud83c\udfc0",
+   "h1": {
+    "team": "Marshall",
+    "p": 0.487,
+    "tie": 0.044,
+    "name": "1st half"
+   },
+   "sport": "College Basketball",
+   "season": "regular season",
+   "start": "2027-01-02T21:00Z",
+   "away": "Arkansas St",
+   "home": "Marshall",
+   "why": "coin_flip",
+   "board": null,
+   "lean": {
+    "team": "Marshall",
+    "opp": "Arkansas St",
+    "market": "ml",
+    "line": null,
+    "odds": -115,
+    "p": 0.511,
+    "win_p": 0.511,
+    "reasons": [
+     "our efficiency ratings have this one a lot closer than the price - favorites like that lost to their price 8 of 8 seasons"
+    ]
+   }
+  },
+  {
+   "id": "ncaab:401917397",
+   "league": "ncaab",
+   "emoji": "\ud83c\udfc0",
+   "h1": {
+    "team": "Utah Valley",
+    "p": 0.581,
+    "tie": 0.042,
+    "name": "1st half"
+   },
+   "sport": "College Basketball",
+   "season": "regular season",
+   "start": "2027-01-02T21:00Z",
+   "away": "CSU Northridge",
+   "home": "Utah Valley",
+   "why": "tight",
+   "board": null,
+   "lean": {
+    "team": "Utah Valley",
+    "opp": "CSU Northridge",
+    "market": "ml",
+    "line": null,
+    "odds": -176,
+    "p": 0.634,
+    "win_p": 0.634,
+    "reasons": [
+     "altitude edge",
+     "the other side has beaten its spreads by 4.5 more a game this season - the market chases that too far (8 of 8 seasons)"
+    ]
+   }
+  },
+  {
+   "id": "ncaab:401927218",
+   "league": "ncaab",
+   "emoji": "\ud83c\udfc0",
+   "h1": {
+    "team": "Fordham",
+    "p": 0.599,
+    "tie": 0.042,
+    "name": "1st half"
+   },
+   "sport": "College Basketball",
+   "season": "regular season",
+   "start": "2027-01-02T21:00Z",
+   "away": "Fordham",
+   "home": "La Salle",
+   "why": "tight",
+   "board": null,
+   "lean": {
+    "team": "Fordham",
+    "opp": "La Salle",
+    "market": "ml",
+    "line": null,
+    "odds": -210,
+    "p": 0.655,
+    "win_p": 0.655,
+    "reasons": [
+     "the stronger team",
+     "out-rebounding people by +8.0 a game to their +2.0 - the books don't price the glass (5 of 5 seasons)"
+    ]
+   }
+  },
+  {
    "id": "ncaab:401902306",
    "league": "ncaab",
    "emoji": "\ud83c\udfc0",
@@ -1284,7 +2019,7 @@
     "opp": "Memphis",
     "market": "spread",
     "line": 11.5,
-    "odds": -112,
+    "odds": -105,
     "p": 0.51,
     "win_p": 0.234,
     "reasons": []
@@ -1296,7 +2031,7 @@
    "emoji": "\ud83c\udfc0",
    "h1": {
     "team": "Arkansas",
-    "p": 0.683,
+    "p": 0.684,
     "tie": 0.038,
     "name": "1st half"
    },
@@ -1305,20 +2040,50 @@
    "start": "2027-01-02T21:00Z",
    "away": "Missouri",
    "home": "Arkansas",
-   "why": "tight",
+   "why": "coin_flip",
    "board": null,
    "lean": {
     "team": "Arkansas",
     "opp": "Missouri",
-    "market": "ml",
-    "line": null,
-    "odds": -283,
-    "p": 0.758,
-    "win_p": 0.758,
+    "market": "spread",
+    "line": -7.5,
+    "odds": -115,
+    "p": 0.506,
+    "win_p": 0.76,
     "reasons": [
      "the stronger team",
-     "wins inside - the glass / few 3s (beat its price 3 of 3 seasons)",
-     "they've lost 1 rotation man in the last three weeks - Mark Mitchell Jr. (23 minutes a game)"
+     "they've lost 1 rotation man in the last three weeks - Mark Mitchell Jr. (23 minutes a game)",
+     "they're shooting 8 points under their season clip over the last five (49% effective) - a cold-shooting dog lost -15% in Jan-Mar"
+    ]
+   }
+  },
+  {
+   "id": "ncaab:401905611",
+   "league": "ncaab",
+   "emoji": "\ud83c\udfc0",
+   "h1": {
+    "team": "New Mexico St",
+    "p": 0.763,
+    "tie": 0.032,
+    "name": "1st half"
+   },
+   "sport": "College Basketball",
+   "season": "regular season",
+   "start": "2027-01-02T21:00Z",
+   "away": "Missouri St",
+   "home": "New Mexico St",
+   "why": "coin_flip",
+   "board": null,
+   "lean": {
+    "team": "Missouri St",
+    "opp": "New Mexico St",
+    "market": "spread",
+    "line": 10.5,
+    "odds": -119,
+    "p": 0.508,
+    "win_p": 0.153,
+    "reasons": [
+     "the other side has beaten its spreads by 8.1 more a game this season - the market chases that too far (8 of 8 seasons)"
     ]
    }
   },
@@ -1351,6 +2116,157 @@
      "wins inside - the glass / few 3s (beat its price 3 of 3 seasons)",
      "out-rebounding people by +6.1 a game to their +0.1 - the books don't price the glass (5 of 5 seasons)",
      "our efficiency ratings have this one a lot closer than the price - favorites like that lost to their price 8 of 8 seasons"
+    ]
+   }
+  },
+  {
+   "id": "ncaab:401913434",
+   "league": "ncaab",
+   "emoji": "\ud83c\udfc0",
+   "h1": {
+    "team": "Portland St",
+    "p": 0.484,
+    "tie": 0.044,
+    "name": "1st half"
+   },
+   "sport": "College Basketball",
+   "season": "regular season",
+   "start": "2027-01-02T21:00Z",
+   "away": "Portland St",
+   "home": "Montana",
+   "why": "coin_flip",
+   "board": null,
+   "lean": {
+    "team": "Portland St",
+    "opp": "Montana",
+    "market": "ml",
+    "line": null,
+    "odds": -123,
+    "p": 0.517,
+    "win_p": 0.517,
+    "reasons": [
+     "wins inside - the glass / few 3s (beat its price 3 of 3 seasons)",
+     "out-rebounding people by +12.8 a game to their -5.1 - the books don't price the glass (5 of 5 seasons)"
+    ]
+   }
+  },
+  {
+   "id": "ncaab:401927221",
+   "league": "ncaab",
+   "emoji": "\ud83c\udfc0",
+   "h1": {
+    "team": "G Washington",
+    "p": 0.721,
+    "tie": 0.035,
+    "name": "1st half"
+   },
+   "sport": "College Basketball",
+   "season": "regular season",
+   "start": "2027-01-02T21:00Z",
+   "away": "Saint Joseph's",
+   "home": "G Washington",
+   "why": "coin_flip",
+   "board": null,
+   "lean": {
+    "team": "Saint Joseph's",
+    "opp": "G Washington",
+    "market": "spread",
+    "line": 8.5,
+    "odds": -105,
+    "p": 0.503,
+    "win_p": 0.197,
+    "reasons": [
+     "the other side has beaten its spreads by 4.6 more a game this season - the market chases that too far (8 of 8 seasons)"
+    ]
+   }
+  },
+  {
+   "id": "ncaab:401917395",
+   "league": "ncaab",
+   "emoji": "\ud83c\udfc0",
+   "h1": {
+    "team": "Santa Barbara",
+    "p": 0.674,
+    "tie": 0.038,
+    "name": "1st half"
+   },
+   "sport": "College Basketball",
+   "season": "regular season",
+   "start": "2027-01-02T21:00Z",
+   "away": "Santa Barbara",
+   "home": "UC Riverside",
+   "why": "tight",
+   "board": null,
+   "lean": {
+    "team": "Santa Barbara",
+    "opp": "UC Riverside",
+    "market": "ml",
+    "line": null,
+    "odds": -283,
+    "p": 0.747,
+    "win_p": 0.747,
+    "reasons": [
+     "the stronger team"
+    ]
+   }
+  },
+  {
+   "id": "ncaab:401927222",
+   "league": "ncaab",
+   "emoji": "\ud83c\udfc0",
+   "h1": {
+    "team": "Saint Louis",
+    "p": 0.778,
+    "tie": 0.031,
+    "name": "1st half"
+   },
+   "sport": "College Basketball",
+   "season": "regular season",
+   "start": "2027-01-02T21:00Z",
+   "away": "St Bonaventure",
+   "home": "Saint Louis",
+   "why": "coin_flip",
+   "board": null,
+   "lean": {
+    "team": "St Bonaventure",
+    "opp": "Saint Louis",
+    "market": "spread",
+    "line": 10.5,
+    "odds": -110,
+    "p": 0.51,
+    "win_p": 0.138,
+    "reasons": []
+   }
+  },
+  {
+   "id": "ncaab:401911841",
+   "league": "ncaab",
+   "emoji": "\ud83c\udfc0",
+   "h1": {
+    "team": "Furman",
+    "p": 0.48,
+    "tie": 0.044,
+    "name": "1st half"
+   },
+   "sport": "College Basketball",
+   "season": "regular season",
+   "start": "2027-01-02T21:00Z",
+   "away": "Tennessee Tech",
+   "home": "Furman",
+   "why": "coin_flip",
+   "board": null,
+   "lean": {
+    "team": "Tennessee Tech",
+    "opp": "Furman",
+    "market": "ml",
+    "line": null,
+    "odds": -115,
+    "p": 0.507,
+    "win_p": 0.507,
+    "reasons": [
+     "sharp money moving this way",
+     "wins inside - the glass / few 3s (beat its price 3 of 3 seasons)",
+     "the turnover matchup is ours by 11.8 a 100 possessions (what each team forces against what it gives away) - the dog on the wrong end of that lost -17% to its price (5 of 5 seasons)"
     ]
    }
   },
@@ -1447,6 +2363,38 @@
    }
   },
   {
+   "id": "ncaab:401927219",
+   "league": "ncaab",
+   "emoji": "\ud83c\udfc0",
+   "h1": {
+    "team": "George Mason",
+    "p": 0.539,
+    "tie": 0.043,
+    "name": "1st half"
+   },
+   "sport": "College Basketball",
+   "season": "regular season",
+   "start": "2027-01-02T21:30Z",
+   "away": "George Mason",
+   "home": "Rhode Island",
+   "why": "no_value",
+   "board": null,
+   "lean": {
+    "team": "George Mason",
+    "opp": "Rhode Island",
+    "market": "ml",
+    "line": null,
+    "odds": -160,
+    "p": 0.578,
+    "win_p": 0.578,
+    "reasons": [
+     "the stronger team",
+     "the turnover matchup is ours by 5.2 a 100 possessions (what each team forces against what it gives away) - the dog on the wrong end of that lost -17% to its price (5 of 5 seasons)",
+     "their top scorer Jonah Hinton (14.6 a game) is in his second game back after sitting 2 - the books price him all the way back and that side came up short 5 of 5 seasons (-25% against the number)"
+    ]
+   }
+  },
+  {
    "id": "ncaaf:401923399",
    "league": "ncaaf",
    "emoji": "\ud83c\udfc8",
@@ -1469,8 +2417,36 @@
     "market": "spread",
     "line": 10.0,
     "odds": -112,
-    "p": 0.501,
+    "p": 0.502,
     "win_p": 0.229,
+    "reasons": []
+   }
+  },
+  {
+   "id": "ncaab:401911840",
+   "league": "ncaab",
+   "emoji": "\ud83c\udfc0",
+   "h1": {
+    "team": "Samford",
+    "p": 0.487,
+    "tie": 0.044,
+    "name": "1st half"
+   },
+   "sport": "College Basketball",
+   "season": "regular season",
+   "start": "2027-01-02T22:00Z",
+   "away": "ETSU",
+   "home": "Samford",
+   "why": "coin_flip",
+   "board": null,
+   "lean": {
+    "team": "Samford",
+    "opp": "ETSU",
+    "market": "ml",
+    "line": null,
+    "odds": -109,
+    "p": 0.511,
+    "win_p": 0.511,
     "reasons": []
    }
   },
@@ -1480,7 +2456,7 @@
    "emoji": "\ud83c\udfc0",
    "h1": {
     "team": "San Jos\u00e9 St",
-    "p": 0.55,
+    "p": 0.549,
     "tie": 0.043,
     "name": "1st half"
    },
@@ -1496,12 +2472,107 @@
     "opp": "Hawai'i",
     "market": "ml",
     "line": null,
-    "odds": -155,
-    "p": 0.595,
-    "win_p": 0.595,
+    "odds": -153,
+    "p": 0.592,
+    "win_p": 0.592,
     "reasons": [
      "the stronger team",
      "opponent's body clock is off"
+    ]
+   }
+  },
+  {
+   "id": "ncaab:401922529",
+   "league": "ncaab",
+   "emoji": "\ud83c\udfc0",
+   "h1": {
+    "team": "Illinois St",
+    "p": 0.834,
+    "tie": 0.026,
+    "name": "1st half"
+   },
+   "sport": "College Basketball",
+   "season": "regular season",
+   "start": "2027-01-02T22:00Z",
+   "away": "Indiana St",
+   "home": "Illinois St",
+   "why": "coin_flip",
+   "board": null,
+   "lean": {
+    "team": "Illinois St",
+    "opp": "Indiana St",
+    "market": "spread",
+    "line": -12.5,
+    "odds": -120,
+    "p": 0.506,
+    "win_p": 0.912,
+    "reasons": [
+     "the stronger team",
+     "rolling off a blowout win",
+     "out-rebounding people by +4.5 a game to their -4.3 - the books don't price the glass (5 of 5 seasons)"
+    ]
+   }
+  },
+  {
+   "id": "ncaab:401913432",
+   "league": "ncaab",
+   "emoji": "\ud83c\udfc0",
+   "h1": {
+    "team": "Idaho",
+    "p": 0.76,
+    "tie": 0.033,
+    "name": "1st half"
+   },
+   "sport": "College Basketball",
+   "season": "regular season",
+   "start": "2027-01-02T22:00Z",
+   "away": "Southern Utah",
+   "home": "Idaho",
+   "why": "coin_flip",
+   "board": null,
+   "lean": {
+    "team": "Idaho",
+    "opp": "Southern Utah",
+    "market": "spread",
+    "line": -9.5,
+    "odds": -110,
+    "p": 0.51,
+    "win_p": 0.843,
+    "reasons": [
+     "the stronger team",
+     "rolling off a blowout win"
+    ]
+   }
+  },
+  {
+   "id": "ncaab:401905609",
+   "league": "ncaab",
+   "emoji": "\ud83c\udfc0",
+   "h1": {
+    "team": "Western KY",
+    "p": 0.669,
+    "tie": 0.039,
+    "name": "1st half"
+   },
+   "sport": "College Basketball",
+   "season": "regular season",
+   "start": "2027-01-02T22:00Z",
+   "away": "Western KY",
+   "home": "Jax State",
+   "why": "tight",
+   "board": null,
+   "lean": {
+    "team": "Western KY",
+    "opp": "Jax State",
+    "market": "ml",
+    "line": null,
+    "odds": -284,
+    "p": 0.751,
+    "win_p": 0.751,
+    "reasons": [
+     "the stronger team",
+     "wins inside - the glass / few 3s (beat its price 3 of 3 seasons)",
+     "the turnover matchup is ours by 8.9 a 100 possessions (what each team forces against what it gives away) - the dog on the wrong end of that lost -17% to its price (5 of 5 seasons)"
     ]
    }
   },
@@ -1568,6 +2639,34 @@
    }
   },
   {
+   "id": "ncaab:401927220",
+   "league": "ncaab",
+   "emoji": "\ud83c\udfc0",
+   "h1": {
+    "team": "Richmond",
+    "p": 0.487,
+    "tie": 0.044,
+    "name": "1st half"
+   },
+   "sport": "College Basketball",
+   "season": "regular season",
+   "start": "2027-01-02T23:00Z",
+   "away": "Loyola Chicago",
+   "home": "Richmond",
+   "why": "coin_flip",
+   "board": null,
+   "lean": {
+    "team": "Richmond",
+    "opp": "Loyola Chicago",
+    "market": "ml",
+    "line": null,
+    "odds": -114,
+    "p": 0.512,
+    "win_p": 0.512,
+    "reasons": []
+   }
+  },
+  {
    "id": "ncaab:401918102",
    "league": "ncaab",
    "emoji": "\ud83c\udfc0",
@@ -1589,7 +2688,7 @@
     "opp": "Virginia",
     "market": "spread",
     "line": 14.5,
-    "odds": -111,
+    "odds": -118,
     "p": 0.511,
     "win_p": 0.081,
     "reasons": [
@@ -1694,8 +2793,8 @@
    "emoji": "\ud83c\udfd2",
    "h1": {
     "team": "Blue Jackets",
-    "p": 0.412,
-    "tie": 0.296,
+    "p": 0.416,
+    "tie": 0.295,
     "name": "1st period"
    },
    "sport": "NHL",
@@ -1710,11 +2809,12 @@
     "opp": "Bruins",
     "market": "ml",
     "line": null,
-    "odds": -142,
-    "p": 0.626,
-    "win_p": 0.626,
+    "odds": -148,
+    "p": 0.636,
+    "win_p": 0.636,
     "reasons": [
      "opponent on a back-to-back",
+     "sharp money moving this way",
      "proven spot: played yesterday (nba/nhl/ncaab)"
     ]
    }
@@ -1770,8 +2870,8 @@
     "market": "ml",
     "line": null,
     "odds": -142,
-    "p": 0.64,
-    "win_p": 0.64,
+    "p": 0.641,
+    "win_p": 0.641,
     "reasons": [
      "sharp money moving this way",
      "opponent on a back-to-back",
@@ -1785,8 +2885,8 @@
    "emoji": "\ud83c\udfd2",
    "h1": {
     "team": "Hurricanes",
-    "p": 0.517,
-    "tie": 0.275,
+    "p": 0.523,
+    "tie": 0.273,
     "name": "1st period"
    },
    "sport": "NHL",
@@ -1802,8 +2902,8 @@
     "market": "spread",
     "line": -1.5,
     "odds": -135,
-    "p": 0.627,
-    "win_p": 0.804,
+    "p": 0.64,
+    "win_p": 0.812,
     "reasons": [
      "the stronger team",
      "sharp money moving this way",
@@ -1847,8 +2947,8 @@
    "emoji": "\ud83c\udfc0",
    "h1": {
     "team": "Santa Clara",
-    "p": 0.6,
-    "tie": 0.042,
+    "p": 0.608,
+    "tie": 0.041,
     "name": "1st half"
    },
    "sport": "College Basketball",
@@ -1863,9 +2963,9 @@
     "opp": "Pacific",
     "market": "ml",
     "line": null,
-    "odds": -211,
-    "p": 0.657,
-    "win_p": 0.657,
+    "odds": -221,
+    "p": 0.667,
+    "win_p": 0.667,
     "reasons": [
      "the stronger team",
      "their Jaden Winston (25 minutes a game) has missed 6 straight - the books stop adjusting for a long absence (0 of 5 seasons at the base)"
@@ -1898,6 +2998,37 @@
     "p": 0.673,
     "win_p": 0.454,
     "reasons": []
+   }
+  },
+  {
+   "id": "nba:401910243",
+   "league": "nba",
+   "emoji": "\ud83c\udfc0",
+   "h1": {
+    "team": "Timberwolves",
+    "p": 0.515,
+    "tie": 0.037,
+    "name": "1st half"
+   },
+   "sport": "NBA",
+   "season": "regular season",
+   "start": "2027-01-03T00:00Z",
+   "away": "Timberwolves",
+   "home": "Pacers",
+   "why": "tight",
+   "board": null,
+   "lean": {
+    "team": "Timberwolves",
+    "opp": "Pacers",
+    "market": "ml",
+    "line": null,
+    "odds": -131,
+    "p": 0.555,
+    "win_p": 0.555,
+    "reasons": [
+     "the stronger team",
+     "wins inside - the glass / few 3s (beat its price 3 of 3 seasons)"
+    ]
    }
   },
   {
@@ -1953,7 +3084,7 @@
     "opp": "Blackhawks",
     "market": "spread",
     "line": -1.5,
-    "odds": -125,
+    "odds": -115,
     "p": 0.599,
     "win_p": 0.785,
     "reasons": [
@@ -2016,7 +3147,7 @@
     "opp": "Oklahoma St",
     "market": "spread",
     "line": 12.5,
-    "odds": -110,
+    "odds": -114,
     "p": 0.502,
     "win_p": 0.096,
     "reasons": [
@@ -2047,12 +3178,42 @@
     "opp": "Illinois",
     "market": "spread",
     "line": 13.5,
-    "odds": -110,
+    "odds": -118,
     "p": 0.508,
     "win_p": 0.09,
     "reasons": [
      "sharp money moving this way",
      "the other side has beaten its spreads by 10.7 more a game this season - the market chases that too far (8 of 8 seasons)"
+    ]
+   }
+  },
+  {
+   "id": "nba:401910246",
+   "league": "nba",
+   "emoji": "\ud83c\udfc0",
+   "h1": {
+    "team": "Lakers",
+    "p": 0.641,
+    "tie": 0.034,
+    "name": "1st half"
+   },
+   "sport": "NBA",
+   "season": "regular season",
+   "start": "2027-01-03T01:00Z",
+   "away": "Lakers",
+   "home": "Bulls",
+   "why": "coin_flip",
+   "board": null,
+   "lean": {
+    "team": "Bulls",
+    "opp": "Lakers",
+    "market": "spread",
+    "line": 6.5,
+    "odds": -104,
+    "p": 0.5,
+    "win_p": 0.27,
+    "reasons": [
+     "sharp money moving this way"
     ]
    }
   },
@@ -2078,7 +3239,7 @@
     "opp": "Houston",
     "market": "spread",
     "line": 13.5,
-    "odds": -115,
+    "odds": -110,
     "p": 0.508,
     "win_p": 0.083,
     "reasons": []
@@ -2171,7 +3332,7 @@
     "line": 1.5,
     "odds": -250,
     "p": 0.681,
-    "win_p": 0.462,
+    "win_p": 0.461,
     "reasons": []
    }
   },
@@ -2208,8 +3369,8 @@
    "league": "ncaab",
    "emoji": "\ud83c\udfc0",
    "h1": {
-    "team": "BYU",
-    "p": 0.486,
+    "team": "Arizona St",
+    "p": 0.492,
     "tie": 0.044,
     "name": "1st half"
    },
@@ -2221,14 +3382,18 @@
    "why": "coin_flip",
    "board": null,
    "lean": {
-    "team": "BYU",
-    "opp": "Arizona St",
+    "team": "Arizona St",
+    "opp": "BYU",
     "market": "ml",
     "line": null,
-    "odds": -126,
-    "p": 0.51,
-    "win_p": 0.51,
-    "reasons": []
+    "odds": -103,
+    "p": 0.518,
+    "win_p": 0.518,
+    "reasons": [
+     "wins inside - the glass / few 3s (beat its price 3 of 3 seasons)",
+     "the other side has beaten its spreads by 3.4 more a game this season - the market chases that too far (8 of 8 seasons)",
+     "their Collin Chandler (28 minutes a game) has missed 5 straight - the books stop adjusting for a long absence (0 of 5 seasons at the base)"
+    ]
    }
   },
   {
@@ -2300,7 +3465,7 @@
    "emoji": "\ud83c\udfd2",
    "h1": {
     "team": "Islanders",
-    "p": 0.37,
+    "p": 0.375,
     "tie": 0.299,
     "name": "1st period"
    },
@@ -2317,8 +3482,8 @@
     "market": "spread",
     "line": 1.5,
     "odds": -230,
-    "p": 0.675,
-    "win_p": 0.458,
+    "p": 0.666,
+    "win_p": 0.448,
     "reasons": []
    }
   },
@@ -2328,8 +3493,8 @@
    "emoji": "\ud83c\udfc0",
    "h1": {
     "team": "Seattle U",
-    "p": 0.818,
-    "tie": 0.027,
+    "p": 0.784,
+    "tie": 0.031,
     "name": "1st half"
    },
    "sport": "College Basketball",
@@ -2340,15 +3505,15 @@
    "why": "coin_flip",
    "board": null,
    "lean": {
-    "team": "LMU",
-    "opp": "Seattle U",
+    "team": "Seattle U",
+    "opp": "LMU",
     "market": "spread",
-    "line": 12.5,
-    "odds": -115,
-    "p": 0.501,
-    "win_p": 0.101,
+    "line": -10.5,
+    "odds": -114,
+    "p": 0.503,
+    "win_p": 0.866,
     "reasons": [
-     "the other side has beaten its spreads by 6.6 more a game this season - the market chases that too far (8 of 8 seasons)"
+     "the stronger team"
     ]
    }
   },
@@ -2373,9 +3538,9 @@
     "team": "Saint Mary's",
     "opp": "San Diego",
     "market": "spread",
-    "line": -10.5,
-    "odds": -111,
-    "p": 0.503,
+    "line": -11.5,
+    "odds": -107,
+    "p": 0.501,
     "win_p": 0.874,
     "reasons": [
      "the stronger team"
