@@ -1,5 +1,5 @@
 {
- "updated": "2027-01-02T16:47Z",
+ "updated": "2027-01-02T16:50Z",
  "games": [
   {
    "id": "ncaab:401905219",
@@ -5083,7 +5083,7 @@
    "emoji": "\ud83c\udfc8",
    "h1": {
     "team": "Vikings",
-    "p": 0.57,
+    "p": 0.579,
     "tie": 0.038,
     "name": "1st half"
    },
@@ -5099,11 +5099,41 @@
     "opp": "Jets",
     "market": "ml",
     "line": null,
-    "odds": -184,
-    "p": 0.623,
-    "win_p": 0.623,
+    "odds": -196,
+    "p": 0.636,
+    "win_p": 0.636,
     "reasons": [
      "the stronger team"
+    ]
+   }
+  },
+  {
+   "id": "nhl:401893061",
+   "league": "nhl",
+   "emoji": "\ud83c\udfd2",
+   "h1": {
+    "team": "Oilers",
+    "p": 0.363,
+    "tie": 0.299,
+    "name": "1st period"
+   },
+   "sport": "NHL",
+   "season": "regular season",
+   "start": "2027-01-03T20:00Z",
+   "away": "Oilers",
+   "home": "Penguins",
+   "why": "no_value",
+   "board": null,
+   "lean": {
+    "team": "Penguins",
+    "opp": "Oilers",
+    "market": "spread",
+    "line": 1.5,
+    "odds": -230,
+    "p": 0.688,
+    "win_p": 0.472,
+    "reasons": [
+     "sharp money moving this way"
     ]
    }
   },
@@ -5175,7 +5205,7 @@
    "emoji": "\ud83c\udfc8",
    "h1": {
     "team": "Bears",
-    "p": 0.601,
+    "p": 0.6,
     "tie": 0.037,
     "name": "1st half"
    },
@@ -5191,14 +5221,132 @@
     "opp": "Lions",
     "market": "ml",
     "line": null,
-    "odds": -243,
-    "p": 0.672,
-    "win_p": 0.672,
+    "odds": -242,
+    "p": 0.671,
+    "win_p": 0.671,
     "reasons": [
      "sharp money moving this way",
      "the stronger team",
      "better rested"
     ]
+   }
+  },
+  {
+   "id": "nhl:401893062",
+   "league": "nhl",
+   "emoji": "\ud83c\udfd2",
+   "h1": {
+    "team": "Rangers",
+    "p": 0.39,
+    "tie": 0.298,
+    "name": "1st period"
+   },
+   "sport": "NHL",
+   "season": "regular season",
+   "start": "2027-01-03T23:00Z",
+   "away": "Blue Jackets",
+   "home": "Rangers",
+   "why": "no_value",
+   "board": null,
+   "lean": {
+    "team": "Blue Jackets",
+    "opp": "Rangers",
+    "market": "spread",
+    "line": 1.5,
+    "odds": -192,
+    "p": 0.642,
+    "win_p": 0.422,
+    "reasons": []
+   }
+  },
+  {
+   "id": "nhl:401893063",
+   "league": "nhl",
+   "emoji": "\ud83c\udfd2",
+   "h1": {
+    "team": "Blues",
+    "p": 0.422,
+    "tie": 0.295,
+    "name": "1st period"
+   },
+   "sport": "NHL",
+   "season": "regular season",
+   "start": "2027-01-04T00:00Z",
+   "away": "Flames",
+   "home": "Blues",
+   "why": "no_value",
+   "board": null,
+   "lean": {
+    "team": "Blues",
+    "opp": "Flames",
+    "market": "ml",
+    "line": null,
+    "odds": -205,
+    "p": 0.647,
+    "win_p": 0.647,
+    "reasons": [
+     "the stronger team",
+     "sharp money moving this way"
+    ]
+   }
+  },
+  {
+   "id": "nhl:401893065",
+   "league": "nhl",
+   "emoji": "\ud83c\udfd2",
+   "h1": {
+    "team": "Kraken",
+    "p": 0.414,
+    "tie": 0.295,
+    "name": "1st period"
+   },
+   "sport": "NHL",
+   "season": "regular season",
+   "start": "2027-01-04T01:00Z",
+   "away": "Canucks",
+   "home": "Kraken",
+   "why": "no_value",
+   "board": null,
+   "lean": {
+    "team": "Kraken",
+    "opp": "Canucks",
+    "market": "ml",
+    "line": null,
+    "odds": -192,
+    "p": 0.633,
+    "win_p": 0.633,
+    "reasons": [
+     "the stronger team",
+     "sharp money moving this way"
+    ]
+   }
+  },
+  {
+   "id": "nhl:401893064",
+   "league": "nhl",
+   "emoji": "\ud83c\udfd2",
+   "h1": {
+    "team": "Ducks",
+    "p": 0.369,
+    "tie": 0.299,
+    "name": "1st period"
+   },
+   "sport": "NHL",
+   "season": "regular season",
+   "start": "2027-01-04T01:00Z",
+   "away": "Flyers",
+   "home": "Ducks",
+   "why": "no_value",
+   "board": null,
+   "lean": {
+    "team": "Flyers",
+    "opp": "Ducks",
+    "market": "spread",
+    "line": 1.5,
+    "odds": -225,
+    "p": 0.682,
+    "win_p": 0.463,
+    "reasons": []
    }
   },
   {
