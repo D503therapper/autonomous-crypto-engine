@@ -1,31 +1,37 @@
 {
- "at": "2027-01-02T07:32Z",
+ "at": "2027-01-02T08:18Z",
  "fixes": [],
- "problems": [],
+ "problems": [
+  "live tennis points: none of 1 live matches has points + server on the 1-second route"
+ ],
  "ok": [
-  "live watcher fresh (5s)",
+  "live watcher fresh (94s)",
   "every finished pick graded",
   "scores route up (200)",
   "question box answers",
-  "live tennis points + server: 1 of 2 live matches",
   "card audit: 24 live cards, 109 lines - nothing false, outdated or senseless",
   "double check: 0 injury / starter / price claims on 0 live cards - 0 confirmed by a second source, 0 single-sourced, 0 waiting on a game-day word",
   "card quality: 100/100 on 24 live cards (bad lines the write-up put on them: 0, thin cards: 0, fact lines a card: 0.0, unit cards under the floor: 0)",
-  "slate check: all 27 of today's games named, priced and looked at",
   "no failed workflows",
   "alerts: engine key works",
   "tennis live prices: 0 live lines, 0 fresh",
   "all 1 backup sources answering",
   "every live bet today saved",
   "every upcoming game has its real teams",
-  "studies ran 2h ago",
+  "studies ran 3h ago",
   "simulator ran 1h ago",
-  "engine ran 9 min ago",
+  "engine ran 19 min ago",
   "pacer running",
-  "tennis slate on time",
-  "main board up"
+  "tennis slate on time"
  ],
  "history": [
+  {
+   "at": "2027-01-02T08:18Z",
+   "fixes": [],
+   "problems": [
+    "live tennis points: none of 1 live matches has points + server on the 1-second route"
+   ]
+  },
   {
    "at": "2027-01-02T07:32Z",
    "fixes": [],
@@ -498,11 +504,6 @@
   },
   {
    "at": "2026-12-30T18:08Z",
-   "fixes": [],
-   "problems": []
-  },
-  {
-   "at": "2026-12-30T17:55Z",
    "fixes": [],
    "problems": []
   }
