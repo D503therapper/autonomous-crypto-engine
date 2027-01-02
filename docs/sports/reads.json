@@ -1,5 +1,5 @@
 {
- "updated": "2027-01-02T19:21Z",
+ "updated": "2027-01-02T19:22Z",
  "games": [
   {
    "id": "ncaab:401922769",
@@ -26,8 +26,8 @@
    "away": "Georgia Tech",
    "home": "Syracuse",
    "h1": null,
-   "why": "started",
-   "done": false,
+   "why": "final",
+   "done": true,
    "board": null,
    "lean": null
   },
@@ -863,6 +863,21 @@
    "start": "2027-01-02T19:00Z",
    "away": "Wofford",
    "home": "UNC Greensboro",
+   "h1": null,
+   "why": "started",
+   "done": false,
+   "board": null,
+   "lean": null
+  },
+  {
+   "id": "ncaab:401918100",
+   "league": "ncaab",
+   "emoji": "\ud83c\udfc0",
+   "sport": "College Basketball",
+   "season": "regular season",
+   "start": "2027-01-02T19:15Z",
+   "away": "California",
+   "home": "Duke",
    "h1": null,
    "why": "started",
    "done": false,
@@ -2027,8 +2042,8 @@
    "emoji": "\ud83c\udfc0",
    "h1": {
     "team": "UT Martin",
-    "p": 0.654,
-    "tie": 0.039,
+    "p": 0.621,
+    "tie": 0.041,
     "name": "1st half"
    },
    "sport": "College Basketball",
@@ -2036,16 +2051,16 @@
    "start": "2027-01-02T21:30Z",
    "away": "UT Martin",
    "home": "Lindenwood",
-   "why": "tight",
+   "why": "no_value",
    "board": null,
    "lean": {
     "team": "UT Martin",
     "opp": "Lindenwood",
     "market": "ml",
     "line": null,
-    "odds": -257,
-    "p": 0.723,
-    "win_p": 0.723,
+    "odds": -235,
+    "p": 0.684,
+    "win_p": 0.684,
     "reasons": [
      "the stronger team",
      "rolling off a blowout win"
@@ -3503,8 +3518,8 @@
    "emoji": "\ud83c\udfc0",
    "h1": {
     "team": "Thunder",
-    "p": 0.711,
-    "tie": 0.031,
+    "p": 0.687,
+    "tie": 0.032,
     "name": "1st half"
    },
    "sport": "NBA",
@@ -3518,14 +3533,13 @@
     "team": "Thunder",
     "opp": "Jazz",
     "market": "spread",
-    "line": -12.5,
-    "odds": -110,
+    "line": -11.5,
+    "odds": -108,
     "p": 0.5,
-    "win_p": 0.817,
+    "win_p": 0.789,
     "reasons": [
      "the stronger team",
-     "opponent on a back-to-back",
-     "sharp money moving this way"
+     "opponent on a back-to-back"
     ]
    }
   },
@@ -3535,7 +3549,7 @@
    "emoji": "\ud83c\udfc0",
    "h1": {
     "team": "Lakers",
-    "p": 0.637,
+    "p": 0.645,
     "tie": 0.034,
     "name": "1st half"
    },
@@ -3550,10 +3564,10 @@
     "team": "Lakers",
     "opp": "Bulls",
     "market": "spread",
-    "line": -7.5,
-    "odds": -115,
+    "line": -8.5,
+    "odds": -106,
     "p": 0.5,
-    "win_p": 0.724,
+    "win_p": 0.734,
     "reasons": [
      "the stronger team"
     ]
