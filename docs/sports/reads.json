@@ -1,5 +1,5 @@
 {
- "updated": "2027-01-02T01:30Z",
+ "updated": "2027-01-02T01:43Z",
  "games": [
   {
    "id": "ncaaf:401874320",
@@ -320,8 +320,8 @@
    "away": "Wild",
    "home": "Penguins",
    "h1": null,
-   "why": "started",
-   "done": false,
+   "why": "final",
+   "done": true,
    "board": null,
    "lean": null
   },
@@ -379,6 +379,21 @@
    "start": "2027-01-02T01:00Z",
    "away": "76ers",
    "home": "Bucks",
+   "h1": null,
+   "why": "started",
+   "done": false,
+   "board": null,
+   "lean": null
+  },
+  {
+   "id": "nba:401910239",
+   "league": "nba",
+   "emoji": "\ud83c\udfc0",
+   "sport": "NBA",
+   "season": "regular season",
+   "start": "2027-01-02T01:30Z",
+   "away": "Mavericks",
+   "home": "Rockets",
    "h1": null,
    "why": "started",
    "done": false,
@@ -2974,8 +2989,8 @@
    "emoji": "\ud83c\udfd2",
    "h1": {
     "team": "Wild",
-    "p": 0.396,
-    "tie": 0.297,
+    "p": 0.362,
+    "tie": 0.299,
     "name": "1st period"
    },
    "sport": "NHL",
@@ -2991,10 +3006,12 @@
     "market": "spread",
     "line": 1.5,
     "odds": -185,
-    "p": 0.63,
-    "win_p": 0.41,
+    "p": 0.695,
+    "win_p": 0.476,
     "reasons": [
-     "sharp money moving this way"
+     "opponent on a back-to-back",
+     "sharp money moving this way",
+     "proven spot: played yesterday (nba/nhl/ncaab)"
     ]
    }
   },
