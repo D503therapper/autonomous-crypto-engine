@@ -1,32 +1,45 @@
 {
- "at": "2027-01-02T19:03Z",
- "fixes": [],
+ "at": "2027-01-02T19:06Z",
+ "fixes": [
+  "live watch 53337831573 froze (6 min) - cancelled",
+  "live board 6 min stale with games on - sports-live.yml already running"
+ ],
  "problems": [
   "card audit: SHORT CARD - West Georgia (2027-01-02): a short card: 5 fact lines on a unit play, the floor is 6 - the engine holds no more facts for this side (a new season, a team we don't fully see, or a side with little going for it but the price)",
   "double check: PRICE NOT CONFIRMED - West Georgia card (2027-01-02): the price -107 - posted +2.5 (-107), Action Network's consensus line has +3.5 (-109)"
  ],
  "ok": [
-  "live watcher fresh (8s)",
   "every finished pick graded",
   "scores route up (200)",
   "question box answers",
   "double check: 7 injury / starter / price claims on 5 live cards - 5 confirmed by a second source, 1 single-sourced, 0 waiting on a game-day word \u00b7 single: Maple Leafs card (2027-01-02): Zack MacEwen out - only ESPN says so",
-  "card quality: 100/100 on 26 live cards (bad lines the write-up put on them: 0, thin cards: 0, fact lines a card: 1.0, unit cards under the floor: 1)",
+  "card quality: 100/100 on 24 live cards (bad lines the write-up put on them: 0, thin cards: 0, fact lines a card: 1.1, unit cards under the floor: 1)",
   "slate check: all 175 of today's games named, priced and looked at",
   "no failed workflows",
   "alerts: engine key works",
   "tennis live prices: 0 live lines, 0 fresh",
-  "all 10 backup sources answering",
+  "all 12 backup sources answering",
   "every live bet today saved",
   "every upcoming game has its real teams",
   "studies ran 1h ago",
   "simulator ran 0h ago",
-  "engine ran 5 min ago",
+  "engine ran 9 min ago",
   "pacer running",
   "tennis slate on time",
   "main board up"
  ],
  "history": [
+  {
+   "at": "2027-01-02T19:06Z",
+   "fixes": [
+    "live watch 53337831573 froze (6 min) - cancelled",
+    "live board 6 min stale with games on - sports-live.yml already running"
+   ],
+   "problems": [
+    "card audit: SHORT CARD - West Georgia (2027-01-02): a short card: 5 fact lines on a unit play, the floor is 6 - the engine holds no more facts for this side (a new season, a team we don't fully see, or a side with little going for it but the price)",
+    "double check: PRICE NOT CONFIRMED - West Georgia card (2027-01-02): the price -107 - posted +2.5 (-107), Action Network's consensus line has +3.5 (-109)"
+   ]
+  },
   {
    "at": "2027-01-02T19:03Z",
    "fixes": [],
@@ -520,11 +533,6 @@
   },
   {
    "at": "2026-12-31T04:51Z",
-   "fixes": [],
-   "problems": []
-  },
-  {
-   "at": "2026-12-31T04:05Z",
    "fixes": [],
    "problems": []
   }
