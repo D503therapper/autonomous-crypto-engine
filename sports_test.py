@@ -40536,6 +40536,37 @@ def test_daily_0101_the_dog_priced_short_or_long_for_its_own_spread_is_a_lead_an
     main = main[main.rindex('if __name__ == "__main__":'):]
     assert "DAILY_0101_FROM = None" in main                                      # nulled for the older tests
 
+def test_board_0102_a_long_tennis_tournament_name_never_pushes_the_start_time_off_a_320px_phone():
+    """1/2, the layout check on the live page: at 320px "Starts at 5:30 PM PT" ran 10px past its card - the tennis header
+    row (.lt) held "🎾 Women's Tennis · Brisbane International presented by ANZ" beside a time that never wraps, and the
+    row itself could not wrap. The header row wraps now (the time drops to its own line); the time keeps its one line.
+    (This container's fonts are narrower than GitHub's runner, so the fixture's name is one unbreakable word.)"""
+    import shutil, subprocess, tempfile, sports_dashboard as dash_
+    src = open(dash_.__file__).read()
+    assert ".lt{{display:flex;flex-wrap:wrap;" in src, "the card header row must be able to wrap"
+    node = shutil.which("node")
+    root = os.path.dirname(os.path.abspath(__file__))
+    if not node or subprocess.run([node, "-e", "require('playwright')"], capture_output=True, cwd=root).returncode:
+        print("   (skipped: no node / playwright here)")
+        return
+    css = src[src.index("<style>") + 7:src.index("</style>")].replace("{{", "{").replace("}}", "}")
+    fx = ('<section class="pk" style="--c1:#22d3ee;--c2:#b36bff"><div class="lt"><span class="lgb">🎾 Women\'s Tennis · '
+          'BrisbaneInternationalPresentedByANZ</span><span class="tm" data-start="2027-01-02T01:30Z">'
+          'Starts at 5:30 PM PT</span></div></section>')
+    def page(c):
+        return ('<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,'
+                'initial-scale=1"><style>' + c + '</style></head><body><main>' + fx + '</main></body></html>')
+    old = css.replace(".lt{display:flex;flex-wrap:wrap;column-gap:8px;", ".lt{display:flex;")
+    assert old != css
+    with tempfile.TemporaryDirectory() as d:
+        for name, c, want in (("now", css, 0), ("old", old, 1)):
+            p_ = os.path.join(d, name + ".html")
+            open(p_, "w").write(page(c))
+            r = subprocess.run([node, os.path.join(root, "tools", "layout_check.js"), p_, os.path.join(d, name + ".json")],
+                               capture_output=True, text=True, cwd=root, timeout=240)
+            assert r.returncode == want, (name, r.returncode, r.stdout[-800:], r.stderr[-400:])
+
+
 if __name__ == "__main__":
     _suite_guards()                      # (🧨 12/30: no test reads the network, the live box scores or the real clock)
     sd.TWIN_FROM = None                  # (12/30 daily: a game listed twice is read as one - the older tests build
