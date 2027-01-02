@@ -1,15 +1,19 @@
 {
- "at": "2027-01-01T20:34Z",
+ "at": "2027-01-01T23:51Z",
  "fixes": [],
- "problems": [],
+ "problems": [
+  "live tennis scores: tennis Hontama vs Burillo: no points for 1162s",
+  "live tennis scores: tennis Erjavec vs Mandlik: no points for 674s",
+  "live tennis scores: tennis Ku vs Grabher: no points for 341s"
+ ],
  "ok": [
-  "live watcher fresh (13s)",
+  "live watcher fresh (97s)",
   "every finished pick graded",
   "scores route up (200)",
   "question box answers",
-  "card audit: 2 live cards, 10 lines - nothing false, outdated or senseless",
-  "double check: 2 injury / starter / price claims on 2 live cards - 2 confirmed by a second source, 0 single-sourced, 0 waiting on a game-day word",
-  "card quality: 100/100 on 2 live cards (bad lines the write-up put on them: 0, thin cards: 0, fact lines a card: 0.0, unit cards under the floor: 0)",
+  "live tennis points + server: 3 of 3 live matches",
+  "card audit: 0 live cards, 0 lines - nothing false, outdated or senseless",
+  "double check: 0 injury / starter / price claims on 0 live cards - 0 confirmed by a second source, 0 single-sourced, 0 waiting on a game-day word",
   "slate check: all 27 of today's games named, priced and looked at",
   "no failed workflows",
   "alerts: engine key works",
@@ -17,14 +21,47 @@
   "all 7 backup sources answering",
   "every live bet today saved",
   "every upcoming game has its real teams",
-  "studies ran 1h ago",
-  "simulator ran 0h ago",
-  "engine ran 26 min ago",
+  "studies ran 0h ago",
+  "simulator ran 3h ago",
+  "engine ran 3 min ago",
   "pacer running",
   "tennis slate on time",
   "main board up"
  ],
  "history": [
+  {
+   "at": "2027-01-01T23:51Z",
+   "fixes": [],
+   "problems": [
+    "live tennis scores: tennis Hontama vs Burillo: no points for 1162s",
+    "live tennis scores: tennis Erjavec vs Mandlik: no points for 674s",
+    "live tennis scores: tennis Ku vs Grabher: no points for 341s"
+   ]
+  },
+  {
+   "at": "2027-01-01T23:45Z",
+   "fixes": [],
+   "problems": [
+    "live tennis scores: tennis Hontama vs Burillo: no points for 936s",
+    "live tennis scores: tennis Erjavec vs Mandlik: no points for 448s",
+    "live tennis scores: tennis Ku vs Grabher: no points for 116s"
+   ]
+  },
+  {
+   "at": "2027-01-01T22:14Z",
+   "fixes": [],
+   "problems": [
+    "live tennis scores: tennis Gorgodze vs Stoiana: no points for 256s",
+    "live tennis scores: tennis Siskova vs Friedsam: no points for 256s",
+    "live tennis scores: tennis Tse vs De Reales: no points for 224s",
+    "workflow failed: layout-check 2027-01-01T22:12 https://github.com/D503therapper/autonomous-crypto-engine/actions/runs/53207567916"
+   ]
+  },
+  {
+   "at": "2027-01-01T22:07Z",
+   "fixes": [],
+   "problems": []
+  },
   {
    "at": "2027-01-01T20:34Z",
    "fixes": [],
@@ -451,34 +488,6 @@
    "problems": [
     "workflow failed: sports 2026-12-30T09:36 https://github.com/D503therapper/autonomous-crypto-engine/actions/runs/52722653474",
     "workflow failed: sports 2026-12-30T08:32 https://github.com/D503therapper/autonomous-crypto-engine/actions/runs/52712596997"
-   ]
-  },
-  {
-   "at": "2026-12-30T09:28Z",
-   "fixes": [],
-   "problems": [
-    "workflow failed: sports 2026-12-30T08:32 https://github.com/D503therapper/autonomous-crypto-engine/actions/runs/52712596997"
-   ]
-  },
-  {
-   "at": "2026-12-30T09:12Z",
-   "fixes": [],
-   "problems": [
-    "workflow failed: sports 2026-12-30T08:32 https://github.com/D503therapper/autonomous-crypto-engine/actions/runs/52712596997"
-   ]
-  },
-  {
-   "at": "2026-12-30T07:40Z",
-   "fixes": [],
-   "problems": [
-    "workflow failed: sports 2026-12-30T07:27 https://github.com/D503therapper/autonomous-crypto-engine/actions/runs/52703172493"
-   ]
-  },
-  {
-   "at": "2026-12-30T07:35Z",
-   "fixes": [],
-   "problems": [
-    "workflow failed: sports 2026-12-30T07:27 https://github.com/D503therapper/autonomous-crypto-engine/actions/runs/52703172493"
    ]
   }
  ]

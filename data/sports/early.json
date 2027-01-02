@@ -4877,7 +4877,7 @@
    ],
    "nth": 2,
    "posted": "2027-01-01T04:08Z",
-   "result": null,
+   "result": "lost",
    "why": "\ud83e\ude91 We on Presbyterian: Radford's top scorer Frederik Erichsen (13.8 a game) sat out their last game.",
    "facts": [
     "\ud83e\udded The D1 teams Radford beat this year (Chattanooga, Hampton, UMass Lowell and Elon) won 18 of 49 against D1 teams between them.",
@@ -4901,7 +4901,11 @@
    "key_q": null,
    "line_8am": 1.5,
    "at_8am": "2027-01-01T16:00Z",
-   "odds_8am": -114
+   "odds_8am": -114,
+   "graded_at": "2027-01-01T22:57Z",
+   "score": "Presbyterian 69 @ Radford 77",
+   "close": 1.5,
+   "clv": 0.0
   },
   {
    "game_id": "nba:401910235",
@@ -4938,7 +4942,7 @@
    ],
    "why": "\ud83c\udfc0 Three of the six guys who play the most in this one are out (Julian Champagnie, Kyshawn George, Stephon Castle), and NBA overs are 267-182 since 2018 when that many of the main guys sit.",
    "posted": "2027-01-01T19:54Z",
-   "result": null,
+   "result": "won",
    "units": 0.5,
    "price_2nd": {
     "ok": true,
@@ -4946,6 +4950,95 @@
     "odds": -112,
     "line": 216.5,
     "at": "2027-01-01T19:54Z"
+   },
+   "back_wait": {},
+   "back": null,
+   "graded_at": "2027-01-02T00:21Z",
+   "score": "Spurs 120 @ Wizards 101",
+   "close": 216.5,
+   "clv": 0.0
+  },
+  {
+   "game_id": "ncaab:401917397",
+   "league": "ncaab",
+   "market": "total",
+   "side": "over",
+   "line": 159.5,
+   "team": "Over 159.5",
+   "opp": "CSU Northridge @ Utah Valley",
+   "odds": -110,
+   "start": "2027-01-02T21:00Z",
+   "spot": "alt_over",
+   "spots": [
+    "alt_over"
+   ],
+   "fades": [],
+   "read": 159.3,
+   "rule": "1111",
+   "good_to": 161.0,
+   "facts": [
+    "Games this high run about 4 points over both teams' norms",
+    "Overs on college floors 4,600+ feet up are 499-342 since 2018, 16-14 since we started betting it",
+    "Good to 161 - don't take it past that, or worse than -130"
+   ],
+   "why": "\u26f0\ufe0f Utah Valley's floor sits about 4,800 feet up, and college overs 4,600+ feet up are 499-342 since 2018.",
+   "posted": "2027-01-01T23:56Z",
+   "result": null,
+   "units": 1.0,
+   "price_2nd": {
+    "ok": false,
+    "src": "actionnetwork",
+    "odds": -110,
+    "line": 162.5,
+    "why": "posted over 159.5 (-110), Action Network's consensus line has 162.5 (-110)",
+    "at": "2027-01-01T23:56Z"
+   }
+  },
+  {
+   "game_id": "nba:401910240",
+   "league": "nba",
+   "market": "total",
+   "side": "over",
+   "line": 223.5,
+   "team": "Over 223.5",
+   "opp": "Celtics @ Jazz",
+   "odds": -110,
+   "start": "2027-01-02T02:30Z",
+   "spot": "nba_out_over",
+   "spots": [
+    "nba_out_over"
+   ],
+   "fades": [],
+   "read": 223.4,
+   "good_to": 224.5,
+   "out": [
+    "Ace Bailey",
+    "Darryn Peterson",
+    "Jayson Tatum"
+   ],
+   "out_listed": [
+    "Ace Bailey",
+    "Darryn Peterson",
+    "Jayson Tatum"
+   ],
+   "facts": [
+    "Jazz without Ace Bailey (31 minutes a night) and Darryn Peterson (31 minutes a night)",
+    "Celtics without Jayson Tatum (35 minutes a night)",
+    "10 of Jazz's last 10 games went over 223.5",
+    "Jazz lost to Knicks 115-111 last time out (226 points)",
+    "NBA overs with three or more of the six top-minutes guys out are 267-182 since 2018, 4-2 since we started betting it",
+    "Good to 224.5 - don't take it past that, or worse than -115"
+   ],
+   "why": "\ud83c\udfc0 Three of the six guys who play the most in this one are out (Ace Bailey, Darryn Peterson, Jayson Tatum), and NBA overs are 267-182 since 2018 when that many of the main guys sit.",
+   "posted": "2027-01-01T23:56Z",
+   "result": null,
+   "units": 0.5,
+   "price_2nd": {
+    "ok": true,
+    "src": "actionnetwork",
+    "odds": -110,
+    "line": 223.5,
+    "at": "2027-01-01T23:56Z"
    },
    "back_wait": {},
    "back": null
@@ -7170,12 +7263,12 @@
   }
  ],
  "nba_out_seen": {
-  "nba:401910235": [
-   "2027-01-01T18:07Z",
+  "nba:401910240": [
+   "2027-01-01T22:49Z",
    [
-    "Julian Champagnie",
-    "Kyshawn George",
-    "Stephon Castle"
+    "Ace Bailey",
+    "Darryn Peterson",
+    "Jayson Tatum"
    ]
   ]
  }

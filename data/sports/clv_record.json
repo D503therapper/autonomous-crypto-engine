@@ -1,17 +1,17 @@
 {
  "all": {
-  "n": 250,
-  "beat": 98,
+  "n": 252,
+  "beat": 100,
   "same": 90,
   "worse": 62,
-  "avg_pts": 0.43
+  "avg_pts": 0.44
  },
  "unit_plays": {
-  "n": 250,
-  "beat": 98,
+  "n": 252,
+  "beat": 100,
   "same": 90,
   "worse": 62,
-  "avg_pts": 0.43
+  "avg_pts": 0.44
  },
  "by_kind": {
   "dog": {
@@ -29,11 +29,11 @@
    "avg_pts": 0.87
   },
   "play": {
-   "n": 177,
-   "beat": 71,
+   "n": 179,
+   "beat": 73,
    "same": 64,
    "worse": 42,
-   "avg_pts": 0.42
+   "avg_pts": 0.44
   },
   "solo": {
    "n": 1,
@@ -80,11 +80,11 @@
    "avg_pts": 0.18
   },
   "nhl": {
-   "n": 81,
-   "beat": 32,
+   "n": 83,
+   "beat": 34,
    "same": 30,
    "worse": 19,
-   "avg_pts": 0.47
+   "avg_pts": 0.51
   }
  },
  "lock_by_size": {
@@ -3922,6 +3922,34 @@
    "odds": -135,
    "close": -135,
    "pts": 0.0,
+   "units": 1.0,
+   "result": "lost"
+  },
+  {
+   "date": "2027-01-01",
+   "kind": "play",
+   "lean": false,
+   "league": "nhl",
+   "team": "Blackhawks",
+   "market": "ml",
+   "line": null,
+   "odds": 120,
+   "close": 105,
+   "pts": 3.3,
+   "units": 0.5,
+   "result": "won"
+  },
+  {
+   "date": "2027-01-01",
+   "kind": "play",
+   "lean": false,
+   "league": "nhl",
+   "team": "Panthers",
+   "market": "ml",
+   "line": null,
+   "odds": -142,
+   "close": -148,
+   "pts": 1.0,
    "units": 1.0,
    "result": "lost"
   }
