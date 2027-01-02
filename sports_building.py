@@ -105,3 +105,57 @@ def league_early(games, g):
     if not last:
         return None
     return frozenset((str(g["home"]), str(g["away"]))) in last
+
+
+LEAGUE_GAP = 0.4          # 1/2 daily studies S9: league win % this far under the other team's
+LEAGUE_MIN = 4            # league games each
+LEAGUE_ALL_MIN = 10       # Division I games each, this season
+_L = {}
+
+
+def league_behind(games, g):
+    """🏀 1/2 daily studies S9 (results/studies/daily_0102/s_today.py s9 f9): {"home": bool, "away": bool} - True for the
+    side whose LEAGUE win % this season (games against last season's Jan 10 - Mar 8 league mates, Division I, regular
+    season, before tonight) is LEAGUE_GAP or more under the other team's, both teams LEAGUE_MIN+ league games and
+    LEAGUE_ALL_MIN+ games in. None = unread (no start, a neutral floor, not league mates, a short record)."""
+    start = str((g or {}).get("start") or "")
+    if len(start) < 10 or not g.get("home") or not g.get("away") or str(g.get("neutral") or "0") == "1":
+        return None
+    _, mates = _tables(games)
+    season = ss.season_of(start)
+    last = mates.get(season - 1)
+    h, a = str(g["home"]), str(g["away"])
+    if not last or frozenset((h, a)) not in last:
+        return None
+    key = (id(games), len(games or {}), season)
+    if _L.get("key") != key:
+        d1 = _d1(games)
+        rows = {}
+        if d1:
+            for gid, x in (games or {}).items():
+                if not str(x.get("id") or gid).startswith("ncaab:") or x.get("status") != "final":
+                    continue
+                if str(x.get("stype") or "2") != "2":
+                    continue
+                xs, xh, xa = str(x.get("start") or ""), str(x.get("home")), str(x.get("away"))
+                if len(xs) < 10 or ss.season_of(xs) != season or xh not in d1 or xa not in d1:
+                    continue
+                try:
+                    m = float(x["home_score"]) - float(x["away_score"])
+                except (KeyError, TypeError, ValueError):
+                    continue
+                if not m:
+                    continue
+                lg = frozenset((xh, xa)) in last and str(x.get("neutral") or "0") != "1"
+                rows.setdefault(xh, []).append((xs, m > 0, lg))
+                rows.setdefault(xa, []).append((xs, m < 0, lg))
+        _L.clear()
+        _L.update(key=key, rows=rows)
+    out = {}
+    for t in (h, a):
+        mine = [r for r in _L["rows"].get(t, ()) if r[0] < start]
+        lgs = [r for r in mine if r[2]]
+        if len(lgs) < LEAGUE_MIN or len(mine) < LEAGUE_ALL_MIN:
+            return None
+        out[t] = sum(1 for r in lgs if r[1]) / len(lgs)
+    return {"home": out[h] - out[a] <= -LEAGUE_GAP, "away": out[a] - out[h] <= -LEAGUE_GAP}

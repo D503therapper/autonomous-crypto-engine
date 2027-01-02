@@ -40568,6 +40568,104 @@ def test_board_0102_a_long_tennis_tournament_name_never_pushes_the_start_time_of
             assert r.returncode == want, (name, r.returncode, r.stdout[-800:], r.stderr[-400:])
 
 
+def test_daily_0102_a_count_of_the_last_games_is_never_three_of_every_one_of_their_last_five():
+    """1/2 daily studies, the 1/1 picks review: the Blackhawks +120 card said "🧹 Bruins lost by 3 or more goals in 3
+    of every one of their last 5 games." (the 11/25 Texas St card: "lost 4 of every one of their last 5"). The pool
+    wrote "in 3 of 5 of their last 5 games" and the all-N tidy-up then read the tail "5 of their last 5" as a sweep.
+    The pool says the count once, the tidy-up never touches the tail of an "N of M", and the card check drops the
+    garbled line off a saved card on every render."""
+    import sports_breakdown_v24 as v24, sports_card_check as cc
+    bad = "🧹 Bruins lost by 3 or more goals in 3 of 5 of their last 5 games."
+    assert "every one" not in v24._every(bad)                                     # the tail of "3 of 5" is no sweep
+    assert v24._every("🧹 Bruins lost in 5 of their last 5 games.") == "🧹 Bruins lost in every one of their last 5 games."
+    src = open(v24.__file__, encoding="utf-8").read()
+    assert "{_of(rt[0], rt[1])} of their last" not in src                          # the pool says the count once
+    assert "in {rt[0]} of their last {rt[1]} games" in src
+    for line in ("🧹 Bruins lost by 3 or more goals in 3 of every one of their last 5 games.",
+                 "🧹 Texas St lost 4 of every one of their last 5 games by 10 or more.", bad):
+        assert "garbled count" in cc.sense(line, {}), line
+    for ok in ("🧹 Bruins lost by 3 or more goals in 3 of their last 5 games.",
+               "🧹 Bruins lost every one of their last 5 games by 3 or more goals.",
+               "🚪 120+ points allowed in 3 of the last 5 for Grizzlies."):
+        assert cc.sense(ok, {}) == "", ok
+    old = cc.COUNT_GARBLE
+    try:
+        cc.COUNT_GARBLE = False
+        assert cc.sense(bad, {}) == ""
+    finally:
+        cc.COUNT_GARBLE = old
+
+
+def test_daily_0102_the_dog_far_behind_in_the_league_is_a_lead_and_moves_nothing():
+    """1/2 daily studies S9 -> f9 (results/studies/daily_0102/s_today.py): a college hoops dog +100..+350 whose league
+    win % is .400+ under the favorite's (4+ league games, 10+ games each; league mates = last season's Jan 10 - Mar 8
+    schedule) and that is NOT on the built 5+ skid won 250 of 856 where its price expected 273.4 (-13.0%, both halves,
+    placebo 278 of 2,000) - not past the placebo: a tracker LEAD from the 1/3 games, never a weight, a gate or a size."""
+    import sports_building as sb, sports_leads as sl
+    teams = ["A", "B", "C", "D", "E", "F"]
+    games, n = {}, [0]
+
+    def add(day, h, a, hs, as_, status="final", neutral="0"):
+        n[0] += 1
+        gid = f"ncaab:{n[0]}"
+        games[gid] = {"id": gid, "league": "ncaab", "status": status, "start": day + "T00:00Z", "home": h, "away": a,
+                      "home_score": hs, "away_score": as_, "neutral": neutral, "stype": "2"}
+        return gid
+    for i, h in enumerate(teams):                                   # last season: the six are league mates
+        for j, a in enumerate(teams):
+            if i != j:
+                add(f"2026-02-{1 + i * 4 + j % 4:02d}", h, a, 70, 60)
+    for k in range(6):                                              # this season: 6 games outside the league each
+        for t in ("A", "B"):
+            add(f"2026-11-{10 + k:02d}", t, f"X{k}", 80, 60)
+    for k, opp in enumerate(("C", "D", "E", "F")):                  # the league: A 4-0, B 0-4
+        add(f"2026-12-{20 + k:02d}", "A", opp, 80, 60)
+        add(f"2026-12-{24 + k:02d}", opp, "B", 80, 60)
+    gid = add("2027-01-04", "A", "B", None, None, status="pre")
+    keep_d1 = sb._d1
+    keep = sports.DAILY_0102_LEADS_FROM, sl.DAILY_0102_FROM
+    try:
+        sb._d1 = lambda g: set(teams) | {f"X{k}" for k in range(6)}
+        sb._C.clear(), sb._L.clear()
+        assert sb.league_behind(games, games[gid]) == {"home": False, "away": True}
+        assert sb.league_behind(games, {**games[gid], "neutral": "1"}) is None                 # a neutral floor: unread
+        assert sb.league_behind(games, {**games[gid], "away": "X1"}) is None                    # not league mates
+        assert sb.league_behind(games, {**games[gid], "start": "2026-12-22T00:00Z"}) is None    # under 4 league games
+        sports.DAILY_0102_LEADS_FROM = sl.DAILY_0102_FROM = "2027-01-03"
+
+        def cand(side, odds, market="ml"):
+            return {"league": "ncaab", "market": market, "side": side, "game_id": gid, "start": "2027-01-04T00:00Z",
+                    "odds": odds, "line": 6.5}
+        dog, fav, sp = cand("away", 220), cand("home", -270), cand("away", -110, "spread")
+        before = [dict(x) for x in (dog, fav, sp)]
+        sports.mark_building(games, [dog, fav, sp])
+        assert dog["league_behind"] is True and fav["league_behind"] is False and "league_behind" not in sp
+        for c, b in zip((dog, fav, sp), before):                    # a stamp only: nothing else on the candidate moved
+            assert {k: v for k, v in c.items() if k not in ("league_behind", "league_early", "weak_building")} == b
+        assert sl.daily_0102_tags(dog, sports) == [sl.NCAAB_LEAGUE_BEHIND_TAG]
+        assert sl.daily_0102_tags({**dog, "ncaab_skid": 5}, sports) == []        # the built 5+ skid's own dog
+        assert sl.daily_0102_tags({**dog, "odds": 400}, sports) == [] and sl.daily_0102_tags(fav, sports) == []
+        assert sl.daily_0102_tags({**dog, "market": "spread"}, sports) == []
+        assert sl.daily_0102_tags({**dog, "start": "2027-01-03T00:00Z"}, sports) == []          # before the 1/3 games
+        sl.DAILY_0102_FROM = None
+        assert sl.daily_0102_tags(dog, sports) == []
+        sports.DAILY_0102_LEADS_FROM = None
+        off = cand("away", 220)
+        sports.mark_building(games, [off])
+        assert "league_behind" not in off
+    finally:
+        sb._d1 = keep_d1
+        sb._C.clear(), sb._L.clear()
+        sports.DAILY_0102_LEADS_FROM, sl.DAILY_0102_FROM = keep
+    assert "LEAD" in sl.NCAAB_LEAGUE_BEHIND_TAG
+    src = open(sl.__file__, encoding="utf-8").read()
+    assert 'DAILY_0102_FROM = "2027-01-03"' in src and "t += daily_0102_tags(c, sports)" in src
+    ssrc = open(sports.__file__, encoding="utf-8").read()
+    assert 'DAILY_0102_LEADS_FROM = "2027-01-03"' in ssrc
+    assert ssrc.count("league_behind") == ssrc.count('c["league_behind"]') + ssrc.count("sb_.league_behind(") + \
+        ssrc.count("league_behind:") + ssrc.count("sports_building.league_behind")    # the board never reads it
+
+
 if __name__ == "__main__":
     _suite_guards()                      # (🧨 12/30: no test reads the network, the live box scores or the real clock)
     sd.TWIN_FROM = None                  # (12/30 daily: a game listed twice is read as one - the older tests build
@@ -40576,6 +40674,8 @@ if __name__ == "__main__":
     _sl1230.DAILY_1230_FROM = None       #  exact tag lists on whatever day they run; test_daily_1230_the_hockey_* switches it on)
     _sl1230.DAILY_1231_FROM = None       # (12/31 daily: the NBA favorite play / road-3 dog leads - the same; test_daily_1231_* switches it on)
     _sl1230.DAILY_0101_FROM = None       # (1/1 daily: the dog priced short / long for its spread - the same; test_daily_0101_the_dog_* switches it on)
+    _sl1230.DAILY_0102_FROM = None       # (1/2 daily: the dog far behind in the league - the same; test_daily_0102_the_dog_* switches it on)
+    sports.DAILY_0102_LEADS_FROM = None  # (and its stamp: the older tests compare whole candidates)
     os.environ.pop("ODDS_API_KEY", None)                 # (11/2: tests never spend the owner's Odds API credits)
     import sports_http as _sh
     _sh.ON[0] = False                                    # (11/2: nor make the hourly plain-request check's real reads)

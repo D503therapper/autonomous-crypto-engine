@@ -1,0 +1,55 @@
+{'american': 120, 'date': '2027-01-01', 'dec': 2.2, 'floor': {'dog_score': 5.08, 'nba': False}, 'kind': 'play', 'lean': False, 'midday': True, 'p_hit': 0.4273, 'pnl': 120.0, 'posted': '2027-01-01T16:03Z', 'round': 1, 'settled': '2027-01-01T22:44Z', 'stake': 100.0, 'status': 'won', 'tier': 'value', 'units': 0.5}
+    team : "Blackhawks"
+    opp : "Bruins"
+    odds : 120
+    p : 0.42731503177027297
+    p_market : 0.43650793650793646
+    raw_own : 0.4276
+    reasons : ["sharp money moving this way"]
+    result : "won"
+    why_line : "🥊 Fuck it, Blackhawks — the Bruins are coming off a 4-1 beating from the Oilers."
+    hurt : []
+    outs : []
+    opp_outs : []
+    g_role_me : null
+    g_role_opp : null
+    floor_score : 5.08
+    rep_status : {}
+    other keys: ['revenge']
+       | 🥊 The Bruins got run on the road 6 times already this year - the last two 5-2 by the Devils and 5-2 by the Islanders.
+       | 🔁 Same opponent, two results - Blackhawks got a 3-1 win over the Flyers (12/27); Bruins took a 4-1 loss to 'em (12/20).
+       | 🍀 Blackhawks been putting the puck on net - 243 shots their last 10. A team shooting that much is due.
+       | 🧹 Bruins lost by 3 or more goals in 3 of every one of their last 5 games.
+       | 🚪 3 of the last 5 teams to play Bruins put up 4 or more.
+       | 🏁 Bruins got outscored 18 to 9 in the first period over their last 10 games. Slow starters.
+       | ✅ Bottom line: Blackhawks at +120. Thin edge - go light, half a unit.
+{'american': -142, 'date': '2027-01-01', 'dec': 1.7042, 'kind': 'play', 'lean': False, 'midday': True, 'nhl_fav_1u': True, 'p_hit': 0.5783, 'pnl': -100.0, 'posted': '2027-01-01T16:49Z', 'round': 1, 'settled': '2027-01-01T22:07Z', 'stake': 100.0, 'status': 'lost', 'tier': 'value', 'units': 1.0}
+    team : "Panthers"
+    opp : "Predators"
+    odds : -142
+    p : 0.5782754271570664
+    p_market : 0.5634920634920635
+    raw_own : 0.4842
+    reasons : ["sharp money moving this way"]
+    result : "lost"
+    why_line : "🆚 Panthers already beat the Predators this year - a 3-2 win at home on 12/28. We on Panthers."
+    hurt : []
+    outs : []
+    opp_outs : []
+    g_role_me : null
+    g_role_opp : null
+    rep_status : {}
+    other keys: ['fresh', 'revenge']
+     fresh : ["🔄 Update: Ryan O'Reilly is out for the Predators too."]
+       | 🥊 The Predators got run in their own building twice already this year - 5-2 by the Golden Knights and 8-2 by the Kraken.
+       | 🏹 Predators get outshot by 1 a night this year and Panthers put 30 on net a game.
+       | 🔥 Panthers (24-16) have won 3 straight and they're rolling.
+       | 🔁 Same opponent, two results - Panthers got a 4-1 win over the Flames (12/19); Predators took a 6-5 loss to 'em (12/8).
+       | 🏟️ Predators at home this season: 9-10.
+       | 📊 Last 3: Panthers are outscoring teams 3.7 to 2 a game; Predators sit at 3.3 for, 2.7 against.
+       | 📅 Fresh off a 4-3 win over the Sabres for Panthers.
+       | ✅ Bottom line: Panthers (-142). Already beat 'em once this year. Tell the homies.
+journal: list 281
+  J {"date": "2027-01-01", "kind": "play", "lean": false, "tier": "value", "league": "nhl", "game_id": "nhl:401893043", "team": "Blackhawks", "opp": "Bruins", "home": true, "market": "ml", "line": null, "odds": 120, "posted": "2027-01-01T16:03Z", "price_says": 0.455, "win_p": 0.42731503177027297, "own_read": 0.427, "weighed": null, "dog_p": null, "edge_own": -0.05990693010539938, "near_lock": false, "units": 0.5, "reasons": ["sharp money moving this way"], "angles": ["w_their_loss:18", "m_rout:0", "m_common:1", "f_pdo:2", "bottom_floor:2", "deep_big_t:1", "deep_start_t:0", "deep_romp_t:0"], "injuries_seen": {}, "ours_out": [], "theirs_out": [], "goalie_roles": {"ours_is_1": null, "theirs_is_1": null}, "public": "fade", "close": 105, "beat_close_pts": 3.3, "result": "won", "score": "3-2", "margin": 1.0, "pnl_units": 0.6}
+  J {"date": "2027-01-01", "kind": "play", "lean": false, "tier": "value", "league": "nhl", "game_id": "nhl:401893042", "team": "Panthers", "opp": "Predators", "home": false, "market": "ml", "line": null, "odds": -142, "posted": "2027-01-01T16:49Z", "price_says": 0.587, "win_p": 0.5782754271570664, "own_read": 0.598, "weighed": 0.5981, "dog_p": null, "edge_own": -0.024032018506971564, "near_lock": false, "units": 1.0, "reasons": ["sharp money moving this way"], "angles": ["hot:1", "h2h:4", "sell_shots:2", "m_h2h:0", "m_rout:0", "m_common:1", "f_last:2", "f_site:2", "f_pts:0", "bottom_so:3", "fill_star:0", "fill_year:0", "fill_l10:1", "deep_role:1", "deep_box_sh:0", "deep_big:2"], "injuries_seen": {}, "ours_out": [], "theirs_out": [], "goalie_roles": {"ours_is_1": null, "theirs_is_1": null}, "public": "ride", "close": -148, "beat_close_pts": 1.0, "result": "lost", "score": "3-4", "margin": -1.0, "pnl_units": -1.0}
+live log: dict ['plays']

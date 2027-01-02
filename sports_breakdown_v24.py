@@ -2873,7 +2873,7 @@ def gone_man(lg, team_id, before, name, season_games):
     return pts / gp, gp, w, lo
 
 
-_ALL_RX = re.compile(r"\b(\d+) of (their|the) last \1\b")
+_ALL_RX = re.compile(r"(?<!\d of )\b(\d+) of (their|the) last \1\b")   # (1/2: never the tail of "3 of 5 of their last 5")
 
 
 def _every(line):
@@ -3143,9 +3143,10 @@ def deep_facts(leg, v, g, us, them, tid, oid, lg, s_ours, s_theirs, r_ours, r_th
                      f"🧹 {us} won {ru[0]} of their last {ru[1]} games by {by} or more.",
                      f"🧹 {us} ain't squeaking by: {ru[0]} wins by {by}+ in their last {ru[1]} games."])
             if rt and rt[0] >= 3 and fair(rt[1]):
-                say("romp_t", [f"🧹 {them} lost by {by} or more {unit} in {_of(rt[0], rt[1])} of their last {rt[1]} games."
+                say("romp_t", [f"🧹 {them} lost by {by} or more {unit} in {rt[0]} of their last {rt[1]} games."   # (1/2: "in 3 of 5 of
+                               #   their last 5" - and _every then made it "3 of every one of their last 5", the 1/1 Blackhawks card)
                                if rt[0] != rt[1] else f"🧹 {them} lost every one of their last {rt[1]} games by {by} or more {unit}.",
-                               f"🧹 {them} lost {_of(rt[0], rt[1])} of their last {rt[1]} games by {by} or more."
+                               f"🧹 {them} lost {rt[0]} of their last {rt[1]} games by {by} or more."
                                if rt[0] != rt[1] else f"🧹 {rt[1]} straight losses by {by} or more for {them}.",
                                f"🧹 {them} been getting run: {rt[0]} losses by {by}+ in their last {rt[1]} games."])
     except Exception:                                     # noqa: BLE001
