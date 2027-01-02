@@ -1,7 +1,7 @@
 {
- "at": "2027-01-02T05:14Z",
+ "at": "2027-01-02T05:15Z",
  "fixes": [
-  "1 finished pick(s) not graded (tennis 2027-01-01 Rebecca Sramkova) - started sports.yml"
+  "1 finished pick(s) not graded (tennis 2027-01-01 Rebecca Sramkova) - sports.yml already running"
  ],
  "problems": [
   "live tennis scores: tennis Sramkova vs Bronzetti: no points for 2659s",
@@ -10,7 +10,7 @@
   "live tennis scores: tennis Arango vs Mikulskyte: no points for 2659s"
  ],
  "ok": [
-  "live watcher fresh (91s)",
+  "live watcher fresh (178s)",
   "scores route up (200)",
   "question box answers",
   "live tennis points + server: 3 of 4 live matches",
@@ -26,12 +26,24 @@
   "every upcoming game has its real teams",
   "studies ran 6h ago",
   "simulator ran 5h ago",
-  "engine ran 0 min ago",
+  "engine ran 2 min ago",
   "pacer running",
   "tennis slate on time",
   "main board up"
  ],
  "history": [
+  {
+   "at": "2027-01-02T05:15Z",
+   "fixes": [
+    "1 finished pick(s) not graded (tennis 2027-01-01 Rebecca Sramkova) - sports.yml already running"
+   ],
+   "problems": [
+    "live tennis scores: tennis Sramkova vs Bronzetti: no points for 2659s",
+    "live tennis scores: tennis Timofeeva vs Teichmann: no points for 2659s",
+    "live tennis scores: tennis Zhang Shuai vs Yaneva: no points for 2659s",
+    "live tennis scores: tennis Arango vs Mikulskyte: no points for 2659s"
+   ]
+  },
   {
    "at": "2027-01-02T05:14Z",
    "fixes": [
@@ -505,11 +517,6 @@
     "studies last ran 10h ago - restarted",
     "simulator last ran 9h ago - restarted"
    ]
-  },
-  {
-   "at": "2026-12-30T14:50Z",
-   "fixes": [],
-   "problems": []
   }
  ]
 }
