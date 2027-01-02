@@ -1,5 +1,5 @@
 {
- "at": "2027-01-02T17:25Z",
+ "at": "2027-01-02T17:30Z",
  "fixes": [
   "simulator overdue (10h) - started sports_sims.yml"
  ],
@@ -9,7 +9,7 @@
   "simulator last ran 10h ago - restarted"
  ],
  "ok": [
-  "live watcher fresh (293s)",
+  "live watcher fresh (5s)",
   "every finished pick graded",
   "scores route up (200)",
   "question box answers",
@@ -23,12 +23,23 @@
   "every live bet today saved",
   "every upcoming game has its real teams",
   "studies ran 2h ago",
-  "engine ran 47 min ago",
+  "engine ran 53 min ago",
   "pacer running",
   "tennis slate on time",
   "main board up"
  ],
  "history": [
+  {
+   "at": "2027-01-02T17:30Z",
+   "fixes": [
+    "simulator overdue (10h) - started sports_sims.yml"
+   ],
+   "problems": [
+    "card audit: SHORT CARD - West Georgia (2027-01-02): a short card: 5 fact lines on a unit play, the floor is 6 - the engine holds no more facts for this side (a new season, a team we don't fully see, or a side with little going for it but the price)",
+    "double check: PRICE NOT CONFIRMED - West Georgia card (2027-01-02): the price -107 - posted +2.5 (-107), Action Network's consensus line has +3.5 (-109)",
+    "simulator last ran 10h ago - restarted"
+   ]
+  },
   {
    "at": "2027-01-02T17:25Z",
    "fixes": [
@@ -513,11 +524,6 @@
   },
   {
    "at": "2026-12-31T03:17Z",
-   "fixes": [],
-   "problems": []
-  },
-  {
-   "at": "2026-12-31T01:44Z",
    "fixes": [],
    "problems": []
   }
