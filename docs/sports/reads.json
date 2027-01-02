@@ -1,5 +1,5 @@
 {
- "updated": "2027-01-02T19:10Z",
+ "updated": "2027-01-02T19:20Z",
  "games": [
   {
    "id": "ncaab:401922769",
@@ -11,8 +11,8 @@
    "away": "Arizona",
    "home": "Iowa State",
    "h1": null,
-   "why": "started",
-   "done": false,
+   "why": "final",
+   "done": true,
    "board": null,
    "lean": null
   },
@@ -116,8 +116,8 @@
    "away": "Seton Hall",
    "home": "Xavier",
    "h1": null,
-   "why": "started",
-   "done": false,
+   "why": "final",
+   "done": true,
    "board": null,
    "lean": null
   },
@@ -147,7 +147,7 @@
    "home": "Campbell",
    "h1": null,
    "why": "on_board",
-   "done": false,
+   "done": true,
    "board": "play",
    "lean": {
     "team": "Towson",
@@ -162,7 +162,7 @@
      "1 thing the studies like on this dog and nothing against it - that kind of dog paid +14.5% on 337",
      "Jimmie Williams is in his first season there - a first-year coach's small favorite in Jan-Mar lost -11% (7 of 8 seasons)"
     ],
-    "result": null
+    "result": "lost"
    }
   },
   {
@@ -466,6 +466,21 @@
    "lean": null
   },
   {
+   "id": "ncaab:401919596",
+   "league": "ncaab",
+   "emoji": "\ud83c\udfc0",
+   "sport": "College Basketball",
+   "season": "regular season",
+   "start": "2027-01-02T19:00Z",
+   "away": "C Connecticut",
+   "home": "Chicago St",
+   "h1": null,
+   "why": "started",
+   "done": false,
+   "board": null,
+   "lean": null
+  },
+  {
    "id": "ncaab:401905218",
    "league": "ncaab",
    "emoji": "\ud83c\udfc0",
@@ -661,6 +676,21 @@
    "lean": null
   },
   {
+   "id": "ncaab:401920584",
+   "league": "ncaab",
+   "emoji": "\ud83c\udfc0",
+   "sport": "College Basketball",
+   "season": "regular season",
+   "start": "2027-01-02T19:00Z",
+   "away": "Providence",
+   "home": "DePaul",
+   "h1": null,
+   "why": "started",
+   "done": false,
+   "board": null,
+   "lean": null
+  },
+  {
    "id": "ncaab:401905217",
    "league": "ncaab",
    "emoji": "\ud83c\udfc0",
@@ -781,6 +811,21 @@
    "lean": null
   },
   {
+   "id": "ncaab:401921895",
+   "league": "ncaab",
+   "emoji": "\ud83c\udfc0",
+   "sport": "College Basketball",
+   "season": "regular season",
+   "start": "2027-01-02T19:00Z",
+   "away": "Washington",
+   "home": "Michigan",
+   "h1": null,
+   "why": "started",
+   "done": false,
+   "board": null,
+   "lean": null
+  },
+  {
    "id": "ncaab:401917912",
    "league": "ncaab",
    "emoji": "\ud83c\udfc0",
@@ -891,7 +936,7 @@
    "emoji": "\ud83c\udfc0",
    "h1": {
     "team": "Toledo",
-    "p": 0.578,
+    "p": 0.586,
     "tie": 0.042,
     "name": "1st half"
    },
@@ -907,9 +952,9 @@
     "opp": "C Michigan",
     "market": "ml",
     "line": null,
-    "odds": -189,
-    "p": 0.63,
-    "win_p": 0.63,
+    "odds": -197,
+    "p": 0.64,
+    "win_p": 0.64,
     "reasons": [
      "the stronger team",
      "sharp money moving this way",
@@ -1464,8 +1509,8 @@
    "emoji": "\ud83c\udfc0",
    "h1": {
     "team": "Portland St",
-    "p": 0.503,
-    "tie": 0.043,
+    "p": 0.482,
+    "tie": 0.044,
     "name": "1st half"
    },
    "sport": "College Basketball",
@@ -1480,11 +1525,10 @@
     "opp": "Montana",
     "market": "ml",
     "line": null,
-    "odds": -137,
-    "p": 0.543,
-    "win_p": 0.543,
+    "odds": -122,
+    "p": 0.515,
+    "win_p": 0.515,
     "reasons": [
-     "sharp money moving this way",
      "wins inside - the glass / few 3s (beat its price 3 of 3 seasons)",
      "out-rebounding people by +12.8 a game to their -5.1 - the books don't price the glass (5 of 5 seasons)"
     ]
@@ -3149,7 +3193,7 @@
    "emoji": "\ud83c\udfc0",
    "h1": {
     "team": "UC Irvine",
-    "p": 0.532,
+    "p": 0.539,
     "tie": 0.043,
     "name": "1st half"
    },
@@ -3165,9 +3209,9 @@
     "opp": "Fullerton",
     "market": "ml",
     "line": null,
-    "odds": -154,
-    "p": 0.581,
-    "win_p": 0.581,
+    "odds": -160,
+    "p": 0.589,
+    "win_p": 0.589,
     "reasons": [
      "the stronger team",
      "wins inside - the glass / few 3s (beat its price 3 of 3 seasons)",
@@ -3324,7 +3368,7 @@
     "line": 7.0,
     "odds": -106,
     "p": 0.501,
-    "win_p": 0.227,
+    "win_p": 0.226,
     "reasons": [
      "better QB play lately",
      "sharp money moving this way"
@@ -3598,9 +3642,9 @@
     "team": "UTEP",
     "opp": "New Mexico",
     "market": "spread",
-    "line": 10.5,
-    "odds": -104,
-    "p": 0.509,
+    "line": 11.5,
+    "odds": -118,
+    "p": 0.511,
     "win_p": 0.13,
     "reasons": []
    }
