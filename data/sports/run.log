@@ -1,35 +1,3 @@
-   ncaaf injury page: 138 schools (589 players), 138 matched, 0 unmatched
-   ncaab web injuries: only 5 rows - not used
-   ncaab injury page: 65 stale rows dropped (a note dated before a game the player played since)
-   ncaab injury page: 365 schools (182 players), 365 matched, 0 unmatched
-   one voice: the main read fights Wake Forest 145 (39.5% vs the 40.8% the price needs) - no early play
-   ncaaf web injuries: only 5 rows - not used
-   ncaaf injury page: 229 stale rows dropped (a note dated before a game the player played since)
-   ncaaf injury page: 138 schools (589 players), 138 matched, 0 unmatched
-   ncaab web injuries: only 5 rows - not used
-   ncaab injury page: 65 stale rows dropped (a note dated before a game the player played since)
-   ncaab injury page: 365 schools (182 players), 365 matched, 0 unmatched
-   no units on Stars: missing Jason Robertson, Mikko Rantanen, Arttu Hyry
-tennis sync: 74336 matches stored, 18 calls, 0 failed
-tennis study ATP: 26345 rated matches, acc 0.6455 (surface ratings alone 0.6435), loss 0.6296 vs 0.6308, own weights [-0.004, 0.826, 0.073, 0.158, 0.42, 0.05, 0.049]
-tennis study ATP life factors vs current loss 0.6296: experience 0.6289 (+0.69 mnats, z 0.8), age 0.6283 (+1.33 mnats, z 0.94), young_vs_aging 0.6293 (+0.34 mnats, z 0.84), last_match 0.6265 (+3.06 mnats, z 2.16), streaks 0.6299 (-0.27 mnats, z -0.26), first_set 0.6289 (+0.66 mnats, z 0.99), injury 0.6306 (-1.03 mnats, z -1.59), travel 0.6296 (+0.02 mnats, z 0.43) -> KEPT last_match · 2000/2000 graded matches have both ages
-tennis study WTA: 31005 rated matches, acc 0.643 (surface ratings alone 0.643), loss 0.6236 vs 0.6237, own weights [0.005, 0.905, 0.001, -0.076, 0.296, 0.024, -0.198]
-tennis study WTA life factors vs current loss 0.6236: experience 0.6213 (+2.26 mnats, z 1.3), age 0.6228 (+0.82 mnats, z 1.04), young_vs_aging 0.6232 (+0.35 mnats, z 2.35), last_match 0.6233 (+0.24 mnats, z 0.24), streaks 0.6234 (+0.14 mnats, z 0.3), first_set 0.6233 (+0.23 mnats, z 0.5), injury 0.6231 (+0.49 mnats, z 0.84), travel 0.6237 (-0.11 mnats, z -0.64) -> KEPT young_vs_aging · 2000/2000 graded matches have both ages
-tennis odds: THE ODDS API FAILED (odds api sports list: HTTP Error 401: Unauthorized)
-tennis first-set lines: 0 first-set winner markets seen (0 matches with any set market)
-tennis odds: 12 singles matches priced (bovada)
-tennis reads: 8 matches
-1H line log: 36 rows (30 with a 1st-half line) from 69 AN games
-source check (1.6s): plain requests answered by 254 of 257 sources - quiet: espn_depth_ncaaf, rotowire_ncaab, rotowire_ncaaf
-CARD AUDIT: SHORT on the Missouri card (2026-12-31): a short card: 5 fact lines on a unit play, the floor is 6 - the engine holds no more facts for this side (a new season, a team we don't fully see, or a side with little going for it but the price) - ""
-sync: 135973 games stored, 52 calls, 0 failed, 10s
-odds history: 0 games got odds, 55 calls, 0 failed, 7s
-player stats: 1 box scores added, 1 to fetch, 0 failed, 1s
-weather: 19 games got weather, 0 new stadiums located, 3s
-4th-down rates: 32 NFL teams
-news: 21 new drama tags
-goalies: 8 games on the page, 8 matched, 14 confirmed
-qb depth charts: {'nfl': 32, 'ncaaf': 0} read, 1s
 nfl starters (snap counts): 0 teams read
 nba rosters: 30 teams as of 2026-12-31, 0 failed, 0 moves
 beat the close: unit plays 95 of 245 better than the close, avg +0.4 pts
@@ -2997,4 +2965,36 @@ tennis odds: 28 singles matches priced (bovada)
 tennis reads: 7 matches
 1H line log: 146 rows (45 with a 1st-half line) from 180 AN games
 source check (6.6s): plain requests answered by 255 of 258 sources - quiet: espn_depth_ncaaf, rotowire_ncaab, rotowire_ncaaf
+CARD CHECK (render) 2027-01-03: Pepperdine -119: a fact that moved since it posted: a box-score number the files don't back: 16: 🧤 Riding Pepperdine: 16 turnovers a game for Portland against D1 teams, 12 for Pepperdine.
+sync: 136076 games stored, 52 calls, 0 failed, 13s
+odds history: 0 games got odds, 55 calls, 0 failed, 6s
+player stats: 0 box scores added, 0 to fetch, 0 failed, 1s
+weather: 29 games got weather, 0 new stadiums located, 1s
+4th-down rates: 32 NFL teams
+news: 31 new drama tags
+goalies: 14 games on the page, 14 matched, 3 confirmed
+qb depth charts: {'ncaaf': 0} read, 0s
+nfl starters (snap counts): 0 teams read
+nba rosters: 30 teams as of 2027-01-02, 0 failed, 0 moves
+beat the close: unit plays 100 of 252 better than the close, avg +0.4 pts
+public splits: 164 upcoming games
+   ncaab web injuries: only 5 rows - not used
+   ncaab injury page: 73 stale rows dropped (a note dated before a game the player played since)
+   ncaab injury page: 365 schools (182 players), 365 matched, 0 unmatched
+   nfl second injury source: 32 teams (163 men) - THE PAGE COUNTS 360 MEN, 163 READ; status words the reader does not know: 'Injured' x197
+   ncaaf web injuries: only 5 rows - not used
+   ncaaf injury page: 231 stale rows dropped (a note dated before a game the player played since)
+   ncaaf injury page: 138 schools (589 players), 138 matched, 0 unmatched
+   nba second injury source: 30 teams (115 men), 4 stale rows dropped
+tennis sync: 74528 matches stored, 18 calls, 0 failed
+tennis study ATP: 26356 rated matches, acc 0.646 (surface ratings alone 0.643), loss 0.6304 vs 0.6316, own weights [-0.004, 0.827, 0.073, 0.159, 0.421, 0.05, 0.049]
+tennis study ATP life factors vs current loss 0.6304: experience 0.6295 (+0.84 mnats, z 0.99), age 0.6291 (+1.25 mnats, z 0.88), young_vs_aging 0.6301 (+0.27 mnats, z 0.67), last_match 0.6274 (+2.99 mnats, z 2.11), streaks 0.6307 (-0.30 mnats, z -0.29), first_set 0.6296 (+0.80 mnats, z 1.21), injury 0.6314 (-1.05 mnats, z -1.62), travel 0.6304 (+0.02 mnats, z 0.43) -> KEPT last_match · 2000/2000 graded matches have both ages
+tennis study WTA: 31029 rated matches, acc 0.64 (surface ratings alone 0.64), loss 0.6254 vs 0.6258, own weights [0.005, 0.905, 0.002, -0.075, 0.296, 0.025, -0.195]
+tennis study WTA life factors vs current loss 0.6254: experience 0.6233 (+2.11 mnats, z 1.21), age 0.6246 (+0.81 mnats, z 1.03), young_vs_aging 0.6251 (+0.33 mnats, z 2.29), last_match 0.6252 (+0.19 mnats, z 0.19), streaks 0.6253 (+0.09 mnats, z 0.19), first_set 0.6251 (+0.29 mnats, z 0.6), injury 0.6251 (+0.26 mnats, z 0.44), travel 0.6255 (-0.11 mnats, z -0.64) -> KEPT young_vs_aging · 2000/2000 graded matches have both ages
+tennis odds: THE ODDS API FAILED (odds api sports list: HTTP Error 401: Unauthorized)
+tennis first-set lines: 0 first-set winner markets seen (0 matches with any set market)
+tennis odds: 28 singles matches priced (bovada)
+tennis reads: 7 matches
+1H line log: 147 rows (96 with a 1st-half line) from 180 AN games
+source check (3.3s): plain requests answered by 255 of 258 sources - quiet: espn_depth_ncaaf, rotowire_ncaab, rotowire_ncaaf
 CARD CHECK (render) 2027-01-03: Pepperdine -119: a fact that moved since it posted: a box-score number the files don't back: 16: 🧤 Riding Pepperdine: 16 turnovers a game for Portland against D1 teams, 12 for Pepperdine.
