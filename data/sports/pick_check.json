@@ -1,32 +1,11 @@
 {
- "day": "2026-12-31",
+ "day": "2027-01-02",
  "picks": {
-  "lock|ncaaf:401874431|home|ml": {
-   "key": "lock|ncaaf:401874431|home|ml",
-   "kind": "lock",
-   "team": "Missouri",
-   "odds": -142,
-   "league": "ncaaf",
-   "units": 2.0,
-   "lean": false,
-   "held": false,
-   "why": "",
-   "checks": {
-    "game": "pass",
-    "read": "pass",
-    "price_fresh": "pass",
-    "injuries": "pass",
-    "college_games": "pass",
-    "neutral_site": "warn: dropped a home line at a neutral site: \ud83c\udfc6 Missouri already beat Florida this year, 45-17 at home.",
-    "price_2nd": "pass",
-    "card": "pass"
-   }
-  },
-  "dog|nhl:401893041|away|ml": {
-   "key": "dog|nhl:401893041|away|ml",
+  "dog|nhl:401893053|away|ml": {
+   "key": "dog|nhl:401893053|away|ml",
    "kind": "dog",
-   "team": "Rangers",
-   "odds": 136,
+   "team": "Blues",
+   "odds": 130,
    "league": "nhl",
    "units": 0.5,
    "lean": false,
@@ -41,34 +20,13 @@
     "card": "pass"
    }
   },
-  "play|ncaab:401920582|away|ml": {
-   "key": "play|ncaab:401920582|away|ml",
-   "kind": "ncaabplay",
-   "team": "Marquette",
-   "odds": 118,
-   "league": "ncaab",
+  "play|nhl:401893055|away|ml": {
+   "key": "play|nhl:401893055|away|ml",
+   "kind": "play",
+   "team": "Maple Leafs",
+   "odds": -148,
+   "league": "nhl",
    "units": 0.5,
-   "lean": false,
-   "held": false,
-   "why": "",
-   "checks": {
-    "game": "pass",
-    "read": "pass",
-    "price_fresh": "pass",
-    "injuries": "pass",
-    "college_games": "pass",
-    "d1": "pass",
-    "price_2nd": "pass",
-    "card": "fixed: 1 line(s) rewritten or dropped"
-   }
-  },
-  "play|nba:401910230|away|ml": {
-   "key": "play|nba:401910230|away|ml",
-   "kind": "nbafav",
-   "team": "Nuggets",
-   "odds": -130,
-   "league": "nba",
-   "units": 1.0,
    "lean": false,
    "held": false,
    "why": "",
@@ -81,11 +39,11 @@
     "card": "pass"
    }
   },
-  "play|nhl:401891812|away|ml": {
-   "key": "play|nhl:401891812|away|ml",
+  "play|nhl:401893052|home|ml": {
+   "key": "play|nhl:401893052|home|ml",
    "kind": "play",
-   "team": "Avalanche",
-   "odds": -135,
+   "team": "Blue Jackets",
+   "odds": -142,
    "league": "nhl",
    "units": 1.0,
    "lean": false,
@@ -98,10 +56,53 @@
     "injuries": "pass",
     "goalies": "pass",
     "price_2nd": "pass",
+    "card": "pass"
+   }
+  },
+  "play|ncaab:401905219|away|ml": {
+   "key": "play|ncaab:401905219|away|ml",
+   "kind": "ncaabplay",
+   "team": "Towson",
+   "odds": 124,
+   "league": "ncaab",
+   "units": 1.0,
+   "lean": false,
+   "held": false,
+   "why": "",
+   "checks": {
+    "game": "pass",
+    "read": "pass",
+    "price_fresh": "pass",
+    "injuries": "pass",
+    "college_games": "pass",
+    "d1": "pass",
+    "price_2nd": "pass",
+    "card": "pass"
+   }
+  },
+  "play|ncaab:401917912|away|spread": {
+   "key": "play|ncaab:401917912|away|spread",
+   "kind": "stackplay",
+   "team": "West Georgia",
+   "odds": -109,
+   "league": "ncaab",
+   "units": 0.5,
+   "lean": false,
+   "held": false,
+   "why": "",
+   "checks": {
+    "game": "pass",
+    "read": "pass",
+    "price_fresh": "pass",
+    "injuries": "pass",
+    "college_games": "pass",
+    "d1": "pass",
+    "stack": "pass",
+    "price_2nd": "pass",
     "card": "fixed: 1 line(s) rewritten or dropped"
    }
   }
  },
- "updated": "2026-12-31T22:03Z",
+ "updated": "2027-01-02T16:00Z",
  "held": []
 }
