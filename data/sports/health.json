@@ -1,15 +1,15 @@
 {
- "at": "2027-01-02T03:15Z",
+ "at": "2027-01-02T03:42Z",
  "fixes": [],
  "problems": [
-  "live tennis scores: tennis Day vs Begu-Crivoi: no points for 1193s",
-  "live tennis scores: tennis Sramkova vs Bronzetti: no points for 1193s",
-  "live tennis scores: tennis Podoroska vs Montgomery: no points for 1193s",
-  "live tennis scores: tennis Jakupovic vs Das: no points for 1193s",
-  "live tennis scores: tennis Tormo vs Pigato: no points for 955s"
+  "live tennis scores: tennis Day vs Begu-Crivoi: no points for 2676s",
+  "live tennis scores: tennis Sramkova vs Bronzetti: no points for 2676s",
+  "live tennis scores: tennis Podoroska vs Montgomery: no points for 2676s",
+  "live tennis scores: tennis Jakupovic vs Das: no points for 2676s",
+  "live tennis scores: tennis Tormo vs Pigato: no points for 2438s"
  ],
  "ok": [
-  "live watcher fresh (9s)",
+  "live watcher fresh (99s)",
   "every finished pick graded",
   "scores route up (200)",
   "question box answers",
@@ -21,17 +21,28 @@
   "no failed workflows",
   "alerts: engine key works",
   "tennis live prices: 0 live lines, 0 fresh",
-  "all 2 backup sources answering",
+  "all 3 backup sources answering",
   "every live bet today saved",
   "every upcoming game has its real teams",
   "studies ran 4h ago",
-  "simulator ran 3h ago",
-  "engine ran 50 min ago",
+  "simulator ran 4h ago",
+  "engine ran 11 min ago",
   "pacer running",
   "tennis slate on time",
   "main board up"
  ],
  "history": [
+  {
+   "at": "2027-01-02T03:42Z",
+   "fixes": [],
+   "problems": [
+    "live tennis scores: tennis Day vs Begu-Crivoi: no points for 2676s",
+    "live tennis scores: tennis Sramkova vs Bronzetti: no points for 2676s",
+    "live tennis scores: tennis Podoroska vs Montgomery: no points for 2676s",
+    "live tennis scores: tennis Jakupovic vs Das: no points for 2676s",
+    "live tennis scores: tennis Tormo vs Pigato: no points for 2438s"
+   ]
+  },
   {
    "at": "2027-01-02T03:15Z",
    "fixes": [],
@@ -493,14 +504,6 @@
    "fixes": [],
    "problems": [
     "workflow failed: sports 2026-12-30T12:52 https://github.com/D503therapper/autonomous-crypto-engine/actions/runs/52753974644"
-   ]
-  },
-  {
-   "at": "2026-12-30T13:18Z",
-   "fixes": [],
-   "problems": [
-    "workflow failed: sports 2026-12-30T12:52 https://github.com/D503therapper/autonomous-crypto-engine/actions/runs/52753974644",
-    "workflow failed: sports 2026-12-30T11:47 https://github.com/D503therapper/autonomous-crypto-engine/actions/runs/52743446074"
    ]
   }
  ]
